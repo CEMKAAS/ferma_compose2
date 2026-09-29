@@ -30,11 +30,15 @@ import kotlin.collections.forEach
 fun ChoiceProjectBottomSheet(
     list: List<DomainProjectTable> = emptyList(),
     onDismissRequest: () -> Unit,
+    // Подписи по умолчанию — для многопроектного шаблона; птенцы из «Инкубатора»
+    // передают свои.
+    supportTextRes: Int = R.string.choice_project_for_template_bottom_sheet_title_support,
+    emptyMessageRes: Int = R.string.message_no_data_message_choice_project_for_template,
     onChoiceProjectClick: (Long) -> Unit
 ) {
     BaseBottomSheet(
         title = stringResource(R.string.choice_project_for_template_bottom_sheet_title),
-        supText = if (list.isNotEmpty()) stringResource(R.string.choice_project_for_template_bottom_sheet_title_support) else null,
+        supText = if (list.isNotEmpty()) stringResource(supportTextRes) else null,
         iconRes = R.drawable.outline_language_24,
         colors = listOf(price_green, green_shamrock),
         onDismissRequest = onDismissRequest,
@@ -58,7 +62,7 @@ fun ChoiceProjectBottomSheet(
             }
         else MessageNoData2(
             titleRes = R.string.message_no_data_title_choice_project_for_template,
-            messageRes = R.string.message_no_data_message_choice_project_for_template,
+            messageRes = emptyMessageRes,
             supportSecondText = R.string.is_empty,
             iconRes = R.drawable.outline_work_24,
             iconColor = green_shamrock,

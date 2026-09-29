@@ -24,6 +24,7 @@ class FirstReducer : BaseReducer<FirstState, FirstIntent>() {
             is FirstIntent.OpenQrCodeScanner -> state.copy(isOpenQrScannerBottomSheet = intent.value)
             is FirstIntent.OpenMultiProjectBottomSheetClick ->
                 state.updateOpenChoiceProjectForTemplate(intent.value, intent.projectList)
+                    .copy(isChoiceForIncubatorChicks = intent.value && intent.forIncubatorChicks)
 
             else -> state
         }

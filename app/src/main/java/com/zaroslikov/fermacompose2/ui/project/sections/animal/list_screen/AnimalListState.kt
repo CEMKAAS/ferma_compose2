@@ -56,7 +56,16 @@ data class AnimalEntryState2(
     val archive: Boolean = false,
     val itemIdPT: Long = 0,
     val error: ErrorEntryAnimal = ErrorEntryAnimal(),
-    override val hasAnyError: Boolean = false
+    override val hasAnyError: Boolean = false,
+    /**
+     * Птенцы пришли из приложения «Инкубатор» — название закладки, из которой они
+     * вывелись; `null` — форма заполняется руками. Решает, что первая запись численности
+     * будет «через инкубатор» (`AnimalCountVersion.INCUBATOR`, как у своей закладки), и
+     * попадает в её примечание.
+     */
+    val fromIncubator: String? = null,
+    /** Иконка группы; форма её не показывает, а птенцы из «Инкубатора» приносят по виду. */
+    val currentIcon: Int? = null,
 ) : BaseProduct()
 
 

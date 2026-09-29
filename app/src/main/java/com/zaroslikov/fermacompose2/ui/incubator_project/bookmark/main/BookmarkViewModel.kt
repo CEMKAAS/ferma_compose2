@@ -33,6 +33,7 @@ import com.zaroslikov.fermacompose2.supportFun.toConvertDbInt
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDbInt
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
 import com.zaroslikov.fermacompose2.supportFun.toResId
+import com.zaroslikov.fermacompose2.supportFun.toAnimalIconRes
 import com.zaroslikov.fermacompose2.utils.ResourceProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -849,15 +850,7 @@ class BookmarkViewModel @Inject constructor(
         )
     }
 
-    private fun iconByTypeEgg(typeEgg: TypeEgg): Int {
-        return when (typeEgg) {
-            TypeEgg.CHICKENS -> R.drawable.chiken
-            TypeEgg.GEESE -> R.drawable.external_goose_birds_icongeek26_outline_icongeek26
-            TypeEgg.QUAILS -> R.drawable.quail
-            TypeEgg.TURKEYS -> R.drawable.turkeycock
-            TypeEgg.DUCKS -> R.drawable.duck
-        }
-    }
+    private fun iconByTypeEgg(typeEgg: TypeEgg): Int = typeEgg.toAnimalIconRes()
 }
 
 sealed class BookmarkIntent() : BaseIntent {

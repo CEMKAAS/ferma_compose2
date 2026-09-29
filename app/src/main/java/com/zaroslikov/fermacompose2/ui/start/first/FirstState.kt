@@ -19,5 +19,6 @@ data class FirstState(
     val isOpenWaringQrCode: Boolean = false,
     val isOpenChoiceProjectBottomSheet: Boolean = false,
     val projectListForTemplate: List<DomainProjectTable> = emptyList(),
+    val isChoiceForIncubatorChicks: Boolean = false,
     val currentProjectTable: DomainProjectTable? = null
 ) : ListState()

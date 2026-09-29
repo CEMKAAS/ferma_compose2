@@ -27,7 +27,9 @@ sealed class FirstIntent() : BaseIntent {
     data class OpenWarningQrCodeClick(val value: Boolean) : FirstIntent()
     data class OpenMultiProjectBottomSheetClick(
         val value: Boolean,
-        val projectList: List<DomainProjectTable> = emptyList()
+        val projectList: List<DomainProjectTable> = emptyList(),
+        /** Выбор фермы для птенцов из «Инкубатора», а не для шаблона — другие подписи. */
+        val forIncubatorChicks: Boolean = false,
     ) : FirstIntent()
 
     data class ChoiceProjectForTemplateClick(

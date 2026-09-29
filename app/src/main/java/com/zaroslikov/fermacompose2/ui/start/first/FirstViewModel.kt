@@ -16,6 +16,7 @@ import com.zaroslikov.fermacompose2.supportFun.dateToday
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
 import com.zaroslikov.fermacompose2.ui.navigation.UiNotification
 import com.zaroslikov.fermacompose2.utils.QrCodeDecoder
+import com.zaroslikov.fermacompose2.utils.IncubatorChicksManager
 import com.zaroslikov.fermacompose2.utils.QrNavigationManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -39,6 +40,7 @@ class FirstViewModel @Inject constructor(
     private val timeNotificationIncubatorRepository: TimeNotificationIncubatorRepository,
     private val timeNotificationProjectRepository: TimeNotificationProjectRepository,
     private val appSettingsRepository: AppSettingsRepository,
+    private val incubatorChicksManager: IncubatorChicksManager,
 ) : BaseViewModel2<FirstState, FirstIntent, FirstReducer>(
     FirstState(),
     FirstReducer()
@@ -48,6 +50,27 @@ class FirstViewModel @Inject constructor(
         loadData()
         launchNotification()
         loadTemplate()
+        loadIncubatorChicks()
+    }
+
+    /**
+     * Птенцы из «Инкубатора» пришли, а ферм не одна (с одной `InventoryAppViewModel`
+     * ведёт прямо в неё): спрашиваем, в какую. Птенцы остаются в менеджере до открытия
+     * формы — выбор фермы ведёт тем же путём, что и шаблон, в её раздел «Животные».
+     * Нет ни одной фермы — шторка скажет это своим пустым состоянием.
+     */
+    private fun loadIncubatorChicks() {
+        viewModelScope.launch {
+            if (incubatorChicksManager.peek() == null) return@launch
+            val farms = projectRepository.getProjectListAct().first()
+            sendIntent(
+                FirstIntent.OpenMultiProjectBottomSheetClick(
+                    value = true,
+                    projectList = farms,
+                    forIncubatorChicks = true,
+                )
+            )
+        }
     }
 
     private fun loadTemplate() {
@@ -124,7 +147,10 @@ class FirstViewModel @Inject constructor(
             is FirstIntent.UnarchiveClicked -> unarchiveProject(intent.value)
             is FirstIntent.QrCodeScanner -> qrScanner(intent.value)
             is FirstIntent.ChoiceProjectForTemplateClick -> navigateToProject(intent.value)
-            is FirstIntent.OpenMultiProjectBottomSheetClick -> if (!intent.value) qrNavigationManager.clear() else Unit
+            is FirstIntent.OpenMultiProjectBottomSheetClick -> if (!intent.value) {
+                qrNavigationManager.clear()
+                incubatorChicksManager.clear()
+            } else Unit
             else -> Unit
         }
     }

@@ -7,6 +7,21 @@ import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.ui.incubator_project.main_screen.DestinationIncubator
 import com.zaroslikov.fermacompose2.ui.project.mainScreen.Destination
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.Page
+import com.zaroslikov.domain.models.enums.TypeEgg
+
+/**
+ * Иконка группы птицы этого вида — её ставит и завершение закладки своего инкубатора,
+ * и птенцы, пришедшие из приложения «Инкубатор».
+ */
+fun TypeEgg.toAnimalIconRes(): Int {
+    return when (this) {
+        TypeEgg.CHICKENS -> R.drawable.chiken
+        TypeEgg.GEESE -> R.drawable.external_goose_birds_icongeek26_outline_icongeek26
+        TypeEgg.QUAILS -> R.drawable.quail
+        TypeEgg.TURKEYS -> R.drawable.turkeycock
+        TypeEgg.DUCKS -> R.drawable.duck
+    }
+}
 
 
 fun ProductOrigin.toDrawRes(): Int {

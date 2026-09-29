@@ -178,6 +178,9 @@ class YandexMetricRepositoryImpl @Inject constructor(
         eventParameters["Дата рождения совпадает"] =
             if (state.isDateFactory) "Не совпадает датой завода" else "Совпадает с датой завода"
         eventParameters["Примечание"] = state.note.ifBlank { "Заметка не указана" }
+        // Сколько групп приходит из приложения «Инкубатор» — вторая половина его
+        // события «Птенцы в «Моё хозяйство»»: там открыли форму, здесь её сохранили.
+        eventParameters["Источник"] = if (state.fromIncubator != null) "Инкубатор" else "Вручную"
 
         AppMetrica.reportEvent("Добавление животного", eventParameters);
     }

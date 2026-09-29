@@ -21,6 +21,10 @@ import com.zaroslikov.fermacompose2.supportFun.YandexMetricRepository
 import com.zaroslikov.fermacompose2.supportFun.toConvertDbDouble
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
 import com.zaroslikov.fermacompose2.utils.ResourceProvider
+import com.zaroslikov.domain.models.enums.TypeEgg
+import com.zaroslikov.fermacompose2.supportFun.toAnimalIconRes
+import com.zaroslikov.fermacompose2.supportFun.toResId
+import com.zaroslikov.fermacompose2.utils.IncubatorChicksManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
@@ -41,7 +45,8 @@ class       AnimalListViewModel @Inject constructor(
     private val resourceProvider: ResourceProvider,
     private val projectRepository: ProjectRepository,
     private val yandexMetricRepository: YandexMetricRepository,
-    private val settingsRepository: SettingsRepository
+    private val settingsRepository: SettingsRepository,
+    private val incubatorChicksManager: IncubatorChicksManager,
 ) : EntryNewViewModel2<AnimalListState, AnimalListIntent, AnimalListReduce>(
     AnimalListState(),
     AnimalListReduce(resourceProvider)
@@ -50,6 +55,41 @@ class       AnimalListViewModel @Inject constructor(
 
     init {
         loadDate()
+        openIncubatorChicks()
+    }
+
+    /**
+     * Птенцы из «Инкубатора»: открывает форму новой группы, уже заполненную, — сохраняет
+     * её человек, как любую другую. Забираются из менеджера один раз: форма, закрытая
+     * без сохранения, второй раз сама не откроется. В архивную ферму не добавляем —
+     * выбор фермы архивных не предлагает, это на случай, если её убрали в архив по пути.
+     */
+    private fun openIncubatorChicks() {
+        viewModelScope.launch {
+            val chicks = incubatorChicksManager.consume() ?: return@launch
+            if (projectRepository.getIsArchiveProject(itemIdPT).first()) return@launch
+            val typeList = animalRepository.getTypeAnimal(itemIdPT).first()
+            val typeEgg = TypeEgg.entries.firstOrNull {
+                resourceProvider.getString(it.toResId()).equals(chicks.type, ignoreCase = true)
+            }
+            val state = AnimalEntryState2(
+                itemIdPT = itemIdPT,
+                typeList = typeList,
+                title = chicks.name,
+                type = typeEgg?.let { resourceProvider.getString(it.toResId()) } ?: chicks.type,
+                isAnimalGroup = true,
+                count = chicks.count.toString(),
+                countSuffix = Suffix.PIECES,
+                isDateFactory = true,
+                dateBorn = chicks.date,
+                dateFactory = chicks.date,
+                note = if (chicks.breed.isBlank()) ""
+                else resourceProvider.getString(R.string.incubator_chicks_breed_note).format(chicks.breed),
+                fromIncubator = chicks.name,
+                currentIcon = typeEgg?.toAnimalIconRes(),
+            )
+            onIntent(AnimalListIntent.RefreshEntryBottomSheetState(true, state))
+        }
     }
 
     override fun onIntent(intent: AnimalListIntent) {
@@ -194,6 +234,7 @@ class       AnimalListViewModel @Inject constructor(
             archive = archive,
             foodDay = if (foodDay.isBlank()) 0.0 else foodDay.toConvertDbDouble(),
             foodDaySuffix = foodDaySuffix,
+            currentIcon = currentIcon,
             idPT = itemIdPT
         )
     }
@@ -211,8 +252,16 @@ class       AnimalListViewModel @Inject constructor(
             suffix = countSuffix,
             date = if (!isDateFactory) dateFactory else dateBorn,
             idAnimal = idAnimal,
-            note = "",
-            version = if (price.isNotBlank()) AnimalCountVersion.EXPENSES else AnimalCountVersion.ADD
+            // Птенцы из «Инкубатора» записываются так же, как с закладки своего
+            // инкубатора: версия INCUBATOR и то же примечание.
+            note = fromIncubator?.let {
+                resourceProvider.getString(R.string.bookmark_screen_expenses_animal_note).format(it)
+            } ?: "",
+            version = when {
+                fromIncubator != null -> AnimalCountVersion.INCUBATOR
+                price.isNotBlank() -> AnimalCountVersion.EXPENSES
+                else -> AnimalCountVersion.ADD
+            }
         ) to
                 if (price.isNotBlank())
                     DomainExpensesTable(

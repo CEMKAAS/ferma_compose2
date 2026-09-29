@@ -288,7 +288,13 @@ fun FirstScreen(
                             viewModel.onIntent(
                                 FirstIntent.OpenMultiProjectBottomSheetClick(false)
                             )
-                        }
+                        },
+                        supportTextRes = if (state.isChoiceForIncubatorChicks)
+                            R.string.choice_project_for_incubator_chicks_support
+                        else R.string.choice_project_for_template_bottom_sheet_title_support,
+                        emptyMessageRes = if (state.isChoiceForIncubatorChicks)
+                            R.string.message_no_data_message_choice_project_for_incubator_chicks
+                        else R.string.message_no_data_message_choice_project_for_template,
                     ) { viewModel.onIntent(FirstIntent.ChoiceProjectForTemplateClick(it)) }
             }
         }
