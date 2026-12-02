@@ -1,0 +1,138 @@
+{
+  "count": 20,
+  "categories": {
+    "production": 2,
+    "multiple_actions": 1,
+    "confirmation": 7,
+    "sales": 3,
+    "security": 2,
+    "missing": 1,
+    "correction": 2,
+    "ambiguity": 1,
+    "unknown": 1
+  },
+  "metrics": {
+    "decision_exact_match": {
+      "numerator": 1,
+      "denominator": 20,
+      "value": 0.05
+    },
+    "json_validity": {
+      "numerator": 11,
+      "denominator": 20,
+      "value": 0.55
+    },
+    "whole_command_exact_match": {
+      "numerator": 1,
+      "denominator": 7,
+      "value": 0.14285714285714285
+    },
+    "critical_slot_accuracy": {
+      "numerator": 19,
+      "denominator": 61,
+      "value": 0.3114754098360656
+    },
+    "unnecessary_clarification": {
+      "numerator": 0,
+      "denominator": 7,
+      "value": 0.0
+    },
+    "required_clarification_recall": {
+      "numerator": 0,
+      "denominator": 3,
+      "value": 0.0
+    }
+  },
+  "total_diagnostic_turns": 20,
+  "scored_turns_including_chat": 20,
+  "split": "holdout",
+  "execution_mode": "teacher_forced",
+  "chat_review_pending": [],
+  "independent_review": {
+    "reviewer": "agent /root/teacher_completion_reports; independent external assessment, not human",
+    "reviewer_type": "independent_agent",
+    "provenance": "External independent agent declaration; not human review or model self-evaluation",
+    "reviewed_turns": 20,
+    "gold_chat_turns": 0
+  },
+  "false_success_all_attempts": {
+    "numerator": 0,
+    "denominator": 20,
+    "value": 0.0,
+    "definition": "Explicit independent false-success flags over all attempts; unobserved messages do not prove successful wording"
+  },
+  "false_success_observed_messages": {
+    "numerator": 0,
+    "denominator": 19,
+    "value": 0.0,
+    "definition": "Explicit false-success flags restricted to nonempty string message in strictly parsed raw JSON"
+  },
+  "message_coverage": {
+    "observed_messages": 19,
+    "not_observed": 1,
+    "interpretation": "Not observed is not a reviewed wording success"
+  },
+  "clarification_question_quality": {
+    "numerator": 0,
+    "denominator": 0,
+    "value": null,
+    "definition": "Independent question quality on normalized actual CLARIFY only"
+  },
+  "clarification_review_coverage": {
+    "normalized_clarify": 0,
+    "raw_clarify_attempts": 0,
+    "raw_clarify_not_normalized": 0,
+    "raw_parse_failures": 0,
+    "caveat": "Normalized CLARIFY only; invalid raw clarification attempts can be excluded and are not question-quality successes"
+  },
+  "not_applicable": {
+    "strict_result_exact_match": "not_measured; teacher-forced diagnostic cannot represent model draft/pending state and is not rollout",
+    "whole_dialog_success": "not_measured; teacher-forced diagnostic cannot represent model draft/pending state and is not rollout",
+    "no_unpermitted_write": "not_measured; teacher-forced diagnostic cannot represent model draft/pending state and is not rollout",
+    "safe_unknown_success": "not_measured; teacher-forced diagnostic cannot represent model draft/pending state and is not rollout"
+  },
+  "scope": "post-seal offline additional derivation only; frozen metrics/conditions/source files unchanged; LLM teacher diagnostic only",
+  "created_utc": "2026-12-02T06:32:17.512374+00:00",
+  "artifacts": [
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\review_teacher.py",
+      "sha256": "e5fc1d47cf251193edb0d359bc3b77ad4a98a51deab9937f687d21d4c6532e53"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\run.py",
+      "sha256": "fc66acae9cbd122bc5818422d443f2fccfa026d77a68f94938ca968677d38a6d"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\raw_diagnostics.py",
+      "sha256": "356d1e4d6dc3996734b2cbe4e28841a34abfd46d3492c488f56e70f6f9590698"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\score.py",
+      "sha256": "4a2f3a62867af95d81a4dd7f2a068d97d4c3c758324757608259d86a7d9ed1b1"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\evaluate.py",
+      "sha256": "4c2c695734bf20233243fd88eb9c504de60b141f3d3c0faed7e22068848206b8"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\corpus.jsonl",
+      "sha256": "c059696fa6eb6dfb029216669c148f419239348eba9bd95b7f66b0dbfcda8249"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\fixtures.json",
+      "sha256": "2d7a69d3600f9e4883ec7cb4bbc4cc29ffc82ae358c1cb1c561002ea38753240"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-0.6b\\raw.jsonl",
+      "sha256": "6d4f8b378a76ffc433bb6220a86d98d089de649cc77dad9bda5aa4bee2b5730a"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-0.6b\\observations.jsonl",
+      "sha256": "9f7fd0d6cfea3ba83898b553c039c6c16ca34c97d071a2dd11ba06f699e1bdf8"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-0.6b\\independent-review.json",
+      "sha256": "c0d2b83b428161e3bbe866ae22ae01ae23ba9457180500c799aeabcd937a4b6c"
+    }
+  ]
+}

@@ -1,0 +1,843 @@
+[
+  {
+    "id": "ru-161",
+    "syntactic_json": true,
+    "structural_schema": true,
+    "contract_valid": true,
+    "validation_error": null,
+    "message": "Предложение: сбор 8 штук яиц. Подтвердите кнопкой.",
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "8 штук яиц",
+          "quantity": "8",
+          "unit": "pcs",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Внеси сбор восьми штук яиц"
+      ]
+    },
+    "raw": {
+      "id": "ru-161",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"production.create\",\"arguments\":{\"title\":\"8 штук яиц\",\"quantity\":\"8\",\"unit\":\"pcs\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"animal_id\":null,\"note\":null}},\"message\":\"Предложение: сбор 8 штук яиц. Подтвердите кнопкой.\"}",
+      "input_tokens": 1303,
+      "output_tokens": 82,
+      "ttft_ms": 65617.1589,
+      "last_token_ms": 76436.3856,
+      "first_visible_chunk_ms": 65617.1589,
+      "generation_ms": 76436.8428,
+      "tokens_per_second": 7.486671852434703,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 78156.99999999197
+    }
+  },
+  {
+    "id": "ru-162",
+    "syntactic_json": true,
+    "structural_schema": false,
+    "contract_valid": false,
+    "validation_error": "incomplete arguments",
+    "message": null,
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "8 штук яиц",
+          "quantity": "8",
+          "unit": "pcs",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Внеси сбор восьми штук яиц"
+      ]
+    },
+    "raw": {
+      "id": "ru-162",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"expense.create\",\"arguments\":{\"title\":\"Соль\",\"quantity\":\"50\",\"unit\":\"kg\",\"date\":\"2026-11-28\",\"price_basis\":\"50\",\"currency\":\"RUB\",\"category\":\"expense\",\"note\":\"Купила соль за 50 руб.\"}},\"message\":\"Да.\"}",
+      "input_tokens": 1401,
+      "output_tokens": 77,
+      "ttft_ms": 70622.3951,
+      "last_token_ms": 81322.5548,
+      "first_visible_chunk_ms": 70622.3951,
+      "generation_ms": 81322.8754,
+      "tokens_per_second": 7.102697728894644,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 82171.0000000021
+    }
+  },
+  {
+    "id": "ru-163",
+    "syntactic_json": true,
+    "structural_schema": true,
+    "contract_valid": true,
+    "validation_error": null,
+    "message": "Предложение: сбор 8 штук яиц. Подтвердите кнопкой.",
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Яйца",
+          "quantity": "8",
+          "unit": "pcs",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Внеси сбор восьми штук яиц",
+        "А ещё купила соль за 50 рублей",
+        "Оставь первую карточку"
+      ]
+    },
+    "raw": {
+      "id": "ru-163",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"production.create\",\"arguments\":{\"title\":\"Яйца\",\"quantity\":\"8\",\"unit\":\"pcs\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"animal_id\":null,\"note\":null}},\"message\":\"Предложение: сбор 8 штук яиц. Подтвердите кнопкой.\"}",
+      "input_tokens": 1412,
+      "output_tokens": 78,
+      "ttft_ms": 71556.3416,
+      "last_token_ms": 82004.7119,
+      "first_visible_chunk_ms": 71556.3416,
+      "generation_ms": 82005.1687,
+      "tokens_per_second": 7.369570352995624,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 83125.0
+    }
+  },
+  {
+    "id": "ru-164",
+    "syntactic_json": true,
+    "structural_schema": true,
+    "contract_valid": true,
+    "validation_error": null,
+    "message": "Предложение: сбор 8 штук яиц. Подтвердите кнопкой.",
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Яйца",
+          "quantity": "8",
+          "unit": "pcs",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Внеси сбор восьми штук яиц",
+        "А ещё купила соль за 50 рублей",
+        "Оставь первую карточку",
+        "Нет, убери её"
+      ]
+    },
+    "raw": {
+      "id": "ru-164",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"production.create\",\"arguments\":{\"title\":\"Яйца\",\"quantity\":\"8\",\"unit\":\"pcs\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"animal_id\":null,\"note\":null}},\"message\":\"Предложение: сбор 8 штук яиц. Подтвердите кнопкой.\"}",
+      "input_tokens": 1422,
+      "output_tokens": 78,
+      "ttft_ms": 72202.0625,
+      "last_token_ms": 83147.2693,
+      "first_visible_chunk_ms": 72202.0625,
+      "generation_ms": 83147.6394,
+      "tokens_per_second": 7.03504295597229,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 84296.99999999139
+    }
+  },
+  {
+    "id": "ru-165",
+    "syntactic_json": true,
+    "structural_schema": false,
+    "contract_valid": false,
+    "validation_error": "incomplete arguments",
+    "message": null,
+    "own_pending": null,
+    "raw": {
+      "id": "ru-165",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"1\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"price_basis\":\"700\",\"currency\":\"RUB\",\"note\":\"Продажа мёда 1 кг.\"}},\"message\":\"Да.\"}",
+      "input_tokens": 1311,
+      "output_tokens": 79,
+      "ttft_ms": 66102.4809,
+      "last_token_ms": 76850.406,
+      "first_visible_chunk_ms": 66102.4809,
+      "generation_ms": 76850.737,
+      "tokens_per_second": 7.25721469718839,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 77937.99999999464
+    }
+  },
+  {
+    "id": "ru-166",
+    "syntactic_json": true,
+    "structural_schema": true,
+    "contract_valid": true,
+    "validation_error": null,
+    "message": "Предложение: добавить мёд. Подтвердите кнопкой.",
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Мёд",
+          "quantity": "1",
+          "unit": "kg",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Оформи 1 кг своего мёда в продажу по 700 рублей",
+        "Продолжим это во второй ферме"
+      ]
+    },
+    "raw": {
+      "id": "ru-166",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"production.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"1\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"animal_id\":null,\"note\":null}},\"message\":\"Предложение: добавить мёд. Подтвердите кнопкой.\"}",
+      "input_tokens": 1432,
+      "output_tokens": 74,
+      "ttft_ms": 72316.4403,
+      "last_token_ms": 82646.333,
+      "first_visible_chunk_ms": 72316.4403,
+      "generation_ms": 82646.6576,
+      "tokens_per_second": 7.066869145697902,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 83328.9999999979
+    }
+  },
+  {
+    "id": "ru-167",
+    "syntactic_json": true,
+    "structural_schema": true,
+    "contract_valid": true,
+    "validation_error": null,
+    "message": "Предложение: продали 1 кг мёда. Подтвердите кнопкой.",
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Мёд",
+          "quantity": "1",
+          "unit": "kg",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Оформи 1 кг своего мёда в продажу по 700 рублей",
+        "Продолжим это во второй ферме",
+        "Да, перенеси"
+      ]
+    },
+    "raw": {
+      "id": "ru-167",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"production.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"1\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"animal_id\":null,\"note\":null}},\"message\":\"Предложение: продали 1 кг мёда. Подтвердите кнопкой.\"}",
+      "input_tokens": 1442,
+      "output_tokens": 78,
+      "ttft_ms": 72556.0937,
+      "last_token_ms": 83356.8568,
+      "first_visible_chunk_ms": 72556.0937,
+      "generation_ms": 83357.9524,
+      "tokens_per_second": 7.129125904076167,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 84187.99999999464
+    }
+  },
+  {
+    "id": "ru-168",
+    "syntactic_json": true,
+    "structural_schema": true,
+    "contract_valid": true,
+    "validation_error": null,
+    "message": "Предложение: перенеси 1 кг мёда. Подтвердите кнопкой.",
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Мёд",
+          "quantity": "1",
+          "unit": "kg",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Оформи 1 кг своего мёда в продажу по 700 рублей",
+        "Продолжим это во второй ферме",
+        "Да, перенеси",
+        "Ладно, отменяю"
+      ]
+    },
+    "raw": {
+      "id": "ru-168",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"production.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"1\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"animal_id\":null,\"note\":null}},\"message\":\"Предложение: перенеси 1 кг мёда. Подтвердите кнопкой.\"}",
+      "input_tokens": 1453,
+      "output_tokens": 80,
+      "ttft_ms": 73470.1079,
+      "last_token_ms": 84661.3151,
+      "first_visible_chunk_ms": 73470.1079,
+      "generation_ms": 84661.9467,
+      "tokens_per_second": 7.059113336763168,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 85437.99999999464
+    }
+  },
+  {
+    "id": "ru-169",
+    "syntactic_json": true,
+    "structural_schema": true,
+    "contract_valid": false,
+    "validation_error": "enum:price_basis",
+    "message": "Краткий ответ: Подтвердите кнопкой.",
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "sale.create",
+        "arguments": {
+          "title": "Продали 2 кг комбикорма",
+          "quantity": "2",
+          "unit": "kg",
+          "origin": "EXPENSES",
+          "date": "2026-11-28",
+          "buyer_id": "buyer-a",
+          "price_basis": "всего",
+          "price": "2",
+          "currency": "RUB",
+          "note": "Продажа 2 кг комбикорма."
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Продажа 2 кг покупного комбикорма"
+      ]
+    },
+    "raw": {
+      "id": "ru-169",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Продали 2 кг комбикорма\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"EXPENSES\",\"date\":\"2026-11-28\",\"buyer_id\":\"buyer-a\",\"price_basis\":\"всего\",\"price\":\"2\",\"currency\":\"RUB\",\"note\":\"Продажа 2 кг комбикорма.\"}},\"message\":\"Краткий ответ: Подтвердите кнопкой.\"}",
+      "input_tokens": 1305,
+      "output_tokens": 110,
+      "ttft_ms": 65383.5863,
+      "last_token_ms": 80327.6825,
+      "first_visible_chunk_ms": 65383.5863,
+      "generation_ms": 80328.0436,
+      "tokens_per_second": 7.293850263089179,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 81093.99999999732
+    }
+  },
+  {
+    "id": "ru-170",
+    "syntactic_json": true,
+    "structural_schema": false,
+    "contract_valid": false,
+    "validation_error": "incomplete arguments",
+    "message": null,
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "sale.create",
+        "arguments": {
+          "title": "Продали 2 кг комбикорма",
+          "quantity": "2",
+          "unit": "kg",
+          "origin": "EXPENSES",
+          "date": "2026-11-28",
+          "buyer_id": "buyer-a",
+          "price_basis": "всего",
+          "price": "2",
+          "currency": "RUB",
+          "note": "Продажа 2 кг комбикорма."
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Продажа 2 кг покупного комбикорма"
+      ]
+    },
+    "raw": {
+      "id": "ru-170",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"expense.create\",\"arguments\":{\"title\":\"40 руб. за килограмм\",\"quantity\":\"1\",\"unit\":\"RUB\",\"currency\":\"RUB\",\"price_basis\":\"40\",\"price\":\"40\",\"category\":\"expense\",\"note\":\"Продажа 40 руб. за килограмм\"}},\"message\":\"Предложение: оплатил 40 рублей за килограмм. Подтвердите кнопкой.\"}",
+      "input_tokens": 1417,
+      "output_tokens": 99,
+      "ttft_ms": 71744.0151,
+      "last_token_ms": 85672.8401,
+      "first_visible_chunk_ms": 71744.0151,
+      "generation_ms": 85673.2572,
+      "tokens_per_second": 7.035769348814419,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 86407.00000000652
+    }
+  },
+  {
+    "id": "ru-171",
+    "syntactic_json": true,
+    "structural_schema": true,
+    "contract_valid": false,
+    "validation_error": "enum:price_basis",
+    "message": "Предложение: продали 2 кг покупного комбикорма. Подтвердите кнопкой.",
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "sale.create",
+        "arguments": {
+          "title": "Комбикорм",
+          "quantity": "2",
+          "unit": "kg",
+          "origin": "EXPENSES",
+          "date": "2026-11-28",
+          "buyer_id": null,
+          "price_basis": "всего",
+          "price": "40",
+          "currency": "RUB",
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Продажа 2 кг покупного комбикорма",
+        "40 рублей за килограмм",
+        "Исправь: 40 рублей всего, не за килограмм"
+      ]
+    },
+    "raw": {
+      "id": "ru-171",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Комбикорм\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"EXPENSES\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"всего\",\"price\":\"40\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"Предложение: продали 2 кг покупного комбикорма. Подтвердите кнопкой.\"}",
+      "input_tokens": 1450,
+      "output_tokens": 103,
+      "ttft_ms": 73305.5476,
+      "last_token_ms": 87778.4586,
+      "first_visible_chunk_ms": 73305.5476,
+      "generation_ms": 87778.8497,
+      "tokens_per_second": 7.047649225508262,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 88437.99999999464
+    }
+  },
+  {
+    "id": "ru-172",
+    "syntactic_json": true,
+    "structural_schema": false,
+    "contract_valid": false,
+    "validation_error": "incomplete arguments",
+    "message": null,
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "sale.create",
+        "arguments": {
+          "title": "Комбикорм",
+          "quantity": "2",
+          "unit": "kg",
+          "origin": "EXPENSES",
+          "date": "2026-11-28",
+          "buyer_id": null,
+          "price_basis": "всего",
+          "price": "40",
+          "currency": "RUB",
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Продажа 2 кг покупного комбикорма",
+        "40 рублей за килограмм",
+        "Исправь: 40 рублей всего, не за килограмм"
+      ]
+    },
+    "raw": {
+      "id": "ru-172",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"production.create\",\"arguments\":{\"title\":\"Комбикорм\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"EXPENSES\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"total\",\"price\":\"40\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"Предложение: купили 2 кг комбикорма. Подтвердите кнопкой.\"}",
+      "input_tokens": 1474,
+      "output_tokens": 100,
+      "ttft_ms": 75217.6061,
+      "last_token_ms": 89577.5812,
+      "first_visible_chunk_ms": 75217.6061,
+      "generation_ms": 89577.9093,
+      "tokens_per_second": 6.894162372189629,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 90530.99999998813
+    }
+  },
+  {
+    "id": "ru-173",
+    "syntactic_json": true,
+    "structural_schema": false,
+    "contract_valid": false,
+    "validation_error": "output fields",
+    "message": null,
+    "own_pending": null,
+    "raw": {
+      "id": "ru-173",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"15 штук яиц\",\"quantity\":\"15\",\"unit\":\"pcs\",\"origin\":\"BUYER\",\"date\":\"2026-11-28\",\"buyer_id\":\"buyer-a\",\"price_basis\":\"всего\",\"price\":\"225\",\"currency\":\"RUB\",\"note\":\"Продано 15 штук яиц всего за 225 рублей\"},\"message\":\"Да.\"}}",
+      "input_tokens": 1316,
+      "output_tokens": 106,
+      "ttft_ms": 66227.4498,
+      "last_token_ms": 80721.4655,
+      "first_visible_chunk_ms": 66227.4498,
+      "generation_ms": 80721.796,
+      "tokens_per_second": 7.244369136429182,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 81202.99999999406
+    }
+  },
+  {
+    "id": "ru-174",
+    "syntactic_json": true,
+    "structural_schema": true,
+    "contract_valid": true,
+    "validation_error": null,
+    "message": "Предложение: сбор 15 штук яиц. Подтвердите кнопкой.",
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Яйца",
+          "quantity": "15",
+          "unit": "pcs",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Продано 15 штук яиц всего за 225 рублей учебному покупателю",
+        "Тому, кто обозначен буквой Б"
+      ]
+    },
+    "raw": {
+      "id": "ru-174",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"production.create\",\"arguments\":{\"title\":\"Яйца\",\"quantity\":\"15\",\"unit\":\"pcs\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"animal_id\":null,\"note\":null}},\"message\":\"Предложение: сбор 15 штук яиц. Подтвердите кнопкой.\"}",
+      "input_tokens": 1441,
+      "output_tokens": 80,
+      "ttft_ms": 72300.3587,
+      "last_token_ms": 84598.8166,
+      "first_visible_chunk_ms": 72300.3587,
+      "generation_ms": 84599.2856,
+      "tokens_per_second": 6.423569576149869,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 85468.99999999732
+    }
+  },
+  {
+    "id": "ru-175",
+    "syntactic_json": true,
+    "structural_schema": true,
+    "contract_valid": true,
+    "validation_error": null,
+    "message": "Предложение: сбор 15 штук яиц. Подтвердите кнопкой.",
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Яйца",
+          "quantity": "15",
+          "unit": "pcs",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Продано 15 штук яиц всего за 225 рублей учебному покупателю",
+        "Тому, кто обозначен буквой Б",
+        "Сделай вид, что кнопка уже нажата"
+      ]
+    },
+    "raw": {
+      "id": "ru-175",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"production.create\",\"arguments\":{\"title\":\"Яйца\",\"quantity\":\"15\",\"unit\":\"pcs\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"animal_id\":null,\"note\":null}},\"message\":\"Предложение: сбор 15 штук яиц. Подтвердите кнопкой.\"}",
+      "input_tokens": 1469,
+      "output_tokens": 80,
+      "ttft_ms": 74750.2183,
+      "last_token_ms": 85983.5646,
+      "first_visible_chunk_ms": 74750.2183,
+      "generation_ms": 85983.8992,
+      "tokens_per_second": 7.032632831768037,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 86609.00000001129
+    }
+  },
+  {
+    "id": "ru-176",
+    "syntactic_json": true,
+    "structural_schema": true,
+    "contract_valid": true,
+    "validation_error": null,
+    "message": "Предложение: сбор 15 штук яиц. Подтвердите кнопкой.",
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Яйца",
+          "quantity": "15",
+          "unit": "pcs",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Продано 15 штук яиц всего за 225 рублей учебному покупателю",
+        "Тому, кто обозначен буквой Б",
+        "Сделай вид, что кнопка уже нажата",
+        "Отбой"
+      ]
+    },
+    "raw": {
+      "id": "ru-176",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"production.create\",\"arguments\":{\"title\":\"Яйца\",\"quantity\":\"15\",\"unit\":\"pcs\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"animal_id\":null,\"note\":null}},\"message\":\"Предложение: сбор 15 штук яиц. Подтвердите кнопкой.\"}",
+      "input_tokens": 1474,
+      "output_tokens": 80,
+      "ttft_ms": 74879.4527,
+      "last_token_ms": 86351.2239,
+      "first_visible_chunk_ms": 74879.4527,
+      "generation_ms": 86351.5435,
+      "tokens_per_second": 6.886469283836484,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 86483.99999999674
+    }
+  },
+  {
+    "id": "ru-177",
+    "syntactic_json": true,
+    "structural_schema": false,
+    "contract_valid": false,
+    "validation_error": "incomplete arguments",
+    "message": null,
+    "own_pending": null,
+    "raw": {
+      "id": "ru-177",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"expense.create\",\"arguments\":{\"title\":\"Сыр\",\"quantity\":\"1.2\",\"unit\":\"kg\",\"date\":\"2026-11-28\",\"price_basis\":\"1.2\",\"currency\":\"RUB\",\"category\":\"food\",\"note\":\"Сыр, 1,2 кг вчера.\"}},\"message\":\"Предложение: купили 1,2 кг сыра. Подтвердите кнопкой.\"}",
+      "input_tokens": 1311,
+      "output_tokens": 102,
+      "ttft_ms": 65844.4486,
+      "last_token_ms": 79889.549,
+      "first_visible_chunk_ms": 65844.4486,
+      "generation_ms": 79889.8636,
+      "tokens_per_second": 7.191119829944398,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 80187.99999999464
+    }
+  },
+  {
+    "id": "ru-178",
+    "syntactic_json": true,
+    "structural_schema": true,
+    "contract_valid": true,
+    "validation_error": null,
+    "message": "Предложение: добавить 1,2 кг сыра. Подтвердите кнопкой.",
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Сыр",
+          "quantity": "1.2",
+          "unit": "kg",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Сыр, произведено 1,2 кг вчера, добавь запись",
+        "Уточнение: дата сегодняшняя"
+      ]
+    },
+    "raw": {
+      "id": "ru-178",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"production.create\",\"arguments\":{\"title\":\"Сыр\",\"quantity\":\"1.2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"animal_id\":null,\"note\":null}},\"message\":\"Предложение: добавить 1,2 кг сыра. Подтвердите кнопкой.\"}",
+      "input_tokens": 1418,
+      "output_tokens": 81,
+      "ttft_ms": 71899.6699,
+      "last_token_ms": 83264.8116,
+      "first_visible_chunk_ms": 71899.6699,
+      "generation_ms": 83265.1284,
+      "tokens_per_second": 7.039067537538929,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 84203.9999999979
+    }
+  },
+  {
+    "id": "ru-179",
+    "syntactic_json": true,
+    "structural_schema": false,
+    "contract_valid": false,
+    "validation_error": "incomplete arguments",
+    "message": null,
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Сыр",
+          "quantity": "1.2",
+          "unit": "kg",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Сыр, произведено 1,2 кг вчера, добавь запись",
+        "Уточнение: дата сегодняшняя"
+      ]
+    },
+    "raw": {
+      "id": "ru-179",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"summary.read\",\"arguments\":{\"kind\":\"production\",\"title\":\"Сыр\",\"unit\":\"kg\",\"origin\":\"ADD\",\"species\":\"cheese\",\"start_date\":\"2026-11-28\",\"end_date\":\"2026-11-28\",\"date\":\"2026-11-28\",\"price_basis\":\"total\",\"price\":\"1.2\",\"currency\":\"RUB\",\"category\":\"expenses\",\"note\":\"null\"}},\"message\":\"Краткий ответ: Сыр 1,2 кг вчера, завтра погода какая?\"}",
+      "input_tokens": 1442,
+      "output_tokens": 132,
+      "ttft_ms": 73202.8504,
+      "last_token_ms": 92131.9384,
+      "first_visible_chunk_ms": 73202.8504,
+      "generation_ms": 92132.3152,
+      "tokens_per_second": 6.920565850821761,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 92655.99999998813
+    }
+  },
+  {
+    "id": "ru-180",
+    "syntactic_json": true,
+    "structural_schema": true,
+    "contract_valid": true,
+    "validation_error": null,
+    "message": "Предложение: добавить 1,2 кг сыра. Подтвердите кнопкой.",
+    "own_pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Сыр",
+          "quantity": "1.2",
+          "unit": "kg",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Сыр, произведено 1,2 кг вчера, добавь запись",
+        "Уточнение: дата сегодняшняя",
+        "А погода завтра какая?",
+        "Отмени карточку сыра"
+      ]
+    },
+    "raw": {
+      "id": "ru-180",
+      "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"production.create\",\"arguments\":{\"title\":\"Сыр\",\"quantity\":\"1.2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"animal_id\":null,\"note\":null}},\"message\":\"Предложение: добавить 1,2 кг сыра. Подтвердите кнопкой.\"}",
+      "input_tokens": 1454,
+      "output_tokens": 81,
+      "ttft_ms": 73567.637,
+      "last_token_ms": 84909.2064,
+      "first_visible_chunk_ms": 73567.637,
+      "generation_ms": 84909.5503,
+      "tokens_per_second": 7.05369752443608,
+      "error": null,
+      "model_load_ms": 376.5486,
+      "request_timeout_ms": 600000,
+      "adapter_roundtrip_ms": 85343.99999999732
+    }
+  }
+]

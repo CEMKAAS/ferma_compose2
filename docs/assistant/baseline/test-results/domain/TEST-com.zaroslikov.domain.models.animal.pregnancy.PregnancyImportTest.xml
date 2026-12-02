@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:34.174Z" hostname="IMPERATOR" time="0.004">
+  <properties/>
+  <testcase name="duplicateIdsKeepFirst" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest" time="0.001"/>
+  <testcase name="litterCountersClamped" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest" time="0.0"/>
+  <testcase name="twoActiveKeepNewest" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest" time="0.0"/>
+  <testcase name="animalInUnknownProjectDropped" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest" time="0.0"/>
+  <testcase name="finishedSpeciesAlignedToFemale" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest" time="0.001"/>
+  <testcase name="idPTForcedToFemaleProject" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest" time="0.0"/>
+  <testcase name="danglingAnimalDropped" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest" time="0.0"/>
+  <testcase name="validRowUnchanged" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest" time="0.0"/>
+  <testcase name="emptyBackup" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest" time="0.0"/>
+  <testcase name="activeWithOtherSpeciesBecomesInputError" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest" time="0.0"/>
+  <testcase name="activeOnNonFemaleBecomesInputError" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest" time="0.001"/>
+  <testcase name="danglingSireReset" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest" time="0.0"/>
+  <testcase name="finishedNotTouchedByActiveRule" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

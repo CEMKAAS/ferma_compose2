@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.domain.models.enums.AppIconTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:34.207Z" hostname="IMPERATOR" time="0.056">
+  <properties/>
+  <testcase name="неизвестное значение не распознаётся" classname="com.zaroslikov.domain.models.enums.AppIconTest" time="0.005"/>
+  <testcase name="значения сборки 3_0_0 переводятся по её таблице" classname="com.zaroslikov.domain.models.enums.AppIconTest" time="0.0"/>
+  <testcase name="иконка сериализуется своим кодом" classname="com.zaroslikov.domain.models.enums.AppIconTest" time="0.042"/>
+  <testcase name="спорное значение без подсказок не разбирается" classname="com.zaroslikov.domain.models.enums.AppIconTest" time="0.001"/>
+  <testcase name="значения сборки 3_1_0 переводятся по её таблице" classname="com.zaroslikov.domain.models.enums.AppIconTest" time="0.0"/>
+  <testcase name="бэкап со старым идентификатором ресурса читается" classname="com.zaroslikov.domain.models.enums.AppIconTest" time="0.005"/>
+  <testcase name="бесспорные значения разбираются всегда" classname="com.zaroslikov.domain.models.enums.AppIconTest" time="0.0"/>
+  <testcase name="коды иконок уникальны" classname="com.zaroslikov.domain.models.enums.AppIconTest" time="0.0"/>
+  <testcase name="код иконки читается обратно" classname="com.zaroslikov.domain.models.enums.AppIconTest" time="0.0"/>
+  <testcase name="значения сборки 3_1_1 переводятся по её таблице" classname="com.zaroslikov.domain.models.enums.AppIconTest" time="0.0"/>
+  <testcase name="пустая база не мешает переводу" classname="com.zaroslikov.domain.models.enums.AppIconTest" time="0.0"/>
+  <testcase name="отсутствие иконки переживает сериализацию" classname="com.zaroslikov.domain.models.enums.AppIconTest" time="0.0"/>
+  <testcase name="одно число в разных сборках означает разные иконки" classname="com.zaroslikov.domain.models.enums.AppIconTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

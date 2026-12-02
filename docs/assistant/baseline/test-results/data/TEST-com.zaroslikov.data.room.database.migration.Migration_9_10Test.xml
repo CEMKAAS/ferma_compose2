@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.data.room.database.migration.Migration_9_10Test" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:36.306Z" hostname="IMPERATOR" time="0.01">
+  <properties/>
+  <testcase name="таблица беременностей содержит три FK с нужными действиями" classname="com.zaroslikov.data.room.database.migration.Migration_9_10Test" time="0.001"/>
+  <testcase name="новые колонки animal_table без DEFAULT и NOT NULL — иначе схема не совпадёт с Room" classname="com.zaroslikov.data.room.database.migration.Migration_9_10Test" time="0.0"/>
+  <testcase name="FK-колонки родителей с ON DELETE SET NULL" classname="com.zaroslikov.data.room.database.migration.Migration_9_10Test" time="0.002"/>
+  <testcase name="миграция с 9 на 10" classname="com.zaroslikov.data.room.database.migration.Migration_9_10Test" time="0.001"/>
+  <testcase name="индексы только index_таблица_колонка, без частичных" classname="com.zaroslikov.data.room.database.migration.Migration_9_10Test" time="0.005"/>
+  <testcase name="миграция совпадает с эталоном построчно" classname="com.zaroslikov.data.room.database.migration.Migration_9_10Test" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

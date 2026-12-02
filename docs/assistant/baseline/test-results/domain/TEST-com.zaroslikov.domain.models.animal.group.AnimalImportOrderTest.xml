@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:34.130Z" hostname="IMPERATOR" time="0.011">
+  <properties/>
+  <testcase name="oldBackupUnchanged" classname="com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest" time="0.006"/>
+  <testcase name="herdInOtherProjectReset" classname="com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest" time="0.003"/>
+  <testcase name="duplicateIdsKeepFirst" classname="com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest" time="0.0"/>
+  <testcase name="validHerdKept" classname="com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest" time="0.0"/>
+  <testcase name="selfParentReset" classname="com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest" time="0.0"/>
+  <testcase name="validPedigreeKept" classname="com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest" time="0.0"/>
+  <testcase name="herdOfMissingProjectDropped" classname="com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest" time="0.001"/>
+  <testcase name="impersonalGroupInHerdKept" classname="com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest" time="0.0"/>
+  <testcase name="danglingParentsResetNamesKept" classname="com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest" time="0.0"/>
+  <testcase name="duplicateHerdsKeepFirst" classname="com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest" time="0.0"/>
+  <testcase name="danglingHerdReset" classname="com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

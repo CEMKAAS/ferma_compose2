@@ -1,0 +1,113 @@
+{
+  "reviewer": "agent /root/resume_verification; independent verifier, separate from performance aggregate author",
+  "reviewed_utc": "2026-12-02T00:05:10.196649+00:00",
+  "verdict": "PASS",
+  "claim": "The performance aggregate accurately describes the existing four primary Android series, two fixed warm30 probes and host JVM NLU timings, with reproducible calculations and bounded interpretation.",
+  "required_corrections": [],
+  "document_pins": {
+    "docs/assistant/stage3a/PERFORMANCE_REPORT.md": {
+      "sha256": "461079f228cae45161dd4d2ec5f84f9bc6c8faacf0e8a839eaf53a89c878356d",
+      "bytes": 30018
+    },
+    "docs/assistant/stage3a/performance-comparison.json": {
+      "sha256": "54bccfd182abbf60fdce22ade61c373d7d918c5c64efc90e93a392ca3512eb33",
+      "bytes": 43925
+    }
+  },
+  "checks": {
+    "strict_machine_json": "PASS: unique-key strict JSON parsed; six distinct model/series populations and all source numeric copies match.",
+    "source_registry": {
+      "status": "PASS",
+      "pins_checked": 70,
+      "sha_mismatches": 0,
+      "byte_count_mismatches": 0,
+      "active_teacher_or_root_additional_manifest_read": false,
+      "binding": "Complete source registry is preserved in the pinned performance-comparison.json; all pins rechecked immediately before saving."
+    },
+    "raw_recalculation": {
+      "status": "PASS",
+      "assertions": 3115,
+      "failures": 0,
+      "series": 6,
+      "scope": "Every included p50/p95/n for tokens, TTFT, full generation, TPS, first visible, ADB roundtrip and per-row adapter-minus-native recalculated by nearest-rank; all/completed populations, sums, missing counts, runtime errors, input reserve exceedances, load episodes and environment fields checked."
+    },
+    "markdown_and_population_checks": {
+      "status": "PASS",
+      "assertions": 181,
+      "failures": 0,
+      "tables_checked": 12,
+      "scope": "Every numeric token/timing/ratio/NLU table cell checked with its published rounding; load observations, warmup rows, warm ID separation and calibration1.7 recovered ru-031 missing roundtrip checked."
+    },
+    "native_tps_formula": "PASS: every available row equals (output_tokens-1)*1000/(last_token_ms-ttft_ms).",
+    "warm30": {
+      "status": "PASS",
+      "measured_per_model": 30,
+      "warmup_per_model": 1,
+      "full_prompt_sha256": "f4240b5d23f4b3a8a53b2c8a4aa7f1e0813623221006f73cfb33b48187bff06a",
+      "prompt_scope": "All31 persisted full prompts per model; before JNI ChatML wrapper. Same across models.",
+      "unique_output_per_model": 1,
+      "warmup_output_matches_measured": true,
+      "output_differs_between_models": true,
+      "ordered_unique_measured_ids_and_no_quality_id_overlap": true,
+      "warmup_excluded_from_all_totals_and_quantiles": true,
+      "series_execution_no_overlap": true,
+      "validation": "syntax/schema/contract/native completed30/30 each; not semantic quality evidence",
+      "manifest": "Both directory-local manifests GENERATION_COMPLETE; final JUnit OK (1 test), not30 JUnit tests; no aborted status."
+    },
+    "warm_ratios": {
+      "status": "PASS",
+      "generation_p50_1_7_over_0_6": 2.8323778746132158,
+      "ttft_p50_1_7_over_0_6": 2.970390150016378,
+      "tps_p50_1_7_over_0_6": 0.5130405201968667,
+      "interpretation": "Relative latency/rate changes, not quality percentage points, production speedup, causal size effect, money or energy."
+    },
+    "nlu": {
+      "status": "PASS",
+      "primary_rows": 180,
+      "individual_parse_repeats": 5400,
+      "repeats_per_case": 30,
+      "repeat_indices": "0..29 each, all5400 unique pairs",
+      "all_repeats_p50_ms": 0.1809,
+      "all_repeats_p95_ms": 0.6815,
+      "errors": 0,
+      "splits_and_supplements_match": true,
+      "interpretation": "Host JVM parser only; first calls may include JIT/lazy initialization; context/serialization/startup excluded; no Android/production E2E comparison."
+    },
+    "timing_implementation": {
+      "status": "PASS",
+      "evidence": [
+        "assistant/llm/src/androidTest/java/com/zaroslikov/assistant/llm/Stage3BenchmarkTest.kt:55",
+        "assistant/llm/src/main/cpp/bridge.cpp:98",
+        "docs/assistant/stage3a/android.py:90",
+        "docs/assistant/stage3a/nlu/Main.kt:89"
+      ],
+      "findings": "Open load is separate; per-request begin constructs sampler and clears KV, included in TTFT. TTFT is first returned non-EOG token piece after tokenize/prefill/first decode. First visible is instrumentation UTF-8 availability, not Compose. Generation includes reset/watchdog cleanup but excludes final UTF-8 serialization/validation. Host adapter transport/polling is not production E2E."
+    },
+    "conditions_and_sessions": {
+      "status": "PASS",
+      "same_apk_android_abi_api_page_settings_timeout": true,
+      "model_pins_match_stage2_metadata": true,
+      "calibration_1_7_two_load_episodes": "31 rows original process +29 rows resumed process; final second-session JUnit PASS; first log incomplete.",
+      "calibration_1_7_roundtrip": "Only ru-031 N/A; native timing retained, not zero imputed.",
+      "host_replay_load_window": "UTC2026-11-30 16:24:41-16:27:13 disclosed; primary timings not controlled equal comparison.",
+      "memtotal": "6072648KiB original calibration1.7,6072640KiB elsewhere; configured6144MB same, snapshots are not process peak RAM.",
+      "dates": "Environment UTC start dates2026-11-30 and2026-12-01 explicitly preserved; report snapshot2026-12-02 local."
+    },
+    "load_resources_and_stage_boundary": {
+      "status": "PASS",
+      "load": "One open observation per process; repeated row field not independent loads; file cache uncontrolled; cold30 N/A.",
+      "weights": "484220288/1282439552 bytes, ratio2.648463; disk artifacts, not peak PSS/RSS/native heap.",
+      "qualification": "Physical phone, SoC, thermal, memory, energy, idle/cold policies and12s phone gate unqualified; emulator results cannot pass phone gate.",
+      "performance_subsection": "completed",
+      "overall_stage3a": "pending teacher-forced, final REPORT and separate review",
+      "stage3b": "not_authorized",
+      "existing_errata": "resources.reason semantic host wording correctly disclosed as legacy explanation, not timing platform evidence."
+    }
+  },
+  "coverage_limits": [
+    "Read-only review of existing completed primary and warm directories. No new inference, official scorer run, retuning, prompt/schema/source/corpus changes.",
+    "No active teacher-forced directory or additional-v4 root RUNNING manifest was opened. Only completed warm-0.6b and warm-1.7b data were read.",
+    "PASS verifies this performance report, not physical-phone performance, resource qualification, production E2E, Router/business behavior or completion of all stage3A.",
+    "Author independent_verification pending is the authored snapshot; this separately pinned review supplies the verdict without editing either authored document."
+  ]
+}

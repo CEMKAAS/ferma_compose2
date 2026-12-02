@@ -1,0 +1,15 @@
+{
+  "id": "warmup-1.7b",
+  "raw_output": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"production.create\",\"arguments\":{\"title\":\"Яйца\",\"quantity\":\"17\",\"unit\":\"pcs\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"animal_id\":null,\"note\":null}},\"message\":\"Предложение: сбор 17 штук яиц. Подтвердите кнопкой.\"}",
+  "input_tokens": 1298,
+  "output_tokens": 80,
+  "ttft_ms": 191314.1792,
+  "last_token_ms": 211109.7584,
+  "first_visible_chunk_ms": 191314.1792,
+  "generation_ms": 211110.2031,
+  "tokens_per_second": 3.9907900244717265,
+  "error": null,
+  "model_load_ms": 424.4311,
+  "request_timeout_ms": 600000,
+  "adapter_roundtrip_ms": 212000.0
+}

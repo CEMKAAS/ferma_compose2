@@ -1,0 +1,31 @@
+{
+  "checks": [
+    {
+      "size": "0.6",
+      "status": "PASS",
+      "actual": {
+        "size": "0.6",
+        "path": ".llama-stage2/models/qwen3-0.6b-q4_k_m.gguf",
+        "bytes": 484220288,
+        "sha256": "373db06783953f0981572d008f183eb2167b93304f5adbf7c4ce6ed6a91ee437"
+      },
+      "host_exit": 0,
+      "host_log_sha256": "f0431940950f83c249b493d83e21ef6ce4abafbcc56c3aec3a97418a782786a9",
+      "source_manifest_expected_match": true
+    },
+    {
+      "size": "1.7",
+      "status": "PASS",
+      "actual": {
+        "size": "1.7",
+        "path": ".llama-stage2/models/qwen3-1.7b-q4_k_m.gguf",
+        "bytes": 1282439552,
+        "sha256": "b7a7dfc98e59b4ceb2abaa822c683ec9c2471ff4c54db7536eaa5008c38432af"
+      },
+      "host_exit": 0,
+      "host_log_sha256": "ac54c8e60175a2b91562b7780ceeac7977c7c370325afac9f59b6e8f82f59917",
+      "source_manifest_expected_match": true
+    }
+  ],
+  "status": "PASS"
+}

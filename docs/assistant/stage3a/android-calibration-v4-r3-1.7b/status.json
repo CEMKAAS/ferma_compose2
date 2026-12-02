@@ -1,0 +1,5 @@
+{
+  "status": "excluded_infrastructure_startup_poll_bug",
+  "reason": "exec-out returned0 with remote cat ENOENT; early writer absence misclassified as native JSON. Fixed inr4; all records preserved, excluded from model quality.",
+  "count": 60
+}

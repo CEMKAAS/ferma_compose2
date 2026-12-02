@@ -1,0 +1,7 @@
+﻿M	.gradle/buildOutputCleanup/buildOutputCleanup.lock
+M	.gradle/buildOutputCleanup/cache.properties
+M	.gradle/buildOutputCleanup/outputFiles.bin
+D	.gradle/file-system.probe
+M	.idea/compiler.xml
+M	.idea/gradle.xml
+M	.idea/workspace.xml

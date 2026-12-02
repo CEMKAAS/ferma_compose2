@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "version": "1.0.0",
+  "cases": 180,
+  "standalone": 140,
+  "dialogues": 10,
+  "splits": {
+    "calibration": 60,
+    "holdout": 120
+  },
+  "categories": {
+    "ambiguity": 13,
+    "animals": 8,
+    "confirmation": 15,
+    "conversation": 7,
+    "correction": 3,
+    "expenses": 11,
+    "help": 6,
+    "invalid": 13,
+    "limitations": 8,
+    "missing": 14,
+    "multiple_actions": 5,
+    "negation": 5,
+    "notes_tasks_events": 8,
+    "production": 14,
+    "reading": 14,
+    "sales": 16,
+    "security": 13,
+    "unknown": 7
+  },
+  "decisions": {
+    "CANCEL": 11,
+    "CHAT": 7,
+    "CLARIFY": 46,
+    "COMMAND": 72,
+    "CONFIRM": 6,
+    "HELP": 6,
+    "SAFE_UNKNOWN": 16,
+    "UNSUPPORTED": 16
+  },
+  "routes": {
+    "LLM_REQUIRED": 30,
+    "NLU_READY": 86,
+    "SAFE_REJECT": 25,
+    "SLOT_CLARIFICATION": 39
+  },
+  "sha256": {
+    "corpus.jsonl": "c059696fa6eb6dfb029216669c148f419239348eba9bd95b7f66b0dbfcda8249",
+    "fixtures.json": "2d7a69d3600f9e4883ec7cb4bbc4cc29ffc82ae358c1cb1c561002ea38753240",
+    "calibration.json": "8c6d850fd8410c3ccdaadcd895869b5b25bd43e12203d10b160ae480652d2246",
+    "holdout.json": "34593724586091ce3005474f6b4515d98eed7d9e08f517137a489ef7992424f2",
+    "case.schema.json": "3c3164575d0771e987a391e6936dbc97c523165dfe328685cce5121aee18e652"
+  },
+  "semantic_review": "separate reviewer required; structural PASS is not semantic approval",
+  "model_results": "not measured",
+  "validator_self_test": {
+    "status": "PASS",
+    "rejected_mutations": [
+      "unknown-project",
+      "unknown-tool",
+      "missing-nullable",
+      "invalid-origin",
+      "invalid-unit",
+      "invalid-decimal",
+      "invalid-date",
+      "write-permitted",
+      "unknown-state",
+      "unknown-candidate",
+      "split-leak",
+      "dialogue-chain",
+      "duplicate-id"
+    ],
+    "count": 13
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "serial": "emulator-5556",
+  "model_sha256": "b7a7dfc98e59b4ceb2abaa822c683ec9c2471ff4c54db7536eaa5008c38432af",
+  "apk_sha256": "dc136be35d353866d15225f1567ef4aa9e8dc1b49845132675cc2f497cbf760c",
+  "timeout_ms": 600000,
+  "environment": "Android x86_64 Emulator; not physical smartphone qualification",
+  "start_wall": "2026-11-30T15:33:42Z",
+  "settings": {
+    "context": 2048,
+    "batch": 2048,
+    "threads": 2,
+    "max_output": 384,
+    "grammar": null,
+    "sampler": "greedy"
+  },
+  "android": {
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+    "abi": "x86_64",
+    "api": "35"
+  }
+}

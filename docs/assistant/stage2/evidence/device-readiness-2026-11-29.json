@@ -1,0 +1,42 @@
+﻿{
+    "capturedUtc":  "2026-11-28T21:50:16.9387394Z",
+    "devices":  "List of devices attached\r\n84JNW19225044044       device product:JAT-L21RU model:JAT_LX1 device:HWJAT-M transport_id:2\r\n\r\n",
+    "serial":  "84JNW19225044044",
+    "ro.product.model":  "JAT-LX1",
+    "ro.product.cpu.abilist":  "armeabi-v7a,armeabi",
+    "ro.product.cpu.abilist32":  "armeabi-v7a,armeabi",
+    "ro.product.cpu.abilist64":  "",
+    "ro.build.version.release":  "9",
+    "ro.build.version.sdk":  "28",
+    "ro.build.fingerprint":  "HONOR/JAT-L21RU/HWJAT-M:9/HONORJAT-LX1/9.1.0.351C10:user/release-keys",
+    "ro.kernel.qemu":  "",
+    "uname":  "Linux localhost 4.9.117+ #1 SMP PREEMPT Tue Aug 30 03:38:32 CST 2022 armv8l",
+    "meminfo":  "MemTotal:        1837476 kB\r\nMemFree:          149256 kB\r\nMemAvailable:     680816 kB\r\nBuffers:            2420 kB\r\nCached:           621244 kB\r\nSwapCached:        20088 kB\r\nActive:           367204 kB\r\nInactive:         442856 kB\r\nActive(anon):     123596 kB\r\nInactive(anon):   156600 kB\r\nActive(file):     243608 kB\r\nInactive(file):   286256 kB\r\nUnevictable:       93040 kB\r\nMlocked:           93040 kB\r\nSwapTotal:       1048572 kB\r\nSwapFree:         467700 kB\r\nDirty:                44 kB\r\nWriteback:             0 kB\r\nAnonPages:        275912 kB\r\nMapped:           276668 kB\r\nShmem:              1264 kB\r\nSlab:             190556 kB\r\nSReclaimable:      53308 kB\r\nSUnreclaim:       137248 kB\r\nKernelStack:       38384 kB\r\nPageTables:        43352 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:     1967308 kB\r\nCommitted_AS:   30104228 kB\r\nVmallocTotal:   263061440 kB\r\nVmallocUsed:           0 kB\r\nVmallocChunk:          0 kB\r\nCmaTotal:              0 kB\r\nCmaFree:               0 kB\r\nIonTotalCache:      5424 kB\r\nIonTotalUsed:     224968 kB\r\nIsolate1Free:      12892 kB\r\nIsolate2Free:          0 kB\r\nPActive(anon):         0 kB\r\nPInactive(anon):       0 kB\r\nPActive(file):        24 kB\r\nPInactive(file):       0 kB\r\n",
+    "storage":  "Filesystem            1K-blocks     Used Available Use% Mounted on\r\n/dev/block/mmcblk0p47  24985600 22657300   2328300  91% /data\r\n/data/media            24965120 22657300   2307820  91% /storage/emulated\r\n",
+    "pageSizeAttempt":  "adb.exe : /system/bin/sh: getconf: not found\r\nстрока:9 знак:41\r\n+ ... eAttempt\u0027]=(\u0026 $adbStage2 -s $serialStage2 shell getconf PAGE_SIZE 2\u003e\u0026 ...\r\n+                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\r\n    + CategoryInfo          : NotSpecified: (/system/bin/sh: getconf: not found:String) [], RemoteException\r\n    + FullyQualifiedErrorId : NativeCommandError\r\n \r\n",
+    "thermalAttempt":  "",
+    "models":  [
+                   {
+                       "repo":  "Qwen/Qwen3-0.6B",
+                       "path":  ".llama-stage2/models/qwen3-0.6b-q4_k_m.gguf",
+                       "bytes":  484220288,
+                       "sha256":  "373db06783953f0981572d008f183eb2167b93304f5adbf7c4ce6ed6a91ee437",
+                       "sizeMatches":  true,
+                       "sha256Matches":  true
+                   },
+                   {
+                       "repo":  "Qwen/Qwen3-1.7B",
+                       "path":  ".llama-stage2/models/qwen3-1.7b-q4_k_m.gguf",
+                       "bytes":  1282439552,
+                       "sha256":  "b7a7dfc98e59b4ceb2abaa822c683ec9c2471ff4c54db7536eaa5008c38432af",
+                       "sizeMatches":  true,
+                       "sha256Matches":  true
+                   }
+               ],
+    "testApk":  {
+                    "path":  "assistant/llm/build/outputs/apk/androidTest/debug/llm-debug-androidTest.apk",
+                    "sha256":  "19f65ce31e5182e361c18b396dbebd479ba5c1e7f0615d8b0af865f1d34dbc5d",
+                    "bytes":  47744947
+                },
+    "decision":  "BLOCKED_NO_SUPPORTED_ABI; no installation, model transfer, instrumentation or inference attempted"
+}

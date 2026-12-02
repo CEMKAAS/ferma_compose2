@@ -1,0 +1,12 @@
+{
+  "utc": "2026-11-29T19:15:16.499255+00:00",
+  "files": {
+    "assistant/llm/build.gradle.kts": "239314b4f922287a36f6093510a9596e986421f61d271e679064de5839926332",
+    "assistant/llm/src/androidTest/java/com/zaroslikov/assistant/llm/NativeSmokeTest.kt": "3300fbd5042408ac419db9e25f7207329f31f51fd1ffcd2bceafcbf293a0036f",
+    "assistant/llm/src/main/cpp/bridge.cpp": "d69746d4201842fc5a411a5f356064046b37f815a70b94d7cf2377218fa928a6",
+    "assistant/llm/src/main/java/com/zaroslikov/assistant/llm/LlmEngine.kt": "e8718814421ffc5b8dfd77d850126628e0b400b35a9ae17e25bf070a889bd35c",
+    "docs/assistant/stage2/run_emulator_smoke.py": "688d324a5561aa6fe25d80300ebabb38975eec95956b04f99ea2f48cc34c3d2e",
+    "docs/assistant/stage2/summarize_emulator_smoke.py": "ce4a655eabbc9b1c40100fecd6586135366e98e41b766bbeaf27ca21e2f6e7e4"
+  },
+  "note": "Only comment translations followed the tested build; executable code unchanged."
+}

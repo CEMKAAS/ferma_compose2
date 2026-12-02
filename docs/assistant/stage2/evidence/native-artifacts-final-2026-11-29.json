@@ -1,0 +1,1930 @@
+{
+  "page_size": 16384,
+  "source": "https://developer.android.com/guide/practices/page-sizes",
+  "runtime_verified": false,
+  "artifacts": [
+    {
+      "path": "assistant\\llm\\build\\outputs\\aar\\llm-debug.aar",
+      "libraries": [
+        {
+          "name": "jni/arm64-v8a/libferma_llm.so",
+          "bytes": 115048,
+          "sha256": "188e24b29a381a26cf654d36102e09db5b3f4d6f665b307f1692319221f1bd70",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 110800,
+              "memsz": 110800,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 110800,
+              "vaddr": 127184,
+              "filesz": 1824,
+              "memsz": 3888,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 112624,
+              "vaddr": 145392,
+              "filesz": 56,
+              "memsz": 2312,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 110800,
+              "vaddr": 127184,
+              "filesz": 1824,
+              "memsz": 3888,
+              "flags": 4,
+              "align": 1,
+              "end": 131072,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": true
+        },
+        {
+          "name": "jni/arm64-v8a/libggml-base.so",
+          "bytes": 1792312,
+          "sha256": "ac114127b278e9c78d7eef48c084ed78f7913dfe2d3ab04551b0647546e837d0",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1762368,
+              "memsz": 1762368,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1762368,
+              "vaddr": 1778752,
+              "filesz": 25120,
+              "memsz": 39872,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1787488,
+              "vaddr": 1820256,
+              "filesz": 2456,
+              "memsz": 7120,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 1762368,
+              "vaddr": 1778752,
+              "filesz": 25120,
+              "memsz": 39872,
+              "flags": 4,
+              "align": 1,
+              "end": 1818624,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": true
+        },
+        {
+          "name": "jni/arm64-v8a/libggml-cpu.so",
+          "bytes": 1847984,
+          "sha256": "4e4d70778f3430e1feaa35c55ec7ab2ef59aea1f5568b2b58ed06b4db277bd7d",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1836048,
+              "memsz": 1836048,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1836048,
+              "vaddr": 1852432,
+              "filesz": 9304,
+              "memsz": 15344,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1845352,
+              "vaddr": 1878120,
+              "filesz": 264,
+              "memsz": 546880,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 1836048,
+              "vaddr": 1852432,
+              "filesz": 9304,
+              "memsz": 15344,
+              "flags": 4,
+              "align": 1,
+              "end": 1867776,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": true
+        },
+        {
+          "name": "jni/arm64-v8a/libggml.so",
+          "bytes": 204520,
+          "sha256": "e337b04c633e3b6db30c0afee2578fa85839884206c711c6054b3de0629f7cc3",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 199904,
+              "memsz": 199904,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 199904,
+              "vaddr": 216288,
+              "filesz": 2208,
+              "memsz": 13088,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 202112,
+              "vaddr": 234880,
+              "filesz": 40,
+              "memsz": 2224,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 199904,
+              "vaddr": 216288,
+              "filesz": 2208,
+              "memsz": 13088,
+              "flags": 4,
+              "align": 1,
+              "end": 229376,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": true
+        },
+        {
+          "name": "jni/arm64-v8a/libllama.so",
+          "bytes": 12429560,
+          "sha256": "20daf8b3eb6bd7638696d02c4bfdfd9153ca6aa0793018cb58215508b5489955",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 12242576,
+              "memsz": 12242576,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 12242576,
+              "vaddr": 12258960,
+              "filesz": 182256,
+              "memsz": 192880,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 12424832,
+              "vaddr": 12457600,
+              "filesz": 2360,
+              "memsz": 13824,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 12242576,
+              "vaddr": 12258960,
+              "filesz": 182256,
+              "memsz": 192880,
+              "flags": 4,
+              "align": 1,
+              "end": 12451840,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": true
+        },
+        {
+          "name": "jni/x86_64/libferma_llm.so",
+          "bytes": 110280,
+          "sha256": "91db76bcf2bfa821254c26afed946df50c27efefcb45a9ec5eb6e1dc47f9e61e",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 106096,
+              "memsz": 106096,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 106096,
+              "vaddr": 122480,
+              "filesz": 1760,
+              "memsz": 8592,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 107856,
+              "vaddr": 140624,
+              "filesz": 56,
+              "memsz": 2304,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 106096,
+              "vaddr": 122480,
+              "filesz": 1760,
+              "memsz": 8592,
+              "flags": 4,
+              "align": 1,
+              "end": 131072,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": true
+        },
+        {
+          "name": "jni/x86_64/libggml-base.so",
+          "bytes": 1766056,
+          "sha256": "debd25068a043ee52d68e80155e3a63a99afe7e6a8b39f1a092ac402b335cacb",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1736176,
+              "memsz": 1736176,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1736176,
+              "vaddr": 1752560,
+              "filesz": 25016,
+              "memsz": 33296,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1761200,
+              "vaddr": 1793968,
+              "filesz": 2488,
+              "memsz": 7152,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 1736176,
+              "vaddr": 1752560,
+              "filesz": 25016,
+              "memsz": 33296,
+              "flags": 4,
+              "align": 1,
+              "end": 1785856,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": true
+        },
+        {
+          "name": "jni/x86_64/libggml-cpu.so",
+          "bytes": 1783456,
+          "sha256": "02afed736dd679be001dfcf456e6e34933fdb4c7a6cf4911623cee4ecb902bfe",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1771632,
+              "memsz": 1771632,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1771632,
+              "vaddr": 1788016,
+              "filesz": 9256,
+              "memsz": 14224,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1780896,
+              "vaddr": 1813664,
+              "filesz": 272,
+              "memsz": 546896,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 1771632,
+              "vaddr": 1788016,
+              "filesz": 9256,
+              "memsz": 14224,
+              "flags": 4,
+              "align": 1,
+              "end": 1802240,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": true
+        },
+        {
+          "name": "jni/x86_64/libggml.so",
+          "bytes": 197176,
+          "sha256": "8aa875c76f740edec043f84b67c33057f2c7eb21f5262fd120e8de64248330d0",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 192736,
+              "memsz": 192736,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 192736,
+              "vaddr": 209120,
+              "filesz": 2112,
+              "memsz": 3872,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 194848,
+              "vaddr": 227616,
+              "filesz": 40,
+              "memsz": 2224,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 192736,
+              "vaddr": 209120,
+              "filesz": 2112,
+              "memsz": 3872,
+              "flags": 4,
+              "align": 1,
+              "end": 212992,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": true
+        },
+        {
+          "name": "jni/x86_64/libllama.so",
+          "bytes": 12676808,
+          "sha256": "d5cb20b0e39e0c70786e736ef2bff309b9ccad897eaa18f744bf4ca2b61e39c6",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 12489856,
+              "memsz": 12489856,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 12489856,
+              "vaddr": 12506240,
+              "filesz": 182216,
+              "memsz": 191360,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 12672080,
+              "vaddr": 12704848,
+              "filesz": 2360,
+              "memsz": 13856,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 12489856,
+              "vaddr": 12506240,
+              "filesz": 182216,
+              "memsz": 191360,
+              "flags": 4,
+              "align": 1,
+              "end": 12697600,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": true
+        }
+      ],
+      "zipalign": {
+        "status": "NOT_APPLICABLE"
+      },
+      "sha256": "44fe2ddba4961328761d16b58697b14778ad18acc99e96c25bf40ea158f7b7d2",
+      "status": "PASS"
+    },
+    {
+      "path": "assistant\\llm\\build\\outputs\\apk\\androidTest\\debug\\llm-debug-androidTest.apk",
+      "libraries": [
+        {
+          "name": "lib/arm64-v8a/libferma_llm.so",
+          "bytes": 115048,
+          "sha256": "188e24b29a381a26cf654d36102e09db5b3f4d6f665b307f1692319221f1bd70",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 110800,
+              "memsz": 110800,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 110800,
+              "vaddr": 127184,
+              "filesz": 1824,
+              "memsz": 3888,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 112624,
+              "vaddr": 145392,
+              "filesz": 56,
+              "memsz": 2312,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 110800,
+              "vaddr": 127184,
+              "filesz": 1824,
+              "memsz": 3888,
+              "flags": 4,
+              "align": 1,
+              "end": 131072,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 2097152,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/arm64-v8a/libggml-base.so",
+          "bytes": 1792312,
+          "sha256": "ac114127b278e9c78d7eef48c084ed78f7913dfe2d3ab04551b0647546e837d0",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1762368,
+              "memsz": 1762368,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1762368,
+              "vaddr": 1778752,
+              "filesz": 25120,
+              "memsz": 39872,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1787488,
+              "vaddr": 1820256,
+              "filesz": 2456,
+              "memsz": 7120,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 1762368,
+              "vaddr": 1778752,
+              "filesz": 25120,
+              "memsz": 39872,
+              "flags": 4,
+              "align": 1,
+              "end": 1818624,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 2228224,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/arm64-v8a/libggml-cpu.so",
+          "bytes": 1847984,
+          "sha256": "4e4d70778f3430e1feaa35c55ec7ab2ef59aea1f5568b2b58ed06b4db277bd7d",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1836048,
+              "memsz": 1836048,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1836048,
+              "vaddr": 1852432,
+              "filesz": 9304,
+              "memsz": 15344,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1845352,
+              "vaddr": 1878120,
+              "filesz": 264,
+              "memsz": 546880,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 1836048,
+              "vaddr": 1852432,
+              "filesz": 9304,
+              "memsz": 15344,
+              "flags": 4,
+              "align": 1,
+              "end": 1867776,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 4030464,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/arm64-v8a/libggml.so",
+          "bytes": 204520,
+          "sha256": "e337b04c633e3b6db30c0afee2578fa85839884206c711c6054b3de0629f7cc3",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 199904,
+              "memsz": 199904,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 199904,
+              "vaddr": 216288,
+              "filesz": 2208,
+              "memsz": 13088,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 202112,
+              "vaddr": 234880,
+              "filesz": 40,
+              "memsz": 2224,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 199904,
+              "vaddr": 216288,
+              "filesz": 2208,
+              "memsz": 13088,
+              "flags": 4,
+              "align": 1,
+              "end": 229376,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 5881856,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/arm64-v8a/libllama.so",
+          "bytes": 12429560,
+          "sha256": "20daf8b3eb6bd7638696d02c4bfdfd9153ca6aa0793018cb58215508b5489955",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 12242576,
+              "memsz": 12242576,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 12242576,
+              "vaddr": 12258960,
+              "filesz": 182256,
+              "memsz": 192880,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 12424832,
+              "vaddr": 12457600,
+              "filesz": 2360,
+              "memsz": 13824,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 12242576,
+              "vaddr": 12258960,
+              "filesz": 182256,
+              "memsz": 192880,
+              "flags": 4,
+              "align": 1,
+              "end": 12451840,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 6094848,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86_64/libferma_llm.so",
+          "bytes": 110280,
+          "sha256": "91db76bcf2bfa821254c26afed946df50c27efefcb45a9ec5eb6e1dc47f9e61e",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 106096,
+              "memsz": 106096,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 106096,
+              "vaddr": 122480,
+              "filesz": 1760,
+              "memsz": 8592,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 107856,
+              "vaddr": 140624,
+              "filesz": 56,
+              "memsz": 2304,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 106096,
+              "vaddr": 122480,
+              "filesz": 1760,
+              "memsz": 8592,
+              "flags": 4,
+              "align": 1,
+              "end": 131072,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 18530304,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86_64/libggml-base.so",
+          "bytes": 1766056,
+          "sha256": "debd25068a043ee52d68e80155e3a63a99afe7e6a8b39f1a092ac402b335cacb",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1736176,
+              "memsz": 1736176,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1736176,
+              "vaddr": 1752560,
+              "filesz": 25016,
+              "memsz": 33296,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1761200,
+              "vaddr": 1793968,
+              "filesz": 2488,
+              "memsz": 7152,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 1736176,
+              "vaddr": 1752560,
+              "filesz": 25016,
+              "memsz": 33296,
+              "flags": 4,
+              "align": 1,
+              "end": 1785856,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 18644992,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86_64/libggml-cpu.so",
+          "bytes": 1783456,
+          "sha256": "02afed736dd679be001dfcf456e6e34933fdb4c7a6cf4911623cee4ecb902bfe",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1771632,
+              "memsz": 1771632,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1771632,
+              "vaddr": 1788016,
+              "filesz": 9256,
+              "memsz": 14224,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1780896,
+              "vaddr": 1813664,
+              "filesz": 272,
+              "memsz": 546896,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 1771632,
+              "vaddr": 1788016,
+              "filesz": 9256,
+              "memsz": 14224,
+              "flags": 4,
+              "align": 1,
+              "end": 1802240,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 20414464,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86_64/libggml.so",
+          "bytes": 197176,
+          "sha256": "8aa875c76f740edec043f84b67c33057f2c7eb21f5262fd120e8de64248330d0",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 192736,
+              "memsz": 192736,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 192736,
+              "vaddr": 209120,
+              "filesz": 2112,
+              "memsz": 3872,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 194848,
+              "vaddr": 227616,
+              "filesz": 40,
+              "memsz": 2224,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 192736,
+              "vaddr": 209120,
+              "filesz": 2112,
+              "memsz": 3872,
+              "flags": 4,
+              "align": 1,
+              "end": 212992,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 22200320,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86_64/libllama.so",
+          "bytes": 12676808,
+          "sha256": "d5cb20b0e39e0c70786e736ef2bff309b9ccad897eaa18f744bf4ca2b61e39c6",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 12489856,
+              "memsz": 12489856,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 12489856,
+              "vaddr": 12506240,
+              "filesz": 182216,
+              "memsz": 191360,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 12672080,
+              "vaddr": 12704848,
+              "filesz": 2360,
+              "memsz": 13856,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 12489856,
+              "vaddr": 12506240,
+              "filesz": 182216,
+              "memsz": 191360,
+              "flags": 4,
+              "align": 1,
+              "end": 12697600,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 35061760,
+          "zip_aligned_16k": true
+        }
+      ],
+      "zipalign": {
+        "status": "PASS",
+        "command": [
+          "D:\\Programms\\Android\\Sdk\\build-tools\\35.0.1\\zipalign.exe",
+          "-v",
+          "-c",
+          "-P",
+          "16",
+          "4",
+          "assistant\\llm\\build\\outputs\\apk\\androidTest\\debug\\llm-debug-androidTest.apk"
+        ],
+        "exit_code": 0,
+        "stdout": "Verifying alignment of assistant\\llm\\build\\outputs\\apk\\androidTest\\debug\\llm-debug-androidTest.apk (4)...\n      41 classes.dex (OK - compressed)\n 2004812 classes3.dex (OK - compressed)\n 2011210 classes5.dex (OK - compressed)\n35024633 AndroidManifest.xml (OK - compressed)\n35025816 resources.arsc (OK)\n35026935 DebugProbesKt.bin (OK - compressed)\n35027756 LICENSE-junit.txt (OK - compressed)\n35032012 META-INF/androidx.tracing_tracing.version (OK)\n35032088 META-INF/kotlinx_coroutines_core.version (OK)\n35032148 junit/runner/logo.gif (OK)\n35033168 junit/runner/smalllogo.gif (OK)\n35034125 kotlin/annotation/annotation.kotlin_builtins (OK - compressed)\n35034743 kotlin/collections/collections.kotlin_builtins (OK - compressed)\n35036712 kotlin/concurrent/atomics/atomics.kotlin_builtins (OK - compressed)\n35037897 kotlin/coroutines/coroutines.kotlin_builtins (OK - compressed)\n35038085 kotlin/internal/internal.kotlin_builtins (OK - compressed)\n35038503 kotlin/kotlin.kotlin_builtins (OK - compressed)\n35044072 kotlin/ranges/ranges.kotlin_builtins (OK - compressed)\n35045520 kotlin/reflect/reflect.kotlin_builtins (OK - compressed)\n 2062991 classes4.dex (OK - compressed)\n 2097152 lib/arm64-v8a/libferma_llm.so (OK)\n 2228224 lib/arm64-v8a/libggml-base.so (OK)\n 4030464 lib/arm64-v8a/libggml-cpu.so (OK)\n 5881856 lib/arm64-v8a/libggml.so (OK)\n 6094848 lib/arm64-v8a/libllama.so (OK)\n18530304 lib/x86_64/libferma_llm.so (OK)\n18644992 lib/x86_64/libggml-base.so (OK)\n20414464 lib/x86_64/libggml-cpu.so (OK)\n22200320 lib/x86_64/libggml.so (OK)\n35061760 lib/x86_64/libllama.so (OK)\n 2042091 classes2.dex (OK - compressed)\nVerification succesful\n",
+        "stderr": ""
+      },
+      "sha256": "19f65ce31e5182e361c18b396dbebd479ba5c1e7f0615d8b0af865f1d34dbc5d",
+      "status": "PASS"
+    },
+    {
+      "path": "app\\build\\outputs\\apk\\debug\\app-debug.apk",
+      "libraries": [
+        {
+          "name": "lib/arm64-v8a/libandroidx.graphics.path.so",
+          "bytes": 10096,
+          "sha256": "41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 7232,
+              "memsz": 7232,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 7232,
+              "vaddr": 23616,
+              "filesz": 912,
+              "memsz": 912,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 8144,
+              "vaddr": 40912,
+              "filesz": 0,
+              "memsz": 16,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 7232,
+              "vaddr": 23616,
+              "filesz": 912,
+              "memsz": 960,
+              "flags": 4,
+              "align": 1,
+              "end": 24576,
+              "end_aligned_16k": false
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 35864576,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/arm64-v8a/libbarhopper_v3.so",
+          "bytes": 4946720,
+          "sha256": "ec09597e9eb3aee0eb55ae3366da0d4ba416f5aa35a1af0b3811f50ff46743a1",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 4859168,
+              "memsz": 4859168,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 4866048,
+              "vaddr": 4866048,
+              "filesz": 45432,
+              "memsz": 49152,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 4911488,
+              "vaddr": 4927872,
+              "filesz": 33000,
+              "memsz": 294192,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 4866048,
+              "vaddr": 4866048,
+              "filesz": 45432,
+              "memsz": 49152,
+              "flags": 4,
+              "align": 1,
+              "end": 4915200,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 35880960,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/arm64-v8a/libimage_processing_util_jni.so",
+          "bytes": 32528,
+          "sha256": "0292b063fafccf734472cbb59588e756c2dbca907c72021ba6fbf126385508a2",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 29472,
+              "memsz": 29472,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 29472,
+              "vaddr": 45856,
+              "filesz": 992,
+              "memsz": 3296,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 30464,
+              "vaddr": 63232,
+              "filesz": 0,
+              "memsz": 4,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 29472,
+              "vaddr": 45856,
+              "filesz": 992,
+              "memsz": 3296,
+              "flags": 4,
+              "align": 1,
+              "end": 49152,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 40828928,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/arm64-v8a/libsurface_util_jni.so",
+          "bytes": 4896,
+          "sha256": "a5c9d1928ea92ec7a94dff8cf666e7739cd734198b9f0ae1d4e28ea3c86516ba",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 2480,
+              "memsz": 2480,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 2480,
+              "vaddr": 18864,
+              "filesz": 568,
+              "memsz": 1616,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 2480,
+              "vaddr": 18864,
+              "filesz": 568,
+              "memsz": 1616,
+              "flags": 4,
+              "align": 1,
+              "end": 20480,
+              "end_aligned_16k": false
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 40861696,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/armeabi-v7a/libandroidx.graphics.path.so",
+          "bytes": 7252,
+          "sha256": "41399eba6fc2a60f6f14642375c1824f3cf25eb8fec7397d753730a3ceda3e2b",
+          "elf_bits": 32,
+          "machine": 40,
+          "applicable_64bit_android": false,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 5312,
+              "memsz": 5312,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 5312,
+              "vaddr": 21696,
+              "filesz": 460,
+              "memsz": 460,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 5772,
+              "vaddr": 38540,
+              "filesz": 0,
+              "memsz": 8,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 5312,
+              "vaddr": 21696,
+              "filesz": 460,
+              "memsz": 2880,
+              "flags": 4,
+              "align": 1,
+              "end": 24576,
+              "end_aligned_16k": false
+            }
+          ],
+          "errors": [],
+          "status": "NON_TARGET_ABI",
+          "zip_compressed": false,
+          "zip_data_offset": 40878080,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/armeabi-v7a/libbarhopper_v3.so",
+          "bytes": 3244440,
+          "sha256": "b3c162c69e4906b816227ae116bfd8b9ff19cfdd58a3de0c9a9b110e030063e9",
+          "elf_bits": 32,
+          "machine": 40,
+          "applicable_64bit_android": false,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 3192464,
+              "memsz": 3192464,
+              "flags": 5,
+              "align": 4096
+            },
+            {
+              "type": "LOAD",
+              "offset": 3194880,
+              "vaddr": 3194880,
+              "filesz": 25000,
+              "memsz": 28672,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "LOAD",
+              "offset": 3219880,
+              "vaddr": 3223976,
+              "filesz": 23000,
+              "memsz": 163077,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 3194880,
+              "vaddr": 3194880,
+              "filesz": 25000,
+              "memsz": 28672,
+              "flags": 4,
+              "align": 1,
+              "end": 3223552,
+              "end_aligned_16k": false
+            }
+          ],
+          "errors": [
+            "LOAD alignment 4096 below 16384 or non-power-of-two",
+            "LOAD alignment 4096 below 16384 or non-power-of-two",
+            "LOAD alignment 4096 below 16384 or non-power-of-two",
+            "LOAD offset/vaddr are not congruent modulo 16384",
+            "Unaligned GNU_RELRO end shares page with later writable LOAD data"
+          ],
+          "status": "NON_TARGET_ABI",
+          "zip_compressed": false,
+          "zip_data_offset": 40894464,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/armeabi-v7a/libimage_processing_util_jni.so",
+          "bytes": 24448,
+          "sha256": "05973c0cf8e8dd281c8ec505c41814b78b740461056925bb41120594d7c35dcd",
+          "elf_bits": 32,
+          "machine": 40,
+          "applicable_64bit_android": false,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 22368,
+              "memsz": 22368,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 22368,
+              "vaddr": 38752,
+              "filesz": 508,
+              "memsz": 2208,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 22876,
+              "vaddr": 55644,
+              "filesz": 0,
+              "memsz": 4,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 22368,
+              "vaddr": 38752,
+              "filesz": 508,
+              "memsz": 2208,
+              "flags": 4,
+              "align": 1,
+              "end": 40960,
+              "end_aligned_16k": false
+            }
+          ],
+          "errors": [],
+          "status": "NON_TARGET_ABI",
+          "zip_compressed": false,
+          "zip_data_offset": 44154880,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/armeabi-v7a/libsurface_util_jni.so",
+          "bytes": 3460,
+          "sha256": "78eb0b10e91b819be97cb7daa8c97fb757fa6d07cb80ccb7e92c113b45bda9be",
+          "elf_bits": 32,
+          "machine": 40,
+          "applicable_64bit_android": false,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1744,
+              "memsz": 1744,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1744,
+              "vaddr": 18128,
+              "filesz": 288,
+              "memsz": 2352,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 1744,
+              "vaddr": 18128,
+              "filesz": 288,
+              "memsz": 2352,
+              "flags": 4,
+              "align": 1,
+              "end": 20480,
+              "end_aligned_16k": false
+            }
+          ],
+          "errors": [],
+          "status": "NON_TARGET_ABI",
+          "zip_compressed": false,
+          "zip_data_offset": 44187648,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86/libandroidx.graphics.path.so",
+          "bytes": 9284,
+          "sha256": "eb0570b41fd3bff25d8204a967c03bd7550719e768b791f680cc40cbe35f29af",
+          "elf_bits": 32,
+          "machine": 3,
+          "applicable_64bit_android": false,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 7456,
+              "memsz": 7456,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 7456,
+              "vaddr": 23840,
+              "filesz": 456,
+              "memsz": 456,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 7912,
+              "vaddr": 40680,
+              "filesz": 0,
+              "memsz": 8,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 7456,
+              "vaddr": 23840,
+              "filesz": 456,
+              "memsz": 736,
+              "flags": 4,
+              "align": 1,
+              "end": 24576,
+              "end_aligned_16k": false
+            }
+          ],
+          "errors": [],
+          "status": "NON_TARGET_ABI",
+          "zip_compressed": false,
+          "zip_data_offset": 44204032,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86/libbarhopper_v3.so",
+          "bytes": 6122368,
+          "sha256": "212dad60137637d3cbaf1ba5fd9d2c0e163c67731ed3a86ecb5d9f8bb9a60c3b",
+          "elf_bits": 32,
+          "machine": 3,
+          "applicable_64bit_android": false,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 6071344,
+              "memsz": 6071344,
+              "flags": 5,
+              "align": 4096
+            },
+            {
+              "type": "LOAD",
+              "offset": 6074368,
+              "vaddr": 6074368,
+              "filesz": 24740,
+              "memsz": 28672,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "LOAD",
+              "offset": 6099136,
+              "vaddr": 6103232,
+              "filesz": 21728,
+              "memsz": 112064,
+              "flags": 6,
+              "align": 4096
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 6074368,
+              "vaddr": 6074368,
+              "filesz": 24740,
+              "memsz": 28672,
+              "flags": 4,
+              "align": 1,
+              "end": 6103040,
+              "end_aligned_16k": false
+            }
+          ],
+          "errors": [
+            "LOAD alignment 4096 below 16384 or non-power-of-two",
+            "LOAD alignment 4096 below 16384 or non-power-of-two",
+            "LOAD alignment 4096 below 16384 or non-power-of-two",
+            "LOAD offset/vaddr are not congruent modulo 16384",
+            "Unaligned GNU_RELRO end shares page with later writable LOAD data"
+          ],
+          "status": "NON_TARGET_ABI",
+          "zip_compressed": false,
+          "zip_data_offset": 44220416,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86/libimage_processing_util_jni.so",
+          "bytes": 41276,
+          "sha256": "b52f93b57d408b2306071f9de1a4b0b5684c1b86563e34a8711d80a1e6c03f94",
+          "elf_bits": 32,
+          "machine": 3,
+          "applicable_64bit_android": false,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 39264,
+              "memsz": 39264,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 39264,
+              "vaddr": 55648,
+              "filesz": 556,
+              "memsz": 1696,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 39820,
+              "vaddr": 72588,
+              "filesz": 0,
+              "memsz": 4,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 39264,
+              "vaddr": 55648,
+              "filesz": 556,
+              "memsz": 1696,
+              "flags": 4,
+              "align": 1,
+              "end": 57344,
+              "end_aligned_16k": false
+            }
+          ],
+          "errors": [],
+          "status": "NON_TARGET_ABI",
+          "zip_compressed": false,
+          "zip_data_offset": 50348032,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86/libsurface_util_jni.so",
+          "bytes": 3812,
+          "sha256": "3048a535d701579c87c4ad91283cd1246d2c85399a164ee4720642037ea31727",
+          "elf_bits": 32,
+          "machine": 3,
+          "applicable_64bit_android": false,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 2208,
+              "memsz": 2208,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 2208,
+              "vaddr": 18592,
+              "filesz": 284,
+              "memsz": 1888,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 2208,
+              "vaddr": 18592,
+              "filesz": 284,
+              "memsz": 1888,
+              "flags": 4,
+              "align": 1,
+              "end": 20480,
+              "end_aligned_16k": false
+            }
+          ],
+          "errors": [],
+          "status": "NON_TARGET_ABI",
+          "zip_compressed": false,
+          "zip_data_offset": 50397184,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86_64/libandroidx.graphics.path.so",
+          "bytes": 10760,
+          "sha256": "4e56c996f13670e70082658de7880c4020eabf4f25e43387f88ed78a713fc9f0",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 7872,
+              "memsz": 7872,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 7872,
+              "vaddr": 24256,
+              "filesz": 936,
+              "memsz": 936,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 8808,
+              "vaddr": 41576,
+              "filesz": 0,
+              "memsz": 16,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 7872,
+              "vaddr": 24256,
+              "filesz": 936,
+              "memsz": 4416,
+              "flags": 4,
+              "align": 1,
+              "end": 28672,
+              "end_aligned_16k": false
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 50413568,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86_64/libbarhopper_v3.so",
+          "bytes": 5909280,
+          "sha256": "6c5deea87d962af008fd48c3229db13ab68eef2e9feeccb2df5b33a920c0579a",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 5825696,
+              "memsz": 5825696,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 5832704,
+              "vaddr": 5832704,
+              "filesz": 41144,
+              "memsz": 45056,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 5873856,
+              "vaddr": 5890240,
+              "filesz": 33192,
+              "memsz": 190368,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 5832704,
+              "vaddr": 5832704,
+              "filesz": 41144,
+              "memsz": 45056,
+              "flags": 4,
+              "align": 1,
+              "end": 5877760,
+              "end_aligned_16k": false
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 50429952,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86_64/libimage_processing_util_jni.so",
+          "bytes": 49416,
+          "sha256": "112703727717651e69e91f3ea2c3c2311737ee5809a909c9d342a811b6c7c069",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 46672,
+              "memsz": 46672,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 46672,
+              "vaddr": 63056,
+              "filesz": 680,
+              "memsz": 2480,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 47352,
+              "vaddr": 80120,
+              "filesz": 0,
+              "memsz": 4,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 46672,
+              "vaddr": 63056,
+              "filesz": 680,
+              "memsz": 2480,
+              "flags": 4,
+              "align": 1,
+              "end": 65536,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 56344576,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86_64/libsurface_util_jni.so",
+          "bytes": 4912,
+          "sha256": "e5311942b4fce0f7f2505d41150cf9921e558a6368929cb73127450f74dd4fe4",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 2496,
+              "memsz": 2496,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 2496,
+              "vaddr": 18880,
+              "filesz": 568,
+              "memsz": 1600,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 2496,
+              "vaddr": 18880,
+              "filesz": 568,
+              "memsz": 1600,
+              "flags": 4,
+              "align": 1,
+              "end": 20480,
+              "end_aligned_16k": false
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 56410112,
+          "zip_aligned_16k": true
+        }
+      ],
+      "zipalign": {
+        "status": "PASS",
+        "command": [
+          "D:\\Programms\\Android\\Sdk\\build-tools\\35.0.1\\zipalign.exe",
+          "-v",
+          "-c",
+          "-P",
+          "16",
+          "4",
+          "app\\build\\outputs\\apk\\debug\\app-debug.apk"
+        ],
+        "exit_code": 0,
+        "stdout": "Verifying alignment of app\\build\\outputs\\apk\\debug\\app-debug.apk (4)...\n      87 META-INF/com/android/build/gradle/app-metadata.properties (OK - compressed)\n     179 classes.dex (OK - compressed)\n 6273540 classes10.dex (OK - compressed)\n 6305420 classes11.dex (OK - compressed)\n 6335845 classes12.dex (OK - compressed)\n 6389654 classes13.dex (OK - compressed)\n 6787032 classes14.dex (OK - compressed)\n 6854022 classes15.dex (OK - compressed)\n 6973067 classes16.dex (OK - compressed)\n 7085994 classes17.dex (OK - compressed)\n 7113238 classes18.dex (OK - compressed)\n 7298352 classes19.dex (OK - compressed)\n 7632128 classes2.dex (OK - compressed)\n 7909445 classes20.dex (OK - compressed)\n 8594153 classes21.dex (OK - compressed)\n 8635324 classes22.dex (OK - compressed)\n 9051130 classes23.dex (OK - compressed)\n10130774 classes24.dex (OK - compressed)\n10368575 classes25.dex (OK - compressed)\n10556563 classes26.dex (OK - compressed)\n10559479 classes27.dex (OK - compressed)\n10620658 classes28.dex (OK - compressed)\n10933820 classes29.dex (OK - compressed)\n10934386 classes3.dex (OK - compressed)\n11114117 classes30.dex (OK - compressed)\n11334124 classes31.dex (OK - compressed)\n11531483 classes32.dex (OK - compressed)\n11562365 classes33.dex (OK - compressed)\n23311661 classes34.dex (OK - compressed)\n28306046 classes35.dex (OK - compressed)\n32916771 classes36.dex (OK - compressed)\n35187828 classes4.dex (OK - compressed)\n35329424 classes5.dex (OK - compressed)\n35412073 classes6.dex (OK - compressed)\n35627230 classes7.dex (OK - compressed)\n35711156 classes8.dex (OK - compressed)\n35800776 classes9.dex (OK - compressed)\n35864576 lib/arm64-v8a/libandroidx.graphics.path.so (OK)\n35880960 lib/arm64-v8a/libbarhopper_v3.so (OK)\n40828928 lib/arm64-v8a/libimage_processing_util_jni.so (OK)\n40861696 lib/arm64-v8a/libsurface_util_jni.so (OK)\n40878080 lib/armeabi-v7a/libandroidx.graphics.path.so (OK)\n40894464 lib/armeabi-v7a/libbarhopper_v3.so (OK)\n44154880 lib/armeabi-v7a/libimage_processing_util_jni.so (OK)\n44187648 lib/armeabi-v7a/libsurface_util_jni.so (OK)\n44204032 lib/x86/libandroidx.graphics.path.so (OK)\n44220416 lib/x86/libbarhopper_v3.so (OK)\n50348032 lib/x86/libimage_processing_util_jni.so (OK)\n50397184 lib/x86/libsurface_util_jni.so (OK)\n50413568 lib/x86_64/libandroidx.graphics.path.so (OK)\n50429952 lib/x86_64/libbarhopper_v3.so (OK)\n56344576 lib/x86_64/libimage_processing_util_jni.so (OK)\n56410112 lib/x86_64/libsurface_util_jni.so (OK)\n56415128 assets/mlkit_barcode_models/barcode_ssd_mobilenet_v1_dmp25_quant.tflite (OK)\n56805676 assets/mlkit_barcode_models/oned_auto_regressor_mobile.tflite (OK)\n57019652 assets/mlkit_barcode_models/oned_feature_extractor_mobile.tflite (OK)\n57296253 AndroidManifest.xml (OK - compressed)\n57300827 res/anim-v21/fragment_fast_out_extra_slow_in.xml (OK - compressed)\n57301099 res/anim/abc_fade_in.xml (OK - compressed)\n57301370 res/anim/abc_fade_out.xml (OK - compressed)\n57301659 res/anim/abc_grow_fade_in_from_bottom.xml (OK - compressed)\n57302093 res/anim/abc_popup_enter.xml (OK - compressed)\n57302408 res/anim/abc_popup_exit.xml (OK - compressed)\n57302741 res/anim/abc_shrink_fade_out_from_bottom.xml (OK - compressed)\n57303180 res/anim/abc_slide_in_bottom.xml (OK - compressed)\n57303467 res/anim/abc_slide_in_top.xml (OK - compressed)\n57303759 res/anim/abc_slide_out_bottom.xml (OK - compressed)\n57304046 res/anim/abc_slide_out_top.xml (OK - compressed)\n57304334 res/anim/abc_tooltip_enter.xml (OK - compressed)\n57304611 res/anim/abc_tooltip_exit.xml (OK - compressed)\n57304921 res/anim/btn_checkbox_to_checked_box_inner_merged_animation.xml (OK - compressed)\n57305655 res/anim/btn_checkbox_to_checked_box_outer_merged_animation.xml (OK - compressed)\n57306482 res/anim/btn_checkbox_to_checked_icon_null_animation.xml (OK - compressed)\n57306974 res/anim/btn_checkbox_to_unchecked_box_inner_merged_animation.xml (OK - compressed)\n57307730 res/anim/btn_checkbox_to_unchecked_check_path_merged_animation.xml (OK - compressed)\n57308549 res/anim/btn_checkbox_to_unchecked_icon_null_animation.xml (OK - compressed)\n57309030 res/anim/btn_radio_to_off_mtrl_dot_group_animation.xml (OK - compressed)\n57309545 res/anim/btn_radio_to_off_mtrl_ring_outer_animation.xml (OK - compressed)\n57310068 res/anim/btn_radio_to_off_mtrl_ring_outer_path_animation.xml (OK - compressed)\n57310524 res/anim/btn_radio_to_on_mtrl_dot_group_animation.xml (OK - compressed)\n57311029 res/anim/btn_radio_to_on_mtrl_ring_outer_animation.xml (OK - compressed)\n57311546 res/anim/btn_radio_to_on_mtrl_ring_outer_path_animation.xml (OK - compressed)\n57312028 res/anim/monetization_ads_internal_bottom_adtune_dialog_animation_in.xml (OK - compressed)\n57312374 res/anim/monetization_ads_internal_bottom_adtune_dialog_animation_out.xml (OK - compressed)\n57312682 res/animator/fragment_close_enter.xml (OK - compressed)\n57313143 res/animator/fragment_close_exit.xml (OK - compressed)\n57313604 res/animator/fragment_fade_enter.xml (OK - compressed)\n57313934 res/animator/fragment_fade_exit.xml (OK - compressed)\n57314265 res/animator/fragment_open_enter.xml (OK - compressed)\n57314718 res/animator/fragment_open_exit.xml (OK - compressed)\n57315198 res/color-v23/abc_btn_colored_borderless_text_material.xml (OK - compressed)\n57315517 res/color-v23/abc_btn_colored_text_material.xml (OK - compressed)\n57315835 res/color-v23/abc_color_highlight_material.xml (OK - compressed)\n57316161 res/color-v23/abc_tint_btn_checkable.xml (OK - compressed)\n57316498 res/color-v23/abc_tint_default.xml (OK - compressed)\n57316932 res/color-v23/abc_tint_edittext.xml (OK - compressed)\n57317282 res/color-v23/abc_tint_seek_thumb.xml (OK - compressed)\n57317587 res/color-v23/abc_tint_spinner.xml (OK - compressed)\n57317939 res/color-v23/abc_tint_switch_track.xml (OK - compressed)\n57318313 res/color/abc_background_cache_hint_selector_material_dark.xml (OK - compressed)\n57318637 res/color/abc_background_cache_hint_selector_material_light.xml (OK - compressed)\n57318945 res/color/abc_hint_foreground_material_dark.xml (OK - compressed)\n57319281 res/color/abc_hint_foreground_material_light.xml (OK - compressed)\n57319627 res/color/abc_primary_text_disable_only_material_dark.xml (OK - compressed)\n57319943 res/color/abc_primary_text_disable_only_material_light.xml (OK - compressed)\n57320245 res/color/abc_primary_text_material_dark.xml (OK - compressed)\n57320549 res/color/abc_primary_text_material_light.xml (OK - compressed)\n57320841 res/color/abc_search_url_text.xml (OK - compressed)\n57321167 res/color/abc_secondary_text_material_dark.xml (OK - compressed)\n57321473 res/color/abc_secondary_text_material_light.xml (OK - compressed)\n57321780 res/color/common_google_signin_btn_text_dark.xml (OK - compressed)\n57322137 res/color/common_google_signin_btn_text_light.xml (OK - compressed)\n57322490 res/color/common_google_signin_btn_tint.xml (OK - compressed)\n57322789 res/color/switch_thumb_material_dark.xml (OK - compressed)\n57323089 res/color/switch_thumb_material_light.xml (OK - compressed)\n57323379 res/color/vector_tint_color.xml (OK - compressed)\n57323626 res/color/vector_tint_theme_color.xml (OK - compressed)\n57323929 res/drawable-anydpi-v21/monetization_ads_internal_fullscreen_content_v1_background_tile.xml (OK - compressed)\n57324981 res/drawable-anydpi-v24/monetization_ads_internal_instream_ic_sound_off_v2_focused.xml (OK - compressed)\n57325779 res/drawable-anydpi-v24/monetization_ads_internal_instream_ic_sound_on_v2_focused.xml (OK - compressed)\n57326806 res/drawable-anydpi-v24/monetization_ads_internal_instream_trademark_icon.xml (OK - compressed)\n57327429 res/drawable-en/monetization_ads_instream_internal_click_button.xml (OK - compressed)\n57329837 res/drawable-en/monetization_ads_instream_internal_skip_focused.xml (OK - compressed)\n57331580 res/drawable-en/monetization_ads_instream_internal_skip_unfocused.xml (OK - compressed)\n57333308 res/drawable-hdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png (OK)\n57333664 res/drawable-hdpi-v4/abc_btn_check_to_on_mtrl_000.png (OK)\n57333976 res/drawable-hdpi-v4/abc_btn_check_to_on_mtrl_015.png (OK)\n57334464 res/drawable-hdpi-v4/abc_btn_radio_to_on_mtrl_000.png (OK)\n57335012 res/drawable-hdpi-v4/abc_btn_radio_to_on_mtrl_015.png (OK)\n57335664 res/drawable-hdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png (OK)\n57336848 res/drawable-hdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png (OK)\n57338184 res/drawable-hdpi-v4/abc_cab_background_top_mtrl_alpha.9.png (OK)\n57338500 res/drawable-hdpi-v4/abc_ic_commit_search_api_mtrl_alpha.png (OK)\n57338756 res/drawable-hdpi-v4/abc_list_divider_mtrl_alpha.9.png (OK)\n57339004 res/drawable-hdpi-v4/abc_list_focused_holo.9.png (OK)\n57339332 res/drawable-hdpi-v4/abc_list_longpressed_holo.9.png (OK)\n57339628 res/drawable-hdpi-v4/abc_list_pressed_holo_dark.9.png (OK)\n57339920 res/drawable-hdpi-v4/abc_list_pressed_holo_light.9.png (OK)\n57340224 res/drawable-hdpi-v4/abc_list_selector_disabled_holo_dark.9.png (OK)\n57340548 res/drawable-hdpi-v4/abc_list_selector_disabled_holo_light.9.png (OK)\n57340868 res/drawable-hdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png (OK)\n57341696 res/drawable-hdpi-v4/abc_popup_background_mtrl_mult.9.png (OK)\n57342884 res/drawable-hdpi-v4/abc_scrubber_control_off_mtrl_alpha.png (OK)\n57343180 res/drawable-hdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png (OK)\n57343472 res/drawable-hdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png (OK)\n57343832 res/drawable-hdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png (OK)\n57344124 res/drawable-hdpi-v4/abc_scrubber_track_mtrl_alpha.9.png (OK)\n57344404 res/drawable-hdpi-v4/abc_spinner_mtrl_am_alpha.9.png (OK)\n57344836 res/drawable-hdpi-v4/abc_switch_track_mtrl_alpha.9.png (OK)\n57345408 res/drawable-hdpi-v4/abc_tab_indicator_mtrl_alpha.9.png (OK)\n57345688 res/drawable-hdpi-v4/abc_text_select_handle_left_mtrl.png (OK)\n57346056 res/drawable-hdpi-v4/abc_text_select_handle_middle_mtrl.png (OK)\n57346540 res/drawable-hdpi-v4/abc_text_select_handle_right_mtrl.png (OK)\n57346896 res/drawable-hdpi-v4/abc_textfield_activated_mtrl_alpha.9.png (OK)\n57347172 res/drawable-hdpi-v4/abc_textfield_default_mtrl_alpha.9.png (OK)\n57347464 res/drawable-hdpi-v4/abc_textfield_search_activated_mtrl_alpha.9.png (OK)\n57347740 res/drawable-hdpi-v4/abc_textfield_search_default_mtrl_alpha.9.png (OK)\n57348000 res/drawable-hdpi-v4/common_full_open_on_phone.png (OK)\n57348792 res/drawable-hdpi-v4/common_google_signin_btn_icon_dark_normal_background.9.png (OK)\n57349800 res/drawable-hdpi-v4/common_google_signin_btn_icon_light_normal_background.9.png (OK)\n57350592 res/drawable-hdpi-v4/common_google_signin_btn_text_dark_normal_background.9.png (OK)\n57351664 res/drawable-hdpi-v4/common_google_signin_btn_text_light_normal_background.9.png (OK)\n57352440 res/drawable-hdpi-v4/googleg_disabled_color_18.png (OK)\n57352932 res/drawable-hdpi-v4/googleg_standard_color_18.png (OK)\n57353808 res/drawable-hdpi-v4/ic_stat_name.png (OK)\n57354908 res/drawable-hdpi-v4/monetization_ads_divkit_ic_more_vert_white_24dp.png (OK)\n57355168 res/drawable-hdpi-v4/monetization_ads_divkit_overflow_menu_button.png (OK)\n57355460 res/drawable-hdpi-v4/monetization_ads_internal_ic_sound_off_fullscreen_content_v1.webp (OK)\n57355940 res/drawable-hdpi-v4/monetization_ads_internal_ic_sound_off_fullscreen_content_v2.webp (OK)\n57356928 res/drawable-hdpi-v4/monetization_ads_internal_ic_sound_on_fullscreen_content_v1.webp (OK)\n57357528 res/drawable-hdpi-v4/monetization_ads_internal_ic_sound_on_fullscreen_content_v2.webp (OK)\n57358472 res/drawable-hdpi-v4/monetization_ads_internal_instream_ic_sound_off_v2_focused.png (OK)\n57359152 res/drawable-hdpi-v4/monetization_ads_internal_instream_ic_sound_on_v2_focused.png (OK)\n57359896 res/drawable-hdpi-v4/monetization_ads_internal_instream_trademark_icon.png (OK)\n57360244 res/drawable-hdpi-v4/monetization_ads_internal_star_black_16dp.webp (OK)\n57360548 res/drawable-hdpi-v4/monetization_ads_internal_star_half_black_16dp.webp (OK)\n57360776 res/drawable-hdpi-v4/monetization_ads_video_ic_replay.webp (OK)\n57362444 res/drawable-hdpi-v4/notification_bg_low_normal.9.png (OK)\n57362740 res/drawable-hdpi-v4/notification_bg_low_pressed.9.png (OK)\n57363044 res/drawable-hdpi-v4/notification_bg_normal.9.png (OK)\n57363344 res/drawable-hdpi-v4/notification_bg_normal_pressed.9.png (OK)\n57363660 res/drawable-hdpi-v4/notification_oversize_large_icon_bg.png (OK)\n57364660 res/drawable-hdpi-v4/notify_panel_notification_icon_bg.png (OK)\n57364880 res/drawable-ldpi-v4/monetization_ads_internal_instream_ic_sound_off_v2_focused.png (OK)\n57365328 res/drawable-ldpi-v4/monetization_ads_internal_instream_ic_sound_on_v2_focused.png (OK)\n57365776 res/drawable-ldpi-v4/monetization_ads_internal_instream_trademark_icon.png (OK)\n57366032 res/drawable-ldrtl-hdpi-v17/abc_spinner_mtrl_am_alpha.9.png (OK)\n57366468 res/drawable-ldrtl-mdpi-v17/abc_spinner_mtrl_am_alpha.9.png (OK)\n57366876 res/drawable-ldrtl-xhdpi-v17/abc_spinner_mtrl_am_alpha.9.png (OK)\n57367384 res/drawable-ldrtl-xxhdpi-v17/abc_spinner_mtrl_am_alpha.9.png (OK)\n57368004 res/drawable-ldrtl-xxxhdpi-v17/abc_spinner_mtrl_am_alpha.9.png (OK)\n57368528 res/drawable-mdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png (OK)\n57368880 res/drawable-mdpi-v4/abc_btn_check_to_on_mtrl_000.png (OK)\n57369180 res/drawable-mdpi-v4/abc_btn_check_to_on_mtrl_015.png (OK)\n57369584 res/drawable-mdpi-v4/abc_btn_radio_to_on_mtrl_000.png (OK)\n57369992 res/drawable-mdpi-v4/abc_btn_radio_to_on_mtrl_015.png (OK)\n57370436 res/drawable-mdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png (OK)\n57371280 res/drawable-mdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png (OK)\n57372196 res/drawable-mdpi-v4/abc_cab_background_top_mtrl_alpha.9.png (OK)\n57372504 res/drawable-mdpi-v4/abc_ic_commit_search_api_mtrl_alpha.png (OK)\n57372764 res/drawable-mdpi-v4/abc_list_divider_mtrl_alpha.9.png (OK)\n57373012 res/drawable-mdpi-v4/abc_list_focused_holo.9.png (OK)\n57373316 res/drawable-mdpi-v4/abc_list_longpressed_holo.9.png (OK)\n57373612 res/drawable-mdpi-v4/abc_list_pressed_holo_dark.9.png (OK)\n57373904 res/drawable-mdpi-v4/abc_list_pressed_holo_light.9.png (OK)\n57374204 res/drawable-mdpi-v4/abc_list_selector_disabled_holo_dark.9.png (OK)\n57374516 res/drawable-mdpi-v4/abc_list_selector_disabled_holo_light.9.png (OK)\n57374824 res/drawable-mdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png (OK)\n57375452 res/drawable-mdpi-v4/abc_popup_background_mtrl_mult.9.png (OK)\n57376320 res/drawable-mdpi-v4/abc_scrubber_control_off_mtrl_alpha.png (OK)\n57376576 res/drawable-mdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png (OK)\n57376816 res/drawable-mdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png (OK)\n57377104 res/drawable-mdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png (OK)\n57377396 res/drawable-mdpi-v4/abc_scrubber_track_mtrl_alpha.9.png (OK)\n57377672 res/drawable-mdpi-v4/abc_spinner_mtrl_am_alpha.9.png (OK)\n57378084 res/drawable-mdpi-v4/abc_switch_track_mtrl_alpha.9.png (OK)\n57378564 res/drawable-mdpi-v4/abc_tab_indicator_mtrl_alpha.9.png (OK)\n57378840 res/drawable-mdpi-v4/abc_text_select_handle_left_mtrl.png (OK)\n57379132 res/drawable-mdpi-v4/abc_text_select_handle_middle_mtrl.png (OK)\n57379532 res/drawable-mdpi-v4/abc_text_select_handle_right_mtrl.png (OK)\n57379812 res/drawable-mdpi-v4/abc_textfield_activated_mtrl_alpha.9.png (OK)\n57380084 res/drawable-mdpi-v4/abc_textfield_default_mtrl_alpha.9.png (OK)\n57380360 res/drawable-mdpi-v4/abc_textfield_search_activated_mtrl_alpha.9.png (OK)\n57380636 res/drawable-mdpi-v4/abc_textfield_search_default_mtrl_alpha.9.png (OK)\n57380924 res/drawable-mdpi-v4/common_google_signin_btn_icon_dark_normal_background.9.png (OK)\n57381644 res/drawable-mdpi-v4/common_google_signin_btn_icon_light_normal_background.9.png (OK)\n57382256 res/drawable-mdpi-v4/common_google_signin_btn_text_dark_normal_background.9.png (OK)\n57382984 res/drawable-mdpi-v4/common_google_signin_btn_text_light_normal_background.9.png (OK)\n57383532 res/drawable-mdpi-v4/googleg_disabled_color_18.png (OK)\n57383896 res/drawable-mdpi-v4/googleg_standard_color_18.png (OK)\n57384528 res/drawable-mdpi-v4/ic_stat_name.png (OK)\n57385224 res/drawable-mdpi-v4/monetization_ads_divkit_ic_more_vert_white_24dp.png (OK)\n57385452 res/drawable-mdpi-v4/monetization_ads_divkit_overflow_menu_button.png (OK)\n57385680 res/drawable-mdpi-v4/monetization_ads_internal_ic_sound_off_fullscreen_content_v1.webp (OK)\n57386064 res/drawable-mdpi-v4/monetization_ads_internal_ic_sound_off_fullscreen_content_v2.webp (OK)\n57386784 res/drawable-mdpi-v4/monetization_ads_internal_ic_sound_on_fullscreen_content_v1.webp (OK)\n57387232 res/drawable-mdpi-v4/monetization_ads_internal_ic_sound_on_fullscreen_content_v2.webp (OK)\n57387896 res/drawable-mdpi-v4/monetization_ads_internal_instream_ic_sound_off_v2_focused.png (OK)\n57388388 res/drawable-mdpi-v4/monetization_ads_internal_instream_ic_sound_on_v2_focused.png (OK)\n57388912 res/drawable-mdpi-v4/monetization_ads_internal_instream_trademark_icon.png (OK)\n57389180 res/drawable-mdpi-v4/monetization_ads_internal_star_black_16dp.webp (OK)\n57389424 res/drawable-mdpi-v4/monetization_ads_internal_star_half_black_16dp.webp (OK)\n57389620 res/drawable-mdpi-v4/monetization_ads_video_ic_replay.webp (OK)\n57390724 res/drawable-mdpi-v4/notification_bg_low_normal.9.png (OK)\n57391024 res/drawable-mdpi-v4/notification_bg_low_pressed.9.png (OK)\n57391328 res/drawable-mdpi-v4/notification_bg_normal.9.png (OK)\n57391632 res/drawable-mdpi-v4/notification_bg_normal_pressed.9.png (OK)\n57391944 res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png (OK)\n57392139 res/drawable-tr/monetization_ads_instream_internal_click_button.xml (OK - compressed)\n57394134 res/drawable-tr/monetization_ads_instream_internal_skip_focused.xml (OK - compressed)\n57395514 res/drawable-tr/monetization_ads_instream_internal_skip_unfocused.xml (OK - compressed)\n57396881 res/drawable-v21/abc_action_bar_item_background_material.xml (OK - compressed)\n57397108 res/drawable-v21/abc_btn_colored_material.xml (OK - compressed)\n57397740 res/drawable-v21/abc_dialog_material_background.xml (OK - compressed)\n57398138 res/drawable-v21/abc_edit_text_material.xml (OK - compressed)\n57398677 res/drawable-v21/abc_list_divider_material.xml (OK - compressed)\n57399005 res/drawable-v23/abc_control_background_material.xml (OK - compressed)\n57399250 res/drawable-v23/compat_splash_screen.xml (OK - compressed)\n57399754 res/drawable-v23/compat_splash_screen_no_icon_background.xml (OK - compressed)\n57400237 res/drawable-watch-v20/abc_dialog_material_background.xml (OK - compressed)\n57400508 res/drawable-xhdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png (OK)\n57400872 res/drawable-xhdpi-v4/abc_btn_check_to_on_mtrl_000.png (OK)\n57401240 res/drawable-xhdpi-v4/abc_btn_check_to_on_mtrl_015.png (OK)\n57401756 res/drawable-xhdpi-v4/abc_btn_radio_to_on_mtrl_000.png (OK)\n57402492 res/drawable-xhdpi-v4/abc_btn_radio_to_on_mtrl_015.png (OK)\n57403368 res/drawable-xhdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png (OK)\n57404984 res/drawable-xhdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png (OK)\n57406808 res/drawable-xhdpi-v4/abc_cab_background_top_mtrl_alpha.9.png (OK)\n57407128 res/drawable-xhdpi-v4/abc_ic_commit_search_api_mtrl_alpha.png (OK)\n57407444 res/drawable-xhdpi-v4/abc_list_divider_mtrl_alpha.9.png (OK)\n57407692 res/drawable-xhdpi-v4/abc_list_focused_holo.9.png (OK)\n57408020 res/drawable-xhdpi-v4/abc_list_longpressed_holo.9.png (OK)\n57408320 res/drawable-xhdpi-v4/abc_list_pressed_holo_dark.9.png (OK)\n57408616 res/drawable-xhdpi-v4/abc_list_pressed_holo_light.9.png (OK)\n57408920 res/drawable-xhdpi-v4/abc_list_selector_disabled_holo_dark.9.png (OK)\n57409252 res/drawable-xhdpi-v4/abc_list_selector_disabled_holo_light.9.png (OK)\n57409580 res/drawable-xhdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png (OK)\n57410636 res/drawable-xhdpi-v4/abc_popup_background_mtrl_mult.9.png (OK)\n57412272 res/drawable-xhdpi-v4/abc_scrubber_control_off_mtrl_alpha.png (OK)\n57412636 res/drawable-xhdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png (OK)\n57413000 res/drawable-xhdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png (OK)\n57413480 res/drawable-xhdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png (OK)\n57413776 res/drawable-xhdpi-v4/abc_scrubber_track_mtrl_alpha.9.png (OK)\n57414060 res/drawable-xhdpi-v4/abc_spinner_mtrl_am_alpha.9.png (OK)\n57414596 res/drawable-xhdpi-v4/abc_switch_track_mtrl_alpha.9.png (OK)\n57415300 res/drawable-xhdpi-v4/abc_tab_indicator_mtrl_alpha.9.png (OK)\n57415584 res/drawable-xhdpi-v4/abc_text_select_handle_left_mtrl.png (OK)\n57416012 res/drawable-xhdpi-v4/abc_text_select_handle_middle_mtrl.png (OK)\n57416688 res/drawable-xhdpi-v4/abc_text_select_handle_right_mtrl.png (OK)\n57417100 res/drawable-xhdpi-v4/abc_textfield_activated_mtrl_alpha.9.png (OK)\n57417380 res/drawable-xhdpi-v4/abc_textfield_default_mtrl_alpha.9.png (OK)\n57417668 res/drawable-xhdpi-v4/abc_textfield_search_activated_mtrl_alpha.9.png (OK)\n57417952 res/drawable-xhdpi-v4/abc_textfield_search_default_mtrl_alpha.9.png (OK)\n57418216 res/drawable-xhdpi-v4/common_full_open_on_phone.png (OK)\n57418816 res/drawable-xhdpi-v4/common_google_signin_btn_icon_dark_normal_background.9.png (OK)\n57419960 res/drawable-xhdpi-v4/common_google_signin_btn_icon_light_normal_background.9.png (OK)\n57420848 res/drawable-xhdpi-v4/common_google_signin_btn_text_dark_normal_background.9.png (OK)\n57422048 res/drawable-xhdpi-v4/common_google_signin_btn_text_light_normal_background.9.png (OK)\n57422940 res/drawable-xhdpi-v4/googleg_disabled_color_18.png (OK)\n57423540 res/drawable-xhdpi-v4/googleg_standard_color_18.png (OK)\n57424592 res/drawable-xhdpi-v4/ic_stat_name.png (OK)\n57426116 res/drawable-xhdpi-v4/monetization_ads_divkit_ic_more_vert_white_24dp.png (OK)\n57426408 res/drawable-xhdpi-v4/monetization_ads_divkit_overflow_menu_button.png (OK)\n57426680 res/drawable-xhdpi-v4/monetization_ads_internal_ic_sound_off_fullscreen_content_v1.webp (OK)\n57427224 res/drawable-xhdpi-v4/monetization_ads_internal_ic_sound_off_fullscreen_content_v2.webp (OK)\n57428520 res/drawable-xhdpi-v4/monetization_ads_internal_ic_sound_on_fullscreen_content_v1.webp (OK)\n57429240 res/drawable-xhdpi-v4/monetization_ads_internal_ic_sound_on_fullscreen_content_v2.webp (OK)\n57430488 res/drawable-xhdpi-v4/monetization_ads_internal_instream_ic_sound_off_v2_focused.png (OK)\n57431332 res/drawable-xhdpi-v4/monetization_ads_internal_instream_ic_sound_on_v2_focused.png (OK)\n57432284 res/drawable-xhdpi-v4/monetization_ads_internal_instream_trademark_icon.png (OK)\n57432700 res/drawable-xhdpi-v4/monetization_ads_internal_star_black_16dp.webp (OK)\n57433060 res/drawable-xhdpi-v4/monetization_ads_internal_star_half_black_16dp.webp (OK)\n57433320 res/drawable-xhdpi-v4/monetization_ads_video_ic_replay.webp (OK)\n57435644 res/drawable-xhdpi-v4/notification_bg_low_normal.9.png (OK)\n57435952 res/drawable-xhdpi-v4/notification_bg_low_pressed.9.png (OK)\n57436284 res/drawable-xhdpi-v4/notification_bg_normal.9.png (OK)\n57436596 res/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png (OK)\n57436932 res/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png (OK)\n57437160 res/drawable-xxhdpi-v4/abc_ab_share_pack_mtrl_alpha.9.png (OK)\n57437532 res/drawable-xxhdpi-v4/abc_btn_check_to_on_mtrl_000.png (OK)\n57437924 res/drawable-xxhdpi-v4/abc_btn_check_to_on_mtrl_015.png (OK)\n57438604 res/drawable-xxhdpi-v4/abc_btn_radio_to_on_mtrl_000.png (OK)\n57439676 res/drawable-xxhdpi-v4/abc_btn_radio_to_on_mtrl_015.png (OK)\n57440976 res/drawable-xxhdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png (OK)\n57443532 res/drawable-xxhdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png (OK)\n57446460 res/drawable-xxhdpi-v4/abc_cab_background_top_mtrl_alpha.9.png (OK)\n57446792 res/drawable-xxhdpi-v4/abc_ic_commit_search_api_mtrl_alpha.png (OK)\n57447104 res/drawable-xxhdpi-v4/abc_list_divider_mtrl_alpha.9.png (OK)\n57447356 res/drawable-xxhdpi-v4/abc_list_focused_holo.9.png (OK)\n57447688 res/drawable-xxhdpi-v4/abc_list_longpressed_holo.9.png (OK)\n57447996 res/drawable-xxhdpi-v4/abc_list_pressed_holo_dark.9.png (OK)\n57448296 res/drawable-xxhdpi-v4/abc_list_pressed_holo_light.9.png (OK)\n57448604 res/drawable-xxhdpi-v4/abc_list_selector_disabled_holo_dark.9.png (OK)\n57448960 res/drawable-xxhdpi-v4/abc_list_selector_disabled_holo_light.9.png (OK)\n57449312 res/drawable-xxhdpi-v4/abc_menu_hardkey_panel_mtrl_mult.9.png (OK)\n57451180 res/drawable-xxhdpi-v4/abc_popup_background_mtrl_mult.9.png (OK)\n57453580 res/drawable-xxhdpi-v4/abc_scrubber_control_off_mtrl_alpha.png (OK)\n57454000 res/drawable-xxhdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png (OK)\n57454500 res/drawable-xxhdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png (OK)\n57455188 res/drawable-xxhdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png (OK)\n57455488 res/drawable-xxhdpi-v4/abc_scrubber_track_mtrl_alpha.9.png (OK)\n57455780 res/drawable-xxhdpi-v4/abc_spinner_mtrl_am_alpha.9.png (OK)\n57456392 res/drawable-xxhdpi-v4/abc_switch_track_mtrl_alpha.9.png (OK)\n57457332 res/drawable-xxhdpi-v4/abc_tab_indicator_mtrl_alpha.9.png (OK)\n57457628 res/drawable-xxhdpi-v4/abc_text_select_handle_left_mtrl.png (OK)\n57458140 res/drawable-xxhdpi-v4/abc_text_select_handle_middle_mtrl.png (OK)\n57458984 res/drawable-xxhdpi-v4/abc_text_select_handle_right_mtrl.png (OK)\n57459500 res/drawable-xxhdpi-v4/abc_textfield_activated_mtrl_alpha.9.png (OK)\n57459792 res/drawable-xxhdpi-v4/abc_textfield_default_mtrl_alpha.9.png (OK)\n57460092 res/drawable-xxhdpi-v4/abc_textfield_search_activated_mtrl_alpha.9.png (OK)\n57460380 res/drawable-xxhdpi-v4/abc_textfield_search_default_mtrl_alpha.9.png (OK)\n57460680 res/drawable-xxhdpi-v4/common_google_signin_btn_icon_dark_normal_background.9.png (OK)\n57462304 res/drawable-xxhdpi-v4/common_google_signin_btn_icon_light_normal_background.9.png (OK)\n57463556 res/drawable-xxhdpi-v4/common_google_signin_btn_text_dark_normal_background.9.png (OK)\n57465308 res/drawable-xxhdpi-v4/common_google_signin_btn_text_light_normal_background.9.png (OK)\n57466648 res/drawable-xxhdpi-v4/googleg_disabled_color_18.png (OK)\n57467460 res/drawable-xxhdpi-v4/googleg_standard_color_18.png (OK)\n57468972 res/drawable-xxhdpi-v4/ic_stat_name.png (OK)\n57471392 res/drawable-xxhdpi-v4/monetization_ads_divkit_ic_more_vert_white_24dp.png (OK)\n57471768 res/drawable-xxhdpi-v4/monetization_ads_divkit_overflow_menu_button.png (OK)\n57472132 res/drawable-xxhdpi-v4/monetization_ads_internal_ic_sound_off_fullscreen_content_v1.webp (OK)\n57472848 res/drawable-xxhdpi-v4/monetization_ads_internal_ic_sound_off_fullscreen_content_v2.webp (OK)\n57474916 res/drawable-xxhdpi-v4/monetization_ads_internal_ic_sound_on_fullscreen_content_v1.webp (OK)\n57475844 res/drawable-xxhdpi-v4/monetization_ads_internal_ic_sound_on_fullscreen_content_v2.webp (OK)\n57477856 res/drawable-xxhdpi-v4/monetization_ads_internal_instream_ic_sound_off_v2_focused.png (OK)\n57478780 res/drawable-xxhdpi-v4/monetization_ads_internal_instream_ic_sound_on_v2_focused.png (OK)\n57479944 res/drawable-xxhdpi-v4/monetization_ads_internal_instream_trademark_icon.png (OK)\n57480488 res/drawable-xxhdpi-v4/monetization_ads_internal_star_black_16dp.webp (OK)\n57480952 res/drawable-xxhdpi-v4/monetization_ads_internal_star_half_black_16dp.webp (OK)\n57481264 res/drawable-xxhdpi-v4/monetization_ads_video_ic_replay.webp (OK)\n57485364 res/drawable-xxxhdpi-v4/abc_btn_check_to_on_mtrl_000.png (OK)\n57485728 res/drawable-xxxhdpi-v4/abc_btn_check_to_on_mtrl_015.png (OK)\n57486292 res/drawable-xxxhdpi-v4/abc_btn_radio_to_on_mtrl_000.png (OK)\n57487164 res/drawable-xxxhdpi-v4/abc_btn_radio_to_on_mtrl_015.png (OK)\n57488204 res/drawable-xxxhdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png (OK)\n57490800 res/drawable-xxxhdpi-v4/abc_btn_switch_to_on_mtrl_00012.9.png (OK)\n57493716 res/drawable-xxxhdpi-v4/abc_scrubber_control_to_pressed_mtrl_000.png (OK)\n57494232 res/drawable-xxxhdpi-v4/abc_scrubber_control_to_pressed_mtrl_005.png (OK)\n57494948 res/drawable-xxxhdpi-v4/abc_spinner_mtrl_am_alpha.9.png (OK)\n57495468 res/drawable-xxxhdpi-v4/abc_switch_track_mtrl_alpha.9.png (OK)\n57496372 res/drawable-xxxhdpi-v4/abc_tab_indicator_mtrl_alpha.9.png (OK)\n57496664 res/drawable-xxxhdpi-v4/abc_text_select_handle_left_mtrl.png (OK)\n57497268 res/drawable-xxxhdpi-v4/abc_text_select_handle_right_mtrl.png (OK)\n57497852 res/drawable-xxxhdpi-v4/ic_stat_name.png (OK)\n57501192 res/drawable-xxxhdpi-v4/monetization_ads_internal_instream_ic_sound_off_v2_focused.png (OK)\n57502324 res/drawable-xxxhdpi-v4/monetization_ads_internal_instream_ic_sound_on_v2_focused.png (OK)\n57503796 res/drawable-xxxhdpi-v4/monetization_ads_internal_instream_trademark_icon.png (OK)\n57504492 res/drawable-xxxhdpi-v4/monetization_ads_internal_star_black_16dp.webp (OK)\n57505068 res/drawable-xxxhdpi-v4/monetization_ads_internal_star_half_black_16dp.webp (OK)\n57505441 res/drawable/$chatgpt_image_1_____2026_____13_01_10_3__vectorized___0.xml (OK - compressed)\n57505841 res/drawable/$icon__0.xml (OK - compressed)\n57506252 res/drawable/$icon_splash_screen__0.xml (OK - compressed)\n57506651 res/drawable/$logo__0.xml (OK - compressed)\n57507069 res/drawable/abc_btn_borderless_material.xml (OK - compressed)\n57507390 res/drawable/abc_btn_check_material.xml (OK - compressed)\n57507694 res/drawable/abc_btn_check_material_anim.xml (OK - compressed)\n57508108 res/drawable/abc_btn_default_mtrl_shape.xml (OK - compressed)\n57508571 res/drawable/abc_btn_radio_material.xml (OK - compressed)\n57508874 res/drawable/abc_btn_radio_material_anim.xml (OK - compressed)\n57509292 res/drawable/abc_cab_background_internal_bg.xml (OK - compressed)\n57509555 res/drawable/abc_cab_background_top_material.xml (OK - compressed)\n57509799 res/drawable/abc_ic_ab_back_material.xml (OK - compressed)\n57510261 res/drawable/abc_ic_arrow_drop_right_black_24dp.xml (OK - compressed)\n57510821 res/drawable/abc_ic_clear_material.xml (OK - compressed)\n57511257 res/drawable/abc_ic_go_search_api_material.xml (OK - compressed)\n57511674 res/drawable/abc_ic_menu_copy_mtrl_am_alpha.xml (OK - compressed)\n57512152 res/drawable/abc_ic_menu_cut_mtrl_alpha.xml (OK - compressed)\n57512782 res/drawable/abc_ic_menu_overflow_material.xml (OK - compressed)\n57513249 res/drawable/abc_ic_menu_paste_mtrl_am_alpha.xml (OK - compressed)\n57513763 res/drawable/abc_ic_menu_selectall_mtrl_alpha.xml (OK - compressed)\n57514309 res/drawable/abc_ic_menu_share_mtrl_alpha.xml (OK - compressed)\n57514896 res/drawable/abc_ic_search_api_material.xml (OK - compressed)\n57515427 res/drawable/abc_ic_voice_search_api_material.xml (OK - compressed)\n57515959 res/drawable/abc_item_background_holo_dark.xml (OK - compressed)\n57516353 res/drawable/abc_item_background_holo_light.xml (OK - compressed)\n57516767 res/drawable/abc_list_selector_background_transition_holo_dark.xml (OK - compressed)\n57517062 res/drawable/abc_list_selector_background_transition_holo_light.xml (OK - compressed)\n57517334 res/drawable/abc_list_selector_holo_dark.xml (OK - compressed)\n57517746 res/drawable/abc_list_selector_holo_light.xml (OK - compressed)\n57518163 res/drawable/abc_ratingbar_indicator_material.xml (OK - compressed)\n57518300 res/drawable/abc_ratingbar_material.xml (OK - compressed)\n57518443 res/drawable/abc_ratingbar_small_material.xml (OK - compressed)\n57518584 res/drawable/abc_seekbar_thumb_material.xml (OK - compressed)\n57519014 res/drawable/abc_seekbar_tick_mark_material.xml (OK - compressed)\n57519331 res/drawable/abc_seekbar_track_material.xml (OK - compressed)\n57519843 res/drawable/abc_spinner_textfield_background_material.xml (OK - compressed)\n57520317 res/drawable/abc_star_black_48dp.xml (OK - compressed)\n57520749 res/drawable/abc_star_half_black_48dp.xml (OK - compressed)\n57521152 res/drawable/abc_switch_thumb_material.xml (OK - compressed)\n57521455 res/drawable/abc_tab_indicator_material.xml (OK - compressed)\n57521759 res/drawable/abc_text_cursor_material.xml (OK - compressed)\n57522076 res/drawable/abc_textfield_search_material.xml (OK - compressed)\n57522430 res/drawable/abc_vector_test.xml (OK - compressed)\n57522833 res/drawable/baseline_access_time_24.xml (OK - compressed)\n57523355 res/drawable/baseline_add_card_24.xml (OK - compressed)\n57523846 res/drawable/baseline_add_circle_outline_24.xml (OK - compressed)\n57524346 res/drawable/baseline_add_photo_alternate_24.xml (OK - compressed)\n57524853 res/drawable/baseline_add_shopping_cart_24.xml (OK - compressed)\n57525474 res/drawable/baseline_analytics_24.xml (OK - compressed)\n57525956 res/drawable/baseline_archive_24.xml (OK - compressed)\n57526501 res/drawable/baseline_arrow_back_24.xml (OK - compressed)\n57526957 res/drawable/baseline_arrow_outward_24.xml (OK - compressed)\n57527373 res/drawable/baseline_autorenew_24.xml (OK - compressed)\n57527925 res/drawable/baseline_calendar_month_24.xml (OK - compressed)\n57528437 res/drawable/baseline_chevron_right_24.xml (OK - compressed)\n57528844 res/drawable/baseline_clear_24.xml (OK - compressed)\n57529270 res/drawable/baseline_cottage_24.xml (OK - compressed)\n57529774 res/drawable/baseline_create_24.xml (OK - compressed)\n57530246 res/drawable/baseline_cruelty_free_24.xml (OK - compressed)\n57531080 res/drawable/baseline_currency_ruble_24.xml (OK - compressed)\n57531554 res/drawable/baseline_delete_24.xml (OK - compressed)\n57532000 res/drawable/baseline_edit_calendar_24.xml (OK - compressed)\n57532540 res/drawable/baseline_edit_document_24.xml (OK - compressed)\n57533118 res/drawable/baseline_edit_note_24.xml (OK - compressed)\n57533616 res/drawable/baseline_electric_bolt_24.xml (OK - compressed)\n57534145 res/drawable/baseline_email_24.xml (OK - compressed)\n57534604 res/drawable/baseline_event_24.xml (OK - compressed)\n57535094 res/drawable/baseline_favorite_24.xml (OK - compressed)\n57535592 res/drawable/baseline_female_24.xml (OK - compressed)\n57536105 res/drawable/baseline_fiber_manual_record_24.xml (OK - compressed)\n57536502 res/drawable/baseline_filter_alt_24.xml (OK - compressed)\n57536988 res/drawable/baseline_filter_list_24.xml (OK - compressed)\n57537415 res/drawable/baseline_format_list_bulleted_24.xml (OK - compressed)\n57537948 res/drawable/baseline_groups_24.xml (OK - compressed)\n57538664 res/drawable/baseline_male_24.xml (OK - compressed)\n57539200 res/drawable/baseline_notifications_none_24.xml (OK - compressed)\n57539761 res/drawable/baseline_output_24.xml (OK - compressed)\n57540273 res/drawable/baseline_person_24.xml (OK - compressed)\n57540722 res/drawable/baseline_pets_24.xml (OK - compressed)\n57541441 res/drawable/baseline_read_more_24.xml (OK - compressed)\n57541946 res/drawable/baseline_shopping_basket_24.xml (OK - compressed)\n57542521 res/drawable/baseline_spoke_24.xml (OK - compressed)\n57542987 res/drawable/baseline_sticky_note_2_24.xml (OK - compressed)\n57543496 res/drawable/baseline_unarchive_24.xml (OK - compressed)\n57544039 res/drawable/baseline_warehouse_24.xml (OK - compressed)\n57544480 res/drawable/btn_checkbox_checked_mtrl.xml (OK - compressed)\n57545416 res/drawable/btn_checkbox_checked_to_unchecked_mtrl_animation.xml (OK - compressed)\n57545795 res/drawable/btn_checkbox_unchecked_mtrl.xml (OK - compressed)\n57546721 res/drawable/btn_checkbox_unchecked_to_checked_mtrl_animation.xml (OK - compressed)\n57547086 res/drawable/btn_radio_off_mtrl.xml (OK - compressed)\n57547870 res/drawable/btn_radio_off_to_on_mtrl_animation.xml (OK - compressed)\n57548235 res/drawable/btn_radio_on_mtrl.xml (OK - compressed)\n57548994 res/drawable/btn_radio_on_to_off_mtrl_animation.xml (OK - compressed)\n57549353 res/drawable/cat_and_dog.xml (OK - compressed)\n57551038 res/drawable/chatgpt_image_1_____2026_____13_01_10_3__vectorized_.xml (OK - compressed)\n57553236 res/drawable/chicken.png (OK)\n57559806 res/drawable/chiken.xml (OK - compressed)\n57560808 res/drawable/chiken1.png (OK)\n57588040 res/drawable/chiken2.png (OK)\n57615960 res/drawable/chiken3.png (OK)\n57642117 res/drawable/common_google_signin_btn_icon_dark.xml (OK - compressed)\n57642466 res/drawable/common_google_signin_btn_icon_dark_focused.xml (OK - compressed)\n57642929 res/drawable/common_google_signin_btn_icon_dark_normal.xml (OK - compressed)\n57643271 res/drawable/common_google_signin_btn_icon_disabled.xml (OK - compressed)\n57643792 res/drawable/common_google_signin_btn_icon_light.xml (OK - compressed)\n57644142 res/drawable/common_google_signin_btn_icon_light_focused.xml (OK - compressed)\n57644602 res/drawable/common_google_signin_btn_icon_light_normal.xml (OK - compressed)\n57644940 res/drawable/common_google_signin_btn_text_dark.xml (OK - compressed)\n57645286 res/drawable/common_google_signin_btn_text_dark_focused.xml (OK - compressed)\n57645748 res/drawable/common_google_signin_btn_text_dark_normal.xml (OK - compressed)\n57646106 res/drawable/common_google_signin_btn_text_disabled.xml (OK - compressed)\n57646637 res/drawable/common_google_signin_btn_text_light.xml (OK - compressed)\n57646985 res/drawable/common_google_signin_btn_text_light_focused.xml (OK - compressed)\n57647446 res/drawable/common_google_signin_btn_text_light_normal.xml (OK - compressed)\n57647770 res/drawable/cow.xml (OK - compressed)\n57649312 res/drawable/debug_panel_icon_arrow_back.xml (OK - compressed)\n57649761 res/drawable/debug_panel_icon_arrow_navigate.xml (OK - compressed)\n57650162 res/drawable/debug_panel_icon_button_background.xml (OK - compressed)\n57650406 res/drawable/debug_panel_icon_error.xml (OK - compressed)\n57650965 res/drawable/debug_panel_icon_share.xml (OK - compressed)\n57652190 res/drawable/debug_panel_icon_success.xml (OK - compressed)\n57652616 res/drawable/debug_panel_icon_warning.xml (OK - compressed)\n57653196 res/drawable/debug_panel_item_action_button_background.xml (OK - compressed)\n57653603 res/drawable/debug_panel_item_mediation_adapter_background.xml (OK - compressed)\n57653963 res/drawable/debug_panel_item_mediation_adapter_icon_shape.xml (OK - compressed)\n57654266 res/drawable/debug_panel_item_navigation_background.xml (OK - compressed)\n57654564 res/drawable/duck.png (OK)\n57661416 res/drawable/duck1.png (OK)\n57688648 res/drawable/duck2.png (OK)\n57722040 res/drawable/duck3.png (OK)\n57748216 res/drawable/external_goose_birds_icongeek26_outline_icongeek26.png (OK)\n57755015 res/drawable/goat.xml (OK - compressed)\n57756864 res/drawable/goose1.png (OK)\n57784096 res/drawable/goose2.png (OK)\n57817572 res/drawable/goose3.png (OK)\n57842140 res/drawable/height_24dp_000000_fill0_wght400_grad0_opsz24.xml (OK - compressed)\n57842545 res/drawable/hourse.xml (OK - compressed)\n57844158 res/drawable/house.xml (OK - compressed)\n57845536 res/drawable/ic_action_meat.png (OK)\n57845955 res/drawable/ic_call_answer.xml (OK - compressed)\n57846684 res/drawable/ic_call_answer_low.xml (OK - compressed)\n57847395 res/drawable/ic_call_answer_video.xml (OK - compressed)\n57847891 res/drawable/ic_call_answer_video_low.xml (OK - compressed)\n57848354 res/drawable/ic_call_decline.xml (OK - compressed)\n57849156 res/drawable/ic_call_decline_low.xml (OK - compressed)\n57849922 res/drawable/ic_herd.xml (OK - compressed)\n57857693 res/drawable/ic_herd_depersonalize.xml (OK - compressed)\n57858293 res/drawable/ic_herd_disband.xml (OK - compressed)\n57858884 res/drawable/ic_herd_leave.xml (OK - compressed)\n57859402 res/drawable/ic_launcher_background.xml (OK - compressed)\n57860450 res/drawable/ic_launcher_foreground.xml (OK - compressed)\n57862196 res/drawable/ic_log.png (OK)\n59122788 res/drawable/ic_logo.png (OK)\n59175174 res/drawable/ic_new_logo.xml (OK - compressed)\n59178506 res/drawable/ic_new_logo_2.xml (OK - compressed)\n59181860 res/drawable/ic_ovos2.png (OK)\n59183463 res/drawable/ic_telegram.xml (OK - compressed)\n59184088 res/drawable/ic_visibility.xml (OK - compressed)\n59184703 res/drawable/ic_visibility_off.xml (OK - compressed)\n59185390 res/drawable/icon.xml (OK - compressed)\n59187804 res/drawable/icon_add.xml (OK - compressed)\n59188208 res/drawable/icon_add_product.xml (OK - compressed)\n59188998 res/drawable/icon_arrow_down.xml (OK - compressed)\n59189463 res/drawable/icon_arrow_up.xml (OK - compressed)\n59189929 res/drawable/icon_background.xml (OK - compressed)\n59190169 res/drawable/icon_check.xml (OK - compressed)\n59190578 res/drawable/icon_date_range.xml (OK - compressed)\n59191063 res/drawable/icon_edit.xml (OK - compressed)\n59191855 res/drawable/icon_expenses.xml (OK - compressed)\n59192659 res/drawable/icon_group.xml (OK - compressed)\n59193276 res/drawable/icon_info.xml (OK - compressed)\n59193722 res/drawable/icon_keyboard_arrow_down.xml (OK - compressed)\n59194144 res/drawable/icon_keyboard_arrow_up.xml (OK - compressed)\n59194544 res/drawable/icon_list.xml (OK - compressed)\n59195104 res/drawable/icon_menu.xml (OK - compressed)\n59195499 res/drawable/icon_money.xml (OK - compressed)\n59196014 res/drawable/icon_more_vert.xml (OK - compressed)\n59196442 res/drawable/icon_open_box.xml (OK - compressed)\n59197571 res/drawable/icon_sale.xml (OK - compressed)\n59198362 res/drawable/icon_search_off.xml (OK - compressed)\n59198997 res/drawable/icon_setting.xml (OK - compressed)\n59199787 res/drawable/icon_splash_screen.xml (OK - compressed)\n59202098 res/drawable/icon_trash.xml (OK - compressed)\n59202768 res/drawable/icon_unknow.xml (OK - compressed)\n59203473 res/drawable/icon_vk_video.xml (OK - compressed)\n59204561 res/drawable/icon_warning.xml (OK - compressed)\n59204964 res/drawable/icons8__meat100.png (OK)\n59206896 res/drawable/icons8__meat30.png (OK)\n59207512 res/drawable/icons8__meat60.png (OK)\n59208600 res/drawable/icons_chicken_s.png (OK)\n59210896 res/drawable/icons_cow.png (OK)\n59214100 res/drawable/icons_farming_1.png (OK)\n59216120 res/drawable/icons_farming_2.png (OK)\n59218964 res/drawable/icons_farming_pets.png (OK)\n59222616 res/drawable/icons_goat.png (OK)\n59225308 res/drawable/icons_hourse.png (OK)\n59228596 res/drawable/icons_pets.png (OK)\n59231328 res/drawable/icons_pig.png (OK)\n59234072 res/drawable/icons_plant.png (OK)\n59237212 res/drawable/icons_rabbit.png (OK)\n59240344 res/drawable/icons_sheep.png (OK)\n59243320 res/drawable/livestock.png (OK)\n59265365 res/drawable/logo.xml (OK - compressed)\n59266271 res/drawable/monetization_ads_divkit_button_background.xml (OK - compressed)\n59266616 res/drawable/monetization_ads_divkit_cursor_drawable.xml (OK - compressed)\n59266923 res/drawable/monetization_ads_divkit_div_button_background.xml (OK - compressed)\n59267200 res/drawable/monetization_ads_divkit_div_gallery_item_border.xml (OK - compressed)\n59267559 res/drawable/monetization_ads_divkit_error_counter_background.xml (OK - compressed)\n59267934 res/drawable/monetization_ads_divkit_native_animation_background.xml (OK - compressed)\n59268279 res/drawable/monetization_ads_divkit_neutral_counter_background.xml (OK - compressed)\n59268651 res/drawable/monetization_ads_divkit_table_cell_background.xml (OK - compressed)\n59268945 res/drawable/monetization_ads_divkit_warning_counter_background.xml (OK - compressed)\n59269326 res/drawable/monetization_ads_divkit_warning_error_counter_background.xml (OK - compressed)\n59269789 res/drawable/monetization_ads_instream_internal_advertiser.xml (OK - compressed)\n59270919 res/drawable/monetization_ads_instream_internal_advertiser_social.xml (OK - compressed)\n59276164 res/drawable/monetization_ads_instream_internal_click_button.xml (OK - compressed)\n59278468 res/drawable/monetization_ads_instream_internal_progress_display.xml (OK - compressed)\n59278828 res/drawable/monetization_ads_instream_internal_progress_display_v2.xml (OK - compressed)\n59279173 res/drawable/monetization_ads_instream_internal_skip.xml (OK - compressed)\n59279494 res/drawable/monetization_ads_instream_internal_skip_focused.xml (OK - compressed)\n59281467 res/drawable/monetization_ads_instream_internal_skip_unfocused.xml (OK - compressed)\n59283433 res/drawable/monetization_ads_internal_adtune_control_shape.xml (OK - compressed)\n59283758 res/drawable/monetization_ads_internal_adtune_webview_container_shape.xml (OK - compressed)\n59284099 res/drawable/monetization_ads_internal_adtune_white.xml (OK - compressed)\n59284747 res/drawable/monetization_ads_internal_call_to_action_background.xml (OK - compressed)\n59285046 res/drawable/monetization_ads_internal_call_to_action_background_dark.xml (OK - compressed)\n59285348 res/drawable/monetization_ads_internal_call_to_action_background_light.xml (OK - compressed)\n59285654 res/drawable/monetization_ads_internal_call_to_action_background_shape_blue.xml (OK - compressed)\n59286013 res/drawable/monetization_ads_internal_call_to_action_blue_solid_background.xml (OK - compressed)\n59286348 res/drawable/monetization_ads_internal_call_to_action_blue_stroke_background.xml (OK - compressed)\n59286732 res/drawable/monetization_ads_internal_call_to_action_gradient_yellow_background.xml (OK - compressed)\n59287123 res/drawable/monetization_ads_internal_circular_close_progress.xml (OK - compressed)\n59287537 res/drawable/monetization_ads_internal_close_light.xml (OK - compressed)\n59287970 res/drawable/monetization_ads_internal_controls_background.xml (OK - compressed)\n59288317 res/drawable/monetization_ads_internal_default_adtune_feedback_icon.xml (OK - compressed)\n59288863 res/drawable/monetization_ads_internal_feed_progress.xml (OK - compressed)\n59289418 res/drawable/monetization_ads_internal_fullscreen_content_v1_close_disabled.xml (OK - compressed)\n59289963 res/drawable/monetization_ads_internal_fullscreen_content_v1_close_enabled.xml (OK - compressed)\n59290495 res/drawable/monetization_ads_internal_google_play_icon_white.xml (OK - compressed)\n59291082 res/drawable/monetization_ads_internal_ic_close_gray.xml (OK - compressed)\n59291572 res/drawable/monetization_ads_internal_ic_sound_off_app_install.xml (OK - compressed)\n59292574 res/drawable/monetization_ads_internal_ic_sound_off_default.xml (OK - compressed)\n59292903 res/drawable/monetization_ads_internal_ic_sound_off_default_focused.xml (OK - compressed)\n59293817 res/drawable/monetization_ads_internal_ic_sound_off_default_unfocused.xml (OK - compressed)\n59294721 res/drawable/monetization_ads_internal_ic_sound_on_app_install.xml (OK - compressed)\n59296554 res/drawable/monetization_ads_internal_ic_sound_on_default.xml (OK - compressed)\n59296881 res/drawable/monetization_ads_internal_ic_sound_on_default_focused.xml (OK - compressed)\n59297695 res/drawable/monetization_ads_internal_ic_sound_on_default_unfocused.xml (OK - compressed)\n59298486 res/drawable/monetization_ads_internal_icon_empty.xml (OK - compressed)\n59299323 res/drawable/monetization_ads_internal_icon_grey_solid_background_small_corners.xml (OK - compressed)\n59299646 res/drawable/monetization_ads_internal_instream_adtune_control_v2.xml (OK - compressed)\n59299980 res/drawable/monetization_ads_internal_instream_adtune_control_v2_focused.xml (OK - compressed)\n59300689 res/drawable/monetization_ads_internal_instream_adtune_control_v2_unfocused.xml (OK - compressed)\n59301393 res/drawable/monetization_ads_internal_instream_advertiser_block_background.xml (OK - compressed)\n59301738 res/drawable/monetization_ads_internal_instream_advertiser_block_background_focused.xml (OK - compressed)\n59302077 res/drawable/monetization_ads_internal_instream_advertiser_block_background_unfocused.xml (OK - compressed)\n59302405 res/drawable/monetization_ads_internal_instream_call_to_action_background.xml (OK - compressed)\n59302724 res/drawable/monetization_ads_internal_instream_ic_sound_off_v2.xml (OK - compressed)\n59303047 res/drawable/monetization_ads_internal_instream_ic_sound_on_v2.xml (OK - compressed)\n59303367 res/drawable/monetization_ads_internal_instream_skip_arrow.xml (OK - compressed)\n59303922 res/drawable/monetization_ads_internal_landscape_close_button.xml (OK - compressed)\n59304635 res/drawable/monetization_ads_internal_multibanner_left_button_icon.xml (OK - compressed)\n59305185 res/drawable/monetization_ads_internal_multibanner_right_button_icon.xml (OK - compressed)\n59305733 res/drawable/monetization_ads_internal_mute_checkable_app_install.xml (OK - compressed)\n59306052 res/drawable/monetization_ads_internal_mute_checkable_default.xml (OK - compressed)\n59306386 res/drawable/monetization_ads_internal_mute_checkable_fullscreen_content_v1.xml (OK - compressed)\n59306824 res/drawable/monetization_ads_internal_qrcode_container_background.xml (OK - compressed)\n59307139 res/drawable/monetization_ads_internal_qrcode_view_background.xml (OK - compressed)\n59307441 res/drawable/monetization_ads_internal_rating_bar.xml (OK - compressed)\n59307761 res/drawable/monetization_ads_internal_rewarded_close.xml (OK - compressed)\n59308523 res/drawable/monetization_ads_internal_rewarded_close_verification_background.xml (OK - compressed)\n59308869 res/drawable/monetization_ads_internal_rewarded_close_verification_button_close_background.xml (OK - compressed)\n59309226 res/drawable/monetization_ads_internal_rewarded_close_verification_button_dismiss_background.xml (OK - compressed)\n59309552 res/drawable/monetization_ads_internal_rewarded_close_with_padding.xml (OK - compressed)\n59309891 res/drawable/monetization_ads_internal_rewarded_feedback.xml (OK - compressed)\n59310431 res/drawable/monetization_ads_internal_rewarded_feedback_with_padding.xml (OK - compressed)\n59310778 res/drawable/monetization_ads_internal_rewarded_timer_background.xml (OK - compressed)\n59311123 res/drawable/monetization_ads_internal_sponsored_container_background.xml (OK - compressed)\n59311431 res/drawable/monetization_ads_internal_star_black.xml (OK - compressed)\n59311813 res/drawable/monetization_ads_internal_star_half_black.xml (OK - compressed)\n59312199 res/drawable/monetization_ads_mediation_api_feedback_icon.xml (OK - compressed)\n59312752 res/drawable/monetization_ads_video_progress_bar_background.xml (OK - compressed)\n59313260 res/drawable/notification_action_background.xml (OK - compressed)\n59313792 res/drawable/notification_bg.xml (OK - compressed)\n59314110 res/drawable/notification_bg_low.xml (OK - compressed)\n59314438 res/drawable/notification_icon_background.xml (OK - compressed)\n59314690 res/drawable/notification_tile_bg.xml (OK - compressed)\n59314923 res/drawable/outline_air_24.xml (OK - compressed)\n59315638 res/drawable/outline_analytics_24.xml (OK - compressed)\n59316227 res/drawable/outline_bedtime_24.xml (OK - compressed)\n59316884 res/drawable/outline_book_5_24.xml (OK - compressed)\n59317515 res/drawable/outline_build_24.xml (OK - compressed)\n59318260 res/drawable/outline_cached_24.xml (OK - compressed)\n59318899 res/drawable/outline_cancel_24.xml (OK - compressed)\n59319552 res/drawable/outline_chat_bubble_24.xml (OK - compressed)\n59320072 res/drawable/outline_check_circle_24.xml (OK - compressed)\n59320718 res/drawable/outline_database_24.xml (OK - compressed)\n59321550 res/drawable/outline_description_24.xml (OK - compressed)\n59322134 res/drawable/outline_device_thermostat_24.xml (OK - compressed)\n59322727 res/drawable/outline_dew_point_24.xml (OK - compressed)\n59323611 res/drawable/outline_download_24.xml (OK - compressed)\n59324142 res/drawable/outline_edit_square_24.xml (OK - compressed)\n59324804 res/drawable/outline_egg_24.xml (OK - compressed)\n59325543 res/drawable/outline_file_save_24.xml (OK - compressed)\n59326121 res/drawable/outline_flashlight_off_24.xml (OK - compressed)\n59326665 res/drawable/outline_flashlight_on_24.xml (OK - compressed)\n59327220 res/drawable/outline_info_24.xml (OK - compressed)\n59327897 res/drawable/outline_keep_24.xml (OK - compressed)\n59328389 res/drawable/outline_keep_off_24.xml (OK - compressed)\n59328946 res/drawable/outline_keyboard_arrow_left_24.xml (OK - compressed)\n59329394 res/drawable/outline_keyboard_arrow_right_24.xml (OK - compressed)\n59329829 res/drawable/outline_language_24.xml (OK - compressed)\n59330822 res/drawable/outline_lock_24.xml (OK - compressed)\n59331524 res/drawable/outline_menu_book_24.xml (OK - compressed)\n59332549 res/drawable/outline_no_photography_24.xml (OK - compressed)\n59333370 res/drawable/outline_percent_24.xml (OK - compressed)\n59334043 res/drawable/outline_qr_code_24.xml (OK - compressed)\n59334628 res/drawable/outline_qr_code_scanner_24.xml (OK - compressed)\n59335262 res/drawable/outline_raven_24.xml (OK - compressed)\n59335989 res/drawable/outline_refresh_24.xml (OK - compressed)\n59336580 res/drawable/outline_restaurant_24.xml (OK - compressed)\n59337106 res/drawable/outline_savings_24.xml (OK - compressed)\n59337858 res/drawable/outline_share_24.xml (OK - compressed)\n59338746 res/drawable/outline_upload_24.xml (OK - compressed)\n59339279 res/drawable/outline_videocam_off_24.xml (OK - compressed)\n59339906 res/drawable/outline_work_24.xml (OK - compressed)\n59340504 res/drawable/pig.xml (OK - compressed)\n59342022 res/drawable/pig_and_cow.xml (OK - compressed)\n59343861 res/drawable/plants.xml (OK - compressed)\n59345552 res/drawable/qrcodesvg.png (OK)\n59365040 res/drawable/quail.png (OK)\n59370564 res/drawable/quail1.png (OK)\n59397796 res/drawable/quail2.png (OK)\n59423925 res/drawable/rabbit.xml (OK - compressed)\n59425539 res/drawable/sheep.xml (OK - compressed)\n59427134 res/drawable/test_level_drawable.xml (OK - compressed)\n59427417 res/drawable/tooltip_frame_dark.xml (OK - compressed)\n59427707 res/drawable/tooltip_frame_light.xml (OK - compressed)\n59427985 res/drawable/tractor.xml (OK - compressed)\n59429120 res/drawable/turkeycock.png (OK)\n59437932 res/drawable/turkeys1.png (OK)\n59465168 res/drawable/turkeys2.png (OK)\n59498560 res/drawable/turkeys3.png (OK)\n59524730 res/drawable/vaccines_24dp_000000_fill0_wght400_grad0_opsz24.xml (OK - compressed)\n59525445 res/drawable/vk_logo_white.xml (OK - compressed)\n59526209 res/drawable/weight_24dp_000000_fill0_wght400_grad0_opsz24.xml (OK - compressed)\n59526800 res/drawable/wheat_24dp_000000_fill0_wght400_grad0_opsz24.xml (OK - compressed)\n59527632 res/font/monetization_ads_internal_font_bold.xml (OK - compressed)\n59527997 res/font/monetization_ads_internal_font_light.xml (OK - compressed)\n59528362 res/font/monetization_ads_internal_font_medium.xml (OK - compressed)\n59528727 res/font/monetization_ads_internal_font_regular.xml (OK - compressed)\n59529117 res/font/monetization_ads_internal_font_text_bold.ttf (OK - compressed)\n59586930 res/font/monetization_ads_internal_font_text_light.ttf (OK - compressed)\n59643952 res/font/monetization_ads_internal_font_text_medium.ttf (OK - compressed)\n59701873 res/font/monetization_ads_internal_font_text_regular.ttf (OK - compressed)\n59757114 res/font/monetization_ads_internal_font_text_regular_italic.ttf (OK - compressed)\n59817050 res/interpolator/btn_checkbox_checked_mtrl_animation_interpolator_0.xml (OK - compressed)\n59817338 res/interpolator/btn_checkbox_checked_mtrl_animation_interpolator_1.xml (OK - compressed)\n59817631 res/interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_0.xml (OK - compressed)\n59817921 res/interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1.xml (OK - compressed)\n59818208 res/interpolator/btn_radio_to_off_mtrl_animation_interpolator_0.xml (OK - compressed)\n59818494 res/interpolator/btn_radio_to_on_mtrl_animation_interpolator_0.xml (OK - compressed)\n59818751 res/interpolator/fast_out_slow_in.xml (OK - compressed)\n59819032 res/layout-v26/abc_screen_toolbar.xml (OK - compressed)\n59819772 res/layout-watch-v20/abc_alert_dialog_button_bar_material.xml (OK - compressed)\n59820328 res/layout-watch-v20/abc_alert_dialog_title_material.xml (OK - compressed)\n59820948 res/layout/abc_action_bar_title_item.xml (OK - compressed)\n59821407 res/layout/abc_action_bar_up_container.xml (OK - compressed)\n59821730 res/layout/abc_action_menu_item_layout.xml (OK - compressed)\n59822191 res/layout/abc_action_menu_layout.xml (OK - compressed)\n59822550 res/layout/abc_action_mode_bar.xml (OK - compressed)\n59822899 res/layout/abc_action_mode_close_item_material.xml (OK - compressed)\n59823393 res/layout/abc_activity_chooser_view.xml (OK - compressed)\n59824068 res/layout/abc_activity_chooser_view_list_item.xml (OK - compressed)\n59824720 res/layout/abc_alert_dialog_button_bar_material.xml (OK - compressed)\n59825401 res/layout/abc_alert_dialog_material.xml (OK - compressed)\n59826312 res/layout/abc_alert_dialog_title_material.xml (OK - compressed)\n59827032 res/layout/abc_cascading_menu_item_layout.xml (OK - compressed)\n59827813 res/layout/abc_dialog_title_material.xml (OK - compressed)\n59828406 res/layout/abc_expanded_menu_layout.xml (OK - compressed)\n59828709 res/layout/abc_list_menu_item_checkbox.xml (OK - compressed)\n59829060 res/layout/abc_list_menu_item_icon.xml (OK - compressed)\n59829512 res/layout/abc_list_menu_item_layout.xml (OK - compressed)\n59830177 res/layout/abc_list_menu_item_radio.xml (OK - compressed)\n59830542 res/layout/abc_popup_menu_header_item_layout.xml (OK - compressed)\n59831046 res/layout/abc_popup_menu_item_layout.xml (OK - compressed)\n59831924 res/layout/abc_screen_content_include.xml (OK - compressed)\n59832283 res/layout/abc_screen_simple.xml (OK - compressed)\n59832759 res/layout/abc_screen_simple_overlay_action_mode.xml (OK - compressed)\n59833216 res/layout/abc_search_dropdown_item_icons_2line.xml (OK - compressed)\n59833941 res/layout/abc_search_view.xml (OK - compressed)\n59835111 res/layout/abc_select_dialog_material.xml (OK - compressed)\n59835701 res/layout/abc_tooltip.xml (OK - compressed)\n59836262 res/layout/activity_debug.xml (OK - compressed)\n59836862 res/layout/custom_dialog.xml (OK - compressed)\n59837247 res/layout/debug_panel_item_action_button.xml (OK - compressed)\n59837648 res/layout/debug_panel_item_ad_unit.xml (OK - compressed)\n59838379 res/layout/debug_panel_item_ad_units.xml (OK - compressed)\n59838808 res/layout/debug_panel_item_divider.xml (OK - compressed)\n59839115 res/layout/debug_panel_item_mediation_adapter.xml (OK - compressed)\n59839954 res/layout/debug_panel_item_switch.xml (OK - compressed)\n59840263 res/layout/debug_panel_toolbar.xml (OK - compressed)\n59840796 res/layout/deubg_panel_item_header.xml (OK - compressed)\n59841090 res/layout/deubg_panel_item_key_value.xml (OK - compressed)\n59841537 res/layout/ime_base_split_test_activity.xml (OK - compressed)\n59841816 res/layout/ime_secondary_split_test_activity.xml (OK - compressed)\n59842304 res/layout/monetization_ads_feed_item.xml (OK - compressed)\n59842635 res/layout/monetization_ads_feed_progressbar.xml (OK - compressed)\n59843100 res/layout/monetization_ads_internal_adtune_container.xml (OK - compressed)\n59843874 res/layout/monetization_ads_internal_divkit.xml (OK - compressed)\n59844187 res/layout/monetization_ads_internal_instream_ctv_skin_landscape.xml (OK - compressed)\n59845798 res/layout/monetization_ads_internal_instream_ctv_skin_portrait.xml (OK - compressed)\n59847404 res/layout/monetization_ads_internal_instream_skin_v1.xml (OK - compressed)\n59848429 res/layout/monetization_ads_internal_instream_skin_v2.xml (OK - compressed)\n59850578 res/layout/monetization_ads_internal_instream_skin_v2_redesign.xml (OK - compressed)\n59852578 res/layout/monetization_ads_internal_multibanner_controls.xml (OK - compressed)\n59853204 res/layout/monetization_ads_internal_native_interstitial_close.xml (OK - compressed)\n59853603 res/layout/monetization_ads_internal_native_interstitial_content.xml (OK - compressed)\n59855037 res/layout/monetization_ads_internal_native_interstitial_landscape_horizontal_media.xml (OK - compressed)\n59856681 res/layout/monetization_ads_internal_native_interstitial_landscape_sponsored_container.xml (OK - compressed)\n59857340 res/layout/monetization_ads_internal_native_interstitial_landscape_vetrical_media.xml (OK - compressed)\n59859090 res/layout/monetization_ads_internal_native_interstitial_portrait.xml (OK - compressed)\n59859893 res/layout/monetization_ads_internal_native_rewarded_controls.xml (OK - compressed)\n59860596 res/layout/monetization_ads_internal_native_rewarded_portrait.xml (OK - compressed)\n59861322 res/layout/monetization_ads_internal_outstream_controls_default.xml (OK - compressed)\n59861912 res/layout/notification_action.xml (OK - compressed)\n59862472 res/layout/notification_action_tombstone.xml (OK - compressed)\n59863088 res/layout/notification_template_custom_big.xml (OK - compressed)\n59863956 res/layout/notification_template_icon_group.xml (OK - compressed)\n59864458 res/layout/notification_template_part_chronometer.xml (OK - compressed)\n59864795 res/layout/notification_template_part_time.xml (OK - compressed)\n59865128 res/layout/select_dialog_item_material.xml (OK - compressed)\n59865557 res/layout/select_dialog_multichoice_material.xml (OK - compressed)\n59866080 res/layout/select_dialog_singlechoice_material.xml (OK - compressed)\n59866586 res/layout/splash_screen_view.xml (OK - compressed)\n59866975 res/layout/support_simple_spinner_dropdown_item.xml (OK - compressed)\n59867311 res/mipmap-anydpi-v26/ic_launcher.xml (OK - compressed)\n59867607 res/mipmap-anydpi-v26/ic_launcher_round.xml (OK - compressed)\n59867896 res/mipmap-hdpi-v4/ic_launcher.webp (OK)\n59870872 res/mipmap-hdpi-v4/ic_launcher_foreground.webp (OK)\n59876672 res/mipmap-hdpi-v4/ic_launcher_round.webp (OK)\n59881300 res/mipmap-mdpi-v4/ic_launcher.webp (OK)\n59883164 res/mipmap-mdpi-v4/ic_launcher_foreground.webp (OK)\n59886432 res/mipmap-mdpi-v4/ic_launcher_round.webp (OK)\n59889256 res/mipmap-xhdpi-v4/ic_launcher.webp (OK)\n59893172 res/mipmap-xhdpi-v4/ic_launcher_foreground.webp (OK)\n59902200 res/mipmap-xhdpi-v4/ic_launcher_round.webp (OK)\n59908684 res/mipmap-xxhdpi-v4/ic_launcher.webp (OK)\n59915328 res/mipmap-xxhdpi-v4/ic_launcher_foreground.webp (OK)\n59934852 res/mipmap-xxhdpi-v4/ic_launcher_round.webp (OK)\n59945416 res/mipmap-xxxhdpi-v4/ic_launcher.webp (OK)\n59955300 res/mipmap-xxxhdpi-v4/ic_launcher_foreground.webp (OK)\n59991552 res/mipmap-xxxhdpi-v4/ic_launcher_round.webp (OK)\n60007331 res/raw/monetization_ads_bundled_cert.crt (OK - compressed)\n60008787 res/raw/monetization_ads_keep.xml (OK - compressed)\n60009024 res/raw/monetization_ads_sdkinternalca.crt (OK - compressed)\n60010449 res/xml/backup_rules.xml (OK - compressed)\n60010588 res/xml/data_extraction_rules.xml (OK - compressed)\n60010763 res/xml/debug_panel_file_paths.xml (OK - compressed)\n60010971 res/xml/file_paths.xml (OK - compressed)\n60011224 resources.arsc (OK)\n61816103 DebugProbesKt.bin (OK - compressed)\n61816925 META-INF/NOTICE.md (OK - compressed)\n61817520 META-INF/androidx.activity_activity-compose.version (OK)\n61817604 META-INF/androidx.activity_activity-ktx.version (OK)\n61817684 META-INF/androidx.activity_activity.version (OK)\n61817784 META-INF/androidx.annotation_annotation-experimental.version (OK)\n61817876 META-INF/androidx.appcompat_appcompat-resources.version (OK)\n61817960 META-INF/androidx.appcompat_appcompat.version (OK)\n61818044 META-INF/androidx.arch.core_core-runtime.version (OK - compressed)\n61818180 META-INF/androidx.autofill_autofill.version (OK)\n61818296 META-INF/androidx.camera.featurecombinationquery_featurecombinationquery.version (OK)\n61818392 META-INF/androidx.camera.viewfinder_viewfinder-core.version (OK)\n61818480 META-INF/androidx.camera_camera-camera2-pipe.version (OK)\n61818564 META-INF/androidx.camera_camera-camera2.version (OK)\n61818644 META-INF/androidx.camera_camera-core.version (OK)\n61818732 META-INF/androidx.camera_camera-lifecycle.version (OK)\n61818816 META-INF/androidx.camera_camera-video.version (OK)\n61818896 META-INF/androidx.camera_camera-view.version (OK)\n61818992 META-INF/androidx.compose.animation_animation-core.version (OK)\n61819084 META-INF/androidx.compose.animation_animation.version (OK)\n61819184 META-INF/androidx.compose.foundation_foundation-layout.version (OK)\n61819276 META-INF/androidx.compose.foundation_foundation.version (OK)\n61819376 META-INF/androidx.compose.material3_material3-ripple.version (OK)\n61819476 META-INF/androidx.compose.material3_material3.version (OK)\n61819584 META-INF/androidx.compose.material_material-icons-core.version (OK)\n61819688 META-INF/androidx.compose.material_material-icons-extended.version (OK)\n61819784 META-INF/androidx.compose.material_material-ripple.version (OK)\n61819872 META-INF/androidx.compose.material_material.version (OK)\n61819972 META-INF/androidx.compose.runtime_runtime-annotation.version (OK)\n61820068 META-INF/androidx.compose.runtime_runtime-retain.version (OK)\n61820164 META-INF/androidx.compose.runtime_runtime-saveable.version (OK)\n61820252 META-INF/androidx.compose.runtime_runtime.version (OK)\n61820340 META-INF/androidx.compose.ui_ui-geometry.version (OK)\n61820428 META-INF/androidx.compose.ui_ui-graphics.version (OK)\n61820524 META-INF/androidx.compose.ui_ui-text-google-fonts.version (OK)\n61820608 META-INF/androidx.compose.ui_ui-text.version (OK)\n61820700 META-INF/androidx.compose.ui_ui-tooling-data.version (OK)\n61820792 META-INF/androidx.compose.ui_ui-tooling-preview.version (OK)\n61820876 META-INF/androidx.compose.ui_ui-tooling.version (OK)\n61820960 META-INF/androidx.compose.ui_ui-unit.version (OK)\n61821044 META-INF/androidx.compose.ui_ui-util.version (OK)\n61821120 META-INF/androidx.compose.ui_ui.version (OK)\n61821212 META-INF/androidx.core_core-backported-fixes.version (OK)\n61821288 META-INF/androidx.core_core-ktx.version (OK)\n61821376 META-INF/androidx.core_core-splashscreen.version (OK)\n61821456 META-INF/androidx.core_core-viewtree.version (OK)\n61821528 META-INF/androidx.core_core.version (OK)\n61821620 META-INF/androidx.cursoradapter_cursoradapter.version (OK)\n61821720 META-INF/androidx.customview_customview-poolingcontainer.version (OK)\n61821804 META-INF/androidx.customview_customview.version (OK)\n61821892 META-INF/androidx.drawerlayout_drawerlayout.version (OK)\n61821980 META-INF/androidx.emoji2_emoji2-views-helper.version (OK)\n61822056 META-INF/androidx.emoji2_emoji2.version (OK)\n61822148 META-INF/androidx.exifinterface_exifinterface.version (OK)\n61822228 META-INF/androidx.fragment_fragment.version (OK)\n61822312 META-INF/androidx.graphics_graphics-path.version (OK)\n61822400 META-INF/androidx.graphics_graphics-shapes.version (OK)\n61822500 META-INF/androidx.hilt_hilt-lifecycle-viewmodel-compose.version (OK)\n61822592 META-INF/androidx.hilt_hilt-lifecycle-viewmodel.version (OK)\n61822684 META-INF/androidx.hilt_hilt-navigation-compose.version (OK)\n61822760 META-INF/androidx.hilt_hilt-work.version (OK)\n61822848 META-INF/androidx.interpolator_interpolator.version (OK)\n61822948 META-INF/androidx.lifecycle_lifecycle-livedata-core-ktx.version (OK)\n61823044 META-INF/androidx.lifecycle_lifecycle-livedata-core.version (OK)\n61823136 META-INF/androidx.lifecycle_lifecycle-livedata.version (OK)\n61823228 META-INF/androidx.lifecycle_lifecycle-process.version (OK)\n61823328 META-INF/androidx.lifecycle_lifecycle-runtime-compose.version (OK)\n61823424 META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version (OK)\n61823516 META-INF/androidx.lifecycle_lifecycle-runtime.version (OK)\n61823608 META-INF/androidx.lifecycle_lifecycle-service.version (OK)\n61823708 META-INF/androidx.lifecycle_lifecycle-viewmodel-compose.version (OK)\n61823804 META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version (OK)\n61823908 META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version (OK)\n61824000 META-INF/androidx.lifecycle_lifecycle-viewmodel.version (OK)\n61824076 META-INF/androidx.loader_loader.version (OK)\n61824168 META-INF/androidx.navigation_navigation-common.version (OK)\n61824260 META-INF/androidx.navigation_navigation-compose.version (OK)\n61824352 META-INF/androidx.navigation_navigation-runtime.version (OK)\n61824456 META-INF/androidx.navigationevent_navigationevent-compose.version (OK)\n61824552 META-INF/androidx.navigationevent_navigationevent.version (OK)\n61824648 META-INF/androidx.profileinstaller_profileinstaller.version (OK)\n61824736 META-INF/androidx.recyclerview_recyclerview.version (OK)\n61824812 META-INF/androidx.room_room-ktx.version (OK)\n61824892 META-INF/androidx.room_room-runtime.version (OK)\n61824984 META-INF/androidx.savedstate_savedstate-compose.version (OK)\n61825072 META-INF/androidx.savedstate_savedstate-ktx.version (OK)\n61825156 META-INF/androidx.savedstate_savedstate.version (OK)\n61825244 META-INF/androidx.sqlite_sqlite-framework.version (OK)\n61825320 META-INF/androidx.sqlite_sqlite.version (OK)\n61825408 META-INF/androidx.startup_startup-runtime.version (OK)\n61825492 META-INF/androidx.tracing_tracing-ktx.version (OK)\n61825572 META-INF/androidx.tracing_tracing.version (OK)\n61825656 META-INF/androidx.transition_transition.version (OK)\n61825756 META-INF/androidx.vectordrawable_vectordrawable-animated.version (OK)\n61825848 META-INF/androidx.vectordrawable_vectordrawable.version (OK)\n61825952 META-INF/androidx.versionedparcelable_versionedparcelable.version (OK)\n61826036 META-INF/androidx.viewpager2_viewpager2.version (OK)\n61826124 META-INF/androidx.viewpager_viewpager.version (OK)\n61826204 META-INF/androidx.window_window-core.version (OK)\n61826280 META-INF/androidx.window_window.version (OK)\n61826364 META-INF/androidx.work_work-runtime-ktx.version (OK)\n61826444 META-INF/androidx.work_work-runtime.version (OK)\n61826532 META-INF/androidx/annotation/annotation/LICENSE.txt (OK - compressed)\n61830180 META-INF/androidx/collection/collection-ktx/LICENSE.txt (OK - compressed)\n61833824 META-INF/androidx/collection/collection/LICENSE.txt (OK - compressed)\n61837463 META-INF/androidx/hilt/hilt-common/LICENSE.txt (OK - compressed)\n61841118 META-INF/androidx/lifecycle/lifecycle-common-java8/LICENSE.txt (OK - compressed)\n61844767 META-INF/androidx/lifecycle/lifecycle-common/LICENSE.txt (OK - compressed)\n61848406 META-INF/androidx/room/room-common/LICENSE.txt (OK - compressed)\n61852052 META-INF/com.google.dagger_dagger-lint-aar.version (OK)\n61852132 META-INF/com.google.dagger_dagger.version (OK)\n61852216 META-INF/com.google.dagger_hilt-android.version (OK)\n61852300 META-INF/com.google.dagger_hilt-core.version (OK)\n61852398 META-INF/com/yandex/android/mobileads/verification.properties (OK - compressed)\n61852624 META-INF/io/appmetrica/analytics/analytics/verification.properties (OK - compressed)\n61852828 META-INF/kotlinx_coroutines_android.version (OK)\n61852904 META-INF/kotlinx_coroutines_core.version (OK)\n61853025 META-INF/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/verification.properties (OK - compressed)\n61853258 META-INF/services/coil3.util.FetcherServiceLoaderTarget (OK - compressed)\n61853416 META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler (OK - compressed)\n61853563 META-INF/services/kotlinx.coroutines.internal.MainDispatcherFactory (OK - compressed)\n61853676 barcode-scanning-common.properties (OK - compressed)\n61853788 barcode-scanning.properties (OK - compressed)\n61853883 common.properties (OK - compressed)\n61853982 firebase-annotations.properties (OK - compressed)\n61854093 firebase-components.properties (OK - compressed)\n61854206 firebase-encoders-json.properties (OK - compressed)\n61854317 firebase-encoders.properties (OK - compressed)\n61854411 image.properties (OK - compressed)\n61854526 kotlin/annotation/annotation.kotlin_builtins (OK - compressed)\n61855144 kotlin/collections/collections.kotlin_builtins (OK - compressed)\n61857113 kotlin/concurrent/atomics/atomics.kotlin_builtins (OK - compressed)\n61858298 kotlin/coroutines/coroutines.kotlin_builtins (OK - compressed)\n61858486 kotlin/internal/internal.kotlin_builtins (OK - compressed)\n61858904 kotlin/kotlin.kotlin_builtins (OK - compressed)\n61864473 kotlin/ranges/ranges.kotlin_builtins (OK - compressed)\n61865921 kotlin/reflect/reflect.kotlin_builtins (OK - compressed)\n61867434 okhttp3/internal/publicsuffix/NOTICE (OK - compressed)\n61867660 okhttp3/internal/publicsuffix/publicsuffixes.gz (OK)\n61909123 play-services-ads-identifier.properties (OK - compressed)\n61909243 play-services-appset.properties (OK - compressed)\n61909354 play-services-base.properties (OK - compressed)\n61909467 play-services-basement.properties (OK - compressed)\n61909597 play-services-mlkit-barcode-scanning.properties (OK - compressed)\n61909725 play-services-tasks.properties (OK - compressed)\n61909830 transport-api.properties (OK - compressed)\n61909936 transport-backend-cct.properties (OK - compressed)\n61910046 transport-runtime.properties (OK - compressed)\n61910148 vision-common.properties (OK - compressed)\n61910248 vision-interfaces.properties (OK - compressed)\nVerification succesful\n",
+        "stderr": ""
+      },
+      "sha256": "d444f40914a1f45d24eb47074cedb702193b0ff84813886ffabe22e1be9bd8b7",
+      "status": "PASS"
+    }
+  ],
+  "self_test": {
+    "status": "PASS",
+    "cases": 8
+  },
+  "status": "PASS"
+}

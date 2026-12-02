@@ -1,0 +1,16 @@
+[
+  {
+    "suite": "com.zaroslikov.assistant.llm.FakeEngineTest",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "suite": "com.zaroslikov.assistant.llm.JniLifecycleTest",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "series": "stage3A initial 2048 profile",
+  "n_ctx": 2048,
+  "max_output_tokens": 384,
+  "prototype_guard": "input_tokens + max_output_tokens <= n_ctx",
+  "prototype_max_input_tokens": 1664,
+  "architecture_reserve_tokens": 128,
+  "architecture_max_input_tokens": 1536,
+  "architecture_reserve_enforced_in_existing_prototype": false,
+  "interpretation": "Explicit deviation from ARCHITECTURE section 6. The existing JNI prototype is measured unchanged, equally for both models. No mid-series budget change or hidden context trimming. Report native budget errors and separately observed inputs above 1536. This series does not qualify the production context policy.",
+  "source": "assistant/llm/src/main/cpp/bridge.cpp; docs/assistant/ARCHITECTURE.md"
+}

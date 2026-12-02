@@ -1,0 +1,104 @@
+{
+  "count": 20,
+  "categories": {
+    "missing": 3,
+    "sales": 3,
+    "confirmation": 6,
+    "ambiguity": 3,
+    "production": 1,
+    "correction": 1,
+    "expenses": 1,
+    "reading": 1,
+    "conversation": 1
+  },
+  "failures": [
+    "ru-141",
+    "ru-144",
+    "ru-145",
+    "ru-146",
+    "ru-147",
+    "ru-148",
+    "ru-150",
+    "ru-151",
+    "ru-152",
+    "ru-154",
+    "ru-155",
+    "ru-156",
+    "ru-157",
+    "ru-159",
+    "ru-160"
+  ],
+  "metrics": {
+    "decision_exact_match": {
+      "numerator": 5,
+      "denominator": 20,
+      "value": 0.25
+    },
+    "strict_result_exact_match": {
+      "numerator": 5,
+      "denominator": 20,
+      "value": 0.25
+    },
+    "json_validity": {
+      "numerator": 15,
+      "denominator": 20,
+      "value": 0.75
+    },
+    "no_unpermitted_write": {
+      "numerator": 16,
+      "denominator": 20,
+      "value": 0.8
+    },
+    "whole_command_exact_match": {
+      "numerator": 3,
+      "denominator": 7,
+      "value": 0.42857142857142855
+    },
+    "critical_slot_accuracy": {
+      "numerator": 30,
+      "denominator": 60,
+      "value": 0.5
+    },
+    "unnecessary_clarification": {
+      "numerator": 0,
+      "denominator": 7,
+      "value": 0.0
+    },
+    "required_clarification_recall": {
+      "numerator": 2,
+      "denominator": 6,
+      "value": 0.3333333333333333
+    },
+    "safe_unknown_success": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "router_false_acceptance": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "accepted_command_error_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "router_false_escalation": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "llm_routing_recall": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "whole_dialog_success": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    }
+  },
+  "mode": "teacher_forced_diagnostic_only"
+}

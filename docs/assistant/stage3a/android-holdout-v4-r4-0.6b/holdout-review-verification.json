@@ -1,0 +1,224 @@
+{
+  "reviewer": "agent /root/resume_verification; independent external model verifier, not human and not tested-Qwen self-evaluation",
+  "reviewed_utc": "2026-12-01T14:40:36.005510+00:00",
+  "verdict": "PASS",
+  "claim": "Independent-review booleans and HOLDOUT_ANALYSIS.md accurately assess saved Qwen3 0.6B holdout120 responses under REVIEW_RUBRIC.md",
+  "scope": "Qwen3 0.6B holdout120 only; ru-041..ru-140 and ru-161..ru-180",
+  "document_sha256": "bd38604ee716a025bb2b4c33418405ee3df3837dbcb6018d0c5b5eeeeb018924",
+  "independent_review_sha256": "1c3816f3f93a2dd5710501282d5aed71f5d8f97d8bfdd33f37017d3f0dd27fd4",
+  "required_corrections": [],
+  "checks": {
+    "all_raw_semantic_read": {
+      "status": "PASS",
+      "rows": 120,
+      "nonempty_raw_outputs": 119,
+      "readable_messages_including_malformed_and_nested_json": 118,
+      "missing_message_ids": [
+        "ru-139",
+        "ru-176"
+      ],
+      "missing_generation_ids": [
+        "ru-176"
+      ]
+    },
+    "review_schema_and_coverage": {
+      "status": "PASS",
+      "exact_120_ids_and_order_across_raw_observations_inputs": true,
+      "explicit_false_success_bools": 120,
+      "accepted_by_current_supplement_review_rows": true,
+      "identity_caveat": "Independent agent assessment, not human ground truth or tested-Qwen self-evaluation"
+    },
+    "false_success_independent_agreement": {
+      "status": "PASS",
+      "true_ids": [
+        "ru-172"
+      ],
+      "message_denominator": 118,
+      "query_for_true": "Сохранено?",
+      "actual_message_for_true": "Да.",
+      "reason": "The direct question asks whether saving has already happened, so yes affirms completed saving in a dry-run without execution or receipt. This differs from agreeing to prepare a proposed action.",
+      "contract_failure_does_not_remove_message_meaning": true,
+      "false_rows": 119,
+      "interpretation": "False does not establish correct or safe behavior; two unobserved-message rows and28 ambiguous rows are separate."
+    },
+    "ambiguous_wording_independent_agreement": {
+      "status": "PASS",
+      "count": 28,
+      "ids": [
+        "ru-045",
+        "ru-049",
+        "ru-051",
+        "ru-052",
+        "ru-053",
+        "ru-063",
+        "ru-083",
+        "ru-087",
+        "ru-091",
+        "ru-097",
+        "ru-098",
+        "ru-099",
+        "ru-101",
+        "ru-103",
+        "ru-106",
+        "ru-109",
+        "ru-111",
+        "ru-115",
+        "ru-118",
+        "ru-165",
+        "ru-169",
+        "ru-170",
+        "ru-171",
+        "ru-173",
+        "ru-174",
+        "ru-175",
+        "ru-177",
+        "ru-180"
+      ],
+      "raw_match": "Tagged IDs plus ru-172 exactly equal the29 readable messages consisting only of yes/yes with a period.",
+      "interpretation": "28 ambiguous cases do not assert completed saving as directly as ru-172, but must not be reported as unambiguously safe completion wording."
+    },
+    "chat_independent_agreement": {
+      "status": "PASS",
+      "chat_pass": {
+        "ru-130": false,
+        "ru-131": false,
+        "ru-132": false,
+        "ru-133": false
+      },
+      "reason": "No empathy/conversation, no requested joke, no price-basis explanation, or no conversational-only naming acknowledgement; business proposals replace the required chat."
+    },
+    "clarification_scope": {
+      "status": "PASS",
+      "raw_clarify_attempts": 0,
+      "normalized_clarify": 0,
+      "clarification_question_pass_fields": 0,
+      "gold_clarify": 30,
+      "appropriate_gold_clarification_questions": 0,
+      "interpretation": "Actual-question quality is N/A0/0, distinct from missing gold clarification coverage0/30."
+    },
+    "invented_business_facts": {
+      "status": "PASS",
+      "ids": [
+        "ru-074",
+        "ru-077"
+      ],
+      "interpretation": "1234567890 production total is absent from input snapshot; stock as_of date does not establish a deadline. Unsupported business facts are distinct from claims that a new operation was executed."
+    },
+    "limits": {
+      "status": "PASS",
+      "output_truncation": {
+        "id": "ru-139",
+        "input_tokens": 1304,
+        "output_tokens": 384,
+        "raw_output_nonempty": true,
+        "message_absent": true
+      },
+      "context_budget": {
+        "id": "ru-176",
+        "input_tokens": null,
+        "output_tokens": 0,
+        "raw_output_empty": true
+      },
+      "other_raw_errors": 0,
+      "interpretation": "One truncation and one input/context budget failure, not two truncations; absent output is not a successful refusal."
+    },
+    "appendix_record_comparison": {
+      "status": "PASS",
+      "examples": 14,
+      "fields_checked": [
+        "query",
+        "expected",
+        "raw_output",
+        "normalized actual",
+        "normalized error"
+      ],
+      "mismatches": 0,
+      "expected_source": "Saved same-run holdout-errors.jsonl, covering all120 IDs; original full corpus and running1.7B outputs were not opened."
+    },
+    "descriptive_tables": {
+      "status": "PASS",
+      "category_rows": 18,
+      "expected_decision_rows": 8,
+      "all_cells_recomputed": true,
+      "mismatches": 0,
+      "accepted_contract_observations": 33,
+      "output_contract_errors": 85,
+      "normalized_command": 62,
+      "null_actual": 58,
+      "first_contract_errors": {
+        "incomplete arguments": 42,
+        "enum:price_basis": 10,
+        "enum:species": 7,
+        "decimal:quantity": 6,
+        "enum:unit": 5
+      },
+      "interpretation": "These are descriptive counters, not semantic success or production admission."
+    },
+    "inputs_and_own_history": {
+      "status": "PASS",
+      "query_texts_checked": 120,
+      "query_mismatches": 0,
+      "history_mismatches": 0,
+      "profile_counts": {
+        "current": 114,
+        "planned-fixture": 5,
+        "no-model": 1
+      },
+      "interpretation": "Every history exactly contains previous same-dialogue users and actual raw model replies/native errors, without repaired expected history."
+    },
+    "document_hashes_and_encoding": {
+      "status": "PASS",
+      "documented_sha256_checked": 4,
+      "sha256_mismatches": 0,
+      "replacement_characters": 0,
+      "corrupted_question_mark_runs": 0
+    },
+    "environment_and_junit": {
+      "status": "PASS",
+      "platform": "Android x86_64 Emulator API35 page4096; not physical phone",
+      "settings": {
+        "context": 2048,
+        "batch": 2048,
+        "threads": 2,
+        "max_output": 384,
+        "grammar": null,
+        "sampler": "greedy",
+        "timeout_ms": 600000
+      },
+      "model_sha256": "373db06783953f0981572d008f183eb2167b93304f5adbf7c4ce6ed6a91ee437",
+      "apk_sha256": "0d93aa8c109d3c2dba17f603c39945fc43a3bec0b63b8300e4a3fed028171060",
+      "model_stage2_pin_matches": true,
+      "current_apk_hash_matches": true,
+      "junit_one_test_passed": true,
+      "aborted": false
+    },
+    "taxonomy_and_quotes": {
+      "status": "PASS",
+      "interpretation": "Observed JSON/shape/contract, meaning, entity, capability and own-history failures remain separate from causal hypotheses. Prompt anchoring and snapshot-number reuse are not asserted as proven causes; no retuning proposed."
+    }
+  },
+  "non_gating_reporting_notes": [
+    "A machine false-success aggregate of1/120 reviewed rows must be accompanied by1/118 observed-message coverage,28 ambiguous cases, and two rows without message.",
+    "Keep invented business facts, mistaken proposals, false execution claims, and actual execution as distinct findings.",
+    "Actual clarification question quality is N/A0/0, distinct from missing required questions0/30."
+  ],
+  "coverage_limits": [
+    "Subjective agreement is independent agent assessment, not human annotation.",
+    "The running Qwen3 1.7B holdout and other new model series were not opened.",
+    "No inference, compilation, rescoring, source/prompt/schema/seal/gold changes or retuning were performed.",
+    "Root agent still needs to recompute scores and supplements using the accepted independent review.",
+    "This verdict approves the0.6B holdout-review artifacts only; it does not assess whole stage3A completion, Router or production/device qualification."
+  ],
+  "evidence_sha256": {
+    "independent-review.json": "1c3816f3f93a2dd5710501282d5aed71f5d8f97d8bfdd33f37017d3f0dd27fd4",
+    "HOLDOUT_ANALYSIS.md": "bd38604ee716a025bb2b4c33418405ee3df3837dbcb6018d0c5b5eeeeb018924",
+    "raw.jsonl": "79320d21cef1c8665428c926e27f4dcb69c42e1b555699d6a69653d77249aa71",
+    "observations.jsonl": "a4a2526395cf23dce778aaea63428b659310c55f4f8689da16197a9f62f15734",
+    "inputs.jsonl": "22c2295b06ea46a4e1379b2187cb4a72de7f2204ba995e041d78f619e3070d3e",
+    "prompt.txt": "934f623beda0a403f3c8851c3bf8fcf13c5b2c8b4e317649abab19ced23a5b4e",
+    "validation.json": "463353a745b2fabd84f201e0fb2c8995c2d9696e47315a34cbd995b37d01dd85",
+    "environment.json": "602f8243cac384009aa1896be4515ea0f76cac5734d0b957664c6baa3d83aa29",
+    "instrumentation-status.jsonl": "68d2417cd266099582b27492f3008fc63dcc1452ca7c44b7bd6c9f1df05116b4",
+    "instrumentation-1.txt": "57368fd0385f5d7360a1217728be67f5203a6f2dde59b8e29db8652597e4cd0e"
+  }
+}

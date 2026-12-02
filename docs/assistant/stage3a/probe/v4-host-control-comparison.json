@@ -1,0 +1,24 @@
+{
+  "status": "diagnostic_only_not_qualification",
+  "reason": "Calibration subset, not complete independent or full60 comparison; initial substantive host mismatch remains disqualifying",
+  "comparisons": [
+    {
+      "id": "ru-001",
+      "raw_equal": true,
+      "input_tokens_equal": true,
+      "output_tokens_equal": true
+    },
+    {
+      "id": "ru-002",
+      "raw_equal": true,
+      "input_tokens_equal": true,
+      "output_tokens_equal": true
+    },
+    {
+      "id": "ru-003",
+      "raw_equal": true,
+      "input_tokens_equal": true,
+      "output_tokens_equal": true
+    }
+  ]
+}

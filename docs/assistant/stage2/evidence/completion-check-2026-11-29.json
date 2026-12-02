@@ -1,0 +1,50 @@
+{
+  "frozen_matches": {
+    "corpus.jsonl": true,
+    "fixtures.json": true,
+    "calibration.json": true,
+    "holdout.json": true,
+    "case.schema.json": true,
+    "observation.schema.json": true,
+    "run.schema.json": true,
+    "PROTOCOL.md": true,
+    "evaluate.py": true,
+    "validate.py": true,
+    "build_corpus.py": true,
+    "test_evaluate.py": true,
+    "validation-report.json": true,
+    "README.md": true,
+    "REVIEW.md": true
+  },
+  "reviewed_source_matches": {
+    "assistant/llm/src/main/cpp/bridge.cpp": true,
+    "assistant/llm/src/main/cpp/CMakeLists.txt": true,
+    "assistant/llm/src/main/java/com/zaroslikov/assistant/llm/LlmEngine.kt": true,
+    "assistant/llm/src/androidTest/java/com/zaroslikov/assistant/llm/NativeSmokeTest.kt": true,
+    "assistant/llm/src/test/java/com/zaroslikov/assistant/llm/JniLifecycleTest.kt": true,
+    "assistant/llm/build.gradle.kts": true,
+    "assistant/llm/consumer-rules.pro": true
+  },
+  "markdown_links_checked": 40,
+  "markdown_links_pass": true,
+  "python_syntax": "PASS",
+  "models": [
+    {
+      "repo": "Qwen/Qwen3-0.6B",
+      "bytes": 484220288,
+      "sha256": "373db06783953f0981572d008f183eb2167b93304f5adbf7c4ce6ed6a91ee437",
+      "host_validation": "PASS"
+    },
+    {
+      "repo": "Qwen/Qwen3-1.7B",
+      "bytes": 1282439552,
+      "sha256": "b7a7dfc98e59b4ceb2abaa822c683ec9c2471ff4c54db7536eaa5008c38432af",
+      "host_validation": "PASS"
+    }
+  ],
+  "head": "ba01798b9dd090c58277e0040381c89aa621e3e6",
+  "staged_paths": [],
+  "adb_devices": "List of devices attached\n\n",
+  "android_runtime": "not measured; no device",
+  "stage3": "not authorized; not started"
+}

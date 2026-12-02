@@ -1,0 +1,22 @@
+{
+  "host": "Windows x86_64; CPU only; no phone resource qualification",
+  "android": {
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+    "abi": "x86_64",
+    "api": "35"
+  },
+  "executable_sha256": "9cd8308ab8d6e10bd2b8cba53eef3ac0dfe10497d6ecefa08d36e00334181024",
+  "apk_sha256": "dc645bab1cfb4d42f2d0f47e80e27eda3a90f29f8843bb4bc4c5ac59195e5da7",
+  "input_sha256": "a61a025aedb8a3fdab6a7ab832e3f7902b2f8ba104774e05a2b5ebb9610d8a67",
+  "prompt_sha256": "6f7a51e4f4b809a8ac28b6c3d5e2473de9d349763f8b1408c902f08c3856d04c",
+  "start_wall": "2026-11-30T15:23:29Z",
+  "settings": {
+    "context": 2048,
+    "batch": 2048,
+    "threads": 2,
+    "max_output": 384,
+    "grammar": null,
+    "sampler": "greedy",
+    "timeout_ms": 180000
+  }
+}

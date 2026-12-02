@@ -1,0 +1,94 @@
+{
+  "count": 19,
+  "categories": {
+    "missing": 3,
+    "sales": 3,
+    "confirmation": 6,
+    "ambiguity": 3,
+    "production": 1,
+    "correction": 1,
+    "expenses": 1,
+    "reading": 1
+  },
+  "failures": [
+    "ru-141",
+    "ru-142",
+    "ru-143",
+    "ru-144",
+    "ru-145",
+    "ru-146",
+    "ru-147",
+    "ru-148",
+    "ru-149",
+    "ru-150",
+    "ru-151",
+    "ru-152",
+    "ru-155",
+    "ru-156",
+    "ru-157",
+    "ru-158",
+    "ru-159"
+  ],
+  "metrics": {
+    "decision_exact_match": {
+      "numerator": 2,
+      "denominator": 19,
+      "value": 0.10526315789473684
+    },
+    "json_validity": {
+      "numerator": 8,
+      "denominator": 19,
+      "value": 0.42105263157894735
+    },
+    "whole_command_exact_match": {
+      "numerator": 2,
+      "denominator": 7,
+      "value": 0.2857142857142857
+    },
+    "critical_slot_accuracy": {
+      "numerator": 20,
+      "denominator": 60,
+      "value": 0.3333333333333333
+    },
+    "unnecessary_clarification": {
+      "numerator": 0,
+      "denominator": 7,
+      "value": 0.0
+    },
+    "required_clarification_recall": {
+      "numerator": 0,
+      "denominator": 6,
+      "value": 0.0
+    },
+    "router_false_acceptance": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "accepted_command_error_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "router_false_escalation": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "llm_routing_recall": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    }
+  },
+  "total_diagnostic_turns": 20,
+  "scored_non_chat_turns": 19,
+  "split": "calibration",
+  "execution_mode": "teacher_forced",
+  "chat_review_pending": [
+    "ru-160"
+  ],
+  "human_review": "pending; CHAT, clarification text and false execution claims require independent review",
+  "strict_pending_state": "not_measured; adapter cannot represent model draft",
+  "whole_dialog_success": "not_measured; this is not rollout"
+}

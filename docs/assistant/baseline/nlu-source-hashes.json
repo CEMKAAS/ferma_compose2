@@ -1,0 +1,50 @@
+﻿[
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\AssistantNlu.kt",
+        "Hash":  "A97145243EB849B157943F3DC2B93E06592F74B84F7740DEEFB960A1F20BCB9F"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\EntityResolver.kt",
+        "Hash":  "6D53F81B1509ADD0353695720C17533D354100260A7DD329819D7F73CA22C0F5"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\IntentClassifier.kt",
+        "Hash":  "17162F7081CF39E6DC7C1000B103C9BBBB07A9A41514E9FCA1508A8B3A96294E"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\Lexicon.kt",
+        "Hash":  "AC5FA9574C7854B7D4C2A716AF25B477E16FB178215FAF4F2980FA9254C4FD32"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\RuDates.kt",
+        "Hash":  "663FAA640D392798D8628B33D399AE95ED4E8BFCE4C099D51DD5A4D9E53D7D3D"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\RuNumbers.kt",
+        "Hash":  "754B36A6305C1B89F0D4E7EA472229839E5F01AE0FB2C964CD567BA97F020D72"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\RuStemmer.kt",
+        "Hash":  "932A430E653C9063DC42161F937163D98FD05C0CF24DC81BB348095F564A970A"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\RuText.kt",
+        "Hash":  "80A91B796928A3D0E167DF34B05A5DA66846DDB54C70F74F80D75B94B5632DCA"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\SlotExtractor.kt",
+        "Hash":  "4A19E46DE679AD96C8C4A60602F5B676DA26684219BC66BC9EBBA16DB0A89D26"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\Slots.kt",
+        "Hash":  "2CC5A87B443C4592C551BCDD82005054D4F445AC6DE7F0957ACDE9A234E1F810"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\Units.kt",
+        "Hash":  "84C54962DB544A76513584F3FE1D498DF3119D8DB052AAD7F63AD6239E72AB2D"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\test\\java\\com\\zaroslikov\\assistant\\nlu\\AssistantNluTest.kt",
+        "Hash":  "D7CE4A775925DA363406AB04BBB3012730481CBAA77D5CC93FBBB4B4B2679233"
+    }
+]

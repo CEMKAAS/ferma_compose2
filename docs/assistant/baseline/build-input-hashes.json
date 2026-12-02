@@ -1,0 +1,22 @@
+﻿[
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\gradle\\libs.versions.toml",
+        "Hash":  "568DCC4033099A541D290F4295FCC3F690E59AEE81325FE3F5C0EC753CA32401"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\settings.gradle.kts",
+        "Hash":  "9AF26E44AFD6793AF26A2832CA58A1C891F89E4E2D41B2E4813A6FAB9C4871F2"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\gradle\\wrapper\\gradle-wrapper.properties",
+        "Hash":  "BF0DA8F0C11AD87D09D0F147CBF35A0C60C8785E909362C21B8D133C6AC91B81"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\app\\build.gradle.kts",
+        "Hash":  "9AFC630C40FFAEAF8F5BCDB1CE15B4027777017BCA3D97C3A633F10A8A7E47DC"
+    },
+    {
+        "Path":  "D:\\Work\\_Project\\ferma_compose2\\assistant\\build.gradle.kts",
+        "Hash":  "6B1D7229A82D72EA1B6483EBF170558C2D23C8A971174B66ACB02365C5F200A8"
+    }
+]

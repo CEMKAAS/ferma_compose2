@@ -1,0 +1,17 @@
+{
+  "status": "GENERATION_COMPLETE_REVIEW_PENDING_AFTER_RECOVERY",
+  "canonical_teacher_datasets": {
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-calibration-0.6b": 20,
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-calibration-1.7b": 20,
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-0.6b": 20,
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete": 20
+  },
+  "teacher_total": 80,
+  "warm_measured_total": 60,
+  "separate_warmups": 2,
+  "interrupted_original_manifest_preserved": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\manifest.json",
+  "final_dataset": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete",
+  "recovery_manifest_sha256": "d55b95052e57e142cc230622bfe3fa7ef56506edb761ead037f18049513fb3d0",
+  "boundary": "Stage3A only; no phone/3B/4/Router/business operations",
+  "completed_utc": "2026-12-02T07:06:22.017955+00:00"
+}

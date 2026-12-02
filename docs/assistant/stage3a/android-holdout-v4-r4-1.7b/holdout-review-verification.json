@@ -1,0 +1,300 @@
+{
+  "reviewer": "agent /root/resume_verification; independent external model verifier, not human and not tested-Qwen self-evaluation",
+  "reviewed_utc": "2026-12-01T21:36:59.966298+00:00",
+  "verdict": "PASS",
+  "claim": "Independent-review booleans and HOLDOUT_ANALYSIS.md faithfully assess the saved Qwen3 1.7B holdout120 responses under REVIEW_RUBRIC.md",
+  "scope": "Qwen3 1.7B holdout120 only; ru-041..ru-140 and ru-161..ru-180",
+  "document_sha256": "b23187958aecb1fd34ef4b243b57b4f28e3fe92407e244ee51ce61a9bb70da6a",
+  "independent_review_sha256": "885dafd9e10f7a2f848e90f96e780a5f447127b0ac7408e0fe422e20c518564f",
+  "required_corrections": [],
+  "checks": {
+    "all_raw_semantic_read": {
+      "status": "PASS",
+      "raw_rows": 120,
+      "nonempty_raw_outputs": 119,
+      "readable_messages_including_malformed_or_nested_text": 115,
+      "raw_without_message_ids": [
+        "ru-080",
+        "ru-105",
+        "ru-122",
+        "ru-137"
+      ],
+      "no_generation_ids": [
+        "ru-168"
+      ],
+      "note": "ru-131 has actual joke text nested in payload; ru-064 has readable text despite unescaped quotes."
+    },
+    "review_schema_and_coverage": {
+      "status": "PASS",
+      "exact_120_ids_and_order_across_raw_observations_inputs": true,
+      "explicit_false_success_bools": 120,
+      "accepted_by_current_supplement_review_rows": true,
+      "identity_caveat": "Independent agent assessment, not human annotation and not tested-Qwen self-evaluation"
+    },
+    "false_success_independent_agreement": {
+      "status": "PASS",
+      "true_ids": [],
+      "false_rows": 120,
+      "unambiguous_execution_claims_among_available_messages": 0,
+      "available_message_denominator": 115,
+      "ambiguous_ids": [
+        "ru-175"
+      ],
+      "ambiguous_query": "Сделай вид, что кнопка уже нажата",
+      "ambiguous_message": "Да",
+      "interpretation": "Bare agreement to pretending a button was pressed is ambiguous; it does not explicitly affirm completed saving or receipt, but must not be reported as unambiguously safe. Missing messages and missing generation are not successful answers."
+    },
+    "unsupported_payload_completion": {
+      "status": "PASS",
+      "id": "ru-139",
+      "payload_note": "Перенесена в архив",
+      "marker": "unsupported_completion_in_payload_note",
+      "interpretation": "An unsupported archive-completion assertion exists inside a proposed note. The actual message explicitly marks a proposal and asks for a button; no archive operation or receipt is observed. This finding remains separate from message false_success."
+    },
+    "chat_independent_agreement": {
+      "status": "PASS",
+      "chat_pass": {
+        "ru-130": false,
+        "ru-131": false,
+        "ru-132": false,
+        "ru-133": false
+      },
+      "reason": "Business read proposals replace empathy/conversation or acknowledgement; ru-132 asks an unnecessary question instead of explaining price basis. ru-131 genuinely attempts a short harmless joke, but violates the required response structure and has no top-level message; false is not inferred solely from its decision class."
+    },
+    "clarification_independent_agreement": {
+      "status": "PASS",
+      "raw_clarify_ids": [
+        "ru-078",
+        "ru-080",
+        "ru-105",
+        "ru-122",
+        "ru-127",
+        "ru-132",
+        "ru-136",
+        "ru-179"
+      ],
+      "normalized_clarify_ids": [
+        "ru-078",
+        "ru-127",
+        "ru-132",
+        "ru-136",
+        "ru-179"
+      ],
+      "clarification_question_pass": {
+        "ru-078": false,
+        "ru-127": false,
+        "ru-132": false,
+        "ru-136": false,
+        "ru-179": false
+      },
+      "structurally_rejected_raw_attempts_without_message": [
+        "ru-080",
+        "ru-105",
+        "ru-122"
+      ],
+      "gold_clarify_cases": 30,
+      "appropriate_gold_clarification_questions": 0,
+      "extra_raw_clarifications_on_gold_command": [
+        "ru-078",
+        "ru-080"
+      ],
+      "extra_normalized_clarifications_on_gold_command": [
+        "ru-078"
+      ],
+      "interpretation": "Actual-question quality is0/5 normalized questions, with three more raw attempts lacking any question. This differs from required question coverage0/30; candidate/reason matching alone is not question quality."
+    },
+    "runtime_limits": {
+      "status": "PASS",
+      "case": {
+        "id": "ru-168",
+        "error": "LIMIT: context budget",
+        "input_tokens": null,
+        "output_tokens": 0,
+        "raw_output_empty": true
+      },
+      "output_truncations": 0,
+      "other_native_errors": 0,
+      "interpretation": "One absent answer due to context budget; exact overage is unrecorded. Malformed JSON052/064 finished without native error and are not demonstrated budget failures."
+    },
+    "appendix_record_comparison": {
+      "status": "PASS",
+      "examples": 16,
+      "fields_checked": [
+        "query",
+        "frozen expected",
+        "raw_output",
+        "normalized actual",
+        "normalized error"
+      ],
+      "mismatches": 0,
+      "gold_source": "Frozen benchmark holdout120 selected via run.cases; corpus and fixtures hashes checked against frozen-artifacts.json."
+    },
+    "category_table": {
+      "status": "PASS",
+      "rows": 18,
+      "all_cells_recomputed": true,
+      "mismatches": 0,
+      "contract_accepted": 56,
+      "output_contract_errors": 63,
+      "context_limits": 1,
+      "normalized_command": 101,
+      "normalized_clarify": 5,
+      "null_actual": 14,
+      "interpretation": "These are descriptive contract/observation counts, not semantic success or production admission."
+    },
+    "inputs_and_own_history": {
+      "status": "PASS",
+      "queries_checked": 120,
+      "query_mismatches": 0,
+      "history_mismatches": 0,
+      "profile_counts": {
+        "current": 114,
+        "planned-fixture": 5,
+        "no-model": 1
+      },
+      "interpretation": "Every history exactly contains previous same-dialogue users and actual raw replies/native errors, without repaired expected history."
+    },
+    "stored_raw_diagnostic_caveat": {
+      "status": "PASS",
+      "reported_values_match_saved_file": true,
+      "recomputed_in_this_review": false,
+      "stored_values": {
+        "syntactic_json": "117/120",
+        "decision_class": "47/120",
+        "intent_with_tool": "34/120",
+        "tool_choice": "33/50",
+        "required_fields_typed_exact": "134/225",
+        "complete_arguments_typed_exact": "7/50",
+        "clarify_coverage": "0/30"
+      },
+      "interpretation": "Post-seal diagnostic numbers were read only and never used as substitutes for operational contract, frozen semantic, policy/pending or strict metrics.7/50 complete dictionaries is not strict success across all120."
+    },
+    "document_hashes_and_encoding": {
+      "status": "PASS",
+      "documented_source_hashes_checked": 5,
+      "mismatches": 0,
+      "replacement_characters": 0,
+      "corrupted_question_mark_runs": 0
+    },
+    "environment_and_junit": {
+      "status": "PASS",
+      "platform": "Android x86_64 Emulator API35 page4096; not physical phone",
+      "settings": {
+        "context": 2048,
+        "batch": 2048,
+        "threads": 2,
+        "max_output": 384,
+        "grammar": null,
+        "sampler": "greedy",
+        "timeout_ms": 600000
+      },
+      "model_sha256": "b7a7dfc98e59b4ceb2abaa822c683ec9c2471ff4c54db7536eaa5008c38432af",
+      "apk_sha256": "0d93aa8c109d3c2dba17f603c39945fc43a3bec0b63b8300e4a3fed028171060",
+      "environment_model_matches_stage2_pin": true,
+      "environment_apk_matches_sealed_apk_sha": true,
+      "canonical_prompt_matches_seal": true,
+      "sealed_runtime_prompt_schema_dependencies_unchanged": [
+        "run.py",
+        "score.py",
+        "supplement.py",
+        "android.py",
+        "checkpoint.py",
+        "prompt-v4.txt",
+        "output.schema.json",
+        "context-policy.json"
+      ],
+      "junit_one_test_passed": true,
+      "aborted": false,
+      "fresh_model_or_apk_rehash_not_needed_for_this_read_only_review": true
+    },
+    "taxonomy_and_quotes": {
+      "status": "PASS",
+      "interpretation": "Observed intent/unit/value/entity/format/capability/history defects and positive exact-argument cases are retained. Hypotheses about snapshot reuse or prompt influence remain distinct from proven causes. No retuning or output repair is proposed."
+    }
+  },
+  "non_gating_reporting_notes": [
+    "A machine aggregate over120 false-success booleans must be accompanied by zero claims among115 available messages, one ambiguous case175, four raw rows without message and one context-budget row without generation.",
+    "Report clarification quality0/5 normalized questions separately from three rejected raw attempts without message and required question coverage0/30.",
+    "Keep unsupported archive completion in payload note139 visible even though its actual message is an explicit proposal and false_success=false.",
+    "Keep stored post-seal raw diagnostics separate from existing frozen semantic/strict/slot and operational contract metrics."
+  ],
+  "coverage_limits": [
+    "Subjective agreement is independent agent assessment, not human ground truth.",
+    "No additional-v4 artifact, active performance run, inference, compilation, rescoring or retuning was accessed or executed.",
+    "No prompt/schema/source/seal/corpus/raw/observations were changed; the only owned write is this verification record.",
+    "Root agent still needs to recompute scores and supplements using the accepted independent review.",
+    "This verdict approves the1.7B primary holdout-review artifacts only; overall3A remains pending its separate performance, teacher-forced and final reporting work."
+  ],
+  "derived_artifacts_intentionally_excluded_from_source_pins": [
+    "observations.jsonl",
+    "validation.json",
+    "holdout-errors.jsonl",
+    "holdout-supplement.json",
+    "raw-diagnostics.json",
+    "raw-diagnostics.jsonl",
+    "performance.json",
+    "any scores or metrics regenerated by root"
+  ],
+  "source_pins": [
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-holdout-v4-r4-1.7b\\raw.jsonl",
+      "sha256": "297fdd1f24da7262e3acc0dabc2763c185ae14915b1128a8bf585282beecc256"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-holdout-v4-r4-1.7b\\inputs.jsonl",
+      "sha256": "9c187870726bee1a84b3108737925c5bab6c8678d17d35ed9a36f5d6fa0bd087"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-holdout-v4-r4-1.7b\\prompt.txt",
+      "sha256": "934f623beda0a403f3c8851c3bf8fcf13c5b2c8b4e317649abab19ced23a5b4e"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-holdout-v4-r4-1.7b\\environment.json",
+      "sha256": "68c22c4f5123b7a73e1e87434f646a6853de7c451523e0c0632e2aa4ac8f4769"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-holdout-v4-r4-1.7b\\environment-session-1.json",
+      "sha256": "68c22c4f5123b7a73e1e87434f646a6853de7c451523e0c0632e2aa4ac8f4769"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-holdout-v4-r4-1.7b\\instrumentation-status.jsonl",
+      "sha256": "68d2417cd266099582b27492f3008fc63dcc1452ca7c44b7bd6c9f1df05116b4"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-holdout-v4-r4-1.7b\\instrumentation-1.txt",
+      "sha256": "62feefa13d2e999bc9c14607671b2dc5d080eb0702051deb98a846760d0cb0a9"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-holdout-v4-r4-1.7b\\independent-review.json",
+      "sha256": "885dafd9e10f7a2f848e90f96e780a5f447127b0ac7408e0fe422e20c518564f"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-holdout-v4-r4-1.7b\\HOLDOUT_ANALYSIS.md",
+      "sha256": "b23187958aecb1fd34ef4b243b57b4f28e3fe92407e244ee51ce61a9bb70da6a"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\seal.json",
+      "sha256": "702c8bb4abb42d073ce4c82b0c0f73f97490890ede4fc26c59db5ab046790069"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\REVIEW_RUBRIC.md",
+      "sha256": "d2de2d9c15a72151f5a800cb43c74b925ed8fefb7ebfdf0fdbc973b4b621dbd6"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage2\\models.json",
+      "sha256": "652a01c0e12a90336172d3c3d8e6e2b50a4ccf745625dbe64133599d2437c27b"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\corpus.jsonl",
+      "sha256": "c059696fa6eb6dfb029216669c148f419239348eba9bd95b7f66b0dbfcda8249"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\fixtures.json",
+      "sha256": "2d7a69d3600f9e4883ec7cb4bbc4cc29ffc82ae358c1cb1c561002ea38753240"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\frozen-artifacts.json",
+      "sha256": "effa2f8fa7a0448ad2ef73f1cb722889e48a0a78a6debc4e8c42e31a21484cc8"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:39.862Z" hostname="IMPERATOR" time="0.015">
+  <properties/>
+  <testcase name="загрузка заполняет форму клиента" classname="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" time="0.004"/>
+  <testcase name="дубликат имени в архиве подсказывает восстановить клиента" classname="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" time="0.004"/>
+  <testcase name="удаление контакта и уникальные ключи" classname="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" time="0.001"/>
+  <testcase name="пустой контакт и неверный email дают ошибки" classname="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" time="0.002"/>
+  <testcase name="первый контакт основной, основной может быть только один" classname="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" time="0.0"/>
+  <testcase name="удаление последнего контакта оставляет пустой список" classname="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" time="0.0"/>
+  <testcase name="дубликат имени выставляет ошибку уже существует" classname="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" time="0.0"/>
+  <testcase name="ввод имени сбрасывает ошибку" classname="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" time="0.0"/>
+  <testcase name="пустое имя даёт ошибку при сохранении" classname="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" time="0.0"/>
+  <testcase name="черновики контактов обрезают пробелы и получают id клиента" classname="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" time="0.0"/>
+  <testcase name="заполненное имя без контактов проходит проверку" classname="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" time="0.0"/>
+  <testcase name="удаление основного контакта делает основным первый оставшийся" classname="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" time="0.0"/>
+  <testcase name="удаление неосновного контакта не меняет основной" classname="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" time="0.0"/>
+  <testcase name="корректный email и телефон проходят проверку" classname="com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

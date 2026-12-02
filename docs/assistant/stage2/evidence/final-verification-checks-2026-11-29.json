@@ -1,0 +1,14 @@
+{
+  "local_links": 45,
+  "missing_links": [],
+  "source_files": 7,
+  "source_status": "PASS",
+  "frozen_files": 15,
+  "frozen_status": "PASS",
+  "ignored_models": [
+    ".llama-stage2/models/qwen3-0.6b-q4_k_m.gguf",
+    ".llama-stage2/models/qwen3-1.7b-q4_k_m.gguf"
+  ],
+  "tracked_weights": [],
+  "status": "PASS"
+}

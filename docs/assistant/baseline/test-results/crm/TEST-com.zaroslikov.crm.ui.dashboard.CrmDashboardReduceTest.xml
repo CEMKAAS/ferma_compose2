@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.crm.ui.dashboard.CrmDashboardReduceTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:39.911Z" hostname="IMPERATOR" time="0.025">
+  <properties/>
+  <testcase name="двенадцать месяцев заканчиваются текущим" classname="com.zaroslikov.crm.ui.dashboard.CrmDashboardReduceTest" time="0.001"/>
+  <testcase name="топ клиентов по выручке без клиентов без продаж" classname="com.zaroslikov.crm.ui.dashboard.CrmDashboardReduceTest" time="0.003"/>
+  <testcase name="средний чек — выручка текущего месяца на число заказов" classname="com.zaroslikov.crm.ui.dashboard.CrmDashboardReduceTest" time="0.001"/>
+  <testcase name="выручка за месяц и динамика к прошлому" classname="com.zaroslikov.crm.ui.dashboard.CrmDashboardReduceTest" time="0.0"/>
+  <testcase name="пропущенные месяцы заполняются нулём" classname="com.zaroslikov.crm.ui.dashboard.CrmDashboardReduceTest" time="0.001"/>
+  <testcase name="задачи и взаимодействия получают имена клиентов" classname="com.zaroslikov.crm.ui.dashboard.CrmDashboardReduceTest" time="0.002"/>
+  <testcase name="клиентские метрики считаются по неархивным клиентам" classname="com.zaroslikov.crm.ui.dashboard.CrmDashboardReduceTest" time="0.001"/>
+  <testcase name="без продаж в прошлом месяце динамики нет" classname="com.zaroslikov.crm.ui.dashboard.CrmDashboardReduceTest" time="0.0"/>
+  <testcase name="загрузка, отметка задачи и лист создания" classname="com.zaroslikov.crm.ui.dashboard.CrmDashboardReduceTest" time="0.015"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

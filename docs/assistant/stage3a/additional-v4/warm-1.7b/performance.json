@@ -1,0 +1,113 @@
+{
+  "count": 30,
+  "environment": "Android x86_64 Emulator; not physical smartphone qualification",
+  "percentile_method": "nearest-rank",
+  "population": "All attempts, including native errors. completed_native below excludes native errors, not semantic/JSON failures.",
+  "timeouts": 0,
+  "infrastructure_watchdog_timeouts": 0,
+  "truncated": 0,
+  "context_budget_errors": 0,
+  "prototype_input_limit": 1664,
+  "architecture_input_limit_with_128_reserve": 1536,
+  "architecture_reserve_enforced": false,
+  "architecture_reserve_exceedances_observed": 0,
+  "input_tokens_total": 38940,
+  "output_tokens_total": 2400,
+  "token_totals_scope": "Sum of measured values only; missing counts are not measured, not zero",
+  "input_token_counts_missing": 0,
+  "output_token_counts_missing": 0,
+  "input_tokens": {
+    "n": 30,
+    "p50": 1298,
+    "p95": 1298
+  },
+  "output_tokens": {
+    "n": 30,
+    "p50": 80,
+    "p95": 80
+  },
+  "ttft_ms": {
+    "n": 30,
+    "p50": 190986.5009,
+    "p95": 195018.9046
+  },
+  "generation_ms": {
+    "n": 30,
+    "p50": 211519.982,
+    "p95": 215215.9547
+  },
+  "tokens_per_second": {
+    "n": 30,
+    "p50": 3.89378152395048,
+    "p95": 3.983699227198657
+  },
+  "completed_native": {
+    "count": 30,
+    "ttft_ms": {
+      "n": 30,
+      "p50": 190986.5009,
+      "p95": 195018.9046
+    },
+    "generation_ms": {
+      "n": 30,
+      "p50": 211519.982,
+      "p95": 215215.9547
+    },
+    "tokens_per_second": {
+      "n": 30,
+      "p50": 3.89378152395048,
+      "p95": 3.983699227198657
+    },
+    "first_visible_chunk_ms": {
+      "n": 30,
+      "p50": 190986.5009,
+      "p95": 195018.9046
+    },
+    "adapter_roundtrip_ms": {
+      "n": 30,
+      "p50": 212140.9999999887,
+      "p95": 216187.00000000536
+    }
+  },
+  "latency_populations": {
+    "all_attempts": 30,
+    "native_completed": 30,
+    "native_completed_definition": "error is null; semantic and JSON failures remain included"
+  },
+  "first_visible_chunk_ms": {
+    "n": 30,
+    "p50": 190986.5009,
+    "p95": 195018.9046
+  },
+  "adapter_roundtrip_ms": {
+    "n": 30,
+    "p50": 212140.9999999887,
+    "p95": 216187.00000000536
+  },
+  "timing_bounds": {
+    "native": "Tokenization/prefill through end of native generation, excluding model load and ADB transport",
+    "adapter_roundtrip": "Host receipt through adb publish/poll and receipt of native row, including ADB overhead",
+    "missing_values": "N/A, never zero-filled",
+    "model_load": "One process open per condition; OS file cache uncontrolled; not a cold 30-repeat qualification"
+  },
+  "condition": "Loaded model after one separately retained warmup; identical full prompt; no host inference",
+  "load_observation": {
+    "n": 1,
+    "model_load_ms": 424.4311
+  },
+  "fixed_question_validation": {
+    "syntactic_json": {
+      "numerator": 30,
+      "denominator": 30
+    },
+    "structural_schema": {
+      "numerator": 30,
+      "denominator": 30
+    },
+    "contract_valid": {
+      "numerator": 30,
+      "denominator": 30
+    },
+    "semantic_accuracy": "not_scored; no quality gold or tuning is used for this fixed latency probe"
+  }
+}

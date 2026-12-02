@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.data.room.database.migration.Migration_7_8Test" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:36.289Z" hostname="IMPERATOR" time="0.004">
+  <properties/>
+  <testcase name="колонка herd_id без DEFAULT и NOT NULL — иначе схема не совпадёт с Room" classname="com.zaroslikov.data.room.database.migration.Migration_7_8Test" time="0.002"/>
+  <testcase name="сборная группа удаляется вместе с проектом" classname="com.zaroslikov.data.room.database.migration.Migration_7_8Test" time="0.0"/>
+  <testcase name="herd_id с FK SET NULL на сборную группу и индекс как у Room" classname="com.zaroslikov.data.room.database.migration.Migration_7_8Test" time="0.001"/>
+  <testcase name="старой связи group_id больше нет" classname="com.zaroslikov.data.room.database.migration.Migration_7_8Test" time="0.0"/>
+  <testcase name="миграция с 7 на 8" classname="com.zaroslikov.data.room.database.migration.Migration_7_8Test" time="0.0"/>
+  <testcase name="таблица сборных групп создаётся раньше ссылки на неё" classname="com.zaroslikov.data.room.database.migration.Migration_7_8Test" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

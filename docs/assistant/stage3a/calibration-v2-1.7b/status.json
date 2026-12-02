@@ -1,0 +1,5 @@
+{
+  "status": "stopped_exploratory_host_trial",
+  "reason": "host parity semantic mismatch; additionally example in prompt-v2 corrupted by PowerShell stdin encoding; preserved inputs/raw; no official model conclusions",
+  "count": 6
+}

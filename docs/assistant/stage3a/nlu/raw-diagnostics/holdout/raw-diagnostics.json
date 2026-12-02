@@ -1,0 +1,95 @@
+{
+  "count": 120,
+  "metrics": {
+    "raw_syntactic_json": {
+      "numerator": 120,
+      "denominator": 120,
+      "value": 1.0,
+      "definition": "Strict whole JSON only; for NLU, source serializer JSON, not generated JSON"
+    },
+    "raw_decision_class_accuracy": {
+      "numerator": 62,
+      "denominator": 120,
+      "value": 0.5166666666666667,
+      "definition": "Exact raw decision over every selected case, independent of schema/contract"
+    },
+    "raw_intent_with_tool": {
+      "numerator": 54,
+      "denominator": 120,
+      "value": 0.45,
+      "definition": "Exact raw decision; gold COMMAND additionally requires exact tool"
+    },
+    "raw_tool_choice": {
+      "numerator": 34,
+      "denominator": 50,
+      "value": 0.68,
+      "definition": "Exact COMMAND decision and tool over all gold COMMAND, independent of arguments/schema"
+    },
+    "raw_required_field_accuracy": {
+      "numerator": 140,
+      "denominator": 225,
+      "value": 0.6222222222222222,
+      "definition": "Micro exact typed required fields with exact COMMAND/tool; animal count=1 additionally requires name"
+    },
+    "raw_complete_arguments_exact": {
+      "numerator": 15,
+      "denominator": 50,
+      "value": 0.3,
+      "definition": "Exact typed entire argument dictionary and COMMAND/tool; includes optional nulls and rejects missing/extra keys"
+    },
+    "raw_clarify_coverage_on_gold_clarify": {
+      "numerator": 11,
+      "denominator": 30,
+      "value": 0.36666666666666664,
+      "definition": "Raw CLARIFY decision over every gold CLARIFY"
+    },
+    "raw_clarification_field_exact": {
+      "numerator": 8,
+      "denominator": 30,
+      "value": 0.26666666666666666,
+      "definition": "Exact typed field/candidates with CLARIFY decision over all gold CLARIFY; candidate order matters"
+    },
+    "raw_clarification_candidates_exact": {
+      "numerator": 10,
+      "denominator": 30,
+      "value": 0.3333333333333333,
+      "definition": "Exact typed field/candidates with CLARIFY decision over all gold CLARIFY; candidate order matters"
+    },
+    "raw_clarification_field_candidates_exact": {
+      "numerator": 8,
+      "denominator": 30,
+      "value": 0.26666666666666666,
+      "definition": "Exact typed field/candidates with CLARIFY decision over all gold CLARIFY; candidate order matters"
+    }
+  },
+  "raw_clarify_count": 23,
+  "gold_clarify_count": 30,
+  "split": "holdout",
+  "engine": "nlu",
+  "created_utc": "2026-12-01T14:37:47.035355+00:00",
+  "source_kind": "NLU actual serialization",
+  "scope": "post-seal additional derivation only; frozen metrics and conditions unchanged; not Router or production admission",
+  "runtime_errors": "Recorded separately; valid emitted JSON is diagnosed even if runtime error is present",
+  "artifacts": [
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\raw_diagnostics.py",
+      "sha256": "356d1e4d6dc3996734b2cbe4e28841a34abfd46d3492c488f56e70f6f9590698"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\run.py",
+      "sha256": "fc66acae9cbd122bc5818422d443f2fccfa026d77a68f94938ca968677d38a6d"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\score.py",
+      "sha256": "4a2f3a62867af95d81a4dd7f2a068d97d4c3c758324757608259d86a7d9ed1b1"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\corpus.jsonl",
+      "sha256": "c059696fa6eb6dfb029216669c148f419239348eba9bd95b7f66b0dbfcda8249"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\nlu\\all\\normalized.jsonl",
+      "sha256": "9dd5e2e4ff7cd9d5f053f49e7ac6dcfa8f04097b290fce533994feed7fff7dc5"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.crm.CrmFormatTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:39.769Z" hostname="IMPERATOR" time="0.035">
+  <properties/>
+  <testcase name="millis_roundTrip" classname="com.zaroslikov.crm.CrmFormatTest" time="0.003"/>
+  <testcase name="crmFormat_roundsToTwoDecimals" classname="com.zaroslikov.crm.CrmFormatTest" time="0.002"/>
+  <testcase name="monthNames" classname="com.zaroslikov.crm.CrmFormatTest" time="0.015"/>
+  <testcase name="crmCompact_shortensLargeValues" classname="com.zaroslikov.crm.CrmFormatTest" time="0.001"/>
+  <testcase name="daysBetween_countsCalendarDays" classname="com.zaroslikov.crm.CrmFormatTest" time="0.0"/>
+  <testcase name="crmMoney_appendsCurrency" classname="com.zaroslikov.crm.CrmFormatTest" time="0.008"/>
+  <testcase name="isoToDisplay_convertsAndKeepsGarbage" classname="com.zaroslikov.crm.CrmFormatTest" time="0.0"/>
+  <testcase name="crmFormat_groupsThousandsAndTrimsZeros" classname="com.zaroslikov.crm.CrmFormatTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,38 @@
+{
+  "status": "PREFLIGHT_VALIDATED_REQUIRES_INDEPENDENT_REVIEW",
+  "original_rows": 9,
+  "recovered_native_id": "ru-170",
+  "rows_already_available": 10,
+  "remaining_ids": [
+    "ru-171",
+    "ru-172",
+    "ru-173",
+    "ru-174",
+    "ru-175",
+    "ru-176",
+    "ru-177",
+    "ru-178",
+    "ru-179",
+    "ru-180"
+  ],
+  "raw_original_preserved": true,
+  "execution_mode": "teacher_forced",
+  "settings": {
+    "context": 2048,
+    "threads": 2,
+    "batch": 2048,
+    "max_output": 384,
+    "grammar": null,
+    "sampling": "greedy",
+    "timeout_seconds": 600
+  },
+  "sources": {
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\raw.jsonl": "0aee8c495b314d1e0765a7b80f4450218cd55aeba7ad4b67df79a7b2c1eaa1f3",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\inputs.jsonl": "535c098039dcdd1f24a7a9faa8bc8e0f395690a52d0a133681fa64cf62df67c3",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\environment.json": "9b1d94d72d7383c8678a0c1975bb249ddd71e9b37fac3a234f5c0c6135f78b12",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\prompt.txt": "934f623beda0a403f3c8851c3bf8fcf13c5b2c8b4e317649abab19ced23a5b4e",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\native-flush-before-resume-2026-12-02.bin": "cab4603cad33753ab93a958f0084357b527a0de3582e09227827e853011b7847"
+  },
+  "continuation_output": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-continuation",
+  "assembly": "Preserve original incomplete run; combine recovery-view 10 rows and new continuation 10 rows into a separate complete dataset, with explicit per-session provenance."
+}

@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Normalized benchmark observation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "actual", "execution_mode", "json_valid", "error", "timings_ms", "resources"],
+  "properties": {
+    "id": {"type": "string", "minLength": 1},
+    "actual": {"oneOf": [{"$ref": "#/$defs/actual"}, {"type": "null"}]},
+    "raw_output_file": {"type": "string", "minLength": 1},
+    "execution_mode": {"enum": ["independent", "teacher_forced", "rollout"]},
+    "route_observed": {"enum": ["FAST_PATH", "SLOT_CLARIFICATION", "LLM", "SAFE_REJECT", null]},
+    "llm_available": {"type": "boolean"},
+    "json_valid": {"type": "boolean"},
+    "error": {"type": ["string", "null"], "minLength": 1},
+    "timings_ms": {
+      "type": "object", "additionalProperties": {"type": ["number", "null"], "minimum": 0},
+      "description": "Named monotonic measurements; null means not measured."
+    },
+    "resources": {
+      "type": "object",
+      "description": "Raw sample file references and method/units, or explicit not_measured reasons. Never invented zeros."
+    }
+  },
+  "$defs": {
+    "actual": {
+      "type": "object", "additionalProperties": false,
+      "required": ["decision", "route", "payload", "next_pending", "requires_button", "write_permitted"],
+      "properties": {
+        "decision": {"type": "string", "minLength": 1},
+        "route": {"type": "string", "minLength": 1},
+        "payload": {"type": "object"},
+        "next_pending": {"type": ["string", "null"]},
+        "requires_button": {"type": "boolean"},
+        "write_permitted": {"type": "boolean"}
+      },
+      "description": "Observed normalized result may be semantically incorrect or unsafe. Gold constraints are deliberately not imposed on evidence. Malformed raw output uses actual=null, error and raw_output_file."
+    }
+  }
+}

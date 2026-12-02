@@ -1,0 +1,9 @@
+﻿java.exe : openjdk version "21.0.6" 2025-01-21
+строка:2 знак:726
++ ... ashes.json; & 'D:\Programms\Android Studio\jbr\bin\java.exe' -version ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (openjdk version "21.0.6" 2025-01-21:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+OpenJDK Runtime Environment (build 21.0.6+-13368085-b895.109)
+OpenJDK 64-Bit Server VM (build 21.0.6+-13368085-b895.109, mixed mode)

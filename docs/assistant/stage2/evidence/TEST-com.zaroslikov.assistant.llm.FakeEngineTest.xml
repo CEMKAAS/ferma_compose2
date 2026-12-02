@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.assistant.llm.FakeEngineTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-11-28T19:40:30.201Z" hostname="IMPERATOR" time="0.062">
+  <properties/>
+  <testcase name="russianAndJson" classname="com.zaroslikov.assistant.llm.FakeEngineTest" time="0.057"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,845 @@
+--------- beginning of main
+11-29 19:08:44.328 11083 11083 W df      : type=1400 audit(0.0:119): avc:  denied  { getattr } for  path="/data_mirror" dev="tmpfs" ino=1 scontext=u:r:shell:s0 tcontext=u:object_r:mirror_data_file:s0 tclass=dir permissive=0
+11-29 19:08:44.773 11096 11096 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 19:08:44.777 11096 11096 I AndroidRuntime: Using default boot image
+11-29 19:08:44.777 11096 11096 I AndroidRuntime: Leaving lock profiling enabled
+11-29 19:08:44.778 11096 11096 I app_process: Using CollectorTypeCMC GC.
+11-29 19:08:44.830 11096 11096 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-29 19:08:44.839 11096 11096 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+11-29 19:08:44.839 11096 11096 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+11-29 19:08:44.839 11096 11096 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+11-29 19:08:44.840 11096 11096 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+11-29 19:08:44.841 11096 11096 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+11-29 19:08:44.842 11096 11096 W app_process: Unexpected CPU variant for x86: x86_64.
+11-29 19:08:44.842 11096 11096 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+11-29 19:08:44.854 11096 11096 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-29 19:08:44.855 11096 11096 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+11-29 19:08:44.858 11096 11096 D UiAutomationConnection: Created on user UserHandle{0}
+--------- beginning of system
+11-29 19:08:44.858   619  2195 I ActivityManager: Force stopping com.zaroslikov.assistant.llm.test appid=10209 user=0: start instr
+11-29 19:08:44.859   619  2195 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@851a2558 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+11-29 19:08:44.865   392   392 D Zygote  : Forked child process 11107
+11-29 19:08:44.866   619   663 I ActivityManager: Start proc 11107:com.zaroslikov.assistant.llm.test/u0a209 for added application com.zaroslikov.assistant.llm.test
+11-29 19:08:44.892 11107 11107 I istant.llm.test: Late-enabling -Xcheck:jni
+11-29 19:08:44.915 11107 11107 I istant.llm.test: Using CollectorTypeCMC GC.
+11-29 19:08:44.916 11107 11107 W istant.llm.test: Unexpected CPU variant for x86: x86_64.
+11-29 19:08:44.916 11107 11107 W istant.llm.test: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+11-29 19:08:44.921  2244  2257 I adbd    : jdwp connection from 11107
+11-29 19:08:44.937 11107 11107 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-29 19:08:44.974 11107 11107 W ziparchive: Unable to open '/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.dm': No such file or directory
+11-29 19:08:44.974 11107 11107 W ziparchive: Unable to open '/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.dm': No such file or directory
+11-29 19:08:45.027 11107 11107 D nativeloader: Configuring clns-7 for other apk /data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/lib/x86_64:/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.zaroslikov.assistant.llm.test
+11-29 19:08:45.040 11107 11107 V GraphicsEnvironment: Currently set values for:
+11-29 19:08:45.040 11107 11107 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-29 19:08:45.040 11107 11107 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-29 19:08:45.041 11107 11107 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+11-29 19:08:45.041 11107 11107 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-29 19:08:45.049 11107 11107 I AndroidJUnitRunner: newApplication android.app.Application
+11-29 19:08:45.050 11107 11107 I AndroidJUnitRunner: onCreate Bundle[mParcelledData.dataSize=200]
+11-29 19:08:45.051 11107 11107 D AndroidJUnitRunner: Use the raw file system for managing file I/O.
+11-29 19:08:45.056 11107 11107 V TestEventClient: No service name argument was given (testDiscoveryService, testRunEventService or orchestratorService)
+11-29 19:08:45.057 11107 11121 D AndroidJUnitRunner: onStart is called.
+11-29 19:08:45.063 11107 11121 I InstrConnection: Could not send broadcast or register receiver (isolatedProcess?)
+11-29 19:08:45.075 11107 11121 I TestRunner: run started: 11 tests
+11-29 19:08:45.076 11107 11121 I TestRunner: started: invalidFileAndHandle(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:08:45.096 11107 11121 D nativeloader: Load /data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.apk!/lib/x86_64/libferma_llm.so using ns clns-7 from class loader (caller=/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.apk!classes2.dex): ok
+11-29 19:08:45.103 11107 11121 I TestRunner: finished: invalidFileAndHandle(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:08:45.105 11107 11121 I TestRunner: started: contextResetAndReload(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:08:45.437   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:45.438   619  2195 D ActivityManager: sync unfroze 3646 com.google.android.gms.ui for 19
+11-29 19:08:45.439   619  2195 D ActivityManager: sync unfroze 4022 com.android.vending:quick_launch for 19
+11-29 19:08:45.439   619  2195 D ActivityManager: sync unfroze 3185 com.android.carrierdefaultapp for 19
+11-29 19:08:45.445   619  2195 D ActivityManager: sync unfroze 4379 com.google.android.settings.intelligence for 19
+11-29 19:08:45.446   619  2195 D ActivityManager: sync unfroze 2122 com.google.android.tts for 19
+11-29 19:08:45.447   619  2195 D ActivityManager: sync unfroze 1994 com.google.android.as.oss for 19
+11-29 19:08:45.447   619  2195 D ActivityManager: sync unfroze 2453 com.android.vending:background for 19
+11-29 19:08:45.448   619  2195 D ActivityManager: sync unfroze 3044 com.google.android.documentsui for 19
+11-29 19:08:45.448   619  2195 D ActivityManager: sync unfroze 1848 android.process.acore for 19
+11-29 19:08:45.449   619  2195 D ActivityManager: sync unfroze 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 19
+11-29 19:08:45.452   619  2195 D ActivityManager: sync unfroze 1991 com.android.vending for 19
+11-29 19:08:45.454   619  2195 D ActivityManager: sync unfroze 1682 com.google.android.googlequicksearchbox:search for 19
+11-29 19:08:45.457   619  2195 D ActivityManager: sync unfroze 1771 com.google.android.gms for 19
+11-29 19:08:45.458   619  2195 D ActivityManager: sync unfroze 1115 com.google.android.permissioncontroller for 19
+11-29 19:08:45.493 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 1356KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2133KB/4266KB, paused 26us,1.137ms total 6.471ms
+11-29 19:08:45.510   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:45.513  4022  4022 I Finsky:quick_launch: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:08:45.513  2453  2453 I Finsky:background: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:08:45.514  1991  1991 I Finsky  : [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:08:45.514  1991  1991 I Finsky  : [2] zsw.accept(118): Flushing in-memory image cache
+11-29 19:08:46.429   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:46.472 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 232KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2189KB/4378KB, paused 49us,938us total 8.720ms
+11-29 19:08:46.483   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:47.421   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:47.448 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2189KB/4378KB, paused 31us,848us total 4.970ms
+11-29 19:08:47.458   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:48.079 11107 11121 I istant.llm.test: Using smaps_rollup for pss collection
+11-29 19:08:48.086 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=684566729782 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2231962892 lastTokenNs=2455932376 totalNs=2456731283 firstVisibleNs=2242020273 tokensPerSecond=13.394681929079232] pssKb=787383 nativeAllocatedBytes=668912128 nativeHeapBytes=676659200 nativeFreeBytes=2221184
+11-29 19:08:48.086 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=684566729782 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2231962892 lastTokenNs=2455932376 totalNs=2456731283 firstVisibleNs=2242020273 tokensPerSecond=13.394681929079232] pssKb=787383 nativeAllocatedBytes=668912128 nativeHeapBytes=676659200 nativeFreeBytes=2221184
+11-29 19:08:48.087 11107 11121 I System.out: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:08:48.087 11107 11121 I FermaStage2: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:08:48.426   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:48.451 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 232KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2213KB/4426KB, paused 32us,799us total 5.398ms
+11-29 19:08:48.459   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:49.428   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:49.453 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2213KB/4426KB, paused 32us,782us total 4.896ms
+11-29 19:08:49.462   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:49.498  1991  2091 I Finsky  : [43] acmj.q(79): SCH: jobFinished: 2-782066. TimeElapsed: 600003ms.
+11-29 19:08:49.498  1991  2091 W Finsky  : [43] acmz.j(19): SCH: Controller has no job when job 2-782066 checks state.
+11-29 19:08:49.498  1991  2091 E Finsky  : [43] wth.a(316): SCH: Job 2-782066 timed out!!
+11-29 19:08:49.568  1109  1268 D EGL_emulation: app_time_stats: avg=40015.69ms min=40015.69ms max=40015.69ms count=1
+11-29 19:08:50.051 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=686533290853 phase=[promptTokens=42 outputTokens=2 chunks=2 ttftNs=1885275913 lastTokenNs=1953854310 totalNs=1954390643 firstVisibleNs=1887053324 tokensPerSecond=14.581851483055225] pssKb=787503 nativeAllocatedBytes=668919072 nativeHeapBytes=676659200 nativeFreeBytes=2214240
+11-29 19:08:50.052 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=686533290853 phase=[promptTokens=42 outputTokens=2 chunks=2 ttftNs=1885275913 lastTokenNs=1953854310 totalNs=1954390643 firstVisibleNs=1887053324 tokensPerSecond=14.581851483055225] pssKb=787503 nativeAllocatedBytes=668919072 nativeHeapBytes=676659200 nativeFreeBytes=2214240
+11-29 19:08:50.052 11107 11121 I System.out: STAGE2_OUTPUT json=false text="ферма"
+11-29 19:08:50.052 11107 11121 I FermaStage2: STAGE2_OUTPUT json=false text="ферма"
+11-29 19:08:50.433   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:50.458 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 220KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2217KB/4434KB, paused 33us,1.235ms total 5.207ms
+11-29 19:08:50.467   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:51.437   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:51.463 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 132KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2213KB/4426KB, paused 50us,756us total 5.274ms
+11-29 19:08:51.470   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:52.110 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=688590866516 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=1852299246 lastTokenNs=2048137000 totalNs=2048584396 firstVisibleNs=1853819737 tokensPerSecond=15.31880313537501] pssKb=787423 nativeAllocatedBytes=668922080 nativeHeapBytes=676659200 nativeFreeBytes=2211232
+11-29 19:08:52.110 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=688590866516 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=1852299246 lastTokenNs=2048137000 totalNs=2048584396 firstVisibleNs=1853819737 tokensPerSecond=15.31880313537501] pssKb=787423 nativeAllocatedBytes=668922080 nativeHeapBytes=676659200 nativeFreeBytes=2211232
+11-29 19:08:52.110 11107 11121 I System.out: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:08:52.110 11107 11121 I FermaStage2: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:08:52.443   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:52.473 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 188KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2217KB/4434KB, paused 33us,757us total 8.687ms
+11-29 19:08:52.481   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:53.437   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:53.461 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 132KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2213KB/4426KB, paused 32us,770us total 5.181ms
+11-29 19:08:53.468   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:53.689  4022  4200 I PlayCommon: [61] arag.k(30): Preparing logs for uploading
+11-29 19:08:53.690  4022  4200 I PlayCommon: [61] arag.k(191): Connecting to server for timestamp: https://play.googleapis.com/play/log/timestamp
+11-29 19:08:53.691  4022  4200 E PlayCommon: [61] arag.k(221): Failed to connect to server for server timestamp: java.net.UnknownHostException: Unable to resolve host "play.googleapis.com": No address associated with hostname
+11-29 19:08:53.691  4022  4200 W PlayCommon: [61] arag.m(11): No account for auth token provided
+11-29 19:08:53.691  4022  4200 I PlayCommon: [61] arag.k(255): Connecting to server: https://play.googleapis.com/play/log?format=raw&proto_v2=true
+11-29 19:08:53.692  4022  4200 E PlayCommon: [61] arag.k(361): Failed to connect to server for log upload.
+11-29 19:08:54.437   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:54.460 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=690945091949 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=1863105419 lastTokenNs=2065301168 totalNs=2065707048 firstVisibleNs=1864121689 tokensPerSecond=14.837107183692572] pssKb=321050 nativeAllocatedBytes=668927136 nativeHeapBytes=678236160 nativeFreeBytes=3813088
+11-29 19:08:54.463 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=690945091949 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=1863105419 lastTokenNs=2065301168 totalNs=2065707048 firstVisibleNs=1864121689 tokensPerSecond=14.837107183692572] pssKb=321050 nativeAllocatedBytes=668927136 nativeHeapBytes=678236160 nativeFreeBytes=3813088
+11-29 19:08:54.464 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 220KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2249KB/4498KB, paused 34us,661us total 5.710ms
+11-29 19:08:54.470 11107 11121 I System.out: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:08:54.470 11107 11121 I FermaStage2: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:08:54.471   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:54.518 11107 11121 I TestRunner: finished: contextResetAndReload(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:08:54.519 11107 11121 I TestRunner: started: closedNativeHandleRejected(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:08:54.807 11107 11121 I TestRunner: finished: closedNativeHandleRejected(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:08:54.808 11107 11121 I TestRunner: started: strictJsonRejectsLenientSyntax(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:08:54.810 11107 11121 I TestRunner: finished: strictJsonRejectsLenientSyntax(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:08:54.810 11107 11121 I TestRunner: started: cancelDuringDecode(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:08:55.441   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:55.466 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 340KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 35us,1.244ms total 5.809ms
+11-29 19:08:55.473   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:55.564   619   774 D ActivityManager: freezing 3646 com.google.android.gms.ui
+11-29 19:08:55.565   619   774 D ActivityManager: freezing 4022 com.android.vending:quick_launch
+11-29 19:08:55.565   619   774 D ActivityManager: freezing 3185 com.android.carrierdefaultapp
+11-29 19:08:55.566   619   774 D ActivityManager: freezing 4379 com.google.android.settings.intelligence
+11-29 19:08:55.567   619   774 D ActivityManager: freezing 2122 com.google.android.tts
+11-29 19:08:55.567   619   774 D ActivityManager: freezing 1994 com.google.android.as.oss
+11-29 19:08:55.567   619   774 D ActivityManager: freezing 2453 com.android.vending:background
+11-29 19:08:55.568   619   774 D ActivityManager: freezing 3044 com.google.android.documentsui
+11-29 19:08:55.569   619   774 D ActivityManager: freezing 1848 android.process.acore
+11-29 19:08:55.569   619   774 D ActivityManager: freezing 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-29 19:08:55.569   619   774 D ActivityManager: freezing 1991 com.android.vending
+11-29 19:08:55.571   619   774 D ActivityManager: freezing 1682 com.google.android.googlequicksearchbox:search
+11-29 19:08:55.572   619   774 D ActivityManager: freezing 1771 com.google.android.gms
+11-29 19:08:55.573   619   774 D ActivityManager: freezing 1115 com.google.android.permissioncontroller
+11-29 19:08:55.574   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:55.575   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:55.575   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10115} in 1ms
+11-29 19:08:55.575   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:55.575   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:55.575   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10140} in 0ms
+11-29 19:08:55.575   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:55.576   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:55.576   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10148} in 1ms
+11-29 19:08:55.576   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:55.576   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:55.576   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10129} in 1ms
+11-29 19:08:55.577   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:55.577   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:55.577   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10100} in 0ms
+11-29 19:08:55.577   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:55.577   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:55.577   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10091} in 0ms
+11-29 19:08:55.577   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:55.577   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:55.577   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={99000} in 1ms
+11-29 19:08:55.578   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:55.578   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:55.578   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10142} in 0ms
+11-29 19:08:55.578   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:55.578   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:55.578   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10190} in 0ms
+11-29 19:08:56.444   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:56.444   619  2195 D ActivityManager: sync unfroze 3646 com.google.android.gms.ui for 19
+11-29 19:08:56.445   619  2195 D ActivityManager: sync unfroze 4022 com.android.vending:quick_launch for 19
+11-29 19:08:56.445   619  2195 D ActivityManager: sync unfroze 3185 com.android.carrierdefaultapp for 19
+11-29 19:08:56.446   619  2195 D ActivityManager: sync unfroze 4379 com.google.android.settings.intelligence for 19
+11-29 19:08:56.446   619  2195 D ActivityManager: sync unfroze 2122 com.google.android.tts for 19
+11-29 19:08:56.446   619  2195 D ActivityManager: sync unfroze 1994 com.google.android.as.oss for 19
+11-29 19:08:56.446   619  2195 D ActivityManager: sync unfroze 2453 com.android.vending:background for 19
+11-29 19:08:56.447   619  2195 D ActivityManager: sync unfroze 3044 com.google.android.documentsui for 19
+11-29 19:08:56.447   619  2195 D ActivityManager: sync unfroze 1848 android.process.acore for 19
+11-29 19:08:56.447   619  2195 D ActivityManager: sync unfroze 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 19
+11-29 19:08:56.448   619  2195 D ActivityManager: sync unfroze 1991 com.android.vending for 19
+11-29 19:08:56.450   619  2195 D ActivityManager: sync unfroze 1682 com.google.android.googlequicksearchbox:search for 19
+11-29 19:08:56.452   619  2195 D ActivityManager: sync unfroze 1771 com.google.android.gms for 19
+11-29 19:08:56.452   619  2195 D ActivityManager: sync unfroze 1115 com.google.android.permissioncontroller for 19
+11-29 19:08:56.474 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 132KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 80us,867us total 5.591ms
+11-29 19:08:56.482   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:56.484  1991  1991 I Finsky  : [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:08:56.484  1991  1991 I Finsky  : [2] zsw.accept(118): Flushing in-memory image cache
+11-29 19:08:56.488  2453  2453 I Finsky:background: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:08:56.488  4022  4022 I Finsky:quick_launch: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:08:57.436   619  1407 D ActivityManager: freezer override set to true
+11-29 19:08:57.464 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 34us,782us total 5.251ms
+11-29 19:08:57.471   619  1407 D ActivityManager: freezer override set to false
+11-29 19:08:58.446   619  1407 D ActivityManager: freezer override set to true
+11-29 19:08:58.468 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 33us,833us total 5.613ms
+11-29 19:08:58.475   619  1407 D ActivityManager: freezer override set to false
+11-29 19:08:59.441   619  1407 D ActivityManager: freezer override set to true
+11-29 19:08:59.464 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 33us,782us total 5.752ms
+11-29 19:08:59.471   619  1407 D ActivityManager: freezer override set to false
+11-29 19:09:00.004  1621  1878 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-29 19:09:00.004  1621  1878 I AiAiEcho: EchoTargets: 
+11-29 19:09:00.004  1621  1878 I AiAiEcho: Filtered by AiAi flag check: 
+11-29 19:09:00.004  1621  1878 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-29 19:09:00.004  1621  1878 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+11-29 19:09:00.004  1621  1878 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-29 19:09:00.004  1621  1878 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-29 19:09:00.004  1621  1878 I AiAiEcho: EchoTargets: 
+11-29 19:09:00.004  1621  1878 I AiAiEcho: Filtered by AiAi flag check: 
+11-29 19:09:00.004  1621  1878 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-29 19:09:00.004  1621  1878 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+11-29 19:09:00.004  1621  1878 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-29 19:09:00.008  1621  1878 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-29 19:09:00.009  1621  1878 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-29 19:09:00.009  1406  1406 D SsBaseTemplateCard: No text view can be set up
+11-29 19:09:00.010  1406  1406 D SsBaseTemplateCard: Passed-in item info is null
+11-29 19:09:00.010  1406  1406 D SsBaseTemplateCard: Passed-in item info is null
+11-29 19:09:00.010  1406  1406 D SsBaseTemplateCard: Passed-in item info is null
+11-29 19:09:00.010  1406  1406 I SsBaseTemplateCard: Secondary card pane is null
+11-29 19:09:00.019   619   774 D ActivityManager: freezing 1708 com.android.keychain
+11-29 19:09:00.020   619   774 D ActivityManager: freezing 1304 com.android.settings
+11-29 19:09:00.028  1406  1730 D EGL_emulation: app_time_stats: avg=59977.43ms min=59977.43ms max=59977.43ms count=1
+11-29 19:09:00.032  1109  1109 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-29 19:09:00.052  1109  1268 D EGL_emulation: app_time_stats: avg=10482.94ms min=10482.94ms max=10482.94ms count=1
+11-29 19:09:00.464   619  1407 D ActivityManager: freezer override set to true
+11-29 19:09:00.466   619  1407 D ActivityManager: sync unfroze 1304 com.android.settings for 19
+11-29 19:09:00.466   619  1407 D ActivityManager: sync unfroze 1708 com.android.keychain for 19
+11-29 19:09:00.494 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 160KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 33us,981us total 5.699ms
+11-29 19:09:00.502   619  1407 D ActivityManager: freezer override set to false
+11-29 19:09:01.437   619  1407 D ActivityManager: freezer override set to true
+11-29 19:09:01.461 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 34us,811us total 5.290ms
+11-29 19:09:01.470   619  1407 D ActivityManager: freezer override set to false
+11-29 19:09:02.444   619  1407 D ActivityManager: freezer override set to true
+11-29 19:09:02.468 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 73us,829us total 5.485ms
+11-29 19:09:02.476   619  1407 D ActivityManager: freezer override set to false
+11-29 19:09:03.446   619  1407 D ActivityManager: freezer override set to true
+11-29 19:09:03.469 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 33us,805us total 5.707ms
+11-29 19:09:03.476   619  1407 D ActivityManager: freezer override set to false
+11-29 19:09:03.772  1991  1991 I Finsky  : [2] acnz.onStartJob(127): SCH: job service start with id 9136.
+11-29 19:09:03.778  1991 11358 I Finsky  : [204] kyv.a(420): SCH: Satisfied jobs for 9136 are: 10-11, 10-123
+11-29 19:09:03.788  1991 11359 I Finsky  : [205] abjb.accept(167): SCH: Job 10-11 starting
+11-29 19:09:03.790  1991  2364 I Finsky  : [69] adwf.a(808): Running split install cleaner
+11-29 19:09:03.791  1991 11359 I Finsky  : [205] abjb.accept(167): SCH: Job 10-123 starting
+11-29 19:09:03.792  1991  1991 I Finsky  : [2] AppRecoveryHygieneJob.a(6): AppRecoveryHygieneJob starting
+11-29 19:09:03.792  1991  2345 I Finsky  : [58] ldl.apply(416): AppRecoveryHygieneJob: successfully finished generating v3.1 signatures
+11-29 19:09:03.793  1991  2345 I Finsky  : [58] ldv.a(1693): AppRecoveryHygieneJob: starting fetching app recovery item details of packages
+11-29 19:09:03.793  1991  2364 I Finsky  : [69] ldl.apply(446): AppRecoveryHygieneJob: successfully fetched app recovery item details of packages
+11-29 19:09:03.794  1991  2342 I Finsky  : [57] ldv.a(1423): AppRecoveryHygieneJob: no item details are available for app recovery updates
+11-29 19:09:03.794  1991  2342 I Finsky  : [57] ldl.apply(432): AppRecoveryHygieneJob finished
+11-29 19:09:03.796  1426  7958 I NetworkScheduler.Stats: (REDACTED) Task %s/%s started execution. cause:%s exec_start_elapsed_seconds: %s
+11-29 19:09:03.796  1991 11361 I Finsky  : [207] adqk.accept(17): Removed 0 obsolete sessions.
+11-29 19:09:03.800  1991 11361 I Finsky  : [207] adwe.accept(142): Removed 0 corrupted downloaded sessions.
+11-29 19:09:03.801  1991 11361 I Finsky  : [207] adqk.accept(84): Finished completion of 0 sessions. Successful: 0. Failed: 0.
+11-29 19:09:03.805  1426  5356 W TapAndPay: NfcAdapter is null while obtaining CardEmulation instance. [CONTEXT service_id=79 ]
+11-29 19:09:03.805  1426  5356 W TapAndPay: java.lang.NullPointerException: NfcAdapter is null
+11-29 19:09:03.805  1426  5356 W TapAndPay: 	at android.nfc.cardemulation.CardEmulation.getInstance(CardEmulation.java:170)
+11-29 19:09:03.805  1426  5356 W TapAndPay: 	at dhwn.<init>(:com.google.android.gms@242335041@24.23.35 (190800-646585959):15)
+11-29 19:09:03.805  1426  5356 W TapAndPay: 	at com.google.android.gms.tapandpay.hce.task.TapAndPayAidRegistrationTaskOperation.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+11-29 19:09:03.805  1426  5356 W TapAndPay: 	at com.google.android.gms.tapandpay.gcmtask.TapAndPayGcmTaskChimeraService.a(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+11-29 19:09:03.805  1426  5356 W TapAndPay: 	at bpjj.call(:com.google.android.gms@242335041@24.23.35 (190800-646585959):32)
+11-29 19:09:03.805  1426  5356 W TapAndPay: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+11-29 19:09:03.805  1426  5356 W TapAndPay: 	at angs.c(:com.google.android.gms@242335041@24.23.35 (190800-646585959):50)
+11-29 19:09:03.805  1426  5356 W TapAndPay: 	at angs.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):76)
+11-29 19:09:03.805  1426  5356 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-29 19:09:03.805  1426  5356 W TapAndPay: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-29 19:09:03.805  1426  5356 W TapAndPay: 	at anmg.run(:com.google.android.gms@242335041@24.23.35 (190800-646585959):8)
+11-29 19:09:03.805  1426  5356 W TapAndPay: 	at java.lang.Thread.run(Thread.java:1012)
+11-29 19:09:03.807  1991  2342 I Finsky  : [57] acmj.q(79): SCH: jobFinished: 10-123. TimeElapsed: 16ms.
+11-29 19:09:03.813  1991  2345 I Finsky  : [58] acmj.q(79): SCH: jobFinished: 10-11. TimeElapsed: 24ms.
+11-29 19:09:03.815  1426  7958 I NetworkScheduler.Stats: (REDACTED) Task %s/%s finished executing. cause:%s result: %s elapsed_millis: %s uptime_millis: %s exec_start_elapsed_seconds: %s
+11-29 19:09:03.828  1991  2364 I Finsky  : [69] pfq.accept(60): SCH: Scheduling phonesky job Id: 10-4, CT: 1795978727512, Constraints: [{ L: 1200000, D: 86400000, C: 1, I: 1, N: 0 }]
+11-29 19:09:03.829  1991  2364 I Finsky  : [69] pfq.accept(60): SCH: Scheduling phonesky job Id: 26-1414141414, CT: 1795978732799, Constraints: [{ L: 900000, D: 1800000, C: 1, I: 1, N: 0 }]
+11-29 19:09:03.832  1991  2345 I Finsky  : [58] jxb.apply(216): SCH: Scheduling 1 system job(s)
+11-29 19:09:03.833  1991  2345 W JobInfo : Job 'com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain#9140' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+11-29 19:09:03.833  1991  2345 I Finsky  : [58] acmh.b(244): SCH: Scheduling system job Id: 9140, L: 288967, D: 1188967, C: false, I: false, N: 0
+11-29 19:09:03.833   619  2298 W JobInfo : Job 'com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain#9140' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+11-29 19:09:03.836  1991 11359 I Finsky  : [205] acnz.a(24): SCH: job service finished with id 9136.
+11-29 19:09:03.840  1991  1991 I Finsky  : [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:03.840  1991  1991 I Finsky  : [2] zsw.accept(118): Flushing in-memory image cache
+11-29 19:09:04.464   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:04.487 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 36us,771us total 4.879ms
+11-29 19:09:04.495   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:05.454   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:05.479 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 34us,1.794ms total 6.645ms
+11-29 19:09:05.488   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:06.473   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:06.502 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 35us,944us total 5.525ms
+11-29 19:09:06.509   619   774 D ActivityManager: Skipping freeze for process 3646 com.google.android.gms.ui curAdj = 975(override)
+11-29 19:09:06.509   619   774 D ActivityManager: Skipping freeze for process 4022 com.android.vending:quick_launch curAdj = 975(override)
+11-29 19:09:06.510   619   774 D ActivityManager: Skipping freeze for process 3185 com.android.carrierdefaultapp curAdj = 965(override)
+11-29 19:09:06.510   619   774 D ActivityManager: Skipping freeze for process 4379 com.google.android.settings.intelligence curAdj = 955(override)
+11-29 19:09:06.510   619   774 D ActivityManager: Skipping freeze for process 2122 com.google.android.tts curAdj = 955(override)
+11-29 19:09:06.510   619   774 D ActivityManager: Skipping freeze for process 1994 com.google.android.as.oss curAdj = 945(override)
+11-29 19:09:06.510   619   774 D ActivityManager: Skipping freeze for process 2453 com.android.vending:background curAdj = 935(override)
+11-29 19:09:06.510   619   774 D ActivityManager: Skipping freeze for process 3044 com.google.android.documentsui curAdj = 935(override)
+11-29 19:09:06.510   619   774 D ActivityManager: Skipping freeze for process 1848 android.process.acore curAdj = 925(override)
+11-29 19:09:06.510   619   774 D ActivityManager: Skipping freeze for process 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 curAdj = 925(override)
+11-29 19:09:06.510   619   774 D ActivityManager: Skipping freeze for process 1682 com.google.android.googlequicksearchbox:search curAdj = 915(override)
+11-29 19:09:06.510   619   774 D ActivityManager: Skipping freeze for process 1771 com.google.android.gms curAdj = 905(override)
+11-29 19:09:06.510   619   774 D ActivityManager: Skipping freeze for process 1115 com.google.android.permissioncontroller curAdj = 905(override)
+11-29 19:09:06.512   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:06.513  4022  4022 I Finsky:quick_launch: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:06.514  2453  2453 I Finsky:background: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:07.475   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:07.505 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 34us,805us total 5.144ms
+11-29 19:09:07.514   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:08.473   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:08.503 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 34us,933us total 5.827ms
+11-29 19:09:08.511   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:09.467   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:09.495 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 35us,977us total 6.618ms
+11-29 19:09:09.503   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:10.473   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:10.498 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 36us,783us total 5.184ms
+11-29 19:09:10.505   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:10.520   619   774 D ActivityManager: freezing 1304 com.android.settings
+11-29 19:09:10.521   619   774 D ActivityManager: freezing 1708 com.android.keychain
+11-29 19:09:11.470   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:11.470   619  2298 D ActivityManager: sync unfroze 1304 com.android.settings for 19
+11-29 19:09:11.471   619  2298 D ActivityManager: sync unfroze 1708 com.android.keychain for 19
+11-29 19:09:11.496 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 91us,801us total 5.341ms
+11-29 19:09:11.503   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:12.470   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:12.494 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 33us,778us total 5.208ms
+11-29 19:09:12.502   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:13.473   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:13.496 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 33us,763us total 4.936ms
+11-29 19:09:13.503   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:13.852   619   774 D ActivityManager: freezing 1991 com.android.vending
+11-29 19:09:14.485   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:14.486   619  2298 D ActivityManager: sync unfroze 1991 com.android.vending for 19
+11-29 19:09:14.519 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 41us,808us total 5.945ms
+11-29 19:09:14.528   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:14.529  1991  1991 I Finsky  : [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:14.530  1991  1991 I Finsky  : [2] zsw.accept(118): Flushing in-memory image cache
+11-29 19:09:15.490   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:15.523 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 41us,835us total 5.416ms
+11-29 19:09:15.531   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:16.520   619   774 D ActivityManager: freezing 3646 com.google.android.gms.ui
+11-29 19:09:16.521   619   774 D ActivityManager: freezing 4022 com.android.vending:quick_launch
+11-29 19:09:16.522   619   774 D ActivityManager: freezing 3185 com.android.carrierdefaultapp
+11-29 19:09:16.522   619   774 D ActivityManager: freezing 4379 com.google.android.settings.intelligence
+11-29 19:09:16.523   619   774 D ActivityManager: freezing 2122 com.google.android.tts
+11-29 19:09:16.524   619   774 D ActivityManager: freezing 1994 com.google.android.as.oss
+11-29 19:09:16.524   619   774 D ActivityManager: freezing 2453 com.android.vending:background
+11-29 19:09:16.526   619   774 D ActivityManager: freezing 3044 com.google.android.documentsui
+11-29 19:09:16.527   619   774 D ActivityManager: freezing 1848 android.process.acore
+11-29 19:09:16.529   619   774 D ActivityManager: freezing 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-29 19:09:16.529   619   774 D ActivityManager: freezing 1682 com.google.android.googlequicksearchbox:search
+11-29 19:09:16.531   619   774 D ActivityManager: freezing 1771 com.google.android.gms
+11-29 19:09:16.533   619   774 D ActivityManager: freezing 1115 com.google.android.permissioncontroller
+11-29 19:09:16.535   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:16.536   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:16.537   619  2298 D ActivityManager: sync unfroze 3646 com.google.android.gms.ui for 19
+11-29 19:09:16.537   619  2298 D ActivityManager: sync unfroze 4022 com.android.vending:quick_launch for 19
+11-29 19:09:16.538   619  2298 D ActivityManager: sync unfroze 3185 com.android.carrierdefaultapp for 19
+11-29 19:09:16.538   619  2298 D ActivityManager: sync unfroze 4379 com.google.android.settings.intelligence for 19
+11-29 19:09:16.539   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:16.540   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10115} in 4ms
+11-29 19:09:16.540   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:16.541   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:16.541   619  2298 D ActivityManager: sync unfroze 2122 com.google.android.tts for 19
+11-29 19:09:16.542   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10140} in 2ms
+11-29 19:09:16.542   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:16.542   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:16.542   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10148} in 1ms
+11-29 19:09:16.543   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:16.543   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:16.543   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10129} in 0ms
+11-29 19:09:16.543   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:16.543   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:16.543   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10100} in 1ms
+11-29 19:09:16.543   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:16.544   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:16.544   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10091} in 0ms
+11-29 19:09:16.545   619  2298 D ActivityManager: sync unfroze 1994 com.google.android.as.oss for 19
+11-29 19:09:16.547   619  2298 D ActivityManager: sync unfroze 2453 com.android.vending:background for 19
+11-29 19:09:16.547   619  2298 D ActivityManager: sync unfroze 3044 com.google.android.documentsui for 19
+11-29 19:09:16.549   619  2298 D ActivityManager: sync unfroze 1848 android.process.acore for 19
+11-29 19:09:16.549   619  2298 D ActivityManager: sync unfroze 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 19
+11-29 19:09:16.551   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:16.551   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:16.552   619  2298 D ActivityManager: sync unfroze 1682 com.google.android.googlequicksearchbox:search for 19
+11-29 19:09:16.552   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={99000} in 8ms
+11-29 19:09:16.552   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:16.553   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:16.553   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10190} in 1ms
+11-29 19:09:16.554   619  2298 D ActivityManager: sync unfroze 1771 com.google.android.gms for 19
+11-29 19:09:16.555   619  2298 D ActivityManager: sync unfroze 1115 com.google.android.permissioncontroller for 19
+11-29 19:09:16.590 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 64us,1.225ms total 7.198ms
+11-29 19:09:16.602   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:16.604  4022  4022 I Finsky:quick_launch: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:16.604  2453  2453 I Finsky:background: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:17.752   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:17.818 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 48us,12.349ms total 19.748ms
+11-29 19:09:17.842   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:18.565   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:18.595 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 42us,1.331ms total 6.743ms
+11-29 19:09:18.607   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:19.562   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:19.596 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 35us,832us total 9.632ms
+11-29 19:09:19.605   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:20.251  1634  1893 I BistoHotwordHelper: (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+11-29 19:09:20.517 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=716990041186 phase=[mode=decode observedPhase=decode-call nativeCancelPhase=decode-call cancelNs=6699846] pssKb=815657 nativeAllocatedBytes=670635712 nativeHeapBytes=679964672 nativeFreeBytes=4102912
+11-29 19:09:20.517 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=716990041186 phase=[mode=decode observedPhase=decode-call nativeCancelPhase=decode-call cancelNs=6699846] pssKb=815657 nativeAllocatedBytes=670635712 nativeHeapBytes=679964672 nativeFreeBytes=4102912
+11-29 19:09:20.582   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:20.621 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 220KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 36us,1.024ms total 7.015ms
+11-29 19:09:20.633   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:20.656  1771  1771 D BoundBrokerSvc: onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+11-29 19:09:20.765  1771 11553 W gclk    : [{0}] Failed to resolve name. status={1}
+11-29 19:09:21.520   619   774 D ActivityManager: freezing 1304 com.android.settings
+11-29 19:09:21.522   619   774 D ActivityManager: freezing 1708 com.android.keychain
+11-29 19:09:21.557   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:21.558   619  2298 D ActivityManager: sync unfroze 1304 com.android.settings for 19
+11-29 19:09:21.559   619  2298 D ActivityManager: sync unfroze 1708 com.android.keychain for 19
+11-29 19:09:21.588 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 186us,842us total 5.177ms
+11-29 19:09:21.598   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:21.754  1991  2051 I Finsky  : [40] nih.run(513): Stats for Executor: BlockingExecutor pgb@3075476[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 399]
+11-29 19:09:21.754  1991  2051 I Finsky  : [40] nih.run(513): Stats for Executor: LightweightExecutor pgb@f1f1a77[Running, pool size = 3, active threads = 0, queued tasks = 0, completed tasks = 1935]
+11-29 19:09:22.565   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:22.597 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 34us,845us total 6.109ms
+11-29 19:09:22.607   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:22.903 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=719382385578 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2166201856 lastTokenNs=2374264846 totalNs=2374634775 firstVisibleNs=2168070028 tokensPerSecond=14.418710410727059] pssKb=815617 nativeAllocatedBytes=670588752 nativeHeapBytes=679964672 nativeFreeBytes=4164848
+11-29 19:09:22.903 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=719382385578 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2166201856 lastTokenNs=2374264846 totalNs=2374634775 firstVisibleNs=2168070028 tokensPerSecond=14.418710410727059] pssKb=815617 nativeAllocatedBytes=670588752 nativeHeapBytes=679964672 nativeFreeBytes=4164848
+11-29 19:09:22.903 11107 11121 I System.out: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:22.903 11107 11121 I FermaStage2: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:22.969 11107 11121 I TestRunner: finished: cancelDuringDecode(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:09:22.970 11107 11121 I TestRunner: started: repeatedLoadGenerateUnload(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:09:22.976 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=719461411110 phase=[cycles-baseline] pssKb=78197 nativeAllocatedBytes=8366976 nativeHeapBytes=48484352 nativeFreeBytes=35078336
+11-29 19:09:22.976 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=719461411110 phase=[cycles-baseline] pssKb=78197 nativeAllocatedBytes=8366976 nativeHeapBytes=48484352 nativeFreeBytes=35078336
+11-29 19:09:22.979 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=719464917050 phase=[cycle=0 before-load] pssKb=78197 nativeAllocatedBytes=8366976 nativeHeapBytes=48484352 nativeFreeBytes=35078336
+11-29 19:09:22.980 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=719464917050 phase=[cycle=0 before-load] pssKb=78197 nativeAllocatedBytes=8366976 nativeHeapBytes=48484352 nativeFreeBytes=35078336
+11-29 19:09:23.127  1991  2051 I Finsky  : [40] nih.run(513): Stats for Executor: bgExecutor pgb@95c5d50[Running, pool size = 4, active threads = 0, queued tasks = 0, completed tasks = 3249]
+11-29 19:09:23.407 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=719885848784 phase=[cycle=0 loaded loadNs=416356612] pssKb=790541 nativeAllocatedBytes=668471136 nativeHeapBytes=678158336 nativeFreeBytes=4484320
+11-29 19:09:23.408 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=719885848784 phase=[cycle=0 loaded loadNs=416356612] pssKb=790541 nativeAllocatedBytes=668471136 nativeHeapBytes=678158336 nativeFreeBytes=4484320
+11-29 19:09:23.585   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:23.624 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 320KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 416us,1.062ms total 8.737ms
+11-29 19:09:23.635   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:24.538   619   774 D ActivityManager: freezing 1991 com.android.vending
+11-29 19:09:24.548   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:24.550   619  2196 D ActivityManager: sync unfroze 1991 com.android.vending for 19
+11-29 19:09:24.575 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 55us,857us total 5.522ms
+11-29 19:09:24.584   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:24.585  1991  1991 I Finsky  : [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:24.586  1991  1991 I Finsky  : [2] zsw.accept(118): Flushing in-memory image cache
+11-29 19:09:25.351  2453  2543 I Finsky:background: [39] nih.run(513): Stats for Executor: bgExecutor pgb@2891574[Running, pool size = 4, active threads = 0, queued tasks = 0, completed tasks = 62]
+11-29 19:09:25.360  2453  2543 I Finsky:background: [39] nih.run(513): Stats for Executor: LightweightExecutor pgb@49faa9d[Running, pool size = 3, active threads = 0, queued tasks = 0, completed tasks = 83]
+11-29 19:09:25.554   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:25.590 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 34us,814us total 5.768ms
+11-29 19:09:25.597   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:25.759 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=722240088978 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2127409008 lastTokenNs=2341448777 totalNs=2341872816 firstVisibleNs=2128957377 tokensPerSecond=14.016086888974357] pssKb=791773 nativeAllocatedBytes=668926560 nativeHeapBytes=678498304 nativeFreeBytes=4360672
+11-29 19:09:25.759 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=722240088978 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2127409008 lastTokenNs=2341448777 totalNs=2341872816 firstVisibleNs=2128957377 tokensPerSecond=14.016086888974357] pssKb=791773 nativeAllocatedBytes=668926560 nativeHeapBytes=678498304 nativeFreeBytes=4360672
+11-29 19:09:25.759 11107 11121 I System.out: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:25.759 11107 11121 I FermaStage2: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:25.768 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=722247525904 phase=[cycle=0 generated] pssKb=791777 nativeAllocatedBytes=668926560 nativeHeapBytes=678498304 nativeFreeBytes=4360672
+11-29 19:09:25.768 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=722247525904 phase=[cycle=0 generated] pssKb=791777 nativeAllocatedBytes=668926560 nativeHeapBytes=678498304 nativeFreeBytes=4360672
+11-29 19:09:25.830 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=722316715099 phase=[cycle=0 unloaded] pssKb=76509 nativeAllocatedBytes=8346912 nativeHeapBytes=48484352 nativeFreeBytes=35098400
+11-29 19:09:25.830 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=722316715099 phase=[cycle=0 unloaded] pssKb=76509 nativeAllocatedBytes=8346912 nativeHeapBytes=48484352 nativeFreeBytes=35098400
+11-29 19:09:25.832 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=722318696110 phase=[cycle=1 before-load] pssKb=76509 nativeAllocatedBytes=8346912 nativeHeapBytes=48484352 nativeFreeBytes=35098400
+11-29 19:09:25.833 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=722318696110 phase=[cycle=1 before-load] pssKb=76509 nativeAllocatedBytes=8346912 nativeHeapBytes=48484352 nativeFreeBytes=35098400
+11-29 19:09:26.154 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=722635199029 phase=[cycle=1 loaded loadNs=313283730] pssKb=788897 nativeAllocatedBytes=668451072 nativeHeapBytes=678158336 nativeFreeBytes=4504384
+11-29 19:09:26.154 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=722635199029 phase=[cycle=1 loaded loadNs=313283730] pssKb=788897 nativeAllocatedBytes=668451072 nativeHeapBytes=678158336 nativeFreeBytes=4504384
+11-29 19:09:26.552   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:26.592 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 224KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 40us,1.111ms total 6.599ms
+11-29 19:09:26.601   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:26.607   619   774 D ActivityManager: freezing 3646 com.google.android.gms.ui
+11-29 19:09:26.608   619   774 D ActivityManager: freezing 4022 com.android.vending:quick_launch
+11-29 19:09:26.609   619   774 D ActivityManager: freezing 3185 com.android.carrierdefaultapp
+11-29 19:09:26.610   619   774 D ActivityManager: freezing 4379 com.google.android.settings.intelligence
+11-29 19:09:26.611   619   774 D ActivityManager: freezing 2122 com.google.android.tts
+11-29 19:09:26.611   619   774 D ActivityManager: freezing 1994 com.google.android.as.oss
+11-29 19:09:26.612   619   774 D ActivityManager: freezing 2453 com.android.vending:background
+11-29 19:09:26.613   619   774 D ActivityManager: freezing 3044 com.google.android.documentsui
+11-29 19:09:26.613   619   774 D ActivityManager: freezing 1848 android.process.acore
+11-29 19:09:26.614   619   774 D ActivityManager: freezing 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-29 19:09:26.615   619   774 D ActivityManager: freezing 1682 com.google.android.googlequicksearchbox:search
+11-29 19:09:26.616   619   774 D ActivityManager: freezing 1115 com.google.android.permissioncontroller
+11-29 19:09:26.618   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:26.618   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:26.619   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10115} in 1ms
+11-29 19:09:26.619   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:26.619   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:26.620   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10140} in 1ms
+11-29 19:09:26.620   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:26.621   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:26.621   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10148} in 1ms
+11-29 19:09:26.621   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:26.622   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:26.622   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10129} in 1ms
+11-29 19:09:26.623   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:26.624   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:26.624   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10100} in 1ms
+11-29 19:09:26.624   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:26.625   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:26.625   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10091} in 1ms
+11-29 19:09:26.625   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:26.626   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:26.626   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={99000} in 1ms
+11-29 19:09:26.626   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:26.626   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:26.626   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10190} in 1ms
+11-29 19:09:27.552   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:27.552   619  2298 D ActivityManager: sync unfroze 3646 com.google.android.gms.ui for 19
+11-29 19:09:27.553   619  2298 D ActivityManager: sync unfroze 4022 com.android.vending:quick_launch for 19
+11-29 19:09:27.553   619  2298 D ActivityManager: sync unfroze 3185 com.android.carrierdefaultapp for 19
+11-29 19:09:27.553   619  2298 D ActivityManager: sync unfroze 4379 com.google.android.settings.intelligence for 19
+11-29 19:09:27.553   619  2298 D ActivityManager: sync unfroze 2122 com.google.android.tts for 19
+11-29 19:09:27.553   619  2298 D ActivityManager: sync unfroze 1994 com.google.android.as.oss for 19
+11-29 19:09:27.553   619  2298 D ActivityManager: sync unfroze 2453 com.android.vending:background for 19
+11-29 19:09:27.553   619  2298 D ActivityManager: sync unfroze 3044 com.google.android.documentsui for 19
+11-29 19:09:27.554   619  2298 D ActivityManager: sync unfroze 1848 android.process.acore for 19
+11-29 19:09:27.554   619  2298 D ActivityManager: sync unfroze 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 19
+11-29 19:09:27.554   619  2298 D ActivityManager: sync unfroze 1682 com.google.android.googlequicksearchbox:search for 19
+11-29 19:09:27.554   619  2298 D ActivityManager: sync unfroze 1115 com.google.android.permissioncontroller for 19
+11-29 19:09:27.581 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 32us,951us total 5.087ms
+11-29 19:09:27.589   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:27.590  4022  4022 I Finsky:quick_launch: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:27.591  2453  2453 I Finsky:background: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:28.295 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=724773577707 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=1926521794 lastTokenNs=2127566579 totalNs=2128194662 firstVisibleNs=1927443599 tokensPerSecond=14.922048338632608] pssKb=791769 nativeAllocatedBytes=668927456 nativeHeapBytes=678498304 nativeFreeBytes=4359776
+11-29 19:09:28.295 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=724773577707 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=1926521794 lastTokenNs=2127566579 totalNs=2128194662 firstVisibleNs=1927443599 tokensPerSecond=14.922048338632608] pssKb=791769 nativeAllocatedBytes=668927456 nativeHeapBytes=678498304 nativeFreeBytes=4359776
+11-29 19:09:28.295 11107 11121 I System.out: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:28.295 11107 11121 I FermaStage2: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:28.305 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=724783982517 phase=[cycle=1 generated] pssKb=791773 nativeAllocatedBytes=668927456 nativeHeapBytes=678498304 nativeFreeBytes=4359776
+11-29 19:09:28.305 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=724783982517 phase=[cycle=1 generated] pssKb=791773 nativeAllocatedBytes=668927456 nativeHeapBytes=678498304 nativeFreeBytes=4359776
+11-29 19:09:28.360 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=724847093342 phase=[cycle=1 unloaded] pssKb=76569 nativeAllocatedBytes=8347808 nativeHeapBytes=48484352 nativeFreeBytes=35097504
+11-29 19:09:28.360 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=724847093342 phase=[cycle=1 unloaded] pssKb=76569 nativeAllocatedBytes=8347808 nativeHeapBytes=48484352 nativeFreeBytes=35097504
+11-29 19:09:28.362 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=724848916096 phase=[cycle=2 before-load] pssKb=76573 nativeAllocatedBytes=8347808 nativeHeapBytes=48484352 nativeFreeBytes=35097504
+11-29 19:09:28.362 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=724848916096 phase=[cycle=2 before-load] pssKb=76573 nativeAllocatedBytes=8347808 nativeHeapBytes=48484352 nativeFreeBytes=35097504
+11-29 19:09:28.544   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:28.571 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 228KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 39us,1.410ms total 7.289ms
+11-29 19:09:28.581   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:28.682 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=725158664875 phase=[cycle=2 loaded loadNs=307325533] pssKb=788881 nativeAllocatedBytes=668445072 nativeHeapBytes=678158336 nativeFreeBytes=4510384
+11-29 19:09:28.683 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=725158664875 phase=[cycle=2 loaded loadNs=307325533] pssKb=788881 nativeAllocatedBytes=668445072 nativeHeapBytes=678158336 nativeFreeBytes=4510384
+11-29 19:09:29.481  1426 11658 W gclk    : [{0}] Failed to resolve name. status={1}
+11-29 19:09:29.556   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:29.569  1109  1268 D EGL_emulation: app_time_stats: avg=29516.65ms min=29516.65ms max=29516.65ms count=1
+11-29 19:09:29.583 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 188KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 48us,813us total 5.725ms
+11-29 19:09:29.602   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:30.653   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:30.673   619   774 D ActivityManager: Skipping freeze for process 1771 com.google.android.gms curAdj = 905(override)
+11-29 19:09:30.709 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 83us,1.387ms total 15.624ms
+11-29 19:09:30.724   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:31.505 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=727978198857 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2463743434 lastTokenNs=2803125643 totalNs=2803953131 firstVisibleNs=2465506961 tokensPerSecond=8.839591235025523] pssKb=791769 nativeAllocatedBytes=668926928 nativeHeapBytes=678498304 nativeFreeBytes=4360304
+11-29 19:09:31.505 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=727978198857 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2463743434 lastTokenNs=2803125643 totalNs=2803953131 firstVisibleNs=2465506961 tokensPerSecond=8.839591235025523] pssKb=791769 nativeAllocatedBytes=668926928 nativeHeapBytes=678498304 nativeFreeBytes=4360304
+11-29 19:09:31.506 11107 11121 I System.out: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:31.506 11107 11121 I FermaStage2: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:31.528 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=727994386936 phase=[cycle=2 generated] pssKb=791772 nativeAllocatedBytes=668926928 nativeHeapBytes=678498304 nativeFreeBytes=4360304
+11-29 19:09:31.528 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=727994386936 phase=[cycle=2 generated] pssKb=791772 nativeAllocatedBytes=668926928 nativeHeapBytes=678498304 nativeFreeBytes=4360304
+11-29 19:09:31.579   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:31.607   619   774 D ActivityManager: Skipping freeze for process 1304 com.android.settings curAdj = 905(override)
+11-29 19:09:31.607   619   774 D ActivityManager: Skipping freeze for process 1708 com.android.keychain curAdj = 905(override)
+11-29 19:09:31.615 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 228KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2225KB/4450KB, paused 40us,1.228ms total 12.132ms
+11-29 19:09:31.628   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:31.635 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=728119518574 phase=[cycle=2 unloaded] pssKb=76505 nativeAllocatedBytes=8340480 nativeHeapBytes=48484352 nativeFreeBytes=35108160
+11-29 19:09:31.635 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=728119518574 phase=[cycle=2 unloaded] pssKb=76505 nativeAllocatedBytes=8340480 nativeHeapBytes=48484352 nativeFreeBytes=35108160
+11-29 19:09:31.635 11107 11121 I TestRunner: finished: repeatedLoadGenerateUnload(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:09:31.639 11107 11121 I TestRunner: started: coroutineCancelDuringInference(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:09:32.655 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=729120008119 phase=[mode=job observedPhase=prefill-call nativeCancelPhase=prefill-call cancelNs=455746199] pssKb=796489 nativeAllocatedBytes=670490800 nativeHeapBytes=679964672 nativeFreeBytes=4266128
+11-29 19:09:32.655 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=729120008119 phase=[mode=job observedPhase=prefill-call nativeCancelPhase=prefill-call cancelNs=455746199] pssKb=796489 nativeAllocatedBytes=670490800 nativeHeapBytes=679964672 nativeFreeBytes=4266128
+11-29 19:09:32.861   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:32.917 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 316KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 128us,1.416ms total 10.759ms
+11-29 19:09:32.930   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:33.596   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:33.637 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 50us,927us total 6.162ms
+11-29 19:09:33.649   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:34.574   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:34.580  1771 11553 W gclk    : [{0}] Failed to resolve name. status={1}
+11-29 19:09:34.598   619   774 D ActivityManager: Skipping freeze for process 1991 com.android.vending curAdj = 905(override)
+11-29 19:09:34.602 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 54us,1.153ms total 6.153ms
+11-29 19:09:34.610   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:34.611  1991  1991 I Finsky  : [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:34.611  1991  1991 I Finsky  : [2] zsw.accept(118): Flushing in-memory image cache
+11-29 19:09:35.152 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=731631692267 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2288297957 lastTokenNs=2483309318 totalNs=2484099296 firstVisibleNs=2290978818 tokensPerSecond=15.38371910547304] pssKb=799613 nativeAllocatedBytes=670588896 nativeHeapBytes=679964672 nativeFreeBytes=4168032
+11-29 19:09:35.152 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=731631692267 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2288297957 lastTokenNs=2483309318 totalNs=2484099296 firstVisibleNs=2290978818 tokensPerSecond=15.38371910547304] pssKb=799613 nativeAllocatedBytes=670588896 nativeHeapBytes=679964672 nativeFreeBytes=4168032
+11-29 19:09:35.152 11107 11121 I System.out: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:35.152 11107 11121 I FermaStage2: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:35.204 11107 11121 I TestRunner: finished: coroutineCancelDuringInference(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:09:35.206 11107 11121 I TestRunner: started: concurrentRequestAndUnloadWithBlockedCollector(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:09:35.604   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:35.635 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 352KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 33us,1.499ms total 6.625ms
+11-29 19:09:35.645   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:36.589   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:36.615 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 35us,868us total 6.240ms
+11-29 19:09:36.623   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:37.579   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:37.604   619   774 D ActivityManager: Skipping freeze for process 3646 com.google.android.gms.ui curAdj = 975(override)
+11-29 19:09:37.605   619   774 D ActivityManager: Skipping freeze for process 4022 com.android.vending:quick_launch curAdj = 975(override)
+11-29 19:09:37.605   619   774 D ActivityManager: Skipping freeze for process 3185 com.android.carrierdefaultapp curAdj = 965(override)
+11-29 19:09:37.605   619   774 D ActivityManager: Skipping freeze for process 4379 com.google.android.settings.intelligence curAdj = 955(override)
+11-29 19:09:37.605   619   774 D ActivityManager: Skipping freeze for process 2122 com.google.android.tts curAdj = 955(override)
+11-29 19:09:37.605   619   774 D ActivityManager: Skipping freeze for process 1994 com.google.android.as.oss curAdj = 945(override)
+11-29 19:09:37.605   619   774 D ActivityManager: Skipping freeze for process 2453 com.android.vending:background curAdj = 935(override)
+11-29 19:09:37.605   619   774 D ActivityManager: Skipping freeze for process 3044 com.google.android.documentsui curAdj = 935(override)
+11-29 19:09:37.605   619   774 D ActivityManager: Skipping freeze for process 1848 android.process.acore curAdj = 925(override)
+11-29 19:09:37.605   619   774 D ActivityManager: Skipping freeze for process 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 curAdj = 925(override)
+11-29 19:09:37.605   619   774 D ActivityManager: Skipping freeze for process 1682 com.google.android.googlequicksearchbox:search curAdj = 915(override)
+11-29 19:09:37.605   619   774 D ActivityManager: Skipping freeze for process 1115 com.google.android.permissioncontroller curAdj = 905(override)
+11-29 19:09:37.614 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2229KB/4458KB, paused 35us,852us total 5.418ms
+11-29 19:09:37.622   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:37.624  4022  4022 I Finsky:quick_launch: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:37.624  2453  2453 I Finsky:background: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:38.075 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=734559770257 phase=[blocked-collector-unload cancelNs=104194474] pssKb=76684 nativeAllocatedBytes=8349600 nativeHeapBytes=48484352 nativeFreeBytes=35099040
+11-29 19:09:38.075 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=734559770257 phase=[blocked-collector-unload cancelNs=104194474] pssKb=76684 nativeAllocatedBytes=8349600 nativeHeapBytes=48484352 nativeFreeBytes=35099040
+11-29 19:09:38.584   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:38.618 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 244KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2241KB/4482KB, paused 40us,1.182ms total 7.257ms
+11-29 19:09:38.626   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:39.590   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:39.618 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2241KB/4482KB, paused 34us,801us total 5.515ms
+11-29 19:09:39.626   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:40.604   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:40.641 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 160KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2241KB/4482KB, paused 54us,1.313ms total 9.343ms
+11-29 19:09:40.651   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:40.741   619   774 D ActivityManager: freezing 1771 com.google.android.gms
+11-29 19:09:40.973 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=737447574908 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2225520168 lastTokenNs=2497683139 totalNs=2498566012 firstVisibleNs=2226675412 tokensPerSecond=11.022807360520767] pssKb=791904 nativeAllocatedBytes=668935584 nativeHeapBytes=678498304 nativeFreeBytes=4354976
+11-29 19:09:40.974 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=737447574908 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2225520168 lastTokenNs=2497683139 totalNs=2498566012 firstVisibleNs=2226675412 tokensPerSecond=11.022807360520767] pssKb=791904 nativeAllocatedBytes=668935584 nativeHeapBytes=678498304 nativeFreeBytes=4354976
+11-29 19:09:40.974 11107 11121 I System.out: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:40.974 11107 11121 I FermaStage2: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:41.043 11107 11121 I TestRunner: finished: concurrentRequestAndUnloadWithBlockedCollector(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:09:41.045 11107 11121 I TestRunner: started: unloadDuringInference(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:09:41.581   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:41.582   619  2196 D ActivityManager: sync unfroze 1771 com.google.android.gms for 19
+11-29 19:09:41.585  1771 11553 W gclk    : [{0}] Failed to resolve name. status={1}
+11-29 19:09:41.602 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 384KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2241KB/4482KB, paused 32us,1.110ms total 5.591ms
+11-29 19:09:41.616   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:41.630   619   774 D ActivityManager: freezing 1304 com.android.settings
+11-29 19:09:41.630   619   774 D ActivityManager: freezing 1708 com.android.keychain
+11-29 19:09:41.637 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=738124101878 phase=[mode=unload observedPhase=prefill-call nativeCancelPhase=prefill-call cancelNs=216052457] pssKb=77367 nativeAllocatedBytes=8349808 nativeHeapBytes=48484352 nativeFreeBytes=35098832
+11-29 19:09:41.638 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=738124101878 phase=[mode=unload observedPhase=prefill-call nativeCancelPhase=prefill-call cancelNs=216052457] pssKb=77367 nativeAllocatedBytes=8349808 nativeHeapBytes=48484352 nativeFreeBytes=35098832
+11-29 19:09:42.620   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:42.622   619  2196 D ActivityManager: sync unfroze 1304 com.android.settings for 19
+11-29 19:09:42.624   619  2196 D ActivityManager: sync unfroze 1708 com.android.keychain for 19
+11-29 19:09:42.669 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 196KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2237KB/4474KB, paused 105us,1.185ms total 13.045ms
+11-29 19:09:42.682   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:43.578   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:43.613 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2237KB/4474KB, paused 79us,972us total 6.290ms
+11-29 19:09:43.621   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:44.341 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=740822687645 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2140379391 lastTokenNs=2332060864 totalNs=2332458462 firstVisibleNs=2141366831 tokensPerSecond=15.650964869202564] pssKb=791683 nativeAllocatedBytes=668936256 nativeHeapBytes=678498304 nativeFreeBytes=4354304
+11-29 19:09:44.341 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=740822687645 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2140379391 lastTokenNs=2332060864 totalNs=2332458462 firstVisibleNs=2141366831 tokensPerSecond=15.650964869202564] pssKb=791683 nativeAllocatedBytes=668936256 nativeHeapBytes=678498304 nativeFreeBytes=4354304
+11-29 19:09:44.341 11107 11121 I System.out: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:44.341 11107 11121 I FermaStage2: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:44.398 11107 11121 I TestRunner: finished: unloadDuringInference(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:09:44.400 11107 11121 I TestRunner: started: cancelDuringInference(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:09:44.574   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:44.608 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 288KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2237KB/4474KB, paused 34us,803us total 5.056ms
+11-29 19:09:44.618   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:44.620   619   774 D ActivityManager: freezing 1991 com.android.vending
+11-29 19:09:44.831 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=741312018519 phase=[mode=cancel observedPhase=prefill-call nativeCancelPhase=prefill-call cancelNs=99529589] pssKb=798291 nativeAllocatedBytes=670480864 nativeHeapBytes=679964672 nativeFreeBytes=4276064
+11-29 19:09:44.831 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=741312018519 phase=[mode=cancel observedPhase=prefill-call nativeCancelPhase=prefill-call cancelNs=99529589] pssKb=798291 nativeAllocatedBytes=670480864 nativeHeapBytes=679964672 nativeFreeBytes=4276064
+11-29 19:09:45.682   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:45.683   619  2196 D ActivityManager: sync unfroze 1991 com.android.vending for 19
+11-29 19:09:45.737 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 256KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2237KB/4474KB, paused 53us,1.157ms total 8.086ms
+11-29 19:09:45.752   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:45.753  1991  1991 I Finsky  : [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:45.754  1991  1991 I Finsky  : [2] zsw.accept(118): Flushing in-memory image cache
+11-29 19:09:46.629   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:46.657 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2237KB/4474KB, paused 55us,932us total 6.524ms
+11-29 19:09:46.667   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:47.545  2453  2543 I Finsky:background: [39] nih.run(513): Stats for Executor: BlockingExecutor pgb@5a4e404[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 10]
+11-29 19:09:47.632   619   774 D ActivityManager: freezing 3646 com.google.android.gms.ui
+11-29 19:09:47.635   619   774 D ActivityManager: freezing 4022 com.android.vending:quick_launch
+11-29 19:09:47.635   619   774 D ActivityManager: freezing 3185 com.android.carrierdefaultapp
+11-29 19:09:47.636   619   774 D ActivityManager: freezing 4379 com.google.android.settings.intelligence
+11-29 19:09:47.637   619   774 D ActivityManager: freezing 2122 com.google.android.tts
+11-29 19:09:47.638   619   774 D ActivityManager: freezing 1994 com.google.android.as.oss
+11-29 19:09:47.639   619   774 D ActivityManager: freezing 2453 com.android.vending:background
+11-29 19:09:47.640   619   774 D ActivityManager: freezing 3044 com.google.android.documentsui
+11-29 19:09:47.642   619   774 D ActivityManager: freezing 1848 android.process.acore
+11-29 19:09:47.643   619   774 D ActivityManager: freezing 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-29 19:09:47.644   619   774 D ActivityManager: freezing 1682 com.google.android.googlequicksearchbox:search
+11-29 19:09:47.645   619   774 D ActivityManager: freezing 1115 com.google.android.permissioncontroller
+11-29 19:09:47.648   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:47.655   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:47.656   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10115} in 8ms
+11-29 19:09:47.661   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:47.661   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:47.661   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10140} in 1ms
+11-29 19:09:47.662   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:47.666   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:47.667   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10148} in 5ms
+11-29 19:09:47.668   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:47.669   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:47.669   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10129} in 2ms
+11-29 19:09:47.669   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:47.670   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:47.670   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10100} in 1ms
+11-29 19:09:47.671   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:47.674   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:47.678   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:47.679   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10091} in 10ms
+11-29 19:09:47.682   619  2196 D ActivityManager: sync unfroze 3646 com.google.android.gms.ui for 19
+11-29 19:09:47.683   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:47.684  4022  4044 I Finsky:quick_launch: [39] nih.run(513): Stats for Executor: bgExecutor pgb@40b403c[Running, pool size = 4, active threads = 0, queued tasks = 0, completed tasks = 17]
+11-29 19:09:47.684   619  2196 D ActivityManager: sync unfroze 4022 com.android.vending:quick_launch for 19
+11-29 19:09:47.685   619  2196 D ActivityManager: sync unfroze 3185 com.android.carrierdefaultapp for 19
+11-29 19:09:47.687   619  2196 D ActivityManager: sync unfroze 4379 com.google.android.settings.intelligence for 19
+11-29 19:09:47.687   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:47.687   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={99000} in 5ms
+11-29 19:09:47.688   619  2196 D ActivityManager: sync unfroze 2122 com.google.android.tts for 19
+11-29 19:09:47.688   619  2196 D ActivityManager: sync unfroze 1994 com.google.android.as.oss for 19
+11-29 19:09:47.692  4022  4044 I Finsky:quick_launch: [39] nih.run(513): Stats for Executor: LightweightExecutor pgb@c4d1c5[Running, pool size = 3, active threads = 0, queued tasks = 0, completed tasks = 12]
+11-29 19:09:47.692   619  2196 D ActivityManager: sync unfroze 2453 com.android.vending:background for 19
+11-29 19:09:47.693   619  2196 D ActivityManager: sync unfroze 3044 com.google.android.documentsui for 19
+11-29 19:09:47.694   619  2196 D ActivityManager: sync unfroze 1848 android.process.acore for 19
+11-29 19:09:47.694   619  2196 D ActivityManager: sync unfroze 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 19
+11-29 19:09:47.698   619  2196 D ActivityManager: sync unfroze 1682 com.google.android.googlequicksearchbox:search for 19
+11-29 19:09:47.699   619  2196 D ActivityManager: sync unfroze 1115 com.google.android.permissioncontroller for 19
+11-29 19:09:47.743 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2237KB/4474KB, paused 38us,2.343ms total 8.930ms
+11-29 19:09:47.755   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:47.757  2453  2453 I Finsky:background: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:47.757  4022  4022 I Finsky:quick_launch: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:47.765  4022  4044 I Finsky:quick_launch: [39] nih.run(513): Stats for Executor: BlockingExecutor pgb@f15871a[Running, pool size = 0, active threads = 0, queued tasks = 0, completed tasks = 1]
+11-29 19:09:47.915 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=744394124165 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2752721711 lastTokenNs=3072351275 totalNs=3072785197 firstVisibleNs=2754271169 tokensPerSecond=9.385865194872899] pssKb=799491 nativeAllocatedBytes=670595968 nativeHeapBytes=679964672 nativeFreeBytes=4160960
+11-29 19:09:47.915 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=744394124165 phase=[promptTokens=42 outputTokens=4 chunks=4 ttftNs=2752721711 lastTokenNs=3072351275 totalNs=3072785197 firstVisibleNs=2754271169 tokensPerSecond=9.385865194872899] pssKb=799491 nativeAllocatedBytes=670595968 nativeHeapBytes=679964672 nativeFreeBytes=4160960
+11-29 19:09:47.915 11107 11121 I System.out: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:47.915 11107 11121 I FermaStage2: STAGE2_OUTPUT json=false text="Привет!"
+11-29 19:09:47.977 11107 11121 I TestRunner: finished: cancelDuringInference(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:09:47.979 11107 11121 I TestRunner: started: modelSmoke(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:09:47.983 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=744469374326 phase=[before-load] pssKb=76955 nativeAllocatedBytes=8373968 nativeHeapBytes=48484352 nativeFreeBytes=35074672
+11-29 19:09:47.983 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=744469374326 phase=[before-load] pssKb=76955 nativeAllocatedBytes=8373968 nativeHeapBytes=48484352 nativeFreeBytes=35074672
+11-29 19:09:48.285 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=744766513447 phase=[after-load loadNs=294621446] pssKb=789295 nativeAllocatedBytes=668478128 nativeHeapBytes=678158336 nativeFreeBytes=4480656
+11-29 19:09:48.285 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=744766513447 phase=[after-load loadNs=294621446] pssKb=789295 nativeAllocatedBytes=668478128 nativeHeapBytes=678158336 nativeFreeBytes=4480656
+11-29 19:09:48.628   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:48.654 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 320KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2237KB/4474KB, paused 33us,1.253ms total 5.729ms
+11-29 19:09:48.665   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:49.609   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:49.634 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2237KB/4474KB, paused 32us,967us total 4.970ms
+11-29 19:09:49.642   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:50.608   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:50.633 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2237KB/4474KB, paused 33us,961us total 5.142ms
+11-29 19:09:50.641   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:51.613   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:51.631   619   774 D ActivityManager: Skipping freeze for process 1771 com.google.android.gms curAdj = 905(override)
+11-29 19:09:51.636 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 188KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2241KB/4482KB, paused 33us,756us total 4.988ms
+11-29 19:09:51.644   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:51.886 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=748366996957 phase=[promptTokens=61 outputTokens=14 chunks=14 ttftNs=2702502594 lastTokenNs=3590740132 totalNs=3591343159 firstVisibleNs=2703520554 tokensPerSecond=14.635724616268131] pssKb=792855 nativeAllocatedBytes=668941120 nativeHeapBytes=678498304 nativeFreeBytes=4349440
+11-29 19:09:51.886 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=748366996957 phase=[promptTokens=61 outputTokens=14 chunks=14 ttftNs=2702502594 lastTokenNs=3590740132 totalNs=3591343159 firstVisibleNs=2703520554 tokensPerSecond=14.635724616268131] pssKb=792855 nativeAllocatedBytes=668941120 nativeHeapBytes=678498304 nativeFreeBytes=4349440
+11-29 19:09:51.886 11107 11121 I System.out: STAGE2_OUTPUT json=false text="Пожелай фермеру хорошего урожая!"
+11-29 19:09:51.886 11107 11121 I FermaStage2: STAGE2_OUTPUT json=false text="Пожелай фермеру хорошего урожая!"
+11-29 19:09:52.620   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:52.654 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 224KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2241KB/4482KB, paused 35us,847us total 7.748ms
+11-29 19:09:52.662   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:52.688   619   774 D ActivityManager: freezing 1304 com.android.settings
+11-29 19:09:52.690   619   774 D ActivityManager: freezing 1708 com.android.keychain
+11-29 19:09:53.634   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:53.635   619  2298 D ActivityManager: sync unfroze 1304 com.android.settings for 19
+11-29 19:09:53.637   619  2298 D ActivityManager: sync unfroze 1708 com.android.keychain for 19
+11-29 19:09:53.673 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 132KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2237KB/4474KB, paused 49us,1.681ms total 7.131ms
+11-29 19:09:53.681   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:54.425  1426 11658 W gclk    : [{0}] Failed to resolve name. status={1}
+11-29 19:09:54.632   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:54.670 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2237KB/4474KB, paused 57us,935us total 7.060ms
+11-29 19:09:54.678   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:55.633   619  2298 D ActivityManager: freezer override set to true
+11-29 19:09:55.676 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2237KB/4474KB, paused 62us,1.297ms total 8.085ms
+11-29 19:09:55.688   619  2298 D ActivityManager: freezer override set to false
+11-29 19:09:55.764   619   774 D ActivityManager: freezing 1991 com.android.vending
+11-29 19:09:56.651   619  2196 D ActivityManager: freezer override set to true
+11-29 19:09:56.652   619  2196 D ActivityManager: sync unfroze 1991 com.android.vending for 19
+11-29 19:09:56.693 11107 11118 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2237KB/4474KB, paused 43us,1.110ms total 8.760ms
+11-29 19:09:56.706   619  2196 D ActivityManager: freezer override set to false
+11-29 19:09:56.708  1991  1991 I Finsky  : [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:09:56.708  1991  1991 I Finsky  : [2] zsw.accept(118): Flushing in-memory image cache
+11-29 19:09:57.433 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=753912497310 phase=[promptTokens=87 outputTokens=7 chunks=7 ttftNs=4598212693 lastTokenNs=5509735692 totalNs=5534328256 firstVisibleNs=4600325406 tokensPerSecond=6.582390138902024] pssKb=802656 nativeAllocatedBytes=668948272 nativeHeapBytes=685051904 nativeFreeBytes=11835088
+11-29 19:09:57.433 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=753912497310 phase=[promptTokens=87 outputTokens=7 chunks=7 ttftNs=4598212693 lastTokenNs=5509735692 totalNs=5534328256 firstVisibleNs=4600325406 tokensPerSecond=6.582390138902024] pssKb=802656 nativeAllocatedBytes=668948272 nativeHeapBytes=685051904 nativeFreeBytes=11835088
+11-29 19:09:57.433 11107 11121 I System.out: STAGE2_OUTPUT json=true text="{\"answer\":\"Привет\"}"
+11-29 19:09:57.433 11107 11121 I FermaStage2: STAGE2_OUTPUT json=true text="{\"answer\":\"Привет\"}"
+11-29 19:09:57.445 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=753924237183 phase=[after-generate] pssKb=802748 nativeAllocatedBytes=668951712 nativeHeapBytes=685051904 nativeFreeBytes=11831648
+11-29 19:09:57.445 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=753924237183 phase=[after-generate] pssKb=802748 nativeAllocatedBytes=668951712 nativeHeapBytes=685051904 nativeFreeBytes=11831648
+11-29 19:09:57.515 11107 11121 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=754001288153 phase=[after-unload] pssKb=85532 nativeAllocatedBytes=8362480 nativeHeapBytes=55562240 nativeFreeBytes=43256336
+11-29 19:09:57.516 11107 11121 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=11107 timeNs=754001288153 phase=[after-unload] pssKb=85532 nativeAllocatedBytes=8362480 nativeHeapBytes=55562240 nativeFreeBytes=43256336
+11-29 19:09:57.516 11107 11121 I TestRunner: finished: modelSmoke(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:09:57.518 11107 11121 I TestRunner: run finished: 11 tests, 0 failed, 0 ignored
+11-29 19:09:57.525   619  2196 I ActivityManager: Force stopping com.zaroslikov.assistant.llm.test appid=10209 user=0: finished inst
+11-29 19:09:57.527 11096 11096 I app_process: System.exit called, status: 0
+11-29 19:09:57.527 11096 11096 I AndroidRuntime: VM exiting with result code 0.
+11-29 19:09:57.529   619  2196 E ActivityManager: Unable to freeze binder for 11107: -11
+11-29 19:09:57.530   619  2196 I ActivityManager: Killing 11107:com.zaroslikov.assistant.llm.test/u0a209 (adj 0): stop com.zaroslikov.assistant.llm.test due to finished inst
+11-29 19:09:57.531   619   648 D DisplayManagerService: Drop pending events for gone uid 10209
+11-29 19:09:57.535   619  2196 I ActivityManager: Killing 3646:com.google.android.gms.ui/u0a145 (adj 985): empty #17
+11-29 19:09:57.548  2244  2244 I adbd    : Remote process closed the socket (on MSG_PEEK)
+11-29 19:09:57.548   619  2298 V ActivityManager: Got obituary of 11107:com.zaroslikov.assistant.llm.test
+11-29 19:09:57.549   392   392 I Zygote  : Process 11107 exited due to signal 9 (Killed)
+11-29 19:09:57.565   619   664 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10209/pid_11107
+11-29 19:09:57.565   619   664 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10145/pid_3646
+11-29 19:09:57.566   392   392 I Zygote  : Process 3646 exited due to signal 9 (Killed)
+11-29 19:09:57.762   619   774 D ActivityManager: freezing 4022 com.android.vending:quick_launch
+11-29 19:09:57.762   619   774 D ActivityManager: freezing 3185 com.android.carrierdefaultapp
+11-29 19:09:57.762   619   774 D ActivityManager: freezing 4379 com.google.android.settings.intelligence
+11-29 19:09:57.764   619   774 D ActivityManager: freezing 2122 com.google.android.tts
+11-29 19:09:57.765   619   774 D ActivityManager: freezing 1994 com.google.android.as.oss
+11-29 19:09:57.765   619   774 D ActivityManager: freezing 2453 com.android.vending:background
+11-29 19:09:57.766   619   774 D ActivityManager: freezing 3044 com.google.android.documentsui
+11-29 19:09:57.767   619   774 D ActivityManager: freezing 1848 android.process.acore
+11-29 19:09:57.767   619   774 D ActivityManager: freezing 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-29 19:09:57.768   619   774 D ActivityManager: freezing 1682 com.google.android.googlequicksearchbox:search
+11-29 19:09:57.769   619   774 D ActivityManager: freezing 1115 com.google.android.permissioncontroller
+11-29 19:09:57.770   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:57.771   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:57.771   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10115} in 1ms
+11-29 19:09:57.772   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:57.772   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:57.772   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10140} in 1ms
+11-29 19:09:57.773   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:57.773   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:57.773   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10148} in 2ms
+11-29 19:09:57.774   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:57.774   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:57.774   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10129} in 0ms
+11-29 19:09:57.775   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:57.775   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:57.775   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10100} in 1ms
+11-29 19:09:57.776   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:57.776   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:57.777   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10091} in 1ms
+11-29 19:09:57.777   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:57.777   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:57.777   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={99000} in 1ms
+11-29 19:09:57.778   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:09:57.778   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:09:57.778   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10190} in 0ms
+11-29 19:10:00.001  1621  1878 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-29 19:10:00.001  1621  1878 I AiAiEcho: EchoTargets: 
+11-29 19:10:00.001  1621  1878 I AiAiEcho: Filtered by AiAi flag check: 
+11-29 19:10:00.001  1621  1878 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-29 19:10:00.001  1621  1878 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+11-29 19:10:00.001  1621  1878 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-29 19:10:00.001  1621  1878 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-29 19:10:00.001  1621  1878 I AiAiEcho: EchoTargets: 
+11-29 19:10:00.001  1621  1878 I AiAiEcho: Filtered by AiAi flag check: 
+11-29 19:10:00.001  1621  1878 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-29 19:10:00.001  1621  1878 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+11-29 19:10:00.001  1621  1878 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-29 19:10:00.002  1621  1878 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-29 19:10:00.003  1621  1878 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-29 19:10:00.003  1406  1406 D SsBaseTemplateCard: No text view can be set up
+11-29 19:10:00.003  1406  1406 D SsBaseTemplateCard: Passed-in item info is null
+11-29 19:10:00.003  1406  1406 D SsBaseTemplateCard: Passed-in item info is null
+11-29 19:10:00.003  1406  1406 D SsBaseTemplateCard: Passed-in item info is null
+11-29 19:10:00.003  1406  1406 I SsBaseTemplateCard: Secondary card pane is null
+11-29 19:10:00.018  1109  1109 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-29 19:10:00.027  1406  1730 D EGL_emulation: app_time_stats: avg=59998.80ms min=59998.80ms max=59998.80ms count=1
+11-29 19:10:00.048  1109  1268 D EGL_emulation: app_time_stats: avg=30478.92ms min=30478.92ms max=30478.92ms count=1
+11-29 19:10:01.659   619   774 D ActivityManager: freezing 1771 com.google.android.gms

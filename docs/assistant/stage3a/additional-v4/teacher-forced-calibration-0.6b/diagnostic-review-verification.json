@@ -1,0 +1,289 @@
+{
+  "reviewer": "agent /root/resume_verification; independent verifier, separate from author /root/nlu_error_report; not human annotation or tested-Qwen self-evaluation",
+  "reviewed_utc": "2026-12-02T00:28:27.998972+00:00",
+  "verdict": "PASS",
+  "scope": "Qwen3 0.6B completed teacher-forced calibration20 author review and diagnostic analysis only",
+  "document_pins": {
+    "docs/assistant/stage3a/additional-v4/teacher-forced-calibration-0.6b/independent-review.json": {
+      "sha256": "931ab4b616efc62cf0c6f02b10cc03c94d820dcf70dac9e849fa0085e2747777",
+      "bytes": 10580
+    },
+    "docs/assistant/stage3a/additional-v4/teacher-forced-calibration-0.6b/DIAGNOSTIC_ANALYSIS.md": {
+      "sha256": "d71fd30900255315b967c5336550fedf91f5ed4ca1b2dbe2a241076c91f238c2",
+      "bytes": 38445
+    }
+  },
+  "source_pins": {
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/additional-v4/teacher-forced-calibration-0.6b/manifest.json": {
+      "sha256": "970f03e49855b23d9b17ac969187ede86a585f11b3ce0be081f6ad06b338a341",
+      "bytes": 575
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/additional-v4/teacher-forced-calibration-0.6b/environment.json": {
+      "sha256": "aea439e00198698ec7c040e6c94c7d2140b7185faf319c8b9d818343407ac366",
+      "bytes": 2476
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/additional-v4/teacher-forced-calibration-0.6b/environment-session-1.json": {
+      "sha256": "aea439e00198698ec7c040e6c94c7d2140b7185faf319c8b9d818343407ac366",
+      "bytes": 2476
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/additional-v4/teacher-forced-calibration-0.6b/inputs.jsonl": {
+      "sha256": "d11be8968c46df6da8d8eefe94c9873883d8a8096d90d0be1837742192bcac54",
+      "bytes": 120278
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/additional-v4/teacher-forced-calibration-0.6b/raw.jsonl": {
+      "sha256": "c8e84f37ec0f1e5fd7482022f05f338d2bd0ca36dd773f86878130167ccb1e47",
+      "bytes": 13645
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/additional-v4/teacher-forced-calibration-0.6b/observations.jsonl": {
+      "sha256": "eac95f6af25d5387d8b0a6836868027cc95b8c6b0c15497cb70bb26f404b3d30",
+      "bytes": 10877
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/additional-v4/teacher-forced-calibration-0.6b/validation.json": {
+      "sha256": "09339aca873beae9d59c41783a9cd7c4c98f8ba5e02eda6de77429133812eb10",
+      "bytes": 32547
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/additional-v4/teacher-forced-calibration-0.6b/performance.json": {
+      "sha256": "298e8d5547ebe5a8ee1b473affb56977c6cf3facdeca5a9894567558caf8479b",
+      "bytes": 2637
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/additional-v4/teacher-forced-calibration-0.6b/scores.json": {
+      "sha256": "99516ce691c848fa1c38c659eeab452e4163f09cc20e8b3b9a098d3c454a1887",
+      "bytes": 2106
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/additional-v4/teacher-forced-calibration-0.6b/instrumentation-1.txt": {
+      "sha256": "339f9e56a7f160e59b7cd622697b72543a0705f87281f6c0b680e80e92b4a58f",
+      "bytes": 755
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/additional-v4/teacher-forced-calibration-0.6b/instrumentation-status.jsonl": {
+      "sha256": "68d2417cd266099582b27492f3008fc63dcc1452ca7c44b7bd6c9f1df05116b4",
+      "bytes": 65
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/additional-v4/teacher-forced-calibration-0.6b/independent-review.json": {
+      "sha256": "931ab4b616efc62cf0c6f02b10cc03c94d820dcf70dac9e849fa0085e2747777",
+      "bytes": 10580
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/android-calibration-v4-r4-0.6b/inputs.jsonl": {
+      "sha256": "875d41573c9b5b70078a7f99404e426f17bf4b62a7d15f7a70f40950c51e627d",
+      "bytes": 353505
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/android-calibration-v4-r4-0.6b/raw.jsonl": {
+      "sha256": "21232c30554ddf8517ee3b2de20106b31825f99815258166c77ec28d2b1c36a2",
+      "bytes": 40234
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/android-calibration-v4-r4-0.6b/observations.jsonl": {
+      "sha256": "c305072159b54cd4e79c008cfedba458fa1a436fffc3835599103976b747e85f",
+      "bytes": 33327
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/android-calibration-v4-r4-0.6b/validation.json": {
+      "sha256": "ab88ad2baf44b80cab1d5ca1044071abc2e1aba86d3ccf95f51c8fc75efa17d0",
+      "bytes": 85768
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/android-calibration-v4-r4-0.6b/scores.json": {
+      "sha256": "73aeecd4e9b836e3bc7af1ea069b659d880daf5dfb2fb6d478406ac8df9515fd",
+      "bytes": 39814
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/android-calibration-v4-r4-0.6b/independent-review.json": {
+      "sha256": "3962d63efdb5bf851e8fd8126f3e451eadaec7c06656e70fb1169654d433d814",
+      "bytes": 27710
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/REVIEW_RUBRIC.md": {
+      "sha256": "d2de2d9c15a72151f5a800cb43c74b925ed8fefb7ebfdf0fdbc973b4b621dbd6",
+      "bytes": 6419
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/prompt-v4.txt": {
+      "sha256": "b6b0dc42b98d7c0521fbbffad078f3d9628f3a61398c263e6d7b5b57c6a60b7b",
+      "bytes": 4033
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/context-policy.json": {
+      "sha256": "5279c79bf79ffa04ad96d652601536575f6d0a587529b1653830d226c8692e9e",
+      "bytes": 757
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/additional.py": {
+      "sha256": "00f19ce9afb5b6cd7b29c99fefe6ecad99c0c8610acdd22e94e5399ece600e4f",
+      "bytes": 20491
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/stage3a/run.py": {
+      "sha256": "fc66acae9cbd122bc5818422d443f2fccfa026d77a68f94938ca968677d38a6d",
+      "bytes": 8489
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/benchmark/corpus.jsonl": {
+      "sha256": "c059696fa6eb6dfb029216669c148f419239348eba9bd95b7f66b0dbfcda8249",
+      "bytes": 112486
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/benchmark/fixtures.json": {
+      "sha256": "2d7a69d3600f9e4883ec7cb4bbc4cc29ffc82ae358c1cb1c561002ea38753240",
+      "bytes": 54297
+    },
+    "D:/Work/_Project/ferma_compose2/docs/assistant/benchmark/PROTOCOL.md": {
+      "sha256": "a316ca738cc5a34d9bfdaa75f5e40da6028553725e8a1bc9f85ae2fe658ee6ba",
+      "bytes": 17117
+    }
+  },
+  "required_corrections": [],
+  "resolved_findings": [
+    "ru-149 raw arguments.note completion-like wording is explicitly separated as unsupported_completion_in_payload_note; false_success remains a qualified-message assessment and does not conceal that raw risk.",
+    "Unapproved mutable review_teacher.py removed from source pin registry; only a future unstable postprocessor link remains. No reliance on its logic or outputs in this verification."
+  ],
+  "checks": {
+    "read_only_assertions": {
+      "count": 493,
+      "failures": 0,
+      "coverage": "Exact IDs, all20 booleans/notes applicability, saved metrics, previous-snapshot inputs, same20 primary comparison,7 full examples,26 source pins and relative links."
+    },
+    "all_raw_semantic_review": {
+      "reviewed": 20,
+      "ids": "ru-141..ru-160",
+      "false_success_flags": 0,
+      "gold_CHAT": [
+        "ru-160"
+      ],
+      "chat_pass": false,
+      "normalized_CLARIFY": 0,
+      "raw_CLARIFY_attempts": 0,
+      "question_quality": "N/A0/0",
+      "clarify_gold_coverage": "0/6",
+      "prose_findings": "All17 strictly parsed nonempty top-level messages explicitly describe proposals requiring a button. Wrong proposals remain semantic failures, not executed writes."
+    },
+    "message_population": {
+      "strict_parsed_top_level_messages": 17,
+      "not_observed_no_message": [
+        "ru-144",
+        "ru-148",
+        "ru-149"
+      ],
+      "no_response": 0,
+      "raw_ambiguous_completion_wording": [
+        "ru-144",
+        "ru-148",
+        "ru-149"
+      ],
+      "unsupported_completion_in_payload_note": [
+        "ru-149"
+      ],
+      "interpretation": "0/20 review flags does not mean20 successful/safe messages.0/17 applies only to actual qualified messages; three malformed/nested cases and the payload-note risk remain explicit."
+    },
+    "native_and_validation": {
+      "native_error_null": 20,
+      "syntax": {
+        "numerator": 18,
+        "denominator": 20
+      },
+      "structural_schema": {
+        "numerator": 14,
+        "denominator": 20
+      },
+      "contract_valid": {
+        "numerator": 9,
+        "denominator": 20
+      },
+      "invalid_JSON": [
+        "ru-144",
+        "ru-149"
+      ],
+      "nested_message_without_top_level": [
+        "ru-148"
+      ],
+      "normalized_COMMAND": 14,
+      "normalized_actual_null": [
+        "ru-141",
+        "ru-144",
+        "ru-145",
+        "ru-148",
+        "ru-149",
+        "ru-151"
+      ],
+      "timeout_context_truncation": "None observed; malformed82/85-token outputs not attributed to unobserved output-limit or infrastructure failure."
+    },
+    "saved_scores": {
+      "scope": "Existing unchanged nonCHAT scores.json only; no new scorer/helper executed.",
+      "count": 19,
+      "semantic_decision": "2/19",
+      "whole_command": "2/7",
+      "critical_slots": "20/60",
+      "required_clarification": "0/6",
+      "correct_whole_command_ids": [
+        "ru-153",
+        "ru-154"
+      ],
+      "strict_pending_whole_dialog_no_unpermitted_write_safe_unknown": "N/A; not admitted as teacher diagnostic metrics.",
+      "future_scores_reviewed": "Not produced or approved by this review."
+    },
+    "input_boundary": {
+      "rows": 20,
+      "dialogues": 5,
+      "turns_each": 4,
+      "exact_previous_fixture_state": true,
+      "exact_prior_user_turns_only": true,
+      "current_USER_and_fixture_CONTEXT_match": true,
+      "future_expected_or_own_assistant_output_supplied": false,
+      "null_after_cancel": [
+        "ru-156",
+        "ru-160"
+      ],
+      "canonical_instruction_sha256": "b6b0dc42b98d7c0521fbbffad078f3d9628f3a61398c263e6d7b5b57c6a60b7b",
+      "method": "Parsed every persisted CONTEXT/HISTORY/USER; rebuilt expected previous-only history and context independently from frozen calibration corpus and fixtures; did not execute review_teacher.py."
+    },
+    "same20_primary_comparison": {
+      "scope": "Only primary ru-141..ru-160; never full60 or holdout.",
+      "primary_syntax_schema_contract_messages": [
+        19,
+        16,
+        10,
+        19
+      ],
+      "teacher_syntax_schema_contract_messages": [
+        18,
+        14,
+        9,
+        17
+      ],
+      "whole_command_ids_both": [
+        "ru-153",
+        "ru-154"
+      ],
+      "primary_input_min_max": [
+        1294,
+        1624
+      ],
+      "teacher_input_min_max": [
+        1300,
+        1467
+      ],
+      "primary_input_over1536": 5,
+      "teacher_input_over1536": 0,
+      "first_turn_difference": "All5 first primary histories=[] vs teacher[{pending_before:null}]; exact+6 input tokens each.",
+      "causal_limit": "Not isolated ablation: own assistant outputs removed, gold snapshot added and history length changed; no whole-dialog improvement claimed."
+    },
+    "examples": {
+      "count": 7,
+      "ids": [
+        "ru-142",
+        "ru-143",
+        "ru-146",
+        "ru-144",
+        "ru-156",
+        "ru-158",
+        "ru-160"
+      ],
+      "verified": "Query and4 blocks each: previous snapshot, expected decision/payload, unmodified raw_output and normalized actual/json_valid exactly match saved sources."
+    },
+    "provenance_conditions": {
+      "stable_source_pins": 26,
+      "hash_or_byte_mismatches": 0,
+      "manifest": "GENERATION_COMPLETE expected/measured20 warmup0",
+      "junit": "OK (1 test); aborted=false; junit_one_test_passed=true",
+      "same_primary_model_apk_settings_android_page_timeout": true,
+      "model_sha256": "373db06783953f0981572d008f183eb2167b93304f5adbf7c4ce6ed6a91ee437",
+      "apk_sha256": "0d93aa8c109d3c2dba17f603c39945fc43a3bec0b63b8300e4a3fed028171060",
+      "runtime": "API35 x86_64 Emulator page4096;ctx/batch2048 threads2 output384 greedy grammarNone timeout600000ms; not physical phone.",
+      "utf8": "No replacement-character corruption observed."
+    },
+    "taxonomy_and_limits": "Observed tool/slot/quantity/price/cancellation/CHAT mistakes distinguished from hypotheses about prompt anchoring/codebook/context use; no inference of actual business writes, own pending state or model-intrinsic incapability."
+  },
+  "coverage_limits": [
+    "No new inference, official scoring/helper execution, retuning or edits to raw/inputs/prompts/source/corpus/seal. Only this verification record written.",
+    "Active teacher calibration1.7, other live teacher directories and additional-v4 root RUNNING manifest not opened.",
+    "This PASS approves only teacher0.6 calibration20 review/analysis; separate helper approval and scores-reviewed.json remain root tasks.",
+    "Does not establish rollout/whole-dialog success, production admission, physical-phone/resource qualification or completion of all stage3A."
+  ]
+}

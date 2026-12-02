@@ -1,0 +1,58 @@
+[
+  {
+    "model": "qwen3-0.6b-q4_k_m",
+    "model_sha256": "373db06783953f0981572d008f183eb2167b93304f5adbf7c4ce6ed6a91ee437",
+    "comparisons": [
+      {
+        "id": "parity-extract",
+        "same_id": true,
+        "raw_equal": true,
+        "output_tokens_equal": true,
+        "input_tokens_equal": true,
+        "host_error": null,
+        "android_error": null,
+        "json_semantic_equal": null
+      },
+      {
+        "id": "parity-negation",
+        "same_id": true,
+        "raw_equal": true,
+        "output_tokens_equal": true,
+        "input_tokens_equal": true,
+        "host_error": null,
+        "android_error": null,
+        "json_semantic_equal": null
+      },
+      {
+        "id": "parity-relative",
+        "same_id": true,
+        "raw_equal": false,
+        "output_tokens_equal": false,
+        "input_tokens_equal": true,
+        "host_error": null,
+        "android_error": null,
+        "json_semantic_equal": null
+      },
+      {
+        "id": "parity-chat",
+        "same_id": true,
+        "raw_equal": false,
+        "output_tokens_equal": false,
+        "input_tokens_equal": true,
+        "host_error": null,
+        "android_error": null,
+        "json_semantic_equal": null
+      },
+      {
+        "id": "parity-context-limit",
+        "same_id": true,
+        "raw_equal": true,
+        "output_tokens_equal": true,
+        "input_tokens_equal": true,
+        "host_error": "INPUT: byte length or embedded NUL",
+        "android_error": "INPUT: byte length",
+        "json_semantic_equal": null
+      }
+    ]
+  }
+]

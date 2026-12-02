@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-02T07:08:59.614426+00:00",
+  "original_sha256": "574134ee3501e22966d2f44660d1b2a809c1133495d9a64d98cd2162f80d46db",
+  "corrected_sha256": "79ee58aeba079d2fb617f4f5e5edb6fe53c0d6fbc8fb47c8351583fe11956dc7",
+  "original_preserved": "performance-before-session-clarification.json",
+  "changes": [
+    "timing_bounds.model_load corrected to two sessions",
+    "load_observations from raw rows 1 and 11",
+    "condition labelled mixed-session teacher diagnostic"
+  ],
+  "existing_numeric_metrics_unchanged": true,
+  "raw_inputs_and_source_manifest_unchanged": true,
+  "reason": "Generic single-process text was inaccurate for the recovered dataset"
+}

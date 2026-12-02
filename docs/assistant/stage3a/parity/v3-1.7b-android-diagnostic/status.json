@@ -1,0 +1,4 @@
+{
+  "status": "controlled_stop_environment_mismatch",
+  "reason": "Emulator was started with default 2 GiB; severe major faults; restart with 6 GiB for semantic testing. This interrupted diagnostic is not a model timeout or quality result."
+}

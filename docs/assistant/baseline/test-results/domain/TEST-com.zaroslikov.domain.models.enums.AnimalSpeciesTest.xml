@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.domain.models.enums.AnimalSpeciesTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:34.200Z" hostname="IMPERATOR" time="0.005">
+  <properties/>
+  <testcase name="typeEggMapsToBirdSpecies" classname="com.zaroslikov.domain.models.enums.AnimalSpeciesTest" time="0.001"/>
+  <testcase name="codesAreUnique" classname="com.zaroslikov.domain.models.enums.AnimalSpeciesTest" time="0.0"/>
+  <testcase name="namesAndAliasesDoNotCollideBetweenSpecies" classname="com.zaroslikov.domain.models.enums.AnimalSpeciesTest" time="0.001"/>
+  <testcase name="incubatorGroupNamesAreRecognized" classname="com.zaroslikov.domain.models.enums.AnimalSpeciesTest" time="0.0"/>
+  <testcase name="unknownIsDefaultForCustomTypesAndCodes" classname="com.zaroslikov.domain.models.enums.AnimalSpeciesTest" time="0.0"/>
+  <testcase name="suggestionsContainSpeciesAndCustomTypesOnce" classname="com.zaroslikov.domain.models.enums.AnimalSpeciesTest" time="0.001"/>
+  <testcase name="adaptTypeKeepsCustomTypesAndAliases" classname="com.zaroslikov.domain.models.enums.AnimalSpeciesTest" time="0.001"/>
+  <testcase name="adaptTypeSwitchesNameBySex" classname="com.zaroslikov.domain.models.enums.AnimalSpeciesTest" time="0.0"/>
+  <testcase name="fromTypeIgnoresCaseSpacesAndYo" classname="com.zaroslikov.domain.models.enums.AnimalSpeciesTest" time="0.0"/>
+  <testcase name="birdsAreNotMammals" classname="com.zaroslikov.domain.models.enums.AnimalSpeciesTest" time="0.0"/>
+  <testcase name="sexOfOnlyForUnambiguousNames" classname="com.zaroslikov.domain.models.enums.AnimalSpeciesTest" time="0.0"/>
+  <testcase name="customTypeIsNotRecognized" classname="com.zaroslikov.domain.models.enums.AnimalSpeciesTest" time="0.001"/>
+  <testcase name="fromCodeRoundTrip" classname="com.zaroslikov.domain.models.enums.AnimalSpeciesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

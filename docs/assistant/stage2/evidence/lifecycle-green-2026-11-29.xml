@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.assistant.llm.JniLifecycleTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T21:30:05.422Z" hostname="IMPERATOR" time="0.071">
+  <properties/>
+  <testcase name="cancelledLoadRollsBackReturnedNativeHandle" classname="com.zaroslikov.assistant.llm.JniLifecycleTest" time="0.037"/>
+  <testcase name="unloadCancelsProducerWithBlockedCollector" classname="com.zaroslikov.assistant.llm.JniLifecycleTest" time="0.023"/>
+  <testcase name="cancelReleasesOwnerWithBlockedCollector" classname="com.zaroslikov.assistant.llm.JniLifecycleTest" time="0.003"/>
+  <testcase name="generationCannotStartBetweenUnloadCancelAndLock" classname="com.zaroslikov.assistant.llm.JniLifecycleTest" time="0.004"/>
+  <testcase name="coroutineCancellationAbortsNativePrefill" classname="com.zaroslikov.assistant.llm.JniLifecycleTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

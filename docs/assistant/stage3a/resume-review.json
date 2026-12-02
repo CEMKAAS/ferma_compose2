@@ -1,0 +1,37 @@
+{
+  "utc": "2026-12-01T08:57:33.908172+00:00",
+  "reviewer": "/root/resume_verification",
+  "role": "verifier",
+  "verdict": "PASS",
+  "scope": "Resume/checkpoint and single gated supplementary waiter; not quality/production model qualification",
+  "tests": {
+    "checkpoint": {
+      "passed": 11,
+      "total": 11
+    },
+    "additional": {
+      "passed": 14,
+      "total": 14
+    }
+  },
+  "runtime_resume": {
+    "host_records_preserved": 30,
+    "native_flush_recovered": "ru-031",
+    "continued_from": "ru-032"
+  },
+  "boot_ram": {
+    "previous_kib": 6072648,
+    "new_kib": 6072640,
+    "max_boot_delta_kib": 64,
+    "other_fields_strict": true
+  },
+  "source_sha256": {
+    "checkpoint.py": "e83e57fc328ad59c762065450835bd9a24cd6077e650703a09093f1a18ec431b",
+    "android.py": "a7f331f6e913380b3331e46b1678b1d9747152468bcd6f6f553295a64f4e8038",
+    "pipeline.py": "a07a0bb099ce2a01bf92af4def6412f6d557a039739046d26da7fafbf09584a8",
+    "run.py": "fc66acae9cbd122bc5818422d443f2fccfa026d77a68f94938ca968677d38a6d",
+    "additional.py": "00f19ce9afb5b6cd7b29c99fefe6ecad99c0c8610acdd22e94e5399ece600e4f",
+    "test_checkpoint.py": "7f24f9d05be0dd037dadce05cdff668372f6995e1987ff691a39d1f16ea8981e",
+    "test_additional.py": "c6a269e89ac343bd873baaf64d814ec9e168c73b748e07db5c407fb7d265ef06"
+  }
+}

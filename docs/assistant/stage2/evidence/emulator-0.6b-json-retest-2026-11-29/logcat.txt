@@ -1,0 +1,873 @@
+--------- beginning of main
+11-29 19:08:20.251  1634  1822 I BistoHotwordHelper: (REDACTED) getHotwordActive::active query: %s, watch: %s, devices connected: %s
+11-29 19:08:20.481  1607  1607 W MediaProvider: WorkProfileOwnerApps cache is empty
+11-29 19:08:20.481  1607  1607 D PickerSyncLockManager: Trying to acquire lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@8e13b8a[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+11-29 19:08:20.481  1607  1607 D CloseableReentrantLock: Successfully acquired lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@8e13b8a[Locked by thread main]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+11-29 19:08:20.481  1607  1607 D CloseableReentrantLock: Successfully released lock com.android.providers.media.photopicker.sync.CloseableReentrantLock@8e13b8a[Unlocked]. Lock Name = CLOUD_PROVIDER_LOCK. Threads that may be waiting to acquire this lock = []
+11-29 19:08:20.483  1109  1109 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+11-29 19:08:20.484  1109  1109 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+--------- beginning of system
+11-29 19:08:20.485   619   662 D ActivityManager: sync unfroze 2453 com.android.vending:background for 3
+11-29 19:08:20.486  1991  1991 I Finsky  : [2] yea.g(1): yea - Received: android.intent.action.PACKAGE_REMOVED, [RNa9zqlc3VLei0FU6aUTvKAtIlQbkCQTQNvnxfkpAqo]
+11-29 19:08:20.486  2453  2453 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:20.486  1109  1109 D ControlsListingControllerImpl: ServiceConfig reloaded, count: 0
+11-29 19:08:20.487  2453  2453 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:20.492  2453  2453 I Finsky:background: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:08:20.492  1634  1634 I GsaVoiceInteractionSrv: (REDACTED) O received %s
+11-29 19:08:20.493  2453  2453 I Finsky:background: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:08:20.505  1991 10793 I Finsky  : [195] mqh.kE(87): [ContentSync] finished, scheduled=false
+11-29 19:08:20.506  1634  1634 I GsaVoiceInteractionSrv: (REDACTED) O received %s
+11-29 19:08:20.506   619  2198 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@147a4c5a does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+11-29 19:08:20.506  1634  1634 I GsaVoiceInteractionSrv: (REDACTED) O received %s
+11-29 19:08:20.510  1682  1682 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:20.510  1682  1682 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:20.512  2453  2453 I Finsky:background: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:08:20.512   619  2195 D ActivityManager: sync unfroze 1682 com.google.android.googlequicksearchbox:search for 6
+11-29 19:08:20.514   392   392 D Zygote  : Forked child process 10796
+11-29 19:08:20.520  1991 10791 I Finsky  : [193] ota.accept(82): Wrote row to frosting DB: 265
+11-29 19:08:20.523  1991  1991 I Finsky  : [2] sqb.kf(64): IQ: onPackageRemoved com.zaroslikov.assistant.llm.test, replacing=true, uninstallingFromPlay=false
+11-29 19:08:20.524  1991  1991 I Finsky  : [2] yea.g(1): yea - Received: android.intent.action.PACKAGE_ADDED, [RNa9zqlc3VLei0FU6aUTvKAtIlQbkCQTQNvnxfkpAqo]
+11-29 19:08:20.525  1991 10798 I Finsky  : [198] sqa.accept(296): IQ: handled package removed
+11-29 19:08:20.529  1991 10791 I Finsky  : [193] ota.accept(82): Wrote row to frosting DB: 266
+11-29 19:08:20.529   619  2195 D ActivityManager: sync unfroze 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 6
+11-29 19:08:20.531 10796 10796 I .apps.wellbeing: Using CollectorTypeCMC GC.
+11-29 19:08:20.532  1991 10793 I Finsky  : [195] mqh.kE(87): [ContentSync] finished, scheduled=false
+11-29 19:08:20.532 10796 10796 W .apps.wellbeing: Unexpected CPU variant for x86: x86_64.
+11-29 19:08:20.532 10796 10796 W .apps.wellbeing: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+11-29 19:08:20.535 10796 10796 E .apps.wellbeing: Not starting debugger since process cannot load the jdwp agent.
+11-29 19:08:20.537  2884  2884 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:20.539  1991 10791 I Finsky  : [193] ota.accept(82): Wrote row to frosting DB: 267
+11-29 19:08:20.540  1991  1991 I Finsky  : [2] sta.lL(11): DTU: Received onPackageAdded, replacing: true
+11-29 19:08:20.542  1771  1771 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:20.542  2884  2884 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:20.544  1771  1771 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:20.544  1771  9955 W gclk    : [{0}] Failed to resolve name. status={1}
+11-29 19:08:20.544  1991 10791 I Finsky  : [193] ota.accept(82): Wrote row to frosting DB: 268
+11-29 19:08:20.545   619  3911 D ActivityManager: sync unfroze 1771 com.google.android.gms for 6
+11-29 19:08:20.550   619   663 I ActivityManager: Start proc 10796:com.google.android.apps.wellbeing/u0a143 for content provider {com.google.android.apps.wellbeing/com.google.android.apps.wellbeing.api.impl.WellbeingSettingsProvider}
+11-29 19:08:20.555 10796 10796 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-29 19:08:20.557  1991  1991 I Finsky  : [2] yea.g(1): yea - Received: android.intent.action.PACKAGE_ADDED, [RNa9zqlc3VLei0FU6aUTvKAtIlQbkCQTQNvnxfkpAqo]
+11-29 19:08:20.562  1991  1991 I Finsky  : [2] yea.g(1): yea - Deduping intent android.intent.action.PACKAGE_ADDED
+11-29 19:08:20.563  1991  1991 I Finsky  : [2] yea.g(1): yea - Received: android.intent.action.PACKAGE_ADDED, [RNa9zqlc3VLei0FU6aUTvKAtIlQbkCQTQNvnxfkpAqo]
+11-29 19:08:20.568  1991 10791 I Finsky  : [193] ota.accept(82): Wrote row to frosting DB: 269
+11-29 19:08:20.573  1991  1991 I Finsky  : [2] yea.g(1): yea - Deduping intent android.intent.action.PACKAGE_ADDED
+11-29 19:08:20.578  1991 10791 I Finsky  : [193] ota.accept(82): Wrote row to frosting DB: 270
+11-29 19:08:20.581 10796 10796 D CompatChangeReporter: Compat change id reported: 242716250; UID 10143; state: ENABLED
+11-29 19:08:20.583  1426 10816 I Fitness : (REDACTED) FitCleanupIntentOperation received Intent %s
+11-29 19:08:20.587  1621  2307 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+11-29 19:08:20.594   619  2196 V SafetySourceDataValidat: Package: com.android.vending has expected signature
+11-29 19:08:20.594  1426 10813 I ProximityAuth: [RecentAppsMediator] Package added: (user=UserHandle{0}) com.zaroslikov.assistant.llm.test
+11-29 19:08:20.598 10796 10796 D ApplicationLoaders: Returning zygote-cached class loader: /system/framework/org.apache.http.legacy.jar
+11-29 19:08:20.598 10796 10796 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-29 19:08:20.598 10796 10796 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+11-29 19:08:20.602  1426 10815 I FontLog : (REDACTED) Package %s has no metadata
+11-29 19:08:20.607  1682  2043 W SearchServiceCore: Abort, client detached.
+11-29 19:08:20.607   619  2195 W ProcessStats: Tracking association SourceState{a904bb1 com.google.android.googlequicksearchbox:search/10144 BFgs #6691} whose proc state 4 is better than process ProcessState{a8887a5 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/10144 pkg=com.google.android.googlequicksearchbox} proc state 14 (1 skipped)
+11-29 19:08:20.609  1682  2043 W SearchServiceCore: Abort, client detached.
+11-29 19:08:20.610  1682  2043 W SearchServiceCore: Abort, client detached.
+11-29 19:08:20.612  1621  2307 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+11-29 19:08:20.616  1621  2307 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+11-29 19:08:20.620  1621  2307 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+11-29 19:08:20.624  1621  2307 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+11-29 19:08:20.626  1621  2307 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+11-29 19:08:20.629  1621  2307 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+11-29 19:08:20.632  1621  2307 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+11-29 19:08:20.634  1621  2307 I AiAiTextClassifier: [VisualCortexAdapter]: provideRegistration: Registered Prominent Screen Entities for updates.
+11-29 19:08:20.635  1771 10828 I Auth    : [SupervisedAccountIntentOperation] onHandleIntent(): android.intent.action.PACKAGE_ADDED
+11-29 19:08:20.643 10796 10796 D nativeloader: InitLlndkLibrariesProduct: libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libRS.so:libandroid_net.so:libapexsupport.so:libbinder_ndk.so:libc.so:libcgrouprc.so:libclang_rt.asan-x86_64-android.so:libcom.android.tethering.connectivity_native.so:libdl.so:libft2.so:liblog.so:libm.so:libmediandk.so:libnativewindow.so:libneuralnetworks.so:libselinux.so:libsync.so:libvendorsupport.so:libvndksupport.so:libvulkan.so
+11-29 19:08:20.643 10796 10796 D nativeloader: Configuring product-clns-7 for unbundled product apk /product/priv-app/WellbeingPrebuilt/WellbeingPrebuilt.apk. target_sdk_version=34, uses_libraries=, library_path=/product/priv-app/WellbeingPrebuilt/lib/x86_64:/product/lib64:/system/product/lib64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.apps.wellbeing:/product/lib64:/system/product/lib64
+11-29 19:08:20.648 10796 10796 D nativeloader: InitVndkspLibrariesProduct: VNDK is deprecated with product
+11-29 19:08:20.649  1771  1771 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+11-29 19:08:20.649  1771  1771 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+11-29 19:08:20.692  1771 10830 W SQLiteLog: (28) double-quoted string literal: "com.zaroslikov.assistant.llm.test"
+11-29 19:08:20.710 10796 10796 V GraphicsEnvironment: Currently set values for:
+11-29 19:08:20.710 10796 10796 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-29 19:08:20.710 10796 10796 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-29 19:08:20.710 10796 10796 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+11-29 19:08:20.710 10796 10796 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-29 19:08:20.738 10796 10796 I MultiDex: Installing application
+11-29 19:08:20.746 10796 10796 I MultiDex: VM with version 2.1.0 has multidex support
+11-29 19:08:20.746 10796 10796 I MultiDex: VM has multidex support, MultiDex support library is disabled.
+11-29 19:08:20.844 10796 10822 W PrimesLoggerHolder: Primes not initialized, returning default (no-op) Primes instance which will ignore all calls. Please call Primes.initialize(...) before using any Primes API.
+11-29 19:08:20.923 10796 10796 D CompatChangeReporter: Compat change id reported: 3400644; UID 10143; state: ENABLED
+11-29 19:08:20.930 10796 10796 I isc     : SslGuard completed installation.
+11-29 19:08:20.944   619  3911 D CompatChangeReporter: Compat change id reported: 161145287; UID 10143; state: ENABLED
+11-29 19:08:20.947   619  2195 D CompatChangeReporter: Compat change id reported: 261072174; UID 10143; state: ENABLED
+11-29 19:08:20.951  1426  1426 D BoundBrokerSvc: onBind: Intent { act=com.google.android.gms.phenotype.service.START pkg=com.google.android.gms }
+11-29 19:08:20.951  1426  1426 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.gms.phenotype.service.START pkg=com.google.android.gms }
+11-29 19:08:20.951   619  2195 D FileUtils: Rounded bytes from 4110745600 to 8000000000
+11-29 19:08:20.966  1426  1426 D BoundBrokerSvc: onBind: Intent { act=com.google.android.contextmanager.service.ContextManagerService.START pkg=com.google.android.gms }
+11-29 19:08:20.966  1426  1426 D BoundBrokerSvc: Loading bound service for intent: Intent { act=com.google.android.contextmanager.service.ContextManagerService.START pkg=com.google.android.gms }
+11-29 19:08:21.004 10796 10822 W DynamiteModule: Local module descriptor class for com.google.android.gms.googlecertificates not found.
+11-29 19:08:21.011 10796 10822 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.uncompressed.dm': No such file or directory
+11-29 19:08:21.011 10796 10822 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.uncompressed.dm': No such file or directory
+11-29 19:08:21.017 10796 10822 I DynamiteModule: Considering local module com.google.android.gms.googlecertificates:0 and remote module com.google.android.gms.googlecertificates:7
+11-29 19:08:21.017 10796 10822 I DynamiteModule: Selected remote version of com.google.android.gms.googlecertificates, version >= 7
+11-29 19:08:21.025 10796 10822 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.dm': No such file or directory
+11-29 19:08:21.025 10796 10822 W ziparchive: Unable to open '/data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.dm': No such file or directory
+11-29 19:08:21.048   619  3911 D CompatChangeReporter: Compat change id reported: 229362273; UID 10143; state: ENABLED
+11-29 19:08:21.245 10860 10860 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 19:08:21.250 10860 10860 I AndroidRuntime: Using default boot image
+11-29 19:08:21.250 10860 10860 I AndroidRuntime: Leaving lock profiling enabled
+11-29 19:08:21.252 10860 10860 I app_process: Using CollectorTypeCMC GC.
+11-29 19:08:21.336 10860 10860 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-29 19:08:21.345 10860 10860 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+11-29 19:08:21.345 10860 10860 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+11-29 19:08:21.345 10860 10860 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+11-29 19:08:21.346 10860 10860 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+11-29 19:08:21.347 10860 10860 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+11-29 19:08:21.348 10860 10860 W app_process: Unexpected CPU variant for x86: x86_64.
+11-29 19:08:21.348 10860 10860 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+11-29 19:08:21.368 10860 10860 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-29 19:08:21.369 10860 10860 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+11-29 19:08:21.374 10860 10860 D UiAutomationConnection: Created on user UserHandle{0}
+11-29 19:08:21.375   619  2196 I ActivityManager: Force stopping com.zaroslikov.assistant.llm.test appid=10209 user=0: start instr
+11-29 19:08:21.378   619  2196 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@851a2558 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+11-29 19:08:21.383   392   392 D Zygote  : Forked child process 10872
+11-29 19:08:21.385   619   663 I ActivityManager: Start proc 10872:com.zaroslikov.assistant.llm.test/u0a209 for added application com.zaroslikov.assistant.llm.test
+11-29 19:08:21.406 10872 10872 I istant.llm.test: Late-enabling -Xcheck:jni
+11-29 19:08:21.422 10872 10872 I istant.llm.test: Using CollectorTypeCMC GC.
+11-29 19:08:21.423 10872 10872 W istant.llm.test: Unexpected CPU variant for x86: x86_64.
+11-29 19:08:21.423 10872 10872 W istant.llm.test: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+11-29 19:08:21.429  2244  2257 I adbd    : jdwp connection from 10872
+11-29 19:08:21.432 10872 10872 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-29 19:08:21.459 10872 10872 W ziparchive: Unable to open '/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.dm': No such file or directory
+11-29 19:08:21.459 10872 10872 W ziparchive: Unable to open '/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.dm': No such file or directory
+11-29 19:08:21.506 10872 10872 D nativeloader: Configuring clns-7 for other apk /data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/lib/x86_64:/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.zaroslikov.assistant.llm.test
+11-29 19:08:21.516 10872 10872 V GraphicsEnvironment: Currently set values for:
+11-29 19:08:21.516 10872 10872 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-29 19:08:21.516 10872 10872 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-29 19:08:21.516 10872 10872 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+11-29 19:08:21.516 10872 10872 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-29 19:08:21.524 10872 10872 I AndroidJUnitRunner: newApplication android.app.Application
+11-29 19:08:21.525 10872 10872 I AndroidJUnitRunner: onCreate Bundle[mParcelledData.dataSize=220]
+11-29 19:08:21.526 10872 10872 D AndroidJUnitRunner: Use the raw file system for managing file I/O.
+11-29 19:08:21.531 10872 10872 V TestEventClient: No service name argument was given (testDiscoveryService, testRunEventService or orchestratorService)
+11-29 19:08:21.531 10872 10889 D AndroidJUnitRunner: onStart is called.
+11-29 19:08:21.537 10872 10889 I InstrConnection: Could not send broadcast or register receiver (isolatedProcess?)
+11-29 19:08:21.554 10872 10889 I TestRunner: run started: 1 tests
+11-29 19:08:21.554 10872 10889 I TestRunner: started: modelSmoke(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:08:21.583 10872 10889 I istant.llm.test: Using smaps_rollup for pss collection
+11-29 19:08:21.585 10872 10889 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=10872 timeNs=658070794433 phase=[before-load] pssKb=28852 nativeAllocatedBytes=5808784 nativeHeapBytes=13213696 nativeFreeBytes=2313920
+11-29 19:08:21.585 10872 10889 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=10872 timeNs=658070794433 phase=[before-load] pssKb=28852 nativeAllocatedBytes=5808784 nativeHeapBytes=13213696 nativeFreeBytes=2313920
+11-29 19:08:21.597 10872 10891 D nativeloader: Load /data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.apk!/lib/x86_64/libferma_llm.so using ns clns-7 from class loader (caller=/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.apk!classes2.dex): ok
+11-29 19:08:21.999 10872 10889 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=10872 timeNs=658480486608 phase=[after-load loadNs=403176549] pssKb=777798 nativeAllocatedBytes=668528112 nativeHeapBytes=676319232 nativeFreeBytes=2284688
+11-29 19:08:21.999 10872 10889 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=10872 timeNs=658480486608 phase=[after-load loadNs=403176549] pssKb=777798 nativeAllocatedBytes=668528112 nativeHeapBytes=676319232 nativeFreeBytes=2284688
+11-29 19:08:22.422   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:22.423  3686  3686 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.424  3686  3686 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.424   619  2195 D ActivityManager: sync unfroze 3686 com.google.android.marvin.talkback for 19
+11-29 19:08:22.425  3646  3646 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.425  3646  3646 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.425   619  2195 D ActivityManager: sync unfroze 3646 com.google.android.gms.ui for 19
+11-29 19:08:22.428  4022  4022 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.428   619  2195 D ActivityManager: sync unfroze 4022 com.android.vending:quick_launch for 19
+11-29 19:08:22.429  3185  3185 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.429   619  2195 D ActivityManager: sync unfroze 3185 com.android.carrierdefaultapp for 19
+11-29 19:08:22.430   619  2195 D ActivityManager: sync unfroze 4379 com.google.android.settings.intelligence for 19
+11-29 19:08:22.430   619  2195 D ActivityManager: sync unfroze 2122 com.google.android.tts for 19
+11-29 19:08:22.430   619  2195 D ActivityManager: sync unfroze 1994 com.google.android.as.oss for 19
+11-29 19:08:22.430   619  2195 D ActivityManager: sync unfroze 3044 com.google.android.documentsui for 19
+11-29 19:08:22.430   619  2195 D ActivityManager: sync unfroze 1848 android.process.acore for 19
+11-29 19:08:22.431  1848  1848 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.432  1994  1994 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.432  4022  4022 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.432  3185  3185 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.432  3044  3044 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.433  1994  1994 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.434  3044  3044 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.440  1848  1848 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.440  4379  4379 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.440  2122  2122 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.441  4379  4379 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.441  2122  2122 D ActivityThread: Package [com.zaroslikov.assistant.llm.test] reported as REPLACED, but missing application info. Assuming REMOVED.
+11-29 19:08:22.466 10872 10887 I istant.llm.test: Explicit concurrent mark compact GC freed 1448KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2200KB/4401KB, paused 28us,1.046ms total 7.305ms
+11-29 19:08:22.481   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:22.482  4022  4022 I Finsky:quick_launch: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:08:23.416   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:23.442 10872 10887 I istant.llm.test: Explicit concurrent mark compact GC freed 132KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2196KB/4393KB, paused 32us,1.069ms total 5.829ms
+11-29 19:08:23.453   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:24.411   619  2195 D ActivityManager: freezer override set to true
+11-29 19:08:24.437 10872 10887 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2196KB/4393KB, paused 29us,767us total 5.220ms
+11-29 19:08:24.445   619  2195 D ActivityManager: freezer override set to false
+11-29 19:08:24.477  1109  1109 D ZenModeController: Added callback class com.android.systemui.qs.tiles.DndTile$3
+11-29 19:08:24.478  1109  1109 D ZenModeController: Removed callback class com.android.systemui.qs.tiles.DndTile$3
+11-29 19:08:24.972   619   767 I JobServiceContext: Client timed out while executing (no jobFinished received). Sending onStop: 4fba8ae #u0a142/9000 com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain
+11-29 19:08:24.973  1991  1991 I Finsky  : [2] acnz.onStopJob(15): SCH: system job 9000 received onStopJob signal.
+11-29 19:08:24.975  1991  1991 I Finsky  : [2] acnz.onStopJob(145): SCH: system job 9000 stopped.
+11-29 19:08:24.985  1991  2345 I Finsky  : [58] pfq.accept(60): SCH: Scheduling phonesky job Id: 10-4, CT: 1795978727512, Constraints: [{ L: 1200000, D: 86400000, C: 1, I: 1, N: 0 }]
+11-29 19:08:24.985  1991  2345 I Finsky  : [58] pfq.accept(60): SCH: Scheduling phonesky job Id: 10-11, CT: 1795978727512, Constraints: [{ L: 600000, D: 86400000, C: 1, I: 1, N: 0 }]
+11-29 19:08:24.985  1991  2345 I Finsky  : [58] pfq.accept(60): SCH: Scheduling phonesky job Id: 10-101, CT: 1795978727512, Constraints: [{ L: 60000, D: 86400000, C: 1, I: 1, N: 0 }]
+11-29 19:08:24.985  1991  2345 I Finsky  : [58] pfq.accept(60): SCH: Scheduling phonesky job Id: 10-123, CT: 1795978727512, Constraints: [{ L: 600000, D: 86400000, C: 1, I: 1, N: 0 }]
+11-29 19:08:24.985  1991  2345 I Finsky  : [58] pfq.accept(60): SCH: Scheduling phonesky job Id: 26-1414141414, CT: 1795978732799, Constraints: [{ L: 900000, D: 1800000, C: 1, I: 1, N: 0 }]
+11-29 19:08:24.989  1991  2364 I Finsky  : [69] jxb.apply(216): SCH: Scheduling 1 system job(s)
+11-29 19:08:24.989  1991  2364 W JobInfo : Job 'com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain#9131' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+11-29 19:08:24.989  1991  2364 I Finsky  : [69] acmh.b(244): SCH: Scheduling system job Id: 9131, L: 0, D: 1227810, C: false, I: false, N: 0
+11-29 19:08:24.990   619  1253 W JobInfo : Job 'com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain#9131' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+11-29 19:08:24.999  1991  1991 I Finsky  : [2] acmx.apply(137): SCH: Job 2-782066 is stopped while running due to system job stopped
+11-29 19:08:24.999  1991  1991 I Finsky  : [2] acmj.r(33): SCH: jobStopped: 2-782066. TimeElapsed: 575504ms. EventType: 2535
+11-29 19:08:25.004  1991  1991 I Finsky  : [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:08:25.004  1991  1991 I Finsky  : [2] zsw.accept(118): Flushing in-memory image cache
+11-29 19:08:25.028  1991  1991 I Finsky  : [2] acnz.onStartJob(127): SCH: job service start with id 9131.
+11-29 19:08:25.036  1991 10793 I Finsky  : [195] kyv.a(420): SCH: Satisfied jobs for 9131 are: 10-101
+11-29 19:08:25.037  1991 10953 I Finsky  : [202] abjb.accept(167): SCH: Job 10-101 starting
+11-29 19:08:25.037  1991  1991 I Finsky  : [2] kvb.a(26): AIM: AppInfoManager-Perf > Creating AppInfoManager ...
+11-29 19:08:25.145  1991  1991 I Finsky  : [2] kuz.e(11): AIM: AppInfoManager-Perf > getLocalApps > called: USE_CACHE
+11-29 19:08:25.159  1991  2227 I Finsky  : [50] pjd.a(41): AIM: AppInfoManager-Perf > getInstalledAppsFromPackageStateRepository > packageNames ready: Installed: 234 + Unowned: 0
+11-29 19:08:25.162  1991  1999 I android.vending: CollectorTransition concurrent mark compact GC freed 8324KB AllocSpace bytes, 24(1632KB) LOS objects, 49% free, 10155KB/19MB, paused 1.812ms,7.608ms total 156.333ms
+11-29 19:08:25.171  1991  2342 I Finsky  : [57] kuy.a(57): AIM: AppInfoManager-Perf > getLocalApps > packageNames ready: Installed: 234 + Install Queue: 0, Queue only: 0 sample: []
+11-29 19:08:25.171  1991  2342 I Finsky  : [57] kuz.c(19): AIM: AppInfoManager-Perf > getApps > called for 234 apps
+11-29 19:08:25.214  1991  2232 I Finsky  : [52] kwh.a(47): AIM: AppInfoManager-Perf > OnDeviceAppInfo > cacheHitCount=0, cacheMissCount=234. Missed  in cache (limit 10) : [com.google.android.apps.wellbeing, com.android.systemui.emulation.pixel_9_pro, com.android.storagemanager, com.android.printspooler, com.google.android.adservices.api, com.android.emulator.multidisplay, android.auto_generated_rro_vendor__, com.android.pacprocessor, com.android.microdroid.empty_payload, com.android.DeviceAsWebcam]
+11-29 19:08:25.215  1991  2232 I Finsky  : [52] ked.apply(1260): AIM: Got app ownership map. App counts: . Unique apps: 0
+11-29 19:08:25.267  1991  2342 I Finsky  : [57] kwc.a(215): AIM: AppInfoManager-Perf > ItemModel > CacheSize=0, cacheHitCount=0, cacheMissCount=234, total appsWithNoServerDataCount=0. Missed  in cache (limit 10) : [com.android.storagemanager, com.google.android.cellbroadcastreceiver, com.google.android.adservices.api, com.android.internal.emulation.pixel_4, com.android.providers.media, com.android.location.fused, com.android.emulator.radio.config, com.android.calllogbackup, com.android.keychain, com.google.android.server.deviceconfig.resources]
+11-29 19:08:25.277  1991  2342 I Finsky  : [57] tuq.b(40): Created new item store.
+11-29 19:08:25.277  1991  2342 I Finsky  : [57] kwg.n(19): AIM: AppInfoManager-Perf > ItemModel > ItemStore Called 234 apps cacheOptions = USE_CACHE
+11-29 19:08:25.302  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.storagemanager
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.cellbroadcastreceiver
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.adservices.api
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_4
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.media
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.location.fused
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.emulator.radio.config
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.calllogbackup
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.keychain
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.server.deviceconfig.resources
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.gsf
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.cts.priv.ctsshim
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_7
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.apps.maps
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.systemui.navbar.threebutton
+11-29 19:08:25.303  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_3_xl
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.configupdater
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.server.telecom
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.telephony.satellite
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.egg
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.apps.wallpaper.nexus
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.gms.supervision
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.deskclock
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.devicediagnostics.auto_generated_rro_product__
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.healthconnect.controller
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_8_pro
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_8_pro
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.intentresolver
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.externalstorage
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_3a
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.bluetooth
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.apps.safetyhub
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.traceur
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.theme.font.notoserifsource
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_4_xl
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.imsserviceentitlement
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.display.cutout.emulation.tall
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.dynsystem
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.systemui.navbar.transparent
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.partnersetup
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_9
+11-29 19:08:25.304  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_3_xl
+11-29 19:08:25.305  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.contacts
+11-29 19:08:25.305  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui
+11-29 19:08:25.305  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.display.cutout.emulation.waterfall
+11-29 19:08:25.305  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_6a
+11-29 19:08:25.305  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.bluetooth
+11-29 19:08:25.306  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.partnerbookmarks
+11-29 19:08:25.306  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_6
+11-29 19:08:25.306  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.as.oss
+11-29 19:08:25.306  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.settings
+11-29 19:08:25.306  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: android
+11-29 19:08:25.307  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.markup
+11-29 19:08:25.307  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_9_pro_xl
+11-29 19:08:25.307  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.packageinstaller
+11-29 19:08:25.307  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.rkpdapp
+11-29 19:08:25.307  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.apps.customization.pixel
+11-29 19:08:25.307  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_3
+11-29 19:08:25.307  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.apps.messaging
+11-29 19:08:25.307  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.appsearch.apk
+11-29 19:08:25.308  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.apps.restore
+11-29 19:08:25.308  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.settings.intelligence
+11-29 19:08:25.308  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.bluetoothmidiservice
+11-29 19:08:25.308  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.ons
+11-29 19:08:25.309  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.printservice.recommendation
+11-29 19:08:25.309  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_4a
+11-29 19:08:25.309  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_3a
+11-29 19:08:25.309  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_4_xl
+11-29 19:08:25.309  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.overlay.largescreensettingsprovider
+11-29 19:08:25.310  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.youtube
+11-29 19:08:25.310  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.wallpaperbackup
+11-29 19:08:25.310  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.bookmarkprovider
+11-29 19:08:25.310  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.telephony.auto_generated_characteristics_rro
+11-29 19:08:25.310  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.systemui.navbar.twobutton
+11-29 19:08:25.310  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_3a_xl
+11-29 19:08:25.310  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.auto_generated_rro_vendor__
+11-29 19:08:25.310  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.gms
+11-29 19:08:25.310  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.feedback
+11-29 19:08:25.311  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_6
+11-29 19:08:25.311  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_5
+11-29 19:08:25.311  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.downloads
+11-29 19:08:25.311  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.as
+11-29 19:08:25.311  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.soundpicker
+11-29 19:08:25.311  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_7
+11-29 19:08:25.311  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.wifi.dialog
+11-29 19:08:25.311  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.googlequicksearchbox
+11-29 19:08:25.312  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.role.notes.enabled
+11-29 19:08:25.312  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.apps.nexuslauncher
+11-29 19:08:25.312  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_6a
+11-29 19:08:25.312  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_8
+11-29 19:08:25.312  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.soundpicker
+11-29 19:08:25.313  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.phone.auto_generated_rro_product__
+11-29 19:08:25.313  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_9_pro
+11-29 19:08:25.313  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.simappdialog.auto_generated_rro_product__
+11-29 19:08:25.313  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.shell
+11-29 19:08:25.314  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.stk
+11-29 19:08:25.314  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.safetycenter.resources
+11-29 19:08:25.314  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.camera2
+11-29 19:08:25.314  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.ext.shared
+11-29 19:08:25.314  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.calendar
+11-29 19:08:25.314  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.display.cutout.emulation.double
+11-29 19:08:25.314  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.settings.auto_generated_rro_product__
+11-29 19:08:25.314  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.marvin.talkback
+11-29 19:08:25.315  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.tts
+11-29 19:08:25.315  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.ondevicepersonalization.services
+11-29 19:08:25.315  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_2_xl
+11-29 19:08:25.316  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.contacts.auto_generated_rro_product__
+11-29 19:08:25.316  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.overlay.permissioncontroller
+11-29 19:08:25.316  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.overlay.googlewebview
+11-29 19:08:25.316  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.phone
+11-29 19:08:25.316  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.auto_generated_rro_product__
+11-29 19:08:25.316  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_8
+11-29 19:08:25.316  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.overlay.googleconfig
+11-29 19:08:25.316  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: android.auto_generated_rro_product__
+11-29 19:08:25.316  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_9_pro
+11-29 19:08:25.316  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.overlay.largescreenconfig
+11-29 19:08:25.317  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.pacprocessor
+11-29 19:08:25.317  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__
+11-29 19:08:25.317  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.carrierdefaultapp
+11-29 19:08:25.317  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.networkstack.tethering
+11-29 19:08:25.317  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.htmlviewer
+11-29 19:08:25.317  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_9
+11-29 19:08:25.317  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: android.auto_generated_rro_vendor__
+11-29 19:08:25.317  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.marvin.talkbackoverlay
+11-29 19:08:25.318  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.onetimeinitializer
+11-29 19:08:25.318  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.networkstack.tethering.emulator
+11-29 19:08:25.318  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.server.telecom.auto_generated_rro_product__
+11-29 19:08:25.318  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.localtransport
+11-29 19:08:25.318  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.settings.auto_generated_rro_product__
+11-29 19:08:25.318  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.cameraextensions
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.connectivity.resources.goldfish.overlay
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.downloads.ui
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.googlesdksetup
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_fold
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_7_pro
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.calendar
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.carrierconfig.auto_generated_rro_product__
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_8a
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.cellbroadcastreceiver
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.cellbroadcastservice
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.connectivity.resources
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.printspooler
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.phone.auto_generated_rro_vendor__
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.sdksandbox
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.simappdialog
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.gm
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.emulator.multidisplay
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.plugin.globalactions.wallet
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_7a
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.backupconfirm
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.cts.ctsshim
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.traceur.auto_generated_rro_product__
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.display.cutout.emulation.corner
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_7_pro
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.accessibility.accessibilitymenu
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.carrierconfig
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_9_pro_fold
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.carrierconfig.auto_generated_rro_vendor__
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.virtualmachine.res
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.avatarpicker
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.se
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_4a
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.odad
+11-29 19:08:25.319  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.microdroid.empty_payload
+11-29 19:08:25.320  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.devicelockcontroller
+11-29 19:08:25.320  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.telephony.auto_generated_rro_product__
+11-29 19:08:25.320  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.apps.wallpaper
+11-29 19:08:25.320  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.wifi.resources
+11-29 19:08:25.320  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.hotspot2.osulogin
+11-29 19:08:25.320  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.uwb.resources
+11-29 19:08:25.320  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.ranchu.commonoverlay
+11-29 19:08:25.320  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.zaroslikov.assistant.llm.test
+11-29 19:08:25.320  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_6_pro
+11-29 19:08:25.320  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_9_pro_fold
+11-29 19:08:25.320  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.health.connect.backuprestore
+11-29 19:08:25.320  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.inputdevices
+11-29 19:08:25.320  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.telephony
+11-29 19:08:25.320  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.display.cutout.emulation.emu01
+11-29 19:08:25.321  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.apps.youtube.music
+11-29 19:08:25.321  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.devicediagnostics
+11-29 19:08:25.321  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.certinstaller
+11-29 19:08:25.321  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.storagemanager.auto_generated_rro_product__
+11-29 19:08:25.321  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.proxyhandler
+11-29 19:08:25.321  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.chrome
+11-29 19:08:25.321  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.dialer
+11-29 19:08:25.321  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.overlay.pixelconfigcommon
+11-29 19:08:25.321  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.emergency
+11-29 19:08:25.321  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.wallpaper
+11-29 19:08:25.321  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.webview
+11-29 19:08:25.322  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.bips
+11-29 19:08:25.322  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.apps.docs
+11-29 19:08:25.322  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.mms.service
+11-29 19:08:25.322  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.managedprovisioning
+11-29 19:08:25.323  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.sharedstoragebackup
+11-29 19:08:25.323  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.companiondevicemanager
+11-29 19:08:25.323  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.companiondevicemanager.auto_generated_characteristics_rro
+11-29 19:08:25.323  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_7a
+11-29 19:08:25.323  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.tag
+11-29 19:08:25.323  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.credentialmanager
+11-29 19:08:25.323  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.federatedcompute
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.phone.auto_generated_characteristics_rro
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_9_pro_xl
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_8a
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: android.auto_generated_characteristics_rro
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.dreams.basic
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.DeviceAsWebcam
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_5
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_3a_xl
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.nfc
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.settings
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.musicfx
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.mtp
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.apps.wellbeing
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.userdictionary
+11-29 19:08:25.324  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_6_pro
+11-29 19:08:25.325  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.vending
+11-29 19:08:25.325  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_3
+11-29 19:08:25.325  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.managedprovisioning.auto_generated_rro_product__
+11-29 19:08:25.325  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.projection.gearhead
+11-29 19:08:25.326  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.systemui.emulation.pixel_4
+11-29 19:08:25.326  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.blockednumber
+11-29 19:08:25.326  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.systemui.navbar.gestural
+11-29 19:08:25.326  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.wallpaper.livepicker
+11-29 19:08:25.327  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.display.cutout.emulation.hole
+11-29 19:08:25.327  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.providers.contactkeys
+11-29 19:08:25.327  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.compos.payload
+11-29 19:08:25.327  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.inputmethod.latin
+11-29 19:08:25.327  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.apps.photos
+11-29 19:08:25.327  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.providers.media.module
+11-29 19:08:25.327  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.wallpapercropper
+11-29 19:08:25.327  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.internal.emulation.pixel_fold
+11-29 19:08:25.327  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.vpndialogs
+11-29 19:08:25.327  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.android.bips.auto_generated_rro_product__
+11-29 19:08:25.327  1991  2342 I Finsky  : [57] tup.e(252): ItemStore: Not cached: com.google.android.contacts
+11-29 19:08:25.378  1991  1998 W android.vending: Missing inline cache for java.lang.Object lkw.apply(java.lang.Object)
+11-29 19:08:25.378  1991  1998 W android.vending: Missing inline cache for java.lang.Object lkw.apply(java.lang.Object)
+11-29 19:08:25.378  1991  1998 W android.vending: Missing inline cache for java.lang.Object lkw.apply(java.lang.Object)
+11-29 19:08:25.378  1991  1998 W android.vending: Missing inline cache for java.lang.Object lkw.apply(java.lang.Object)
+11-29 19:08:25.378  1991  1998 W android.vending: Missing inline cache for java.lang.Object lkw.apply(java.lang.Object)
+11-29 19:08:25.378  1991  1998 W android.vending: Missing inline cache for java.lang.Object lkw.apply(java.lang.Object)
+11-29 19:08:25.425  8917  8919 I artd    : Dex parent of /data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.apk is not writable: Permission denied
+11-29 19:08:25.425  8917  8919 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~3WdYDdUFNF11TL5UxxK2yA==@com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==@base.apk@classes.dex)
+11-29 19:08:25.425  8917  8919 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~3WdYDdUFNF11TL5UxxK2yA==@com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==@base.apk@classes.dex with executable: 0
+11-29 19:08:25.425  8917  8919 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~3WdYDdUFNF11TL5UxxK2yA==@com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==@base.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~3WdYDdUFNF11TL5UxxK2yA==@com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==@base.apk@classes.vdex does not exist.
+11-29 19:08:25.425  8917  8919 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/oat/x86_64/base.odex)
+11-29 19:08:25.425  8917  8919 I artd    : Loading /data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/oat/x86_64/base.odex with executable: 0
+11-29 19:08:25.425  8917  8919 I artd    : OatFileAssistant test for existing oat file /data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/oat/x86_64/base.odex: File /data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/oat/x86_64/base.vdex does not exist.
+11-29 19:08:25.425  8917  8919 I artd    : GetBestInfo checking vdex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~3WdYDdUFNF11TL5UxxK2yA==@com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==@base.apk@classes.vdex)
+11-29 19:08:25.425  8917  8919 I artd    : unable to open vdex file /data/dalvik-cache/x86_64/data@app@~~3WdYDdUFNF11TL5UxxK2yA==@com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~3WdYDdUFNF11TL5UxxK2yA==@com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==@base.apk@classes.vdex does not exist.
+11-29 19:08:25.425  8917  8919 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~3WdYDdUFNF11TL5UxxK2yA==@com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==@base.apk@classes.vdex: File /data/dalvik-cache/x86_64/data@app@~~3WdYDdUFNF11TL5UxxK2yA==@com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==@base.apk@classes.vdex does not exist.
+11-29 19:08:25.425  8917  8919 I artd    : GetBestInfo checking vdex next to the dex file (/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/oat/x86_64/base.vdex)
+11-29 19:08:25.425  8917  8919 I artd    : unable to open vdex file /data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/oat/x86_64/base.vdex: File /data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/oat/x86_64/base.vdex does not exist.
+11-29 19:08:25.425  8917  8919 I artd    : OatFileAssistant test for existing oat file /data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/oat/x86_64/base.vdex: File /data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/oat/x86_64/base.vdex does not exist.
+11-29 19:08:25.425  8917  8919 I artd    : GetBestInfo checking dm (/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.dm)
+11-29 19:08:25.425  8917  8919 W ziparchive: Unable to open '/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.dm': No such file or directory
+11-29 19:08:25.425  8917  8919 I artd    : OatFileAssistant test for existing oat file /data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.dm: I/O error
+11-29 19:08:25.425  8917  8919 I artd    : GetBestInfo checking dm (/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.dm)
+11-29 19:08:25.425  8917  8919 W ziparchive: Unable to open '/data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.dm': No such file or directory
+11-29 19:08:25.425  8917  8919 I artd    : OatFileAssistant test for existing oat file /data/app/~~3WdYDdUFNF11TL5UxxK2yA==/com.zaroslikov.assistant.llm.test-X2E8oPb8njdRpaA3gAILFA==/base.dm: I/O error
+11-29 19:08:25.425  8917  8919 I artd    : GetBestInfo no usable artifacts
+11-29 19:08:25.436   619  3911 D ActivityManager: freezer override set to true
+11-29 19:08:25.478  1991  2342 I Finsky  : [57] kwc.a(1112): AIM: ItemModel fetch - unauth(234), auth()
+11-29 19:08:25.485 10872 10887 I istant.llm.test: Explicit concurrent mark compact GC freed 184KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2204KB/4409KB, paused 55us,1.048ms total 5.971ms
+11-29 19:08:25.491  8917  8919 I artd    : Dex parent of /data/app/~~ACeQlPZN03Qy7qjyzzP--A==/com.google.android.webview-wN5rb_3dT-Nj0qLtatrLEQ==/WebViewGoogle.apk is not writable: Permission denied
+11-29 19:08:25.491  8917  8919 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~ACeQlPZN03Qy7qjyzzP--A==@com.google.android.webview-wN5rb_3dT-Nj0qLtatrLEQ==@WebViewGoogle.apk@classes.dex)
+11-29 19:08:25.491  8917  8919 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~ACeQlPZN03Qy7qjyzzP--A==@com.google.android.webview-wN5rb_3dT-Nj0qLtatrLEQ==@WebViewGoogle.apk@classes.dex with executable: 0
+11-29 19:08:25.491  8917  8919 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~ACeQlPZN03Qy7qjyzzP--A==@com.google.android.webview-wN5rb_3dT-Nj0qLtatrLEQ==@WebViewGoogle.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~ACeQlPZN03Qy7qjyzzP--A==@com.google.android.webview-wN5rb_3dT-Nj0qLtatrLEQ==@WebViewGoogle.apk@classes.vdex does not exist.
+11-29 19:08:25.491  8917  8919 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~ACeQlPZN03Qy7qjyzzP--A==/com.google.android.webview-wN5rb_3dT-Nj0qLtatrLEQ==/oat/x86_64/WebViewGoogle.odex)
+11-29 19:08:25.491  8917  8919 I artd    : Loading /data/app/~~ACeQlPZN03Qy7qjyzzP--A==/com.google.android.webview-wN5rb_3dT-Nj0qLtatrLEQ==/oat/x86_64/WebViewGoogle.odex with executable: 0
+11-29 19:08:25.497  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.497  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.497  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.497  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.497  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.497  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.497  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.497  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.497  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.497  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.497  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.497  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.497  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.497  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498   619  3911 D ActivityManager: freezer override set to false
+11-29 19:08:25.498  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.498  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.499  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.500  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.501  1991  2345 E Finsky  : [58] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.501  1991  2345 E Finsky  : [58] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.501  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.501  1991  2345 E Finsky  : [58] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.501  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.501  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.501  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.501  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.501  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.501  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.501  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.501  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.501  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.502  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.503  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2345 E Finsky  : [58] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2345 E Finsky  : [58] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2345 E Finsky  : [58] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.504  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.505  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.505  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.505  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.506  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.506  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.506  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.507  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.507  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.507  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.507  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.507  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.507  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.507  8917  8919 I artd    : Successfully loaded /data/app/~~ACeQlPZN03Qy7qjyzzP--A==/com.google.android.webview-wN5rb_3dT-Nj0qLtatrLEQ==/oat/x86_64/WebViewGoogle.odex with executable: 0
+11-29 19:08:25.507  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.507  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.507  8917  8919 I artd    : /data/app/~~ACeQlPZN03Qy7qjyzzP--A==/com.google.android.webview-wN5rb_3dT-Nj0qLtatrLEQ==/oat/x86_64/WebViewGoogle.odex is kOatUpToDate with filter verify
+11-29 19:08:25.507  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.507  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.507  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.507  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2345 E Finsky  : [58] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2345 E Finsky  : [58] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2345 E Finsky  : [58] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2345 E Finsky  : [58] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2232 E Finsky  : [52] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2345 E Finsky  : [58] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2342 E Finsky  : [57] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.508  1991  2345 E Finsky  : [58] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.509  1991  2364 E Finsky  : [69] tuo.a(110): ItemStore: getItems RPC failed.
+11-29 19:08:25.761  8917  8919 I artd    : Dex parent of /data/app/~~t5SE3GLrkRX8qpOjeaZHyA==/com.android.chrome-JEX8LksKGYllO6GnKC0AJg==/Chrome.apk is not writable: Permission denied
+11-29 19:08:25.761  8917  8919 I artd    : GetBestInfo checking odex in dalvik-cache (/data/dalvik-cache/x86_64/data@app@~~t5SE3GLrkRX8qpOjeaZHyA==@com.android.chrome-JEX8LksKGYllO6GnKC0AJg==@Chrome.apk@classes.dex)
+11-29 19:08:25.761  8917  8919 I artd    : Loading /data/dalvik-cache/x86_64/data@app@~~t5SE3GLrkRX8qpOjeaZHyA==@com.android.chrome-JEX8LksKGYllO6GnKC0AJg==@Chrome.apk@classes.dex with executable: 0
+11-29 19:08:25.761  8917  8919 I artd    : OatFileAssistant test for existing oat file /data/dalvik-cache/x86_64/data@app@~~t5SE3GLrkRX8qpOjeaZHyA==@com.android.chrome-JEX8LksKGYllO6GnKC0AJg==@Chrome.apk@classes.dex: File /data/dalvik-cache/x86_64/data@app@~~t5SE3GLrkRX8qpOjeaZHyA==@com.android.chrome-JEX8LksKGYllO6GnKC0AJg==@Chrome.apk@classes.vdex does not exist.
+11-29 19:08:25.761  8917  8919 I artd    : GetBestInfo checking odex next to the dex file (/data/app/~~t5SE3GLrkRX8qpOjeaZHyA==/com.android.chrome-JEX8LksKGYllO6GnKC0AJg==/oat/x86_64/Chrome.odex)
+11-29 19:08:25.761  8917  8919 I artd    : Loading /data/app/~~t5SE3GLrkRX8qpOjeaZHyA==/com.android.chrome-JEX8LksKGYllO6GnKC0AJg==/oat/x86_64/Chrome.odex with executable: 0
+11-29 19:08:25.767  8917  8919 I artd    : Successfully loaded /data/app/~~t5SE3GLrkRX8qpOjeaZHyA==/com.android.chrome-JEX8LksKGYllO6GnKC0AJg==/oat/x86_64/Chrome.odex with executable: 0
+11-29 19:08:25.771  8917  8919 I artd    : /data/app/~~t5SE3GLrkRX8qpOjeaZHyA==/com.android.chrome-JEX8LksKGYllO6GnKC0AJg==/oat/x86_64/Chrome.odex is kOatUpToDate with filter verify
+11-29 19:08:25.821  1991  2342 I Finsky  : [57] jwt.accept(121): AIM: AppInfoManager-Perf > getApps > data collection finished
+11-29 19:08:25.822  1991  2342 I Finsky  : [57] acmj.q(79): SCH: jobFinished: 10-101. TimeElapsed: 785ms.
+11-29 19:08:25.837  1991  2345 I Finsky  : [58] pfq.accept(60): SCH: Scheduling phonesky job Id: 10-4, CT: 1795978727512, Constraints: [{ L: 1200000, D: 86400000, C: 1, I: 1, N: 0 }]
+11-29 19:08:25.838  1991  2345 I Finsky  : [58] pfq.accept(60): SCH: Scheduling phonesky job Id: 10-11, CT: 1795978727512, Constraints: [{ L: 600000, D: 86400000, C: 1, I: 1, N: 0 }]
+11-29 19:08:25.838  1991  2345 I Finsky  : [58] pfq.accept(60): SCH: Scheduling phonesky job Id: 10-123, CT: 1795978727512, Constraints: [{ L: 600000, D: 86400000, C: 1, I: 1, N: 0 }]
+11-29 19:08:25.838  1991  2345 I Finsky  : [58] pfq.accept(60): SCH: Scheduling phonesky job Id: 26-1414141414, CT: 1795978732799, Constraints: [{ L: 900000, D: 1800000, C: 1, I: 1, N: 0 }]
+11-29 19:08:25.842  1991  2342 I Finsky  : [57] jxb.apply(216): SCH: Scheduling 1 system job(s)
+11-29 19:08:25.842  1991  2342 W JobInfo : Job 'com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain#9136' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+11-29 19:08:25.842  1991  2342 I Finsky  : [57] acmh.b(244): SCH: Scheduling system job Id: 9136, L: 21670, D: 1226957, C: false, I: false, N: 0
+11-29 19:08:25.843   619  3911 W JobInfo : Job 'com.android.vending/com.google.android.finsky.scheduler.process.mainimpl.PhoneskyJobServiceMain#9136' has a deadline with no functional constraints. The deadline won't improve job execution latency. Consider removing the deadline.
+11-29 19:08:25.847  1991 10953 I Finsky  : [202] acnz.a(24): SCH: job service finished with id 9131.
+11-29 19:08:25.851  1991  1991 I Finsky  : [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:08:25.852  1991  1991 I Finsky  : [2] zsw.accept(118): Flushing in-memory image cache
+11-29 19:08:25.867  1682  1682 I BgTaskExecutorImpl: (REDACTED) Starting %s background task %s.
+11-29 19:08:25.876  1682 10826 I NetworkRecognitionRnr: Using pair HTTP connection
+11-29 19:08:25.881  1682  7945 I A       : [Upload] Connected
+11-29 19:08:25.886  1682  7945 I NetworkRecognitionRnr: Using pair HTTP connection
+11-29 19:08:25.887  1682  1682 E A       : onError
+11-29 19:08:25.887  1682  1682 E A       : com.google.android.apps.gsa.shared.speech.b.l: errorCode: 65561, engine: 2
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.android.apps.gsa.staticplugins.bp.a.f.a(PG:23)
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.android.apps.gsa.s3.o.hi(PG:13)
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.ci.g.a.f.e(PG:9)
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:162)
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.iO(PG:26)
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.android.apps.gsa.s3.p.c(PG:102)
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.android.apps.gsa.s3.q.run(PG:1)
+11-29 19:08:25.887  1682  1682 E A       : 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:487)
+11-29 19:08:25.887  1682  1682 E A       : 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.e.run(PG:12)
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bg.run(PG:3)
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.bg.run(PG:3)
+11-29 19:08:25.887  1682  1682 E A       : 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+11-29 19:08:25.887  1682  1682 E A       : 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+11-29 19:08:25.887  1682  1682 E A       : 	at java.lang.Thread.run(Thread.java:1012)
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.android.apps.gsa.shared.util.c.a.l.run(PG:42)
+11-29 19:08:25.887  1682  1682 E A       : Caused by: com.google.android.apps.gsa.shared.speech.b.n: errorCode: 65586, engine: 2
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.android.apps.gsa.s3.o.hi(PG:6)
+11-29 19:08:25.887  1682  1682 E A       : 	... 14 more
+11-29 19:08:25.887  1682  1682 E A       : Caused by: com.google.android.apps.gsa.shared.speech.b.j: errorCode: 401, engine: 2
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.android.apps.gsa.assistant.shared.n.i.b(PG:30)
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.android.apps.gsa.s3.producers.j.hs(PG:11)
+11-29 19:08:25.887  1682  1682 E A       : 	at com.google.android.apps.gsa.speech.k.a.g.d(PG:135)
+11-29 19:08:25.887  1682  1682 E A       : 	... 12 more
+11-29 19:08:25.889  1682  2752 I A       : [Upload] Connected
+11-29 19:08:25.890  1682  1682 W A       : Failed to sync device settings.
+11-29 19:08:25.890  1682  1682 I A       : Retrying to sync device settings.
+11-29 19:08:25.892  1682  1682 W JobInfo : Job 'com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService#-353' has a deadline with functional constraints and an extremely short time window of 0 ms (delay=480000, deadline=480000). The functional constraints are not likely to be satisfied when the job runs.
+11-29 19:08:25.894   619  2298 W JobInfo : Job 'com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService#-353' has a deadline with functional constraints and an extremely short time window of 0 ms (delay=480000, deadline=480000). The functional constraints are not likely to be satisfied when the job runs.
+11-29 19:08:25.894   619  2298 W JobInfo : Job 'com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService#-353' has a deadline with functional constraints and an extremely short time window of 0 ms (delay=480000, deadline=480000). The functional constraints are not likely to be satisfied when the job runs.
+11-29 19:08:25.897   619  2298 W JobScheduler: Job didn't exist in JobStore: 5cfbcb2 #u0a144/-353 com.google.android.googlequicksearchbox/com.google.android.apps.gsa.tasks.BackgroundTasksJobService
+11-29 19:08:25.932 10872 10889 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=10872 timeNs=662413164122 phase=[promptTokens=61 outputTokens=14 chunks=14 ttftNs=2758628799 lastTokenNs=3914715442 totalNs=3915230823 firstVisibleNs=2770411984 tokensPerSecond=11.244831932549195] pssKb=786490 nativeAllocatedBytes=668932416 nativeHeapBytes=676659200 nativeFreeBytes=2284032
+11-29 19:08:25.932 10872 10889 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=10872 timeNs=662413164122 phase=[promptTokens=61 outputTokens=14 chunks=14 ttftNs=2758628799 lastTokenNs=3914715442 totalNs=3915230823 firstVisibleNs=2770411984 tokensPerSecond=11.244831932549195] pssKb=786490 nativeAllocatedBytes=668932416 nativeHeapBytes=676659200 nativeFreeBytes=2284032
+11-29 19:08:25.932 10872 10889 I System.out: STAGE2_OUTPUT json=false text="Пожелай фермеру хорошего урожая!"
+11-29 19:08:25.932 10872 10889 I FermaStage2: STAGE2_OUTPUT json=false text="Пожелай фермеру хорошего урожая!"
+11-29 19:08:26.405   619  3911 D ActivityManager: freezer override set to true
+11-29 19:08:26.430 10872 10887 I istant.llm.test: Explicit concurrent mark compact GC freed 216KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 30us,932us total 5.349ms
+11-29 19:08:26.437   619  3911 D ActivityManager: freezer override set to false
+11-29 19:08:27.409   619  3911 D ActivityManager: freezer override set to true
+11-29 19:08:27.432 10872 10887 I istant.llm.test: Explicit concurrent mark compact GC freed 132KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2208KB/4417KB, paused 30us,845us total 5.359ms
+11-29 19:08:27.439   619  3911 D ActivityManager: freezer override set to false
+11-29 19:08:28.411   619  3911 D ActivityManager: freezer override set to true
+11-29 19:08:28.437 10872 10887 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2208KB/4417KB, paused 29us,773us total 5.532ms
+11-29 19:08:28.444   619  3911 D ActivityManager: freezer override set to false
+11-29 19:08:29.413   619  1407 D ActivityManager: freezer override set to true
+11-29 19:08:29.435 10872 10887 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2208KB/4417KB, paused 30us,817us total 5.558ms
+11-29 19:08:29.444   619  1407 D ActivityManager: freezer override set to false
+11-29 19:08:30.122   619  1407 I ActivityManager: Killing 3686:com.google.android.marvin.talkback/u0a168 (adj 965): empty #17
+11-29 19:08:30.132   392   392 I Zygote  : Process 3686 exited due to signal 9 (Killed)
+11-29 19:08:30.133   619   648 D DisplayManagerService: Drop pending events for gone uid 10168
+11-29 19:08:30.140   619   664 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10168/pid_3686
+11-29 19:08:30.417   619  1407 D ActivityManager: freezer override set to true
+11-29 19:08:30.451 10872 10887 I istant.llm.test: Explicit concurrent mark compact GC freed 188KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 82us,1.649ms total 7.644ms
+11-29 19:08:30.464   619  1407 D ActivityManager: freezer override set to false
+11-29 19:08:30.549   619   774 D ActivityManager: freezing 2453 com.android.vending:background
+11-29 19:08:30.554 10872 10889 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=10872 timeNs=667033897399 phase=[promptTokens=87 outputTokens=7 chunks=7 ttftNs=3863611309 lastTokenNs=4589214221 totalNs=4609111283 firstVisibleNs=3866661500 tokensPerSecond=8.268985557764685] pssKb=798821 nativeAllocatedBytes=668933936 nativeHeapBytes=683999232 nativeFreeBytes=10768464
+11-29 19:08:30.555 10872 10889 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=10872 timeNs=667033897399 phase=[promptTokens=87 outputTokens=7 chunks=7 ttftNs=3863611309 lastTokenNs=4589214221 totalNs=4609111283 firstVisibleNs=3866661500 tokensPerSecond=8.268985557764685] pssKb=798821 nativeAllocatedBytes=668933936 nativeHeapBytes=683999232 nativeFreeBytes=10768464
+11-29 19:08:30.555 10872 10889 I System.out: STAGE2_OUTPUT json=true text="{\"answer\":\"Привет\"}"
+11-29 19:08:30.555 10872 10889 I FermaStage2: STAGE2_OUTPUT json=true text="{\"answer\":\"Привет\"}"
+11-29 19:08:30.566 10872 10889 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=10872 timeNs=667046008421 phase=[after-generate] pssKb=798933 nativeAllocatedBytes=668937376 nativeHeapBytes=683999232 nativeFreeBytes=10765024
+11-29 19:08:30.566 10872 10889 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=10872 timeNs=667046008421 phase=[after-generate] pssKb=798933 nativeAllocatedBytes=668937376 nativeHeapBytes=683999232 nativeFreeBytes=10765024
+11-29 19:08:30.615 10872 10889 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=10872 timeNs=667100549843 phase=[after-unload] pssKb=82581 nativeAllocatedBytes=8352240 nativeHeapBytes=55562240 nativeFreeBytes=43088528
+11-29 19:08:30.615 10872 10889 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=10872 timeNs=667100549843 phase=[after-unload] pssKb=82581 nativeAllocatedBytes=8352240 nativeHeapBytes=55562240 nativeFreeBytes=43088528
+11-29 19:08:30.615 10872 10889 I TestRunner: finished: modelSmoke(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:08:30.618 10872 10889 I TestRunner: run finished: 1 tests, 0 failed, 0 ignored
+11-29 19:08:30.622   619  1407 I ActivityManager: Force stopping com.zaroslikov.assistant.llm.test appid=10209 user=0: finished inst
+11-29 19:08:30.623 10860 10860 I app_process: System.exit called, status: 0
+11-29 19:08:30.623 10860 10860 I AndroidRuntime: VM exiting with result code 0.
+11-29 19:08:30.629   619  1407 E ActivityManager: Unable to freeze binder for 10872: -11
+11-29 19:08:30.630   619   648 D DisplayManagerService: Drop pending events for gone uid 10209
+11-29 19:08:30.630   619  1407 I ActivityManager: Killing 10872:com.zaroslikov.assistant.llm.test/u0a209 (adj 0): stop com.zaroslikov.assistant.llm.test due to finished inst
+11-29 19:08:30.641   619  3911 V ActivityManager: Got obituary of 10872:com.zaroslikov.assistant.llm.test
+11-29 19:08:30.641  2244  2244 I adbd    : Remote process closed the socket (on MSG_PEEK)
+11-29 19:08:30.642   392   392 I Zygote  : Process 10872 exited due to signal 9 (Killed)
+11-29 19:08:30.648   619   664 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10209/pid_10872
+11-29 19:08:32.199   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:32.199   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:32.199   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10143} in 0ms
+11-29 19:08:32.200   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:32.200   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:32.200   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={20143} in 1ms
+11-29 19:08:32.483   619   774 D ActivityManager: freezing 3646 com.google.android.gms.ui
+11-29 19:08:32.484   619   774 D ActivityManager: freezing 4022 com.android.vending:quick_launch
+11-29 19:08:32.485   619   774 D ActivityManager: freezing 3185 com.android.carrierdefaultapp
+11-29 19:08:32.485   619   774 D ActivityManager: freezing 4379 com.google.android.settings.intelligence
+11-29 19:08:32.485   619   774 D ActivityManager: freezing 2122 com.google.android.tts
+11-29 19:08:32.486   619   774 D ActivityManager: freezing 1994 com.google.android.as.oss
+11-29 19:08:32.486   619   774 D ActivityManager: freezing 3044 com.google.android.documentsui
+11-29 19:08:32.487   619   774 D ActivityManager: freezing 1848 android.process.acore
+11-29 19:08:32.489   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:32.489   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:32.489   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10115} in 1ms
+11-29 19:08:32.489   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:32.489   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:32.489   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10140} in 0ms
+11-29 19:08:32.489   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:32.490   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:32.490   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10148} in 1ms
+11-29 19:08:32.490   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:32.490   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:32.491   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10129} in 1ms
+11-29 19:08:32.491   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:32.491   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:32.491   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10100} in 0ms
+11-29 19:08:32.491   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:32.491   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:32.491   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10091} in 0ms
+11-29 19:08:35.862   619   774 D ActivityManager: freezing 1991 com.android.vending
+11-29 19:08:35.865   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:35.865   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:35.865   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10142} in 1ms
+11-29 19:08:35.992   619   774 D ActivityManager: freezing 1682 com.google.android.googlequicksearchbox:search
+11-29 19:08:35.994   619   774 D ActivityManager: freezing 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-29 19:08:36.034   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:08:36.034   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:08:36.034   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={99000} in 0ms

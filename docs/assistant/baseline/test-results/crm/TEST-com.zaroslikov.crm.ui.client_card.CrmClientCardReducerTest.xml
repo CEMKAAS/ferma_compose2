@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:39.836Z" hostname="IMPERATOR" time="0.02">
+  <properties/>
+  <testcase name="загрузка снимает индикатор и кладёт данные" classname="com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest" time="0.004"/>
+  <testcase name="новая задача по умолчанию на переданную дату и валидна с названием" classname="com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest" time="0.007"/>
+  <testcase name="взаимодействие без текста не проходит проверку" classname="com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest" time="0.002"/>
+  <testcase name="подтверждение удаления взаимодействия закрывает диалог" classname="com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest" time="0.001"/>
+  <testcase name="диалог архива открывается и закрывается" classname="com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest" time="0.0"/>
+  <testcase name="закрытие листа сбрасывает черновик" classname="com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest" time="0.0"/>
+  <testcase name="ряд по месяцам суммирует строки одного месяца и игнорирует выходящие за окно" classname="com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest" time="0.004"/>
+  <testcase name="заполненное взаимодействие валидно, ввод сбрасывает ошибку" classname="com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest" time="0.0"/>
+  <testcase name="лист взаимодействия открывается с переданной датой" classname="com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest" time="0.0"/>
+  <testcase name="ряд по месяцам дополняется нулями и переходит через год" classname="com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest" time="0.001"/>
+  <testcase name="задача без названия или даты не проходит проверку" classname="com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest" time="0.001"/>
+  <testcase name="переключение избранного меняет флаг клиента" classname="com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

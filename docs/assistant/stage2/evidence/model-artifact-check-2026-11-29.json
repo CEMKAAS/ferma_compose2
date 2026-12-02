@@ -1,0 +1,29 @@
+{
+  "Qwen/Qwen3-0.6B": {
+    "q4_k_m": {
+      "bytes": 484220288,
+      "sha256": "373db06783953f0981572d008f183eb2167b93304f5adbf7c4ce6ed6a91ee437",
+      "matches": true
+    },
+    "f16": {
+      "bytes": 1509347712,
+      "sha256": "74878aba1d10648eae3d6cfef822f8c59ce3217b3808b35fce2dd02d975952a2",
+      "matches": true
+    },
+    "license_file": {
+      "bytes": 11343,
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "matches": true
+    },
+    "converter": {
+      "bytes": 15520,
+      "sha256": "6b404eb7164d3fa4418ff0b8f81fa50d59ad47a7308a8a4ee720c67199b6e005",
+      "matches": true
+    },
+    "quantizer": {
+      "bytes": 7459328,
+      "sha256": "53b4655eabb3c678f6af1ff7076e114372d8627e4bda600af7d930a9c39e8d4a",
+      "matches": true
+    }
+  }
+}

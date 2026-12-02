@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.data.room.dao.AnimalCountSqlTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:36.179Z" hostname="IMPERATOR" time="0.053">
+  <properties/>
+  <testcase name="CTE own ограничен областью запроса" classname="com.zaroslikov.data.room.dao.AnimalCountSqlTest" time="0.029"/>
+  <testcase name="название сборной группы берётся из её таблицы" classname="com.zaroslikov.data.room.dao.AnimalCountSqlTest" time="0.0"/>
+  <testcase name="каждая версия со знаком учтена ровно один раз" classname="com.zaroslikov.data.room.dao.AnimalCountSqlTest" time="0.007"/>
+  <testcase name="суффикс по умолчанию — штуки" classname="com.zaroslikov.data.room.dao.AnimalCountSqlTest" time="0.0"/>
+  <testcase name="последняя запись — тот же порядок, что в own" classname="com.zaroslikov.data.room.dao.AnimalCountSqlTest" time="0.0"/>
+  <testcase name="приход — все версии со знаком плюс" classname="com.zaroslikov.data.room.dao.AnimalCountSqlTest" time="0.0"/>
+  <testcase name="вход и выход из сборной группы не меняют поголовье животного" classname="com.zaroslikov.data.room.dao.AnimalCountSqlTest" time="0.0"/>
+  <testcase name="расход — все версии со знаком минус" classname="com.zaroslikov.data.room.dao.AnimalCountSqlTest" time="0.001"/>
+  <testcase name="количество в transfer-записи без дробной части" classname="com.zaroslikov.data.room.dao.AnimalCountSqlTest" time="0.013"/>
+  <testcase name="выражение со знаком использует оба списка" classname="com.zaroslikov.data.room.dao.AnimalCountSqlTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

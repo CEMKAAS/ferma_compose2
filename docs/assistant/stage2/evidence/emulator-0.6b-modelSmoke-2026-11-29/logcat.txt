@@ -1,0 +1,712 @@
+--------- beginning of main
+11-29 19:05:45.632  9002  9002 W df      : type=1400 audit(0.0:97): avc:  denied  { getattr } for  path="/data_mirror" dev="tmpfs" ino=1 scontext=u:r:shell:s0 tcontext=u:object_r:mirror_data_file:s0 tclass=dir permissive=0
+11-29 19:05:46.871  9017  9017 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-29 19:05:46.878  9017  9017 I AndroidRuntime: Using default boot image
+11-29 19:05:46.878  9017  9017 I AndroidRuntime: Leaving lock profiling enabled
+11-29 19:05:46.888  9017  9017 I app_process: Using CollectorTypeCMC GC.
+11-29 19:05:47.158  9017  9017 D nativeloader: InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+11-29 19:05:47.184  9017  9017 D nativeloader: Load libicu_jni.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+11-29 19:05:47.184  9017  9017 D app_process: u_setTimeZoneFilesDirectory("/apex/com.android.tzdata/etc/tz/versioned/8/icu") succeeded. 
+11-29 19:05:47.185  9017  9017 D app_process: I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt75l.dat
+11-29 19:05:47.192  9017  9017 D nativeloader: Load libjavacore.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+11-29 19:05:47.195  9017  9017 D nativeloader: Load libopenjdk.so using APEX ns com_android_art for caller /apex/com.android.art/javalib/core-oj.jar: ok
+11-29 19:05:47.199  9017  9017 W app_process: Unexpected CPU variant for x86: x86_64.
+11-29 19:05:47.199  9017  9017 W app_process: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+11-29 19:05:47.244  9017  9017 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-29 19:05:47.244  9017  9017 D AndroidRuntime: Calling main entry com.android.commands.am.Am
+11-29 19:05:47.248  9017  9017 D UiAutomationConnection: Created on user UserHandle{0}
+--------- beginning of system
+11-29 19:05:47.249   619  2197 I ActivityManager: Force stopping com.zaroslikov.assistant.llm.test appid=10209 user=0: start instr
+11-29 19:05:47.249   619  2197 D OomAdjuster: Not killing cached processes
+11-29 19:05:47.251   619  2197 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@851a2558 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+11-29 19:05:47.252   619  2197 I AppsFilter: interaction: PackageSetting{d6842f5 com.android.microdroid.empty_payload/10203} -> PackageSetting{ef7888b com.zaroslikov.assistant.llm.test/10209} BLOCKED
+11-29 19:05:47.259   392   392 D Zygote  : Forked child process 9038
+11-29 19:05:47.260   619   663 I ActivityManager: Start proc 9038:com.zaroslikov.assistant.llm.test/u0a209 for added application com.zaroslikov.assistant.llm.test
+11-29 19:05:47.286  9038  9038 I istant.llm.test: Late-enabling -Xcheck:jni
+11-29 19:05:47.313  9038  9038 I istant.llm.test: Using CollectorTypeCMC GC.
+11-29 19:05:47.314  9038  9038 W istant.llm.test: Unexpected CPU variant for x86: x86_64.
+11-29 19:05:47.314  9038  9038 W istant.llm.test: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, default
+11-29 19:05:47.317  2244  2257 I adbd    : jdwp connection from 9038
+11-29 19:05:47.328  9038  9038 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-29 19:05:47.361  9038  9038 W ziparchive: Unable to open '/data/app/~~51_4RT0ylAZQ3XADQjY2ZQ==/com.zaroslikov.assistant.llm.test-zHqtT19GhNWpVAlo2zKjuw==/base.dm': No such file or directory
+11-29 19:05:47.361  9038  9038 W ziparchive: Unable to open '/data/app/~~51_4RT0ylAZQ3XADQjY2ZQ==/com.zaroslikov.assistant.llm.test-zHqtT19GhNWpVAlo2zKjuw==/base.dm': No such file or directory
+11-29 19:05:47.406  9038  9038 D nativeloader: Configuring clns-7 for other apk /data/app/~~51_4RT0ylAZQ3XADQjY2ZQ==/com.zaroslikov.assistant.llm.test-zHqtT19GhNWpVAlo2zKjuw==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~51_4RT0ylAZQ3XADQjY2ZQ==/com.zaroslikov.assistant.llm.test-zHqtT19GhNWpVAlo2zKjuw==/lib/x86_64:/data/app/~~51_4RT0ylAZQ3XADQjY2ZQ==/com.zaroslikov.assistant.llm.test-zHqtT19GhNWpVAlo2zKjuw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.zaroslikov.assistant.llm.test
+11-29 19:05:47.419  9038  9038 V GraphicsEnvironment: Currently set values for:
+11-29 19:05:47.419  9038  9038 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-29 19:05:47.419  9038  9038 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-29 19:05:47.419  9038  9038 V GraphicsEnvironment: Global.Settings values are invalid: number of packages: 0, number of values: 0
+11-29 19:05:47.419  9038  9038 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-29 19:05:47.428  9038  9038 I AndroidJUnitRunner: newApplication android.app.Application
+11-29 19:05:47.429  9038  9038 I AndroidJUnitRunner: onCreate Bundle[mParcelledData.dataSize=220]
+11-29 19:05:47.430  9038  9038 D AndroidJUnitRunner: Use the raw file system for managing file I/O.
+11-29 19:05:47.436  9038  9038 V TestEventClient: No service name argument was given (testDiscoveryService, testRunEventService or orchestratorService)
+11-29 19:05:47.437  9038  9053 D AndroidJUnitRunner: onStart is called.
+11-29 19:05:47.444  9038  9053 I InstrConnection: Could not send broadcast or register receiver (isolatedProcess?)
+11-29 19:05:47.464  9038  9053 I TestRunner: run started: 1 tests
+11-29 19:05:47.465  9038  9053 I TestRunner: started: modelSmoke(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:05:47.494  9038  9053 I istant.llm.test: Using smaps_rollup for pss collection
+11-29 19:05:47.496  9038  9053 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=9038 timeNs=503981374301 phase=[before-load] pssKb=28031 nativeAllocatedBytes=5806512 nativeHeapBytes=13213696 nativeFreeBytes=2316192
+11-29 19:05:47.496  9038  9053 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=9038 timeNs=503981374301 phase=[before-load] pssKb=28031 nativeAllocatedBytes=5806512 nativeHeapBytes=13213696 nativeFreeBytes=2316192
+11-29 19:05:47.512  9038  9055 D nativeloader: Load /data/app/~~51_4RT0ylAZQ3XADQjY2ZQ==/com.zaroslikov.assistant.llm.test-zHqtT19GhNWpVAlo2zKjuw==/base.apk!/lib/x86_64/libferma_llm.so using ns clns-7 from class loader (caller=/data/app/~~51_4RT0ylAZQ3XADQjY2ZQ==/com.zaroslikov.assistant.llm.test-zHqtT19GhNWpVAlo2zKjuw==/base.apk!classes2.dex): ok
+11-29 19:05:47.759   619  2197 D ActivityManager: freezer override set to true
+11-29 19:05:47.764   619  2197 D ActivityManager: sync unfroze 1319 com.android.bluetooth for 19
+11-29 19:05:47.764   619  2197 D ActivityManager: sync unfroze 3200 com.google.android.onetimeinitializer for 19
+11-29 19:05:47.765   619  2197 D ActivityManager: sync unfroze 3263 com.android.camera2 for 19
+11-29 19:05:47.765   619  2197 D ActivityManager: sync unfroze 2720 com.android.managedprovisioning for 19
+11-29 19:05:47.767   619  2197 D ActivityManager: sync unfroze 3347 com.android.shell for 19
+11-29 19:05:47.770   619  2197 D ActivityManager: sync unfroze 3403 com.google.android.federatedcompute for 19
+11-29 19:05:47.771   619  2197 D ActivityManager: sync unfroze 3444 com.google.android.ondevicepersonalization.services for 19
+11-29 19:05:47.773   619  2197 D ActivityManager: sync unfroze 1772 com.android.providers.calendar for 19
+11-29 19:05:47.774   619  2197 D ActivityManager: sync unfroze 2813 com.android.imsserviceentitlement for 19
+11-29 19:05:47.775   619  2197 D ActivityManager: sync unfroze 3481 com.google.android.packageinstaller for 19
+11-29 19:05:47.775   619  2197 D ActivityManager: sync unfroze 3216 com.google.android.rkpdapp for 19
+11-29 19:05:47.775   619  2197 D ActivityManager: sync unfroze 3371 com.google.android.configupdater for 19
+11-29 19:05:47.777   619  2197 D ActivityManager: sync unfroze 1831 android.process.media for 19
+11-29 19:05:47.778   619  2197 D ActivityManager: sync unfroze 2778 com.google.android.apps.wallpaper for 19
+11-29 19:05:47.778   619  2197 D ActivityManager: sync unfroze 2408 com.android.vending:instant_app_installer for 19
+11-29 19:05:47.779   619  2197 D ActivityManager: sync unfroze 3220 com.android.chrome for 19
+11-29 19:05:47.780   619  2197 D ActivityManager: sync unfroze 2501 com.google.android.partnersetup for 19
+11-29 19:05:47.782   619  2197 D ActivityManager: sync unfroze 2490 com.google.android.gms.unstable for 19
+11-29 19:05:47.783   619  2197 D ActivityManager: sync unfroze 3136 com.android.traceur for 19
+11-29 19:05:47.783   619  2197 D ActivityManager: sync unfroze 3655 com.google.android.apps.safetyhub for 19
+11-29 19:05:47.784   619  2197 D ActivityManager: sync unfroze 2675 com.google.android.cellbroadcastreceiver for 19
+11-29 19:05:47.785   619  2197 D ActivityManager: sync unfroze 3662 com.google.android.healthconnect.controller for 19
+11-29 19:05:47.786   619  2197 D ActivityManager: sync unfroze 3686 com.google.android.marvin.talkback for 19
+11-29 19:05:47.787   619  2197 D ActivityManager: sync unfroze 3646 com.google.android.gms.ui for 19
+11-29 19:05:47.788   619  2197 D ActivityManager: sync unfroze 4022 com.android.vending:quick_launch for 19
+11-29 19:05:47.788   619  2197 D ActivityManager: sync unfroze 3185 com.android.carrierdefaultapp for 19
+11-29 19:05:47.788   619  2197 D ActivityManager: sync unfroze 4379 com.google.android.settings.intelligence for 19
+11-29 19:05:47.789   619  2197 D ActivityManager: sync unfroze 3044 com.google.android.documentsui for 19
+11-29 19:05:47.790   619  2197 D ActivityManager: sync unfroze 2122 com.google.android.tts for 19
+11-29 19:05:47.791   619  2197 D ActivityManager: sync unfroze 1848 android.process.acore for 19
+11-29 19:05:47.792   619  2197 D ActivityManager: sync unfroze 3642 com.google.android.apps.messaging for 19
+11-29 19:05:47.794   619  2197 D ActivityManager: sync unfroze 1994 com.google.android.as.oss for 19
+11-29 19:05:47.795   619  2197 D ActivityManager: sync unfroze 2453 com.android.vending:background for 19
+11-29 19:05:47.795   619  2197 D ActivityManager: sync unfroze 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 19
+11-29 19:05:47.797   619  2197 D ActivityManager: sync unfroze 1682 com.google.android.googlequicksearchbox:search for 19
+11-29 19:05:47.812  3044  3049 W oid.documentsui: Suspending all threads took: 6.994ms
+11-29 19:05:47.844  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 1344KB AllocSpace bytes, 0(0B) LOS objects, 49% free, 2176KB/4353KB, paused 131us,2.450ms total 18.616ms
+11-29 19:05:47.866   619  2197 D ActivityManager: freezer override set to false
+11-29 19:05:47.870  2453  2453 I Finsky:background: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:05:47.874  3642  3798 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+11-29 19:05:47.870  4022  4022 I Finsky:quick_launch: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:05:48.193  9038  9053 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=9038 timeNs=504670535110 phase=[after-load loadNs=681872621] pssKb=779924 nativeAllocatedBytes=668422640 nativeHeapBytes=676319232 nativeFreeBytes=2329488
+11-29 19:05:48.193  9038  9053 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=9038 timeNs=504670535110 phase=[after-load loadNs=681872621] pssKb=779924 nativeAllocatedBytes=668422640 nativeHeapBytes=676319232 nativeFreeBytes=2329488
+11-29 19:05:48.741   619  2197 D ActivityManager: freezer override set to true
+11-29 19:05:48.771  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 268KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2196KB/4393KB, paused 29us,818us total 5.491ms
+11-29 19:05:48.780   619  2197 D ActivityManager: freezer override set to false
+11-29 19:05:49.554  1109  1268 D EGL_emulation: app_time_stats: avg=39998.48ms min=39998.48ms max=39998.48ms count=1
+11-29 19:05:49.808   619  2196 D ActivityManager: freezer override set to true
+11-29 19:05:49.926  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2196KB/4393KB, paused 183us,1.166ms total 40.806ms
+11-29 19:05:49.945   619  2196 D ActivityManager: freezer override set to false
+11-29 19:05:50.353  1426  8845 W gclk    : [{0}] Failed to resolve name. status={1}
+11-29 19:05:50.740   619  2196 D ActivityManager: freezer override set to true
+11-29 19:05:50.767  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 128KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2196KB/4393KB, paused 33us,922us total 5.525ms
+11-29 19:05:50.775   619  2196 D ActivityManager: freezer override set to false
+11-29 19:05:51.361   619   774 D ActivityManager: freezing 1771 com.google.android.gms
+11-29 19:05:51.726   619  2196 D ActivityManager: freezer override set to true
+11-29 19:05:51.730   619  2196 D ActivityManager: sync unfroze 1771 com.google.android.gms for 19
+11-29 19:05:51.757  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 184KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2204KB/4409KB, paused 32us,779us total 5.353ms
+11-29 19:05:51.765   619  2196 D ActivityManager: freezer override set to false
+11-29 19:05:52.407  9038  9053 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=9038 timeNs=508887514300 phase=[promptTokens=61 outputTokens=14 chunks=14 ttftNs=3246636086 lastTokenNs=4179526222 totalNs=4180038392 firstVisibleNs=3274643185 tokensPerSecond=13.935188612606362] pssKb=784704 nativeAllocatedBytes=668939168 nativeHeapBytes=676659200 nativeFreeBytes=2236576
+11-29 19:05:52.407  9038  9053 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=9038 timeNs=508887514300 phase=[promptTokens=61 outputTokens=14 chunks=14 ttftNs=3246636086 lastTokenNs=4179526222 totalNs=4180038392 firstVisibleNs=3274643185 tokensPerSecond=13.935188612606362] pssKb=784704 nativeAllocatedBytes=668939168 nativeHeapBytes=676659200 nativeFreeBytes=2236576
+11-29 19:05:52.407  9038  9053 I System.out: STAGE2_OUTPUT json=false text="Пожелай фермеру хорошего урожая!"
+11-29 19:05:52.407  9038  9053 I FermaStage2: STAGE2_OUTPUT json=false text="Пожелай фермеру хорошего урожая!"
+11-29 19:05:52.757   619  2196 D ActivityManager: freezer override set to true
+11-29 19:05:52.795  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 184KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 67us,1.697ms total 8.741ms
+11-29 19:05:52.807   619  2196 D ActivityManager: freezer override set to false
+11-29 19:05:53.293   619   774 D ActivityManager: freezing 1115 com.google.android.permissioncontroller
+11-29 19:05:53.295   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:53.295   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:53.295   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10190} in 1ms
+11-29 19:05:53.748   619  2196 D ActivityManager: freezer override set to true
+11-29 19:05:53.752   619  2196 D ActivityManager: sync unfroze 1115 com.google.android.permissioncontroller for 19
+11-29 19:05:53.783  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 132KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2208KB/4417KB, paused 69us,867us total 6.419ms
+11-29 19:05:53.793   619  2196 D ActivityManager: freezer override set to false
+11-29 19:05:54.740   619  2196 D ActivityManager: freezer override set to true
+11-29 19:05:54.780  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 160KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2208KB/4417KB, paused 32us,986us total 8.163ms
+11-29 19:05:54.793   619  2196 D ActivityManager: freezer override set to false
+11-29 19:05:55.431  1771  8605 W gclk    : [{0}] Failed to resolve name. status={1}
+11-29 19:05:55.735   619  2196 D ActivityManager: freezer override set to true
+11-29 19:05:55.778  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 188KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 58us,1.936ms total 14.231ms
+11-29 19:05:55.787   619  2196 D ActivityManager: freezer override set to false
+11-29 19:05:56.745   619  2196 D ActivityManager: freezer override set to true
+11-29 19:05:56.778  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 249us,1.249ms total 6.130ms
+11-29 19:05:56.786   619  2196 D ActivityManager: freezer override set to false
+11-29 19:05:57.760   619  2196 D ActivityManager: freezer override set to true
+11-29 19:05:57.791  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 73us,1.058ms total 6.783ms
+11-29 19:05:57.801   619  2196 D ActivityManager: freezer override set to false
+11-29 19:05:57.870   619   774 D ActivityManager: freezing 1319 com.android.bluetooth
+11-29 19:05:57.871   619   774 D ActivityManager: freezing 3200 com.google.android.onetimeinitializer
+11-29 19:05:57.872   619   774 D ActivityManager: freezing 3263 com.android.camera2
+11-29 19:05:57.872   619   774 D ActivityManager: freezing 2720 com.android.managedprovisioning
+11-29 19:05:57.873   619   774 D ActivityManager: freezing 3347 com.android.shell
+11-29 19:05:57.874   619   774 D ActivityManager: freezing 3403 com.google.android.federatedcompute
+11-29 19:05:57.874   619   774 D ActivityManager: freezing 3444 com.google.android.ondevicepersonalization.services
+11-29 19:05:57.874   619   774 D ActivityManager: freezing 1772 com.android.providers.calendar
+11-29 19:05:57.875   619   774 D ActivityManager: freezing 2813 com.android.imsserviceentitlement
+11-29 19:05:57.875   619   774 D ActivityManager: freezing 3481 com.google.android.packageinstaller
+11-29 19:05:57.876   619   774 D ActivityManager: freezing 3216 com.google.android.rkpdapp
+11-29 19:05:57.877   619   774 D ActivityManager: freezing 3371 com.google.android.configupdater
+11-29 19:05:57.877   619   774 D ActivityManager: freezing 1831 android.process.media
+11-29 19:05:57.877   619   774 D ActivityManager: freezing 2778 com.google.android.apps.wallpaper
+11-29 19:05:57.878   619   774 D ActivityManager: freezing 2408 com.android.vending:instant_app_installer
+11-29 19:05:57.879   619   774 D ActivityManager: freezing 3220 com.android.chrome
+11-29 19:05:57.879   619   774 D ActivityManager: freezing 2501 com.google.android.partnersetup
+11-29 19:05:57.880   619   774 D ActivityManager: freezing 2490 com.google.android.gms.unstable
+11-29 19:05:57.881   619   774 D ActivityManager: freezing 3136 com.android.traceur
+11-29 19:05:57.881   619   774 D ActivityManager: freezing 3655 com.google.android.apps.safetyhub
+11-29 19:05:57.883   619   774 D ActivityManager: freezing 2675 com.google.android.cellbroadcastreceiver
+11-29 19:05:57.883   619   774 D ActivityManager: freezing 3662 com.google.android.healthconnect.controller
+11-29 19:05:57.884   619   774 D ActivityManager: freezing 3686 com.google.android.marvin.talkback
+11-29 19:05:57.885   619   774 D ActivityManager: freezing 3646 com.google.android.gms.ui
+11-29 19:05:57.885   619   774 D ActivityManager: freezing 4022 com.android.vending:quick_launch
+11-29 19:05:57.886   619   774 D ActivityManager: freezing 3185 com.android.carrierdefaultapp
+11-29 19:05:57.888   619   774 D ActivityManager: freezing 4379 com.google.android.settings.intelligence
+11-29 19:05:57.888   619   774 D ActivityManager: freezing 2122 com.google.android.tts
+11-29 19:05:57.889   619   774 D ActivityManager: freezing 3642 com.google.android.apps.messaging
+11-29 19:05:57.891   619   774 D ActivityManager: freezing 1994 com.google.android.as.oss
+11-29 19:05:57.891   619   774 D ActivityManager: freezing 2453 com.android.vending:background
+11-29 19:05:57.892   619   774 D ActivityManager: freezing 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-29 19:05:57.892   619   774 D ActivityManager: freezing 1682 com.google.android.googlequicksearchbox:search
+11-29 19:05:57.893   619   774 D ActivityManager: freezing 3044 com.google.android.documentsui
+11-29 19:05:57.894   619   774 D ActivityManager: freezing 1848 android.process.acore
+11-29 19:05:57.895   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.895   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.895   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10131} in 1ms
+11-29 19:05:57.906   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.906   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.906   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10147} in 0ms
+11-29 19:05:57.929   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.929   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.929   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10106} in 0ms
+11-29 19:05:57.939   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.939   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.939   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={2000} in 1ms
+11-29 19:05:57.940   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.940   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.940   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10200} in 0ms
+11-29 19:05:57.948   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.948   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.948   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10199} in 0ms
+11-29 19:05:57.949   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.949   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.949   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10093} in 0ms
+11-29 19:05:57.950   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.950   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.950   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10132} in 0ms
+11-29 19:05:57.950   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.950   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.950   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10103} in 1ms
+11-29 19:05:57.951   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.951   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.951   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10188} in 0ms
+11-29 19:05:57.951   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.952   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.952   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10128} in 1ms
+11-29 19:05:57.952   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.952   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.952   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10097} in 0ms
+11-29 19:05:57.953   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.953   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.953   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10180} in 0ms
+11-29 19:05:57.969   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.970   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.970   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10146} in 1ms
+11-29 19:05:57.983   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.983   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.983   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10136} in 0ms
+11-29 19:05:57.984   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.984   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.984   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10127} in 1ms
+11-29 19:05:57.985   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.985   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.985   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10139} in 0ms
+11-29 19:05:57.986   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.986   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.986   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10206} in 0ms
+11-29 19:05:57.986   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.987   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.987   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10195} in 1ms
+11-29 19:05:57.987   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.987   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.987   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10168} in 0ms
+11-29 19:05:57.988   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.989   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.989   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10115} in 1ms
+11-29 19:05:57.989   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.989   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.989   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10140} in 0ms
+11-29 19:05:57.989   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.990   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.990   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10148} in 1ms
+11-29 19:05:57.990   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.990   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.990   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10129} in 0ms
+11-29 19:05:57.990   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.990   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.990   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={99000} in 0ms
+11-29 19:05:57.990   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.991   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.991   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10100} in 1ms
+11-29 19:05:57.991   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:05:57.991   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:05:57.991   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10091} in 0ms
+11-29 19:05:58.756   619  2196 D ActivityManager: freezer override set to true
+11-29 19:05:58.756   619  2196 D ActivityManager: sync unfroze 1319 com.android.bluetooth for 19
+11-29 19:05:58.757   619  2196 D ActivityManager: sync unfroze 3200 com.google.android.onetimeinitializer for 19
+11-29 19:05:58.758   619  2196 D ActivityManager: sync unfroze 3263 com.android.camera2 for 19
+11-29 19:05:58.759   619  2196 D ActivityManager: sync unfroze 2720 com.android.managedprovisioning for 19
+11-29 19:05:58.759   619  2196 D ActivityManager: sync unfroze 3347 com.android.shell for 19
+11-29 19:05:58.760   619  2196 D ActivityManager: sync unfroze 3403 com.google.android.federatedcompute for 19
+11-29 19:05:58.760   619  2196 D ActivityManager: sync unfroze 3444 com.google.android.ondevicepersonalization.services for 19
+11-29 19:05:58.761   619  2196 D ActivityManager: sync unfroze 1772 com.android.providers.calendar for 19
+11-29 19:05:58.761   619  2196 D ActivityManager: sync unfroze 2813 com.android.imsserviceentitlement for 19
+11-29 19:05:58.762   619  2196 D ActivityManager: sync unfroze 3481 com.google.android.packageinstaller for 19
+11-29 19:05:58.763   619  2196 D ActivityManager: sync unfroze 3216 com.google.android.rkpdapp for 19
+11-29 19:05:58.764   619  2196 D ActivityManager: sync unfroze 3371 com.google.android.configupdater for 19
+11-29 19:05:58.765   619  2196 D ActivityManager: sync unfroze 1831 android.process.media for 19
+11-29 19:05:58.765   619  2196 D ActivityManager: sync unfroze 2778 com.google.android.apps.wallpaper for 19
+11-29 19:05:58.766   619  2196 D ActivityManager: sync unfroze 2408 com.android.vending:instant_app_installer for 19
+11-29 19:05:58.766   619  2196 D ActivityManager: sync unfroze 3220 com.android.chrome for 19
+11-29 19:05:58.767   619  2196 D ActivityManager: sync unfroze 2501 com.google.android.partnersetup for 19
+11-29 19:05:58.768   619  2196 D ActivityManager: sync unfroze 2490 com.google.android.gms.unstable for 19
+11-29 19:05:58.768   619  2196 D ActivityManager: sync unfroze 3136 com.android.traceur for 19
+11-29 19:05:58.769   619  2196 D ActivityManager: sync unfroze 3655 com.google.android.apps.safetyhub for 19
+11-29 19:05:58.769   619  2196 D ActivityManager: sync unfroze 2675 com.google.android.cellbroadcastreceiver for 19
+11-29 19:05:58.770   619  2196 D ActivityManager: sync unfroze 3662 com.google.android.healthconnect.controller for 19
+11-29 19:05:58.771   619  2196 D ActivityManager: sync unfroze 3686 com.google.android.marvin.talkback for 19
+11-29 19:05:58.771   619  2196 D ActivityManager: sync unfroze 3646 com.google.android.gms.ui for 19
+11-29 19:05:58.772   619  2196 D ActivityManager: sync unfroze 4022 com.android.vending:quick_launch for 19
+11-29 19:05:58.772   619  2196 D ActivityManager: sync unfroze 3185 com.android.carrierdefaultapp for 19
+11-29 19:05:58.772   619  2196 D ActivityManager: sync unfroze 4379 com.google.android.settings.intelligence for 19
+11-29 19:05:58.773   619  2196 D ActivityManager: sync unfroze 2122 com.google.android.tts for 19
+11-29 19:05:58.773   619  2196 D ActivityManager: sync unfroze 3642 com.google.android.apps.messaging for 19
+11-29 19:05:58.773   619  2196 D ActivityManager: sync unfroze 1994 com.google.android.as.oss for 19
+11-29 19:05:58.774   619  2196 D ActivityManager: sync unfroze 2453 com.android.vending:background for 19
+11-29 19:05:58.774   619  2196 D ActivityManager: sync unfroze 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 19
+11-29 19:05:58.777   619  2196 D ActivityManager: sync unfroze 1682 com.google.android.googlequicksearchbox:search for 19
+11-29 19:05:58.778   619  2196 D ActivityManager: sync unfroze 3044 com.google.android.documentsui for 19
+11-29 19:05:58.779   619  2196 D ActivityManager: sync unfroze 1848 android.process.acore for 19
+11-29 19:05:58.807  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 44us,1.339ms total 6.714ms
+11-29 19:05:58.816   619  2196 D ActivityManager: freezer override set to false
+11-29 19:05:58.820  2453  2453 I Finsky:background: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:05:58.821  3642  3798 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+11-29 19:05:58.826  4022  4022 I Finsky:quick_launch: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:05:59.761   619  2196 D ActivityManager: freezer override set to true
+11-29 19:05:59.799  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 36us,977us total 6.169ms
+11-29 19:05:59.811   619  2196 D ActivityManager: freezer override set to false
+11-29 19:06:00.019  1621  1878 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-29 19:06:00.019  1621  1878 I AiAiEcho: EchoTargets: 
+11-29 19:06:00.019  1621  1878 I AiAiEcho: Filtered by AiAi flag check: 
+11-29 19:06:00.019  1621  1878 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-29 19:06:00.019  1621  1878 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+11-29 19:06:00.019  1621  1878 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-29 19:06:00.019  1621  1878 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-29 19:06:00.019  1621  1878 I AiAiEcho: EchoTargets: 
+11-29 19:06:00.019  1621  1878 I AiAiEcho: Filtered by AiAi flag check: 
+11-29 19:06:00.019  1621  1878 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-29 19:06:00.019  1621  1878 I AiAiEcho: Ranked targets strategy: SORT, count: 0, ranking metadata:  [CONTEXT ratelimit_period="10 SECONDS" ]
+11-29 19:06:00.019  1621  1878 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-29 19:06:00.020  1621  1878 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+11-29 19:06:00.020  1621  1878 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-29 19:06:00.022  1406  1406 D SsBaseTemplateCard: No text view can be set up
+11-29 19:06:00.024  1406  1406 D SsBaseTemplateCard: Passed-in item info is null
+11-29 19:06:00.024  1406  1406 D SsBaseTemplateCard: Passed-in item info is null
+11-29 19:06:00.024  1406  1406 D SsBaseTemplateCard: Passed-in item info is null
+11-29 19:06:00.024  1406  1406 I SsBaseTemplateCard: Secondary card pane is null
+11-29 19:06:00.040  1109  1109 W PageIndicator: Total number of pages invalid: 0. Assuming 1 page.
+11-29 19:06:00.056  1406  1730 D EGL_emulation: app_time_stats: avg=59998.10ms min=59998.10ms max=59998.10ms count=1
+11-29 19:06:00.062  1109  1268 D EGL_emulation: app_time_stats: avg=10507.74ms min=10507.74ms max=10507.74ms count=1
+11-29 19:06:00.755   619  2196 D ActivityManager: freezer override set to true
+11-29 19:06:00.789  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 53us,830us total 7.180ms
+11-29 19:06:00.798   619  2196 D ActivityManager: freezer override set to false
+11-29 19:06:01.752   619  2196 D ActivityManager: freezer override set to true
+11-29 19:06:01.780   619   774 D ActivityManager: Skipping freeze for process 1771 com.google.android.gms curAdj = 905(override)
+11-29 19:06:01.793  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 37us,1.109ms total 6.577ms
+11-29 19:06:01.805   619  2196 D ActivityManager: freezer override set to false
+11-29 19:06:02.733   619  2196 D ActivityManager: freezer override set to true
+11-29 19:06:02.789  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 35us,1.505ms total 9.070ms
+11-29 19:06:02.799   619  2196 D ActivityManager: freezer override set to false
+11-29 19:06:02.960   619   767 D OomAdjuster: Not killing cached processes
+11-29 19:06:03.745   619  2197 D ActivityManager: freezer override set to true
+11-29 19:06:03.777  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 224KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 42us,952us total 6.302ms
+11-29 19:06:03.787   619  2197 D ActivityManager: freezer override set to false
+11-29 19:06:03.804   619   774 D ActivityManager: freezing 1115 com.google.android.permissioncontroller
+11-29 19:06:03.805   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:03.806   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:03.806   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10190} in 1ms
+11-29 19:06:04.750   619  2197 D ActivityManager: freezer override set to true
+11-29 19:06:04.751   619  2197 D ActivityManager: sync unfroze 1115 com.google.android.permissioncontroller for 19
+11-29 19:06:04.779  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 33us,788us total 5.493ms
+11-29 19:06:04.788   619  2197 D ActivityManager: freezer override set to false
+11-29 19:06:05.808   619  2197 D ActivityManager: freezer override set to true
+11-29 19:06:05.850  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 72us,1.234ms total 8.667ms
+11-29 19:06:05.866   619  2197 D ActivityManager: freezer override set to false
+11-29 19:06:06.743   619  2197 D ActivityManager: freezer override set to true
+11-29 19:06:06.791  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 38us,1.593ms total 7.426ms
+11-29 19:06:06.801   619  2197 D ActivityManager: freezer override set to false
+11-29 19:06:07.773   619  2196 D ActivityManager: freezer override set to true
+11-29 19:06:07.829  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 83us,1.221ms total 8.715ms
+11-29 19:06:07.843   619  2196 D ActivityManager: freezer override set to false
+11-29 19:06:08.743   619  2196 D ActivityManager: freezer override set to true
+11-29 19:06:08.776  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 63us,969us total 7.512ms
+11-29 19:06:08.786   619  2196 D ActivityManager: freezer override set to false
+11-29 19:06:08.836   619   774 D ActivityManager: freezing 1319 com.android.bluetooth
+11-29 19:06:08.836   619   774 D ActivityManager: freezing 3200 com.google.android.onetimeinitializer
+11-29 19:06:08.837   619   774 D ActivityManager: freezing 3263 com.android.camera2
+11-29 19:06:08.837   619   774 D ActivityManager: freezing 2720 com.android.managedprovisioning
+11-29 19:06:08.838   619   774 D ActivityManager: freezing 3347 com.android.shell
+11-29 19:06:08.838   619   774 D ActivityManager: freezing 3403 com.google.android.federatedcompute
+11-29 19:06:08.840   619   774 D ActivityManager: freezing 3444 com.google.android.ondevicepersonalization.services
+11-29 19:06:08.840   619   774 D ActivityManager: freezing 1772 com.android.providers.calendar
+11-29 19:06:08.841   619   774 D ActivityManager: freezing 2813 com.android.imsserviceentitlement
+11-29 19:06:08.841   619   774 D ActivityManager: freezing 3481 com.google.android.packageinstaller
+11-29 19:06:08.842   619   774 D ActivityManager: freezing 3216 com.google.android.rkpdapp
+11-29 19:06:08.843   619   774 D ActivityManager: freezing 3371 com.google.android.configupdater
+11-29 19:06:08.844   619   774 D ActivityManager: freezing 1831 android.process.media
+11-29 19:06:08.845   619   774 D ActivityManager: freezing 2778 com.google.android.apps.wallpaper
+11-29 19:06:08.846   619   774 D ActivityManager: freezing 2408 com.android.vending:instant_app_installer
+11-29 19:06:08.847   619   774 D ActivityManager: freezing 3220 com.android.chrome
+11-29 19:06:08.847   619   774 D ActivityManager: freezing 2501 com.google.android.partnersetup
+11-29 19:06:08.848   619   774 D ActivityManager: freezing 2490 com.google.android.gms.unstable
+11-29 19:06:08.848   619   774 D ActivityManager: freezing 3136 com.android.traceur
+11-29 19:06:08.849   619   774 D ActivityManager: freezing 3655 com.google.android.apps.safetyhub
+11-29 19:06:08.850   619   774 D ActivityManager: freezing 2675 com.google.android.cellbroadcastreceiver
+11-29 19:06:08.851   619   774 D ActivityManager: freezing 3662 com.google.android.healthconnect.controller
+11-29 19:06:08.852   619   774 D ActivityManager: freezing 3686 com.google.android.marvin.talkback
+11-29 19:06:08.852   619   774 D ActivityManager: freezing 3646 com.google.android.gms.ui
+11-29 19:06:08.853   619   774 D ActivityManager: freezing 4022 com.android.vending:quick_launch
+11-29 19:06:08.854   619   774 D ActivityManager: freezing 3185 com.android.carrierdefaultapp
+11-29 19:06:08.855   619   774 D ActivityManager: freezing 4379 com.google.android.settings.intelligence
+11-29 19:06:08.857   619   774 D ActivityManager: freezing 2122 com.google.android.tts
+11-29 19:06:08.858   619   774 D ActivityManager: freezing 3642 com.google.android.apps.messaging
+11-29 19:06:08.859   619   774 D ActivityManager: freezing 1994 com.google.android.as.oss
+11-29 19:06:08.860   619   774 D ActivityManager: freezing 2453 com.android.vending:background
+11-29 19:06:08.861   619   774 D ActivityManager: freezing 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+11-29 19:06:08.861   619   774 D ActivityManager: freezing 1682 com.google.android.googlequicksearchbox:search
+11-29 19:06:08.864   619   774 D ActivityManager: freezing 3044 com.google.android.documentsui
+11-29 19:06:08.865   619   774 D ActivityManager: freezing 1848 android.process.acore
+11-29 19:06:08.868   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.868   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.868   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10131} in 1ms
+11-29 19:06:08.869   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.869   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.869   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10147} in 1ms
+11-29 19:06:08.869   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.870   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.870   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10106} in 1ms
+11-29 19:06:08.870   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.870   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.870   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={2000} in 0ms
+11-29 19:06:08.870   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.871   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.871   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10200} in 1ms
+11-29 19:06:08.871   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.871   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.871   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10199} in 0ms
+11-29 19:06:08.871   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.871   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.871   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10093} in 1ms
+11-29 19:06:08.872   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.872   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.872   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10132} in 0ms
+11-29 19:06:08.873   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.873   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.873   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10103} in 0ms
+11-29 19:06:08.873   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.873   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.874   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10188} in 1ms
+11-29 19:06:08.874   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.874   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.874   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10128} in 1ms
+11-29 19:06:08.874   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.875   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.875   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10097} in 0ms
+11-29 19:06:08.875   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.876   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.876   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10180} in 1ms
+11-29 19:06:08.876   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.876   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.876   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10146} in 0ms
+11-29 19:06:08.876   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.876   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.876   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10136} in 1ms
+11-29 19:06:08.877   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.877   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.877   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10127} in 0ms
+11-29 19:06:08.877   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.877   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.877   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10139} in 0ms
+11-29 19:06:08.877   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.877   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.877   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10206} in 1ms
+11-29 19:06:08.878   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.878   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.878   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10195} in 0ms
+11-29 19:06:08.878   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.878   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.878   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10168} in 0ms
+11-29 19:06:08.878   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.879   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.879   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10115} in 1ms
+11-29 19:06:08.879   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.879   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.879   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10140} in 0ms
+11-29 19:06:08.879   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.879   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.879   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10148} in 1ms
+11-29 19:06:08.880   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.881   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.881   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10129} in 1ms
+11-29 19:06:08.881   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.881   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.881   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={99000} in 0ms
+11-29 19:06:08.882   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.882   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.882   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10100} in 0ms
+11-29 19:06:08.882   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:08.883   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:08.883   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10091} in 1ms
+11-29 19:06:09.544   619  2196 W IPCThreadState: Sending oneway calls to frozen process.
+11-29 19:06:09.749   619  2196 D ActivityManager: freezer override set to true
+11-29 19:06:09.750   619  2196 D ActivityManager: sync unfroze 1319 com.android.bluetooth for 19
+11-29 19:06:09.750   619  2196 D ActivityManager: sync unfroze 3200 com.google.android.onetimeinitializer for 19
+11-29 19:06:09.750   619  2196 D ActivityManager: sync unfroze 3263 com.android.camera2 for 19
+11-29 19:06:09.750   619  2196 D ActivityManager: sync unfroze 2720 com.android.managedprovisioning for 19
+11-29 19:06:09.751   619  2196 D ActivityManager: sync unfroze 3347 com.android.shell for 19
+11-29 19:06:09.751   619  2196 D ActivityManager: sync unfroze 3403 com.google.android.federatedcompute for 19
+11-29 19:06:09.751   619  2196 D ActivityManager: sync unfroze 3444 com.google.android.ondevicepersonalization.services for 19
+11-29 19:06:09.751   619  2196 D ActivityManager: sync unfroze 1772 com.android.providers.calendar for 19
+11-29 19:06:09.751   619  2196 D ActivityManager: sync unfroze 2813 com.android.imsserviceentitlement for 19
+11-29 19:06:09.758   619  2196 D ActivityManager: sync unfroze 3481 com.google.android.packageinstaller for 19
+11-29 19:06:09.759   619  2196 D ActivityManager: sync unfroze 3216 com.google.android.rkpdapp for 19
+11-29 19:06:09.759   619  2196 D ActivityManager: sync unfroze 3371 com.google.android.configupdater for 19
+11-29 19:06:09.760   619  2196 D ActivityManager: sync unfroze 1831 android.process.media for 19
+11-29 19:06:09.761   619  2196 D ActivityManager: sync unfroze 2778 com.google.android.apps.wallpaper for 19
+11-29 19:06:09.761   619  2196 D ActivityManager: sync unfroze 2408 com.android.vending:instant_app_installer for 19
+11-29 19:06:09.762   619  2196 D ActivityManager: sync unfroze 3220 com.android.chrome for 19
+11-29 19:06:09.764   619  2196 D ActivityManager: sync unfroze 2501 com.google.android.partnersetup for 19
+11-29 19:06:09.765   619  2196 D ActivityManager: sync unfroze 2490 com.google.android.gms.unstable for 19
+11-29 19:06:09.765   619  2196 D ActivityManager: sync unfroze 3136 com.android.traceur for 19
+11-29 19:06:09.766   619  2196 D ActivityManager: sync unfroze 3655 com.google.android.apps.safetyhub for 19
+11-29 19:06:09.766   619  2196 D ActivityManager: sync unfroze 2675 com.google.android.cellbroadcastreceiver for 19
+11-29 19:06:09.767   619  2196 D ActivityManager: sync unfroze 3662 com.google.android.healthconnect.controller for 19
+11-29 19:06:09.767   619  2196 D ActivityManager: sync unfroze 3686 com.google.android.marvin.talkback for 19
+11-29 19:06:09.768   619  2196 D ActivityManager: sync unfroze 3646 com.google.android.gms.ui for 19
+11-29 19:06:09.768   619  2196 D ActivityManager: sync unfroze 4022 com.android.vending:quick_launch for 19
+11-29 19:06:09.768   619  2196 D ActivityManager: sync unfroze 3185 com.android.carrierdefaultapp for 19
+11-29 19:06:09.769   619  2196 D ActivityManager: sync unfroze 4379 com.google.android.settings.intelligence for 19
+11-29 19:06:09.770   619  2196 D ActivityManager: sync unfroze 2122 com.google.android.tts for 19
+11-29 19:06:09.770   619  2196 D ActivityManager: sync unfroze 3642 com.google.android.apps.messaging for 19
+11-29 19:06:09.771   619  2196 D ActivityManager: sync unfroze 1994 com.google.android.as.oss for 19
+11-29 19:06:09.771   619  2196 D ActivityManager: sync unfroze 2453 com.android.vending:background for 19
+11-29 19:06:09.772   619  2196 D ActivityManager: sync unfroze 2884 com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 for 19
+11-29 19:06:09.773   619  2196 D ActivityManager: sync unfroze 1682 com.google.android.googlequicksearchbox:search for 19
+11-29 19:06:09.774   619  2196 D ActivityManager: sync unfroze 3044 com.google.android.documentsui for 19
+11-29 19:06:09.774   619  2196 D ActivityManager: sync unfroze 1848 android.process.acore for 19
+11-29 19:06:09.810  9038  9050 I istant.llm.test: Explicit concurrent mark compact GC freed 192KB AllocSpace bytes, 1(20KB) LOS objects, 49% free, 2212KB/4425KB, paused 47us,996us total 7.649ms
+11-29 19:06:09.821   619  2196 D ActivityManager: freezer override set to false
+11-29 19:06:09.837  2453  2453 I Finsky:background: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:06:09.841  4022  4022 I Finsky:quick_launch: [2] vto.onTrimMemory(11): Memory trim requested to level 40
+11-29 19:06:09.841  3642  3786 W Bugle   : TextClassifierLibManagerImpl: Reclaiming memory at level: 40
+11-29 19:06:10.049  9038  9053 I System.out: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=9038 timeNs=526535498918 phase=[after-unload] pssKb=80466 nativeAllocatedBytes=8349792 nativeHeapBytes=55562240 nativeFreeBytes=43244304
+11-29 19:06:10.049  9038  9053 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=9038 timeNs=526535498918 phase=[after-unload] pssKb=80466 nativeAllocatedBytes=8349792 nativeHeapBytes=55562240 nativeFreeBytes=43244304
+11-29 19:06:10.050  9038  9053 E TestRunner: failed: modelSmoke(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:06:10.051  9038  9053 E TestRunner: ----- begin exception -----
+11-29 19:06:10.051  9038  9053 E TestRunner: com.zaroslikov.assistant.llm.LlmException: LIMIT: output truncated
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at com.zaroslikov.assistant.llm.JniLlmEngine.native(LlmEngine.kt:81)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at com.zaroslikov.assistant.llm.JniLlmEngine.access$native(LlmEngine.kt:70)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at com.zaroslikov.assistant.llm.JniLlmEngine$generate$1$1.invokeSuspend(LlmEngine.kt:143)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at com.zaroslikov.assistant.llm.JniLlmEngine$generate$1$1.invoke(Unknown Source:8)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at com.zaroslikov.assistant.llm.JniLlmEngine$generate$1$1.invoke(Unknown Source:4)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatched(Undispatched.kt:66)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.CoroutineScopeKt.coroutineScope(CoroutineScope.kt:848)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at com.zaroslikov.assistant.llm.JniLlmEngine$generate$1.invokeSuspend(LlmEngine.kt:109)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at com.zaroslikov.assistant.llm.JniLlmEngine$generate$1.invoke(Unknown Source:8)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at com.zaroslikov.assistant.llm.JniLlmEngine$generate$1.invoke(Unknown Source:4)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.flow.SafeFlow.collectSafely(Builders.kt:57)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.flow.AbstractFlow.collect(Flow.kt:226)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.flow.internal.ChannelFlowOperatorImpl.flowCollect(ChannelFlow.kt:191)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.flow.internal.ChannelFlowOperator.collectTo$suspendImpl(ChannelFlow.kt:153)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.flow.internal.ChannelFlowOperator.collectTo(Unknown Source:0)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.flow.internal.ChannelFlow$collectToFun$1.invokeSuspend(ChannelFlow.kt:56)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:124)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:798)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
+11-29 19:06:10.051  9038  9053 E TestRunner: Caused by: java.lang.IllegalStateException: LIMIT: output truncated
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at com.zaroslikov.assistant.llm.NativeBridge.next(Native Method)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at com.zaroslikov.assistant.llm.JniNativeCalls.next(LlmEngine.kt:63)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at com.zaroslikov.assistant.llm.JniLlmEngine$generate$1$1.invokeSuspend$lambda$3(LlmEngine.kt:143)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at com.zaroslikov.assistant.llm.JniLlmEngine$generate$1$1$$ExternalSyntheticLambda2.invoke(D8$$SyntheticClass:0)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	at com.zaroslikov.assistant.llm.JniLlmEngine.native(LlmEngine.kt:80)
+11-29 19:06:10.051  9038  9053 E TestRunner: 	... 24 more
+11-29 19:06:10.051  9038  9053 E TestRunner: ----- end exception -----
+11-29 19:06:10.055  9038  9053 I TestRunner: finished: modelSmoke(com.zaroslikov.assistant.llm.NativeSmokeTest)
+11-29 19:06:10.074  9038  9053 I TestRunner: run finished: 1 tests, 1 failed, 0 ignored
+11-29 19:06:10.135   619  2196 I ActivityManager: Force stopping com.zaroslikov.assistant.llm.test appid=10209 user=0: finished inst
+11-29 19:06:10.136  9017  9017 I app_process: System.exit called, status: 0
+11-29 19:06:10.136  9017  9017 I AndroidRuntime: VM exiting with result code 0.
+11-29 19:06:10.139   619  2196 E ActivityManager: Unable to freeze binder for 9038: -11
+11-29 19:06:10.140   619   648 D DisplayManagerService: Drop pending events for gone uid 10209
+11-29 19:06:10.140   619  2196 I ActivityManager: Killing 9038:com.zaroslikov.assistant.llm.test/u0a209 (adj 0): stop com.zaroslikov.assistant.llm.test due to finished inst
+11-29 19:06:10.143   619  2196 D OomAdjuster: Not killing cached processes
+11-29 19:06:10.154  2244  2244 I adbd    : Remote process closed the socket (on MSG_PEEK)
+11-29 19:06:10.156   392   392 I Zygote  : Process 9038 exited due to signal 9 (Killed)
+11-29 19:06:10.156   619   664 I libprocessgroup: Removed cgroup /sys/fs/cgroup/uid_10209/pid_9038
+11-29 19:06:10.158   619  2202 V ActivityManager: Got obituary of 9038:com.zaroslikov.assistant.llm.test
+11-29 19:06:10.168  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTube/YouTube.apk' with 1 weak references
+11-29 19:06:10.169  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationCorner/DisplayCutoutEmulationCornerOverlay.apk' with 1 weak references
+11-29 19:06:10.169  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.extservices/priv-app/GoogleExtServices@350820300/GoogleExtServices.apk' with 1 weak references
+11-29 19:06:10.170  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationDouble/DisplayCutoutEmulationDoubleOverlay.apk' with 1 weak references
+11-29 19:06:10.170  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TelephonyProvider/TelephonyProvider.apk' with 1 weak references
+11-29 19:06:10.170  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/TelephonyProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-29 19:06:10.170  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DynamicSystemInstallationService/DynamicSystemInstallationService.apk' with 1 weak references
+11-29 19:06:10.170  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Velvet/Velvet.apk' with 1 weak references
+11-29 19:06:10.171  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CalendarProvider/CalendarProvider.apk' with 1 weak references
+11-29 19:06:10.171  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleOneTimeInitializer/GoogleOneTimeInitializer.apk' with 1 weak references
+11-29 19:06:10.172  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/GoogleExtShared/GoogleExtShared.apk' with 1 weak references
+11-29 19:06:10.172  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ExternalStorageProvider/ExternalStorageProvider.apk' with 1 weak references
+11-29 19:06:10.172  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/HTMLViewer/HTMLViewer.apk' with 1 weak references
+11-29 19:06:10.172  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CompanionDeviceManager/CompanionDeviceManager.apk' with 1 weak references
+11-29 19:06:10.172  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProvider/DownloadProvider.apk' with 1 weak references
+11-29 19:06:10.173  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PrebuiltBugle/PrebuiltBugle.apk' with 1 weak references
+11-29 19:06:10.173  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/SoundPickerPrebuilt/SoundPickerPrebuilt.apk' with 1 weak references
+11-29 19:06:10.173  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.mediaprovider/priv-app/MediaProviderGoogle@350820300/MediaProviderGoogle.apk' with 1 weak references
+11-29 19:06:10.174  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SafetyHubPrebuilt/SafetyHubPrebuilt.apk' with 1 weak references
+11-29 19:06:10.174  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DownloadProviderUi/DownloadProviderUi.apk' with 1 weak references
+11-29 19:06:10.174  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/app/OsuLoginGoogle@350820300/OsuLoginGoogle.apk' with 1 weak references
+11-29 19:06:10.174  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/Phonesky/Phonesky.apk' with 1 weak references
+11-29 19:06:10.174  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PacProcessor/PacProcessor.apk' with 1 weak references
+11-29 19:06:10.174  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/SimAppDialog/SimAppDialog.apk' with 1 weak references
+11-29 19:06:10.174  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SimAppDialog__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-29 19:06:10.174  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.adservices/priv-app/AdServicesApkGoogle@350820260/AdServicesApkGoogle.apk' with 1 weak references
+11-29 19:06:10.175  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationHole/DisplayCutoutEmulationHoleOverlay.apk' with 1 weak references
+11-29 19:06:10.175  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationTall/DisplayCutoutEmulationTallOverlay.apk' with 1 weak references
+11-29 19:06:10.175  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CertInstaller/CertInstaller.apk' with 1 weak references
+11-29 19:06:10.175  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/talkback/talkback.apk' with 1 weak references
+11-29 19:06:10.175  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/EmulatorTalkBackOverlay/EmulatorTalkBackOverlay.apk' with 1 weak references
+11-29 19:06:10.175  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarMode3Button/NavigationBarMode3ButtonOverlay.apk' with 1 weak references
+11-29 19:06:10.175  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Camera2/Camera2.apk' with 1 weak references
+11-29 19:06:10.175  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/EasterEgg/EasterEgg.apk' with 1 weak references
+11-29 19:06:10.175  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MtpService/MtpService.apk' with 1 weak references
+11-29 19:06:10.175  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.nfcservices/priv-app/NfcNciApexGoogle@AE3A.240806.036/NfcNciApexGoogle.apk' with 1 weak references
+11-29 19:06:10.176  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Stk/Stk.apk' with 1 weak references
+11-29 19:06:10.176  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltDeskClockGoogle/PrebuiltDeskClockGoogle.apk' with 1 weak references
+11-29 19:06:10.176  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarMode2Button/NavigationBarMode2ButtonOverlay.apk' with 1 weak references
+11-29 19:06:10.176  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16/DevicePersonalizationPrebuiltPixel2021-aiai_20240329.00_RC16.apk' with 1 weak references
+11-29 19:06:10.176  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGmail/PrebuiltGmail.apk' with 1 weak references
+11-29 19:06:10.176  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GooglePermissionController@350820360/GooglePermissionController.apk' with 1 weak references
+11-29 19:06:10.176  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/GooglePermissionControllerOverlay.apk' with 1 weak references
+11-29 19:06:10.176  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.btservices/app/BluetoothGoogle@342010060/BluetoothGoogle.apk' with 1 weak references
+11-29 19:06:10.177  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SettingsProvider/SettingsProvider.apk' with 1 weak references
+11-29 19:06:10.177  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/LargeScreenSettingsProviderOverlay.apk' with 1 weak references
+11-29 19:06:10.177  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-29 19:06:10.177  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/PrintSpooler/PrintSpooler.apk' with 1 weak references
+11-29 19:06:10.177  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BasicDreams/BasicDreams.apk' with 1 weak references
+11-29 19:06:10.177  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02/DeviceIntelligenceNetworkPrebuilt-astrea_20240329.00_RC02.apk' with 1 weak references
+11-29 19:06:10.177  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/InputDevices/InputDevices.apk' with 1 weak references
+11-29 19:06:10.177  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.devicelock/priv-app/DeviceLockControllerGoogle@AE3A.240806.036/DeviceLockControllerGoogle.apk' with 1 weak references
+11-29 19:06:10.177  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleDialer/GoogleDialer.apk' with 1 weak references
+11-29 19:06:10.177  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BuiltInPrintService/BuiltInPrintService.apk' with 1 weak references
+11-29 19:06:10.177  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/BuiltInPrintService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-29 19:06:10.177  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CaptivePortalLoginGoogle/CaptivePortalLoginGoogle.apk' with 1 weak references
+11-29 19:06:10.177  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/MusicFX/MusicFX.apk' with 1 weak references
+11-29 19:06:10.178  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Drive/Drive.apk' with 1 weak references
+11-29 19:06:10.178  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Maps/Maps.apk' with 1 weak references
+11-29 19:06:10.178  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/ModuleMetadataGoogle/ModuleMetadataGoogle.apk' with 1 weak references
+11-29 19:06:10.178  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationEmu01/DisplayCutoutEmulationEmu01Overlay.apk' with 1 weak references
+11-29 19:06:10.178  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/AvatarPickerGoogle/AvatarPickerGoogle.apk' with 1 weak references
+11-29 19:06:10.178  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/MarkupGoogle_v2/MarkupGoogle_v2.apk' with 1 weak references
+11-29 19:06:10.178  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/NetworkStackGoogle/NetworkStackGoogle.apk' with 1 weak references
+11-29 19:06:10.178  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.rkpd/priv-app/rkpdapp.google@350820300/rkpdapp.google.apk' with 1 weak references
+11-29 19:06:10.178  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleContacts/GoogleContacts.apk' with 1 weak references
+11-29 19:06:10.178  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Telecom/Telecom.apk' with 1 weak references
+11-29 19:06:10.178  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/Telecom__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-29 19:06:10.179  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/KeyChain/KeyChain.apk' with 1 weak references
+11-29 19:06:10.179  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~t5SE3GLrkRX8qpOjeaZHyA==/com.android.chrome-JEX8LksKGYllO6GnKC0AJg==/Chrome.apk' with 1 weak references
+11-29 19:06:10.179  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~Qy67Pe6-wOY56t6U3PtwYw==/com.google.android.trichromelibrary_636771938-dEj4StgaNwwam1UWLIAo1A==/TrichromeLibrary.apk' with 1 weak references
+11-29 19:06:10.179  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/GooglePackageInstaller/GooglePackageInstaller.apk' with 1 weak references
+11-29 19:06:10.179  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PixelThemesStub/PixelThemesStub.apk' with 1 weak references
+11-29 19:06:10.179  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk' with 1 weak references
+11-29 19:06:10.179  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TagGoogle/TagGoogle.apk' with 1 weak references
+11-29 19:06:10.179  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/GoogleTTS/GoogleTTS.apk' with 1 weak references
+11-29 19:06:10.179  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CallLogBackup/CallLogBackup.apk' with 1 weak references
+11-29 19:06:10.179  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/PartnerSetupPrebuilt/PartnerSetupPrebuilt.apk' with 1 weak references
+11-29 19:06:10.179  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CameraExtensionsProxy/CameraExtensionsProxy.apk' with 1 weak references
+11-29 19:06:10.179  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/NexusWallpapersStubPrebuilt2018/NexusWallpapersStubPrebuilt2018.apk' with 1 weak references
+11-29 19:06:10.179  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/NexusLauncherRelease/NexusLauncherRelease.apk' with 1 weak references
+11-29 19:06:10.180  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/CarrierDefaultApp/CarrierDefaultApp.apk' with 1 weak references
+11-29 19:06:10.180  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/CredentialManager/CredentialManager.apk' with 1 weak references
+11-29 19:06:10.180  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/FontNotoSerifSource/FontNotoSerifSourceOverlay.apk' with 1 weak references
+11-29 19:06:10.180  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DeviceAsWebcam/DeviceAsWebcam.apk' with 1 weak references
+11-29 19:06:10.180  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ProxyHandler/ProxyHandler.apk' with 1 weak references
+11-29 19:06:10.180  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.permission/priv-app/GoogleSafetyCenterResources@350820360/GoogleSafetyCenterResources.apk' with 1 weak references
+11-29 19:06:10.180  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/DisplayCutoutEmulationWaterfall/DisplayCutoutEmulationWaterfallOverlay.apk' with 1 weak references
+11-29 19:06:10.180  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/IntentResolver/IntentResolver.apk' with 1 weak references
+11-29 19:06:10.180  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/TransparentNavigationBar/TransparentNavigationBarOverlay.apk' with 1 weak references
+11-29 19:06:10.180  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/E2eeContactKeysProvider/E2eeContactKeysProvider.apk' with 1 weak references
+11-29 19:06:10.180  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.tethering/priv-app/ServiceConnectivityResourcesGoogle@350820300/ServiceConnectivityResourcesGoogle.apk' with 1 weak references
+11-29 19:06:10.180  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/goldfish_overlay_connectivity_google.apk' with 1 weak references
+11-29 19:06:10.180  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk' with 1 weak references
+11-29 19:06:10.181  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/GooglePrintRecommendationService/GooglePrintRecommendationService.apk' with 1 weak references
+11-29 19:06:10.181  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/Photos/Photos.apk' with 1 weak references
+11-29 19:06:10.181  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/CalendarGooglePrebuilt/CalendarGooglePrebuilt.apk' with 1 weak references
+11-29 19:06:10.181  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ManagedProvisioning/ManagedProvisioning.apk' with 1 weak references
+11-29 19:06:10.181  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/SoundPicker/SoundPicker.apk' with 1 weak references
+11-29 19:06:10.181  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DocumentsUIGoogle/DocumentsUIGoogle.apk' with 1 weak references
+11-29 19:06:10.181  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGoogleTelemetryTvp/PrebuiltGoogleTelemetryTvp.apk' with 1 weak references
+11-29 19:06:10.181  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/MultiDisplayProvider/MultiDisplayProvider.apk' with 1 weak references
+11-29 19:06:10.181  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/DeviceDiagnostics/DeviceDiagnostics.apk' with 1 weak references
+11-29 19:06:10.181  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/DeviceDiagnostics__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-29 19:06:10.181  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NotesRoleEnabled/NotesRoleEnabledOverlay.apk' with 1 weak references
+11-29 19:06:10.181  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/LiveWallpapersPicker/LiveWallpapersPicker.apk' with 1 weak references
+11-29 19:06:10.182  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/PrebuiltGoogleAdservicesTvp/PrebuiltGoogleAdservicesTvp.apk' with 1 weak references
+11-29 19:06:10.182  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.healthfitness/priv-app/HealthConnectControllerGoogle@350820300/HealthConnectControllerGoogle.apk' with 1 weak references
+11-29 19:06:10.182  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/KidsSupervisionStub/KidsSupervisionStub.apk' with 1 weak references
+11-29 19:06:10.182  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/StorageManager/StorageManager.apk' with 1 weak references
+11-29 19:06:10.182  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/StorageManager__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-29 19:06:10.182  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BookmarkProvider/BookmarkProvider.apk' with 1 weak references
+11-29 19:06:10.182  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SettingsGoogle/SettingsGoogle.apk' with 1 weak references
+11-29 19:06:10.182  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SettingsGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-29 19:06:10.182  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/SettingsIntelligenceGooglePrebuilt/SettingsIntelligenceGooglePrebuilt.apk' with 1 weak references
+11-29 19:06:10.182  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.uwb/priv-app/ServiceUwbResourcesGoogle@350820300/ServiceUwbResourcesGoogle.apk' with 1 weak references
+11-29 19:06:10.182  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.wifi/priv-app/ServiceWifiResourcesGoogle@350820300/ServiceWifiResourcesGoogle.apk' with 1 weak references
+11-29 19:06:10.182  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/ThemePicker/ThemePicker.apk' with 1 weak references
+11-29 19:06:10.182  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/WallpaperPickerGoogleRelease/WallpaperPickerGoogleRelease.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/OdadPrebuilt/OdadPrebuilt.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/TeleService/TeleService.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/TeleService__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/Shell/Shell.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/BlockedNumberProvider/BlockedNumberProvider.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/UserDictionaryProvider/UserDictionaryProvider.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/app/EmergencyInfoGoogleNoUi/EmergencyInfoGoogleNoUi.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/FusedLocation/FusedLocation.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system_ext/priv-app/SystemUIGoogle/SystemUIGoogle.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/vendor/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_vendor.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/SystemUIGoogle__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/YouTubeMusicPrebuilt/YouTubeMusicPrebuilt.apk' with 1 weak references
+11-29 19:06:10.183  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/BluetoothMidiService/BluetoothMidiService.apk' with 1 weak references
+11-29 19:06:10.184  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/app/Traceur/Traceur.apk' with 1 weak references
+11-29 19:06:10.184  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /apex/com.android.cellbroadcast/priv-app/GoogleCellBroadcastApp@350820300/GoogleCellBroadcastApp.apk' with 1 weak references
+11-29 19:06:10.184  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /system/priv-app/ContactsProvider/ContactsProvider.apk' with 1 weak references
+11-29 19:06:10.184  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '/product/overlay/ContactsProvider__sdk_gphone64_x86_64__auto_generated_rro_product.apk' with 1 weak references
+11-29 19:06:10.184  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/app/LatinIMEGooglePrebuilt/LatinIMEGooglePrebuilt.apk' with 1 weak references
+11-29 19:06:10.184  1559  1565 W .apps.wellbeing: ApkAssets: Deleting an ApkAssets object '<empty> and /product/priv-app/GoogleRestorePrebuilt-v526684/GoogleRestorePrebuilt-v526684.apk' with 1 weak references
+11-29 19:06:11.816   619   774 D ActivityManager: freezing 1771 com.google.android.gms
+11-29 19:06:12.962   619   774 D ActivityManager: freezing 1708 com.android.keychain
+11-29 19:06:12.963   619   774 D ActivityManager: freezing 1304 com.android.settings
+11-29 19:06:12.964   619   774 D ActivityManager: freezing 3320 com.android.dynsystem:dynsystem
+11-29 19:06:12.965   619   774 D ActivityManager: freezing 3292 com.android.dynsystem
+11-29 19:06:14.792   619   774 D ActivityManager: freezing 1115 com.google.android.permissioncontroller
+11-29 19:06:14.793   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-29 19:06:14.793   619  1013 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-29 19:06:14.794   619  1013 D InetDiagMessage: Destroyed live tcp sockets for uids={10190} in 1ms

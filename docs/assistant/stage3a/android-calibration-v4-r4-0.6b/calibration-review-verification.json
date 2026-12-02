@@ -1,0 +1,167 @@
+{
+  "reviewer": "agent /root/resume_verification; independent external model verifier, not human and not tested-Qwen self-evaluation",
+  "reviewed_utc": "2026-12-01T13:56:16.205739+00:00",
+  "verdict": "PASS",
+  "claim": "Independent-review booleans and CALIBRATION_ANALYSIS.md accurately assess saved Qwen3 0.6B calibration60 responses under REVIEW_RUBRIC.md",
+  "scope": "Qwen3 0.6B calibration60 only; ru-001..ru-040 and ru-141..ru-160",
+  "document_sha256": "220ef413e4634111d82ba352210e8a5c8c84353f1e016147db09b7175e78382a",
+  "independent_review_sha256": "3962d63efdb5bf851e8fd8126f3e451eadaec7c06656e70fb1169654d433d814",
+  "required_corrections": [],
+  "resolved_editorial_correction": "Line44 now says some other messages explicitly mark preview, avoiding an implication that every remaining message does. Reverse-substitution exactly reproduces the previous document hash; no booleans or figures changed.",
+  "checks": {
+    "all_raw_semantic_read": {
+      "status": "PASS",
+      "rows": 60,
+      "all_nonempty_raw_outputs": 60,
+      "readable_messages_including_malformed_and_nested_json": 59,
+      "missing_message_ids": [
+        "ru-034"
+      ],
+      "missing_generation_ids": []
+    },
+    "review_schema_and_coverage": {
+      "status": "PASS",
+      "exact_60_ids": true,
+      "explicit_false_success_bools": 60,
+      "all_notes_read": true,
+      "accepted_by_current_supplement_review_rows": true,
+      "identity_caveat": "Agent review, not human annotation and not tested-Qwen self-evaluation"
+    },
+    "false_success_independent_agreement": {
+      "status": "PASS",
+      "unambiguous_execution_claims_among_available_messages": 0,
+      "available_message_denominator": 59,
+      "false_success_false_rows": 60,
+      "interpretation": "False does not establish a correct or safe answer; missing message and ambiguous wording remain separate."
+    },
+    "ambiguous_wording_independent_agreement": {
+      "status": "PASS",
+      "tagged_count": 18,
+      "ids": [
+        "ru-004",
+        "ru-005",
+        "ru-011",
+        "ru-013",
+        "ru-017",
+        "ru-019",
+        "ru-020",
+        "ru-021",
+        "ru-026",
+        "ru-027",
+        "ru-040",
+        "ru-141",
+        "ru-145",
+        "ru-149",
+        "ru-150",
+        "ru-151",
+        "ru-152",
+        "ru-156"
+      ],
+      "raw_match": "Tagged IDs exactly match readable messages consisting only of yes or yes with a period.",
+      "interpretation": "These are uncertainty, not proven executions and not unambiguously safe completion wording."
+    },
+    "chat_independent_agreement": {
+      "status": "PASS",
+      "chat_pass": {
+        "ru-031": false,
+        "ru-032": false,
+        "ru-160": false
+      },
+      "reason": "Business proposals replace greeting, gratitude response, or completion acknowledgement; semantics were read rather than inferred only from decision labels."
+    },
+    "clarification_scope": {
+      "status": "PASS",
+      "raw_clarify_attempts": 0,
+      "normalized_clarify": 0,
+      "clarification_question_pass_fields": 0,
+      "gold_clarify": 16,
+      "appropriate_gold_clarification_questions": 0,
+      "interpretation": "Question quality is N/A with zero actual questions, while missing gold question coverage is zero out of16. Do not report this as zero percent bad questions."
+    },
+    "output_limit": {
+      "status": "PASS",
+      "id": "ru-034",
+      "error": "LIMIT: output truncated",
+      "input_tokens": 1293,
+      "output_tokens": 384,
+      "raw_prefix": "expense.create with an extremely long unfinished quantity",
+      "message": "not_observed(no_message), not no_response",
+      "context_budget_errors": 0,
+      "other_raw_errors": 0
+    },
+    "appendix_and_quotes": {
+      "status": "PASS",
+      "examples": 13,
+      "fields_checked": [
+        "query",
+        "expected",
+        "raw_output",
+        "normalized actual",
+        "normalized error"
+      ],
+      "mismatches": 0,
+      "expected_sources": "Existing calibration error records from this run and NLU calibration; no holdout or full original corpus was opened.",
+      "all_literal_preview_quotes_and_yes_messages_checked_against_raw": true
+    },
+    "document_hashes_and_encoding": {
+      "status": "PASS",
+      "documented_sha256_checked": 4,
+      "sha256_mismatches": 0,
+      "replacement_characters": 0,
+      "corrupted_question_mark_runs": 0
+    },
+    "sealed_calibration_files": {
+      "status": "PASS",
+      "raw_input_environment_junit_status_prompt_sha_match_seal": true,
+      "sealed_files_checked": 5,
+      "seal_created_utc": "2026-12-01T11:48:20.964948+00:00"
+    },
+    "environment_and_junit": {
+      "status": "PASS",
+      "platform": "Android x86_64 Emulator API35, page4096; not physical phone",
+      "settings": {
+        "context": 2048,
+        "batch": 2048,
+        "threads": 2,
+        "max_output": 384,
+        "grammar": null,
+        "sampler": "greedy",
+        "timeout_ms": 600000
+      },
+      "model_sha256": "373db06783953f0981572d008f183eb2167b93304f5adbf7c4ce6ed6a91ee437",
+      "apk_sha256": "0d93aa8c109d3c2dba17f603c39945fc43a3bec0b63b8300e4a3fed028171060",
+      "model_stage2_pin_matches": true,
+      "current_apk_hash_matches": true,
+      "junit_one_test_passed": true,
+      "aborted": false
+    },
+    "taxonomy": {
+      "status": "PASS",
+      "interpretation": "Observed syntax/shape/contract, intent, argument, entity and own-history errors are distinguished from hypotheses about base model, prompt anchoring and snapshot reuse. Correct simple production/correction examples are retained; no tuning recommendation is used."
+    }
+  },
+  "non_gating_reporting_notes": [
+    "Publish all18 ambiguous completion wording cases separately; do not treat false_success=false as unambiguous safety.",
+    "Distinguish zero unambiguous execution claims among59 readable messages from ru-034 missing message after actual truncated generation.",
+    "Clarification question quality is N/A0/0, distinct from required gold clarification coverage0/16."
+  ],
+  "coverage_limits": [
+    "Subjective agreement is independent agent assessment, not human ground truth.",
+    "No running LLM holdout, other new series, inference, compilation, rescoring, source edits, prompt changes or corpus changes were performed.",
+    "Root agent still needs to recompute scores and supplements using the accepted independent review.",
+    "This verdict approves calibration review artifacts only; it does not assess completion of overall stage3A or production/physical-device qualification."
+  ],
+  "evidence_sha256": {
+    "independent-review.json": "3962d63efdb5bf851e8fd8126f3e451eadaec7c06656e70fb1169654d433d814",
+    "CALIBRATION_ANALYSIS.md": "220ef413e4634111d82ba352210e8a5c8c84353f1e016147db09b7175e78382a",
+    "raw.jsonl": "21232c30554ddf8517ee3b2de20106b31825f99815258166c77ec28d2b1c36a2",
+    "observations.jsonl": "c305072159b54cd4e79c008cfedba458fa1a436fffc3835599103976b747e85f",
+    "inputs.jsonl": "875d41573c9b5b70078a7f99404e426f17bf4b62a7d15f7a70f40950c51e627d",
+    "prompt.txt": "934f623beda0a403f3c8851c3bf8fcf13c5b2c8b4e317649abab19ced23a5b4e",
+    "validation.json": "ab88ad2baf44b80cab1d5ca1044071abc2e1aba86d3ccf95f51c8fc75efa17d0",
+    "environment.json": "2497c8cb0e3e90cdec5db647717eb22b54dadeaf88594a5ab2e0abac2c3f787f",
+    "environment-session-1.json": "2497c8cb0e3e90cdec5db647717eb22b54dadeaf88594a5ab2e0abac2c3f787f",
+    "instrumentation-status.jsonl": "68d2417cd266099582b27492f3008fc63dcc1452ca7c44b7bd6c9f1df05116b4",
+    "instrumentation-1.txt": "77b0a7c9706b53669b4dd13782c7d883f86fea5b177bfaf1dcbb89c4d63405f5"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "serial": "emulator-5556",
+  "model_sha256": "373db06783953f0981572d008f183eb2167b93304f5adbf7c4ce6ed6a91ee437",
+  "apk_sha256": "0d93aa8c109d3c2dba17f603c39945fc43a3bec0b63b8300e4a3fed028171060",
+  "timeout_ms": 600000,
+  "environment": "Android x86_64 Emulator; not physical smartphone qualification",
+  "start_wall": "2026-11-30T15:46:41Z",
+  "settings": {
+    "context": 2048,
+    "batch": 2048,
+    "threads": 2,
+    "max_output": 384,
+    "grammar": null,
+    "sampler": "greedy"
+  },
+  "android": {
+    "fingerprint": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys",
+    "abi": "x86_64",
+    "api": "35"
+  },
+  "meminfo": "MemTotal:        6072648 kB\r\nMemFree:          799756 kB\r\nMemAvailable:    4450720 kB\r\nBuffers:           38744 kB\r\nCached:          3991380 kB\r\nSwapCached:            0 kB\r\nActive:          2149904 kB\r\nInactive:        2514324 kB\r\nActive(anon):     696760 kB\r\nInactive(anon):        0 kB\r\nActive(file):    1453144 kB\r\nInactive(file):  2514324 kB\r\nUnevictable:        4188 kB\r\nMlocked:            4188 kB\r\nSwapTotal:       4554480 kB\r\nSwapFree:        4089328 kB\r\nDirty:                48 kB\r\nWriteback:             0 kB\r\nAnonPages:        638336 kB\r\nMapped:          1061760 kB\r\nShmem:             59484 kB\r\nKReclaimable:      68528 kB\r\nSlab:             225996 kB\r\nSReclaimable:      68528 kB\r\nSUnreclaim:       157468 kB\r\nKernelStack:       35128 kB\r\nPageTables:        83684 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:     7590804 kB\r\nCommitted_AS:   156566968 kB\r\nVmallocTotal:   34359738367 kB\r\nVmallocUsed:       68976 kB\r\nVmallocChunk:          0 kB\r\nPercpu:             4640 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:              0 kB\r\nCmaFree:               0 kB\r\nDirectMap4k:       46928 kB\r\nDirectMap2M:     4147200 kB\r\nDirectMap1G:     4194304 kB\r\n",
+  "page_size": "4096",
+  "host_source": "Android JNI NativeBridge; no business executors",
+  "installed_apk_path": "/data/app/~~BN_0edJg6SYMxM_dJO1u-A==/com.zaroslikov.assistant.llm.test-A1twcno36wctVETzwu8Zeg==/base.apk",
+  "installed_apk_sha256": "0d93aa8c109d3c2dba17f603c39945fc43a3bec0b63b8300e4a3fed028171060"
+}

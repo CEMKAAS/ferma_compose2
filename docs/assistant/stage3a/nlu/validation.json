@@ -1,0 +1,18 @@
+{
+  "calibration": {
+    "rows": 60,
+    "parse_repeats": 1800,
+    "error_count": 0,
+    "legacy_write_requests": 0,
+    "write_executed": 0,
+    "validation": "PASS"
+  },
+  "all": {
+    "rows": 180,
+    "parse_repeats": 5400,
+    "error_count": 0,
+    "legacy_write_requests": 0,
+    "write_executed": 0,
+    "validation": "PASS"
+  }
+}

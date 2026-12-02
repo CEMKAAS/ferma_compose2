@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:34.144Z" hostname="IMPERATOR" time="0.019">
+  <properties/>
+  <testcase name="expectedDateIsGestationDay" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.014"/>
+  <testcase name="stageStatusBoundaries" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.0"/>
+  <testcase name="upcomingRemindersStageStartingTodayInBothModes" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.001"/>
+  <testcase name="upcomingRemindersFutureMatingSameInBothModes" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.0"/>
+  <testcase name="rabbitOverdue" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.0"/>
+  <testcase name="matingInFutureGivesDayOne" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.0"/>
+  <testcase name="upcomingRemindersRetroactive" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.0"/>
+  <testcase name="rabbitDates" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.001"/>
+  <testcase name="rabbitDay11" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.0"/>
+  <testcase name="fractionClamped" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.0"/>
+  <testcase name="dateOfDay" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.0"/>
+  <testcase name="cow" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.001"/>
+  <testcase name="datesRoundTrip" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.0"/>
+  <testcase name="remindersOnlyNotifyStagesWithDates" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.001"/>
+  <testcase name="upcomingRemindersWithoutStartedSkipsRunningStage" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.0"/>
+  <testcase name="rabbitBirthWindow" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

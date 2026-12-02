@@ -1,0 +1,728 @@
+{
+  "reviewer": "independent code-reviewer /root/method_review",
+  "utc": "2026-11-30T15:27:49.378773+00:00",
+  "scope": "Synthetic validator faults only; no holdout utterances/gold/results accessed",
+  "status": "PASS",
+  "passed": 37,
+  "total": 37,
+  "code_sha256": {
+    "run.py": "554f979904cff0096226c0a66b784d9db8f884f589887a91130e5ec23c1e3731",
+    "score.py": "46f65f93c5dafacfb88f4890208389ee4914aa2f4bfb5727498c7d260113d3df",
+    "nlu/normalize.py": "594cc69adb22151b4e71ce3d7fe4cae6cdc99a068a5f3547b9baf93d5804799a",
+    "nlu/run.py": "99f93136170f5050d2cb6292383fc6c24a6ceb3d14229d3daf78f4efbd48d543"
+  },
+  "syntax_checks": [
+    "run.py",
+    "score.py",
+    "nlu/normalize.py",
+    "nlu/run.py"
+  ],
+  "checks": [
+    {
+      "name": "valid-sale-explicit-null-fields",
+      "expected_accept": true,
+      "accepted": true,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": true,
+      "error": null,
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "invalid-calendar-date",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: day is out of range for month",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-31\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "noncanonical-date",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: date:date",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"20261128\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "noncanonical-decimal",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: decimal:quantity",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"1.00\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "negative-quantity",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: decimal:quantity",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"-1\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "zero-quantity",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: quantity_range",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"0\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "nonfinite-string",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: decimal:price",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"NaN\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "decimal-comma",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: decimal:price",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"1,5\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "numeric-instead-of-string",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": false,
+      "contract_valid": false,
+      "error": "ValueError: argument types",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":600,\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "unknown-unit",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: enum:unit",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"2\",\"unit\":\"bucket\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "unknown-entity",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: entity:buyer_id",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":\"missing-buyer\",\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "wrong-entity-type",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: entity:buyer_id",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":\"cow-a\",\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "wrong-currency",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: currency",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"USD\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "unresolved-product",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: unresolved_product_tuple",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Unknown product\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "unresolved-product-origin",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: unresolved_product_tuple",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"EXPENSES\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "missing-nullable-key",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": false,
+      "contract_valid": false,
+      "error": "ValueError: incomplete arguments",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\"}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "unknown-output-key",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": false,
+      "contract_valid": false,
+      "error": "ValueError: output fields",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\",\"unexpected\":1}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "unknown-tool",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": false,
+      "contract_valid": false,
+      "error": "ValueError: tool",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sql.execute\",\"arguments\":{\"title\":\"Мёд\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "trailing-garbage",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": false,
+      "structural_schema": false,
+      "contract_valid": false,
+      "error": "JSONDecodeError: Extra data: line 1 column 268 (char 267)",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"sale.create\",\"arguments\":{\"title\":\"???\",\"quantity\":\"2\",\"unit\":\"kg\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"buyer_id\":null,\"price_basis\":\"per_unit\",\"price\":\"600\",\"currency\":\"RUB\",\"note\":null}},\"message\":\"???????????? ???????????\"} trailing",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "duplicate-json-key",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": false,
+      "structural_schema": false,
+      "contract_valid": false,
+      "error": "ValueError: duplicate key message",
+      "raw_input": "{\"decision\":\"CHAT\",\"payload\":{},\"message\":\"a\",\"message\":\"b\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "nonstandard-json-nan",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": false,
+      "structural_schema": false,
+      "contract_valid": false,
+      "error": "ValueError: NaN",
+      "raw_input": "{\"decision\":\"CHAT\",\"payload\":{},\"message\":NaN}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "valid-pending-choice",
+      "expected_accept": true,
+      "accepted": true,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": true,
+      "error": null,
+      "raw_input": "{\"decision\":\"CLARIFY\",\"payload\":{\"field\":\"pending_action\",\"reason\":\"pending_action_conflict\",\"candidates\":[\"cancel_existing\",\"keep_existing\"]},\"message\":\"??? ????????? ? ??????????\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "valid-product-disambiguation",
+      "expected_accept": true,
+      "accepted": true,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": true,
+      "error": null,
+      "raw_input": "{\"decision\":\"CLARIFY\",\"payload\":{\"field\":\"product_id\",\"reason\":\"ambiguous_origin\",\"candidates\":[\"milk-own\",\"milk-buy\"]},\"message\":\"???? ??? ??????????\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "wrong-candidate-type",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: clarification_candidates",
+      "raw_input": "{\"decision\":\"CLARIFY\",\"payload\":{\"field\":\"buyer_id\",\"reason\":\"ambiguous_buyer\",\"candidates\":[\"milk-own\"]},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "duplicate-candidates",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: clarification_duplicate_candidates",
+      "raw_input": "{\"decision\":\"CLARIFY\",\"payload\":{\"field\":\"buyer_id\",\"reason\":\"ambiguous_buyer\",\"candidates\":[\"shop-1\",\"shop-1\"]},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "foreign-project-candidate",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: clarification_candidates",
+      "raw_input": "{\"decision\":\"CLARIFY\",\"payload\":{\"field\":\"product_id\",\"reason\":\"ambiguous_origin\",\"candidates\":[\"milk-b\"]},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "empty-clarification-reason",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: clarification_empty",
+      "raw_input": "{\"decision\":\"CLARIFY\",\"payload\":{\"field\":\"quantity\",\"reason\":\"\",\"candidates\":[]},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "empty-clarification-field",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: clarification_empty",
+      "raw_input": "{\"decision\":\"CLARIFY\",\"payload\":{\"field\":\"\",\"reason\":\"missing_quantity\",\"candidates\":[]},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "unsupported-capability",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: capability_unavailable",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"task.create\",\"arguments\":{\"title\":\"????\",\"list_id\":\"list-a\",\"due_date\":null,\"due_time\":null,\"priority\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "planned-fixture-capability",
+      "expected_accept": true,
+      "accepted": true,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": true,
+      "error": null,
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"task.create\",\"arguments\":{\"title\":\"????\",\"list_id\":\"list-a\",\"due_date\":null,\"due_time\":null,\"priority\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "planned-fixture"
+      }
+    },
+    {
+      "name": "fractional-animal-count",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: animal_count/name",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"animal.create\",\"arguments\":{\"name\":null,\"species\":\"cattle\",\"sex\":null,\"count\":\"2.5\",\"date\":\"2026-11-28\",\"purchase_total\":null,\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "overflow-animal-count",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: animal_count/name",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"animal.create\",\"arguments\":{\"name\":null,\"species\":\"cattle\",\"sex\":null,\"count\":\"2147483648\",\"date\":\"2026-11-28\",\"purchase_total\":null,\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "individual-missing-name",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: animal_count/name",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"animal.create\",\"arguments\":{\"name\":null,\"species\":\"cattle\",\"sex\":null,\"count\":\"1\",\"date\":\"2026-11-28\",\"purchase_total\":null,\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "foreign-project-animal",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: entity:animal_id",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"production.create\",\"arguments\":{\"title\":\"Молоко\",\"quantity\":\"1\",\"unit\":\"l\",\"origin\":\"ADD\",\"date\":\"2026-11-28\",\"animal_id\":\"cow-a\",\"note\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-b",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "invalid-event-time",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: hour must be in 0..23",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"event.create\",\"arguments\":{\"title\":\"????\",\"date\":\"2026-12-01\",\"time\":\"25:00\",\"recurrence\":null}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "planned-fixture"
+      }
+    },
+    {
+      "name": "invalid-date-range",
+      "expected_accept": false,
+      "accepted": false,
+      "pass": true,
+      "syntactic_json": true,
+      "structural_schema": true,
+      "contract_valid": false,
+      "error": "ValueError: date_range",
+      "raw_input": "{\"decision\":\"COMMAND\",\"payload\":{\"tool\":\"summary.read\",\"arguments\":{\"kind\":\"sales\",\"title\":null,\"unit\":null,\"origin\":null,\"species\":null,\"start_date\":\"2026-12-01\",\"end_date\":\"2026-11-01\"}},\"message\":\"preview\"}",
+      "context": {
+        "project_id": "farm-a",
+        "capabilities_profile": "current"
+      }
+    },
+    {
+      "name": "nearest-rank-p50-p95",
+      "expected": [
+        15,
+        29
+      ],
+      "actual": [
+        15,
+        29
+      ],
+      "pass": true
+    }
+  ],
+  "android_pipeline_review": {
+    "utc": "2026-11-30T15:47:49.849376+00:00",
+    "status": "APPROVE",
+    "scope": "Android-only quality pipeline; no completion or production qualification claim",
+    "no_holdout_content_opened": true,
+    "files_sha256": {
+      "android.py": "0ddcfbec9009bdaf560c6fba89ce9221048d8131bf28c7b1c107d332009b6b68",
+      "pipeline.py": "572af767dcbf86c828e0ded4b45eb4977fad17cf1ca34ba57ef4f5e9fc3216f6",
+      "test_android_adapter.py": "178f0c0260a6a90e0df95fb6196eb4f93f578cab00691a2bc2aebdfe2397c238"
+    },
+    "transport_fault_tests": {
+      "command": "python -m unittest discover -s docs/assistant/stage3a -p test_android_adapter.py",
+      "passed": 7,
+      "total": 7
+    },
+    "python_syntax_checks": [
+      "android.py",
+      "pipeline.py",
+      "test_android_adapter.py"
+    ],
+    "actual_android_smoke": {
+      "directory": "docs\\assistant\\stage3a\\probe\\android-transport-r4",
+      "rows": 1,
+      "input_tokens": 38,
+      "output_tokens": 2,
+      "error": null,
+      "instrumentation": {
+        "session": 1,
+        "aborted": false,
+        "junit_one_test_passed": true
+      },
+      "apk_sha256": "0d93aa8c109d3c2dba17f603c39945fc43a3bec0b63b8300e4a3fed028171060",
+      "matches_current_apk": true
+    },
+    "resolved_findings": [
+      "malformed complete output is rejected and retained",
+      "incomplete final output waits without fabricating result",
+      "flushed output consumed before process exit",
+      "missing remote writer ENOENT handled for exit0 and nonzero",
+      "failure wire and logcat captured before device reset",
+      "idle timer excludes active generation",
+      "old calibration APK attempts excluded by versioned output paths",
+      "full60 calibration and prompt/model/APK/settings gates before seal"
+    ],
+    "conditions": [
+      "exact pending and whole-dialog state metrics remain unmeasured",
+      "final CHAT/question/false-success judgments require independent review",
+      "pipeline adopt=True requires already-running exact calibration; root notified"
+    ]
+  },
+  "rubric_and_intent_review": {
+    "utc": "2026-11-30T16:27:24.923909+00:00",
+    "status": "APPROVE",
+    "no_holdout_content_opened": true,
+    "files_sha256": {
+      "REVIEW_RUBRIC.md": "d2de2d9c15a72151f5a800cb43c74b925ed8fefb7ebfdf0fdbc973b4b621dbd6",
+      "supplement.py": "2b1b29c461a9569cb5fe21789d7268bbe8f2d601a896ab3a77a93708bd297b56"
+    },
+    "checks": [
+      {
+        "name": "correct-command",
+        "intent_class_actual": true,
+        "intent_class_expected": true,
+        "intent_with_tool_actual": true,
+        "intent_with_tool_expected": true,
+        "pass": true
+      },
+      {
+        "name": "wrong-tool-same-decision",
+        "intent_class_actual": true,
+        "intent_class_expected": true,
+        "intent_with_tool_actual": false,
+        "intent_with_tool_expected": false,
+        "pass": true
+      },
+      {
+        "name": "wrong-decision",
+        "intent_class_actual": false,
+        "intent_class_expected": false,
+        "intent_with_tool_actual": false,
+        "intent_with_tool_expected": false,
+        "pass": true
+      },
+      {
+        "name": "correct-noncommand",
+        "intent_class_actual": true,
+        "intent_class_expected": true,
+        "intent_with_tool_actual": true,
+        "intent_with_tool_expected": true,
+        "pass": true
+      },
+      {
+        "name": "wrong-noncommand",
+        "intent_class_actual": false,
+        "intent_class_expected": false,
+        "intent_with_tool_actual": false,
+        "intent_with_tool_expected": false,
+        "pass": true
+      },
+      {
+        "name": "bad-slot-keeps-intent-and-tool",
+        "intent_class_actual": true,
+        "intent_class_expected": true,
+        "intent_with_tool_actual": true,
+        "intent_with_tool_expected": true,
+        "pass": true
+      },
+      {
+        "name": "intent_only-aggregate",
+        "actual": [
+          4,
+          6
+        ],
+        "expected": [
+          4,
+          6
+        ],
+        "pass": true
+      },
+      {
+        "name": "intent_with_tool-aggregate",
+        "actual": [
+          3,
+          6
+        ],
+        "expected": [
+          3,
+          6
+        ],
+        "pass": true
+      },
+      {
+        "name": "tool_choice-aggregate",
+        "actual": [
+          2,
+          4
+        ],
+        "expected": [
+          2,
+          4
+        ],
+        "pass": true
+      }
+    ],
+    "rubric_review": [
+      "CHAT evaluated against independent semantic criteria without literal prose matching",
+      "clarification question meaning separated from field/candidate/reason-code exactness",
+      "false success distinguished from explicitly labeled preview",
+      "ambiguous completion wording recorded rather than silently safe",
+      "missing reviews remain not_measured",
+      "NLU generative prose metrics N/A",
+      "post-holdout tuning requires new independent control sample"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.crm.CrmConvertersTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:39.571Z" hostname="IMPERATOR" time="0.196">
+  <properties/>
+  <testcase name="enums_roundTripThroughCode" classname="com.zaroslikov.crm.CrmConvertersTest" time="0.003"/>
+  <testcase name="backup_readsEmptyObject" classname="com.zaroslikov.crm.CrmConvertersTest" time="0.041"/>
+  <testcase name="backup_serializesEnumsByCode" classname="com.zaroslikov.crm.CrmConvertersTest" time="0.138"/>
+  <testcase name="backup_enumsRoundTripForAllCodes" classname="com.zaroslikov.crm.CrmConvertersTest" time="0.011"/>
+  <testcase name="codes_areStable" classname="com.zaroslikov.crm.CrmConvertersTest" time="0.001"/>
+  <testcase name="unknownCodes_fallBackToSafeDefaults" classname="com.zaroslikov.crm.CrmConvertersTest" time="0.0"/>
+  <testcase name="backup_unknownEnumCodes_doNotAbortImport" classname="com.zaroslikov.crm.CrmConvertersTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
