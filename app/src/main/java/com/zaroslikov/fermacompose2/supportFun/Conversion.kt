@@ -1,5 +1,10 @@
 package com.zaroslikov.fermacompose2.supportFun
 
+import com.zaroslikov.domain.inProjectUnits as sharedInProjectUnits
+import com.zaroslikov.domain.projectUnit as sharedProjectUnit
+import com.zaroslikov.domain.convertSize as sharedConvertSize
+import com.zaroslikov.domain.convertWeight as sharedConvertWeight
+import com.zaroslikov.domain.convertVolume as sharedConvertVolume
 import com.zaroslikov.domain.models.dto.shared.DomainCountSuffix
 import com.zaroslikov.domain.models.dto.shared.DomainTitleCountSuffix
 import com.zaroslikov.domain.models.enums.Suffix
@@ -60,39 +65,11 @@ fun Double.conversation22(suffix: Suffix, baseSuffix: Suffix, settings: DomainSe
     }
 }
 
-fun Double.conversation3(suffix: Suffix, settings: DomainSettings): Double {
-    return when (suffix) {
-        Suffix.GRAM, Suffix.KILOGRAM, Suffix.TONS ->
-            this.convertWeight(suffix, settings.weightSuffix)
+fun Double.conversation3(suffix: Suffix, settings: DomainSettings): Double =
+    sharedInProjectUnits(suffix, settings)
 
-        Suffix.MILLILITRES, Suffix.LITERS, Suffix.CUBIC_METERS ->
-            this.convertVolume(suffix, settings.volumeSuffix)
-
-        Suffix.MILLIMETERS, Suffix.CENTIMETERS, Suffix.METERS ->
-            this.convertSize(suffix, settings.linearSuffix)
-
-        Suffix.PIECES, Suffix.UNITS, Suffix.HEADS -> this
-
-        else -> 0.0
-    }
-}
-
-fun Suffix.conversation4(settings: DomainSettings): Suffix {
-    return when (this) {
-        Suffix.GRAM, Suffix.KILOGRAM, Suffix.TONS ->
-            settings.weightSuffix
-
-        Suffix.MILLILITRES, Suffix.LITERS, Suffix.CUBIC_METERS ->
-            settings.volumeSuffix
-
-        Suffix.MILLIMETERS, Suffix.CENTIMETERS, Suffix.METERS ->
-            settings.linearSuffix
-
-        Suffix.PIECES, Suffix.UNITS, Suffix.HEADS -> this
-
-        else -> this
-    }
-}
+fun Suffix.conversation4(settings: DomainSettings): Suffix =
+    sharedProjectUnit(settings)
 
 fun resolveSuffix(
     items: List<DomainTitleCountSuffix>,
@@ -105,64 +82,11 @@ fun resolveSuffix(
         else -> items.first().suffix
     }
 
-fun Double.convertSize(from: Suffix, to: Suffix): Double {
-    val result = when (from) {
-        Suffix.MILLIMETERS -> when (to) {
-            Suffix.MILLIMETERS -> this
-            Suffix.CENTIMETERS -> (this / 10)
-            Suffix.METERS -> (this / 1000)
-            else -> 0.0
-        }
+fun Double.convertSize(from: Suffix, to: Suffix): Double =
+    sharedConvertSize(from, to)
 
-        Suffix.CENTIMETERS -> when (to) {
-            Suffix.MILLIMETERS ->
-                this * 10
-
-            Suffix.CENTIMETERS -> this
-            Suffix.METERS -> this / 100
-            else -> 0.0
-        }
-
-        Suffix.METERS -> when (to) {
-            Suffix.MILLIMETERS -> this * 1000
-            Suffix.CENTIMETERS -> this * 100
-            Suffix.METERS -> this
-            else -> 0.0
-        }
-
-        else -> 0.0
-    }
-    return result
-}
-
-fun Double.convertWeight(from: Suffix, to: Suffix): Double {
-
-    val result = when (from) {
-        Suffix.GRAM -> when (to) {
-            Suffix.GRAM -> this
-            Suffix.KILOGRAM -> (this / 1000)
-            Suffix.TONS -> (this / 1000000)
-            else -> 0.0
-        }
-
-        Suffix.KILOGRAM -> when (to) {
-            Suffix.GRAM -> this * 1000
-            Suffix.KILOGRAM -> this
-            Suffix.TONS -> (this / 1000)
-            else -> 0.0
-        }
-
-        Suffix.TONS -> when (to) {
-            Suffix.GRAM -> (this * 1000000)
-            Suffix.KILOGRAM -> (this * 1000)
-            Suffix.TONS -> this
-            else -> 0.0
-        }
-
-        else -> 0.0
-    }
-    return result
-}
+fun Double.convertWeight(from: Suffix, to: Suffix): Double =
+    sharedConvertWeight(from, to)
 
 fun Double.convertWeightDay(from: Suffix, to: Suffix): Double {
     val result = when (from) {
@@ -193,34 +117,8 @@ fun Double.convertWeightDay(from: Suffix, to: Suffix): Double {
 }
 
 
-fun Double.convertVolume(from: Suffix, to: Suffix): Double {
-
-    val result = when (from) {
-        Suffix.CUBIC_METERS -> when (to) {
-            Suffix.CUBIC_METERS -> this
-            Suffix.LITERS -> this * 1000
-            Suffix.MILLILITRES -> this * 1000000
-            else -> 0.0
-        }
-
-        Suffix.LITERS -> when (to) {
-            Suffix.CUBIC_METERS -> this * 0.001
-            Suffix.LITERS -> this
-            Suffix.MILLILITRES -> this * 1000
-            else -> 0.0
-        }
-
-        Suffix.MILLILITRES -> when (to) {
-            Suffix.CUBIC_METERS -> this * 0.000001
-            Suffix.LITERS -> this * 0.001
-            Suffix.MILLILITRES -> this
-            else -> 0.0
-        }
-
-        else -> 0.0
-    }
-    return result
-}
+fun Double.convertVolume(from: Suffix, to: Suffix): Double =
+    sharedConvertVolume(from, to)
 
 
  fun List<DomainCountSuffix>.build(

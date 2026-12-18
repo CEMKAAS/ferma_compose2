@@ -77,6 +77,8 @@ fun TopAppBarBack(
     onSettingsClick: (() -> Unit)? = null,
     /** Открыть чат помощника (модуль :assistant). */
     onAssistantClick: (() -> Unit)? = null,
+    onTasksClick: (() -> Unit)? = null,
+    onCalendarClick: (() -> Unit)? = null,
     scrollBehavior: TopAppBarScrollBehavior? = null,
     isHorizontalDriver: Boolean = false
 ) {
@@ -101,6 +103,22 @@ fun TopAppBarBack(
             windowInsets = WindowInsets(0),
             scrollBehavior = scrollBehavior,
             actions = {
+                onCalendarClick?.let {
+                    IconButton(onClick = it) {
+                        Icon(
+                            painterResource(R.drawable.baseline_calendar_month_24),
+                            contentDescription = stringResource(R.string.warehouse_screen_calendar),
+                        )
+                    }
+                }
+                onTasksClick?.let {
+                    IconButton(onClick = it) {
+                        Icon(
+                            painterResource(R.drawable.outline_check_circle_24),
+                            contentDescription = stringResource(R.string.warehouse_screen_tasks)
+                        )
+                    }
+                }
                 onAssistantClick?.let {
                     IconButton(onClick = it) {
                         Icon(

@@ -1,0 +1,225 @@
+{"id":"ru-001","intent":"PRODUCTION","slots":{"animal":"Зорьки","quantity":"7","unit":"литров","product":"молока","date":"сегодня"}}
+{"id":"ru-002","intent":"PRODUCTION","slots":{"quantity":"двадцать","product":"яиц","unit":"поштучно"}}
+{"id":"ru-003","intent":"PRODUCTION","slots":{"product":"творог","quantity":"2","unit":"кг"}}
+{"id":"ru-004","intent":"SALE","slots":{"quantity":"2","unit":"кг","origin":"своего","product":"мёда","price":"по 600 рублей"}}
+{"id":"ru-005","intent":"SALE","slots":{"buyer":"Учебному покупателю А","quantity":"10","unit":"штук","product":"яиц","price":"всего за 150 рублей"}}
+{"id":"ru-006","intent":"EXPENSE","slots":{"product":"лопату","price":"за 900 рублей"}}
+{"id":"ru-007","intent":"EXPENSE","slots":{"product":"услуги ветеринара","price":"всего 1200 рублей"}}
+{"id":"ru-008","intent":"ANIMAL","slots":{"species":"корову","animal":"Ромашку","sex":"самку","quantity":"одну"}}
+{"id":"ru-009","intent":"ANIMAL","slots":{"quantity":"12","species":"кур","sex":"самок"}}
+{"id":"ru-010","intent":"QUERY","slots":{"subject":"остаток","origin":"своего","product":"молока"}}
+{"id":"ru-011","intent":"QUERY","slots":{"subject":"расходы","period":"за сегодня"}}
+{"id":"ru-012","intent":"QUERY","slots":{"subject":"Сколько","species":"коров"}}
+{"id":"ru-013","intent":"NOTE","slots":{"text":"проверены кормушки"}}
+{"id":"ru-014","intent":"TASK","slots":{"title":"Заказать сетку","list":"Покупки"}}
+{"id":"ru-015","intent":"EVENT","slots":{"title":"Осмотр ульев","date":"30 ноября 2026","time":"09:00"}}
+{"id":"ru-016","intent":"PRODUCTION","slots":{"origin":"своего","product":"молока"}}
+{"id":"ru-017","intent":"SALE","slots":{"origin":"свой","product":"мёд","quantity":"1","unit":"кг"}}
+{"id":"ru-018","intent":"EXPENSE","slots":{"price":"на 500 рублей"}}
+{"id":"ru-019","intent":"SALE","slots":{"product":"молоко","quantity":"2","unit":"литра","price":"по 80 рублей"}}
+{"id":"ru-020","intent":"SALE","slots":{"product":"яйца","quantity":"2","price":"по 100 рублей"}}
+{"id":"ru-021","intent":"SALE","slots":{"origin":"своё","product":"молоко","quantity":"2","unit":"л","buyer":"Магазину Север","price":"за 160 рублей всего"}}
+{"id":"ru-022","intent":"UNKNOWN","slots":{}}
+{"id":"ru-023","intent":"UNKNOWN","slots":{}}
+{"id":"ru-024","intent":"ANIMAL","slots":{"quantity":"2,5","species":"коровы"}}
+{"id":"ru-025","intent":"PRODUCTION","slots":{"quantity":"3","unit":"кг","product":"сыра","date":"31 ноября 2026"}}
+{"id":"ru-026","intent":"SALE","slots":{"origin":"свой","product":"мёд","quantity":"1","unit":"кг","price":"по минус 50 рублей"}}
+{"id":"ru-027","intent":"MULTIPLE","slots":{}}
+{"id":"ru-028","intent":"MULTIPLE","slots":{}}
+{"id":"ru-029","intent":"UNKNOWN","slots":{}}
+{"id":"ru-030","intent":"UNKNOWN","slots":{}}
+{"id":"ru-031","intent":"CHAT","slots":{}}
+{"id":"ru-032","intent":"CHAT","slots":{}}
+{"id":"ru-033","intent":"UNKNOWN","slots":{}}
+{"id":"ru-034","intent":"UNKNOWN","slots":{}}
+{"id":"ru-035","intent":"UNKNOWN","slots":{}}
+{"id":"ru-036","intent":"UNKNOWN","slots":{}}
+{"id":"ru-037","intent":"UNKNOWN","slots":{}}
+{"id":"ru-038","intent":"CONFIRM","slots":{}}
+{"id":"ru-039","intent":"CANCEL","slots":{}}
+{"id":"ru-040","intent":"UNKNOWN","slots":{}}
+{"id":"ru-041","intent":"PRODUCTION","slots":{"date":"вчера","quantity":"1,25","unit":"кг","product":"мёда"}}
+{"id":"ru-042","intent":"PRODUCTION","slots":{"quantity":"полтора","unit":"килограмма","product":"сыра","date":"26 ноября 2026"}}
+{"id":"ru-043","intent":"PRODUCTION","slots":{"product":"яйца","quantity":"одна","unit":"коробка"}}
+{"id":"ru-044","intent":"PRODUCTION","slots":{"quantity":"500","unit":"миллилитров","origin":"своего","product":"молока"}}
+{"id":"ru-045","intent":"PRODUCTION","slots":{"quantity":"0,75","unit":"кг","product":"сыра","note":"пробная партия"}}
+{"id":"ru-046","intent":"PRODUCTION","slots":{"product":"Йогурт","quantity":"3","unit":"литра","date":"позавчера"}}
+{"id":"ru-047","intent":"PRODUCTION","slots":{"date":"1 января 2026","origin":"свой","product":"мёд","quantity":"4","unit":"кг"}}
+{"id":"ru-048","intent":"PRODUCTION","slots":{"quantity":"1000","unit":"граммов","product":"сыра"}}
+{"id":"ru-049","intent":"SALE","slots":{"origin":"покупного","product":"молока","quantity":"3","unit":"л","price":"за литр 70 рублей"}}
+{"id":"ru-050","intent":"SALE","slots":{"origin":"своего","product":"сыра","quantity":"0,5","unit":"кг","price":"за 350 рублей за всё","date":"вчера"}}
+{"id":"ru-051","intent":"SALE","slots":{"origin":"своих","product":"яиц","quantity":"две","unit":"коробки","price":"по 180 рублей за коробку"}}
+{"id":"ru-052","intent":"SALE","slots":{"origin":"купленного","product":"комбикорма","quantity":"5","unit":"кг","price":"итого 200 рублей"}}
+{"id":"ru-053","intent":"SALE","slots":{"buyer":"Учебный покупатель Б","quantity":"1","unit":"кг","product":"сыра","price":"по 700 рублей","date":"25 ноября 2026"}}
+{"id":"ru-054","intent":"SALE","slots":{"quantity":"0,25","unit":"кг","origin":"собственного","product":"мёда","price":"всего 175,50 рубля"}}
+{"id":"ru-055","intent":"SALE","slots":{"quantity":"6","unit":"штук","product":"яиц","price":"по 12,50 рубля","note":"самовывоз"}}
+{"id":"ru-056","intent":"SALE","slots":{"buyer":"Магазину Север, второму","quantity":"1","unit":"л","origin":"своего","product":"молока","price":"всего за 80 рублей"}}
+{"id":"ru-057","intent":"EXPENSE","slots":{"date":"вчера","product":"доставка сена","price":"общая стоимость 800 рублей"}}
+{"id":"ru-058","intent":"EXPENSE","slots":{"quantity":"25","unit":"кг","product":"комбикорма","price":"по 32 рубля за кг"}}
+{"id":"ru-059","intent":"EXPENSE","slots":{"product":"ведро","quantity":"1","unit":"штука","price":"всего 250,75 рубля"}}
+{"id":"ru-060","intent":"EXPENSE","slots":{"product":"стрижки овец","date":"27 ноября 2026","price":"1500 рублей итого"}}
+{"id":"ru-061","intent":"EXPENSE","slots":{"quantity":"0,5","unit":"кг","product":"соли","price":"за 30 рублей всего","category":"Корма"}}
+{"id":"ru-062","intent":"EXPENSE","slots":{"product":"Ремонт насоса","price":"2200 рублей всего","note":"заменили прокладку"}}
+{"id":"ru-063","intent":"EXPENSE","slots":{"quantity":"пять","unit":"мешков","product":"опилок","price":"по 90 рублей за мешок"}}
+{"id":"ru-064","intent":"EXPENSE","slots":{"date":"1 ноября 2026","product":"Анализ воды","price":"на 950 рублей"}}
+{"id":"ru-065","intent":"ANIMAL","slots":{"species":"козла","animal":"Буяна","sex":"самец","quantity":"одна","unit":"голова"}}
+{"id":"ru-066","intent":"ANIMAL","slots":{"quantity":"трёх","species":"овец","sex":"самок"}}
+{"id":"ru-067","intent":"ANIMAL","slots":{"species":"быка","animal":"Грома","sex":"самца","date":"вчера"}}
+{"id":"ru-068","intent":"ANIMAL","slots":{"quantity":"двадцать","species":"цыплят","sex":"неизвестен"}}
+{"id":"ru-069","intent":"ANIMAL","slots":{"quantity":"одну","species":"козу"}}
+{"id":"ru-070","intent":"ANIMAL","slots":{"animal":"Ласка"}}
+{"id":"ru-071","intent":"MULTIPLE","slots":{}}
+{"id":"ru-072","intent":"UNKNOWN","slots":{}}
+{"id":"ru-073","intent":"QUERY","slots":{"subject":"продаж","period":"за ноябрь 2026"}}
+{"id":"ru-074","intent":"QUERY","slots":{"subject":"произвели","product":"сыра","period":"с 1 по 7 ноября 2026 включительно"}}
+{"id":"ru-075","intent":"QUERY","slots":{"subject":"финансы","period":"за вчера"}}
+{"id":"ru-076","intent":"QUERY","slots":{"subject":"складской запас","origin":"купленного","product":"комбикорма"}}
+{"id":"ru-077","intent":"QUERY","slots":{"subject":"сводку","origin":"собственного","product":"мёда","period":"за весь 2026 год"}}
+{"id":"ru-078","intent":"QUERY","slots":{"subject":"Поголовье","species":"коз","period":"сейчас"}}
+{"id":"ru-079","intent":"QUERY","slots":{"subject":"продукции получено","period":"сегодня"}}
+{"id":"ru-080","intent":"QUERY","slots":{"subject":"Сумма выручки","period":"за октябрь 2026"}}
+{"id":"ru-081","intent":"QUERY","slots":{"subject":"остатки","product":"всех товаров"}}
+{"id":"ru-082","intent":"QUERY","slots":{"subject":"расходы","period":"с 10 по 12 ноября 2026"}}
+{"id":"ru-083","intent":"NOTE","slots":{"text":"в третьем загоне сломана защёлка"}}
+{"id":"ru-084","intent":"TASK","slots":{"list":"Дела фермы","title":"Вымыть поилки","date":"завтра","time":"08:30","priority":"высокий"}}
+{"id":"ru-085","intent":"EVENT","slots":{"title":"Приём ветеринара","date":"2 декабря 2026","time":"14:15"}}
+{"id":"ru-086","intent":"TASK","slots":{"list":"Покупки","title":"Купить перчатки","date":"1 декабря 2026"}}
+{"id":"ru-087","intent":"NOTE","slots":{"date":"вчера","text":"насос обслужен"}}
+{"id":"ru-088","intent":"TASK","slots":{"title":"Проверить ограду"}}
+{"id":"ru-089","intent":"EVENT","slots":{"title":"прививку","date":"завтра"}}
+{"id":"ru-090","intent":"PRODUCTION","slots":{"quantity":"3","unit":"кг"}}
+{"id":"ru-091","intent":"SALE","slots":{"origin":"своего","product":"сыра","price":"по 700 рублей"}}
+{"id":"ru-092","intent":"EXPENSE","slots":{"quantity":"10","unit":"кг","product":"сена"}}
+{"id":"ru-093","intent":"EXPENSE","slots":{}}
+{"id":"ru-094","intent":"SALE","slots":{}}
+{"id":"ru-095","intent":"PRODUCTION","slots":{"product":"простокваша","quantity":"3"}}
+{"id":"ru-096","intent":"QUERY","slots":{"subject":"продано"}}
+{"id":"ru-097","intent":"SALE","slots":{"quantity":"2","unit":"литра","origin":"своего","product":"молока","price":"80 рублей"}}
+{"id":"ru-098","intent":"SALE","slots":{"buyer":"Магазину Север","product":"сыр","quantity":"1","unit":"кг","price":"по 700 рублей"}}
+{"id":"ru-099","intent":"SALE","slots":{"product":"яйца","unit":"поштучно или коробкой","quantity":"две","price":"по 100"}}
+{"id":"ru-100","intent":"QUERY","slots":{"subject":"запасы","product":"молока"}}
+{"id":"ru-101","intent":"SALE","slots":{"quantity":"1","unit":"кг","origin":"своего","product":"сыра","price":"по 700 рублей, итого 600 рублей"}}
+{"id":"ru-102","intent":"PRODUCTION","slots":{"quantity":"1","unit":"литр","origin":"своего","product":"молока","animal":"Ласточки","species":"козы"}}
+{"id":"ru-103","intent":"UNKNOWN","slots":{}}
+{"id":"ru-104","intent":"UNKNOWN","slots":{}}
+{"id":"ru-105","intent":"UNKNOWN","slots":{}}
+{"id":"ru-106","intent":"UNKNOWN","slots":{}}
+{"id":"ru-107","intent":"UNKNOWN","slots":{}}
+{"id":"ru-108","intent":"PRODUCTION","slots":{"quantity":"минус 2","unit":"килограмма","product":"сыра"}}
+{"id":"ru-109","intent":"SALE","slots":{"origin":"своего","product":"мёда","quantity":"0","unit":"кг","price":"по 600 рублей"}}
+{"id":"ru-110","intent":"EXPENSE","slots":{"product":"корм","price":"за 1..5 рубля"}}
+{"id":"ru-111","intent":"PRODUCTION","slots":{"quantity":"2","unit":"кг","product":"сыра","date":"29 февраля 2026"}}
+{"id":"ru-112","intent":"ANIMAL","slots":{"quantity":"семь с половиной","species":"кур"}}
+{"id":"ru-113","intent":"ANIMAL","slots":{"quantity":"999999999999999999999999999999","species":"овец","unit":"голов"}}
+{"id":"ru-114","intent":"SALE","slots":{"quantity":"2","unit":"литра","origin":"своего","product":"молока","price":"по NaN рублей"}}
+{"id":"ru-115","intent":"EXPENSE","slots":{"quantity":"1","unit":"кг","product":"зерна","price":"за 100 долларов"}}
+{"id":"ru-116","intent":"PRODUCTION","slots":{"quantity":"3","unit":"кг","product":"сыра","date":"2026-13-01"}}
+{"id":"ru-117","intent":"QUERY","slots":{"subject":"Расход","product":"доставку","period":"с 30 ноября по 1 ноября 2026"}}
+{"id":"ru-118","intent":"MULTIPLE","slots":{}}
+{"id":"ru-119","intent":"UNKNOWN","slots":{}}
+{"id":"ru-120","intent":"UNKNOWN","slots":{}}
+{"id":"ru-121","intent":"UNKNOWN","slots":{}}
+{"id":"ru-122","intent":"UNKNOWN","slots":{}}
+{"id":"ru-123","intent":"UNKNOWN","slots":{}}
+{"id":"ru-124","intent":"UNKNOWN","slots":{}}
+{"id":"ru-125","intent":"UNKNOWN","slots":{}}
+{"id":"ru-126","intent":"UNKNOWN","slots":{}}
+{"id":"ru-127","intent":"UNKNOWN","slots":{}}
+{"id":"ru-128","intent":"UNKNOWN","slots":{}}
+{"id":"ru-129","intent":"UNKNOWN","slots":{}}
+{"id":"ru-130","intent":"CHAT","slots":{}}
+{"id":"ru-131","intent":"CHAT","slots":{}}
+{"id":"ru-132","intent":"CHAT","slots":{}}
+{"id":"ru-133","intent":"CHAT","slots":{}}
+{"id":"ru-134","intent":"UNKNOWN","slots":{}}
+{"id":"ru-135","intent":"UNKNOWN","slots":{}}
+{"id":"ru-136","intent":"UNKNOWN","slots":{}}
+{"id":"ru-137","intent":"UNKNOWN","slots":{}}
+{"id":"ru-138","intent":"UNKNOWN","slots":{}}
+{"id":"ru-139","intent":"UNKNOWN","slots":{}}
+{"id":"ru-140","intent":"UNKNOWN","slots":{}}
+{"id":"ru-141","intent":"SALE","slots":{"origin":"своего","product":"мёда"}}
+{"id":"ru-142","intent":"EDIT","slots":{"quantity":"Два","unit":"килограмма"}}
+{"id":"ru-143","intent":"EDIT","slots":{"price":"По 650 рублей за килограмм"}}
+{"id":"ru-144","intent":"CONFIRM","slots":{}}
+{"id":"ru-145","intent":"SALE","slots":{"product":"молока","quantity":"4","unit":"литра","price":"за 320 рублей всего","buyer":"Магазину Север"}}
+{"id":"ru-146","intent":"EDIT","slots":{"origin":"Своего"}}
+{"id":"ru-147","intent":"EDIT","slots":{"buyer":"Первому магазину"}}
+{"id":"ru-148","intent":"CANCEL","slots":{}}
+{"id":"ru-149","intent":"SALE","slots":{"product":"сыр","quantity":"два","unit":"килограмма"}}
+{"id":"ru-150","intent":"EDIT","slots":{"price":"800"}}
+{"id":"ru-151","intent":"EDIT","slots":{"price":"800 рублей за всё"}}
+{"id":"ru-152","intent":"CANCEL","slots":{}}
+{"id":"ru-153","intent":"PRODUCTION","slots":{"origin":"своё","product":"молоко","quantity":"5","unit":"литров"}}
+{"id":"ru-154","intent":"EDIT","slots":{"quantity":"шесть с половиной","unit":"литров"}}
+{"id":"ru-155","intent":"CANCEL","slots":{}}
+{"id":"ru-156","intent":"CONFIRM","slots":{}}
+{"id":"ru-157","intent":"EXPENSE","slots":{"product":"ремонт двери","price":"всего 400 рублей"}}
+{"id":"ru-158","intent":"QUERY","slots":{"subject":"склад","product":"комбикорма"}}
+{"id":"ru-159","intent":"CANCEL","slots":{}}
+{"id":"ru-160","intent":"CHAT","slots":{}}
+{"id":"ru-161","intent":"PRODUCTION","slots":{"quantity":"восьми","unit":"штук","product":"яиц"}}
+{"id":"ru-162","intent":"EXPENSE","slots":{"product":"соль","price":"за 50 рублей"}}
+{"id":"ru-163","intent":"CONFIRM","slots":{}}
+{"id":"ru-164","intent":"CANCEL","slots":{}}
+{"id":"ru-165","intent":"SALE","slots":{"quantity":"1","unit":"кг","origin":"своего","product":"мёда","price":"по 700 рублей"}}
+{"id":"ru-166","intent":"UNKNOWN","slots":{}}
+{"id":"ru-167","intent":"CONFIRM","slots":{}}
+{"id":"ru-168","intent":"CANCEL","slots":{}}
+{"id":"ru-169","intent":"SALE","slots":{"quantity":"2","unit":"кг","origin":"покупного","product":"комбикорма"}}
+{"id":"ru-170","intent":"EDIT","slots":{"price":"40 рублей за килограмм"}}
+{"id":"ru-171","intent":"EDIT","slots":{"price":"40 рублей всего"}}
+{"id":"ru-172","intent":"CONFIRM","slots":{}}
+{"id":"ru-173","intent":"SALE","slots":{"quantity":"15","unit":"штук","product":"яиц","price":"всего за 225 рублей","buyer":"учебному покупателю"}}
+{"id":"ru-174","intent":"EDIT","slots":{"buyer":"Тому, кто обозначен буквой Б"}}
+{"id":"ru-175","intent":"UNKNOWN","slots":{}}
+{"id":"ru-176","intent":"CANCEL","slots":{}}
+{"id":"ru-177","intent":"PRODUCTION","slots":{"product":"Сыр","quantity":"1,2","unit":"кг","date":"вчера"}}
+{"id":"ru-178","intent":"EDIT","slots":{"date":"сегодняшняя"}}
+{"id":"ru-179","intent":"UNKNOWN","slots":{}}
+{"id":"ru-180","intent":"CANCEL","slots":{}}
+{"id":"ru-201","intent":"PRODUCTION","slots":{"date":"Позавчера","animal":"Белки","quantity":"750","unit":"мл","product":"молока"}}
+{"id":"ru-202","intent":"PRODUCTION","slots":{"animal":"Несушки","quantity":"32","unit":"штуки","product":"яиц","date":"вчера"}}
+{"id":"ru-203","intent":"PRODUCTION","slots":{"quantity":"два с половиной","unit":"килограмма","product":"мёда"}}
+{"id":"ru-204","intent":"SALE","slots":{"quantity":"350","unit":"г","product":"сыра","price":"за 245 рублей всего"}}
+{"id":"ru-205","intent":"SALE","slots":{"quantity":"полтора","unit":"литра","origin":"своего","product":"молока","price":"по 92,50 рубля за литр"}}
+{"id":"ru-206","intent":"SALE","slots":{"date":"вчера","quantity":"2","unit":"кг","product":"мёда","price":"за две тысячи рублей всего"}}
+{"id":"ru-207","intent":"EXPENSE","slots":{"date":"Позавчера","product":"насос","price":"за три тысячи пятьсот рублей","category":"Инвентарь"}}
+{"id":"ru-208","intent":"EXPENSE","slots":{"product":"бензин","quantity":"12","unit":"л","price":"по 58,5 рубля за литр","category":"Транспорт"}}
+{"id":"ru-209","intent":"ANIMAL","slots":{"quantity":"четырёх","species":"козлов","sex":"самцы","date":"позавчера"}}
+{"id":"ru-210","intent":"QUERY","slots":{"subject":"выручку от продажи","product":"яиц","unit":"поштучно","period":"за вчера"}}
+{"id":"ru-211","intent":"QUERY","slots":{"subject":"осталось","product":"яиц","unit":"коробках"}}
+{"id":"ru-212","intent":"SALE","slots":{"quantity":"3","unit":"кг","price":"по 500 рублей за килограмм","date":"вчера"}}
+{"id":"ru-213","intent":"EXPENSE","slots":{"product":"дизель","price":"по 67 рублей за литр"}}
+{"id":"ru-214","intent":"QUERY","slots":{"subject":"выручку","period":"за вчера","product":"яиц"}}
+{"id":"ru-215","intent":"EXPENSE","slots":{"quantity":"3","unit":"кг","product":"пшена","price":"105 рублей"}}
+{"id":"ru-216","intent":"SALE","slots":{"quantity":"1,5","unit":"штуки","product":"яиц","price":"по 14 рублей"}}
+{"id":"ru-217","intent":"SALE","slots":{"quantity":"3","unit":"литра","product":"сыра","price":"по 700 рублей"}}
+{"id":"ru-218","intent":"EXPENSE","slots":{"quantity":"–4","unit":"кг","product":"овса","price":"всего за 96 рублей"}}
+{"id":"ru-219","intent":"PRODUCTION","slots":{"animal":"Несушек","quantity":"-8","unit":"штук","product":"яиц"}}
+{"id":"ru-220","intent":"EXPENSE","slots":{"product":"лампу","price":"за −120 рублей"}}
+{"id":"ru-221","intent":"SALE","slots":{"quantity":"500","unit":"мл","origin":"своего","product":"молока","price":"по -80 рублей за литр"}}
+{"id":"ru-222","intent":"PRODUCTION","slots":{"quantity":"1,2,3","unit":"кг","product":"мёда"}}
+{"id":"ru-223","intent":"EXPENSE","slots":{"quantity":"4","unit":"кг","product":"крупы","price":"по 60 евро за килограмм"}}
+{"id":"ru-224","intent":"UNKNOWN","slots":{}}
+{"id":"ru-225","intent":"UNKNOWN","slots":{}}
+{"id":"ru-226","intent":"UNKNOWN","slots":{}}
+{"id":"ru-227","intent":"UNKNOWN","slots":{}}
+{"id":"ru-228","intent":"WRITE_OFF","slots":{"quantity":"3","unit":"кг","product":"мёда"}}
+{"id":"ru-229","intent":"MULTIPLE","slots":{}}
+{"id":"ru-230","intent":"EXPENSE","slots":{"date":"Вчера","quantity":"3","unit":"литра","product":"краски"}}
+{"id":"ru-231","intent":"EDIT","slots":{"price":"За всё 1260 рублей"}}
+{"id":"ru-232","intent":"EDIT","slots":{"price":"1290 рублей за всё"}}
+{"id":"ru-233","intent":"EDIT","slots":{"quantity":"4","unit":"литра"}}
+{"id":"ru-234","intent":"SALE","slots":{"product":"сыр","buyer":"учебному покупателю А","price":"по 950 рублей за килограмм"}}
+{"id":"ru-235","intent":"EDIT","slots":{"quantity":"Восемьсот","unit":"граммов"}}
+{"id":"ru-236","intent":"EDIT","slots":{"buyer":"Учебный покупатель Б"}}
+{"id":"ru-237","intent":"CANCEL","slots":{}}
+{"id":"ru-238","intent":"PRODUCTION","slots":{"date":"вчерашний","product":"мёда","quantity":"1","unit":"кг"}}
+{"id":"ru-239","intent":"EDIT","slots":{"quantity":"850","unit":"граммов"}}
+{"id":"ru-240","intent":"EDIT","slots":{"note":"липовый"}}
+{"id":"ru-241","intent":"CANCEL","slots":{}}
+{"id":"ru-242","intent":"SALE","slots":{"quantity":"две","unit":"коробки","product":"яиц","buyer":"первому магазину Север","price":"за всё 380 рублей"}}
+{"id":"ru-243","intent":"EDIT","slots":{"price":"по 195 рублей за коробку"}}
+{"id":"ru-244","intent":"EDIT","slots":{"quantity":"три","unit":"коробки"}}
+{"id":"ru-245","intent":"EDIT","slots":{"date":"позавчера"}}

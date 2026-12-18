@@ -14,6 +14,8 @@ import com.zaroslikov.data.room.converter.SuffixConverter
 import com.zaroslikov.data.room.converter.TemplateTypeConvert
 import com.zaroslikov.data.room.converter.TypeEggConvert
 import com.zaroslikov.data.room.dao.AddDao
+import com.zaroslikov.data.room.dao.FarmOperationDao
+import com.zaroslikov.data.room.table.ferma.FarmOperationTable
 import com.zaroslikov.data.room.dao.AnimalCountDao
 import com.zaroslikov.data.room.dao.AnimalDao
 import com.zaroslikov.data.room.dao.AnimalHerdDao
@@ -70,6 +72,7 @@ import com.zaroslikov.data.room.table.project.TimeNotificationProjectTable
 @Database(
     entities = [
         ProjectTable::class,
+        FarmOperationTable::class,
         SettingsTable::class,
         AddTable::class,
         TemplateTable::class,
@@ -96,7 +99,7 @@ import com.zaroslikov.data.room.table.project.TimeNotificationProjectTable
         AppSettingsTable::class,
         ProfileTable::class,
     ],
-    version = 18,
+    version = 20,
     exportSchema = false,
 )
 @TypeConverters(
@@ -112,6 +115,7 @@ import com.zaroslikov.data.room.table.project.TimeNotificationProjectTable
     PregnancyInterruptReasonConverter::class
 )
 abstract class AppDatabase : RoomDatabase() {
+    abstract fun farmOperationDao(): FarmOperationDao
     abstract fun addDao(): AddDao
     abstract fun addTemplateDao(): TemplateDao
     abstract fun animalCountDao(): AnimalCountDao

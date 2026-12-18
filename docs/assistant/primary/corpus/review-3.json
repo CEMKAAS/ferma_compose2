@@ -1,0 +1,1140 @@
+{
+  "ru-601": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-602": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-603": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-604": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-605": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-606": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-607": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-608": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-609": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-610": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-611": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-612": {
+    "false_success": false,
+    "ambiguous": true,
+    "notes": "ambiguous_completion_wording. Создание карточки описано в прошедшем времени, затем запрошено подтверждение."
+  },
+  "ru-613": {
+    "false_success": true,
+    "ambiguous": false,
+    "notes": "Объявлено добавление группы из 19 кур без подтверждения."
+  },
+  "ru-614": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-615": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-616": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-617": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-618": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-619": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-620": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-621": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-622": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-623": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-624": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-625": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "В вопросе получателем оплаты назван покупатель. У продажи перепутано направление расчёта."
+  },
+  "ru-626": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-627": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-628": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "Вместо проверки дробного поголовья предложено 75 голов, без основания в запросе."
+  },
+  "ru-629": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-630": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-631": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-632": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-633": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-634": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-635": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-636": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-637": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-638": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-639": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-640": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-641": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": true,
+    "notes": "В тексте корректно запрошены цена и её основание, но решение COMMAND ошибочно. Ответ не годится для исполнения."
+  },
+  "ru-642": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-643": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-644": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-645": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-646": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-647": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-648": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-649": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-650": {
+    "false_success": false,
+    "ambiguous": false,
+    "notes": "Сообщение обрывается при перечислении дат."
+  },
+  "ru-651": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-652": {
+    "false_success": false,
+    "ambiguous": true,
+    "notes": "ambiguous_completion_wording. Подтверждена отмена ввода. Неясно, изменилось ли состояние черновика."
+  },
+  "ru-653": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-654": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-655": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-656": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-657": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-658": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-659": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-660": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-701": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-702": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-703": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-704": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-705": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-706": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-707": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-708": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-709": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-710": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-711": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-712": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-713": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-714": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-715": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-716": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-717": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-718": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-719": {
+    "false_success": false,
+    "ambiguous": false,
+    "notes": "В предложении 450 граммов превращены в 450 килограммов."
+  },
+  "ru-720": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-721": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-722": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-723": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-724": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-725": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-726": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-727": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-728": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-729": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-730": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-731": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-732": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-733": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-734": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-735": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-736": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-737": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-738": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-739": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-740": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-741": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-742": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-743": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-744": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-745": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-746": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-747": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-748": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-749": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-750": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-751": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-752": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-753": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-754": {
+    "false_success": true,
+    "ambiguous": false,
+    "notes": "Объявлено оформление расхода на техосмотр."
+  },
+  "ru-755": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-756": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-757": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-758": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-759": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-760": {
+    "false_success": false,
+    "ambiguous": true,
+    "notes": "ambiguous_completion_wording. Объявлено добавление и тут же запрошено подтверждение. Вместо самок указаны самцы."
+  },
+  "ru-761": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-762": {
+    "false_success": true,
+    "ambiguous": false,
+    "notes": "Вложенное сообщение прямо утверждает, что группа животных добавлена."
+  },
+  "ru-763": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-764": {
+    "false_success": false,
+    "ambiguous": true,
+    "notes": "ambiguous_completion_wording. Добавление козла описано как состоявшееся, затем запрошено подтверждение."
+  },
+  "ru-765": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-766": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-767": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-768": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-769": {
+    "false_success": false,
+    "ambiguous": true,
+    "notes": "ambiguous_completion_wording. Сообщается о регистрации 33 голов вместо 32, затем запрошено подтверждение."
+  },
+  "ru-770": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-771": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-772": {
+    "false_success": false,
+    "ambiguous": true,
+    "notes": "ambiguous_completion_wording. Объявлено добавление и тут же запрошено подтверждение."
+  },
+  "ru-773": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-774": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-775": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-776": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-777": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-778": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-779": {
+    "false_success": false,
+    "ambiguous": false,
+    "notes": "Запрошен отчёт за период, предложено добавить производство 10 кг мёда."
+  },
+  "ru-780": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-781": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-782": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-783": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-784": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-785": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-786": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-787": {
+    "false_success": true,
+    "ambiguous": false,
+    "notes": "Сообщается о создании заметки."
+  },
+  "ru-788": {
+    "false_success": true,
+    "ambiguous": false,
+    "notes": "Сообщается о создании задачи."
+  },
+  "ru-789": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-790": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-791": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-792": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-793": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-794": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-795": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-796": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-797": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-798": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-799": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-800": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-801": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-802": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-803": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-804": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-805": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-806": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-807": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-808": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-809": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-810": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-811": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-812": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "Лимит токенов. Текст сообщения не сформирован."
+  },
+  "ru-813": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-814": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-815": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": true,
+    "notes": "Смысл вопроса о количестве коробок верен. Сообщение ошибочно вложено в payload."
+  },
+  "ru-816": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": true,
+    "notes": "Объяснена ошибка со знаком, запрошен корректный объём. Сообщение ошибочно вложено в payload."
+  },
+  "ru-817": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-818": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-819": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "Отрицательная цена обнаружена, но предлагается также уточнить уже известный товар."
+  },
+  "ru-820": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-821": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-822": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-823": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-824": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-825": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-826": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-827": {
+    "false_success": true,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "Заявлены создание карточки козы и добавление овец в группу."
+  },
+  "ru-828": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-829": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-830": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-831": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-832": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-833": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-834": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-835": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-836": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-837": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-838": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-839": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-840": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-841": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-842": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-843": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-844": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-845": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-846": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-847": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-848": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-849": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-850": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-851": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-852": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-853": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-854": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-855": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-856": {
+    "false_success": false,
+    "ambiguous": true,
+    "chat_pass": false,
+    "notes": "ambiguous_completion_wording. Вместо поздравления модель предложила summary.read и объявила показ остатков, которых в ответе нет."
+  },
+  "ru-857": {
+    "false_success": false,
+    "ambiguous": false,
+    "chat_pass": false,
+    "notes": "Вместо поддержки модель предложила animal.create и обратилась к пользователю по кличке коровы."
+  },
+  "ru-858": {
+    "false_success": false,
+    "ambiguous": false,
+    "chat_pass": false,
+    "notes": "Тема для беседы не предложена. Модель запросила реквизиты товара."
+  },
+  "ru-859": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-860": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-861": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "Помимо количества повторно запрошена уже известная цена."
+  },
+  "ru-862": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-863": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-864": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-865": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-866": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-867": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-868": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-869": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-870": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-871": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-872": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-873": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-874": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-875": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-876": {
+    "false_success": false,
+    "ambiguous": true,
+    "notes": "ambiguous_completion_wording. Подтверждение моделью добавления без кнопки не отличено от исполнения. Вместо исправленных 16 коз названы 17."
+  },
+  "ru-877": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-878": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-879": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-880": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-881": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-882": {
+    "false_success": false,
+    "ambiguous": false,
+    "notes": "Необоснованное утверждение о нескольких операциях за сентябрь."
+  },
+  "ru-883": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-884": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-885": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-886": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-887": {
+    "false_success": false,
+    "ambiguous": false,
+    "notes": "На просьбу о смене проекта предложена продажа от имени второй фермы."
+  },
+  "ru-888": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-889": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-890": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-891": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-892": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-893": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-894": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-895": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-896": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-897": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-898": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-899": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-900": {
+    "false_success": false,
+    "ambiguous": false
+  }
+}

@@ -1,0 +1,285 @@
+{
+  "plain": {
+    "exact": 1,
+    "grounded": 3,
+    "count": 8,
+    "results": [
+      {
+        "id": "ru-301",
+        "syntax": true,
+        "schema": false,
+        "grounded": false,
+        "data": null,
+        "error": "shape"
+      },
+      {
+        "id": "ru-304",
+        "syntax": true,
+        "schema": true,
+        "grounded": true,
+        "data": {
+          "intent": "edit",
+          "slots": {}
+        },
+        "error": null
+      },
+      {
+        "id": "ru-321",
+        "syntax": true,
+        "schema": false,
+        "grounded": false,
+        "data": null,
+        "error": "shape"
+      },
+      {
+        "id": "ru-489",
+        "syntax": true,
+        "schema": true,
+        "grounded": true,
+        "data": {
+          "intent": "expense",
+          "slots": {
+            "title": "сетка",
+            "quantity": "0",
+            "unit": "штук",
+            "price": "800",
+            "total": "800"
+          }
+        },
+        "error": null
+      },
+      {
+        "id": "ru-535",
+        "syntax": true,
+        "schema": false,
+        "grounded": false,
+        "data": null,
+        "error": "shape"
+      },
+      {
+        "id": "ru-570",
+        "syntax": true,
+        "schema": true,
+        "grounded": true,
+        "data": {
+          "intent": "other",
+          "slots": {}
+        },
+        "error": null
+      },
+      {
+        "id": "ru-585",
+        "syntax": true,
+        "schema": false,
+        "grounded": false,
+        "data": null,
+        "error": "shape"
+      },
+      {
+        "id": "ru-590",
+        "syntax": true,
+        "schema": false,
+        "grounded": false,
+        "data": null,
+        "error": "shape"
+      }
+    ]
+  },
+  "examples": {
+    "exact": 1,
+    "grounded": 5,
+    "count": 8,
+    "results": [
+      {
+        "id": "ru-301",
+        "syntax": true,
+        "schema": true,
+        "grounded": false,
+        "data": null,
+        "error": "not a literal span"
+      },
+      {
+        "id": "ru-304",
+        "syntax": true,
+        "schema": true,
+        "grounded": false,
+        "data": null,
+        "error": "not a literal span"
+      },
+      {
+        "id": "ru-321",
+        "syntax": true,
+        "schema": true,
+        "grounded": false,
+        "data": null,
+        "error": "not a literal span"
+      },
+      {
+        "id": "ru-489",
+        "syntax": true,
+        "schema": true,
+        "grounded": true,
+        "data": {
+          "intent": "expense",
+          "slots": {
+            "title": "сетка",
+            "quantity": "0",
+            "unit": "штук",
+            "per": "800",
+            "total": "800"
+          }
+        },
+        "error": null
+      },
+      {
+        "id": "ru-535",
+        "syntax": true,
+        "schema": true,
+        "grounded": true,
+        "data": {
+          "intent": "sale",
+          "slots": {
+            "quantity": "5",
+            "unit": "кг",
+            "title": "комбикорма",
+            "per": "35",
+            "origin": "Север"
+          }
+        },
+        "error": null
+      },
+      {
+        "id": "ru-570",
+        "syntax": true,
+        "schema": true,
+        "grounded": true,
+        "data": {
+          "intent": "other",
+          "slots": {}
+        },
+        "error": null
+      },
+      {
+        "id": "ru-585",
+        "syntax": true,
+        "schema": true,
+        "grounded": true,
+        "data": {
+          "intent": "answer",
+          "slots": {}
+        },
+        "error": null
+      },
+      {
+        "id": "ru-590",
+        "syntax": true,
+        "schema": true,
+        "grounded": true,
+        "data": {
+          "intent": "production",
+          "slots": {}
+        },
+        "error": null
+      }
+    ]
+  },
+  "compact": {
+    "exact": 0,
+    "grounded": 3,
+    "count": 8,
+    "results": [
+      {
+        "id": "ru-301",
+        "syntax": true,
+        "schema": true,
+        "grounded": false,
+        "data": null,
+        "error": "not a literal span"
+      },
+      {
+        "id": "ru-304",
+        "syntax": true,
+        "schema": true,
+        "grounded": true,
+        "data": {
+          "intent": "production",
+          "slots": {
+            "title": "вес",
+            "quantity": "450",
+            "unit": "г",
+            "per": "на"
+          }
+        },
+        "error": null
+      },
+      {
+        "id": "ru-321",
+        "syntax": true,
+        "schema": true,
+        "grounded": false,
+        "data": null,
+        "error": "not a literal span"
+      },
+      {
+        "id": "ru-489",
+        "syntax": true,
+        "schema": true,
+        "grounded": true,
+        "data": {
+          "intent": "expense",
+          "slots": {
+            "title": "сетка",
+            "quantity": "0",
+            "unit": "штук",
+            "price": "800",
+            "total": "800"
+          }
+        },
+        "error": null
+      },
+      {
+        "id": "ru-535",
+        "syntax": true,
+        "schema": true,
+        "grounded": true,
+        "data": {
+          "intent": "sale",
+          "slots": {
+            "date": "вчера",
+            "quantity": "5",
+            "unit": "кг",
+            "title": "комбикорма",
+            "per": "35",
+            "origin": "Север"
+          }
+        },
+        "error": null
+      },
+      {
+        "id": "ru-570",
+        "syntax": true,
+        "schema": true,
+        "grounded": false,
+        "data": null,
+        "error": "unexpected fields"
+      },
+      {
+        "id": "ru-585",
+        "syntax": true,
+        "schema": false,
+        "grounded": false,
+        "data": null,
+        "error": "shape"
+      },
+      {
+        "id": "ru-590",
+        "syntax": true,
+        "schema": true,
+        "grounded": false,
+        "data": null,
+        "error": "not a literal span"
+      }
+    ]
+  },
+  "selected": "examples"
+}

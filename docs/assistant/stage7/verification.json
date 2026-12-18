@@ -1,0 +1,96 @@
+{
+  "utc": "2026-12-17T22:54:33.088981+00:00",
+  "source": "cf514c6",
+  "jvm": {
+    "domain": {
+      "tests": 112,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "data": {
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "crm": {
+      "tests": 79,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "todo": {
+      "tests": 246,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "calendar": {
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "assistant/core": {
+      "tests": 9,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "assistant/tools": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "assistant": {
+      "tests": 170,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "assistant/voice": {
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "assistant/llm": {
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "totalJvm": 718,
+  "android": {
+    "avd": "Medium_Phone",
+    "api": 35,
+    "abi": "x86_64",
+    "passed": {
+      "calendar": 28,
+      "todo": 112,
+      "crm": 10,
+      "data": 20,
+      "assistant": 6,
+      "app": 2
+    },
+    "total": 178
+  },
+  "sha256": {
+    "calendar/build/outputs/apk/androidTest/debug/calendar-debug-androidTest.apk": "936286228381631172d0a28d5369fdd610c508023d3aebed3c09d46e4422ca05",
+    "todo/build/outputs/apk/androidTest/debug/todo-debug-androidTest.apk": "ddcfd631ce8a4ef8beeea2c8071a64f121db20207a248d11097ab9290ec639dc",
+    "crm/build/outputs/apk/androidTest/debug/crm-debug-androidTest.apk": "d8e0d7beb3b79123670e2191075351d36a0b0ede47539cc1623a6e7b080edca5",
+    "data/build/outputs/apk/androidTest/debug/data-debug-androidTest.apk": "2c477d18f56662bd2a38813de715aa1eb3bd9d6a460704066eed48769d0a1fb3",
+    "assistant/build/outputs/apk/androidTest/debug/assistant-debug-androidTest.apk": "94cb9c83f84675b6bf0edbf10d3e43831b197874229b979a286caa90fc4052be",
+    "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk": "2225b211bd57e892fc0d4dbb83202122d6e57102fb2acac8f84e4dfb13bf2a21",
+    "app/build/outputs/apk/debug/app-debug.apk": "7c3e9c630a57d717a96432261d71eea5404414c62e5545dc8d7dfde27a40bd38"
+  }
+}

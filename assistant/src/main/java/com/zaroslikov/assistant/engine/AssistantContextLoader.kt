@@ -5,16 +5,14 @@ import com.zaroslikov.assistant.nlu.KnownProduct
 import com.zaroslikov.assistant.nlu.NluContext
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
-import com.zaroslikov.domain.repository.AddRepository
+import com.zaroslikov.domain.operations.FarmCatalogRepository
 import com.zaroslikov.domain.repository.AnimalRepository
 import com.zaroslikov.domain.repository.ExpensesRepository
 import com.zaroslikov.domain.repository.ProjectRepository
 import com.zaroslikov.domain.repository.SaleRepository
 import com.zaroslikov.domain.repository.SettingsRepository
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
+import com.zaroslikov.domain.models.table.DomainSettings
 import java.time.LocalDate
 import javax.inject.Inject
 
@@ -23,63 +21,55 @@ data class ProjectContext(
     val idPT: Long,
     val projectTitle: String,
     val currency: Suffix,
-    val nlu: NluContext
+    val nlu: NluContext,
+    val settings: DomainSettings = DomainSettings(currencySuffix = currency),
+    val archived: Boolean = false
 )
+
+fun interface ProjectContextSource {
+    suspend fun load(idPT: Long): ProjectContext
+}
 
 /** Собирает [ProjectContext] из domain-репозиториев: названия продукции, животные, покупатели, категории. */
 class AssistantContextLoader @Inject constructor(
-    private val addRepository: AddRepository,
+    private val catalog: FarmCatalogRepository,
     private val saleRepository: SaleRepository,
     private val expensesRepository: ExpensesRepository,
     private val animalRepository: AnimalRepository,
     private val settingsRepository: SettingsRepository,
     private val projectRepository: ProjectRepository
-) {
+) : ProjectContextSource {
 
-    suspend fun load(idPT: Long): ProjectContext {
-        val production = addRepository.getItemsTitleAddList(idPT, false).firstOr(emptyList())
-            .map { KnownProduct(it.title, it.suffix, isExpense = false) }
-        val expenses = expensesRepository.getItemsTitleExpensesList(idPT).firstOr(emptyList())
-            .map { KnownProduct(it.title, it.suffix, isExpense = true) }
-        val sales = saleRepository.getItemsTitleSaleList(idPT).firstOr(emptyList())
-            .map { KnownProduct(it.title, it.suffix, isExpense = it.productOrigin == ProductOrigin.EXPENSES, origin = it.productOrigin) }
-        val titles = (production + expenses + sales).distinctBy { it.title.trim().lowercase() to it.isExpense }
-
-        val animals = animalRepository.getAllAnimalWithGroups(idPT).firstOr(emptyList())
+    override suspend fun load(idPT: Long): ProjectContext {
+        val project = projectRepository.getProject(idPT).first()
+        if (idPT <= 0 || project.id != idPT || !project.mode || project.archive) {
+            throw RecordProblem("Помощник доступен только в действующем хозяйстве.")
+        }
+        val settings = settingsRepository.getSettings(idPT).first()
+        check(settings.idPT == idPT)
+        val titles = catalog.catalog(idPT).map {
+            KnownProduct(it.title, it.suffix, isExpense = it.origin == ProductOrigin.EXPENSES, origin = it.origin)
+        }
+        val animals = animalRepository.getAllAnimalWithGroups(idPT).first()
             .filter { !it.isArchive }
             .map { KnownAnimal(it.id, it.name, it.type, it.group) }
-        val buyers = saleRepository.getItemsBuyerSaleList(idPT).firstOr(emptyList()).map { it.trim() }.filter { it.isNotEmpty() }
-        val categories = expensesRepository.getItemsCategoryExpensesList(idPT).firstOr(emptyList()).map { it.trim() }.filter { it.isNotEmpty() }
-        val currency = try {
-            settingsRepository.getSettings(idPT).first().currencySuffix
-        } catch (e: Exception) {
-            Suffix.RUBLE
-        }
-        val title = try {
-            projectRepository.getProject(idPT).first().title
-        } catch (e: Exception) {
-            ""
-        }
+        val buyers = saleRepository.getItemsBuyerSaleList(idPT).first().map { it.trim() }.filter { it.isNotEmpty() }
+        val categories = expensesRepository.getItemsCategoryExpensesList(idPT).first().map { it.trim() }.filter { it.isNotEmpty() }
+        val currency = settings.currencySuffix
         return ProjectContext(
             idPT = idPT,
-            projectTitle = title,
+            projectTitle = project.title,
+            settings = settings,
+            archived = project.archive,
             currency = currency,
             nlu = NluContext(
                 productTitles = titles,
                 animals = animals,
                 buyers = buyers.distinct(),
                 expenseCategories = categories.distinct(),
-                today = LocalDate.now()
+                today = LocalDate.now(),
+                currency = currency
             )
         )
     }
-
-    private suspend fun <T> Flow<T>.firstOr(default: T): T =
-        try {
-            catch { emit(default) }.first()
-        } catch (e: CancellationException) {
-            throw e
-        } catch (e: Exception) {
-            default
-        }
 }

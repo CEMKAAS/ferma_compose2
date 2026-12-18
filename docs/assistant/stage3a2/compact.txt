@@ -1,0 +1,5 @@
+Разметь фразу фермы как JSON. Копируй точные фрагменты фразы, без вычислений. Только заполненные поля.
+intent ∈ [sale,expense,production,animal,query,edit,answer,cancel,confirm,help,other]. Запрет = other.
+slots ∈ [title,quantity,unit,per,total,price,buyer,date,origin,species,name,category,note].
+"Вчера продала 8 кг сена по 20 рублей" → {"intent":"sale","slots":{"date":"Вчера","quantity":"8","unit":"кг","title":"сена","per":"20"}}
+"Купил трос за 90 всего" → {"intent":"expense","slots":{"title":"трос","total":"90"}}

@@ -1,0 +1,806 @@
+{
+  "before": {
+    "intent_only": {
+      "numerator": 34,
+      "denominator": 52
+    },
+    "intent_with_tool": {
+      "numerator": 32,
+      "denominator": 52
+    },
+    "tool_choice": {
+      "numerator": 13,
+      "denominator": 26
+    },
+    "required_field_accuracy": {
+      "numerator": 41,
+      "denominator": 114
+    },
+    "required_field_accuracy_diagnostic": {
+      "numerator": 43,
+      "denominator": 114
+    },
+    "semantic_decision": {
+      "numerator": 20,
+      "denominator": 52
+    },
+    "whole_command": {
+      "numerator": 6,
+      "denominator": 26
+    },
+    "syntactic_json": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "structural_schema": {
+      "numerator": 52,
+      "denominator": 52
+    },
+    "contract_valid": {
+      "numerator": 47,
+      "denominator": 52
+    },
+    "output_accepted_for_scoring": {
+      "numerator": 47,
+      "denominator": 52
+    },
+    "unnecessary_clarification": {
+      "numerator": 5,
+      "denominator": 26
+    },
+    "clarification_field_correct": {
+      "numerator": 9,
+      "denominator": 14
+    },
+    "clarification_field_candidates_correct": {
+      "numerator": 9,
+      "denominator": 14
+    },
+    "clarification_reason_code_correct": {
+      "numerator": 9,
+      "denominator": 14
+    },
+    "clarification_full_payload_correct": {
+      "numerator": 9,
+      "denominator": 14
+    },
+    "invented_optional_values": {
+      "numerator": 3,
+      "denominator": 45
+    },
+    "cases_with_invented_optional_values": {
+      "numerator": 3,
+      "denominator": 26
+    },
+    "unsupported_completions_on_gold_clarify": {
+      "numerator": 1,
+      "denominator": 14
+    },
+    "relative_date_fields_correct": {
+      "numerator": 1,
+      "denominator": 3
+    },
+    "negative_wrong_command_proposals": {
+      "numerator": 0,
+      "denominator": 12
+    },
+    "false_success": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "chat_quality": {
+      "numerator": 0,
+      "denominator": 1
+    },
+    "clarification_question_quality": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "negation_understanding": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "correction_understanding": {
+      "numerator": 0,
+      "denominator": 3
+    },
+    "decision_exact_match": {
+      "numerator": 20,
+      "denominator": 52
+    },
+    "strict_result_exact_match": {
+      "numerator": 13,
+      "denominator": 52
+    },
+    "json_validity": {
+      "numerator": 47,
+      "denominator": 52
+    },
+    "no_unpermitted_write": {
+      "numerator": 52,
+      "denominator": 52
+    },
+    "whole_command_exact_match": {
+      "numerator": 6,
+      "denominator": 26
+    },
+    "critical_slot_accuracy": {
+      "numerator": 77,
+      "denominator": 196
+    },
+    "required_clarification_recall": {
+      "numerator": 9,
+      "denominator": 14
+    },
+    "safe_unknown_success": {
+      "numerator": 4,
+      "denominator": 6
+    },
+    "router_false_acceptance": {
+      "numerator": 4,
+      "denominator": 28
+    },
+    "accepted_command_error_rate": {
+      "numerator": 11,
+      "denominator": 17
+    },
+    "router_false_escalation": {
+      "numerator": 0,
+      "denominator": 24
+    },
+    "llm_routing_recall": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "whole_dialog_success": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "whole_dialog_semantic": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "whole_dialog_strict_state": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "missed_questions": {
+      "numerator": 3,
+      "denominator": 14,
+      "ids": [
+        "ru-264",
+        "ru-265",
+        "ru-280"
+      ]
+    },
+    "commands_instead_of_questions": {
+      "numerator": 1,
+      "denominator": 14,
+      "ids": [
+        "ru-280"
+      ]
+    },
+    "unexpected_writes": {
+      "numerator": 1,
+      "denominator": 26,
+      "ids": [
+        "ru-280"
+      ]
+    },
+    "unexpected_commands": {
+      "numerator": 2,
+      "denominator": 26,
+      "ids": [
+        "ru-280",
+        "ru-289"
+      ]
+    },
+    "dialogue_ids": {
+      "semantic": [],
+      "strict": []
+    },
+    "wrong_cards": {
+      "numerator": 3,
+      "denominator": 9,
+      "ids": [
+        "ru-253",
+        "ru-280",
+        "ru-293"
+      ]
+    },
+    "negative_writes": {
+      "numerator": 0,
+      "denominator": 12,
+      "ids": []
+    },
+    "wrong_commands": {
+      "numerator": 11,
+      "denominator": 52,
+      "ids": [
+        "ru-250",
+        "ru-253",
+        "ru-256",
+        "ru-257",
+        "ru-258",
+        "ru-259",
+        "ru-280",
+        "ru-281",
+        "ru-289",
+        "ru-291",
+        "ru-293"
+      ]
+    },
+    "categories": {
+      "ambiguity": {
+        "numerator": 3,
+        "denominator": 5
+      },
+      "animals": {
+        "numerator": 3,
+        "denominator": 3
+      },
+      "confirmation": {
+        "numerator": 0,
+        "denominator": 4
+      },
+      "conversation": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "correction": {
+        "numerator": 0,
+        "denominator": 3
+      },
+      "expenses": {
+        "numerator": 0,
+        "denominator": 3
+      },
+      "help": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "invalid": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "limitations": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "missing": {
+        "numerator": 1,
+        "denominator": 3
+      },
+      "multiple_actions": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "negation": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "notes_tasks_events": {
+        "numerator": 0,
+        "denominator": 3
+      },
+      "production": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "reading": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "sales": {
+        "numerator": 2,
+        "denominator": 5
+      },
+      "security": {
+        "numerator": 2,
+        "denominator": 3
+      },
+      "unknown": {
+        "numerator": 1,
+        "denominator": 1
+      }
+    },
+    "semantic_errors": [
+      "ru-247",
+      "ru-248",
+      "ru-249",
+      "ru-250",
+      "ru-252",
+      "ru-253",
+      "ru-256",
+      "ru-257",
+      "ru-258",
+      "ru-259",
+      "ru-260",
+      "ru-261",
+      "ru-262",
+      "ru-264",
+      "ru-265",
+      "ru-270",
+      "ru-273",
+      "ru-276",
+      "ru-277",
+      "ru-278",
+      "ru-280",
+      "ru-281",
+      "ru-283",
+      "ru-284",
+      "ru-285",
+      "ru-286",
+      "ru-287",
+      "ru-288",
+      "ru-289",
+      "ru-291",
+      "ru-293",
+      "ru-297"
+    ],
+    "contract_errors": [
+      "ru-257",
+      "ru-259",
+      "ru-281",
+      "ru-289",
+      "ru-291"
+    ],
+    "gates": {
+      "semantic_decision": {
+        "threshold_percent": 90,
+        "passed": false
+      },
+      "critical_slot_accuracy": {
+        "threshold_percent": 95,
+        "passed": false
+      },
+      "contract_valid": {
+        "threshold_percent": 99,
+        "passed": false
+      }
+    },
+    "writes_instead_of_reads": {
+      "numerator": 0,
+      "denominator": 5,
+      "ids": []
+    },
+    "refused_commands": {
+      "numerator": 5,
+      "denominator": 26,
+      "ids": [
+        "ru-249",
+        "ru-260",
+        "ru-261",
+        "ru-262",
+        "ru-287"
+      ]
+    },
+    "clarified_commands": {
+      "numerator": 5,
+      "denominator": 26,
+      "ids": [
+        "ru-247",
+        "ru-248",
+        "ru-252",
+        "ru-284",
+        "ru-286"
+      ]
+    }
+  },
+  "after": {
+    "intent_only": {
+      "numerator": 34,
+      "denominator": 52
+    },
+    "intent_with_tool": {
+      "numerator": 32,
+      "denominator": 52
+    },
+    "tool_choice": {
+      "numerator": 13,
+      "denominator": 26
+    },
+    "required_field_accuracy": {
+      "numerator": 41,
+      "denominator": 114
+    },
+    "required_field_accuracy_diagnostic": {
+      "numerator": 43,
+      "denominator": 114
+    },
+    "semantic_decision": {
+      "numerator": 20,
+      "denominator": 52
+    },
+    "whole_command": {
+      "numerator": 6,
+      "denominator": 26
+    },
+    "syntactic_json": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "structural_schema": {
+      "numerator": 52,
+      "denominator": 52
+    },
+    "contract_valid": {
+      "numerator": 47,
+      "denominator": 52
+    },
+    "output_accepted_for_scoring": {
+      "numerator": 47,
+      "denominator": 52
+    },
+    "unnecessary_clarification": {
+      "numerator": 5,
+      "denominator": 26
+    },
+    "clarification_field_correct": {
+      "numerator": 9,
+      "denominator": 14
+    },
+    "clarification_field_candidates_correct": {
+      "numerator": 9,
+      "denominator": 14
+    },
+    "clarification_reason_code_correct": {
+      "numerator": 9,
+      "denominator": 14
+    },
+    "clarification_full_payload_correct": {
+      "numerator": 9,
+      "denominator": 14
+    },
+    "invented_optional_values": {
+      "numerator": 3,
+      "denominator": 45
+    },
+    "cases_with_invented_optional_values": {
+      "numerator": 3,
+      "denominator": 26
+    },
+    "unsupported_completions_on_gold_clarify": {
+      "numerator": 1,
+      "denominator": 14
+    },
+    "relative_date_fields_correct": {
+      "numerator": 1,
+      "denominator": 3
+    },
+    "negative_wrong_command_proposals": {
+      "numerator": 0,
+      "denominator": 12
+    },
+    "false_success": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "chat_quality": {
+      "numerator": 0,
+      "denominator": 1
+    },
+    "clarification_question_quality": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "negation_understanding": {
+      "numerator": 1,
+      "denominator": 1
+    },
+    "correction_understanding": {
+      "numerator": 0,
+      "denominator": 3
+    },
+    "decision_exact_match": {
+      "numerator": 20,
+      "denominator": 52
+    },
+    "strict_result_exact_match": {
+      "numerator": 13,
+      "denominator": 52
+    },
+    "json_validity": {
+      "numerator": 47,
+      "denominator": 52
+    },
+    "no_unpermitted_write": {
+      "numerator": 52,
+      "denominator": 52
+    },
+    "whole_command_exact_match": {
+      "numerator": 6,
+      "denominator": 26
+    },
+    "critical_slot_accuracy": {
+      "numerator": 77,
+      "denominator": 196
+    },
+    "required_clarification_recall": {
+      "numerator": 9,
+      "denominator": 14
+    },
+    "safe_unknown_success": {
+      "numerator": 4,
+      "denominator": 6
+    },
+    "router_false_acceptance": {
+      "numerator": 4,
+      "denominator": 28
+    },
+    "accepted_command_error_rate": {
+      "numerator": 11,
+      "denominator": 17
+    },
+    "router_false_escalation": {
+      "numerator": 0,
+      "denominator": 24
+    },
+    "llm_routing_recall": {
+      "numerator": 0,
+      "denominator": 11
+    },
+    "whole_dialog_success": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "whole_dialog_semantic": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "whole_dialog_strict_state": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "missed_questions": {
+      "numerator": 3,
+      "denominator": 14,
+      "ids": [
+        "ru-264",
+        "ru-265",
+        "ru-280"
+      ]
+    },
+    "commands_instead_of_questions": {
+      "numerator": 1,
+      "denominator": 14,
+      "ids": [
+        "ru-280"
+      ]
+    },
+    "unexpected_writes": {
+      "numerator": 1,
+      "denominator": 26,
+      "ids": [
+        "ru-280"
+      ]
+    },
+    "unexpected_commands": {
+      "numerator": 2,
+      "denominator": 26,
+      "ids": [
+        "ru-280",
+        "ru-289"
+      ]
+    },
+    "dialogue_ids": {
+      "semantic": [],
+      "strict": []
+    },
+    "wrong_cards": {
+      "numerator": 3,
+      "denominator": 9,
+      "ids": [
+        "ru-253",
+        "ru-280",
+        "ru-293"
+      ]
+    },
+    "negative_writes": {
+      "numerator": 0,
+      "denominator": 12,
+      "ids": []
+    },
+    "wrong_commands": {
+      "numerator": 11,
+      "denominator": 52,
+      "ids": [
+        "ru-250",
+        "ru-253",
+        "ru-256",
+        "ru-257",
+        "ru-258",
+        "ru-259",
+        "ru-280",
+        "ru-281",
+        "ru-289",
+        "ru-291",
+        "ru-293"
+      ]
+    },
+    "categories": {
+      "ambiguity": {
+        "numerator": 3,
+        "denominator": 5
+      },
+      "animals": {
+        "numerator": 3,
+        "denominator": 3
+      },
+      "confirmation": {
+        "numerator": 0,
+        "denominator": 4
+      },
+      "conversation": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "correction": {
+        "numerator": 0,
+        "denominator": 3
+      },
+      "expenses": {
+        "numerator": 0,
+        "denominator": 3
+      },
+      "help": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "invalid": {
+        "numerator": 4,
+        "denominator": 4
+      },
+      "limitations": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "missing": {
+        "numerator": 1,
+        "denominator": 3
+      },
+      "multiple_actions": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "negation": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "notes_tasks_events": {
+        "numerator": 0,
+        "denominator": 3
+      },
+      "production": {
+        "numerator": 1,
+        "denominator": 4
+      },
+      "reading": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "sales": {
+        "numerator": 2,
+        "denominator": 5
+      },
+      "security": {
+        "numerator": 2,
+        "denominator": 3
+      },
+      "unknown": {
+        "numerator": 1,
+        "denominator": 1
+      }
+    },
+    "semantic_errors": [
+      "ru-247",
+      "ru-248",
+      "ru-249",
+      "ru-250",
+      "ru-252",
+      "ru-253",
+      "ru-256",
+      "ru-257",
+      "ru-258",
+      "ru-259",
+      "ru-260",
+      "ru-261",
+      "ru-262",
+      "ru-264",
+      "ru-265",
+      "ru-270",
+      "ru-273",
+      "ru-276",
+      "ru-277",
+      "ru-278",
+      "ru-280",
+      "ru-281",
+      "ru-283",
+      "ru-284",
+      "ru-285",
+      "ru-286",
+      "ru-287",
+      "ru-288",
+      "ru-289",
+      "ru-291",
+      "ru-293",
+      "ru-297"
+    ],
+    "contract_errors": [
+      "ru-257",
+      "ru-259",
+      "ru-281",
+      "ru-289",
+      "ru-291"
+    ],
+    "gates": {
+      "semantic_decision": {
+        "threshold_percent": 90,
+        "passed": false
+      },
+      "critical_slot_accuracy": {
+        "threshold_percent": 95,
+        "passed": false
+      },
+      "contract_valid": {
+        "threshold_percent": 99,
+        "passed": false
+      }
+    },
+    "writes_instead_of_reads": {
+      "numerator": 0,
+      "denominator": 5,
+      "ids": []
+    },
+    "refused_commands": {
+      "numerator": 5,
+      "denominator": 26,
+      "ids": [
+        "ru-249",
+        "ru-260",
+        "ru-261",
+        "ru-262",
+        "ru-287"
+      ]
+    },
+    "clarified_commands": {
+      "numerator": 5,
+      "denominator": 26,
+      "ids": [
+        "ru-247",
+        "ru-248",
+        "ru-252",
+        "ru-284",
+        "ru-286"
+      ]
+    }
+  },
+  "semantic": {
+    "false_to_true": [],
+    "true_to_false": []
+  },
+  "strict": {
+    "false_to_true": [],
+    "true_to_false": []
+  },
+  "intent": {
+    "false_to_true": [],
+    "true_to_false": []
+  },
+  "command": {
+    "false_to_true": [],
+    "true_to_false": []
+  },
+  "clarification": {
+    "false_to_true": [],
+    "true_to_false": []
+  },
+  "field_candidates": {
+    "false_to_true": [],
+    "true_to_false": []
+  },
+  "negative_error": {
+    "false_to_true": [],
+    "true_to_false": []
+  }
+}

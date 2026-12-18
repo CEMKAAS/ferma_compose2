@@ -1,0 +1,71 @@
+{
+  "groups": {
+    "focus-knives": [
+      "ru-953",
+      "ru-954",
+      "ru-955"
+    ],
+    "focus-bill": [
+      "ru-956",
+      "ru-957",
+      "ru-958"
+    ],
+    "focus-labels": [
+      "ru-959",
+      "ru-960",
+      "ru-961"
+    ],
+    "focus-invoice": [
+      "ru-962",
+      "ru-963"
+    ],
+    "focus-receipt": [
+      "ru-964",
+      "ru-965"
+    ],
+    "focus-cheese": [
+      "ru-966",
+      "ru-967",
+      "ru-968"
+    ],
+    "focus-fair": [
+      "ru-969",
+      "ru-970",
+      "ru-971"
+    ],
+    "focus-buyer": [
+      "ru-972",
+      "ru-973",
+      "ru-974"
+    ],
+    "focus-gift": [
+      "ru-975",
+      "ru-976"
+    ],
+    "focus-honey": [
+      "ru-977",
+      "ru-978",
+      "ru-979"
+    ],
+    "focus-milk": [
+      "ru-980",
+      "ru-981",
+      "ru-982"
+    ]
+  },
+  "before": {
+    "all_correct_by_intent_and_tool": [
+      "focus-knives",
+      "focus-invoice"
+    ],
+    "all_semantically_correct": []
+  },
+  "after": {
+    "all_correct_by_intent_and_tool": [
+      "focus-knives",
+      "focus-labels",
+      "focus-invoice"
+    ],
+    "all_semantically_correct": []
+  }
+}

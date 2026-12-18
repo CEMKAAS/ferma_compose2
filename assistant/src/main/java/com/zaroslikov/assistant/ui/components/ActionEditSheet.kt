@@ -46,6 +46,8 @@ import androidx.compose.ui.unit.dp
 import com.zaroslikov.assistant.R
 import com.zaroslikov.assistant.nlu.ParsedCommand
 import com.zaroslikov.assistant.ui.chat.ActionEditForm
+import com.zaroslikov.assistant.ui.chat.parsedDate
+import com.zaroslikov.assistant.util.toInputDouble
 import com.zaroslikov.assistant.ui.theme.black_2
 import com.zaroslikov.assistant.ui.theme.error_base
 import com.zaroslikov.assistant.ui.theme.gray_6
@@ -61,16 +63,13 @@ import com.zaroslikov.assistant.ui.theme.text_14
 import com.zaroslikov.assistant.ui.theme.text_16
 import com.zaroslikov.assistant.ui.theme.white
 
-/** Число из поля ввода: запятая допускается как десятичный разделитель. */
-private fun String.toNumberOrNull(): Double? = trim().replace(',', '.').toDoubleOrNull()
-
 /** Ошибка числового поля: пусто и обязательно → «Заполните поле», не число → «Введите число». */
-private enum class FieldError { EMPTY, NUMBER }
+private enum class FieldError { EMPTY, NUMBER, DATE }
 
-private fun numberError(value: String, required: Boolean, positive: Boolean = true): FieldError? {
+private fun numberError(value: String, required: Boolean): FieldError? {
     if (value.isBlank()) return if (required) FieldError.EMPTY else null
-    val number = value.toNumberOrNull() ?: return FieldError.NUMBER
-    return if (positive && number <= 0.0) FieldError.NUMBER else null
+    val number = value.toInputDouble() ?: return FieldError.NUMBER
+    return if (number <= 0.0) FieldError.NUMBER else null
 }
 
 /** Поголовье — только целое число больше нуля. */
@@ -105,7 +104,7 @@ fun ActionEditSheet(
     val animalTypeError = if (command is ParsedCommand.AddAnimal) textError(form.animalType) else null
     val countError = when (command) {
         is ParsedCommand.AddProduction, is ParsedCommand.AddSale -> numberError(form.count, required = true)
-        is ParsedCommand.AddExpense -> numberError(form.count, required = false)
+        is ParsedCommand.AddExpense -> numberError(form.count, required = form.priceIsPerUnit)
         is ParsedCommand.AddAnimal -> headCountError(form.count)
     }
     // Одиночному животному нужна кличка, группе — нет
@@ -116,7 +115,8 @@ fun ActionEditSheet(
         is ParsedCommand.AddAnimal -> numberError(form.price, required = false)
         is ParsedCommand.AddProduction -> null
     }
-    val canSave = listOf(titleError, animalTypeError, countError, animalNameError, priceError)
+    val dateError = if (form.parsedDate() == null) FieldError.DATE else null
+    val canSave = listOf(dateError, titleError, animalTypeError, countError, animalNameError, priceError)
         .all { it == null }
 
     ModalBottomSheet(
@@ -219,7 +219,8 @@ fun ActionEditSheet(
                 value = form.date,
                 onValueChange = { onChange(form.copy(date = it)) },
                 label = stringResource(R.string.assistant_edit_date),
-                placeholder = stringResource(R.string.assistant_edit_date_hint)
+                placeholder = stringResource(R.string.assistant_edit_date_hint),
+                error = dateError
             )
             EditTextField(
                 value = form.note,
@@ -298,6 +299,7 @@ private fun EditTextField(
     modifier: Modifier = Modifier.fillMaxWidth()
 ) {
     val errorText = when (error) {
+        FieldError.DATE -> stringResource(R.string.assistant_edit_date_hint)
         FieldError.EMPTY -> stringResource(R.string.assistant_edit_error_empty)
         FieldError.NUMBER -> stringResource(R.string.assistant_edit_error_number)
         null -> null

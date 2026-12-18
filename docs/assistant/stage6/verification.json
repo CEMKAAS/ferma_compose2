@@ -1,0 +1,52 @@
+{
+  "utc": "2026-12-17T22:17:47.231371+00:00",
+  "jvm": {
+    "app": 29,
+    "domain": 112,
+    "data": 42,
+    "crm": 77,
+    "assistant": 165,
+    "assistant/core": 9,
+    "assistant/tools": 6,
+    "assistant/voice": 3,
+    "assistant/llm": 6
+  },
+  "android": {
+    "avd": "Medium_Phone",
+    "api": 35,
+    "abi": "x86_64",
+    "tests": [
+      {
+        "class": "com.zaroslikov.data.FarmOperationTest",
+        "passed": 19
+      },
+      {
+        "class": "com.zaroslikov.crm.CrmOperationTest",
+        "passed": 6
+      },
+      {
+        "class": "com.zaroslikov.assistant.ui.chat.AssistantCardTest",
+        "passed": 6
+      }
+    ]
+  },
+  "apk": {
+    "data/build/outputs/apk/androidTest/debug/data-debug-androidTest.apk": {
+      "sha256": "3dacd03d122ba62218ff61548c0c6f26d481ab3dafbd2b86008e9b8c32407063",
+      "bytes": 5266555
+    },
+    "crm/build/outputs/apk/androidTest/debug/crm-debug-androidTest.apk": {
+      "sha256": "3788f96431b988c0550650215c4fe3965e1d0033abfb8369b648060ffb3e0252",
+      "bytes": 21980332
+    },
+    "assistant/build/outputs/apk/androidTest/debug/assistant-debug-androidTest.apk": {
+      "sha256": "330add7a8a154f3fd8fb6da23c0dfd3bed7cad379f9c88a4f8e54ca14fa7b365",
+      "bytes": 24469062
+    },
+    "app/build/outputs/apk/debug/app-debug.apk": {
+      "sha256": "5f20d1d0d4ef73fc7cb246344827ca78450d1b43e607319bb79bcc4562800d4c",
+      "bytes": 63830906
+    }
+  },
+  "totalJvm": 449
+}

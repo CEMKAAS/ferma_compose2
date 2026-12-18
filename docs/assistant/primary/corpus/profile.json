@@ -1,0 +1,51 @@
+{
+  "model": {
+    "repo": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "source_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+    "license": "apache-2.0",
+    "architecture": "qwen35",
+    "modality": "text",
+    "quantization": "Q4_K_M",
+    "gguf": ".llama-stage2/models/qwen3.5-2b-q4_k_m.gguf",
+    "llama_cpp": "171527522610996f5f0acf12334e185156ca8f44",
+    "sha256": "daea036fb80c2b9bf26fbd657869d74053babacafd70e62f065aa7f1200b5066"
+  },
+  "server": "llama-server.EXE",
+  "server_sha256": "cf71ce63369f729a212b61041ffee09ed110c8ee9ff5cc3ca0bdfb170ace5a52",
+  "template_sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+  "script_sha256": "4187f8d12c6bfc364a9d78b038af87eac6fccf2d14bf4255fd0a8b4c35f33c3f",
+  "prompt_sha256": "b6b0dc42b98d7c0521fbbffad078f3d9628f3a61398c263e6d7b5b57c6a60b7b",
+  "version": "version: 1.0.0-dev (build 12602, commit 418fe97b5)\r\nbuilt with Clang 22.1.8 for Windows x86_64\r\n",
+  "devices": "Available devices:\r\n  Vulkan0: NVIDIA GeForce RTX 2060 SUPER (8220",
+  "flags": [
+    "--offline",
+    "--no-webui",
+    "--no-mmproj",
+    "--host",
+    "127.0.0.1",
+    "-ngl",
+    "all",
+    "-fa",
+    "on",
+    "-np",
+    "8",
+    "-c",
+    "32768",
+    "--no-context-shift",
+    "--cache-prompt",
+    "-ctxcp",
+    "6",
+    "-cms",
+    "256",
+    "-cram",
+    "0"
+  ],
+  "params": {
+    "n_predict": 384,
+    "temperature": 0,
+    "seed": 42,
+    "cache_prompt": true,
+    "stream": true
+  }
+}

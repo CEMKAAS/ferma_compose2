@@ -4,13 +4,20 @@
     <string name="assistant_title">Помощник</string>
     <string name="assistant_subtitle_offline">Работает без интернета</string>
     <string name="assistant_back">Назад</string>
+    <string name="assistant_voice_dialog">Голосовой диалог</string>
+    <string name="assistant_voice_check">Готовлю голос…</string>
+    <string name="assistant_voice_wait">Готовлю ответ…</string>
+    <string name="assistant_voice_speaking">Озвучиваю ответ…</string>
+    <string name="assistant_voice_end">Завершить</string>
+    <string name="assistant_voice_failed">Не удалось озвучить ответ. Попробуйте другой голос. Текст и голосовой ввод по-прежнему доступны.</string>
+    <string name="assistant_voice_interrupted">Озвучивание прервано. Чтобы продолжить, запустите диалог снова.</string>
     <string name="assistant_menu">Меню</string>
-    <string name="assistant_menu_auto_confirm">Записывать без подтверждения</string>
-    <string name="assistant_menu_auto_confirm_sup">Карточка покажется уже записанной, её можно отменить</string>
     <string name="assistant_menu_clear">Очистить чат</string>
     <string name="assistant_menu_help">Что умеет помощник</string>
     <string name="assistant_clear_title">Очистить чат?</string>
     <string name="assistant_clear_text">История разговора будет удалена. Записи в хозяйстве останутся.</string>
+    <string name="assistant_history_error">Не удалось сохранить историю. Откройте чат заново.</string>
+    <string name="assistant_clear_error">Не удалось очистить сохранённую историю. Откройте чат заново.</string>
     <string name="assistant_clear_confirm">Очистить</string>
     <string name="assistant_cancel">Отмена</string>
     <string name="assistant_ok">ОК</string>
@@ -18,6 +25,18 @@
 
     <!-- Ввод -->
     <string name="assistant_input_hint">Напишите или скажите…</string>
+    <string name="assistant_text_hint">Напишите сообщение…</string>
+    <string name="assistant_preparing">Готовлю голосовой ввод…</string>
+    <string name="assistant_recognizing">Распознаю речь…</string>
+    <string name="assistant_need_asr">Не удалось запустить распознавание речи. Проверьте свободное место и попробуйте ещё раз.</string>
+    <string name="assistant_need_vad">Не удалось запустить определение речи. Проверьте свободное место и попробуйте ещё раз.</string>
+    <string name="assistant_need_permission">Для записи нужен доступ к микрофону. Если запрос не появляется, разрешите доступ в настройках приложения.</string>
+    <string name="assistant_allow_mic">Разрешить запись</string>
+    <string name="assistant_retry_mic">Повторить</string>
+    <string name="assistant_mic_busy">Голосовой ввод занят. Попробуйте ещё раз.</string>
+    <string name="assistant_mic_interrupted">Запись прервана. Нажмите микрофон и повторите.</string>
+    <string name="assistant_no_match">Плохо слышно. Нажмите микрофон и повторите.</string>
+    <string name="assistant_speech_error">Не удалось распознать речь. Попробуйте ещё раз или напишите текстом.</string>
     <string name="assistant_send">Отправить</string>
     <string name="assistant_mic">Голосовой ввод</string>
     <string name="assistant_mic_stop">Остановить запись</string>
@@ -26,16 +45,20 @@
     <string name="assistant_speech_unavailable">Голосовой ввод недоступен на этом устройстве</string>
 
     <!-- Карточка действия -->
+    <string name="assistant_delete">Удалить</string>
+    <string name="assistant_delete_hint">Проверьте данные перед удалением</string>
+    <string name="assistant_action_undone">Действие отменено</string>
     <string name="assistant_card_confirm">Записать</string>
     <string name="assistant_card_edit">Изменить</string>
     <string name="assistant_card_cancel">Отмена</string>
     <string name="assistant_card_undo">Отменить запись</string>
     <string name="assistant_card_saved">Записано</string>
     <string name="assistant_card_saving">Записываю…</string>
-    <string name="assistant_card_undoing">Удаляю запись…</string>
+    <string name="assistant_card_undoing">Отменяю действие…</string>
     <string name="assistant_card_cancelled">Отменено</string>
+    <string name="assistant_card_unknown">Результат не подтверждён</string>
     <string name="assistant_card_undone">Запись удалена</string>
-    <string name="assistant_card_hint">Проверьте данные и нажмите «Записать» или скажите «да»</string>
+    <string name="assistant_card_hint">Проверьте данные и нажмите «Записать»</string>
 
     <!-- Шторка правки -->
     <string name="assistant_edit_title">Изменить запись</string>
@@ -56,6 +79,43 @@
     <string name="assistant_edit_date_hint">дд.мм.гггг</string>
     <string name="assistant_edit_animal_price">Цена покупки (необязательно)</string>
     <string name="assistant_help_query">что ты умеешь</string>
+
+    <!-- Голос помощника и дополнительные пакеты -->
+    <string name="assistant_packs">Голос помощника</string>
+    <string name="assistant_packs_hint">Оба голоса работают без интернета. Чтобы слышать ответы, выберите «Голосовой диалог» в меню чата.</string>
+    <string name="assistant_voice_denis">Денис</string>
+    <string name="assistant_voice_irina">Ирина</string>
+    <string name="assistant_voice_male">Мужской голос</string>
+    <string name="assistant_voice_female">Женский голос</string>
+    <string name="assistant_extra_packs">Дополнительные пакеты</string>
+    <string name="assistant_hide_extra_packs">Скрыть дополнительные пакеты</string>
+    <string name="assistant_pack_import">Выбрать файл</string>
+    <string name="assistant_pack_link">Скачать по ссылке</string>
+    <string name="assistant_pack_url">Ссылка HTTPS</string>
+    <string name="assistant_pack_download">Скачать</string>
+    <string name="assistant_demo_only">Только для проверки установки</string>
+    <string name="assistant_pack_kit">Тестовый комплект</string>
+    <string name="assistant_pack_kit_hint">Эти примеры не подходят для распознавания речи. Установите их по порядку, чтобы проверить обновление и откат.</string>
+    <string name="assistant_pack_install">Установить «%1$s»</string>
+    <string name="assistant_pack_close">Закрыть</string>
+    <string name="assistant_pack_details">%1$s · версия %2$d · %3$s</string>
+    <string name="assistant_pack_rollback">Вернуть версию %1$d</string>
+    <string name="assistant_pack_delete_title">Удалить пакет «%1$s»?</string>
+    <string name="assistant_pack_delete_hint">Все установленные версии этого пакета будут удалены. История чата и исходный файл сохранятся.</string>
+    <string name="assistant_pack_installed">Пакет установлен</string>
+    <string name="assistant_pack_removed">Пакет удалён</string>
+    <string name="assistant_pack_restored">Предыдущая версия восстановлена</string>
+    <string name="assistant_pack_cancelled">Установка остановлена. Проверьте текущую версию в списке.</string>
+    <string name="assistant_pack_invalid">Проверьте формат пакета или ссылку HTTPS.</string>
+    <string name="assistant_pack_untrusted">Не удалось подтвердить подпись издателя.</string>
+    <string name="assistant_pack_corrupt">Пакет повреждён или загружен не полностью.</string>
+    <string name="assistant_pack_incompatible">Пакет несовместим с этой версией приложения.</string>
+    <string name="assistant_pack_space">Недостаточно места. Освободите память и повторите установку.</string>
+    <string name="assistant_pack_in_use">Пакет используется. Повторите попытку позже.</string>
+    <string name="assistant_pack_smoke">Пакет не прошёл пробную проверку.</string>
+    <string name="assistant_pack_version">Для обновления выберите более новую версию пакета.</string>
+    <string name="assistant_pack_missing">Пакет или запрошенная версия отсутствует.</string>
+    <string name="assistant_pack_io">Не удалось получить доступ к пакету. Проверьте файл или подключение к сети.</string>
 
     <!-- Сообщения -->
     <string name="assistant_msg_error">Не удалось выполнить: ошибка базы данных</string>

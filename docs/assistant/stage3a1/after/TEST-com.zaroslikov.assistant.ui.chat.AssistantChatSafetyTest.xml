@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-17T10:23:15.809Z" hostname="IMPERATOR" time="0.263">
+  <properties/>
+  <testcase name="failedContextBlocksPreviewAndSaveUntilRetry" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.187"/>
+  <testcase name="onlyLatestButtonExecutesAndOnlyUndoButtonDeletes" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.025"/>
+  <testcase name="editRequiresNewPreviewAndRejectsBadPrice" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.026"/>
+  <testcase name="clearInvalidatesQueuedTurnsAndButtons" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.006"/>
+  <testcase name="ambiguityAndCancellationRetireOldButtons" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.007"/>
+  <testcase name="quantitiesAndPricesRoundTripAcrossEdits" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.005"/>
+  <testcase name="currencyChangeInvalidatesConfirmation" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-17T20:52:50.978241+00:00",
+  "api": "35",
+  "abi": "x86_64",
+  "emulator": "Medium_Phone",
+  "testApk": "dd0d2e2cacd84f64f5ff92685cb8cbf2c09aa3c2ef0c175b1358e779db46e528",
+  "passed": 1,
+  "prefsEmpty": true
+}

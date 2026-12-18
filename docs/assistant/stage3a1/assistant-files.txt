@@ -1,0 +1,28 @@
+﻿ M assistant/build.gradle.kts
+ M assistant/src/main/java/com/zaroslikov/assistant/di/AssistantModule.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/engine/AssistantContextLoader.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/engine/AssistantEngine.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/engine/CommandExecutor.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/engine/RuleBasedAssistantEngine.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/AssistantNlu.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/EntityResolver.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/RuNumbers.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/RuText.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/SlotExtractor.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/Slots.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/Units.kt
+ D assistant/src/main/java/com/zaroslikov/assistant/settings/AssistantPrefs.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatIntent.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatReduce.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatScreen.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatState.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatViewModel.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/components/ActionEditSheet.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/components/AssistantScaffoldParts.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/util/AssistantFormat.kt
+ M assistant/src/main/res/values/strings.xml
+?? assistant/src/androidTest/java/com/zaroslikov/assistant/ui/chat/AssistantCardTest.kt
+?? assistant/src/main/java/com/zaroslikov/assistant/nlu/WriteValidation.kt
+?? assistant/src/test/java/com/zaroslikov/assistant/nlu/NumbersSafetyTest.kt
+?? assistant/src/test/java/com/zaroslikov/assistant/nlu/SafeDialogueTest.kt
+?? assistant/src/test/java/com/zaroslikov/assistant/ui/chat/AssistantChatSafetyTest.kt

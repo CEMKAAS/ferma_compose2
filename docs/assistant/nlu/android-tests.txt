@@ -1,0 +1,10 @@
+﻿
+com.zaroslikov.assistant.data.history.RoomChatHistoryTest:......
+com.zaroslikov.assistant.ui.chat.AssistantCardTest:......
+com.zaroslikov.assistant.ui.chat.HistoryRestartTest:.
+
+Time: 48.043
+
+OK (13 tests)
+
+

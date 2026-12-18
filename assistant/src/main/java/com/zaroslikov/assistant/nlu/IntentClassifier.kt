@@ -162,6 +162,7 @@ object IntentClassifier {
             IntentType.ADD_PRODUCTION to production,
             IntentType.HELP to help
         )
+        ParseTrace.current?.scores = scores
         val best = scores.maxByOrNull { it.second } ?: return IntentType.UNKNOWN
         if (best.second <= 0) return IntentType.UNKNOWN
         // «Помощь» выигрывает только без данных

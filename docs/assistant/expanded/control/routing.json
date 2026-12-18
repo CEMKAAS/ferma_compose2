@@ -1,0 +1,75 @@
+{
+  "calls": {
+    "numerator": 3,
+    "denominator": 52
+  },
+  "reasons": {
+    "PURPOSE": 2,
+    "TITLE_SPAN": 1
+  },
+  "by_expected_route": {
+    "LLM_REQUIRED": {
+      "numerator": 1,
+      "denominator": 11
+    },
+    "NLU_READY": {
+      "numerator": 2,
+      "denominator": 24
+    },
+    "SAFE_REJECT": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "SLOT_CLARIFICATION": {
+      "numerator": 0,
+      "denominator": 12
+    }
+  },
+  "ids": [
+    "ru-184",
+    "ru-187",
+    "ru-188"
+  ],
+  "errors": [],
+  "alternatives": [
+    "ru-188"
+  ],
+  "choices": {
+    "A": 2,
+    "B": 1
+  },
+  "generation_ms": {
+    "n": 3,
+    "p50": 82.15,
+    "p95": 103.99,
+    "p100": 103.99
+  },
+  "ttft_ms": {
+    "n": 3,
+    "p50": 73.48,
+    "p95": 93.35,
+    "p100": 93.35
+  },
+  "input_tokens": {
+    "n": 3,
+    "p50": 129,
+    "p95": 153,
+    "p100": 153
+  },
+  "output_tokens": {
+    "n": 3,
+    "p50": 2,
+    "p95": 2,
+    "p100": 2
+  },
+  "false_to_true": {
+    "direct": [
+      "ru-188"
+    ],
+    "without_call": []
+  },
+  "true_to_false": {
+    "direct": [],
+    "without_call": []
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "verified_prompts": 780,
+  "dialogues": 66,
+  "stop_types": {
+    "eos": 775,
+    "limit": 5
+  },
+  "failures": {
+    "ru-139": "STOP: limit",
+    "ru-492": "STOP: limit",
+    "ru-496": "STOP: limit",
+    "ru-650": "STOP: limit",
+    "ru-812": "STOP: limit"
+  },
+  "above_1664": [
+    "ru-355",
+    "ru-363",
+    "ru-651",
+    "ru-652"
+  ],
+  "above_1536": [
+    "ru-176",
+    "ru-310",
+    "ru-305",
+    "ru-315",
+    "ru-320",
+    "ru-329",
+    "ru-334",
+    "ru-335",
+    "ru-330",
+    "ru-340",
+    "ru-354",
+    "ru-350",
+    "ru-362",
+    "ru-355",
+    "ru-363",
+    "ru-378",
+    "ru-373",
+    "ru-383",
+    "ru-398",
+    "ru-407",
+    "ru-412",
+    "ru-436",
+    "ru-437",
+    "ru-457",
+    "ru-447",
+    "ru-467",
+    "ru-472",
+    "ru-660",
+    "ru-651",
+    "ru-652",
+    "ru-888",
+    "ru-892"
+  ],
+  "parallel": {
+    "input_tokens": {
+      "n": 780,
+      "p50": 1182,
+      "p95": 1529,
+      "maximum": 1817
+    },
+    "output_tokens": {
+      "n": 780,
+      "p50": 78,
+      "p95": 113,
+      "maximum": 384
+    },
+    "ttft_ms": {
+      "n": 780,
+      "p50": 196.55580003745854,
+      "p95": 401.0146999498829,
+      "maximum": 23291.38129996136
+    },
+    "generation_ms": {
+      "n": 780,
+      "p50": 2832.584699965082,
+      "p95": 4296.7020000796765,
+      "maximum": 26597.8097000625
+    },
+    "tokens_per_second": {
+      "n": 780,
+      "p50": 29.649988333374154,
+      "p95": 35.54280822182421,
+      "maximum": 138.60310748166972
+    }
+  },
+  "single_warm": {
+    "input_tokens": {
+      "n": 30,
+      "p50": 1170,
+      "p95": 1170,
+      "maximum": 1170
+    },
+    "output_tokens": {
+      "n": 30,
+      "p50": 80,
+      "p95": 80,
+      "maximum": 80
+    },
+    "ttft_ms": {
+      "n": 30,
+      "p50": 46.65819997899234,
+      "p95": 59.832299943082035,
+      "maximum": 89.52090004459023
+    },
+    "generation_ms": {
+      "n": 30,
+      "p50": 602.9579999158159,
+      "p95": 752.950599999167,
+      "maximum": 785.319900023751
+    },
+    "tokens_per_second": {
+      "n": 30,
+      "p50": 142.90831075140827,
+      "p95": 144.671156966374,
+      "maximum": 145.54244035983987
+    }
+  },
+  "warm_failures": [],
+  "warm_unique_including_warmup": 1,
+  "warm_equal_to_corpus": 30,
+  "sha256": {
+    "profile.json": "c068d04fa2b47a9a2b909700e1bbd23ce1f5ee556895a210c12cacd839460b36",
+    "measure.py": "4187f8d12c6bfc364a9d78b038af87eac6fccf2d14bf4255fd0a8b4c35f33c3f",
+    "audit.py": "7bea22447ecffb68a3c0bc101a78b8b3cc19c310bc627ea865e86b764693e8fd",
+    "raw.jsonl": "ea706744a2e93f7e3c6b3bce9025c5a551dc8334bcbcd4a9d4291ec11b6a2a7f",
+    "warm.jsonl": "b7906c26a7c5f3fc1f564ec8626c447c7deb193c905d361b00dcec77a2787757"
+  }
+}

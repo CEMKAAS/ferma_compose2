@@ -1,0 +1,560 @@
+{
+  "page_size": 16384,
+  "source": "https://developer.android.com/guide/practices/page-sizes",
+  "runtime_verified": false,
+  "artifacts": [
+    {
+      "path": "assistant\\llm\\build\\outputs\\apk\\androidTest\\debug\\llm-debug-androidTest.apk",
+      "libraries": [
+        {
+          "name": "lib/arm64-v8a/libggml-base.so",
+          "bytes": 1049504,
+          "sha256": "8358cdf73e2fd6bee7479714fe9ff7708a4903f4a845458d53793727875647d8",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1020560,
+              "memsz": 1020560,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1020560,
+              "vaddr": 1036944,
+              "filesz": 25992,
+              "memsz": 28016,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1046552,
+              "vaddr": 1079320,
+              "filesz": 584,
+              "memsz": 5256,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 1020560,
+              "vaddr": 1036944,
+              "filesz": 25992,
+              "memsz": 28016,
+              "flags": 4,
+              "align": 1,
+              "end": 1064960,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 2195456,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/arm64-v8a/libggml-cpu.so",
+          "bytes": 865040,
+          "sha256": "962be34ffc1fe2201553f366f2771ed390ea03bb6a2ce1d04c0c8693c21c7617",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 854544,
+              "memsz": 854544,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 854544,
+              "vaddr": 870928,
+              "filesz": 7888,
+              "memsz": 13808,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 862432,
+              "vaddr": 895200,
+              "filesz": 240,
+              "memsz": 530312,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 854544,
+              "vaddr": 870928,
+              "filesz": 7888,
+              "memsz": 13808,
+              "flags": 4,
+              "align": 1,
+              "end": 884736,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 3260416,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/arm64-v8a/libggml.so",
+          "bytes": 123696,
+          "sha256": "99083c27a80c0e2bd1d60adcde870f63d832f799a7bf51d74e7c16d4c0837128",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 119168,
+              "memsz": 119168,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 119168,
+              "vaddr": 135552,
+              "filesz": 2128,
+              "memsz": 11904,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 121296,
+              "vaddr": 154064,
+              "filesz": 32,
+              "memsz": 2216,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 119168,
+              "vaddr": 135552,
+              "filesz": 2128,
+              "memsz": 11904,
+              "flags": 4,
+              "align": 1,
+              "end": 147456,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 4128768,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/arm64-v8a/libllama.so",
+          "bytes": 4975728,
+          "sha256": "33f4e1dc2a325caa23fc5e51897d40fbac70de732def2746cee6b5d584ce9d0d",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 4854272,
+              "memsz": 4854272,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 4854272,
+              "vaddr": 4870656,
+              "filesz": 116888,
+              "memsz": 126464,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 4971160,
+              "vaddr": 5003928,
+              "filesz": 2200,
+              "memsz": 13760,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 4854272,
+              "vaddr": 4870656,
+              "filesz": 116888,
+              "memsz": 126464,
+              "flags": 4,
+              "align": 1,
+              "end": 4997120,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 4259840,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86_64/libggml-base.so",
+          "bytes": 1094096,
+          "sha256": "0c8a17af86c7c1983eb0d5a86d1d5c9b0690198069673019284a10b7ce991e1e",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 1065216,
+              "memsz": 1065216,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1065216,
+              "vaddr": 1081600,
+              "filesz": 25912,
+              "memsz": 32512,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 1091136,
+              "vaddr": 1123904,
+              "filesz": 592,
+              "memsz": 5248,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 1065216,
+              "vaddr": 1081600,
+              "filesz": 25912,
+              "memsz": 32512,
+              "flags": 4,
+              "align": 1,
+              "end": 1114112,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 9306112,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86_64/libggml-cpu.so",
+          "bytes": 990208,
+          "sha256": "6da1ba23e8256ae17d98876600da310496e49db4515d40d7364062281287ff99",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 979824,
+              "memsz": 979824,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 979824,
+              "vaddr": 996208,
+              "filesz": 7856,
+              "memsz": 19600,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 987680,
+              "vaddr": 1020448,
+              "filesz": 240,
+              "memsz": 530304,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 979824,
+              "vaddr": 996208,
+              "filesz": 7856,
+              "memsz": 19600,
+              "flags": 4,
+              "align": 1,
+              "end": 1015808,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 10403840,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86_64/libggml.so",
+          "bytes": 121048,
+          "sha256": "4775651437eb1abd74188fa937c88c85413490bf8b1c8774dc48319f69f9ec08",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 116688,
+              "memsz": 116688,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 116688,
+              "vaddr": 133072,
+              "filesz": 2040,
+              "memsz": 14384,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 118728,
+              "vaddr": 151496,
+              "filesz": 32,
+              "memsz": 2216,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 116688,
+              "vaddr": 133072,
+              "filesz": 2040,
+              "memsz": 14384,
+              "flags": 4,
+              "align": 1,
+              "end": 147456,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 11403264,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86_64/libllama.so",
+          "bytes": 5433352,
+          "sha256": "9ab067bba4e86ce1a38869486abffc2773b918050c01800597cab2c564a81710",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 5311984,
+              "memsz": 5311984,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 5311984,
+              "vaddr": 5328368,
+              "filesz": 116800,
+              "memsz": 127504,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 5428784,
+              "vaddr": 5461552,
+              "filesz": 2200,
+              "memsz": 13792,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 5311984,
+              "vaddr": 5328368,
+              "filesz": 116800,
+              "memsz": 127504,
+              "flags": 4,
+              "align": 1,
+              "end": 5455872,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 11534336,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/arm64-v8a/libferma_llm.so",
+          "bytes": 54120,
+          "sha256": "1900061c86f13d241acfc99a9a5720da984d408978130c4e6484bef956392969",
+          "elf_bits": 64,
+          "machine": 183,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 50224,
+              "memsz": 50224,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 50224,
+              "vaddr": 66608,
+              "filesz": 1480,
+              "memsz": 15312,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 51704,
+              "vaddr": 84472,
+              "filesz": 48,
+              "memsz": 2304,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 50224,
+              "vaddr": 66608,
+              "filesz": 1480,
+              "memsz": 15312,
+              "flags": 4,
+              "align": 1,
+              "end": 81920,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 16990208,
+          "zip_aligned_16k": true
+        },
+        {
+          "name": "lib/x86_64/libferma_llm.so",
+          "bytes": 52848,
+          "sha256": "7efaf0982326e0c21b76191519ba14a9aa05d2ba5eb2102cd699268669968830",
+          "elf_bits": 64,
+          "machine": 62,
+          "applicable_64bit_android": true,
+          "headers": [
+            {
+              "type": "LOAD",
+              "offset": 0,
+              "vaddr": 0,
+              "filesz": 49008,
+              "memsz": 49008,
+              "flags": 5,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 49008,
+              "vaddr": 65392,
+              "filesz": 1424,
+              "memsz": 16528,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "LOAD",
+              "offset": 50432,
+              "vaddr": 83200,
+              "filesz": 48,
+              "memsz": 2288,
+              "flags": 6,
+              "align": 16384
+            },
+            {
+              "type": "GNU_RELRO",
+              "offset": 49008,
+              "vaddr": 65392,
+              "filesz": 1424,
+              "memsz": 16528,
+              "flags": 4,
+              "align": 1,
+              "end": 81920,
+              "end_aligned_16k": true
+            }
+          ],
+          "errors": [],
+          "status": "PASS",
+          "zip_compressed": false,
+          "zip_data_offset": 9240576,
+          "zip_aligned_16k": true
+        }
+      ],
+      "zipalign": {
+        "status": "PASS",
+        "command": [
+          "D:\\Programms\\Android\\Sdk\\build-tools\\36.0.0\\zipalign.exe",
+          "-v",
+          "-c",
+          "-P",
+          "16",
+          "4",
+          "assistant\\llm\\build\\outputs\\apk\\androidTest\\debug\\llm-debug-androidTest.apk"
+        ],
+        "exit_code": 0,
+        "stdout": "Verifying alignment of assistant\\llm\\build\\outputs\\apk\\androidTest\\debug\\llm-debug-androidTest.apk (4)...\n      41 classes.dex (OK - compressed)\n 1990072 classes2.dex (OK - compressed)\n 2044010 classes4.dex (OK - compressed)\n 2048395 classes5.dex (OK - compressed)\n 2095651 classes7.dex (OK - compressed)\n 2195456 lib/arm64-v8a/libggml-base.so (OK)\n 3260416 lib/arm64-v8a/libggml-cpu.so (OK)\n 4128768 lib/arm64-v8a/libggml.so (OK)\n 4259840 lib/arm64-v8a/libllama.so (OK)\n 9306112 lib/x86_64/libggml-base.so (OK)\n10403840 lib/x86_64/libggml-cpu.so (OK)\n11403264 lib/x86_64/libggml.so (OK)\n11534336 lib/x86_64/libllama.so (OK)\n16967737 AndroidManifest.xml (OK - compressed)\n16968920 resources.arsc (OK)\n16970039 DebugProbesKt.bin (OK - compressed)\n16970860 LICENSE-junit.txt (OK - compressed)\n16975116 META-INF/androidx.tracing_tracing.version (OK)\n16975192 META-INF/kotlinx_coroutines_core.version (OK)\n16975252 junit/runner/logo.gif (OK)\n16976272 junit/runner/smalllogo.gif (OK)\n16977229 kotlin/annotation/annotation.kotlin_builtins (OK - compressed)\n16977847 kotlin/collections/collections.kotlin_builtins (OK - compressed)\n16979816 kotlin/concurrent/atomics/atomics.kotlin_builtins (OK - compressed)\n16981001 kotlin/coroutines/coroutines.kotlin_builtins (OK - compressed)\n16981189 kotlin/internal/internal.kotlin_builtins (OK - compressed)\n16981607 kotlin/kotlin.kotlin_builtins (OK - compressed)\n16987176 kotlin/ranges/ranges.kotlin_builtins (OK - compressed)\n16988624 kotlin/reflect/reflect.kotlin_builtins (OK - compressed)\n 2049664 classes3.dex (OK - compressed)\n 2126532 classes6.dex (OK - compressed)\n16990208 lib/arm64-v8a/libferma_llm.so (OK)\n 9240576 lib/x86_64/libferma_llm.so (OK)\nVerification successful\n",
+        "stderr": ""
+      },
+      "sha256": "54a4499125f378e356e3ed0e7fa08d5fa4f007bd878f4a445246e7b22bb5a458",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS"
+}

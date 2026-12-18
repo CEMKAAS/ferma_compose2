@@ -9,6 +9,10 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.zaroslikov.calendar.ui.calendarNavGraph
+import com.zaroslikov.calendar.ui.calendarRoute
+import com.zaroslikov.todo.ui.navigation.TodoDestination
+import com.zaroslikov.todo.ui.navigation.todoNavGraph
 import com.zaroslikov.assistant.ui.navigation.AssistantDestination
 import com.zaroslikov.assistant.ui.navigation.assistantNavGraph
 import com.zaroslikov.crm.ui.navigation.CrmDestination
@@ -85,6 +89,8 @@ fun ProjectNavHost(
                 },
                 navigateToEdit = { rootNavController.navigate("${WarehouseEditDestination.route}/${it}") },
                 navigateToNote = { navController.navigate("${NoteDestination.route}/${it}") },
+                navigateToTasks = { navController.navigate("${TodoDestination.route}/$it") { launchSingleTop = true } },
+                navigateToCalendar = { navController.navigate(calendarRoute(it)) { launchSingleTop = true } },
                 navigateToAssistant = {
                     navController.navigate(AssistantDestination.routeFor(it))
                     AppMetrica.reportEvent("Переход в помощник")
@@ -139,6 +145,8 @@ fun ProjectNavHost(
 
         // Раздел CRM живёт в модуле :crm, граф экранов подключается целиком
         crmNavGraph(navController)
+        todoNavGraph(navController)
+        calendarNavGraph(navController)
 
         // Чат помощника — модуль :assistant
         assistantNavGraph(navController)

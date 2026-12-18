@@ -1,0 +1,174 @@
+{
+  "calls": {
+    "numerator": 45,
+    "denominator": 832
+  },
+  "reasons": {
+    "PURPOSE": 19,
+    "TITLE": 23,
+    "PAYMENT": 2,
+    "CONTEXT": 1
+  },
+  "by_expected_route": {
+    "LLM_REQUIRED": {
+      "numerator": 10,
+      "denominator": 124
+    },
+    "NLU_READY": {
+      "numerator": 29,
+      "denominator": 433
+    },
+    "SAFE_REJECT": {
+      "numerator": 3,
+      "denominator": 74
+    },
+    "SLOT_CLARIFICATION": {
+      "numerator": 3,
+      "denominator": 201
+    }
+  },
+  "ids": [
+    "ru-029",
+    "ru-062",
+    "ru-064",
+    "ru-084",
+    "ru-089",
+    "ru-130",
+    "ru-141",
+    "ru-207",
+    "ru-588",
+    "ru-609",
+    "ru-615",
+    "ru-640",
+    "ru-647",
+    "ru-649",
+    "ru-701",
+    "ru-709",
+    "ru-714",
+    "ru-719",
+    "ru-722",
+    "ru-728",
+    "ru-739",
+    "ru-740",
+    "ru-741",
+    "ru-743",
+    "ru-744",
+    "ru-746",
+    "ru-747",
+    "ru-748",
+    "ru-750",
+    "ru-754",
+    "ru-755",
+    "ru-757",
+    "ru-774",
+    "ru-776",
+    "ru-779",
+    "ru-782",
+    "ru-790",
+    "ru-853",
+    "ru-889",
+    "ru-894",
+    "ru-902",
+    "ru-908",
+    "ru-920",
+    "ru-930",
+    "ru-934"
+  ],
+  "errors": [],
+  "alternatives": [
+    "ru-029",
+    "ru-062",
+    "ru-064",
+    "ru-084",
+    "ru-089",
+    "ru-130",
+    "ru-141",
+    "ru-207",
+    "ru-609",
+    "ru-640",
+    "ru-649",
+    "ru-701",
+    "ru-714",
+    "ru-739",
+    "ru-740",
+    "ru-743",
+    "ru-746",
+    "ru-747",
+    "ru-748",
+    "ru-754",
+    "ru-755",
+    "ru-779",
+    "ru-782",
+    "ru-790",
+    "ru-853",
+    "ru-889",
+    "ru-894",
+    "ru-902",
+    "ru-908",
+    "ru-920",
+    "ru-930"
+  ],
+  "choices": {
+    "B": 31,
+    "A": 14
+  },
+  "generation_ms": {
+    "n": 45,
+    "p50": 84.04,
+    "p95": 104.04,
+    "p100": 123.8
+  },
+  "ttft_ms": {
+    "n": 45,
+    "p50": 74.03,
+    "p95": 92.89,
+    "p100": 107.55
+  },
+  "input_tokens": {
+    "n": 45,
+    "p50": 188,
+    "p95": 199,
+    "p100": 213
+  },
+  "output_tokens": {
+    "n": 45,
+    "p50": 2,
+    "p95": 2,
+    "p100": 2
+  },
+  "false_to_true": {
+    "direct": [
+      "ru-029",
+      "ru-640",
+      "ru-853",
+      "ru-920",
+      "ru-930"
+    ],
+    "without_call": []
+  },
+  "true_to_false": {
+    "direct": [
+      "ru-141",
+      "ru-207",
+      "ru-609",
+      "ru-649",
+      "ru-739",
+      "ru-740",
+      "ru-743",
+      "ru-746",
+      "ru-754",
+      "ru-779",
+      "ru-782",
+      "ru-889",
+      "ru-894",
+      "ru-908"
+    ],
+    "without_call": [
+      "ru-142",
+      "ru-143",
+      "ru-144",
+      "ru-650",
+      "ru-895"
+    ]
+  }
+}

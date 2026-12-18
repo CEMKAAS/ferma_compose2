@@ -1,0 +1,353 @@
+{
+  "utc": "2026-12-17T20:54:54.445308+00:00",
+  "jvm_counts": {
+    "assistant/core": 9,
+    "assistant/tools": 2,
+    "assistant/voice": 3,
+    "assistant/llm": 6,
+    "assistant": 131
+  },
+  "total": 151,
+  "skipped": 0,
+  "errors": 0,
+  "failures": 0,
+  "apks": {
+    "app-debug.apk": {
+      "sha256": "48b9b9417ffd8618079c7dc0431f21d81a1e6088cc9ac6c79d097095edc2292a",
+      "bytes": 62614588,
+      "model_or_llama_library": []
+    },
+    "assistant-debug-androidTest.apk": {
+      "sha256": "dd0d2e2cacd84f64f5ff92685cb8cbf2c09aa3c2ef0c175b1358e779db46e528",
+      "bytes": 21938714,
+      "model_or_llama_library": []
+    }
+  },
+  "changes_from_baseline": {
+    "added": [
+      "assistant/core/build.gradle.kts",
+      "assistant/core/src/main/kotlin/com/zaroslikov/assistant/core/Conversation.kt",
+      "assistant/core/src/main/kotlin/com/zaroslikov/assistant/core/Recognition.kt",
+      "assistant/core/src/main/kotlin/com/zaroslikov/assistant/core/Router.kt",
+      "assistant/core/src/main/kotlin/com/zaroslikov/assistant/speech/SpeechInput.kt",
+      "assistant/core/src/test/kotlin/com/zaroslikov/assistant/core/ConversationTest.kt",
+      "assistant/src/main/java/com/zaroslikov/assistant/engine/FarmMapping.kt",
+      "assistant/src/main/java/com/zaroslikov/assistant/engine/NluAdapter.kt",
+      "assistant/src/main/java/com/zaroslikov/assistant/nlu/DetailedTurn.kt",
+      "assistant/src/main/java/com/zaroslikov/assistant/nlu/TokenSource.kt",
+      "assistant/src/test/java/com/zaroslikov/assistant/engine/FarmMappingTest.kt",
+      "assistant/src/test/java/com/zaroslikov/assistant/nlu/DetailedTurnTest.kt",
+      "assistant/tools/build.gradle.kts",
+      "assistant/tools/src/main/kotlin/com/zaroslikov/assistant/tools/FarmArguments.kt",
+      "assistant/tools/src/main/kotlin/com/zaroslikov/assistant/tools/FarmCommands.kt",
+      "assistant/tools/src/test/kotlin/com/zaroslikov/assistant/tools/FarmCommandsTest.kt",
+      "assistant/voice/build.gradle.kts",
+      "assistant/voice/src/main/java/com/zaroslikov/assistant/speech/AndroidSpeechInput.kt",
+      "assistant/voice/src/main/java/com/zaroslikov/assistant/speech/SpeechSessions.kt",
+      "assistant/voice/src/test/java/com/zaroslikov/assistant/speech/SpeechSessionsTest.kt"
+    ],
+    "modified": [
+      "assistant/.gitignore",
+      "assistant/build.gradle.kts",
+      "assistant/llm/build.gradle.kts",
+      "assistant/src/main/java/com/zaroslikov/assistant/di/AssistantModule.kt",
+      "assistant/src/main/java/com/zaroslikov/assistant/engine/AssistantEngine.kt",
+      "assistant/src/main/java/com/zaroslikov/assistant/engine/RuleBasedAssistantEngine.kt",
+      "assistant/src/main/java/com/zaroslikov/assistant/nlu/AssistantNlu.kt",
+      "assistant/src/main/java/com/zaroslikov/assistant/nlu/EntityResolver.kt",
+      "assistant/src/main/java/com/zaroslikov/assistant/nlu/IntentClassifier.kt",
+      "assistant/src/main/java/com/zaroslikov/assistant/nlu/RuText.kt",
+      "assistant/src/main/java/com/zaroslikov/assistant/nlu/SlotExtractor.kt",
+      "assistant/src/main/java/com/zaroslikov/assistant/nlu/WriteValidation.kt",
+      "assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatViewModel.kt",
+      "assistant/src/test/java/com/zaroslikov/assistant/ui/chat/AssistantChatSafetyTest.kt",
+      "settings.gradle.kts"
+    ],
+    "removed": [
+      "assistant/src/main/java/com/zaroslikov/assistant/speech/AndroidSpeechInput.kt",
+      "assistant/src/main/java/com/zaroslikov/assistant/speech/SpeechInput.kt"
+    ]
+  },
+  "sources": {
+    "assistant/.gitignore": "d231965f47e0cf795e685cd77cef34ee9d5fb39450c1d90d41976d9a3d89c373",
+    "assistant/build.gradle.kts": "a1f07425762422e4602e3ef1f4209faf599b2e2e2a9bfe0e6d80103977a0d92a",
+    "assistant/core/build.gradle.kts": "54901338425cabd0b75c903e565a12ca88e7680dfc48e5f57778b9dde5836332",
+    "assistant/core/src/main/kotlin/com/zaroslikov/assistant/core/Conversation.kt": "cd38cacc22321eaa93e3b61145215ad4288d8656e37a3187e1aec8a3370986a0",
+    "assistant/core/src/main/kotlin/com/zaroslikov/assistant/core/Recognition.kt": "33b2c21dce1c78b02ac8c0bac847a1a17ae8551c86ab2389eba3e5d07119b53a",
+    "assistant/core/src/main/kotlin/com/zaroslikov/assistant/core/Router.kt": "13fdaba73582b49575d7983cb2019fa37540e6d469260109a3908bcb84cf0084",
+    "assistant/core/src/main/kotlin/com/zaroslikov/assistant/speech/SpeechInput.kt": "e33d38b52efd2cec5a4c38edd2851a5f9494430607e9b2b21d9a591fa7139ca9",
+    "assistant/core/src/test/kotlin/com/zaroslikov/assistant/core/ConversationTest.kt": "ca7a02af500f960f92a13edfbee4a1e6b7dc9cc27aa789d6364ba420a41659d2",
+    "assistant/llm/build.gradle.kts": "7147abcfeddf390219cb3daa1a5ba9986f13318061022bda734a81ea006e5846",
+    "assistant/src/androidTest/java/com/zaroslikov/assistant/ui/chat/AssistantCardTest.kt": "eab2cc453cca8c387b30ff9dda7d8aa1d1c610c4dbcea8e80c54cab4c97944a2",
+    "assistant/src/main/AndroidManifest.xml": "14b3c659fe5c6c227e5ba69978da7fe7d69562d47813610ea8130353b4b42b7b",
+    "assistant/src/main/java/com/zaroslikov/assistant/di/AssistantModule.kt": "1b1f2748327de9f3631fe1eaf3a1f8656d936f73aa8328f3be62695b913df630",
+    "assistant/src/main/java/com/zaroslikov/assistant/engine/AnalyticsService.kt": "ade421ddc50687479db4ba1ae0701850c936cd9f545596fa2cb19516d4d75418",
+    "assistant/src/main/java/com/zaroslikov/assistant/engine/AssistantContextLoader.kt": "e7ea6b345b4b8692b7238124cc05e0e8acb07019295a9ab51230d70b9aaf34fc",
+    "assistant/src/main/java/com/zaroslikov/assistant/engine/AssistantEngine.kt": "5353804e19d60a06ba21fbe337befa541bae8caaf04dd15a32a80055cb607f1f",
+    "assistant/src/main/java/com/zaroslikov/assistant/engine/CommandExecutor.kt": "35e3eaeab6710b00723c611d6885704934d7303cac8af3f0ced6d4e0133c56f6",
+    "assistant/src/main/java/com/zaroslikov/assistant/engine/FarmMapping.kt": "3147cb6436d856642a0dfdb17ef60d5a47e03aefbf9937ae94b4e36243bf4a44",
+    "assistant/src/main/java/com/zaroslikov/assistant/engine/NluAdapter.kt": "433e697bd1fd443642b1dd207fd86163eb2127ab5e5c66179f8c8ea75ae01ec9",
+    "assistant/src/main/java/com/zaroslikov/assistant/engine/RuleBasedAssistantEngine.kt": "c8c51091965139ed2838fe5ac8498e3786b1df50944bb1552d1133ffd5286424",
+    "assistant/src/main/java/com/zaroslikov/assistant/model/ChatModels.kt": "a399435b48b9ccddfbecf860319de9db818215a6d25566ef0e40915d157011fc",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/AssistantNlu.kt": "fac12547fb9d9c24ebcc43a057e6d5721afe42fd98d163208f8c296721cabd2a",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/DetailedTurn.kt": "f26b9c70f9b5d9ae4b4cd2266292eaf987f7314caf916b0c4fa6c9600df8b992",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/Dialogue.kt": "b116cd4703c8fe2c6c7dd3e79fec2aad63fd290d4b67e9f630d406be92459fb6",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/DraftUpdate.kt": "c649a0e706fbed8af03de4912b811b64ca8e6dd5f5baa1ecb6a8b0cdee1cfbad",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/EntityResolver.kt": "1f52f9c65cea210b2588127cb1cdabe70bc97cdebf0e25daca4c64ebe509631a",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/IntentClassifier.kt": "9a7587b0cef9500ba54f64034bf835d1489a117b25f797c2ce167b56de90835e",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/Lexicon.kt": "597920e314f73b4ac8214bcb0038c053b5b0a62e19dd28a294ddb69d40b407d0",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/RuDates.kt": "1b222905770271b9d4da03243c0e1f10b2e078e12e4710a12debc401b6de037d",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/RuNumbers.kt": "0a12e5325fcbd34ce45c089c376bbee1b59785b45053da739d5eae6dd2f9e966",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/RuStemmer.kt": "932a430e653c9063dc42161f937163d98fd05c0cf24dc81bb348095f564a970a",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/RuText.kt": "afb89bbe23fc9307d2e1174e2e0ace4bddb58d6ae39442626f39268f1322746f",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/SlotExtractor.kt": "b2cbc9adf2a97e2b2728a5bd825ae49cae1fcd3df1c5c6a1ffc352fc01fe1223",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/Slots.kt": "7a8cdd78cc699e4157877b36c907ba748a239b907fd16deeaa5bc9c706ae8b19",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/TokenSource.kt": "1d4d635a3d70b8190fcf8d3291c6bd5bc1cfdfcf3c1b5f692dfceac5b1dab58f",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/TurnGuard.kt": "ef4ee44f164bd0f2826483e2ab679dc99879e64619a430d50a60d8476a2ff80c",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/Units.kt": "a7ba88ed6bd64fbeb698a5a73c3d4e6de3c85a838737cb020ac6b5fd7580b478",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/WriteValidation.kt": "0a0b18db98d1fffc48e8b80f5cad03bbd8affdf1c7e552c899a45e87a9cc9d32",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/base/AssistantBaseViewModel.kt": "314a7461d449750c5ea19a51799af38db35d598edef82a6efa3c25d7543bb424",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatIntent.kt": "c55e491a58a5055aa56994fed153474483f17ab99fa8d065eaaeecd2a0b92310",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatReduce.kt": "e24d6c8f9e7c086a8523d8be8f3f51d078917ab9214189151b8633be5f5f19b9",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatScreen.kt": "542fdff255daaad7b2045e39ebd380b699fdd98d09e53f5eca8e3758f9be28ef",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatState.kt": "dce8903fb7456f49bce897a5ac2cd0f6330b611b21e2fe729622ca0cef136447",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatViewModel.kt": "4d24ec37453bf2f11c0a128ed68c2497029f9c4bfc19cf753e6ece1f82af2cd9",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/components/ActionEditSheet.kt": "8ad0a7caa2914bb286a70223f8ba5aa12a2900d444ca74213ba887dc8b282605",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/components/AssistantScaffoldParts.kt": "6e089786c7b2454f253611aa5d9027a3e235e5a7ddd24c85aaeb5dfdbfdb4de0",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/components/ChatBubble.kt": "c2675a58d14bba0fe568c6d8d616e131ab50bfaee74693500ad84c5efd02ebd9",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/components/ChatInputBar.kt": "72203745da7a0a028e77c10b2e27d02bbb85d4ec2ea40b9bba26c84fad390107",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/navigation/AssistantNavGraph.kt": "77cdb7bb86af79bd9c1e7bc34e9ffe5f3d35df84700db5f8b9d0a7c84e16a726",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/theme/AssistantColors.kt": "4a207b99c5ea1f82916a4b152071c116e25b2d4d7c4ce558ab2b498464b7a91f",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/theme/AssistantTextStyles.kt": "d817b14190e486272c16a931339d906bc344eef5c81e0a276dd5b4fb45d72747",
+    "assistant/src/main/java/com/zaroslikov/assistant/util/AssistantFormat.kt": "fdd483fa41ebc5b0cd40edfe18906e01ef7149f8eb88c01dbac860c7e30af23a",
+    "assistant/src/main/res/values/strings.xml": "203a579a67db3776e855697cf17381ba2250f6f0cf4dbf3f92f6637bba1aeff3",
+    "assistant/src/test/java/com/zaroslikov/assistant/engine/AnalyticsSelectionTest.kt": "a243e6739f33dae59c4b55da4cc4a631256f398aa114cbac118636b0d7330dea",
+    "assistant/src/test/java/com/zaroslikov/assistant/engine/FarmMappingTest.kt": "14289ed4a0cbed9fee6d4355005b12f4d74083615f7908d8fd7d9d7e02f0ab9a",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/AmountCorrectionTest.kt": "fde5a5d83772eac82501e4d49b68afbf89d67387c23e0e1fbe85acce59a4603b",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/AssistantNluTest.kt": "d7ce4a775925da363406ab04bbb3012730481cbaa77d5cc93fbbb4b4b2679233",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/DetailedTurnTest.kt": "ecac5def3da4d6b721718da81b0760540ea1a7a52b5c89bc773dadb7a375bfab",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/DialogTurnsTest.kt": "83ffc187abd7e2645c4f08e0667098e5e68458ea3428cd2f35b9b72935b49c7a",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/DialogueStateTest.kt": "fd979d6ce2437213065ed0b035f6c836e3dbda145756c3f918fcf63f79a39bd5",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/ExtractionTest.kt": "6eb96350b930fbdffb38a865cb3dc6b0e34646303d120b4df8c24e0fe094e4ce",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/NumbersSafetyTest.kt": "bc80fe072201a189e457eb3ad47344ff2617c2a4c5e580322019a8ba4ed10339",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/ProjectDialogueTest.kt": "d2cf59caa76f5c31d26d87d13a632aa4f89f3212621733acb61f653491264a09",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/SafeDialogueTest.kt": "7addd2815f87a276c9a199b606470765c39e0def0d338330f767b809fb3e32c1",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/ValidationTest.kt": "6a00afb40157043b463462afc3ddac6c1c855ce5455e31deccfe7a936ddf1bcc",
+    "assistant/src/test/java/com/zaroslikov/assistant/ui/chat/AssistantChatSafetyTest.kt": "cd07221d62a2930059ffde400e61c5677448e3f6fa007d3e628d4b1d64f28a2e",
+    "assistant/tools/build.gradle.kts": "ac472379ab929eddd7682ac05300cff5483c7ff7a8c75fb325ca462ff3348f3a",
+    "assistant/tools/src/main/kotlin/com/zaroslikov/assistant/tools/FarmArguments.kt": "720ef0a5f9f2f1e8b0adce0bdb0380131a0752c2cdbe3b757d17ef23f7b44a2a",
+    "assistant/tools/src/main/kotlin/com/zaroslikov/assistant/tools/FarmCommands.kt": "e35b1728edb550b1636b4e0807a7592c288dd4513ce5a0ed170bc903c4cdff0a",
+    "assistant/tools/src/test/kotlin/com/zaroslikov/assistant/tools/FarmCommandsTest.kt": "daf6b396f199a29e562f2e8769e917191e4578ddf06e97c2f5f1a673ba1fed97",
+    "assistant/voice/build.gradle.kts": "047603486f1bc7efdcc6edb6a5a42d6f687e5679b0af53024ccc24b38f77b210",
+    "assistant/voice/src/main/java/com/zaroslikov/assistant/speech/AndroidSpeechInput.kt": "7a3cc85051cab3b53852323a8637056f9262657e4cf580ba9b06f0d8296a5f53",
+    "assistant/voice/src/main/java/com/zaroslikov/assistant/speech/SpeechSessions.kt": "6403dcbecb7211880f5843ce185a42200528917cd2fecec60c9d2474cad22f3f",
+    "assistant/voice/src/test/java/com/zaroslikov/assistant/speech/SpeechSessionsTest.kt": "4323d02116854148d5c311170111f03fff132f74853a3114161d672fb5fabd1b",
+    "docs/assistant/stage3a11/Main.kt": "58844eb1d28bdb2b912b137423087a5122dccbbc63673b193475b6aafb40638e",
+    "domain/src/main/java/com/zaroslikov/domain/models/enums/AnimalSpecies.kt": "561f24010125c3ef98b9dec29dd205c34f5790f9d9b7b7c68b7f2ec8d50e2b3d",
+    "domain/src/main/java/com/zaroslikov/domain/models/enums/ProductOrigin.kt": "c24aa8b2cbbabc8adfa2a3bcf724727c7ee509df00111d6b6c1411bdb67c1cbd",
+    "domain/src/main/java/com/zaroslikov/domain/models/enums/Suffix.kt": "c388e986bd0b34f2ef76a8bacc75f6a52acbaf8b1be2078419c2d2eb732f061c",
+    "domain/src/main/java/com/zaroslikov/domain/models/enums/TypeEgg.kt": "f1d3828a6f638117c7d213d60d0af20d69357030ed8899a667001d1bc22b48f6",
+    "gradle/libs.versions.toml": "568dcc4033099a541d290f4295fcc3f690e59aee81325fe3f5c0ec753ca32401",
+    "gradle/wrapper/gradle-wrapper.properties": "bf0da8f0c11ad87d09d0f147cbf35a0c60c8785e909362c21b8d133c6ac91b81",
+    "settings.gradle.kts": "c2842382a5a16718e8f470caf56001c757a2819681e528ce6705d224bb6c6b2b"
+  },
+  "tests": {
+    "assistant/core": {
+      "com.zaroslikov.assistant.core.ConversationTest": [
+        "expiredHiddenDraftIsReportedBeforeTheNextTurn",
+        "staleAnswerCannotReplaceAnOpenQuestionOrItsDraft",
+        "clearCancelsActiveAndQueuedTurnsEvenIfEngineFinishesLate",
+        "simpleRequestStaysLocalAndPreviewIsSingleUse",
+        "projectChangeDuringRecognitionCancelsEvenANonCooperativeResult",
+        "editAndProjectSwitchRetireTheOriginalButton",
+        "unavailableTimeoutAndExceptionDoNotCreateCards",
+        "queuedTurnsSeePriorResultsAndRepetitionsDoNotExtendDeadline",
+        "duplicateAndWrongVersionAreRejected"
+      ]
+    },
+    "assistant/tools": {
+      "com.zaroslikov.assistant.tools.FarmCommandsTest": [
+        "incompleteAndAmbiguousAreDistinct",
+        "saleContractV1"
+      ]
+    },
+    "assistant/voice": {
+      "com.zaroslikov.assistant.speech.SpeechSessionsTest": [
+        "cancelRejectsLateEventsEvenAfterRestart",
+        "errorCannotBeOverwrittenByTextOrPartials",
+        "firstTerminalEventWinsEvenAfterConsumption"
+      ]
+    },
+    "assistant/llm": {
+      "com.zaroslikov.assistant.llm.FakeEngineTest": [
+        "russianAndJson"
+      ],
+      "com.zaroslikov.assistant.llm.JniLifecycleTest": [
+        "cancelledLoadRollsBackReturnedNativeHandle",
+        "unloadCancelsProducerWithBlockedCollector",
+        "cancelReleasesOwnerWithBlockedCollector",
+        "generationCannotStartBetweenUnloadCancelAndLock",
+        "coroutineCancellationAbortsNativePrefill"
+      ]
+    },
+    "assistant": {
+      "com.zaroslikov.assistant.engine.AnalyticsSelectionTest": [
+        "salesUseMatchingRecordsForRevenueAndBuyers",
+        "productionDoesNotMixUnitsOrPurchasedStock",
+        "warehouseUsesOriginAndUnit"
+      ],
+      "com.zaroslikov.assistant.engine.FarmMappingTest": [
+        "malformedMetadataCannotBeDecoded",
+        "readAndFollowUpPreserveSelectedProductAndAlternatives",
+        "draftsKeepOptionalValuesCandidatesAndIssues"
+      ],
+      "com.zaroslikov.assistant.nlu.AmountCorrectionTest": [
+        "priceEditCannotTruncateOrRestoreQuantity",
+        "groupMarkerAndSpeciesCountAreNotPurchasePrices",
+        "checkTotalInTheRateUnit",
+        "spokenFractionsAndUnknownPackaging",
+        "preserveAmbiguousRateUntilUserChoosesBasis",
+        "preserveQuantityWhenChangingNoteOrCategory",
+        "onlyExplicitPriceCanCreatePurchase",
+        "unrelatedInvalidCorrectionCannotHideMissingExpenseQuantity",
+        "mixedDateCorrectionDoesNotReturnPartiallyUpdatedCard",
+        "cancelledCardCannotBeRevivedByYes"
+      ],
+      "com.zaroslikov.assistant.nlu.AssistantNluTest": [
+        "explicit year and total do not override an explicit month",
+        "production with animal and yesterday",
+        "animal purchase price without preposition",
+        "stemmer unifies forms",
+        "half liter",
+        "sale without price asks",
+        "production from animal resolves known animal",
+        "entity resolver fuzzy",
+        "confirm and cancel",
+        "expense without price asks",
+        "analysis default period is current month and not explicit",
+        "analysis animals by species",
+        "production with liters and lexicon title",
+        "expense product with price and no verb",
+        "numbers words",
+        "analysis summary for product",
+        "money received for a product is a sale not production",
+        "animal purchase with price",
+        "analysis sales of product",
+        "animal bull is male",
+        "thousands merge only in money context",
+        "analysis expenses all time",
+        "slot fill completes pending production",
+        "selling or losing an animal is unsupported, not a new animal",
+        "expense electricity",
+        "unknown",
+        "expense with quantity and total",
+        "sale price per unit via currency and unit",
+        "expense with only amount",
+        "production without verb defaults to production",
+        "production eggs with word numbers and tens",
+        "help",
+        "dates",
+        "analysis for named month",
+        "sale price fill with bare number is price not count",
+        "analysis revenue previous month",
+        "tokenizer splits glued units and parses word numbers",
+        "sale known buyer fuzzy",
+        "analysis production for month",
+        "sale with two bare numbers",
+        "animal group of chickens",
+        "sale with total price",
+        "sale inherits product origin of a known product",
+        "animal cow with name",
+        "multiword known title wins",
+        "sale thousands with space",
+        "production missing count asks",
+        "date with month name",
+        "feed for cows is expense not animal",
+        "unknown product is kept raw and capitalized",
+        "weak words alone do not confirm",
+        "sale with per unit price and buyer",
+        "analysis stock"
+      ],
+      "com.zaroslikov.assistant.nlu.DetailedTurnTest": [
+        "tokenOffsetsSurviveNormalizationSplittingAndMerging",
+        "diagnosticsDoNotSuppressReasonsOrChangeTheTurn",
+        "rankingsExposeTiesWithoutChangingTheDecision",
+        "correctionPreservesOldValuesAndRecordsTheirSource"
+      ],
+      "com.zaroslikov.assistant.nlu.DialogTurnsTest": [
+        "analyticsAsksForUnitOrOrigin",
+        "correctionsKeepAllUnrelatedSaleFields",
+        "changeExpenseQuantityAndPrice",
+        "newProductRequiresFreshUnitAndOrigin",
+        "conversationAndUnsupportedOperationsProduceNoWrite",
+        "newWriteNeedsChoiceAndCancellationDominatesCorrection"
+      ],
+      "com.zaroslikov.assistant.nlu.DialogueStateTest": [
+        "changingOperationRequiresChoiceEvenAfterNo",
+        "invalidCalendarDayCannotBecomePriceOrQuantity",
+        "analysisFollowUpLeavesSaleIntact",
+        "unknownBuyerCorrectionNeedsClarification",
+        "noDetachedEditOrMultipleItemsCanBecomeAWrite",
+        "amountAndScaleNeverSilentlyChangeAnotherField"
+      ],
+      "com.zaroslikov.assistant.nlu.ExtractionTest": [
+        "expenseNeedsPriceBasis",
+        "groupMarkerRestrictsCandidates",
+        "noteNumbersAndDatesAreNotBusinessFields",
+        "contradictoryPriceDoesNotBecomeTotal",
+        "amountAloneDoesNotSupplyProductQuantity",
+        "sameNamedShopsNeedBranch",
+        "unitRateDoesNotInventOneLitre"
+      ],
+      "com.zaroslikov.assistant.nlu.NumbersSafetyTest": [
+        "scaleBindsToTheNumberBeforeTheCurrency",
+        "minusRemainsPartOfAmount",
+        "conversionPreservesDimensionsAndRejectsOverflow"
+      ],
+      "com.zaroslikov.assistant.nlu.ProjectDialogueTest": [
+        "cardinalQuantityDoesNotConflictWithBuyerBranch",
+        "unknownAndAmbiguousNamesNeedClarification",
+        "explicitBuyerQualifierCannotBeReplacedByTheOnlyKnownMatch",
+        "distinctOperationsAndUnsupportedWritesNeverProduceCards",
+        "analysisFollowUpRespectsTheLiveDirectoryAndFullDate",
+        "anotherProjectAndConflictingOriginsNeverSelectOneProductSilently",
+        "textCannotChangeProjectsOrBypassTheButton",
+        "ambiguousBuyerIsNotAnExpenseOrAnArbitraryCustomer",
+        "cancellationInvalidatesTheCardAndAllSubsequentTextConfirmations"
+      ],
+      "com.zaroslikov.assistant.nlu.SafeDialogueTest": [
+        "correctionAndClarificationAreDifferent",
+        "clarificationKeepsPriceQuantityAndOrigin",
+        "refusalsAndUnrelatedRequests",
+        "priceCorrectionKeepsSaleAndResetsBasis",
+        "unrelatedWordsDontReplaceFields",
+        "invalidSlotCanBeReplacedWithoutLosingOtherFields",
+        "similarNamesNeedAChoice",
+        "invalidAmountsAndDates",
+        "unitsAndScale",
+        "unitsSurviveFollowUps"
+      ],
+      "com.zaroslikov.assistant.nlu.ValidationTest": [
+        "negativeAmountsOnlyRemoveTheInvalidField",
+        "calendarAndForeignCurrencyNeedExplicitCorrections",
+        "fractionalPiecesCannotBeConfirmed",
+        "quantityConvertsToTheStoredRateUnit"
+      ],
+      "com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest": [
+        "failedContextBlocksPreviewAndSaveUntilRetry",
+        "onlyLatestButtonExecutesAndOnlyUndoButtonDeletes",
+        "editRequiresNewPreviewAndRejectsBadPrice",
+        "clearInvalidatesQueuedTurnsAndButtons",
+        "nluFinishesDraftFromAlternative",
+        "clearCancelsAnInFlightAlternativeAndDiscardsItsQueue",
+        "alternateSaleUsesTheSameCardAndRequiresAFreshButton",
+        "ambiguityAndCancellationRetireOldButtons",
+        "cancelWhileChoosingCannotRestoreTheOldCard",
+        "unavailableRecognizerIsDifferentFromUnknownInput",
+        "quantitiesAndPricesRoundTripAcrossEdits",
+        "suspendedCardRequiresChoiceAndRetiresAllEarlierButtons",
+        "currencyChangeInvalidatesConfirmation"
+      ]
+    }
+  }
+}

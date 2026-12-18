@@ -1,0 +1,76 @@
+{
+  "calls": {
+    "numerator": 4,
+    "denominator": 200
+  },
+  "ids": [
+    "ru-859",
+    "ru-870",
+    "ru-871",
+    "ru-878"
+  ],
+  "reasons": {
+    "unrecognized_intent": 4
+  },
+  "by_gold_route": {
+    "NLU_READY": {
+      "numerator": 3,
+      "denominator": 95
+    },
+    "LLM_REQUIRED": {
+      "numerator": 0,
+      "denominator": 52
+    },
+    "SAFE_REJECT": {
+      "numerator": 0,
+      "denominator": 15
+    },
+    "SLOT_CLARIFICATION": {
+      "numerator": 1,
+      "denominator": 38
+    }
+  },
+  "accepted_edits_or_reads": [],
+  "inference_errors": [],
+  "generation_ms": {
+    "n": 4,
+    "p50": 4737.444,
+    "p95": 5607.0611,
+    "p100": 5607.0611
+  },
+  "ttft_ms": {
+    "n": 4,
+    "p50": 3729.4346,
+    "p95": 4670.0361,
+    "p100": 4670.0361
+  },
+  "syntax": {
+    "numerator": 4,
+    "denominator": 4
+  },
+  "schema": {
+    "numerator": 4,
+    "denominator": 4
+  },
+  "grounded": {
+    "numerator": 0,
+    "denominator": 4
+  },
+  "jvm_parse_ms": {
+    "baseline": {
+      "p50": 1.0095,
+      "p95": 3.3178,
+      "p100": 50.9289
+    },
+    "improved": {
+      "p50": 1.1432,
+      "p95": 2.804,
+      "p100": 54.3242
+    },
+    "hybrid": {
+      "p50": 1.2438,
+      "p95": 2.9676,
+      "p100": 47.9579
+    }
+  }
+}

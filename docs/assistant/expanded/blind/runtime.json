@@ -1,0 +1,248 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "projects": [
+    {
+      "id": "farm-a",
+      "title": "Учебная ферма",
+      "currency": "RUB"
+    },
+    {
+      "id": "farm-b",
+      "title": "Вторая ферма",
+      "currency": "RUB"
+    }
+  ],
+  "products": [
+    {
+      "id": "milk-own",
+      "project_id": "farm-a",
+      "title": "Молоко",
+      "unit": "l",
+      "origin": "ADD"
+    },
+    {
+      "id": "eggs-own",
+      "project_id": "farm-a",
+      "title": "Яйца",
+      "unit": "pcs",
+      "origin": "ADD"
+    },
+    {
+      "id": "honey-own",
+      "project_id": "farm-a",
+      "title": "Мёд",
+      "unit": "kg",
+      "origin": "ADD"
+    },
+    {
+      "id": "cheese-own",
+      "project_id": "farm-a",
+      "title": "Сыр",
+      "unit": "kg",
+      "origin": "ADD"
+    },
+    {
+      "id": "feed-buy",
+      "project_id": "farm-a",
+      "title": "Комбикорм",
+      "unit": "kg",
+      "origin": "EXPENSES"
+    },
+    {
+      "id": "milk-buy",
+      "project_id": "farm-a",
+      "title": "Молоко",
+      "unit": "l",
+      "origin": "EXPENSES"
+    },
+    {
+      "id": "eggs-box",
+      "project_id": "farm-a",
+      "title": "Яйца",
+      "unit": "box",
+      "origin": "ADD"
+    },
+    {
+      "id": "milk-b",
+      "project_id": "farm-b",
+      "title": "Молоко",
+      "unit": "l",
+      "origin": "ADD"
+    }
+  ],
+  "buyers": [
+    {
+      "id": "buyer-a",
+      "project_id": "farm-a",
+      "name": "Учебный покупатель А"
+    },
+    {
+      "id": "buyer-b",
+      "project_id": "farm-a",
+      "name": "Учебный покупатель Б"
+    },
+    {
+      "id": "shop-1",
+      "project_id": "farm-a",
+      "name": "Магазин Север, первый"
+    },
+    {
+      "id": "shop-2",
+      "project_id": "farm-a",
+      "name": "Магазин Север, второй"
+    }
+  ],
+  "animals": [
+    {
+      "id": "cow-a",
+      "project_id": "farm-a",
+      "name": "Зорька",
+      "species": "cattle",
+      "is_group": false
+    },
+    {
+      "id": "goat-a",
+      "project_id": "farm-a",
+      "name": "Белка",
+      "species": "goat",
+      "is_group": false
+    },
+    {
+      "id": "hens-a",
+      "project_id": "farm-a",
+      "name": "Несушки",
+      "species": "chicken",
+      "is_group": true
+    }
+  ],
+  "lists": [
+    {
+      "id": "list-a",
+      "project_id": "farm-a",
+      "title": "Дела фермы"
+    },
+    {
+      "id": "list-b",
+      "project_id": "farm-a",
+      "title": "Покупки"
+    }
+  ],
+  "categories": [
+    "Корма",
+    "Услуги",
+    "Ветеринария",
+    "Транспорт",
+    "Инвентарь"
+  ],
+  "capability_profiles": {
+    "current": [
+      "production.create",
+      "sale.create",
+      "expense.create",
+      "animal.create",
+      "summary.read"
+    ],
+    "planned-fixture": [
+      "production.create",
+      "sale.create",
+      "expense.create",
+      "animal.create",
+      "summary.read",
+      "note.create",
+      "task.create",
+      "event.create"
+    ],
+    "no-model": [
+      "production.create",
+      "sale.create",
+      "expense.create",
+      "animal.create",
+      "summary.read"
+    ]
+  },
+  "command_contracts": {
+    "production.create": {
+      "title": null,
+      "quantity": null,
+      "unit": null,
+      "origin": "ADD",
+      "date": "2026-11-28",
+      "animal_id": null,
+      "note": null
+    },
+    "sale.create": {
+      "title": null,
+      "quantity": null,
+      "unit": null,
+      "origin": null,
+      "date": "2026-11-28",
+      "buyer_id": null,
+      "price_basis": null,
+      "price": null,
+      "currency": "RUB",
+      "note": null
+    },
+    "expense.create": {
+      "title": null,
+      "quantity": null,
+      "unit": null,
+      "date": "2026-11-28",
+      "price_basis": null,
+      "price": null,
+      "currency": "RUB",
+      "category": null,
+      "note": null
+    },
+    "animal.create": {
+      "name": null,
+      "species": null,
+      "sex": null,
+      "count": null,
+      "date": "2026-11-28",
+      "purchase_total": null,
+      "note": null
+    },
+    "summary.read": {
+      "kind": null,
+      "title": null,
+      "unit": null,
+      "origin": null,
+      "species": null,
+      "start_date": null,
+      "end_date": null
+    },
+    "note.create": {
+      "text": null,
+      "date": "2026-11-28"
+    },
+    "task.create": {
+      "title": null,
+      "list_id": null,
+      "due_date": null,
+      "due_time": null,
+      "priority": null
+    },
+    "event.create": {
+      "title": null,
+      "date": null,
+      "time": null,
+      "recurrence": null
+    }
+  },
+  "states": {},
+  "read_snapshot": {
+    "as_of": "2026-11-28T12:00:00+03:00",
+    "stock": {
+      "milk-own": "30",
+      "milk-buy": "5",
+      "eggs-own": "120",
+      "eggs-box": "3",
+      "honey-own": "8",
+      "cheese-own": "4",
+      "feed-buy": "50"
+    },
+    "read_error_profile": "error-is-not-zero"
+  },
+  "fixture_id": "farm-fixture-v1"
+}

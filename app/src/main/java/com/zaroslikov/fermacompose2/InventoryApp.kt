@@ -64,6 +64,11 @@ import com.zaroslikov.fermacompose2.ui.elements.text_14
 import com.zaroslikov.fermacompose2.ui.navigation.InventoryNavHost
 import com.zaroslikov.fermacompose2.ui.navigation.UiNotification
 import com.zaroslikov.fermacompose2.ui.start.first.FirstIntent
+import com.zaroslikov.fermacompose2.ui.start.ProjectRestore
+import com.zaroslikov.fermacompose2.ui.start.RestoreGuard
+import com.zaroslikov.fermacompose2.ui.start.settings.ImportWarning
+import com.zaroslikov.fermacompose2.ui.start.settings.SettingsIntent
+import com.zaroslikov.fermacompose2.ui.start.settings.SettingsViewModel
 import com.zaroslikov.fermacompose2.ui.start.update.TrainingScreen
 import com.zaroslikov.fermacompose2.ui.start.update.UpdateScreen
 import com.zaroslikov.fermacompose2.utils.ObserveAsEvents
@@ -73,6 +78,7 @@ import kotlinx.coroutines.launch
 @Composable
 fun InventoryApp(
     intent: Intent?,
+    projectRestore: ProjectRestore,
     navController: NavHostController = rememberNavController(),
     viewModel: InventoryAppViewModel = hiltViewModel()
 ) {
@@ -125,6 +131,33 @@ fun InventoryApp(
         }
     }
 
+    val restore by projectRestore.guard.state.collectAsStateWithLifecycle()
+    if (restore == RestoreGuard.State.INTERRUPTED) {
+        val recovery: SettingsViewModel = hiltViewModel()
+        val context = androidx.compose.ui.platform.LocalContext.current
+        var picking by remember { mutableStateOf(false) }
+        Scaffold(snackbarHost = { SnackbarHost(snackbarHostState) }) { padding ->
+            Column(
+                modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(stringResource(R.string.restore_interrupted))
+                androidx.compose.material3.Button(onClick = { picking = true }) {
+                    Text(stringResource(R.string.restore_retry))
+                }
+            }
+        }
+        if (picking) ImportWarning(onDismissRequest = { picking = false }) {
+            recovery.onIntent(SettingsIntent.ImportDatabasePress(it, context))
+        }
+        return
+    }
+    if (restore == RestoreGuard.State.IMPORTING) {
+        androidx.compose.ui.window.Dialog(onDismissRequest = {}) {
+            androidx.compose.material3.CircularProgressIndicator()
+        }
+        return
+    }
     if (state.isLoading)
         CircularProgress(modifier = Modifier.background(white))
     else

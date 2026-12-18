@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-17T11:49:54.072267+00:00",
+  "files": {
+    "docs/assistant/stage3a2/seal.json": "6d19292832089dab64f242913eb86eca75a8166b424277ef4495a7e631a0e1dc",
+    "docs/assistant/stage3a2/control/environment.json": "d7dbc7dcb018cc53eae3c5eb9707f349da1f05af4aa9175d9fa9eacf9d461993",
+    "docs/assistant/stage3a2/control/nlu/input.jsonl": "d480028987587f67fb9e46de68f1b80d910a4bf363056532f9e4c2927a4b47cf",
+    "docs/assistant/stage3a2/control/nlu/raw.jsonl": "f374fa22b86292b9e77cb9c79894158f12e41588718fae6fbbf2ce08c3fe3620",
+    "docs/assistant/stage3a2/control/qwen/raw.jsonl": "1a26f9b059b11299c9cefc042356a7fe2b7c70872176d81c5ebcd9c6e7301f7c"
+  }
+}

@@ -4,6 +4,7 @@ plugins {
     alias(libs.plugins.androidLibrary)
     alias(libs.plugins.hiltAndroid)
     alias(libs.plugins.ksp)
+    alias(libs.plugins.kotlinSerialization)
     alias(libs.plugins.kotlinCompose)
 }
 
@@ -33,7 +34,15 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
+    sourceSets {
+        getByName("androidTest").assets.srcDir("$projectDir/schemas")
+    }
+}
+
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
 }
 
 // kotlin — расширение уровня Project, а не android {}
@@ -46,6 +55,12 @@ kotlin {
 dependencies {
     // Помощник работает поверх domain-репозиториев; на :app и :data не зависит
     implementation(project(":domain"))
+    implementation(project(":crm"))
+    implementation(project(":todo"))
+    implementation(project(":calendar"))
+    implementation(project(":assistant:core"))
+    implementation(project(":assistant:tools"))
+    implementation(project(":assistant:voice"))
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))
@@ -61,6 +76,9 @@ dependencies {
 
     // AndroidX
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
 
     // Hilt
     implementation(libs.hilt.android)
@@ -69,8 +87,17 @@ dependencies {
 
     // Kotlinx
     implementation(libs.kotlinx.coroutines.core)
+    implementation(libs.kotlinx.serialization.json)
 
     testImplementation(libs.junit)
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:${libs.versions.kotlinxCoroutines.get()}")
     androidTestImplementation(libs.androidx.junit)
+    // В тестовом APK проверяем путь от кнопки до собственной временной базы.
+    androidTestImplementation(project(":data"))
+    androidTestImplementation(project(":assistant:llm"))
+    androidTestImplementation(libs.androidx.room.testing)
     androidTestImplementation(libs.androidx.espresso.core)
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+    androidTestImplementation("androidx.compose.ui:ui-test-manifest")
 }

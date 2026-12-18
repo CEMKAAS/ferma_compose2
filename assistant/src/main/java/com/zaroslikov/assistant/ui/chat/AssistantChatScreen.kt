@@ -22,18 +22,21 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.core.content.ContextCompat
-import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.assistant.BuildConfig
 import com.zaroslikov.assistant.R
 import com.zaroslikov.assistant.speech.SpeechState
 import com.zaroslikov.assistant.ui.base.AssistantUiEvent
@@ -44,6 +47,7 @@ import com.zaroslikov.assistant.ui.components.AssistantTopBar
 import com.zaroslikov.assistant.ui.components.ChatBubble
 import com.zaroslikov.assistant.ui.components.ChatInputBar
 import com.zaroslikov.assistant.ui.components.ThinkingIndicator
+import com.zaroslikov.assistant.ui.packs.PacksDialog
 import com.zaroslikov.assistant.ui.theme.green_6
 import com.zaroslikov.assistant.ui.theme.white
 
@@ -60,6 +64,7 @@ fun AssistantChatScreen(
     val context = LocalContext.current
     val onIntent = viewModel::onIntent
     val helpQuery = stringResource(R.string.assistant_help_query)
+    var showPacks by rememberSaveable { mutableStateOf(false) }
 
     // Последний элемент списка: индикатор «думает» или последнее сообщение
     fun lastIndex(): Int = state.messages.size + (if (state.isThinking) 1 else 0) - 1
@@ -82,30 +87,59 @@ fun AssistantChatScreen(
         if (index >= 0) listState.animateScrollToItem(index)
     }
 
-    // Уход экрана в фон (звонок, свёрнутое приложение) — микрофон выключаем
-    val lifecycleOwner = LocalLifecycleOwner.current
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_STOP) onIntent(AssistantChatIntent.StopListening)
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    var requestDialog by remember { mutableStateOf(false) }
+    var requestingMic by remember { mutableStateOf(false) }
+    var startOnResume by remember { mutableStateOf(false) }
+
+    fun startIfResumed() {
+        if (startOnResume && lifecycle.currentState == Lifecycle.State.RESUMED) {
+            startOnResume = false
+            onIntent(if (requestDialog) AssistantChatIntent.StartVoiceDialog else AssistantChatIntent.MicClicked)
         }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
 
+    DisposableEffect(lifecycle, viewModel) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> startIfResumed()
+                Lifecycle.Event.ON_PAUSE -> onIntent(AssistantChatIntent.StopListening)
+                Lifecycle.Event.ON_STOP -> {
+                    requestingMic = false
+                    startOnResume = false
+                }
+                else -> Unit
+            }
+        }
+        lifecycle.addObserver(observer)
+        onDispose {
+            lifecycle.removeObserver(observer)
+            onIntent(AssistantChatIntent.StopListening)
+        }
+    }
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { granted ->
-        onIntent(if (granted) AssistantChatIntent.MicClicked else AssistantChatIntent.MicPermissionDenied)
+        // После ухода с экрана старый запрос уже не разрешает начать запись.
+        if (requestingMic) {
+            requestingMic = false
+            if (granted) {
+                startOnResume = true
+                startIfResumed()
+            } else onIntent(AssistantChatIntent.MicPermissionDenied)
+        }
     }
 
-    val onMic: () -> Unit = {
-        val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
-                PackageManager.PERMISSION_GRANTED
-        // Во время записи нажатие останавливает её — разрешение уже есть
-        if (granted || state.speech is SpeechState.Listening)
-            onIntent(AssistantChatIntent.MicClicked)
-        else
+    fun requestMic(dialog: Boolean) {
+        if (lifecycle.currentState != Lifecycle.State.RESUMED || requestingMic) return
+        requestDialog = dialog
+        if (context.checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+            startOnResume = true
+            startIfResumed()
+        } else {
+            requestingMic = true
             permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+        }
     }
 
     Scaffold(
@@ -115,17 +149,28 @@ fun AssistantChatScreen(
             AssistantTopBar(
                 title = stringResource(R.string.assistant_title),
                 subtitle = stringResource(R.string.assistant_subtitle_offline),
-                navigateBack = navigateBack,
+                navigateBack = {
+                    onIntent(AssistantChatIntent.StopListening)
+                    navigateBack()
+                },
                 onMenuClick = { onIntent(AssistantChatIntent.MenuToggled(true)) },
                 menuContent = {
                     AssistantMenu(
                         expanded = state.showMenu,
-                        autoConfirm = state.autoConfirm,
                         onDismiss = { onIntent(AssistantChatIntent.MenuToggled(false)) },
-                        onAutoConfirmChange = { onIntent(AssistantChatIntent.AutoConfirmChanged(it)) },
                         onHelp = {
                             onIntent(AssistantChatIntent.MenuToggled(false))
                             onIntent(AssistantChatIntent.Send(text = helpQuery))
+                        },
+                        dialogEnabled = state.speechAvailable && !state.isThinking && !state.isLoading,
+                        onVoiceDialog = {
+                            onIntent(AssistantChatIntent.MenuToggled(false))
+                            requestMic(dialog = true)
+                        },
+                        onPacks = {
+                            onIntent(AssistantChatIntent.MenuToggled(false))
+                            onIntent(AssistantChatIntent.StopListening)
+                            showPacks = true
                         },
                         onClear = {
                             onIntent(AssistantChatIntent.MenuToggled(false))
@@ -141,9 +186,23 @@ fun AssistantChatScreen(
                 value = state.input,
                 onValueChange = { onIntent(AssistantChatIntent.InputChanged(it)) },
                 onSend = { onIntent(AssistantChatIntent.Send()) },
-                onMic = onMic,
+                onMic = {
+                    if (lifecycle.currentState == Lifecycle.State.RESUMED && !requestingMic) {
+                        if (state.voiceDialog.active || state.speech is SpeechState.Listening) {
+                            onIntent(AssistantChatIntent.MicClicked)
+                        } else requestMic(dialog = false)
+                    }
+                },
+                onCancelVoice = { onIntent(AssistantChatIntent.StopListening) },
+                onPacks = {
+                    onIntent(AssistantChatIntent.StopListening)
+                    showPacks = true
+                },
+                onRequestMic = { requestMic(dialog = requestDialog) },
+                dialog = state.voiceDialog,
                 speech = state.speech,
-                speechAvailable = state.speechAvailable,
+                speechAvailable = BuildConfig.DEBUG && state.speechAvailable,
+                micEnabled = !state.isThinking,
                 enabled = !state.isLoading
             )
         },
@@ -170,6 +229,11 @@ fun AssistantChatScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 items(state.messages, key = { it.id }) { message ->
+                    if (message.receiptId != null) {
+                        LaunchedEffect(message.receiptId) {
+                            onIntent(AssistantChatIntent.ReceiptShown(message.id))
+                        }
+                    }
                     ChatBubble(
                         message = message,
                         onSuggestion = { onIntent(AssistantChatIntent.Send(text = it)) },
@@ -183,6 +247,8 @@ fun AssistantChatScreen(
                     item(key = THINKING_KEY) { ThinkingIndicator() }
             }
     }
+
+    if (BuildConfig.DEBUG && showPacks) PacksDialog(onDismiss = { showPacks = false })
 
     state.editForm?.let { form ->
         ActionEditSheet(

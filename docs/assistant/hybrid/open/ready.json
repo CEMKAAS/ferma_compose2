@@ -1,0 +1,9 @@
+{
+  "count": 832,
+  "files": {
+    "docs/assistant/hybrid/open/profile.json": "8494635bd3a8f4ca00d20a3956ac8fd8a962a6d0c9e46dd49dd6f848f90ec15e",
+    "docs/assistant/hybrid/open/summary.json": "7de833d9faf598145f9e856d0cf98ac479650e2fc5ef65f50383f0c85be95fa3",
+    "docs/assistant/hybrid/open/routing.json": "7497acc515f867eb7567ca70e4e51fe637a01509f4279ae6444fc7a9e97a5f12",
+    "docs/assistant/hybrid/open/paired.jsonl": "8d205f57fd0c6b304303993c3b319640e1bf4ef4f0243d9ffca11f258f12b44a"
+  }
+}

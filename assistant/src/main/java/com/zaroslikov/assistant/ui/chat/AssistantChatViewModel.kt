@@ -2,22 +2,47 @@ package com.zaroslikov.assistant.ui.chat
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
-import com.zaroslikov.assistant.engine.AssistantContextLoader
+import com.zaroslikov.assistant.core.HistoryTurn
+import com.zaroslikov.assistant.data.history.ChatMemory
+import com.zaroslikov.assistant.data.history.HistoryWriter
+import kotlinx.coroutines.Deferred
+import com.zaroslikov.assistant.engine.CommandExecutor
+import com.zaroslikov.assistant.engine.UnknownOutcome
+import com.zaroslikov.domain.operations.FarmChange
+import com.zaroslikov.domain.operations.FarmConflict
+import com.zaroslikov.assistant.engine.Delivery
+import com.zaroslikov.assistant.engine.PendingAction
+import com.zaroslikov.assistant.engine.RecordProblem
+import com.zaroslikov.assistant.engine.recordCard
+import com.zaroslikov.assistant.core.Command
+import com.zaroslikov.assistant.tools.RecordArgs
+import com.zaroslikov.assistant.tools.ScheduleArgs
+import com.zaroslikov.assistant.core.Access
+import com.zaroslikov.assistant.model.Journal
+import com.zaroslikov.todo.domain.repository.TodoConflict
+import com.zaroslikov.calendar.domain.CalendarConflict
+import com.zaroslikov.crm.domain.repository.CrmConflict
+import java.util.UUID
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import com.zaroslikov.assistant.engine.AssistantEngine
 import com.zaroslikov.assistant.engine.AssistantReply
-import com.zaroslikov.assistant.engine.CommandExecutor
 import com.zaroslikov.assistant.engine.ProjectContext
+import com.zaroslikov.assistant.engine.ProjectContextSource
 import com.zaroslikov.assistant.model.ActionCard
 import com.zaroslikov.assistant.model.ActionStatus
 import com.zaroslikov.assistant.model.ChatAuthor
 import com.zaroslikov.assistant.model.ChatMessage
-import com.zaroslikov.assistant.nlu.NluContext
 import com.zaroslikov.assistant.nlu.ParsedCommand
+import com.zaroslikov.assistant.core.Preview
+import com.zaroslikov.assistant.core.Route
+import com.zaroslikov.assistant.engine.toCommand
+import com.zaroslikov.assistant.engine.toWrite
 import com.zaroslikov.assistant.nlu.RuDates
 import com.zaroslikov.assistant.nlu.Units
-import com.zaroslikov.assistant.settings.AssistantPrefs
 import com.zaroslikov.assistant.speech.SpeechErrorKind
 import com.zaroslikov.assistant.speech.SpeechInput
+import com.zaroslikov.assistant.speech.SpeechOutput
 import com.zaroslikov.assistant.speech.SpeechState
 import com.zaroslikov.assistant.ui.base.AssistantBaseViewModel
 import com.zaroslikov.assistant.ui.base.AssistantUiEvent
@@ -25,16 +50,14 @@ import com.zaroslikov.assistant.ui.navigation.AssistantDestination
 import com.zaroslikov.assistant.util.assistantFormat
 import com.zaroslikov.assistant.util.toInputDouble
 import com.zaroslikov.domain.models.enums.AnimalSpecies
+import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.withContext
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
 import javax.inject.Inject
 
 @HiltViewModel
@@ -42,60 +65,155 @@ class AssistantChatViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val engine: AssistantEngine,
     private val executor: CommandExecutor,
-    private val contextLoader: AssistantContextLoader,
+    private val contextLoader: ProjectContextSource,
     private val speech: SpeechInput,
-    private val prefs: AssistantPrefs
+    private val memory: ChatMemory,
+    output: SpeechOutput? = null
 ) : AssistantBaseViewModel<AssistantChatState, AssistantChatIntent>(AssistantChatState(), ::assistantChatReduce) {
 
     private val idPT: Long = checkNotNull(savedStateHandle[AssistantDestination.itemIdPT])
 
     private val messages = ArrayList<ChatMessage>()
-    private var nextId = 1L
-    private var ctx: ProjectContext = ProjectContext(idPT, "", Suffix.RUBLE, NluContext())
+    private var nextId = UUID.randomUUID().leastSignificantBits
+    private var sessionId = UUID.randomUUID().toString()
+    private var prepared: PendingAction? = null
+    private val undoButtons = mutableMapOf<Long, PendingAction>()
+    private val readyJournals = mutableSetOf<Journal>()
+    private var ctx: ProjectContext? = null
+    private var historyWriter: HistoryWriter? = null
+    private var checkpoint: Deferred<Boolean>? = null
+    private var warnedAboutHistory = false
+    private var readOnlyHistory = false
 
-    /** Команда, по которой задан уточняющий вопрос. */
-    private var pending: ParsedCommand.Write? = null
+    private val dialogue = engine.newDialogue(idPT, executor.now)
+    private val session = dialogue.session
+    private var displayed: Preview? = null
+
+    private val voiceDialog = VoiceDialog(
+        viewModelScope, output, { phase -> updateState { it.copy(voiceDialog = phase) } }, ::listen
+    )
 
     init {
         viewModelScope.launch {
-            ctx = loadContext()
-            sendIntent(AssistantChatIntent.Loaded(ctx.projectTitle, prefs.autoConfirm, speech.isAvailable()))
-            addAssistant(engine.greeting(ctx))
+            openChat()
         }
         viewModelScope.launch {
             speech.state.collect { state ->
+                if (!voiceActive) return@collect
                 when (state) {
                     is SpeechState.Result -> {
+                        voiceActive = false
                         speech.consume()
                         sendIntent(AssistantChatIntent.SpeechChanged(SpeechState.Idle))
-                        send(state.text)
+                        val text = state.text.trim()
+                        if (text.isEmpty()) cancelVoice()
+                        else if (getState().voiceDialog == VoiceDialogState.INPUT) {
+                            send(text, voiceDialog.waitForReply())
+                        } else send(text)
                     }
-
                     is SpeechState.Error -> {
+                        voiceDialog.stop()
+                        voiceActive = false
                         speech.consume()
-                        sendIntent(AssistantChatIntent.SpeechChanged(SpeechState.Idle))
-                        addError(speechErrorText(state.kind))
-                    }
-
-                    is SpeechState.Listening -> {
-                        // Честно предупреждаем один раз, если распознаёт не движок на устройстве
-                        if (!state.onDevice && !cloudNoticeShown) {
-                            cloudNoticeShown = true
-                            addError(CLOUD_NOTICE)
-                        }
                         sendIntent(AssistantChatIntent.SpeechChanged(state))
                     }
-
+                    SpeechState.Idle -> Unit
                     else -> sendIntent(AssistantChatIntent.SpeechChanged(state))
                 }
             }
         }
     }
 
-    private var cloudNoticeShown = false
+    private suspend fun openChat(retry: String? = null): Boolean {
+        val initial = try {
+            loadContext()
+        } catch (e: Exception) {
+            currentCoroutineContext().ensureActive()
+            sendIntent(AssistantChatIntent.Loaded("", speech.isAvailable()))
+            if (retry != null) addMessage(ChatMessage(nextId++, ChatAuthor.USER, retry))
+            addError(problem(e))
+            return false
+        }
+        val saved = try {
+            memory.open(idPT, initial.currency, executor.now())
+        } catch (_: Exception) {
+            currentCoroutineContext().ensureActive()
+            null
+        }
+        ctx = initial
+        if (saved != null) {
+            messages.addAll(0, saved.messages)
+            if (messages.isEmpty()) greet()
+            readOnlyHistory = saved.readOnly
+            if (saved.readOnly) addError("Часть истории не читается. До очистки чата история доступна только для просмотра.")
+            if (saved.currencyChanged) addError("Валюта проекта изменилась. Повторите команду.")
+            if (!session.restore(idPT, saved.state, saved.startedAt)) addError(EXPIRED)
+        } else {
+            addError(HISTORY_ERROR)
+        }
+        recoverResults()
+        historyWriter = saved?.let { HistoryWriter(it.lease, it.messages) }
+        publish()
+        sendIntent(AssistantChatIntent.Loaded(initial.projectTitle, speech.isAvailable()))
+        return true
+    }
+
+    /** Не читаем журналы до проверки доступа к хозяйству. Отказ одной БД не закрывает остальные. */
+    private suspend fun recoverResults() {
+        for (journal in executor.journals) {
+            try {
+                val results = executor.recover(idPT, journal)
+                readyJournals.add(journal)
+                for (receipt in results) {
+                    val index = messages.indexOfFirst { it.journal == journal && it.operationId == receipt.id }
+                    if (index < 0) report(receipt, receipt.recovery)
+                    else messages[index] = messages[index].copy(text = receipt.recovery, receiptId = receipt.id)
+                }
+            } catch (_: Exception) {
+                currentCoroutineContext().ensureActive()
+                readyJournals.remove(journal)
+                addError("${journal.label}. $UNKNOWN")
+            }
+        }
+    }
+
+    private fun requireJournal(journal: Journal) {
+        if (historyWriter == null || readOnlyHistory) throw RecordProblem(HISTORY_ERROR)
+        if (journal !in readyJournals) throw UnknownOutcome()
+    }
+
+    private var voiceActive = false
+
+    private fun listen() {
+        voiceActive = true
+        sendIntent(AssistantChatIntent.SpeechChanged(SpeechState.Preparing))
+        speech.start()
+    }
+
+    private fun cancelVoice() {
+        voiceDialog.stop()
+        cancelInput()
+    }
+
+    private fun cancelInput() {
+        voiceActive = false
+        speech.cancel()
+        sendIntent(AssistantChatIntent.SpeechChanged(SpeechState.Idle))
+    }
 
     override fun onIntent(intent: AssistantChatIntent) {
         val before = getState()
+        if (before.isLoading && intent !is AssistantChatIntent.StopListening) return
+        if (before.speech != SpeechState.Idle || voiceActive || before.voiceDialog != VoiceDialogState.OFF) {
+            when (intent) {
+                is AssistantChatIntent.ConfirmCard, is AssistantChatIntent.UndoCard ->
+                    if (!before.voiceDialog.active) cancelVoice()
+                is AssistantChatIntent.InputChanged, is AssistantChatIntent.Send,
+                is AssistantChatIntent.CancelCard, is AssistantChatIntent.EditCard, is AssistantChatIntent.MenuToggled,
+                AssistantChatIntent.ClearChat -> cancelVoice()
+                else -> Unit
+            }
+        }
         sendIntent(intent)
         when (intent) {
             is AssistantChatIntent.Send -> {
@@ -103,117 +221,336 @@ class AssistantChatViewModel @Inject constructor(
                 if (text.isNotEmpty()) send(text)
             }
 
-            AssistantChatIntent.MicClicked -> {
-                if (before.speech is SpeechState.Listening) speech.stop() else speech.start()
+            AssistantChatIntent.StartVoiceDialog -> {
+                if (!before.speechAvailable || before.isThinking || before.voiceDialog.active || voiceActive) return
+                cancelVoice()
+                voiceDialog.start()
             }
 
-            AssistantChatIntent.StopListening -> if (before.speech is SpeechState.Listening) speech.cancel()
+            AssistantChatIntent.MicClicked -> {
+                when {
+                    before.voiceDialog.active && before.speech !is SpeechState.Listening -> return
+                    !before.speechAvailable || before.isThinking -> return
+                    voiceActive && before.speech is SpeechState.Listening -> speech.stop()
+                    voiceActive -> cancelVoice()
+                    else -> {
+                        voiceDialog.stop()
+                        listen()
+                    }
+                }
+            }
 
-            AssistantChatIntent.MicPermissionDenied -> addError(MIC_DENIED)
+            AssistantChatIntent.StopListening -> cancelVoice()
+            AssistantChatIntent.MicPermissionDenied -> sendIntent(
+                AssistantChatIntent.SpeechChanged(SpeechState.Error(SpeechErrorKind.NO_PERMISSION))
+            )
 
             is AssistantChatIntent.ConfirmCard -> confirmCard(intent.messageId)
-            is AssistantChatIntent.CancelCard -> updateCard(intent.messageId) { it.copy(status = ActionStatus.CANCELLED) }
+            is AssistantChatIntent.CancelCard -> if (intent.messageId == before.pendingMessageId) {
+                cancelPreview()
+            }
             is AssistantChatIntent.UndoCard -> undoCard(intent.messageId)
+            is AssistantChatIntent.ReceiptShown -> acknowledge(intent.messageId)
             is AssistantChatIntent.EditCard -> openEdit(intent.messageId)
             AssistantChatIntent.EditFormSaved -> before.editForm?.let { saveEdit(it) }
 
-            is AssistantChatIntent.AutoConfirmChanged -> prefs.autoConfirm = intent.value
             AssistantChatIntent.ClearChat -> clearChat()
             else -> Unit
         }
     }
 
     override fun onCleared() {
+        session.reset()
+        voiceDialog.stop()
         speech.release()
         super.onCleared()
     }
 
     // ---------- Диалог ----------
 
-    private fun send(rawText: String) {
-        val text = rawText.take(MAX_INPUT_LENGTH)
-        addMessage(ChatMessage(nextId++, ChatAuthor.USER, text))
-        val hasPendingCard = getState().pendingMessageId != null
-        val currentPending = pending
+    private fun send(text: String, voiceOwner: Long? = null) {
+        if (text.length > MAX_INPUT_LENGTH) {
+            voiceDialog.endIfWaiting(voiceOwner, getState().voiceDialog)
+            cancelPreview()
+            return addError("Сократите запрос до $MAX_INPUT_LENGTH символов.")
+        }
+        if (ctx == null) {
+            voiceDialog.endIfWaiting(voiceOwner, getState().voiceDialog)
+            updateState { it.copy(isLoading = true) }
+            viewModelScope.launch {
+                if (openChat(text)) send(text)
+            }
+            return
+        }
+        queuedTurns++
         sendIntent(AssistantChatIntent.Thinking(true))
-        viewModelScope.launch {
-            // Сообщения обрабатываем строго по очереди: иначе второе разберётся со старым уточнением,
-            // а «да» подтвердит не ту карточку
-            sendMutex.withLock {
-                sendIntent(AssistantChatIntent.Thinking(true))
-                handle(text, currentPending, hasPendingCard)
+        viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            try {
+                handle(text, voiceOwner)
+            } finally {
+                voiceDialog.endIfWaiting(voiceOwner, getState().voiceDialog)
+                if (--queuedTurns == 0) sendIntent(AssistantChatIntent.Thinking(false))
             }
         }
     }
 
-    private val sendMutex = Mutex()
+    private var queuedTurns = 0
 
-    private suspend fun handle(text: String, currentPending: ParsedCommand.Write?, hasPendingCard: Boolean) {
-        run {
-            try {
-                // Разбор и запросы к БД — вне главного потока: длинная фраза не подвесит UI
-                val reply = withContext(Dispatchers.Default) { engine.handle(text, ctx, currentPending, hasPendingCard) }
-                pending = reply.pending
-                when {
-                    reply.confirmsPending -> getState().pendingMessageId?.let { confirmCard(it) }
-                    reply.cancelsPending -> getState().pendingMessageId?.let { id -> updateCard(id) { it.copy(status = ActionStatus.CANCELLED) } }
-                }
-                if (reply.action != null && getState().autoConfirm) {
-                    // Без подтверждения: пишем сразу, карточка показывается как «Записано»
-                    val saved = executor.execute(reply.action.command, idPT, ctx.currency)
-                    addAssistant(reply.copy(text = savedText(reply.action), action = reply.action.copy(status = ActionStatus.SAVED, saved = saved.takeIf { !it.isEmpty })))
-                    refreshContext()
-                } else {
-                    // Новая карточка на подтверждение заменяет прежнюю неподтверждённую
-                    if (reply.action != null) getState().pendingMessageId?.let { id -> updateCard(id) { it.copy(status = ActionStatus.CANCELLED) } }
-                    addAssistant(reply)
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                addError(DB_ERROR)
-            } finally {
-                sendIntent(AssistantChatIntent.Thinking(false))
-            }
+    /** Скрытие старой кнопки не сбрасывает уже подготовленный следующий ход. */
+    private fun retireCard() {
+        displayed = null
+        prepared = null
+        val id = getState().pendingMessageId ?: return
+        updateCard(id) { it.copy(status = ActionStatus.CANCELLED) }
+        sendIntent(AssistantChatIntent.EditFormDismissed)
+    }
+
+    private fun cancelPreview() {
+        session.reset()
+        retireCard()
+    }
+
+    private fun currentPreview(): ActionCard? {
+        val id = getState().pendingMessageId ?: return null
+        if (session.expire()) {
+            retireCard()
+            addError(EXPIRED)
+            return null
         }
+        val button = displayed ?: return null
+        if (button !== session.preview) return null
+        return messages.firstOrNull { it.id == id }?.action?.takeIf {
+            if (it.record != null) it.record == button.command else it.command == button.command.toWrite()
+        }
+    }
+
+    private suspend fun handle(text: String, voiceOwner: Long?) {
+        val owner = sessionId
+        try {
+            lateinit var context: ProjectContext
+            var parsed: ParsedCommand? = null
+            var operation: PendingAction? = null
+            val recordHandler: suspend (Command, Boolean) -> AssistantReply = { command, repeat ->
+                if (command.access == Access.READ) {
+                    withContext(Dispatchers.Default) { executor.read(command, context) }
+                } else {
+                    requireJournal(when (command.arguments) {
+                        is RecordArgs.ClientNote -> Journal.CRM
+                        is ScheduleArgs.TaskWrite -> Journal.TODO
+                        is ScheduleArgs.EventWrite -> Journal.CALENDAR
+                        else -> Journal.FARM
+                    })
+                    val action = if (repeat) {
+                        // Повтор не меняет ни адресата, ни исходный снимок, ни срок.
+                        if (displayed?.command != command || context != ctx) throw FarmConflict()
+                        prepared ?: throw FarmConflict()
+                    } else executor.prepareRecord(command, context, sessionId)
+                    operation = action
+                    AssistantReply("Проверьте данные в карточке.", action = action.recordCard(command), repeatsCard = repeat)
+                }
+            }
+            val userId = nextId++
+            val reply = dialogue.submit(text, { state ->
+                // Запрос попадает в историю только после ответа на предыдущий ход.
+                addMessage(ChatMessage(userId, ChatAuthor.USER, text))
+                context = loadContext()
+                if (state.draft != null && ctx?.currency != context.currency) throw FarmConflict()
+                context.nlu
+            }, onExpiry = {
+                retireCard()
+                addError(EXPIRED)
+            }, renderRecord = recordHandler.takeIf { executor.recordsAvailable }, history = {
+                messages.takeWhile { it.id != userId }.map { HistoryTurn(it.id, it.author == ChatAuthor.USER, it.text) }
+            }) { turn, previous ->
+                parsed = turn.command
+                val answer = withContext(Dispatchers.Default) { engine.present(turn, context, previous) }
+                answer.action?.let {
+                    requireJournal(Journal.FARM)
+                    operation = PendingAction.Farm(executor.prepare(requireNotNull(it.command).toCommand(), context, sessionId))
+                }
+                answer
+            } ?: return
+            ctx = context
+            retireCard()
+            displayed = session.preview
+            when (session.lastRoute) {
+                Route.TIMEOUT -> return addError("Не дождался ответа. Повторите команду.")
+                Route.INCOMPATIBLE -> return addError("Не удалось проверить формат команды. Повторите её другими словами.")
+                Route.FAILED, Route.UNAVAILABLE -> return addError("Распознавание недоступно. Попробуйте ещё раз.")
+                else -> Unit
+            }
+            if (reply.action != null) {
+                val button = requireNotNull(displayed)
+                if (reply.action.record != null) require(reply.action.record == button.command)
+                else require(reply.action.command == button.command.toWrite())
+                prepared = requireNotNull(operation).startingAt(button.started)
+            }
+            addAssistant(reply)
+            if (voiceOwner != null) voiceDialog.reply(voiceOwner, reply.spoken(parsed))
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            currentCoroutineContext().ensureActive()
+            if (sessionId != owner) return
+            cancelPreview()
+            addError(problem(e))
+        }
+    }
+
+    private fun editablePreview(messageId: Long): ActionCard? {
+        val state = getState()
+        if (state.isThinking || state.pendingMessageId != messageId) return null
+        return currentPreview()
     }
 
     private fun confirmCard(messageId: Long) {
-        val card = messages.firstOrNull { it.id == messageId }?.action ?: return
-        if (card.status != ActionStatus.PENDING) return
-        // Статус меняем синхронно до запуска корутины — второе нажатие или голосовое «да» не запишут повторно
+        if (getState().editForm != null) return
+        val card = editablePreview(messageId) ?: return
+        val shown = ctx ?: return
+        val button = displayed ?: return
+        val operation = prepared ?: return
+        if (!session.consume(button)) return
+        displayed = null
+        prepared = null
+        // Погашение кнопки и смена статуса синхронны, до первого приостановления.
         updateCard(messageId) { it.copy(status = ActionStatus.SAVING) }
-        launchSafe(onError = { updateCard(messageId) { it.copy(status = ActionStatus.PENDING) } }) {
-            val saved = executor.execute(card.command, idPT, ctx.currency)
-            // Без известного id отменить нечего — кнопка «Отменить запись» не показывается
-            updateCard(messageId) { it.copy(status = ActionStatus.SAVED, saved = saved.takeIf { !it.isEmpty }) }
-            addAssistant(AssistantReply(savedText(card)))
-            refreshContext()
+        execute(messageId, operation) {
+            val fresh = loadContext()
+            if (fresh != shown || session.expired(button)) throw FarmConflict()
+            savedText(card)
         }
     }
 
     private fun undoCard(messageId: Long) {
         val card = messages.firstOrNull { it.id == messageId }?.action ?: return
-        val saved = card.saved ?: return
-        if (card.status != ActionStatus.SAVED) return
-        updateCard(messageId) { it.copy(status = ActionStatus.UNDOING) }
-        launchSafe(onError = { updateCard(messageId) { it.copy(status = ActionStatus.SAVED) } }) {
-            executor.undo(saved)
-            updateCard(messageId) { it.copy(status = ActionStatus.UNDONE) }
-            addAssistant(AssistantReply("Запись удалена."))
-            refreshContext()
+        if (card.status != ActionStatus.SAVED || !card.canUndo) return
+        val operation = undoButtons.remove(messageId) ?: return
+        updateCard(messageId) { it.copy(status = ActionStatus.UNDOING, canUndo = false) }
+        execute(messageId, operation) {
+            if (operation !is PendingAction.Farm) loadContext()
+            if (card.record == null) "Запись удалена." else "Действие отменено."
+        }
+    }
+
+    private fun execute(messageId: Long, operation: PendingAction, successText: suspend () -> String) {
+        val voiceOwner = if (getState().voiceDialog.active) {
+            cancelInput()
+            voiceDialog.waitForReply()
+        } else null
+        val undo = operation.undo
+        val journal = operation.journal
+        // Сначала погасить сохранённый черновик. После сбоя можно только прочитать результат.
+        val pendingSave = checkpoint
+        viewModelScope.launch {
+            try {
+                if (pendingSave?.await() != true) throw RecordProblem(HISTORY_ERROR)
+                if (operation.sessionId != sessionId) return@launch
+                val message = successText()
+                if (operation.sessionId != sessionId) return@launch
+                requireJournal(journal)
+                val receipt = executor.confirm(operation, idPT, sessionId)
+                val text = if (journal == Journal.TODO || journal == Journal.CALENDAR) receipt.recovery else message
+                if (operation.sessionId != sessionId) return@launch
+                // Сбой подготовки отмены не отменяет состоявшуюся запись.
+                val button = if (undo) null else try {
+                    executor.prepareUndo(operation)
+                } catch (_: Exception) {
+                    currentCoroutineContext().ensureActive()
+                    null
+                }
+                if (operation.sessionId != sessionId) return@launch
+                if (button != null) undoButtons[messageId] = button
+                updateCard(messageId) {
+                    it.copy(status = if (undo) ActionStatus.UNDONE else ActionStatus.SAVED, canUndo = button != null)
+                }
+                report(receipt, if (undo || button != null) text else "$text Отмена через чат недоступна.")
+                voiceDialog.reply(voiceOwner, receipt.spoken(undo))
+            } catch (e: Exception) {
+                currentCoroutineContext().ensureActive()
+                if (operation.sessionId != sessionId) return@launch
+                if (e is UnknownOutcome) {
+                    readyJournals.remove(journal)
+                }
+                val status = when {
+                    e is UnknownOutcome -> ActionStatus.UNKNOWN
+                    undo -> ActionStatus.SAVED
+                    else -> ActionStatus.CANCELLED
+                }
+                updateCard(messageId) { it.copy(status = status, canUndo = false) }
+                addError(if (undo && (e is FarmConflict || e is CrmConflict || e is TodoConflict || e is CalendarConflict))
+                    UNDO_CONFLICT else problem(e))
+            } finally {
+                voiceDialog.endIfWaiting(voiceOwner, getState().voiceDialog)
+            }
+        }
+    }
+
+    private fun problem(error: Exception): String = when (error) {
+        is UnknownOutcome -> UNKNOWN
+        is RecordProblem -> error.explanation
+        is FarmConflict, is CrmConflict, is TodoConflict, is CalendarConflict ->
+            "Данные проекта изменились или срок подтверждения истёк. Повторите команду."
+        is IllegalArgumentException -> "Проверьте значения, дату и единицы измерения. Повторите команду."
+        else -> DB_ERROR
+    }
+
+    private fun report(receipt: Delivery, text: String) {
+        addMessage(ChatMessage(nextId++, ChatAuthor.ASSISTANT, text, receiptId = receipt.id, journal = receipt.journal))
+    }
+
+    /** До показа результата Compose журнал остаётся источником для восстановления. */
+    private fun acknowledge(messageId: Long) {
+        val message = messages.firstOrNull { it.id == messageId } ?: return
+        val receiptId = message.receiptId ?: return
+        val owner = sessionId
+        val pendingSave = checkpoint ?: return
+        viewModelScope.launch {
+            try {
+                if (!pendingSave.await() || owner != sessionId) return@launch
+                executor.acknowledge(idPT, receiptId, message.journal)
+                if (owner != sessionId) return@launch
+                val index = messages.indexOfFirst { it.id == messageId }
+                if (index >= 0) {
+                    messages[index] = messages[index].copy(receiptId = null)
+                    publish()
+                }
+            } catch (_: Exception) {
+                currentCoroutineContext().ensureActive()
+                // При следующем открытии повторится только уведомление, не операция.
+            }
         }
     }
 
     private fun clearChat() {
+        sessionId = UUID.randomUUID().toString()
+        prepared = null
+        undoButtons.clear()
+        session.reset()
+        displayed = null
         messages.clear()
-        pending = null
-        speech.cancel()
-        publish()
-        addAssistant(engine.greeting(ctx))
+        val previous = historyWriter?.lease
+        if (previous != null) {
+            readOnlyHistory = false
+            warnedAboutHistory = false
+            historyWriter = HistoryWriter(sessionId)
+            watch(memory.clear(idPT, previous, sessionId), clearing = true)
+        }
+        greet()
+        if (previous == null) addError(CLEAR_ERROR)
+    }
+
+    private fun greet() {
+        val context = ctx
+        if (context == null) addError(DB_ERROR) else addAssistant(engine.greeting(context))
     }
 
     private fun savedText(card: ActionCard): String = when (card.command) {
+        null -> when (card.record?.arguments) {
+            is RecordArgs.NoteDelete -> "Заметка удалена."
+            is RecordArgs.NoteEdit -> "Заметка изменена."
+            is RecordArgs.ClientNote -> "Заметка добавлена в историю клиента."
+            else -> "Заметка сохранена."
+        }
         is ParsedCommand.AddProduction -> "Записал продукцию: ${card.title.substringAfter(": ")}."
         is ParsedCommand.AddSale -> "Записал продажу."
         is ParsedCommand.AddExpense -> "Записал расход."
@@ -223,9 +560,7 @@ class AssistantChatViewModel @Inject constructor(
     // ---------- Правка карточки ----------
 
     private fun openEdit(messageId: Long) {
-        val card = messages.firstOrNull { it.id == messageId }?.action ?: return
-        if (card.status != ActionStatus.PENDING) return
-        val c = card.command
+        val c = editablePreview(messageId)?.command ?: return
         val form = when (c) {
             is ParsedCommand.AddProduction -> ActionEditForm(
                 messageId, c,
@@ -253,7 +588,8 @@ class AssistantChatViewModel @Inject constructor(
             is ParsedCommand.AddAnimal -> ActionEditForm(
                 messageId, c,
                 animalName = c.name.orEmpty(), animalType = c.type.orEmpty(), count = c.count.toString(), unitLabel = "гол",
-                price = c.priceTotal?.assistantFormat().orEmpty(), priceIsPerUnit = false,
+                price = ((prepared as? PendingAction.Farm)?.value?.change as? FarmChange.Animal)?.total?.toDouble()?.assistantFormat().orEmpty(),
+                priceIsPerUnit = false,
                 date = RuDates.display(c.date), note = c.note.orEmpty()
             )
         }
@@ -261,24 +597,52 @@ class AssistantChatViewModel @Inject constructor(
     }
 
     private fun saveEdit(form: ActionEditForm) {
-        val date = parseDate(form.date) ?: form.command.date
+        val current = editablePreview(form.messageId) ?: return
+        val context = ctx ?: return
+        if (current.command != form.command) return
+        val date = form.parsedDate() ?: return
+        if (date.isAfter(context.nlu.today)) {
+            addError("Для записи укажите сегодняшнюю или прошедшую дату.")
+            return
+        }
         val note = form.note.trim().ifEmpty { null }
         val count = form.count.toInputDouble()
         val price = form.price.toInputDouble()
+        val countRequired = form.command !is ParsedCommand.AddExpense || form.priceIsPerUnit
+        val priceRequired = form.command is ParsedCommand.AddSale || form.command is ParsedCommand.AddExpense
+        val invalidCount = (countRequired || form.count.isNotBlank()) && (count == null || count <= 0)
+        val invalidPrice = (priceRequired || form.price.isNotBlank()) && (price == null || price <= 0)
+        val invalidHeads = form.command is ParsedCommand.AddAnimal && form.count.trim().toIntOrNull() == null
+        if (invalidCount || invalidPrice || invalidHeads) {
+            emitEvent(AssistantUiEvent.Message(com.zaroslikov.assistant.R.string.assistant_edit_error_number))
+            return
+        }
         val command: ParsedCommand.Write = when (val c = form.command) {
             is ParsedCommand.AddProduction -> c.copy(
                 title = form.title.trim(), count = count ?: c.count, suffix = form.unitSuffix, date = date, note = note,
-                animal = ctx.nlu.animals.firstOrNull { it.name.equals(form.animalName.trim(), ignoreCase = true) } ?: c.animal.takeIf { form.animalName.isNotBlank() },
                 titleResolved = true
             )
 
-            is ParsedCommand.AddSale -> c.copy(
-                title = form.title.trim(), count = count ?: c.count, suffix = form.unitSuffix, date = date, note = note,
-                pricePerUnit = if (form.priceIsPerUnit) price else null,
-                priceTotal = if (form.priceIsPerUnit) null else price,
-                buyer = form.buyer.trim().ifEmpty { null },
-                titleResolved = true
-            )
+            is ParsedCommand.AddSale -> {
+                val title = form.title.trim()
+                val products = context.nlu.productTitles.filter { it.title.equals(title, ignoreCase = true) }
+                val matching = products.filter { it.suffix == form.unitSuffix }
+                val unchanged = title.equals(c.title, ignoreCase = true) && form.unitSuffix == c.suffix
+                if (!unchanged && products.isNotEmpty() && matching.size != 1) {
+                    addError("Уточните товар и единицу измерения в новой команде.")
+                    cancelPreview()
+                    return
+                }
+                c.copy(
+                    title = matching.singleOrNull()?.title ?: title, count = count, suffix = form.unitSuffix,
+                    productOrigin = if (unchanged) c.productOrigin else matching.singleOrNull()?.origin,
+                    date = date, note = note,
+                    pricePerUnit = if (form.priceIsPerUnit) price else null,
+                    priceTotal = if (form.priceIsPerUnit) null else price,
+                    buyer = form.buyer.trim().ifEmpty { null },
+                    titleResolved = true
+                )
+            }
 
             is ParsedCommand.AddExpense -> c.copy(
                 title = form.title.trim(), count = count ?: c.count, suffix = form.unitSuffix, date = date, note = note,
@@ -290,17 +654,35 @@ class AssistantChatViewModel @Inject constructor(
 
             is ParsedCommand.AddAnimal -> {
                 val type = form.animalType.trim()
+                val previous = (prepared as? PendingAction.Farm)?.value?.change as? FarmChange.Animal ?: return
+                val heads = form.count.trim().toInt()
                 c.copy(
                     name = form.animalName.trim().ifEmpty { null },
                     type = type,
                     species = AnimalSpecies.resolve(type),
                     // «Корова» → «Бык»: пол берём из нового названия, если оно его задаёт
                     sex = AnimalSpecies.sexOf(type) ?: c.sex,
-                    count = count?.toInt()?.coerceAtLeast(1) ?: c.count,
+                    count = heads,
                     date = date,
                     priceTotal = price,
+                    purchaseRate = c.purchaseRate?.takeIf { heads == previous.count && price == previous.total?.toDouble() },
                     note = note
                 )
+            }
+        }
+        val scope = when (command) {
+            is ParsedCommand.AddProduction -> ProductOrigin.ADD
+            is ParsedCommand.AddExpense -> ProductOrigin.EXPENSES
+            else -> null
+        }
+        if (scope != null) {
+            val matches = context.nlu.productTitles.filter {
+                it.origin == scope && it.title.equals(form.title.trim(), ignoreCase = true)
+            }
+            if (matches.isNotEmpty() && matches.none { it.suffix == form.unitSuffix }) {
+                addError("Единица не совпадает с товаром. Повторите команду в единицах товара.")
+                cancelPreview()
+                return
             }
         }
         val missing = command.missingSlot()
@@ -308,20 +690,26 @@ class AssistantChatViewModel @Inject constructor(
             emitEvent(AssistantUiEvent.Message(com.zaroslikov.assistant.R.string.assistant_edit_error_empty))
             return
         }
-        sendIntent(AssistantChatIntent.EditFormDismissed)
-        // Пока шторка была открыта, карточку могли подтвердить голосом или отменить — её не воскрешаем
-        val current = messages.firstOrNull { it.id == form.messageId }?.action ?: return
-        if (current.status != ActionStatus.PENDING) return
-        val card = engine.describe(command, ctx)
-        updateCard(form.messageId) { card.copy(status = ActionStatus.PENDING) }
-    }
-
-    private fun parseDate(text: String): LocalDate? =
-        try {
-            LocalDate.parse(text.trim(), DateTimeFormatter.ofPattern("dd.MM.yyyy"))
-        } catch (e: Exception) {
-            null
+        // Обновлённые параметры всегда получают новую кнопку с новым идентификатором.
+        val edited = session.edit(displayed ?: return, command.toCommand()) ?: return
+        retireCard()
+        viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            try {
+                val operation = executor.prepare(edited.command, context, sessionId)
+                if (session.preview !== edited) return@launch
+                if (session.expire()) return@launch addError(EXPIRED)
+                displayed = edited
+                prepared = PendingAction.Farm(operation.copy(startedAtMs = edited.started))
+                addAssistant(AssistantReply("Проверьте изменения.", action = engine.describe(command, context)))
+            } catch (e: Exception) {
+                currentCoroutineContext().ensureActive()
+                if (session.preview === edited) {
+                    cancelPreview()
+                    addError(problem(e))
+                }
+            }
         }
+    }
 
     // ---------- Сообщения ----------
 
@@ -357,35 +745,43 @@ class AssistantChatViewModel @Inject constructor(
         publish()
     }
 
-    private fun publish() = sendIntent(AssistantChatIntent.MessagesChanged(messages.toList()))
+    private fun publish() {
+        val snapshot = messages.toList()
+        val active = historyWriter
+        if (active != null && !readOnlyHistory) {
+            watch(memory.save(idPT, active, snapshot, checkNotNull(ctx).currency, session.state,
+                session.draftStartedAt, executor.now()))
+        }
+        sendIntent(AssistantChatIntent.MessagesChanged(snapshot))
+    }
+
+    internal suspend fun awaitHistory(): Boolean = checkpoint?.await() == true
+
+    private fun watch(save: Deferred<Boolean>, clearing: Boolean = false) {
+        checkpoint = save
+        val owner = sessionId
+        viewModelScope.launch {
+            if (save.await() || owner != sessionId || warnedAboutHistory && !clearing) return@launch
+            warnedAboutHistory = true
+            emitEvent(AssistantUiEvent.Message(if (clearing) com.zaroslikov.assistant.R.string.assistant_clear_error
+                else com.zaroslikov.assistant.R.string.assistant_history_error))
+        }
+    }
 
     private suspend fun loadContext(): ProjectContext =
-        try {
-            contextLoader.load(idPT)
-        } catch (e: Exception) {
-            ProjectContext(idPT, "", Suffix.RUBLE, NluContext())
+        contextLoader.load(idPT).also {
+            require(it.idPT == idPT && it.currency == it.nlu.currency)
+            if (it.archived) throw RecordProblem("Помощник недоступен в архивном проекте.")
         }
 
-    /** После записи обновляем известные названия/животных/покупателей. */
-    private fun refreshContext() {
-        viewModelScope.launch { ctx = loadContext() }
-    }
-
-    private fun speechErrorText(kind: SpeechErrorKind): String = when (kind) {
-        SpeechErrorKind.UNAVAILABLE -> "На этом устройстве нет распознавания речи для русского языка. Напишите команду текстом."
-        SpeechErrorKind.NO_PERMISSION -> MIC_DENIED
-        SpeechErrorKind.NO_MATCH -> "Не расслышал. Нажмите микрофон и повторите."
-        SpeechErrorKind.NETWORK -> "Офлайн-распознавание недоступно: скачайте русский языковой пакет в настройках голосового ввода Google или напишите текстом."
-        SpeechErrorKind.LANGUAGE_PACK -> "В распознавании на устройстве нет русского языка. Я запросил загрузку пакета — проверьте уведомления или настройки голосового ввода, а пока напишите текстом."
-        SpeechErrorKind.BUSY -> "Микрофон занят другим приложением. Попробуйте ещё раз."
-        SpeechErrorKind.OTHER -> "Не удалось распознать речь. Попробуйте ещё раз или напишите текстом."
-    }
-
     companion object {
+        private const val HISTORY_ERROR = "История недоступна. Закройте и снова откройте чат перед записью."
+        private const val CLEAR_ERROR = "Не удалось очистить сохранённую историю. Откройте чат заново."
         /** Ограничение длины одной реплики: разбор нечётких совпадений квадратичен по длине. */
         const val MAX_INPUT_LENGTH = 500
-        private const val MIC_DENIED = "Без доступа к микрофону голосовой ввод не работает. Разрешите его в настройках приложения или пишите текстом."
+        private const val EXPIRED = "Срок подтверждения истёк. Повторите команду."
+        private const val UNKNOWN = "Не удалось проверить журнал. Откройте чат заново, прежде чем повторять операцию."
+        private const val UNDO_CONFLICT = "Запись изменилась или время отмены истекло. Проверьте её в хозяйстве."
         private const val DB_ERROR = "Не получилось выполнить: ошибка базы данных. Попробуйте ещё раз."
-        private const val CLOUD_NOTICE = "На этом устройстве нет распознавания речи на самом устройстве: голос обрабатывает системный сервис распознавания, без офлайн-пакета русского языка он может использовать сеть. Текстовый ввод всегда работает офлайн."
     }
 }

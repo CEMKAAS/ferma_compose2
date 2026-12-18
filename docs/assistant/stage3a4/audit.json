@@ -1,0 +1,41 @@
+{
+  "arch": "Windows x86_64",
+  "cache_check": {
+    "count": 11,
+    "same": 11,
+    "forced_ms": {
+      "n": 8,
+      "p50": 7868.255,
+      "p95": 8422.236
+    }
+  },
+  "sha256": {
+    ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
+    ".gitignore": "c634c0973cf309323f23960e006eabaaced1b01ba2869048f0c403845aa886bc",
+    "answer.gbnf": "3198554e2493db63d2089a1e27c587747d0201a810fd0d92ff2508c506764184",
+    "audit.py": "3a625cae07957fec39e0f0d8ed0bb4219e99a3e18c085108b689a4abe5af94ad",
+    "build_host4.py": "d5986d6df6a1c7adf2639b8ad41d70cea32575ca1c07b9bee0ebd45d7b025dfc",
+    "cache-check.jsonl": "4b28cc44ec2063ac4fcc00a60d25f9ca37acdcb255926300a290dfd9e51de0eb",
+    "cache_check.py": "7bea4075fdfde699692b81f1a2aa5e36c30ae5c9e44f3059ec17e4780d51a17d",
+    "design.py": "82fffaa4e1ce2b80cf62b48e3c493a6431b324db66d3e63abaa5f231208e30ee",
+    "free-review.json": "38a107e4f5eb361033383f1d7108b3ce0bb4aa291851e06bba22b137ee6f6aed",
+    "grammar_check.cpp": "64a8a1bfb08eab61ffec73e700388d20248bbaeedcf6016715fb078d8cf0b1e1",
+    "grammar_check.json": "c24010f0e196e84655c3623ed312a571764694f1b6f9b53a8aac70dea1f44e6c",
+    "grammar_check.py": "880a51f2269c06fdd274643438bf77bd048f3daf98751f17f05084d3eeb88a68",
+    "host.cpp": "9bdaf851a47161ff042a831848df99076598ff573c75a52169fe0af94960e6e2",
+    "jobs.jsonl": "f7ba54a92596e606335846987d24580b6c5a7b5011d9c92425f9020ade0a6109",
+    "observations.jsonl": "38ed5cc2cb449edcffe392028ec51946ab423d092f1d61b7c9b2d8d686766785",
+    "PROTOCOL.md": "eaa3d73dbdd2b73442585b1e543b82307cc685c45565a938c200bc4aedd3515e",
+    "results.json": "0dc968c7dfb7a86bb04cdacb7a8903fb85cbec56ffc8a559f51a2672256684b2",
+    "run.py": "9c19377562aabfb2f7a99059a39aa78c9e1cc292016088566297f808ca6e64ed",
+    "runtime.log": "ca0b613ab4791127933b112c4f2a6e153b2b5cf71bdbf6bcf62db6fd624f6af8",
+    "score.py": "c7098a528dbf51bc0fb15b8ee40a4af07db27dbb9a58ce0a9f90304a5e545b14",
+    "scores.jsonl": "d02bf5e90abffcedaac1028602d46bbd04c992c53fdff8dfcef796cb64f7e21d",
+    "seal.json": "92b8b457439095bb1a86745e58f946ae44de5980a30cbf07eefd458e5f22d62e",
+    "selection.json": "52d28f2a00d138e936bee03b61ed3239d2bbc1a838c1df28542c7169d8bbb7ad",
+    "sessions.jsonl": "4f5ca7fd54140b243c985b77e65444ac762e0f7879a78d9b087f4b9f140b375e",
+    "slots.py": "7778a97e8014497dd27708ee437ce21938e767e4ac677daec828220a15f91ea5",
+    "test_slots.py": "e44325b4fd068efa4f99ecb58106e7e31a320c1625ecc797cc5fdd22e6eb1372",
+    "test_study.py": "d00ea0d457260320e558a18009bb1b0b962096a878a73c5aaaf050d1c649658d"
+  }
+}

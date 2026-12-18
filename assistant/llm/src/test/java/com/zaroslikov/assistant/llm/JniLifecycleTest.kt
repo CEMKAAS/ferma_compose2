@@ -16,6 +16,7 @@ import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.single
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
@@ -26,6 +27,64 @@ import org.junit.Test
 
 /** Проверяет владение/отмену в Kotlin на управляемых вызовах, без реального native inference. */
 class JniLifecycleTest {
+    @Test fun choiceDoesNotPublishPartialLetterOnTruncation() = runBlocking {
+        var firstToken = true
+        val calls = object : NativeCalls by ControlledCalls() {
+            override fun next(handle: Long): ByteArray {
+                if (!firstToken) throw IllegalStateException("LIMIT: output truncated")
+                firstToken = false
+                return "A".toByteArray()
+            }
+        }
+        val engine = JniLlmEngine(calls)
+        engine.load(File("unused"))
+        try {
+            val events = mutableListOf<LlmEvent>()
+            val failure = runCatching { engine.choose("текст", "AB").collect { events.add(it) } }.exceptionOrNull()
+            assertEquals("LIMIT", (failure as? LlmException)?.code)
+            assertTrue(events.isEmpty())
+        } finally {
+            engine.unload()
+        }
+    }
+
+    @Test fun choiceIsRestrictedToOfferedLettersAndRequiresEndOfGeneration() = runBlocking {
+        var response = "B"
+        var remaining = false
+        val calls = object : NativeCalls by ControlledCalls() {
+            override fun begin(handle: Long, user: ByteArray, maxTokens: Int, json: Boolean, choices: Int): Int {
+                assertEquals(2, choices)
+                assertEquals(5, maxTokens)
+                assertFalse(json)
+                assertEquals("текст", user.decodeToString())
+                remaining = true
+                return 1
+            }
+            override fun next(handle: Long): ByteArray? {
+                if (!remaining) return null
+                remaining = false
+                return response.toByteArray()
+            }
+        }
+        val engine = JniLlmEngine(calls)
+        engine.load(File("unused"))
+        try {
+            for (invalid in listOf("", "A", "BA", "AA", "AC", "АБ")) {
+                assertTrue(runCatching { engine.choose("текст", invalid) }.exceptionOrNull() is IllegalArgumentException)
+            }
+            for (invalid in listOf("", "C", "Б", "A B", "B\n")) {
+                response = invalid
+                val failure = runCatching { engine.choose("текст", "AB").collect() }.exceptionOrNull()
+                assertEquals("CHOICE", (failure as? LlmException)?.code)
+            }
+            response = "B"
+            val event = engine.choose("текст", "AB").single()
+            assertEquals("B", (event as LlmEvent.Complete).result.text)
+        } finally {
+            engine.unload()
+        }
+    }
+
     @Test fun generationCannotStartBetweenUnloadCancelAndLock() = runBlocking {
         val dispatcher = PausingDispatcher()
         val calls = ControlledCalls()
@@ -144,7 +203,7 @@ class JniLifecycleTest {
             check(releaseOpen.await(5, TimeUnit.SECONDS)) { "Test open was not released" }
             return handles.incrementAndGet().toLong()
         }
-        override fun begin(handle: Long, user: ByteArray, maxTokens: Int, json: Boolean): Int {
+        override fun begin(handle: Long, user: ByteArray, maxTokens: Int, json: Boolean, choices: Int): Int {
             began.countDown()
             check(releaseBegin.await(5, TimeUnit.SECONDS)) { "Test prefill was not released" }
             return 1

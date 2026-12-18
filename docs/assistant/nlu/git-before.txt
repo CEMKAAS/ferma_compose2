@@ -1,0 +1,232 @@
+﻿## feature-ai-assistens...origin/feature-ai-assistens
+ D .gradle/8.10.2/checksums/md5-checksums.bin
+ D .gradle/8.10.2/checksums/sha1-checksums.bin
+ D .gradle/8.10.2/dependencies-accessors/gc.properties
+ D .gradle/8.10.2/executionHistory/executionHistory.bin
+ D .gradle/8.10.2/executionHistory/executionHistory.lock
+ D .gradle/8.10.2/fileChanges/last-build.bin
+ D .gradle/8.10.2/fileHashes/fileHashes.bin
+ D .gradle/8.10.2/fileHashes/fileHashes.lock
+ D .gradle/8.10.2/fileHashes/resourceHashesCache.bin
+ D .gradle/8.10.2/gc.properties
+ M .gradle/buildOutputCleanup/buildOutputCleanup.lock
+ M .gradle/buildOutputCleanup/cache.properties
+ M .gradle/buildOutputCleanup/outputFiles.bin
+ D .gradle/file-system.probe
+ M .idea/compiler.xml
+ M .idea/deploymentTargetSelector.xml
+ M .idea/gradle.xml
+ M .idea/workspace.xml
+ M app/build.gradle.kts
+ M app/src/main/java/com/zaroslikov/fermacompose2/InventoryApp.kt
+ M app/src/main/java/com/zaroslikov/fermacompose2/MainActivity.kt
+ M app/src/main/java/com/zaroslikov/fermacompose2/supportFun/Conversion.kt
+ M app/src/main/java/com/zaroslikov/fermacompose2/ui/elements/AppBar.kt
+ M app/src/main/java/com/zaroslikov/fermacompose2/ui/navigation/ProjectNavGraph.kt
+ M app/src/main/java/com/zaroslikov/fermacompose2/ui/project/finance/category/FinanceCategoryViewModel.kt
+ M app/src/main/java/com/zaroslikov/fermacompose2/ui/project/finance/main_screen/FinanceViewModel.kt
+ M app/src/main/java/com/zaroslikov/fermacompose2/ui/project/warehouse/warehouseScreen/WarehouseScreen.kt
+ M app/src/main/java/com/zaroslikov/fermacompose2/ui/start/first/FirstViewModel.kt
+ M app/src/main/java/com/zaroslikov/fermacompose2/ui/start/settings/SettingsReduce.kt
+ M app/src/main/java/com/zaroslikov/fermacompose2/ui/start/settings/SettingsScreen.kt
+ M app/src/main/java/com/zaroslikov/fermacompose2/ui/start/settings/SettingsState.kt
+ M app/src/main/java/com/zaroslikov/fermacompose2/ui/start/settings/SettingsViewModel.kt
+ M app/src/main/res/values-v23/strings.xml
+ M app/src/test/java/com/zaroslikov/fermacompose2/ui/start/settings/BackupImportCompatibilityTest.kt
+ M assistant/.gitignore
+ M assistant/build.gradle.kts
+ M assistant/llm/build.gradle.kts
+ M assistant/src/main/java/com/zaroslikov/assistant/di/AssistantModule.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/engine/AnalyticsService.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/engine/AssistantContextLoader.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/engine/AssistantEngine.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/engine/CommandExecutor.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/engine/RuleBasedAssistantEngine.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/model/ChatModels.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/AssistantNlu.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/EntityResolver.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/IntentClassifier.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/Lexicon.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/RuDates.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/RuNumbers.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/RuText.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/SlotExtractor.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/Slots.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/nlu/Units.kt
+ D assistant/src/main/java/com/zaroslikov/assistant/settings/AssistantPrefs.kt
+ D assistant/src/main/java/com/zaroslikov/assistant/speech/AndroidSpeechInput.kt
+ D assistant/src/main/java/com/zaroslikov/assistant/speech/SpeechInput.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatIntent.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatReduce.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatScreen.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatState.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatViewModel.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/components/ActionEditSheet.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/components/AssistantScaffoldParts.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/ui/components/ChatBubble.kt
+ M assistant/src/main/java/com/zaroslikov/assistant/util/AssistantFormat.kt
+ M assistant/src/main/res/values/strings.xml
+ M crm/src/main/java/com/zaroslikov/crm/data/room/dao/CrmClientDao.kt
+ M crm/src/main/java/com/zaroslikov/crm/data/room/dao/CrmTaskDao.kt
+ M crm/src/main/java/com/zaroslikov/crm/data/room/database/CrmDatabase.kt
+ M crm/src/main/java/com/zaroslikov/crm/data/room/mapper/CrmMapper.kt
+ M crm/src/main/java/com/zaroslikov/crm/data/room/repository/CrmBackupRepositoryImpl.kt
+ M crm/src/main/java/com/zaroslikov/crm/data/room/repository/CrmClientRepositoryImpl.kt
+ M crm/src/main/java/com/zaroslikov/crm/data/room/repository/CrmTaskRepositoryImpl.kt
+ M crm/src/main/java/com/zaroslikov/crm/data/room/table/CrmClientTable.kt
+ M crm/src/main/java/com/zaroslikov/crm/di/CrmDatabaseModule.kt
+ M crm/src/main/java/com/zaroslikov/crm/di/CrmRepositoryModule.kt
+ M crm/src/main/java/com/zaroslikov/crm/domain/model/DomainCrmClient.kt
+ M crm/src/main/java/com/zaroslikov/crm/domain/repository/CrmBackupRepository.kt
+ M crm/src/main/java/com/zaroslikov/crm/domain/repository/CrmClientRepository.kt
+ M crm/src/main/java/com/zaroslikov/crm/domain/repository/CrmTaskRepository.kt
+ M crm/src/main/java/com/zaroslikov/crm/ui/client_card/CrmClientCardScreen.kt
+ M crm/src/main/java/com/zaroslikov/crm/ui/client_card/CrmClientCardViewModel.kt
+ M crm/src/main/java/com/zaroslikov/crm/ui/client_edit/CrmClientEditIntent.kt
+ M crm/src/main/java/com/zaroslikov/crm/ui/client_edit/CrmClientEditReduce.kt
+ M crm/src/main/java/com/zaroslikov/crm/ui/client_edit/CrmClientEditScreen.kt
+ M crm/src/main/java/com/zaroslikov/crm/ui/client_edit/CrmClientEditState.kt
+ M crm/src/main/java/com/zaroslikov/crm/ui/client_edit/CrmClientEditViewModel.kt
+ M crm/src/main/java/com/zaroslikov/crm/ui/clients/CrmClientsViewModel.kt
+ M crm/src/main/res/values/strings.xml
+ M data/src/main/java/com/zaroslikov/data/di/DatabaseModule.kt
+ M data/src/main/java/com/zaroslikov/data/di/RoomRepositoryModule.kt
+ M data/src/main/java/com/zaroslikov/data/room/dao/AnimalPregnancyDao.kt
+ M data/src/main/java/com/zaroslikov/data/room/dao/AnimalVaccinationDao.kt
+ M data/src/main/java/com/zaroslikov/data/room/dao/ExpensesDao.kt
+ M data/src/main/java/com/zaroslikov/data/room/database/AppDatabase.kt
+ M data/src/main/java/com/zaroslikov/data/room/repository/AnimalPregnancyRepositoryImpl.kt
+ M data/src/main/java/com/zaroslikov/data/room/repository/AnimalVaccinationRepositoryImpl.kt
+ M data/src/main/java/com/zaroslikov/data/room/repository/ExpensesRepositoryImpl.kt
+ M docs/assistant/ARCHITECTURE.md
+ M docs/assistant/DECISIONS.md
+ M docs/assistant/HANDOFF.md
+ M docs/assistant/IMPLEMENTATION_PLAN.md
+ M docs/assistant/PROGRESS.md
+ M domain/src/main/java/com/zaroslikov/domain/repository/AnimalPregnancyRepository.kt
+ M domain/src/main/java/com/zaroslikov/domain/repository/AnimalVaccinationRepository.kt
+ M domain/src/main/java/com/zaroslikov/domain/repository/ExpensesRepository.kt
+ M gradle/libs.versions.toml
+ M settings.gradle.kts
+?? .omc/
+?? .omx/
+?? app/build/
+?? app/src/.omc/
+?? app/src/androidTest/java/com/zaroslikov/fermacompose2/ScheduleIntegrationTest.kt
+?? app/src/debug/
+?? app/src/main/.omc/
+?? app/src/main/java/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/data/calendar/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/elements/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/elements/сompositions/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/navigation/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/finance/analysis/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/finance/category/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/add/list_screen/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/animal/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/animal/animalCard/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/animal/edit/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/animal/group/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/animal/herd/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/animal/herd/card/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/animal/herd/count/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/animal/herd/edit/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/animal/indicators/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/animal/indicators/count/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/animal/list_screen/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/animal/pregnancy/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/baseComposable/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/recycling/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/workspace/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/writeOff/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/project/sections/writeOff/list_screen/.omc/
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/start/ProjectDatabases.kt
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/start/ProjectRestore.kt
+?? app/src/main/java/com/zaroslikov/fermacompose2/ui/start/settings/.omc/
+?? app/src/main/res/.omc/
+?? app/src/main/res/drawable/.omc/
+?? app/src/main/res/values-v23/.omc/
+?? app/src/test/java/com/zaroslikov/fermacompose2/data/
+?? app/src/test/java/com/zaroslikov/fermacompose2/ui/start/ProjectDatabasesTest.kt
+?? app/src/test/java/com/zaroslikov/fermacompose2/ui/start/settings/.omc/
+?? assistant/core/
+?? assistant/schemas/
+?? assistant/src/androidTest/
+?? assistant/src/main/java/com/zaroslikov/assistant/data/
+?? assistant/src/main/java/com/zaroslikov/assistant/engine/FarmMapping.kt
+?? assistant/src/main/java/com/zaroslikov/assistant/engine/NluAdapter.kt
+?? assistant/src/main/java/com/zaroslikov/assistant/engine/PendingAction.kt
+?? assistant/src/main/java/com/zaroslikov/assistant/engine/RecordParser.kt
+?? assistant/src/main/java/com/zaroslikov/assistant/engine/RecordReader.kt
+?? assistant/src/main/java/com/zaroslikov/assistant/engine/ScheduleParser.kt
+?? assistant/src/main/java/com/zaroslikov/assistant/engine/ScheduleReceipts.kt
+?? assistant/src/main/java/com/zaroslikov/assistant/engine/ScheduleService.kt
+?? assistant/src/main/java/com/zaroslikov/assistant/nlu/DetailedTurn.kt
+?? assistant/src/main/java/com/zaroslikov/assistant/nlu/Dialogue.kt
+?? assistant/src/main/java/com/zaroslikov/assistant/nlu/DraftUpdate.kt
+?? assistant/src/main/java/com/zaroslikov/assistant/nlu/TokenSource.kt
+?? assistant/src/main/java/com/zaroslikov/assistant/nlu/TurnGuard.kt
+?? assistant/src/main/java/com/zaroslikov/assistant/nlu/WriteValidation.kt
+?? assistant/src/test/java/com/zaroslikov/assistant/data/
+?? assistant/src/test/java/com/zaroslikov/assistant/engine/
+?? assistant/src/test/java/com/zaroslikov/assistant/nlu/AmountCorrectionTest.kt
+?? assistant/src/test/java/com/zaroslikov/assistant/nlu/DetailedTurnTest.kt
+?? assistant/src/test/java/com/zaroslikov/assistant/nlu/DialogTurnsTest.kt
+?? assistant/src/test/java/com/zaroslikov/assistant/nlu/DialogueStateTest.kt
+?? assistant/src/test/java/com/zaroslikov/assistant/nlu/ExtractionTest.kt
+?? assistant/src/test/java/com/zaroslikov/assistant/nlu/NumbersSafetyTest.kt
+?? assistant/src/test/java/com/zaroslikov/assistant/nlu/ProjectDialogueTest.kt
+?? assistant/src/test/java/com/zaroslikov/assistant/nlu/SafeDialogueTest.kt
+?? assistant/src/test/java/com/zaroslikov/assistant/nlu/ValidationTest.kt
+?? assistant/src/test/java/com/zaroslikov/assistant/ui/
+?? assistant/tools/
+?? assistant/voice/
+?? calendar/
+?? crm/src/androidTest/
+?? crm/src/main/java/com/zaroslikov/crm/.omc/
+?? crm/src/main/java/com/zaroslikov/crm/data/room/dao/CrmOperationDao.kt
+?? crm/src/main/java/com/zaroslikov/crm/data/room/database/Migration_1_2.kt
+?? crm/src/main/java/com/zaroslikov/crm/data/room/database/Migration_2_3.kt
+?? crm/src/main/java/com/zaroslikov/crm/data/room/repository/CrmOperationRepositoryImpl.kt
+?? crm/src/main/java/com/zaroslikov/crm/data/room/table/CrmOperationTable.kt
+?? crm/src/main/java/com/zaroslikov/crm/domain/repository/CrmOperationRepository.kt
+?? crm/src/test/java/com/zaroslikov/crm/CrmBirthdayBackupTest.kt
+?? data/src/.omc/
+?? data/src/androidTest/assets/
+?? data/src/androidTest/java/com/zaroslikov/data/FarmOperationTest.kt
+?? data/src/main/java/com/zaroslikov/data/.omc/
+?? data/src/main/java/com/zaroslikov/data/room/.omc/
+?? data/src/main/java/com/zaroslikov/data/room/dao/.omc/
+?? data/src/main/java/com/zaroslikov/data/room/dao/FarmOperationDao.kt
+?? data/src/main/java/com/zaroslikov/data/room/database/migration/Migration_18_19.kt
+?? data/src/main/java/com/zaroslikov/data/room/database/migration/Migration_19_20.kt
+?? data/src/main/java/com/zaroslikov/data/room/mapper/.omc/
+?? data/src/main/java/com/zaroslikov/data/room/mapper/table/.omc/
+?? data/src/main/java/com/zaroslikov/data/room/repository/FarmOperationRepositoryImpl.kt
+?? data/src/main/java/com/zaroslikov/data/room/repository/FarmSnapshots.kt
+?? data/src/main/java/com/zaroslikov/data/room/table/animal/.omc/
+?? data/src/main/java/com/zaroslikov/data/room/table/ferma/FarmOperationTable.kt
+?? docs/assistant/primary/
+?? docs/assistant/stage3a1/
+?? docs/assistant/stage3a11/
+?? docs/assistant/stage3a2/
+?? docs/assistant/stage3a3/
+?? docs/assistant/stage3a4/
+?? docs/assistant/stage4/
+?? docs/assistant/stage5/
+?? docs/assistant/stage6/
+?? docs/assistant/stage7/
+?? docs/assistant/stage9/
+?? domain/main/
+?? domain/src/.omc/
+?? domain/src/main/java/com/zaroslikov/domain/.omc/
+?? domain/src/main/java/com/zaroslikov/domain/FarmCalculations.kt
+?? domain/src/main/java/com/zaroslikov/domain/models/table/.omc/
+?? domain/src/main/java/com/zaroslikov/domain/operations/
+?? domain/src/main/java/com/zaroslikov/domain/repository/.omc/
+?? domain/src/test/java/com/zaroslikov/domain/operations/
+?? store_assets/
+?? todo/

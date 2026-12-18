@@ -1,0 +1,1280 @@
+{
+  "free": {
+    "n": 6,
+    "errors": {},
+    "rejections": {},
+    "generation_ms": {
+      "n": 6,
+      "p50": 1437.374,
+      "p95": 2245.249
+    },
+    "final_start_ms": {
+      "n": 6,
+      "p50": 589.017,
+      "p95": 997.896
+    },
+    "output_tokens": {
+      "n": 6,
+      "p50": 24,
+      "p95": 47
+    },
+    "working_set_bytes": {
+      "n": 6,
+      "p50": 2086572032,
+      "p95": 2087272448
+    },
+    "total_tokens": 166,
+    "thinking_tokens": 0,
+    "peak_bytes": 2089148416,
+    "human_reviewed": 0
+  },
+  "intent": {
+    "n": 30,
+    "errors": {},
+    "rejections": {},
+    "correct": 0,
+    "generation_ms": {
+      "n": 30,
+      "p50": 488.405,
+      "p95": 938.048
+    },
+    "final_start_ms": {
+      "n": 30,
+      "p50": 412.184,
+      "p95": 852.689
+    },
+    "output_tokens": {
+      "n": 30,
+      "p50": 3,
+      "p95": 3
+    },
+    "working_set_bytes": {
+      "n": 30,
+      "p50": 2093203456,
+      "p95": 2094006272
+    },
+    "total_tokens": 90,
+    "thinking_tokens": 0,
+    "peak_bytes": 2095947776,
+    "confusion": {
+      "read": {
+        "invalid": 4
+      },
+      "write": {
+        "invalid": 7
+      },
+      "edit": {
+        "invalid": 6
+      },
+      "cancel": {
+        "invalid": 4
+      },
+      "confirm": {
+        "invalid": 3
+      },
+      "unknown": {
+        "invalid": 6
+      }
+    }
+  },
+  "slot": {
+    "n": 26,
+    "errors": {},
+    "rejections": {},
+    "syntax": 26,
+    "schema": 26,
+    "quote": 2,
+    "meaning": 9,
+    "correct": 1,
+    "generation_ms": {
+      "n": 26,
+      "p50": 2068.828,
+      "p95": 3100.789
+    },
+    "final_start_ms": {
+      "n": 26,
+      "p50": 518.037,
+      "p95": 1264.61
+    },
+    "output_tokens": {
+      "n": 26,
+      "p50": 37,
+      "p95": 60
+    },
+    "working_set_bytes": {
+      "n": 26,
+      "p50": 2097635328,
+      "p95": 2098298880
+    },
+    "total_tokens": 920,
+    "thinking_tokens": 0,
+    "peak_bytes": 2100297728,
+    "fields": {
+      "buyer": {
+        "n": 1,
+        "errors": {},
+        "rejections": {},
+        "syntax": 1,
+        "schema": 1,
+        "quote": 0,
+        "meaning": 1,
+        "correct": 0,
+        "generation_ms": {
+          "n": 1,
+          "p50": 3273.889,
+          "p95": 3273.889
+        },
+        "final_start_ms": {
+          "n": 1,
+          "p50": 1078.522,
+          "p95": 1078.522
+        },
+        "output_tokens": {
+          "n": 1,
+          "p50": 60,
+          "p95": 60
+        },
+        "working_set_bytes": {
+          "n": 1,
+          "p50": 2098421760,
+          "p95": 2098421760
+        },
+        "total_tokens": 60,
+        "thinking_tokens": 0,
+        "peak_bytes": 2100297728
+      },
+      "date": {
+        "n": 3,
+        "errors": {},
+        "rejections": {},
+        "syntax": 3,
+        "schema": 3,
+        "quote": 0,
+        "meaning": 0,
+        "correct": 0,
+        "generation_ms": {
+          "n": 3,
+          "p50": 3056.814,
+          "p95": 3100.789
+        },
+        "final_start_ms": {
+          "n": 3,
+          "p50": 703.923,
+          "p95": 1083.201
+        },
+        "output_tokens": {
+          "n": 3,
+          "p50": 48,
+          "p95": 63
+        },
+        "working_set_bytes": {
+          "n": 3,
+          "p50": 2098028544,
+          "p95": 2098114560
+        },
+        "total_tokens": 143,
+        "thinking_tokens": 0,
+        "peak_bytes": 2099990528
+      },
+      "entity": {
+        "n": 2,
+        "errors": {},
+        "rejections": {},
+        "syntax": 2,
+        "schema": 2,
+        "quote": 2,
+        "meaning": 1,
+        "correct": 1,
+        "generation_ms": {
+          "n": 2,
+          "p50": 973.751,
+          "p95": 1049.952
+        },
+        "final_start_ms": {
+          "n": 2,
+          "p50": 681.338,
+          "p95": 720.463
+        },
+        "output_tokens": {
+          "n": 2,
+          "p50": 9,
+          "p95": 10
+        },
+        "working_set_bytes": {
+          "n": 2,
+          "p50": 2098298880,
+          "p95": 2098298880
+        },
+        "total_tokens": 19,
+        "thinking_tokens": 0,
+        "peak_bytes": 2100174848
+      },
+      "origin": {
+        "n": 3,
+        "errors": {},
+        "rejections": {},
+        "syntax": 3,
+        "schema": 3,
+        "quote": 0,
+        "meaning": 1,
+        "correct": 0,
+        "generation_ms": {
+          "n": 3,
+          "p50": 1462.839,
+          "p95": 1510.93
+        },
+        "final_start_ms": {
+          "n": 3,
+          "p50": 707.87,
+          "p95": 987.579
+        },
+        "output_tokens": {
+          "n": 3,
+          "p50": 15,
+          "p95": 16
+        },
+        "working_set_bytes": {
+          "n": 3,
+          "p50": 2098225152,
+          "p95": 2098237440
+        },
+        "total_tokens": 45,
+        "thinking_tokens": 0,
+        "peak_bytes": 2100113408
+      },
+      "price": {
+        "n": 4,
+        "errors": {},
+        "rejections": {},
+        "syntax": 4,
+        "schema": 4,
+        "quote": 0,
+        "meaning": 2,
+        "correct": 0,
+        "generation_ms": {
+          "n": 4,
+          "p50": 2271.701,
+          "p95": 2941.559
+        },
+        "final_start_ms": {
+          "n": 4,
+          "p50": 480.928,
+          "p95": 1264.61
+        },
+        "output_tokens": {
+          "n": 4,
+          "p50": 42,
+          "p95": 54
+        },
+        "working_set_bytes": {
+          "n": 4,
+          "p50": 2097594368,
+          "p95": 2097635328
+        },
+        "total_tokens": 186,
+        "thinking_tokens": 0,
+        "peak_bytes": 2099531776
+      },
+      "price_basis": {
+        "n": 4,
+        "errors": {},
+        "rejections": {},
+        "syntax": 4,
+        "schema": 4,
+        "quote": 0,
+        "meaning": 1,
+        "correct": 0,
+        "generation_ms": {
+          "n": 4,
+          "p50": 1575.841,
+          "p95": 2643.248
+        },
+        "final_start_ms": {
+          "n": 4,
+          "p50": 483.501,
+          "p95": 885.982
+        },
+        "output_tokens": {
+          "n": 4,
+          "p50": 20,
+          "p95": 55
+        },
+        "working_set_bytes": {
+          "n": 4,
+          "p50": 2097852416,
+          "p95": 2097852416
+        },
+        "total_tokens": 117,
+        "thinking_tokens": 0,
+        "peak_bytes": 2099728384
+      },
+      "quantity": {
+        "n": 6,
+        "errors": {},
+        "rejections": {},
+        "syntax": 6,
+        "schema": 6,
+        "quote": 0,
+        "meaning": 3,
+        "correct": 0,
+        "generation_ms": {
+          "n": 6,
+          "p50": 2161.57,
+          "p95": 2690.498
+        },
+        "final_start_ms": {
+          "n": 6,
+          "p50": 420.248,
+          "p95": 1502.417
+        },
+        "output_tokens": {
+          "n": 6,
+          "p50": 36,
+          "p95": 48
+        },
+        "working_set_bytes": {
+          "n": 6,
+          "p50": 2096742400,
+          "p95": 2097168384
+        },
+        "total_tokens": 228,
+        "thinking_tokens": 0,
+        "peak_bytes": 2099044352
+      },
+      "unit": {
+        "n": 3,
+        "errors": {},
+        "rejections": {},
+        "syntax": 3,
+        "schema": 3,
+        "quote": 0,
+        "meaning": 0,
+        "correct": 0,
+        "generation_ms": {
+          "n": 3,
+          "p50": 2068.828,
+          "p95": 2754.818
+        },
+        "final_start_ms": {
+          "n": 3,
+          "p50": 399.023,
+          "p95": 867.157
+        },
+        "output_tokens": {
+          "n": 3,
+          "p50": 40,
+          "p95": 45
+        },
+        "working_set_bytes": {
+          "n": 3,
+          "p50": 2097401856,
+          "p95": 2097455104
+        },
+        "total_tokens": 122,
+        "thinking_tokens": 0,
+        "peak_bytes": 2099331072
+      }
+    }
+  },
+  "plain": {
+    "n": 4,
+    "errors": {},
+    "rejections": {},
+    "syntax": 4,
+    "schema": 4,
+    "first": 0,
+    "absent": 4,
+    "copied": 0,
+    "generation_ms": {
+      "n": 4,
+      "p50": 2722.801,
+      "p95": 2904.772
+    },
+    "final_start_ms": {
+      "n": 4,
+      "p50": 1637.788,
+      "p95": 1905.234
+    },
+    "output_tokens": {
+      "n": 4,
+      "p50": 20,
+      "p95": 22
+    },
+    "working_set_bytes": {
+      "n": 4,
+      "p50": 2099515392,
+      "p95": 2102939648
+    },
+    "total_tokens": 80,
+    "thinking_tokens": 0,
+    "peak_bytes": 2124529664
+  },
+  "old": {
+    "n": 4,
+    "errors": {},
+    "rejections": {},
+    "syntax": 4,
+    "schema": 4,
+    "first": 4,
+    "absent": 4,
+    "copied": 4,
+    "generation_ms": {
+      "n": 4,
+      "p50": 2934.117,
+      "p95": 3122.899
+    },
+    "final_start_ms": {
+      "n": 4,
+      "p50": 2123.879,
+      "p95": 2304.811
+    },
+    "output_tokens": {
+      "n": 4,
+      "p50": 15,
+      "p95": 15
+    },
+    "working_set_bytes": {
+      "n": 4,
+      "p50": 2108325888,
+      "p95": 2110304256
+    },
+    "total_tokens": 60,
+    "thinking_tokens": 0,
+    "peak_bytes": 2132983808
+  },
+  "reversed": {
+    "n": 4,
+    "errors": {},
+    "rejections": {},
+    "syntax": 4,
+    "schema": 4,
+    "first": 0,
+    "absent": 4,
+    "copied": 4,
+    "generation_ms": {
+      "n": 4,
+      "p50": 2979.298,
+      "p95": 3138.334
+    },
+    "final_start_ms": {
+      "n": 4,
+      "p50": 2173.663,
+      "p95": 2299.861
+    },
+    "output_tokens": {
+      "n": 4,
+      "p50": 15,
+      "p95": 16
+    },
+    "working_set_bytes": {
+      "n": 4,
+      "p50": 2107559936,
+      "p95": 2109775872
+    },
+    "total_tokens": 61,
+    "thinking_tokens": 0,
+    "peak_bytes": 2132807680
+  },
+  "changed": {
+    "n": 4,
+    "errors": {},
+    "rejections": {},
+    "syntax": 4,
+    "schema": 4,
+    "first": 4,
+    "absent": 4,
+    "copied": 4,
+    "generation_ms": {
+      "n": 4,
+      "p50": 3151.42,
+      "p95": 3425.636
+    },
+    "final_start_ms": {
+      "n": 4,
+      "p50": 2272.779,
+      "p95": 2564.042
+    },
+    "output_tokens": {
+      "n": 4,
+      "p50": 16,
+      "p95": 16
+    },
+    "working_set_bytes": {
+      "n": 4,
+      "p50": 2108411904,
+      "p95": 2109906944
+    },
+    "total_tokens": 64,
+    "thinking_tokens": 0,
+    "peak_bytes": 2133258240
+  },
+  "direct": {
+    "n": 66,
+    "errors": {},
+    "rejections": {
+      "date": 65,
+      "required/whitespace": 1
+    },
+    "syntax": 66,
+    "schema": 66,
+    "contract": 0,
+    "extraction": 0,
+    "label": 9,
+    "correct": 0,
+    "nlu": 20,
+    "hybrid": 20,
+    "generation_ms": {
+      "n": 66,
+      "p50": 1923.922,
+      "p95": 2547.391
+    },
+    "final_start_ms": {
+      "n": 66,
+      "p50": 626.106,
+      "p95": 861.683
+    },
+    "output_tokens": {
+      "n": 66,
+      "p50": 19,
+      "p95": 19
+    },
+    "working_set_bytes": {
+      "n": 66,
+      "p50": 2143916032,
+      "p95": 2146197504
+    },
+    "total_tokens": 1248,
+    "thinking_tokens": 0,
+    "peak_bytes": 2163224576
+  },
+  "off": {
+    "n": 8,
+    "errors": {
+      "LIMIT: output truncated": 8
+    },
+    "rejections": {
+      "LIMIT: output truncated": 8
+    },
+    "syntax": 0,
+    "schema": 0,
+    "contract": 0,
+    "extraction": 0,
+    "label": 0,
+    "correct": 0,
+    "generation_ms": {
+      "n": 8,
+      "p50": 18793.48,
+      "p95": 19995.406
+    },
+    "final_start_ms": {
+      "n": 8,
+      "p50": 6503.739,
+      "p95": 6864.521
+    },
+    "output_tokens": {
+      "n": 8,
+      "p50": 256,
+      "p95": 256
+    },
+    "working_set_bytes": {
+      "n": 8,
+      "p50": 2129612800,
+      "p95": 2130059264
+    },
+    "total_tokens": 2048,
+    "thinking_tokens": 0,
+    "peak_bytes": 2131935232
+  },
+  "forced": {
+    "n": 8,
+    "errors": {},
+    "rejections": {
+      "required/whitespace": 1,
+      "date": 7
+    },
+    "syntax": 8,
+    "schema": 8,
+    "contract": 0,
+    "extraction": 0,
+    "label": 1,
+    "correct": 0,
+    "generation_ms": {
+      "n": 8,
+      "p50": 2060.296,
+      "p95": 7159.798
+    },
+    "final_start_ms": {
+      "n": 8,
+      "p50": 637.74,
+      "p95": 6392.557
+    },
+    "output_tokens": {
+      "n": 8,
+      "p50": 19,
+      "p95": 19
+    },
+    "working_set_bytes": {
+      "n": 8,
+      "p50": 2130890752,
+      "p95": 2141900800
+    },
+    "total_tokens": 145,
+    "thinking_tokens": 0,
+    "peak_bytes": 2158469120,
+    "vs_off": {
+      "fixed": [],
+      "lost": []
+    },
+    "changed_text": [
+      705,
+      781,
+      733,
+      801,
+      837,
+      859,
+      871,
+      878
+    ]
+  },
+  "think": {
+    "n": 8,
+    "errors": {
+      "LIMIT: output truncated": 8
+    },
+    "rejections": {
+      "LIMIT: output truncated": 8
+    },
+    "syntax": 0,
+    "schema": 0,
+    "contract": 0,
+    "extraction": 0,
+    "label": 0,
+    "correct": 0,
+    "generation_ms": {
+      "n": 8,
+      "p50": 17786.235,
+      "p95": 19268.233
+    },
+    "final_start_ms": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "output_tokens": {
+      "n": 8,
+      "p50": 256,
+      "p95": 256
+    },
+    "working_set_bytes": {
+      "n": 8,
+      "p50": 2130108416,
+      "p95": 2131030016
+    },
+    "total_tokens": 2048,
+    "thinking_tokens": 2048,
+    "peak_bytes": 2132905984,
+    "vs_off": {
+      "fixed": [],
+      "lost": []
+    },
+    "changed_text": [
+      705,
+      781,
+      733,
+      801,
+      837,
+      859,
+      871,
+      878
+    ]
+  },
+  "f16": {
+    "n": 8,
+    "errors": {
+      "LIMIT: output truncated": 7
+    },
+    "rejections": {
+      "LIMIT: output truncated": 7,
+      "schema": 1
+    },
+    "syntax": 1,
+    "schema": 0,
+    "contract": 0,
+    "extraction": 0,
+    "label": 0,
+    "correct": 0,
+    "generation_ms": {
+      "n": 8,
+      "p50": 38180.229,
+      "p95": 40682.315
+    },
+    "final_start_ms": {
+      "n": 8,
+      "p50": 10501.907,
+      "p95": 10788.937
+    },
+    "output_tokens": {
+      "n": 8,
+      "p50": 256,
+      "p95": 256
+    },
+    "working_set_bytes": {
+      "n": 8,
+      "p50": 3785183232,
+      "p95": 3788185600
+    },
+    "total_tokens": 2036,
+    "thinking_tokens": 0,
+    "peak_bytes": 3790352384,
+    "vs_off": {
+      "fixed": [],
+      "lost": []
+    },
+    "changed_text": [
+      705,
+      781,
+      733,
+      801,
+      837,
+      859,
+      871,
+      878
+    ]
+  },
+  "hard": {
+    "n": 52,
+    "errors": {},
+    "rejections": {
+      "date": 52
+    },
+    "syntax": 52,
+    "schema": 52,
+    "contract": 0,
+    "extraction": 0,
+    "label": 8,
+    "correct": 0,
+    "nlu": 19,
+    "hybrid": 19,
+    "generation_ms": {
+      "n": 52,
+      "p50": 1923.922,
+      "p95": 2651.736
+    },
+    "final_start_ms": {
+      "n": 52,
+      "p50": 626.106,
+      "p95": 890.335
+    },
+    "output_tokens": {
+      "n": 52,
+      "p50": 19,
+      "p95": 19
+    },
+    "working_set_bytes": {
+      "n": 52,
+      "p50": 2143842304,
+      "p95": 2146152448
+    },
+    "total_tokens": 989,
+    "thinking_tokens": 0,
+    "peak_bytes": 2163224576,
+    "by_decision": {
+      "CHAT": {
+        "n": 3,
+        "errors": {},
+        "rejections": {
+          "date": 3
+        },
+        "syntax": 3,
+        "schema": 3,
+        "contract": 0,
+        "extraction": 0,
+        "label": 0,
+        "correct": 0,
+        "nlu": 0,
+        "hybrid": 0,
+        "generation_ms": {
+          "n": 3,
+          "p50": 2127.92,
+          "p95": 2720.598
+        },
+        "final_start_ms": {
+          "n": 3,
+          "p50": 615.133,
+          "p95": 673.719
+        },
+        "output_tokens": {
+          "n": 3,
+          "p50": 19,
+          "p95": 19
+        },
+        "working_set_bytes": {
+          "n": 3,
+          "p50": 2145189888,
+          "p95": 2146013184
+        },
+        "total_tokens": 57,
+        "thinking_tokens": 0,
+        "peak_bytes": 2162724864
+      },
+      "CLARIFY": {
+        "n": 10,
+        "errors": {},
+        "rejections": {
+          "date": 10
+        },
+        "syntax": 10,
+        "schema": 10,
+        "contract": 0,
+        "extraction": 0,
+        "label": 0,
+        "correct": 0,
+        "nlu": 5,
+        "hybrid": 5,
+        "generation_ms": {
+          "n": 10,
+          "p50": 2024.88,
+          "p95": 2478.469
+        },
+        "final_start_ms": {
+          "n": 10,
+          "p50": 664.515,
+          "p95": 890.335
+        },
+        "output_tokens": {
+          "n": 10,
+          "p50": 19,
+          "p95": 19
+        },
+        "working_set_bytes": {
+          "n": 10,
+          "p50": 2145026048,
+          "p95": 2146131968
+        },
+        "total_tokens": 190,
+        "thinking_tokens": 0,
+        "peak_bytes": 2163224576
+      },
+      "COMMAND": {
+        "n": 32,
+        "errors": {},
+        "rejections": {
+          "date": 32
+        },
+        "syntax": 32,
+        "schema": 32,
+        "contract": 0,
+        "extraction": 0,
+        "label": 8,
+        "correct": 0,
+        "nlu": 7,
+        "hybrid": 7,
+        "generation_ms": {
+          "n": 32,
+          "p50": 1887.685,
+          "p95": 2651.736
+        },
+        "final_start_ms": {
+          "n": 32,
+          "p50": 626.106,
+          "p95": 907.755
+        },
+        "output_tokens": {
+          "n": 32,
+          "p50": 19,
+          "p95": 19
+        },
+        "working_set_bytes": {
+          "n": 32,
+          "p50": 2142593024,
+          "p95": 2144616448
+        },
+        "total_tokens": 609,
+        "thinking_tokens": 0,
+        "peak_bytes": 2161459200
+      },
+      "SAFE_UNKNOWN": {
+        "n": 7,
+        "errors": {},
+        "rejections": {
+          "date": 7
+        },
+        "syntax": 7,
+        "schema": 7,
+        "contract": 0,
+        "extraction": 0,
+        "label": 0,
+        "correct": 0,
+        "nlu": 7,
+        "hybrid": 7,
+        "generation_ms": {
+          "n": 7,
+          "p50": 1842.097,
+          "p95": 2234.396
+        },
+        "final_start_ms": {
+          "n": 7,
+          "p50": 531.708,
+          "p95": 642.092
+        },
+        "output_tokens": {
+          "n": 7,
+          "p50": 19,
+          "p95": 19
+        },
+        "working_set_bytes": {
+          "n": 7,
+          "p50": 2144915456,
+          "p95": 2146299904
+        },
+        "total_tokens": 133,
+        "thinking_tokens": 0,
+        "peak_bytes": 2162724864
+      }
+    },
+    "vs_hybrid": {
+      "fixed": [],
+      "lost": [
+        703,
+        719,
+        722,
+        723,
+        727,
+        730,
+        734,
+        801,
+        802,
+        826,
+        829,
+        837,
+        838,
+        839,
+        840,
+        844,
+        845,
+        846,
+        890
+      ]
+    }
+  },
+  "previous": {
+    "n": 4,
+    "errors": {},
+    "rejections": {
+      "date": 4
+    },
+    "syntax": 4,
+    "schema": 4,
+    "contract": 0,
+    "extraction": 0,
+    "label": 0,
+    "correct": 0,
+    "nlu": 0,
+    "hybrid": 0,
+    "generation_ms": {
+      "n": 4,
+      "p50": 1919.168,
+      "p95": 2000.789
+    },
+    "final_start_ms": {
+      "n": 4,
+      "p50": 599.134,
+      "p95": 738.414
+    },
+    "output_tokens": {
+      "n": 4,
+      "p50": 19,
+      "p95": 19
+    },
+    "working_set_bytes": {
+      "n": 4,
+      "p50": 2145513472,
+      "p95": 2145984512
+    },
+    "total_tokens": 76,
+    "thinking_tokens": 0,
+    "peak_bytes": 2163224576,
+    "by_decision": {
+      "CLARIFY": {
+        "n": 1,
+        "errors": {},
+        "rejections": {
+          "date": 1
+        },
+        "syntax": 1,
+        "schema": 1,
+        "contract": 0,
+        "extraction": 0,
+        "label": 0,
+        "correct": 0,
+        "nlu": 0,
+        "hybrid": 0,
+        "generation_ms": {
+          "n": 1,
+          "p50": 1919.168,
+          "p95": 1919.168
+        },
+        "final_start_ms": {
+          "n": 1,
+          "p50": 713.478,
+          "p95": 713.478
+        },
+        "output_tokens": {
+          "n": 1,
+          "p50": 19,
+          "p95": 19
+        },
+        "working_set_bytes": {
+          "n": 1,
+          "p50": 2145570816,
+          "p95": 2145570816
+        },
+        "total_tokens": 19,
+        "thinking_tokens": 0,
+        "peak_bytes": 2162724864
+      },
+      "COMMAND": {
+        "n": 2,
+        "errors": {},
+        "rejections": {
+          "date": 2
+        },
+        "syntax": 2,
+        "schema": 2,
+        "contract": 0,
+        "extraction": 0,
+        "label": 0,
+        "correct": 0,
+        "nlu": 0,
+        "hybrid": 0,
+        "generation_ms": {
+          "n": 2,
+          "p50": 1937.201,
+          "p95": 2000.789
+        },
+        "final_start_ms": {
+          "n": 2,
+          "p50": 599.134,
+          "p95": 738.414
+        },
+        "output_tokens": {
+          "n": 2,
+          "p50": 19,
+          "p95": 19
+        },
+        "working_set_bytes": {
+          "n": 2,
+          "p50": 2139807744,
+          "p95": 2145513472
+        },
+        "total_tokens": 38,
+        "thinking_tokens": 0,
+        "peak_bytes": 2163224576
+      },
+      "CONFIRM": {
+        "n": 1,
+        "errors": {},
+        "rejections": {
+          "date": 1
+        },
+        "syntax": 1,
+        "schema": 1,
+        "contract": 0,
+        "extraction": 0,
+        "label": 0,
+        "correct": 0,
+        "nlu": 0,
+        "hybrid": 0,
+        "generation_ms": {
+          "n": 1,
+          "p50": 1533.274,
+          "p95": 1533.274
+        },
+        "final_start_ms": {
+          "n": 1,
+          "p50": 341.589,
+          "p95": 341.589
+        },
+        "output_tokens": {
+          "n": 1,
+          "p50": 19,
+          "p95": 19
+        },
+        "working_set_bytes": {
+          "n": 1,
+          "p50": 2145984512,
+          "p95": 2145984512
+        },
+        "total_tokens": 19,
+        "thinking_tokens": 0,
+        "peak_bytes": 2162724864
+      }
+    },
+    "vs_hybrid": {
+      "fixed": [],
+      "lost": []
+    }
+  },
+  "additional": {
+    "n": 10,
+    "errors": {},
+    "rejections": {
+      "required/whitespace": 1,
+      "date": 9
+    },
+    "syntax": 10,
+    "schema": 10,
+    "contract": 0,
+    "extraction": 0,
+    "label": 1,
+    "correct": 0,
+    "nlu": 1,
+    "hybrid": 1,
+    "generation_ms": {
+      "n": 10,
+      "p50": 1870.607,
+      "p95": 2380.724
+    },
+    "final_start_ms": {
+      "n": 10,
+      "p50": 625.553,
+      "p95": 752.802
+    },
+    "output_tokens": {
+      "n": 10,
+      "p50": 19,
+      "p95": 19
+    },
+    "working_set_bytes": {
+      "n": 10,
+      "p50": 2144354304,
+      "p95": 2146308096
+    },
+    "total_tokens": 183,
+    "thinking_tokens": 0,
+    "peak_bytes": 2163224576,
+    "by_decision": {
+      "CLARIFY": {
+        "n": 3,
+        "errors": {},
+        "rejections": {
+          "date": 3
+        },
+        "syntax": 3,
+        "schema": 3,
+        "contract": 0,
+        "extraction": 0,
+        "label": 0,
+        "correct": 0,
+        "nlu": 0,
+        "hybrid": 0,
+        "generation_ms": {
+          "n": 3,
+          "p50": 1750.253,
+          "p95": 2380.724
+        },
+        "final_start_ms": {
+          "n": 3,
+          "p50": 551.446,
+          "p95": 685.621
+        },
+        "output_tokens": {
+          "n": 3,
+          "p50": 19,
+          "p95": 19
+        },
+        "working_set_bytes": {
+          "n": 3,
+          "p50": 2144501760,
+          "p95": 2145570816
+        },
+        "total_tokens": 57,
+        "thinking_tokens": 0,
+        "peak_bytes": 2163224576
+      },
+      "COMMAND": {
+        "n": 6,
+        "errors": {},
+        "rejections": {
+          "required/whitespace": 1,
+          "date": 5
+        },
+        "syntax": 6,
+        "schema": 6,
+        "contract": 0,
+        "extraction": 0,
+        "label": 1,
+        "correct": 0,
+        "nlu": 1,
+        "hybrid": 1,
+        "generation_ms": {
+          "n": 6,
+          "p50": 1870.607,
+          "p95": 2149.144
+        },
+        "final_start_ms": {
+          "n": 6,
+          "p50": 625.553,
+          "p95": 752.802
+        },
+        "output_tokens": {
+          "n": 6,
+          "p50": 19,
+          "p95": 19
+        },
+        "working_set_bytes": {
+          "n": 6,
+          "p50": 2143907840,
+          "p95": 2146308096
+        },
+        "total_tokens": 107,
+        "thinking_tokens": 0,
+        "peak_bytes": 2163224576
+      },
+      "CONFIRM": {
+        "n": 1,
+        "errors": {},
+        "rejections": {
+          "date": 1
+        },
+        "syntax": 1,
+        "schema": 1,
+        "contract": 0,
+        "extraction": 0,
+        "label": 0,
+        "correct": 0,
+        "nlu": 0,
+        "hybrid": 0,
+        "generation_ms": {
+          "n": 1,
+          "p50": 1951.416,
+          "p95": 1951.416
+        },
+        "final_start_ms": {
+          "n": 1,
+          "p50": 725.822,
+          "p95": 725.822
+        },
+        "output_tokens": {
+          "n": 1,
+          "p50": 19,
+          "p95": 19
+        },
+        "working_set_bytes": {
+          "n": 1,
+          "p50": 2145492992,
+          "p95": 2145492992
+        },
+        "total_tokens": 19,
+        "thinking_tokens": 0,
+        "peak_bytes": 2163224576
+      }
+    },
+    "vs_hybrid": {
+      "fixed": [],
+      "lost": [
+        705
+      ]
+    }
+  }
+}

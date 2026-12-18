@@ -4,7 +4,7 @@ import com.zaroslikov.crm.domain.model.DomainCrmBackup
 
 interface CrmBackupRepository {
 
-    /** Все четыре таблицы `crm_database`. */
+    /** Четыре таблицы данных CRM. Локальный журнал операций в копию не входит. */
     suspend fun export(): DomainCrmBackup
 
     /**
@@ -13,7 +13,7 @@ interface CrmBackupRepository {
      */
     suspend fun import(backup: DomainCrmBackup, projectIds: Set<Long>)
 
-    /** Удаляет клиентов и задачи проекта; контакты и взаимодействия уходят каскадом. */
+    /** Удаляет журнал, клиентов и задачи проекта. Контакты и взаимодействия уходят каскадом. */
     suspend fun deleteForProject(idPT: Long)
 
     suspend fun clearAll()

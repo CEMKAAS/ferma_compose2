@@ -41,7 +41,8 @@ interface LlmEngine {
 internal object NativeBridge {
     init { System.loadLibrary("ferma_llm") }
     external fun open(path: ByteArray, context: Int, threads: Int): Long
-    external fun begin(handle: Long, user: ByteArray, maxTokens: Int, json: Boolean): Int
+    external fun promptTokens(handle: Long, user: ByteArray): IntArray
+    external fun begin(handle: Long, user: ByteArray, maxTokens: Int, json: Boolean, choices: Int = 0): Int
     external fun next(handle: Long): ByteArray?
     external fun cancel(handle: Long)
     external fun reset(handle: Long)
@@ -50,7 +51,7 @@ internal object NativeBridge {
 
 internal interface NativeCalls {
     fun open(path: ByteArray, context: Int, threads: Int): Long
-    fun begin(handle: Long, user: ByteArray, maxTokens: Int, json: Boolean): Int
+    fun begin(handle: Long, user: ByteArray, maxTokens: Int, json: Boolean, choices: Int = 0): Int
     fun next(handle: Long): ByteArray?
     fun cancel(handle: Long)
     fun reset(handle: Long)
@@ -59,7 +60,8 @@ internal interface NativeCalls {
 
 internal object JniNativeCalls : NativeCalls {
     override fun open(path: ByteArray, context: Int, threads: Int) = NativeBridge.open(path, context, threads)
-    override fun begin(handle: Long, user: ByteArray, maxTokens: Int, json: Boolean) = NativeBridge.begin(handle, user, maxTokens, json)
+    override fun begin(handle: Long, user: ByteArray, maxTokens: Int, json: Boolean, choices: Int) =
+        NativeBridge.begin(handle, user, maxTokens, json, choices)
     override fun next(handle: Long) = NativeBridge.next(handle)
     override fun cancel(handle: Long) = NativeBridge.cancel(handle)
     override fun reset(handle: Long) = NativeBridge.reset(handle)
@@ -106,7 +108,16 @@ class JniLlmEngine internal constructor(
             throw cancelled
         }
     }
-    override fun generate(text: String, maxTokens: Int, json: Boolean): Flow<LlmEvent> = flow { coroutineScope {
+    override fun generate(text: String, maxTokens: Int, json: Boolean): Flow<LlmEvent> =
+        runTurn(text, maxTokens, json, 0)
+
+    /** Только Complete с проверенной буквой после конца генерации. Шаблон применяет только JNI. */
+    fun choose(text: String, letters: String): Flow<LlmEvent> {
+        require(letters.length in 2..26 && "ABCDEFGHIJKLMNOPQRSTUVWXYZ".startsWith(letters))
+        return runTurn(text, 5, false, letters.length)
+    }
+
+    private fun runTurn(text: String, maxTokens: Int, json: Boolean, choices: Int): Flow<LlmEvent> = flow { coroutineScope {
         if (!owner.tryLock()) throw LlmException("BUSY", IllegalStateException("Engine busy"))
         val turn = currentCoroutineContext().job
         var watcher: Job? = null
@@ -131,7 +142,7 @@ class JniLlmEngine internal constructor(
             }
             currentCoroutineContext().ensureActive()
             val start = System.nanoTime()
-            val prompt = native { bridge.begin(handle, text.toByteArray(Charsets.UTF_8), maxTokens, json) }
+            val prompt = native { bridge.begin(handle, text.toByteArray(Charsets.UTF_8), maxTokens, json, choices) }
             currentCoroutineContext().ensureActive()
             val bytes = ByteArrayOutputStream()
             var tokens = 0
@@ -145,6 +156,7 @@ class JniLlmEngine internal constructor(
                 if (tokens++ == 0) first = last
                 require(bytes.size() + piece.size <= 65536) { "Output exceeds 64 KiB" }
                 bytes.write(piece)
+                if (choices != 0) continue
                 // A token may end inside a UTF-8 character. Decode completed prefixes only.
                 val decoder = Charsets.UTF_8.newDecoder().onMalformedInput(CodingErrorAction.REPORT)
                 val input = ByteBuffer.wrap(bytes.toByteArray())
@@ -159,6 +171,9 @@ class JniLlmEngine internal constructor(
                 }
             }
             val full = Charsets.UTF_8.newDecoder().decode(ByteBuffer.wrap(bytes.toByteArray())).toString()
+            if (choices != 0 && (full.length != 1 || full[0] !in 'A' until ('A' + choices))) {
+                throw LlmException("CHOICE", IllegalStateException("Invalid model choice"))
+            }
             emit(LlmEvent.Complete(LlmResult(full, prompt, tokens, first, System.nanoTime() - start, last)))
         } catch (caught: Throwable) {
             val propagated = try {

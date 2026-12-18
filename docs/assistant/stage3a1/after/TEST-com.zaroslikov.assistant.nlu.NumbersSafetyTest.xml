@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.assistant.nlu.NumbersSafetyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-17T10:23:15.797Z" hostname="IMPERATOR" time="0.003">
+  <properties/>
+  <testcase name="scaleBindsToTheNumberBeforeTheCurrency" classname="com.zaroslikov.assistant.nlu.NumbersSafetyTest" time="0.002"/>
+  <testcase name="minusRemainsPartOfAmount" classname="com.zaroslikov.assistant.nlu.NumbersSafetyTest" time="0.0"/>
+  <testcase name="conversionPreservesDimensionsAndRejectsOverflow" classname="com.zaroslikov.assistant.nlu.NumbersSafetyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,5 +1,6 @@
 package com.zaroslikov.assistant.ui.components
 
+import com.zaroslikov.assistant.BuildConfig
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,7 +11,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -18,7 +18,9 @@ import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.HelpOutline
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.DeleteOutline
+import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -28,8 +30,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
@@ -48,8 +48,6 @@ import com.zaroslikov.assistant.ui.theme.assistant_accent_light
 import com.zaroslikov.assistant.ui.theme.black_2
 import com.zaroslikov.assistant.ui.theme.error_base
 import com.zaroslikov.assistant.ui.theme.gray_7
-import com.zaroslikov.assistant.ui.theme.gray_8
-import com.zaroslikov.assistant.ui.theme.green_6
 import com.zaroslikov.assistant.ui.theme.marengo
 import com.zaroslikov.assistant.ui.theme.textBold_16
 import com.zaroslikov.assistant.ui.theme.textBold_18
@@ -125,14 +123,15 @@ fun AssistantTopBar(
     )
 }
 
-/** Выпадающее меню помощника: автозапись без подтверждения, справка и очистка чата. */
+/** Выпадающее меню помощника. */
 @Composable
 fun AssistantMenu(
     expanded: Boolean,
-    autoConfirm: Boolean,
     onDismiss: () -> Unit,
-    onAutoConfirmChange: (Boolean) -> Unit,
     onHelp: () -> Unit,
+    dialogEnabled: Boolean,
+    onVoiceDialog: () -> Unit,
+    onPacks: () -> Unit,
     onClear: () -> Unit
 ) {
     DropdownMenu(
@@ -140,37 +139,6 @@ fun AssistantMenu(
         onDismissRequest = onDismiss,
         containerColor = white
     ) {
-        DropdownMenuItem(
-            text = {
-                Column(
-                    modifier = Modifier.widthIn(max = 220.dp),
-                    verticalArrangement = Arrangement.spacedBy(2.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.assistant_menu_auto_confirm),
-                        style = text_14,
-                        color = black_2
-                    )
-                    Text(
-                        text = stringResource(R.string.assistant_menu_auto_confirm_sup),
-                        style = text_12,
-                        color = gray_7
-                    )
-                }
-            },
-            onClick = { onAutoConfirmChange(!autoConfirm) },
-            trailingIcon = {
-                Switch(
-                    checked = autoConfirm,
-                    onCheckedChange = onAutoConfirmChange,
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = white,
-                        checkedTrackColor = green_6,
-                        uncheckedBorderColor = gray_8
-                    )
-                )
-            }
-        )
         DropdownMenuItem(
             text = {
                 Text(
@@ -187,6 +155,17 @@ fun AssistantMenu(
                     tint = marengo
                 )
             }
+        )
+        if (BuildConfig.DEBUG) DropdownMenuItem(
+            text = { Text(stringResource(R.string.assistant_voice_dialog), style = text_14) },
+            enabled = dialogEnabled,
+            onClick = onVoiceDialog,
+            leadingIcon = { Icon(Icons.AutoMirrored.Rounded.VolumeUp, contentDescription = null, tint = marengo) }
+        )
+        if (BuildConfig.DEBUG) DropdownMenuItem(
+            text = { Text(stringResource(R.string.assistant_packs), style = text_14, color = black_2) },
+            onClick = onPacks,
+            leadingIcon = { Icon(Icons.Rounded.GraphicEq, contentDescription = null, tint = marengo) }
         )
         DropdownMenuItem(
             text = {

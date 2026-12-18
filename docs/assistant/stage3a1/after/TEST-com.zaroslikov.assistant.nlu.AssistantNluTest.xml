@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.assistant.nlu.AssistantNluTest" tests="53" skipped="0" failures="0" errors="0" timestamp="2026-12-17T10:23:15.727Z" hostname="IMPERATOR" time="0.068">
+  <properties/>
+  <testcase name="explicit year and total do not override an explicit month" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.004"/>
+  <testcase name="production with animal and yesterday" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.0"/>
+  <testcase name="animal purchase price without preposition" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="stemmer unifies forms" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="half liter" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.0"/>
+  <testcase name="sale without price asks" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.002"/>
+  <testcase name="production from animal resolves known animal" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.0"/>
+  <testcase name="entity resolver fuzzy" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="confirm and cancel" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.0"/>
+  <testcase name="expense without price asks" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.002"/>
+  <testcase name="analysis default period is current month and not explicit" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.0"/>
+  <testcase name="analysis animals by species" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="production with liters and lexicon title" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.0"/>
+  <testcase name="expense product with price and no verb" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="numbers words" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="analysis summary for product" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="money received for a product is a sale not production" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="animal purchase with price" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="analysis sales of product" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.002"/>
+  <testcase name="animal bull is male" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="thousands merge only in money context" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.0"/>
+  <testcase name="analysis expenses all time" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="slot fill completes pending production" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="selling or losing an animal is unsupported, not a new animal" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.0"/>
+  <testcase name="expense electricity" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.0"/>
+  <testcase name="unknown" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="expense with quantity and total" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="sale price per unit via currency and unit" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="expense with only amount" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="production without verb defaults to production" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="production eggs with word numbers and tens" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="help" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.0"/>
+  <testcase name="dates" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.004"/>
+  <testcase name="analysis for named month" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.002"/>
+  <testcase name="sale price fill with bare number is price not count" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="analysis revenue previous month" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="tokenizer splits glued units and parses word numbers" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.003"/>
+  <testcase name="sale known buyer fuzzy" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="analysis production for month" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="sale with two bare numbers" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="animal group of chickens" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="sale with total price" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="sale inherits product origin of a known product" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.002"/>
+  <testcase name="animal cow with name" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.002"/>
+  <testcase name="multiword known title wins" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="sale thousands with space" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="production missing count asks" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="date with month name" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="feed for cows is expense not animal" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.004"/>
+  <testcase name="unknown product is kept raw and capitalized" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.002"/>
+  <testcase name="weak words alone do not confirm" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <testcase name="sale with per unit price and buyer" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.002"/>
+  <testcase name="analysis stock" classname="com.zaroslikov.assistant.nlu.AssistantNluTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

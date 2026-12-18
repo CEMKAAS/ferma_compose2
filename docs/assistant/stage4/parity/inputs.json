@@ -1,0 +1,15 @@
+{
+  "stage3a2/blind/runtime.json": "c27373e801579739165c26f4e93a163841dc695f76053be00ac18e99752ce3b4",
+  "stage3a3/candidate.json": "8f96878151a4f7d0e75c6ebeeb775f580ba07e872e2f851e70bb17f37e4d00d7",
+  "stage4/baseline.zip": "d343bdcb17c5097bfc975eabfb760241263bf938de37c60df0c99e06dbb754f7",
+  "stage3a3/regression/180/after/input.jsonl": "52ec6ccefed85f1544c95476fed6c895f973a858d0c7f2fe956643ac66c04fb7",
+  "stage3a3/regression/180/after/raw.jsonl": "e2d377ea2999811e7210295f5ebaf4c9bfe9f585fa90e27dcace63bc4b2ab674",
+  "stage3a3/regression/45/after/input.jsonl": "aa86d95607ee2d0dd896cfa2451e05a744d767b844ebd56b4a4c4d4b41d6b906",
+  "stage3a3/regression/45/after/raw.jsonl": "6736dd2a916fa8623f0c0d008a2059f95ad5907d3af68554e429bb6d935f2908",
+  "stage3a3/regression/295/after/input.jsonl": "cca6a5431f2abcb9e23040105d8361ae216c62cf85527bf72d40c8cd2b4937fc",
+  "stage3a3/regression/295/after/raw.jsonl": "9a91e51b15b1f48d7e722d616cdc2a4eb1ea711aecca664424eeefaaee80273b",
+  "stage3a3/regression/60/after/input.jsonl": "d480028987587f67fb9e46de68f1b80d910a4bf363056532f9e4c2927a4b47cf",
+  "stage3a3/regression/60/after/raw.jsonl": "b591fa2e84395b48fd06ad1d15bcb44c3653de7a7c937d53cfc9899b98595bd4",
+  "stage3a3/control/improved/input.jsonl": "83457a9b1887aec0dc0ce108da8c286f99c97ad10221894310be69022485de54",
+  "stage3a3/control/improved/raw.jsonl": "0f0191ba113cc0a6dae3bfab75f08f1916a080c7a4cb30cc436e0984f7a36192"
+}

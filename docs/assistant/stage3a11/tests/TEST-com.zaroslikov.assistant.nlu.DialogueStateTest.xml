@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.assistant.nlu.DialogueStateTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-17T11:17:12.221Z" hostname="IMPERATOR" time="0.069">
+  <properties/>
+  <testcase name="changingOperationRequiresChoiceEvenAfterNo" classname="com.zaroslikov.assistant.nlu.DialogueStateTest" time="0.027"/>
+  <testcase name="invalidCalendarDayCannotBecomePriceOrQuantity" classname="com.zaroslikov.assistant.nlu.DialogueStateTest" time="0.02"/>
+  <testcase name="analysisFollowUpLeavesSaleIntact" classname="com.zaroslikov.assistant.nlu.DialogueStateTest" time="0.003"/>
+  <testcase name="unknownBuyerCorrectionNeedsClarification" classname="com.zaroslikov.assistant.nlu.DialogueStateTest" time="0.003"/>
+  <testcase name="noDetachedEditOrMultipleItemsCanBecomeAWrite" classname="com.zaroslikov.assistant.nlu.DialogueStateTest" time="0.001"/>
+  <testcase name="amountAndScaleNeverSilentlyChangeAnotherField" classname="com.zaroslikov.assistant.nlu.DialogueStateTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

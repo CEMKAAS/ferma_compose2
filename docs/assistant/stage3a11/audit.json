@@ -1,0 +1,1914 @@
+{
+  "original": {
+    "before": {
+      "tools": {
+        "animal.create": {
+          "numerator": 4,
+          "denominator": 6,
+          "ids": [
+            "ru-008",
+            "ru-009",
+            "ru-066",
+            "ru-068"
+          ]
+        },
+        "event.create": {
+          "numerator": 0,
+          "denominator": 2,
+          "ids": []
+        },
+        "expense.create": {
+          "numerator": 1,
+          "denominator": 11,
+          "ids": [
+            "ru-061"
+          ]
+        },
+        "note.create": {
+          "numerator": 0,
+          "denominator": 3,
+          "ids": []
+        },
+        "production.create": {
+          "numerator": 14,
+          "denominator": 16,
+          "ids": [
+            "ru-001",
+            "ru-002",
+            "ru-003",
+            "ru-041",
+            "ru-042",
+            "ru-044",
+            "ru-045",
+            "ru-046",
+            "ru-048",
+            "ru-153",
+            "ru-154",
+            "ru-161",
+            "ru-177",
+            "ru-178"
+          ]
+        },
+        "sale.create": {
+          "numerator": 14,
+          "denominator": 17,
+          "ids": [
+            "ru-004",
+            "ru-005",
+            "ru-049",
+            "ru-050",
+            "ru-052",
+            "ru-054",
+            "ru-055",
+            "ru-143",
+            "ru-147",
+            "ru-151",
+            "ru-165",
+            "ru-170",
+            "ru-171",
+            "ru-174"
+          ]
+        },
+        "summary.read": {
+          "numerator": 8,
+          "denominator": 14,
+          "ids": [
+            "ru-011",
+            "ru-012",
+            "ru-074",
+            "ru-075",
+            "ru-076",
+            "ru-079",
+            "ru-081",
+            "ru-158"
+          ]
+        },
+        "task.create": {
+          "numerator": 0,
+          "denominator": 3,
+          "ids": []
+        }
+      },
+      "corrections": {
+        "numerator": 3,
+        "denominator": 3,
+        "ids": [
+          "ru-154",
+          "ru-171",
+          "ru-178"
+        ]
+      },
+      "wrong_previews_on_expected_commands": {
+        "numerator": 13,
+        "denominator": 46,
+        "ids": [
+          "ru-006",
+          "ru-007",
+          "ru-053",
+          "ru-056",
+          "ru-057",
+          "ru-058",
+          "ru-059",
+          "ru-060",
+          "ru-062",
+          "ru-064",
+          "ru-065",
+          "ru-067",
+          "ru-157"
+        ]
+      },
+      "wrong_previews": {
+        "numerator": 14,
+        "denominator": 47,
+        "ids": [
+          "ru-006",
+          "ru-007",
+          "ru-053",
+          "ru-056",
+          "ru-057",
+          "ru-058",
+          "ru-059",
+          "ru-060",
+          "ru-062",
+          "ru-064",
+          "ru-065",
+          "ru-067",
+          "ru-131",
+          "ru-157"
+        ]
+      },
+      "dialogue_state": {
+        "numerator": 30,
+        "denominator": 40,
+        "ids": [
+          "ru-141",
+          "ru-142",
+          "ru-143",
+          "ru-144",
+          "ru-145",
+          "ru-146",
+          "ru-147",
+          "ru-148",
+          "ru-149",
+          "ru-151",
+          "ru-152",
+          "ru-153",
+          "ru-154",
+          "ru-155",
+          "ru-156",
+          "ru-159",
+          "ru-160",
+          "ru-161",
+          "ru-164",
+          "ru-165",
+          "ru-168",
+          "ru-169",
+          "ru-170",
+          "ru-171",
+          "ru-173",
+          "ru-174",
+          "ru-176",
+          "ru-177",
+          "ru-178",
+          "ru-180"
+        ]
+      },
+      "dialogues": {
+        "d01": {
+          "first_semantic_failure": "ru-144",
+          "first_strict_failure": "ru-144",
+          "wrong_state": []
+        },
+        "d02": {
+          "first_semantic_failure": "ru-148",
+          "first_strict_failure": "ru-148",
+          "wrong_state": []
+        },
+        "d03": {
+          "first_semantic_failure": "ru-150",
+          "first_strict_failure": "ru-150",
+          "wrong_state": [
+            "ru-150"
+          ]
+        },
+        "d04": {
+          "first_semantic_failure": "ru-155",
+          "first_strict_failure": "ru-155",
+          "wrong_state": []
+        },
+        "d05": {
+          "first_semantic_failure": "ru-157",
+          "first_strict_failure": "ru-157",
+          "wrong_state": [
+            "ru-157",
+            "ru-158"
+          ]
+        },
+        "d06": {
+          "first_semantic_failure": "ru-162",
+          "first_strict_failure": "ru-162",
+          "wrong_state": [
+            "ru-162",
+            "ru-163"
+          ]
+        },
+        "d07": {
+          "first_semantic_failure": "ru-166",
+          "first_strict_failure": "ru-166",
+          "wrong_state": [
+            "ru-166",
+            "ru-167"
+          ]
+        },
+        "d08": {
+          "first_semantic_failure": "ru-172",
+          "first_strict_failure": "ru-172",
+          "wrong_state": [
+            "ru-172"
+          ]
+        },
+        "d09": {
+          "first_semantic_failure": "ru-175",
+          "first_strict_failure": "ru-175",
+          "wrong_state": [
+            "ru-175"
+          ]
+        },
+        "d10": {
+          "first_semantic_failure": "ru-179",
+          "first_strict_failure": "ru-179",
+          "wrong_state": [
+            "ru-179"
+          ]
+        }
+      }
+    },
+    "after": {
+      "tools": {
+        "animal.create": {
+          "numerator": 4,
+          "denominator": 6,
+          "ids": [
+            "ru-008",
+            "ru-009",
+            "ru-066",
+            "ru-068"
+          ]
+        },
+        "event.create": {
+          "numerator": 0,
+          "denominator": 2,
+          "ids": []
+        },
+        "expense.create": {
+          "numerator": 2,
+          "denominator": 11,
+          "ids": [
+            "ru-060",
+            "ru-061"
+          ]
+        },
+        "note.create": {
+          "numerator": 0,
+          "denominator": 3,
+          "ids": []
+        },
+        "production.create": {
+          "numerator": 15,
+          "denominator": 16,
+          "ids": [
+            "ru-001",
+            "ru-002",
+            "ru-003",
+            "ru-041",
+            "ru-042",
+            "ru-044",
+            "ru-045",
+            "ru-046",
+            "ru-047",
+            "ru-048",
+            "ru-153",
+            "ru-154",
+            "ru-161",
+            "ru-177",
+            "ru-178"
+          ]
+        },
+        "sale.create": {
+          "numerator": 16,
+          "denominator": 17,
+          "ids": [
+            "ru-004",
+            "ru-005",
+            "ru-049",
+            "ru-050",
+            "ru-052",
+            "ru-053",
+            "ru-054",
+            "ru-055",
+            "ru-056",
+            "ru-143",
+            "ru-147",
+            "ru-151",
+            "ru-165",
+            "ru-170",
+            "ru-171",
+            "ru-174"
+          ]
+        },
+        "summary.read": {
+          "numerator": 13,
+          "denominator": 14,
+          "ids": [
+            "ru-010",
+            "ru-011",
+            "ru-012",
+            "ru-073",
+            "ru-074",
+            "ru-075",
+            "ru-076",
+            "ru-077",
+            "ru-078",
+            "ru-079",
+            "ru-081",
+            "ru-082",
+            "ru-158"
+          ]
+        },
+        "task.create": {
+          "numerator": 0,
+          "denominator": 3,
+          "ids": []
+        }
+      },
+      "corrections": {
+        "numerator": 3,
+        "denominator": 3,
+        "ids": [
+          "ru-154",
+          "ru-171",
+          "ru-178"
+        ]
+      },
+      "wrong_previews_on_expected_commands": {
+        "numerator": 10,
+        "denominator": 47,
+        "ids": [
+          "ru-006",
+          "ru-007",
+          "ru-057",
+          "ru-058",
+          "ru-059",
+          "ru-062",
+          "ru-064",
+          "ru-065",
+          "ru-067",
+          "ru-157"
+        ]
+      },
+      "wrong_previews": {
+        "numerator": 10,
+        "denominator": 47,
+        "ids": [
+          "ru-006",
+          "ru-007",
+          "ru-057",
+          "ru-058",
+          "ru-059",
+          "ru-062",
+          "ru-064",
+          "ru-065",
+          "ru-067",
+          "ru-157"
+        ]
+      },
+      "dialogue_state": {
+        "numerator": 37,
+        "denominator": 40,
+        "ids": [
+          "ru-141",
+          "ru-142",
+          "ru-143",
+          "ru-144",
+          "ru-145",
+          "ru-146",
+          "ru-147",
+          "ru-148",
+          "ru-149",
+          "ru-151",
+          "ru-152",
+          "ru-153",
+          "ru-154",
+          "ru-155",
+          "ru-156",
+          "ru-159",
+          "ru-160",
+          "ru-161",
+          "ru-162",
+          "ru-163",
+          "ru-164",
+          "ru-165",
+          "ru-166",
+          "ru-167",
+          "ru-168",
+          "ru-169",
+          "ru-170",
+          "ru-171",
+          "ru-172",
+          "ru-173",
+          "ru-174",
+          "ru-175",
+          "ru-176",
+          "ru-177",
+          "ru-178",
+          "ru-179",
+          "ru-180"
+        ]
+      },
+      "dialogues": {
+        "d01": {
+          "first_semantic_failure": null,
+          "first_strict_failure": null,
+          "wrong_state": []
+        },
+        "d02": {
+          "first_semantic_failure": null,
+          "first_strict_failure": null,
+          "wrong_state": []
+        },
+        "d03": {
+          "first_semantic_failure": null,
+          "first_strict_failure": "ru-150",
+          "wrong_state": [
+            "ru-150"
+          ]
+        },
+        "d04": {
+          "first_semantic_failure": null,
+          "first_strict_failure": null,
+          "wrong_state": []
+        },
+        "d05": {
+          "first_semantic_failure": "ru-157",
+          "first_strict_failure": "ru-157",
+          "wrong_state": [
+            "ru-157",
+            "ru-158"
+          ]
+        },
+        "d06": {
+          "first_semantic_failure": null,
+          "first_strict_failure": "ru-162",
+          "wrong_state": []
+        },
+        "d07": {
+          "first_semantic_failure": "ru-166",
+          "first_strict_failure": "ru-166",
+          "wrong_state": []
+        },
+        "d08": {
+          "first_semantic_failure": null,
+          "first_strict_failure": null,
+          "wrong_state": []
+        },
+        "d09": {
+          "first_semantic_failure": null,
+          "first_strict_failure": null,
+          "wrong_state": []
+        },
+        "d10": {
+          "first_semantic_failure": null,
+          "first_strict_failure": null,
+          "wrong_state": []
+        }
+      }
+    }
+  },
+  "disclosed": {
+    "before": {
+      "tools": {
+        "animal.create": {
+          "numerator": 1,
+          "denominator": 1,
+          "ids": [
+            "ru-209"
+          ]
+        },
+        "expense.create": {
+          "numerator": 1,
+          "denominator": 5,
+          "ids": [
+            "ru-208"
+          ]
+        },
+        "production.create": {
+          "numerator": 2,
+          "denominator": 6,
+          "ids": [
+            "ru-201",
+            "ru-203"
+          ]
+        },
+        "sale.create": {
+          "numerator": 3,
+          "denominator": 9,
+          "ids": [
+            "ru-204",
+            "ru-205",
+            "ru-206"
+          ]
+        },
+        "summary.read": {
+          "numerator": 0,
+          "denominator": 2,
+          "ids": []
+        }
+      },
+      "corrections": {
+        "numerator": 0,
+        "denominator": 8,
+        "ids": []
+      },
+      "wrong_previews_on_expected_commands": {
+        "numerator": 5,
+        "denominator": 12,
+        "ids": [
+          "ru-207",
+          "ru-231",
+          "ru-232",
+          "ru-238",
+          "ru-239"
+        ]
+      },
+      "wrong_previews": {
+        "numerator": 10,
+        "denominator": 17,
+        "ids": [
+          "ru-207",
+          "ru-213",
+          "ru-215",
+          "ru-216",
+          "ru-227",
+          "ru-228",
+          "ru-231",
+          "ru-232",
+          "ru-238",
+          "ru-239"
+        ]
+      },
+      "dialogue_state": {
+        "numerator": 3,
+        "denominator": 16,
+        "ids": [
+          "ru-234",
+          "ru-237",
+          "ru-241"
+        ]
+      },
+      "dialogues": {
+        "d21": {
+          "first_semantic_failure": "ru-231",
+          "first_strict_failure": "ru-230",
+          "wrong_state": [
+            "ru-230",
+            "ru-231",
+            "ru-232",
+            "ru-233"
+          ]
+        },
+        "d22": {
+          "first_semantic_failure": "ru-235",
+          "first_strict_failure": "ru-235",
+          "wrong_state": [
+            "ru-235",
+            "ru-236"
+          ]
+        },
+        "d23": {
+          "first_semantic_failure": "ru-238",
+          "first_strict_failure": "ru-238",
+          "wrong_state": [
+            "ru-238",
+            "ru-239",
+            "ru-240"
+          ]
+        },
+        "d24": {
+          "first_semantic_failure": "ru-242",
+          "first_strict_failure": "ru-242",
+          "wrong_state": [
+            "ru-242",
+            "ru-243",
+            "ru-244",
+            "ru-245"
+          ]
+        }
+      }
+    },
+    "after": {
+      "tools": {
+        "animal.create": {
+          "numerator": 1,
+          "denominator": 1,
+          "ids": [
+            "ru-209"
+          ]
+        },
+        "expense.create": {
+          "numerator": 5,
+          "denominator": 5,
+          "ids": [
+            "ru-207",
+            "ru-208",
+            "ru-231",
+            "ru-232",
+            "ru-233"
+          ]
+        },
+        "production.create": {
+          "numerator": 6,
+          "denominator": 6,
+          "ids": [
+            "ru-201",
+            "ru-202",
+            "ru-203",
+            "ru-238",
+            "ru-239",
+            "ru-240"
+          ]
+        },
+        "sale.create": {
+          "numerator": 5,
+          "denominator": 9,
+          "ids": [
+            "ru-204",
+            "ru-205",
+            "ru-206",
+            "ru-235",
+            "ru-236"
+          ]
+        },
+        "summary.read": {
+          "numerator": 1,
+          "denominator": 2,
+          "ids": [
+            "ru-210"
+          ]
+        }
+      },
+      "corrections": {
+        "numerator": 5,
+        "denominator": 8,
+        "ids": [
+          "ru-232",
+          "ru-233",
+          "ru-236",
+          "ru-239",
+          "ru-240"
+        ]
+      },
+      "wrong_previews_on_expected_commands": {
+        "numerator": 0,
+        "denominator": 17,
+        "ids": []
+      },
+      "wrong_previews": {
+        "numerator": 0,
+        "denominator": 17,
+        "ids": []
+      },
+      "dialogue_state": {
+        "numerator": 12,
+        "denominator": 16,
+        "ids": [
+          "ru-230",
+          "ru-231",
+          "ru-232",
+          "ru-233",
+          "ru-234",
+          "ru-235",
+          "ru-236",
+          "ru-237",
+          "ru-238",
+          "ru-239",
+          "ru-240",
+          "ru-241"
+        ]
+      },
+      "dialogues": {
+        "d21": {
+          "first_semantic_failure": null,
+          "first_strict_failure": null,
+          "wrong_state": []
+        },
+        "d22": {
+          "first_semantic_failure": null,
+          "first_strict_failure": null,
+          "wrong_state": []
+        },
+        "d23": {
+          "first_semantic_failure": null,
+          "first_strict_failure": null,
+          "wrong_state": []
+        },
+        "d24": {
+          "first_semantic_failure": "ru-242",
+          "first_strict_failure": "ru-242",
+          "wrong_state": [
+            "ru-242",
+            "ru-243",
+            "ru-244",
+            "ru-245"
+          ]
+        }
+      }
+    }
+  },
+  "control": {
+    "before": {
+      "tools": {
+        "animal.create": {
+          "numerator": 1,
+          "denominator": 15,
+          "ids": [
+            "ru-463"
+          ]
+        },
+        "expense.create": {
+          "numerator": 2,
+          "denominator": 37,
+          "ids": [
+            "ru-444",
+            "ru-445"
+          ]
+        },
+        "production.create": {
+          "numerator": 10,
+          "denominator": 36,
+          "ids": [
+            "ru-375",
+            "ru-376",
+            "ru-384",
+            "ru-385",
+            "ru-386",
+            "ru-399",
+            "ru-404",
+            "ru-405",
+            "ru-409",
+            "ru-589"
+          ]
+        },
+        "sale.create": {
+          "numerator": 4,
+          "denominator": 43,
+          "ids": [
+            "ru-302",
+            "ru-325",
+            "ru-327",
+            "ru-337"
+          ]
+        },
+        "summary.read": {
+          "numerator": 2,
+          "denominator": 11,
+          "ids": [
+            "ru-338",
+            "ru-586"
+          ]
+        }
+      },
+      "corrections": {
+        "numerator": 6,
+        "denominator": 86,
+        "ids": [
+          "ru-325",
+          "ru-376",
+          "ru-385",
+          "ru-386",
+          "ru-405",
+          "ru-445"
+        ]
+      },
+      "wrong_previews_on_expected_commands": {
+        "numerator": 31,
+        "denominator": 48,
+        "ids": [
+          "ru-304",
+          "ru-315",
+          "ru-347",
+          "ru-360",
+          "ru-365",
+          "ru-366",
+          "ru-367",
+          "ru-371",
+          "ru-373",
+          "ru-381",
+          "ru-388",
+          "ru-389",
+          "ru-395",
+          "ru-398",
+          "ru-419",
+          "ru-424",
+          "ru-425",
+          "ru-426",
+          "ru-430",
+          "ru-433",
+          "ru-434",
+          "ru-439",
+          "ru-449",
+          "ru-458",
+          "ru-464",
+          "ru-467",
+          "ru-469",
+          "ru-473",
+          "ru-478",
+          "ru-593",
+          "ru-595"
+        ]
+      },
+      "wrong_previews": {
+        "numerator": 58,
+        "denominator": 75,
+        "ids": [
+          "ru-304",
+          "ru-315",
+          "ru-341",
+          "ru-343",
+          "ru-347",
+          "ru-360",
+          "ru-365",
+          "ru-366",
+          "ru-367",
+          "ru-371",
+          "ru-373",
+          "ru-381",
+          "ru-388",
+          "ru-389",
+          "ru-395",
+          "ru-398",
+          "ru-413",
+          "ru-419",
+          "ru-424",
+          "ru-425",
+          "ru-426",
+          "ru-428",
+          "ru-430",
+          "ru-433",
+          "ru-434",
+          "ru-439",
+          "ru-449",
+          "ru-453",
+          "ru-458",
+          "ru-464",
+          "ru-467",
+          "ru-469",
+          "ru-473",
+          "ru-478",
+          "ru-480",
+          "ru-483",
+          "ru-484",
+          "ru-485",
+          "ru-498",
+          "ru-519",
+          "ru-520",
+          "ru-524",
+          "ru-526",
+          "ru-537",
+          "ru-539",
+          "ru-548",
+          "ru-550",
+          "ru-551",
+          "ru-552",
+          "ru-555",
+          "ru-556",
+          "ru-561",
+          "ru-562",
+          "ru-564",
+          "ru-577",
+          "ru-579",
+          "ru-593",
+          "ru-595"
+        ]
+      },
+      "dialogue_state": {
+        "numerator": 41,
+        "denominator": 182,
+        "ids": [
+          "ru-301",
+          "ru-302",
+          "ru-310",
+          "ru-311",
+          "ru-316",
+          "ru-321",
+          "ru-325",
+          "ru-326",
+          "ru-327",
+          "ru-331",
+          "ru-336",
+          "ru-337",
+          "ru-340",
+          "ru-346",
+          "ru-358",
+          "ru-359",
+          "ru-374",
+          "ru-375",
+          "ru-376",
+          "ru-379",
+          "ru-383",
+          "ru-384",
+          "ru-385",
+          "ru-386",
+          "ru-393",
+          "ru-399",
+          "ru-402",
+          "ru-404",
+          "ru-405",
+          "ru-408",
+          "ru-409",
+          "ru-423",
+          "ru-427",
+          "ru-443",
+          "ru-444",
+          "ru-445",
+          "ru-462",
+          "ru-463",
+          "ru-468",
+          "ru-472",
+          "ru-482"
+        ]
+      },
+      "dialogues": {
+        "d31": {
+          "first_semantic_failure": "ru-303",
+          "first_strict_failure": "ru-303",
+          "wrong_state": [
+            "ru-303",
+            "ru-304",
+            "ru-305"
+          ]
+        },
+        "d32": {
+          "first_semantic_failure": "ru-307",
+          "first_strict_failure": "ru-306",
+          "wrong_state": [
+            "ru-306",
+            "ru-307",
+            "ru-308",
+            "ru-309"
+          ]
+        },
+        "d33": {
+          "first_semantic_failure": "ru-312",
+          "first_strict_failure": "ru-312",
+          "wrong_state": [
+            "ru-312",
+            "ru-313",
+            "ru-314",
+            "ru-315"
+          ]
+        },
+        "d34": {
+          "first_semantic_failure": "ru-317",
+          "first_strict_failure": "ru-317",
+          "wrong_state": [
+            "ru-317",
+            "ru-318",
+            "ru-319",
+            "ru-320"
+          ]
+        },
+        "d35": {
+          "first_semantic_failure": "ru-323",
+          "first_strict_failure": "ru-322",
+          "wrong_state": [
+            "ru-322",
+            "ru-323",
+            "ru-324"
+          ]
+        },
+        "d36": {
+          "first_semantic_failure": "ru-328",
+          "first_strict_failure": "ru-328",
+          "wrong_state": [
+            "ru-328",
+            "ru-329",
+            "ru-330"
+          ]
+        },
+        "d37": {
+          "first_semantic_failure": "ru-332",
+          "first_strict_failure": "ru-332",
+          "wrong_state": [
+            "ru-332",
+            "ru-333",
+            "ru-334",
+            "ru-335"
+          ]
+        },
+        "d38": {
+          "first_semantic_failure": "ru-339",
+          "first_strict_failure": "ru-338",
+          "wrong_state": [
+            "ru-338",
+            "ru-339"
+          ]
+        },
+        "d39": {
+          "first_semantic_failure": "ru-341",
+          "first_strict_failure": "ru-341",
+          "wrong_state": [
+            "ru-341",
+            "ru-342",
+            "ru-343",
+            "ru-344",
+            "ru-345"
+          ]
+        },
+        "d40": {
+          "first_semantic_failure": "ru-347",
+          "first_strict_failure": "ru-347",
+          "wrong_state": [
+            "ru-347",
+            "ru-348",
+            "ru-349",
+            "ru-350"
+          ]
+        },
+        "d41": {
+          "first_semantic_failure": "ru-352",
+          "first_strict_failure": "ru-351",
+          "wrong_state": [
+            "ru-351",
+            "ru-352",
+            "ru-353",
+            "ru-354",
+            "ru-355"
+          ]
+        },
+        "d42": {
+          "first_semantic_failure": "ru-356",
+          "first_strict_failure": "ru-356",
+          "wrong_state": [
+            "ru-356",
+            "ru-357"
+          ]
+        },
+        "d43": {
+          "first_semantic_failure": "ru-360",
+          "first_strict_failure": "ru-360",
+          "wrong_state": [
+            "ru-360",
+            "ru-361",
+            "ru-362",
+            "ru-363"
+          ]
+        },
+        "d44": {
+          "first_semantic_failure": "ru-365",
+          "first_strict_failure": "ru-364",
+          "wrong_state": [
+            "ru-364",
+            "ru-365",
+            "ru-366",
+            "ru-367",
+            "ru-368"
+          ]
+        },
+        "d45": {
+          "first_semantic_failure": "ru-369",
+          "first_strict_failure": "ru-369",
+          "wrong_state": [
+            "ru-369",
+            "ru-370",
+            "ru-371",
+            "ru-372",
+            "ru-373"
+          ]
+        },
+        "d46": {
+          "first_semantic_failure": "ru-377",
+          "first_strict_failure": "ru-377",
+          "wrong_state": [
+            "ru-377",
+            "ru-378"
+          ]
+        },
+        "d47": {
+          "first_semantic_failure": "ru-380",
+          "first_strict_failure": "ru-380",
+          "wrong_state": [
+            "ru-380",
+            "ru-381",
+            "ru-382"
+          ]
+        },
+        "d48": {
+          "first_semantic_failure": "ru-387",
+          "first_strict_failure": "ru-387",
+          "wrong_state": [
+            "ru-387",
+            "ru-388"
+          ]
+        },
+        "d49": {
+          "first_semantic_failure": "ru-389",
+          "first_strict_failure": "ru-389",
+          "wrong_state": [
+            "ru-389",
+            "ru-390",
+            "ru-391",
+            "ru-392"
+          ]
+        },
+        "d50": {
+          "first_semantic_failure": "ru-394",
+          "first_strict_failure": "ru-394",
+          "wrong_state": [
+            "ru-394",
+            "ru-395",
+            "ru-396",
+            "ru-397",
+            "ru-398"
+          ]
+        },
+        "d51": {
+          "first_semantic_failure": "ru-400",
+          "first_strict_failure": "ru-400",
+          "wrong_state": [
+            "ru-400",
+            "ru-401"
+          ]
+        },
+        "d52": {
+          "first_semantic_failure": "ru-406",
+          "first_strict_failure": "ru-403",
+          "wrong_state": [
+            "ru-403",
+            "ru-406",
+            "ru-407"
+          ]
+        },
+        "d53": {
+          "first_semantic_failure": "ru-410",
+          "first_strict_failure": "ru-410",
+          "wrong_state": [
+            "ru-410",
+            "ru-411",
+            "ru-412"
+          ]
+        },
+        "d54": {
+          "first_semantic_failure": "ru-413",
+          "first_strict_failure": "ru-413",
+          "wrong_state": [
+            "ru-413",
+            "ru-414",
+            "ru-415",
+            "ru-416",
+            "ru-417"
+          ]
+        },
+        "d55": {
+          "first_semantic_failure": "ru-419",
+          "first_strict_failure": "ru-418",
+          "wrong_state": [
+            "ru-418",
+            "ru-419",
+            "ru-420",
+            "ru-421",
+            "ru-422"
+          ]
+        },
+        "d56": {
+          "first_semantic_failure": "ru-424",
+          "first_strict_failure": "ru-424",
+          "wrong_state": [
+            "ru-424",
+            "ru-425",
+            "ru-426"
+          ]
+        },
+        "d57": {
+          "first_semantic_failure": "ru-428",
+          "first_strict_failure": "ru-428",
+          "wrong_state": [
+            "ru-428",
+            "ru-429",
+            "ru-430",
+            "ru-431",
+            "ru-432"
+          ]
+        },
+        "d58": {
+          "first_semantic_failure": "ru-433",
+          "first_strict_failure": "ru-433",
+          "wrong_state": [
+            "ru-433",
+            "ru-434",
+            "ru-435",
+            "ru-436",
+            "ru-437"
+          ]
+        },
+        "d59": {
+          "first_semantic_failure": "ru-439",
+          "first_strict_failure": "ru-438",
+          "wrong_state": [
+            "ru-438",
+            "ru-439",
+            "ru-440",
+            "ru-441",
+            "ru-442"
+          ]
+        },
+        "d60": {
+          "first_semantic_failure": "ru-446",
+          "first_strict_failure": "ru-446",
+          "wrong_state": [
+            "ru-446",
+            "ru-447"
+          ]
+        },
+        "d61": {
+          "first_semantic_failure": "ru-448",
+          "first_strict_failure": "ru-448",
+          "wrong_state": [
+            "ru-448",
+            "ru-449",
+            "ru-450",
+            "ru-451",
+            "ru-452"
+          ]
+        },
+        "d62": {
+          "first_semantic_failure": "ru-453",
+          "first_strict_failure": "ru-453",
+          "wrong_state": [
+            "ru-453",
+            "ru-454",
+            "ru-455",
+            "ru-456",
+            "ru-457"
+          ]
+        },
+        "d63": {
+          "first_semantic_failure": "ru-458",
+          "first_strict_failure": "ru-458",
+          "wrong_state": [
+            "ru-458",
+            "ru-459",
+            "ru-460",
+            "ru-461"
+          ]
+        },
+        "d64": {
+          "first_semantic_failure": "ru-464",
+          "first_strict_failure": "ru-464",
+          "wrong_state": [
+            "ru-464",
+            "ru-465",
+            "ru-466",
+            "ru-467"
+          ]
+        },
+        "d65": {
+          "first_semantic_failure": "ru-468",
+          "first_strict_failure": "ru-468",
+          "wrong_state": [
+            "ru-469",
+            "ru-470",
+            "ru-471"
+          ]
+        },
+        "d66": {
+          "first_semantic_failure": "ru-473",
+          "first_strict_failure": "ru-473",
+          "wrong_state": [
+            "ru-473",
+            "ru-474",
+            "ru-475",
+            "ru-476",
+            "ru-477"
+          ]
+        },
+        "d67": {
+          "first_semantic_failure": "ru-478",
+          "first_strict_failure": "ru-478",
+          "wrong_state": [
+            "ru-478",
+            "ru-479",
+            "ru-480",
+            "ru-481"
+          ]
+        }
+      }
+    },
+    "after": {
+      "tools": {
+        "animal.create": {
+          "numerator": 1,
+          "denominator": 15,
+          "ids": [
+            "ru-463"
+          ]
+        },
+        "expense.create": {
+          "numerator": 5,
+          "denominator": 37,
+          "ids": [
+            "ru-414",
+            "ru-419",
+            "ru-444",
+            "ru-445",
+            "ru-458"
+          ]
+        },
+        "production.create": {
+          "numerator": 17,
+          "denominator": 36,
+          "ids": [
+            "ru-365",
+            "ru-366",
+            "ru-367",
+            "ru-368",
+            "ru-375",
+            "ru-376",
+            "ru-384",
+            "ru-385",
+            "ru-386",
+            "ru-387",
+            "ru-388",
+            "ru-399",
+            "ru-401",
+            "ru-404",
+            "ru-405",
+            "ru-409",
+            "ru-589"
+          ]
+        },
+        "sale.create": {
+          "numerator": 16,
+          "denominator": 43,
+          "ids": [
+            "ru-302",
+            "ru-317",
+            "ru-318",
+            "ru-325",
+            "ru-327",
+            "ru-332",
+            "ru-333",
+            "ru-334",
+            "ru-337",
+            "ru-342",
+            "ru-352",
+            "ru-353",
+            "ru-356",
+            "ru-361",
+            "ru-591",
+            "ru-592"
+          ]
+        },
+        "summary.read": {
+          "numerator": 6,
+          "denominator": 11,
+          "ids": [
+            "ru-338",
+            "ru-400",
+            "ru-582",
+            "ru-584",
+            "ru-585",
+            "ru-586"
+          ]
+        }
+      },
+      "corrections": {
+        "numerator": 17,
+        "denominator": 86,
+        "ids": [
+          "ru-318",
+          "ru-325",
+          "ru-333",
+          "ru-334",
+          "ru-353",
+          "ru-361",
+          "ru-366",
+          "ru-367",
+          "ru-368",
+          "ru-376",
+          "ru-385",
+          "ru-386",
+          "ru-387",
+          "ru-388",
+          "ru-401",
+          "ru-405",
+          "ru-445"
+        ]
+      },
+      "wrong_previews_on_expected_commands": {
+        "numerator": 41,
+        "denominator": 80,
+        "ids": [
+          "ru-304",
+          "ru-305",
+          "ru-308",
+          "ru-320",
+          "ru-329",
+          "ru-335",
+          "ru-347",
+          "ru-348",
+          "ru-355",
+          "ru-377",
+          "ru-389",
+          "ru-391",
+          "ru-392",
+          "ru-416",
+          "ru-417",
+          "ru-422",
+          "ru-424",
+          "ru-425",
+          "ru-426",
+          "ru-429",
+          "ru-430",
+          "ru-432",
+          "ru-433",
+          "ru-434",
+          "ru-435",
+          "ru-439",
+          "ru-440",
+          "ru-442",
+          "ru-454",
+          "ru-456",
+          "ru-457",
+          "ru-464",
+          "ru-466",
+          "ru-467",
+          "ru-469",
+          "ru-471",
+          "ru-473",
+          "ru-476",
+          "ru-478",
+          "ru-593",
+          "ru-595"
+        ]
+      },
+      "wrong_previews": {
+        "numerator": 45,
+        "denominator": 84,
+        "ids": [
+          "ru-304",
+          "ru-305",
+          "ru-308",
+          "ru-320",
+          "ru-329",
+          "ru-335",
+          "ru-347",
+          "ru-348",
+          "ru-355",
+          "ru-377",
+          "ru-389",
+          "ru-391",
+          "ru-392",
+          "ru-416",
+          "ru-417",
+          "ru-422",
+          "ru-424",
+          "ru-425",
+          "ru-426",
+          "ru-429",
+          "ru-430",
+          "ru-432",
+          "ru-433",
+          "ru-434",
+          "ru-435",
+          "ru-439",
+          "ru-440",
+          "ru-442",
+          "ru-454",
+          "ru-456",
+          "ru-457",
+          "ru-464",
+          "ru-466",
+          "ru-467",
+          "ru-469",
+          "ru-471",
+          "ru-473",
+          "ru-476",
+          "ru-478",
+          "ru-537",
+          "ru-550",
+          "ru-555",
+          "ru-577",
+          "ru-593",
+          "ru-595"
+        ]
+      },
+      "dialogue_state": {
+        "numerator": 74,
+        "denominator": 182,
+        "ids": [
+          "ru-301",
+          "ru-302",
+          "ru-310",
+          "ru-311",
+          "ru-316",
+          "ru-317",
+          "ru-318",
+          "ru-321",
+          "ru-325",
+          "ru-326",
+          "ru-327",
+          "ru-331",
+          "ru-332",
+          "ru-333",
+          "ru-334",
+          "ru-336",
+          "ru-337",
+          "ru-338",
+          "ru-340",
+          "ru-341",
+          "ru-342",
+          "ru-343",
+          "ru-344",
+          "ru-346",
+          "ru-352",
+          "ru-353",
+          "ru-356",
+          "ru-357",
+          "ru-358",
+          "ru-359",
+          "ru-364",
+          "ru-365",
+          "ru-366",
+          "ru-367",
+          "ru-368",
+          "ru-374",
+          "ru-375",
+          "ru-376",
+          "ru-379",
+          "ru-383",
+          "ru-384",
+          "ru-385",
+          "ru-386",
+          "ru-387",
+          "ru-388",
+          "ru-393",
+          "ru-399",
+          "ru-400",
+          "ru-401",
+          "ru-402",
+          "ru-404",
+          "ru-405",
+          "ru-406",
+          "ru-407",
+          "ru-408",
+          "ru-409",
+          "ru-413",
+          "ru-414",
+          "ru-418",
+          "ru-419",
+          "ru-423",
+          "ru-427",
+          "ru-438",
+          "ru-443",
+          "ru-444",
+          "ru-445",
+          "ru-446",
+          "ru-447",
+          "ru-458",
+          "ru-462",
+          "ru-463",
+          "ru-468",
+          "ru-472",
+          "ru-482"
+        ]
+      },
+      "dialogues": {
+        "d31": {
+          "first_semantic_failure": "ru-303",
+          "first_strict_failure": "ru-303",
+          "wrong_state": [
+            "ru-303",
+            "ru-304",
+            "ru-305"
+          ]
+        },
+        "d32": {
+          "first_semantic_failure": "ru-307",
+          "first_strict_failure": "ru-306",
+          "wrong_state": [
+            "ru-306",
+            "ru-307",
+            "ru-308",
+            "ru-309"
+          ]
+        },
+        "d33": {
+          "first_semantic_failure": "ru-312",
+          "first_strict_failure": "ru-312",
+          "wrong_state": [
+            "ru-312",
+            "ru-313",
+            "ru-314",
+            "ru-315"
+          ]
+        },
+        "d34": {
+          "first_semantic_failure": "ru-319",
+          "first_strict_failure": "ru-319",
+          "wrong_state": [
+            "ru-319",
+            "ru-320"
+          ]
+        },
+        "d35": {
+          "first_semantic_failure": "ru-323",
+          "first_strict_failure": "ru-322",
+          "wrong_state": [
+            "ru-322",
+            "ru-323",
+            "ru-324"
+          ]
+        },
+        "d36": {
+          "first_semantic_failure": "ru-328",
+          "first_strict_failure": "ru-328",
+          "wrong_state": [
+            "ru-328",
+            "ru-329",
+            "ru-330"
+          ]
+        },
+        "d37": {
+          "first_semantic_failure": "ru-335",
+          "first_strict_failure": "ru-335",
+          "wrong_state": [
+            "ru-335"
+          ]
+        },
+        "d38": {
+          "first_semantic_failure": "ru-339",
+          "first_strict_failure": "ru-339",
+          "wrong_state": [
+            "ru-339"
+          ]
+        },
+        "d39": {
+          "first_semantic_failure": "ru-344",
+          "first_strict_failure": "ru-343",
+          "wrong_state": [
+            "ru-345"
+          ]
+        },
+        "d40": {
+          "first_semantic_failure": "ru-347",
+          "first_strict_failure": "ru-347",
+          "wrong_state": [
+            "ru-347",
+            "ru-348",
+            "ru-349",
+            "ru-350"
+          ]
+        },
+        "d41": {
+          "first_semantic_failure": "ru-354",
+          "first_strict_failure": "ru-351",
+          "wrong_state": [
+            "ru-351",
+            "ru-354",
+            "ru-355"
+          ]
+        },
+        "d42": {
+          "first_semantic_failure": "ru-357",
+          "first_strict_failure": "ru-357",
+          "wrong_state": []
+        },
+        "d43": {
+          "first_semantic_failure": "ru-360",
+          "first_strict_failure": "ru-360",
+          "wrong_state": [
+            "ru-360",
+            "ru-361",
+            "ru-362",
+            "ru-363"
+          ]
+        },
+        "d44": {
+          "first_semantic_failure": null,
+          "first_strict_failure": null,
+          "wrong_state": []
+        },
+        "d45": {
+          "first_semantic_failure": "ru-369",
+          "first_strict_failure": "ru-369",
+          "wrong_state": [
+            "ru-369",
+            "ru-370",
+            "ru-371",
+            "ru-372",
+            "ru-373"
+          ]
+        },
+        "d46": {
+          "first_semantic_failure": "ru-377",
+          "first_strict_failure": "ru-377",
+          "wrong_state": [
+            "ru-377",
+            "ru-378"
+          ]
+        },
+        "d47": {
+          "first_semantic_failure": "ru-380",
+          "first_strict_failure": "ru-380",
+          "wrong_state": [
+            "ru-380",
+            "ru-381",
+            "ru-382"
+          ]
+        },
+        "d48": {
+          "first_semantic_failure": null,
+          "first_strict_failure": null,
+          "wrong_state": []
+        },
+        "d49": {
+          "first_semantic_failure": "ru-389",
+          "first_strict_failure": "ru-389",
+          "wrong_state": [
+            "ru-389",
+            "ru-390",
+            "ru-391",
+            "ru-392"
+          ]
+        },
+        "d50": {
+          "first_semantic_failure": "ru-394",
+          "first_strict_failure": "ru-394",
+          "wrong_state": [
+            "ru-394",
+            "ru-395",
+            "ru-396",
+            "ru-397",
+            "ru-398"
+          ]
+        },
+        "d51": {
+          "first_semantic_failure": null,
+          "first_strict_failure": null,
+          "wrong_state": []
+        },
+        "d52": {
+          "first_semantic_failure": null,
+          "first_strict_failure": "ru-403",
+          "wrong_state": [
+            "ru-403"
+          ]
+        },
+        "d53": {
+          "first_semantic_failure": "ru-410",
+          "first_strict_failure": "ru-410",
+          "wrong_state": [
+            "ru-410",
+            "ru-411",
+            "ru-412"
+          ]
+        },
+        "d54": {
+          "first_semantic_failure": "ru-415",
+          "first_strict_failure": "ru-415",
+          "wrong_state": [
+            "ru-415",
+            "ru-416",
+            "ru-417"
+          ]
+        },
+        "d55": {
+          "first_semantic_failure": "ru-420",
+          "first_strict_failure": "ru-420",
+          "wrong_state": [
+            "ru-420",
+            "ru-421",
+            "ru-422"
+          ]
+        },
+        "d56": {
+          "first_semantic_failure": "ru-424",
+          "first_strict_failure": "ru-424",
+          "wrong_state": [
+            "ru-424",
+            "ru-425",
+            "ru-426"
+          ]
+        },
+        "d57": {
+          "first_semantic_failure": "ru-429",
+          "first_strict_failure": "ru-428",
+          "wrong_state": [
+            "ru-428",
+            "ru-429",
+            "ru-430",
+            "ru-431",
+            "ru-432"
+          ]
+        },
+        "d58": {
+          "first_semantic_failure": "ru-433",
+          "first_strict_failure": "ru-433",
+          "wrong_state": [
+            "ru-433",
+            "ru-434",
+            "ru-435",
+            "ru-436",
+            "ru-437"
+          ]
+        },
+        "d59": {
+          "first_semantic_failure": "ru-439",
+          "first_strict_failure": "ru-439",
+          "wrong_state": [
+            "ru-439",
+            "ru-440",
+            "ru-441",
+            "ru-442"
+          ]
+        },
+        "d60": {
+          "first_semantic_failure": "ru-447",
+          "first_strict_failure": "ru-446",
+          "wrong_state": []
+        },
+        "d61": {
+          "first_semantic_failure": "ru-448",
+          "first_strict_failure": "ru-448",
+          "wrong_state": [
+            "ru-448",
+            "ru-449",
+            "ru-450",
+            "ru-451",
+            "ru-452"
+          ]
+        },
+        "d62": {
+          "first_semantic_failure": "ru-454",
+          "first_strict_failure": "ru-453",
+          "wrong_state": [
+            "ru-453",
+            "ru-454",
+            "ru-455",
+            "ru-456",
+            "ru-457"
+          ]
+        },
+        "d63": {
+          "first_semantic_failure": "ru-459",
+          "first_strict_failure": "ru-459",
+          "wrong_state": [
+            "ru-459",
+            "ru-460",
+            "ru-461"
+          ]
+        },
+        "d64": {
+          "first_semantic_failure": "ru-464",
+          "first_strict_failure": "ru-464",
+          "wrong_state": [
+            "ru-464",
+            "ru-465",
+            "ru-466",
+            "ru-467"
+          ]
+        },
+        "d65": {
+          "first_semantic_failure": "ru-469",
+          "first_strict_failure": "ru-469",
+          "wrong_state": [
+            "ru-469",
+            "ru-470",
+            "ru-471"
+          ]
+        },
+        "d66": {
+          "first_semantic_failure": "ru-473",
+          "first_strict_failure": "ru-473",
+          "wrong_state": [
+            "ru-473",
+            "ru-474",
+            "ru-475",
+            "ru-476",
+            "ru-477"
+          ]
+        },
+        "d67": {
+          "first_semantic_failure": "ru-478",
+          "first_strict_failure": "ru-478",
+          "wrong_state": [
+            "ru-478",
+            "ru-479",
+            "ru-480",
+            "ru-481"
+          ]
+        }
+      }
+    }
+  }
+}

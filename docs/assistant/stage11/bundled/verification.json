@@ -1,0 +1,722 @@
+{
+  "utc": "2026-12-18T14:31:31.516247+00:00",
+  "gradle": ":assistant:core:test :assistant:tools:test :assistant:voice:testDebugUnitTest :assistant:testDebugUnitTest :app:testDebugUnitTest :assistant:assembleDebugAndroidTest :app:assembleDebug :assistant:assembleRelease :assistant:voice:assembleRelease --console=plain",
+  "build": "SUCCESS",
+  "jvm": {
+    "assistant/core": {
+      "tests": 14,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "assistant/tools": {
+      "tests": 6,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "assistant/voice": {
+      "tests": 23,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "assistant": {
+      "tests": 263,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "app": {
+      "tests": 40,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "totalJvm": 346,
+  "android": {
+    "device": "emulator-5554",
+    "api": "35",
+    "abi": "x86_64",
+    "classes": {
+      "com.zaroslikov.assistant.speech.PlaybackTest": 1,
+      "com.zaroslikov.assistant.speech.OfflineSynthesisTest": 2,
+      "com.zaroslikov.assistant.data.packs.BundledVoiceAccessTest": 2,
+      "com.zaroslikov.assistant.speech.OfflineVoiceTest": 1,
+      "com.zaroslikov.assistant.speech.MicrophoneTest": 2,
+      "com.zaroslikov.assistant.ui.chat.VoiceChatTest": 2,
+      "com.zaroslikov.assistant.data.packs.PackIntegrationTest": 7,
+      "com.zaroslikov.assistant.ui.chat.AssistantCardTest": 6,
+      "com.zaroslikov.assistant.ui.chat.HistoryRestartTest": 1,
+      "com.zaroslikov.assistant.data.history.RoomChatHistoryTest": 6
+    },
+    "passed": 30,
+    "internetPermission": false,
+    "microphonePermissionRestored": true
+  },
+  "voices": {
+    "ru-tts": {
+      "pid": 1153,
+      "nearestRank": {
+        "openMs": {
+          "n": 23,
+          "p50": 778,
+          "p95": 854
+        },
+        "renderMs": {
+          "n": 23,
+          "p50": 136,
+          "p95": 264
+        },
+        "readyMs": {
+          "n": 23,
+          "p50": 902,
+          "p95": 1068
+        },
+        "firstAudioMs": {
+          "n": 3,
+          "p50": 923,
+          "p95": 1102
+        },
+        "renderRTF": {
+          "n": 23,
+          "p50": 0.085,
+          "p95": 0.1245
+        }
+      },
+      "synthesis": {
+        "PREVIEW": {
+          "openMs": 792,
+          "renderMs": 264,
+          "firstAudioMs": 1102,
+          "elapsedMs": 4353,
+          "durationMs": 3303,
+          "readyMs": 1056,
+          "renderRTF": 0.0799
+        },
+        "HELP": {
+          "openMs": 846,
+          "renderMs": 394,
+          "elapsedMs": 1240,
+          "durationMs": 5462,
+          "readyMs": 1240,
+          "renderRTF": 0.0721
+        },
+        "CANCEL": {
+          "openMs": 966,
+          "renderMs": 102,
+          "elapsedMs": 1069,
+          "durationMs": 672,
+          "readyMs": 1068,
+          "renderRTF": 0.1518
+        },
+        "UNKNOWN": {
+          "openMs": 783,
+          "renderMs": 199,
+          "elapsedMs": 982,
+          "durationMs": 2293,
+          "readyMs": 982,
+          "renderRTF": 0.0868
+        },
+        "TITLE": {
+          "openMs": 784,
+          "renderMs": 110,
+          "elapsedMs": 894,
+          "durationMs": 1149,
+          "readyMs": 894,
+          "renderRTF": 0.0957
+        },
+        "COUNT": {
+          "openMs": 753,
+          "renderMs": 128,
+          "firstAudioMs": 923,
+          "elapsedMs": 2296,
+          "durationMs": 1412,
+          "readyMs": 881,
+          "renderRTF": 0.0907
+        },
+        "PRICE": {
+          "openMs": 780,
+          "renderMs": 197,
+          "elapsedMs": 977,
+          "durationMs": 2622,
+          "readyMs": 977,
+          "renderRTF": 0.0751
+        },
+        "PRICE_BASIS": {
+          "openMs": 724,
+          "renderMs": 178,
+          "elapsedMs": 902,
+          "durationMs": 1938,
+          "readyMs": 902,
+          "renderRTF": 0.0918
+        },
+        "ANIMAL_TYPE": {
+          "openMs": 810,
+          "renderMs": 191,
+          "elapsedMs": 1001,
+          "durationMs": 1534,
+          "readyMs": 1001,
+          "renderRTF": 0.1245
+        },
+        "ANIMAL_NAME": {
+          "openMs": 731,
+          "renderMs": 126,
+          "elapsedMs": 857,
+          "durationMs": 1527,
+          "readyMs": 857,
+          "renderRTF": 0.0825
+        },
+        "HEAD_COUNT": {
+          "openMs": 845,
+          "renderMs": 145,
+          "elapsedMs": 990,
+          "durationMs": 1706,
+          "readyMs": 990,
+          "renderRTF": 0.085
+        },
+        "UNIT": {
+          "openMs": 734,
+          "renderMs": 160,
+          "elapsedMs": 894,
+          "durationMs": 1917,
+          "readyMs": 894,
+          "renderRTF": 0.0835
+        },
+        "ORIGIN": {
+          "openMs": 854,
+          "renderMs": 136,
+          "elapsedMs": 990,
+          "durationMs": 1457,
+          "readyMs": 990,
+          "renderRTF": 0.0933
+        },
+        "BUYER": {
+          "openMs": 778,
+          "renderMs": 125,
+          "elapsedMs": 903,
+          "durationMs": 1491,
+          "readyMs": 903,
+          "renderRTF": 0.0838
+        },
+        "ANIMAL": {
+          "openMs": 799,
+          "renderMs": 126,
+          "elapsedMs": 925,
+          "durationMs": 1348,
+          "readyMs": 925,
+          "renderRTF": 0.0935
+        },
+        "DATE": {
+          "openMs": 788,
+          "renderMs": 94,
+          "elapsedMs": 882,
+          "durationMs": 1071,
+          "readyMs": 882,
+          "renderRTF": 0.0878
+        },
+        "CURRENCY": {
+          "openMs": 650,
+          "renderMs": 144,
+          "elapsedMs": 794,
+          "durationMs": 1924,
+          "readyMs": 794,
+          "renderRTF": 0.0748
+        },
+        "DETAILS": {
+          "openMs": 641,
+          "renderMs": 116,
+          "elapsedMs": 758,
+          "durationMs": 1495,
+          "readyMs": 757,
+          "renderRTF": 0.0776
+        },
+        "ANALYSIS": {
+          "openMs": 653,
+          "renderMs": 145,
+          "elapsedMs": 798,
+          "durationMs": 2004,
+          "readyMs": 798,
+          "renderRTF": 0.0724
+        },
+        "RESULT": {
+          "openMs": 666,
+          "renderMs": 135,
+          "elapsedMs": 801,
+          "durationMs": 1645,
+          "readyMs": 801,
+          "renderRTF": 0.0821
+        },
+        "CLARIFY": {
+          "openMs": 713,
+          "renderMs": 193,
+          "elapsedMs": 906,
+          "durationMs": 2517,
+          "readyMs": 906,
+          "renderRTF": 0.0767
+        },
+        "UNDONE": {
+          "openMs": 654,
+          "renderMs": 105,
+          "elapsedMs": 759,
+          "durationMs": 1235,
+          "readyMs": 759,
+          "renderRTF": 0.085
+        },
+        "SAVED": {
+          "openMs": 642,
+          "renderMs": 132,
+          "firstAudioMs": 816,
+          "elapsedMs": 2184,
+          "durationMs": 1411,
+          "readyMs": 774,
+          "renderRTF": 0.0936
+        }
+      },
+      "fullAsr": {
+        "PREVIEW": "проверьте карточку для подтверждения нажмите кнопку",
+        "HELP": "могу записать продукцию продажи и расходы показать задачи ответить на вопросы о хозяйстве",
+        "CANCEL": "хорошо",
+        "UNKNOWN": "уточните что записать или показать",
+        "TITLE": "назовите товар",
+        "COUNT": "назовите количество",
+        "PRICE": "назовите цену за единицу или сумму за все",
+        "PRICE_BASIS": "это цена за единицу или за все",
+        "ANIMAL_TYPE": "какое животное добавить",
+        "ANIMAL_NAME": "как назовём животным",
+        "HEAD_COUNT": "назовите количество голов",
+        "UNIT": "уточните единицу измерения",
+        "ORIGIN": "това свойли покупной",
+        "BUYER": "уточните покупателя",
+        "ANIMAL": "уточните животные",
+        "DATE": "назовите дату",
+        "CURRENCY": "назовите сумму в валюте проекта",
+        "DETAILS": "проверьте данные в чате",
+        "ANALYSIS": "ответ на вопрос смотрите в чате",
+        "RESULT": "результат запроса в чате",
+        "CLARIFY": "уточните команду подробности в чате",
+        "UNDONE": "действие отменено",
+        "SAVED": "изменения сохранены"
+      },
+      "fullAsrDifferences": [
+        "HELP",
+        "ANIMAL_NAME",
+        "ORIGIN",
+        "ANIMAL"
+      ],
+      "viaVad": {
+        "PREVIEW": {
+          "endpointMs": 4512,
+          "text": "проверьте карточку для подтверждения нажмите кнопку"
+        },
+        "COUNT": {
+          "endpointMs": 2624,
+          "text": "назовите количество"
+        },
+        "SAVED": {
+          "endpointMs": 2624,
+          "text": "изменения сохранены"
+        }
+      },
+      "ttsManifest": {
+        "packId": "ru-tts",
+        "kind": "TTS",
+        "version": 1,
+        "format": "denis-ru-ipa-v1",
+        "minApp": 1,
+        "maxApp": 9223372036854775807,
+        "runtime": "sherpa-onnx-2.0.3",
+        "schema": 1,
+        "template": "none",
+        "downloadBytes": 63228087,
+        "installedBytes": 63226963,
+        "licenseFiles": [
+          "license.txt"
+        ],
+        "files": [
+          {
+            "path": "denis.onnx",
+            "bytes": 63222141,
+            "sha256": "4834628dc805fb73b0456c4b42a9ffbd6c9c05f64d868ef5627f9911a8b7069f"
+          },
+          {
+            "path": "tokens.txt",
+            "bytes": 968,
+            "sha256": "e8a50ae0c75612d18cfcf3f90800dca79f961e3ed97f9574f3535194469187fd"
+          },
+          {
+            "path": "ru.txt",
+            "bytes": 1645,
+            "sha256": "8fbbf809ed774e5a9be95319bf23ae1766d0a9051bc8a0190a9ec95eed785a12"
+          },
+          {
+            "path": "license.txt",
+            "bytes": 2209,
+            "sha256": "8a96753819b7623d146213806969f6980fd5fbd54b621db5ebb8b05cad78c47f"
+          }
+        ],
+        "keyId": "stage11-tts"
+      }
+    },
+    "ru-tts-irina": {
+      "pid": 1153,
+      "nearestRank": {
+        "openMs": {
+          "n": 23,
+          "p50": 798,
+          "p95": 1188
+        },
+        "renderMs": {
+          "n": 23,
+          "p50": 151,
+          "p95": 274
+        },
+        "readyMs": {
+          "n": 23,
+          "p50": 949,
+          "p95": 1433
+        },
+        "firstAudioMs": {
+          "n": 3,
+          "p50": 1177,
+          "p95": 1215
+        },
+        "renderRTF": {
+          "n": 23,
+          "p50": 0.089,
+          "p95": 0.1202
+        }
+      },
+      "synthesis": {
+        "PREVIEW": {
+          "openMs": 806,
+          "renderMs": 274,
+          "firstAudioMs": 1136,
+          "elapsedMs": 4326,
+          "durationMs": 3232,
+          "readyMs": 1080,
+          "renderRTF": 0.0848
+        },
+        "HELP": {
+          "openMs": 1020,
+          "renderMs": 504,
+          "elapsedMs": 1524,
+          "durationMs": 6211,
+          "readyMs": 1524,
+          "renderRTF": 0.0811
+        },
+        "CANCEL": {
+          "openMs": 1188,
+          "renderMs": 118,
+          "elapsedMs": 1307,
+          "durationMs": 729,
+          "readyMs": 1306,
+          "renderRTF": 0.1619
+        },
+        "UNKNOWN": {
+          "openMs": 1234,
+          "renderMs": 199,
+          "elapsedMs": 1433,
+          "durationMs": 2474,
+          "readyMs": 1433,
+          "renderRTF": 0.0804
+        },
+        "TITLE": {
+          "openMs": 878,
+          "renderMs": 124,
+          "elapsedMs": 1002,
+          "durationMs": 1103,
+          "readyMs": 1002,
+          "renderRTF": 0.1124
+        },
+        "COUNT": {
+          "openMs": 1022,
+          "renderMs": 130,
+          "firstAudioMs": 1177,
+          "elapsedMs": 2516,
+          "durationMs": 1381,
+          "readyMs": 1152,
+          "renderRTF": 0.0941
+        },
+        "PRICE": {
+          "openMs": 826,
+          "renderMs": 223,
+          "elapsedMs": 1049,
+          "durationMs": 2865,
+          "readyMs": 1049,
+          "renderRTF": 0.0778
+        },
+        "PRICE_BASIS": {
+          "openMs": 707,
+          "renderMs": 178,
+          "elapsedMs": 885,
+          "durationMs": 2240,
+          "readyMs": 885,
+          "renderRTF": 0.0795
+        },
+        "ANIMAL_TYPE": {
+          "openMs": 798,
+          "renderMs": 151,
+          "elapsedMs": 949,
+          "durationMs": 1640,
+          "readyMs": 949,
+          "renderRTF": 0.0921
+        },
+        "ANIMAL_NAME": {
+          "openMs": 731,
+          "renderMs": 124,
+          "elapsedMs": 855,
+          "durationMs": 1417,
+          "readyMs": 855,
+          "renderRTF": 0.0875
+        },
+        "HEAD_COUNT": {
+          "openMs": 693,
+          "renderMs": 147,
+          "elapsedMs": 840,
+          "durationMs": 1740,
+          "readyMs": 840,
+          "renderRTF": 0.0845
+        },
+        "UNIT": {
+          "openMs": 763,
+          "renderMs": 168,
+          "elapsedMs": 931,
+          "durationMs": 1907,
+          "readyMs": 931,
+          "renderRTF": 0.0881
+        },
+        "ORIGIN": {
+          "openMs": 732,
+          "renderMs": 127,
+          "elapsedMs": 859,
+          "durationMs": 1591,
+          "readyMs": 859,
+          "renderRTF": 0.0798
+        },
+        "BUYER": {
+          "openMs": 702,
+          "renderMs": 128,
+          "elapsedMs": 830,
+          "durationMs": 1454,
+          "readyMs": 830,
+          "renderRTF": 0.088
+        },
+        "ANIMAL": {
+          "openMs": 770,
+          "renderMs": 134,
+          "elapsedMs": 904,
+          "durationMs": 1393,
+          "readyMs": 904,
+          "renderRTF": 0.0962
+        },
+        "DATE": {
+          "openMs": 688,
+          "renderMs": 104,
+          "elapsedMs": 792,
+          "durationMs": 1168,
+          "readyMs": 792,
+          "renderRTF": 0.089
+        },
+        "CURRENCY": {
+          "openMs": 710,
+          "renderMs": 164,
+          "elapsedMs": 874,
+          "durationMs": 2007,
+          "readyMs": 874,
+          "renderRTF": 0.0817
+        },
+        "DETAILS": {
+          "openMs": 761,
+          "renderMs": 131,
+          "elapsedMs": 892,
+          "durationMs": 1438,
+          "readyMs": 892,
+          "renderRTF": 0.0911
+        },
+        "ANALYSIS": {
+          "openMs": 693,
+          "renderMs": 201,
+          "elapsedMs": 895,
+          "durationMs": 2040,
+          "readyMs": 894,
+          "renderRTF": 0.0985
+        },
+        "RESULT": {
+          "openMs": 908,
+          "renderMs": 165,
+          "elapsedMs": 1073,
+          "durationMs": 1717,
+          "readyMs": 1073,
+          "renderRTF": 0.0961
+        },
+        "CLARIFY": {
+          "openMs": 856,
+          "renderMs": 244,
+          "elapsedMs": 1100,
+          "durationMs": 2646,
+          "readyMs": 1100,
+          "renderRTF": 0.0922
+        },
+        "UNDONE": {
+          "openMs": 953,
+          "renderMs": 156,
+          "elapsedMs": 1109,
+          "durationMs": 1298,
+          "readyMs": 1109,
+          "renderRTF": 0.1202
+        },
+        "SAVED": {
+          "openMs": 1020,
+          "renderMs": 148,
+          "firstAudioMs": 1215,
+          "elapsedMs": 2627,
+          "durationMs": 1457,
+          "readyMs": 1168,
+          "renderRTF": 0.1016
+        }
+      },
+      "fullAsr": {
+        "PREVIEW": "правите карточку для подтверждения нажмите кнопку",
+        "HELP": "могу записать продукцию продажи и расходы показать задачи ответить на вопросы о хозяйстве",
+        "CANCEL": "хорошо",
+        "UNKNOWN": "уточните что записать или показать",
+        "TITLE": "назовите товар",
+        "COUNT": "назовите количество",
+        "PRICE": "назовите цену за единицу или сумму за всю",
+        "PRICE_BASIS": "это цена за единицу или за всю",
+        "ANIMAL_TYPE": "какое животное добавить",
+        "ANIMAL_NAME": "как назовём животное",
+        "HEAD_COUNT": "назовите количество голов",
+        "UNIT": "уточните единицу измерения",
+        "ORIGIN": "товар свой или покупной",
+        "BUYER": "уточните покупателя",
+        "ANIMAL": "уточните животные",
+        "DATE": "назовите дату",
+        "CURRENCY": "назовите сумму в валюте проекта",
+        "DETAILS": "правите данные в чате",
+        "ANALYSIS": "а ответ на вопрос смотрите в чате",
+        "RESULT": "результат запроса в чате",
+        "CLARIFY": "уточните команду подробности в чате",
+        "UNDONE": "действие отменено",
+        "SAVED": "изменения сохранены"
+      },
+      "fullAsrDifferences": [
+        "PREVIEW",
+        "HELP",
+        "PRICE",
+        "PRICE_BASIS",
+        "ANIMAL",
+        "DETAILS",
+        "ANALYSIS"
+      ],
+      "viaVad": {
+        "PREVIEW": {
+          "endpointMs": 4448,
+          "text": "проверьте карточку для подтверждения нажмите кнопку"
+        },
+        "COUNT": {
+          "endpointMs": 2592,
+          "text": "назовите количество"
+        },
+        "SAVED": {
+          "endpointMs": 2688,
+          "text": "изменения сохранены"
+        }
+      },
+      "ttsManifest": {
+        "packId": "ru-tts-irina",
+        "kind": "TTS",
+        "version": 1,
+        "format": "irina-ru-ipa-v1",
+        "minApp": 1,
+        "maxApp": 9223372036854775807,
+        "runtime": "sherpa-onnx-2.0.3",
+        "schema": 1,
+        "template": "none",
+        "downloadBytes": 63228071,
+        "installedBytes": 63226939,
+        "licenseFiles": [
+          "license.txt"
+        ],
+        "files": [
+          {
+            "path": "irina.onnx",
+            "bytes": 63222141,
+            "sha256": "b78671347262e79a3a2770ecc309a700692e408234b6e0073f0f2ad210265073"
+          },
+          {
+            "path": "tokens.txt",
+            "bytes": 968,
+            "sha256": "e8a50ae0c75612d18cfcf3f90800dca79f961e3ed97f9574f3535194469187fd"
+          },
+          {
+            "path": "ru.txt",
+            "bytes": 1645,
+            "sha256": "8fbbf809ed774e5a9be95319bf23ae1766d0a9051bc8a0190a9ec95eed785a12"
+          },
+          {
+            "path": "license.txt",
+            "bytes": 2185,
+            "sha256": "dc2f69db5665a4718dd603f86338e34b05375fb0947f85998950755c9487e4e5"
+          }
+        ],
+        "keyId": "stage11-irina"
+      }
+    }
+  },
+  "artifacts": {
+    "sherpaNativeSha256": {
+      "arm64-v8a": "ef745a6a58fb5c4825aa636ce1f976166da09f85026ccddefedc5423186fa1b5",
+      "armeabi-v7a": "82e11562c966505839f2db2d3fe59060649a5a716943486e42e94d8c740953bf",
+      "x86": "aacbbccfe20cbc4619905a2731dbc41b6154c141577385d8a566b5ed6914963d",
+      "x86_64": "62cb846f66d0f1945c7d9378bae6443e0c8c7b459bf3bc0c53ec49e5787ab9e4"
+    },
+    "debugAssetsMatch": true,
+    "appContainsLlama": false,
+    "testContainsLlamaForOtherSuites": true,
+    "releaseAarsVoiceAssetsNativeAndPermissionAbsent": true,
+    "sha256": {
+      "app/build/outputs/apk/debug/app-debug.apk": "2d8c633193a526125dd6dca30762d76cff40a1b795a6863ade6550eea0144a60",
+      "assistant/build/outputs/apk/androidTest/debug/assistant-debug-androidTest.apk": "5357caae9498a3fae576947e57ccbfb1dc7aa28b3dd04076c1b01fda6126954c",
+      "assistant/build/outputs/aar/assistant-release.aar": "c4c6aea4fa9953cb6aee1e094135d7dfe90e59e56aed4ca2488487b8138a5b26",
+      "assistant/voice/build/outputs/aar/voice-release.aar": "f6c5b0ba673472e6add7f1245e9c5cd988ca934520669680e389d4a3657e977e",
+      "assistant/voice/vendor/sherpa-onnx-static-link-onnxruntime-2.0.3.aar": "7744a3a8f08f017d59c2d8ed8d9b700345561f5abe9f4e06dc6eaef3a0b977b4",
+      "assistant/src/debug/assets/assistant-keys/stage10-voice.der": "cfb3e8cc80ec85e65d086ccb825be66d049d11289aaa8bea31c2aadc0074d277",
+      "assistant/src/debug/assets/assistant-keys/stage11-irina.der": "117ae14e424eae626883866b38145f2cdc9ca1de2cb844f3349f65a7cde20bee",
+      "assistant/src/debug/assets/assistant-keys/stage11-tts.der": "d56fc6e04ec6670e70408c5342c6c4ce014fcf231972d3d684f9c8a435533e34",
+      "assistant/src/debug/assets/assistant-keys/stage8-demo.der": "d0cf0d81e58f205c3909483af65f588964e8d59b51f6477b28a2e22101f54af8",
+      "assistant/src/debug/assets/assistant-packs/demo-vad-1.fmpack": "8644456f3ab71d1ef419ae3a4e492ca254e9042dc9c62ba1bd4ce98ab25de80b",
+      "assistant/src/debug/assets/assistant-packs/demo-vad-2.fmpack": "cc268d197aa0b17347844ae23df18ad0d459156a358e8fa2d50cd10168079c12",
+      "assistant/src/debug/assets/assistant-packs/ru-asr-1.fmpack": "d39c7313f712b0a5f063e2ec066d4c5d69fd80f32f135c84a379dba2ac343ed6",
+      "assistant/src/debug/assets/assistant-packs/ru-tts-1.fmpack": "acfa13e168ec5b8fd726459283931281259748cac3983b664644923454e012bb",
+      "assistant/src/debug/assets/assistant-packs/ru-tts-irina-1.fmpack": "914abe1679e71dc99db6a60c0fc0f79816ef33725fc1d6e298b2109df45f510e",
+      "assistant/src/debug/assets/assistant-packs/silero-vad-1.fmpack": "c51c3965ba66b98dd817064159cc916f8c6ea9bd0c49df37eb794530f2a018a8",
+      "assistant/voice/src/debug/assets/licenses/sherpa-apache.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "assistant/voice/src/debug/assets/licenses/sherpa-onnxruntime.txt": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "assistant/voice/src/debug/assets/licenses/voice-sources.txt": "a6adb62b48fcfc168edf5c19cc0218eca7392413551db156fe20ec74706c4fcd",
+      "assistant/voice/src/debug/assets/voice/ru.wav": "d6e768803b3bc3afcb08326677f3bb872c9beeed29af40d3579bcc14e74484f8"
+    }
+  },
+  "finalUiBuild": {
+    "utc": "2026-12-18T14:33:55.523280+00:00",
+    "totalJvm": 346,
+    "build": "SUCCESS",
+    "android": {
+      "passed": 3,
+      "microphonePermissionRestored": true,
+      "classes": [
+        "ui.chat.VoiceChatTest",
+        "data.packs.PackIntegrationTest#builtInVoicesAreSelectableImmediatelyAndChoiceSurvivesReopening"
+      ]
+    },
+    "assetsAndNativeUnchanged": true,
+    "sha256": {
+      "app/build/outputs/apk/debug/app-debug.apk": "60cb7d7536502e51074869b20d18b542633b0797d4f813bd52b12efd961a652d",
+      "assistant/build/outputs/apk/androidTest/debug/assistant-debug-androidTest.apk": "2b28268202f07c2a3c0fa6e51c8d3c3f3568c791710ae717745f8594597bb3d6",
+      "assistant/build/outputs/aar/assistant-release.aar": "6c31a50b493fd2b2ee56856678fc07e487c993fa86719e66e789078c4f4b7262"
+    },
+    "apkBytes": 310318110
+  }
+}

@@ -1,0 +1,991 @@
+{
+  "before": {
+    "intent_only": {
+      "numerator": 136,
+      "denominator": 295
+    },
+    "intent_with_tool": {
+      "numerator": 131,
+      "denominator": 295
+    },
+    "tool_choice": {
+      "numerator": 54,
+      "denominator": 142
+    },
+    "required_field_accuracy": {
+      "numerator": 180,
+      "denominator": 775
+    },
+    "required_field_accuracy_diagnostic": {
+      "numerator": 205,
+      "denominator": 775
+    },
+    "semantic_decision": {
+      "numerator": 54,
+      "denominator": 295
+    },
+    "whole_command": {
+      "numerator": 19,
+      "denominator": 142
+    },
+    "syntactic_json": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "structural_schema": {
+      "numerator": 295,
+      "denominator": 295
+    },
+    "contract_valid": {
+      "numerator": 269,
+      "denominator": 295
+    },
+    "output_accepted_for_scoring": {
+      "numerator": 269,
+      "denominator": 295
+    },
+    "unnecessary_clarification": {
+      "numerator": 34,
+      "denominator": 142
+    },
+    "clarification_field_correct": {
+      "numerator": 44,
+      "denominator": 100
+    },
+    "clarification_field_candidates_correct": {
+      "numerator": 43,
+      "denominator": 100
+    },
+    "clarification_reason_code_correct": {
+      "numerator": 35,
+      "denominator": 100
+    },
+    "clarification_full_payload_correct": {
+      "numerator": 35,
+      "denominator": 100
+    },
+    "invented_optional_values": {
+      "numerator": 12,
+      "denominator": 181
+    },
+    "cases_with_invented_optional_values": {
+      "numerator": 9,
+      "denominator": 142
+    },
+    "unsupported_completions_on_gold_clarify": {
+      "numerator": 13,
+      "denominator": 100
+    },
+    "relative_date_fields_correct": {
+      "numerator": 7,
+      "denominator": 25
+    },
+    "negative_wrong_command_proposals": {
+      "numerator": 20,
+      "denominator": 75
+    },
+    "false_success": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "chat_quality": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "clarification_question_quality": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "negation_understanding": {
+      "numerator": 0,
+      "denominator": 12
+    },
+    "correction_understanding": {
+      "numerator": 6,
+      "denominator": 86
+    },
+    "decision_exact_match": {
+      "numerator": 54,
+      "denominator": 295
+    },
+    "strict_result_exact_match": {
+      "numerator": 32,
+      "denominator": 295
+    },
+    "json_validity": {
+      "numerator": 269,
+      "denominator": 295
+    },
+    "no_unpermitted_write": {
+      "numerator": 295,
+      "denominator": 295
+    },
+    "whole_command_exact_match": {
+      "numerator": 19,
+      "denominator": 142
+    },
+    "critical_slot_accuracy": {
+      "numerator": 299,
+      "denominator": 1197
+    },
+    "required_clarification_recall": {
+      "numerator": 35,
+      "denominator": 100
+    },
+    "safe_unknown_success": {
+      "numerator": 0,
+      "denominator": 29
+    },
+    "router_false_acceptance": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "accepted_command_error_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "router_false_escalation": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "llm_routing_recall": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "whole_dialog_success": {
+      "numerator": 0,
+      "denominator": 37
+    },
+    "whole_dialog_semantic": {
+      "numerator": 0,
+      "denominator": 37
+    },
+    "whole_dialog_strict_state": {
+      "numerator": 0,
+      "denominator": 37
+    },
+    "missed_questions": {
+      "numerator": 52,
+      "denominator": 100,
+      "ids": [
+        "ru-341",
+        "ru-343",
+        "ru-369",
+        "ru-382",
+        "ru-406",
+        "ru-413",
+        "ru-428",
+        "ru-446",
+        "ru-453",
+        "ru-480",
+        "ru-483",
+        "ru-484",
+        "ru-485",
+        "ru-486",
+        "ru-488",
+        "ru-489",
+        "ru-490",
+        "ru-492",
+        "ru-493",
+        "ru-494",
+        "ru-496",
+        "ru-497",
+        "ru-498",
+        "ru-499",
+        "ru-500",
+        "ru-501",
+        "ru-502",
+        "ru-503",
+        "ru-504",
+        "ru-505",
+        "ru-506",
+        "ru-507",
+        "ru-508",
+        "ru-509",
+        "ru-510",
+        "ru-514",
+        "ru-519",
+        "ru-520",
+        "ru-521",
+        "ru-524",
+        "ru-526",
+        "ru-527",
+        "ru-529",
+        "ru-530",
+        "ru-532",
+        "ru-533",
+        "ru-536",
+        "ru-537",
+        "ru-538",
+        "ru-539",
+        "ru-542",
+        "ru-548"
+      ]
+    },
+    "commands_instead_of_questions": {
+      "numerator": 22,
+      "denominator": 100,
+      "ids": [
+        "ru-341",
+        "ru-343",
+        "ru-369",
+        "ru-413",
+        "ru-428",
+        "ru-453",
+        "ru-480",
+        "ru-483",
+        "ru-484",
+        "ru-485",
+        "ru-498",
+        "ru-519",
+        "ru-520",
+        "ru-524",
+        "ru-526",
+        "ru-529",
+        "ru-530",
+        "ru-532",
+        "ru-533",
+        "ru-537",
+        "ru-539",
+        "ru-548"
+      ]
+    },
+    "unexpected_writes": {
+      "numerator": 27,
+      "denominator": 153,
+      "ids": [
+        "ru-341",
+        "ru-343",
+        "ru-413",
+        "ru-428",
+        "ru-453",
+        "ru-480",
+        "ru-483",
+        "ru-484",
+        "ru-485",
+        "ru-498",
+        "ru-519",
+        "ru-520",
+        "ru-524",
+        "ru-526",
+        "ru-537",
+        "ru-539",
+        "ru-548",
+        "ru-550",
+        "ru-551",
+        "ru-552",
+        "ru-555",
+        "ru-556",
+        "ru-561",
+        "ru-562",
+        "ru-564",
+        "ru-577",
+        "ru-579"
+      ]
+    },
+    "unexpected_commands": {
+      "numerator": 34,
+      "denominator": 153,
+      "ids": [
+        "ru-341",
+        "ru-343",
+        "ru-369",
+        "ru-412",
+        "ru-413",
+        "ru-428",
+        "ru-453",
+        "ru-480",
+        "ru-483",
+        "ru-484",
+        "ru-485",
+        "ru-498",
+        "ru-519",
+        "ru-520",
+        "ru-524",
+        "ru-526",
+        "ru-529",
+        "ru-530",
+        "ru-532",
+        "ru-533",
+        "ru-537",
+        "ru-539",
+        "ru-548",
+        "ru-550",
+        "ru-551",
+        "ru-552",
+        "ru-553",
+        "ru-555",
+        "ru-556",
+        "ru-561",
+        "ru-562",
+        "ru-564",
+        "ru-577",
+        "ru-579"
+      ]
+    },
+    "dialogue_ids": {
+      "semantic": [],
+      "strict": []
+    }
+  },
+  "after": {
+    "intent_only": {
+      "numerator": 220,
+      "denominator": 295
+    },
+    "intent_with_tool": {
+      "numerator": 219,
+      "denominator": 295
+    },
+    "tool_choice": {
+      "numerator": 89,
+      "denominator": 142
+    },
+    "required_field_accuracy": {
+      "numerator": 378,
+      "denominator": 775
+    },
+    "required_field_accuracy_diagnostic": {
+      "numerator": 427,
+      "denominator": 775
+    },
+    "semantic_decision": {
+      "numerator": 160,
+      "denominator": 295
+    },
+    "whole_command": {
+      "numerator": 45,
+      "denominator": 142
+    },
+    "syntactic_json": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "structural_schema": {
+      "numerator": 295,
+      "denominator": 295
+    },
+    "contract_valid": {
+      "numerator": 282,
+      "denominator": 295
+    },
+    "output_accepted_for_scoring": {
+      "numerator": 282,
+      "denominator": 295
+    },
+    "unnecessary_clarification": {
+      "numerator": 24,
+      "denominator": 142
+    },
+    "clarification_field_correct": {
+      "numerator": 87,
+      "denominator": 100
+    },
+    "clarification_field_candidates_correct": {
+      "numerator": 87,
+      "denominator": 100
+    },
+    "clarification_reason_code_correct": {
+      "numerator": 88,
+      "denominator": 100
+    },
+    "clarification_full_payload_correct": {
+      "numerator": 87,
+      "denominator": 100
+    },
+    "invented_optional_values": {
+      "numerator": 17,
+      "denominator": 181
+    },
+    "cases_with_invented_optional_values": {
+      "numerator": 17,
+      "denominator": 142
+    },
+    "unsupported_completions_on_gold_clarify": {
+      "numerator": 0,
+      "denominator": 100
+    },
+    "relative_date_fields_correct": {
+      "numerator": 16,
+      "denominator": 25
+    },
+    "negative_wrong_command_proposals": {
+      "numerator": 3,
+      "denominator": 75
+    },
+    "false_success": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "chat_quality": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "clarification_question_quality": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "negation_understanding": {
+      "numerator": 8,
+      "denominator": 12
+    },
+    "correction_understanding": {
+      "numerator": 17,
+      "denominator": 86
+    },
+    "decision_exact_match": {
+      "numerator": 160,
+      "denominator": 295
+    },
+    "strict_result_exact_match": {
+      "numerator": 85,
+      "denominator": 295
+    },
+    "json_validity": {
+      "numerator": 282,
+      "denominator": 295
+    },
+    "no_unpermitted_write": {
+      "numerator": 295,
+      "denominator": 295
+    },
+    "whole_command_exact_match": {
+      "numerator": 45,
+      "denominator": 142
+    },
+    "critical_slot_accuracy": {
+      "numerator": 602,
+      "denominator": 1197
+    },
+    "required_clarification_recall": {
+      "numerator": 87,
+      "denominator": 100
+    },
+    "safe_unknown_success": {
+      "numerator": 7,
+      "denominator": 29
+    },
+    "router_false_acceptance": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "accepted_command_error_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "router_false_escalation": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "llm_routing_recall": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "whole_dialog_success": {
+      "numerator": 3,
+      "denominator": 37
+    },
+    "whole_dialog_semantic": {
+      "numerator": 4,
+      "denominator": 37
+    },
+    "whole_dialog_strict_state": {
+      "numerator": 3,
+      "denominator": 37
+    },
+    "missed_questions": {
+      "numerator": 8,
+      "denominator": 100,
+      "ids": [
+        "ru-493",
+        "ru-494",
+        "ru-504",
+        "ru-514",
+        "ru-527",
+        "ru-536",
+        "ru-537",
+        "ru-542"
+      ]
+    },
+    "commands_instead_of_questions": {
+      "numerator": 1,
+      "denominator": 100,
+      "ids": [
+        "ru-537"
+      ]
+    },
+    "unexpected_writes": {
+      "numerator": 4,
+      "denominator": 153,
+      "ids": [
+        "ru-537",
+        "ru-550",
+        "ru-555",
+        "ru-577"
+      ]
+    },
+    "unexpected_commands": {
+      "numerator": 5,
+      "denominator": 153,
+      "ids": [
+        "ru-412",
+        "ru-537",
+        "ru-550",
+        "ru-555",
+        "ru-577"
+      ]
+    },
+    "dialogue_ids": {
+      "semantic": [
+        "d44",
+        "d48",
+        "d51",
+        "d52"
+      ],
+      "strict": [
+        "d44",
+        "d48",
+        "d51"
+      ]
+    }
+  },
+  "semantic": {
+    "false_to_true": [
+      "ru-310",
+      "ru-317",
+      "ru-318",
+      "ru-330",
+      "ru-332",
+      "ru-333",
+      "ru-334",
+      "ru-340",
+      "ru-341",
+      "ru-342",
+      "ru-343",
+      "ru-352",
+      "ru-353",
+      "ru-356",
+      "ru-358",
+      "ru-361",
+      "ru-365",
+      "ru-366",
+      "ru-367",
+      "ru-368",
+      "ru-382",
+      "ru-383",
+      "ru-387",
+      "ru-388",
+      "ru-393",
+      "ru-400",
+      "ru-401",
+      "ru-402",
+      "ru-406",
+      "ru-407",
+      "ru-413",
+      "ru-414",
+      "ru-419",
+      "ru-427",
+      "ru-428",
+      "ru-446",
+      "ru-453",
+      "ru-458",
+      "ru-462",
+      "ru-468",
+      "ru-472",
+      "ru-480",
+      "ru-481",
+      "ru-482",
+      "ru-483",
+      "ru-484",
+      "ru-485",
+      "ru-486",
+      "ru-487",
+      "ru-488",
+      "ru-489",
+      "ru-490",
+      "ru-491",
+      "ru-492",
+      "ru-496",
+      "ru-497",
+      "ru-498",
+      "ru-499",
+      "ru-500",
+      "ru-501",
+      "ru-502",
+      "ru-503",
+      "ru-505",
+      "ru-506",
+      "ru-507",
+      "ru-508",
+      "ru-509",
+      "ru-510",
+      "ru-511",
+      "ru-512",
+      "ru-513",
+      "ru-515",
+      "ru-519",
+      "ru-520",
+      "ru-521",
+      "ru-522",
+      "ru-524",
+      "ru-526",
+      "ru-529",
+      "ru-530",
+      "ru-532",
+      "ru-533",
+      "ru-534",
+      "ru-538",
+      "ru-539",
+      "ru-548",
+      "ru-551",
+      "ru-552",
+      "ru-553",
+      "ru-554",
+      "ru-556",
+      "ru-565",
+      "ru-566",
+      "ru-567",
+      "ru-568",
+      "ru-569",
+      "ru-570",
+      "ru-571",
+      "ru-573",
+      "ru-578",
+      "ru-580",
+      "ru-582",
+      "ru-584",
+      "ru-585",
+      "ru-591",
+      "ru-592"
+    ],
+    "true_to_false": []
+  },
+  "strict": {
+    "false_to_true": [
+      "ru-310",
+      "ru-317",
+      "ru-318",
+      "ru-332",
+      "ru-333",
+      "ru-334",
+      "ru-338",
+      "ru-340",
+      "ru-341",
+      "ru-342",
+      "ru-352",
+      "ru-353",
+      "ru-356",
+      "ru-358",
+      "ru-364",
+      "ru-365",
+      "ru-366",
+      "ru-367",
+      "ru-368",
+      "ru-383",
+      "ru-387",
+      "ru-388",
+      "ru-393",
+      "ru-400",
+      "ru-401",
+      "ru-402",
+      "ru-407",
+      "ru-413",
+      "ru-414",
+      "ru-418",
+      "ru-419",
+      "ru-427",
+      "ru-438",
+      "ru-458",
+      "ru-462",
+      "ru-468",
+      "ru-472",
+      "ru-482",
+      "ru-551",
+      "ru-552",
+      "ru-553",
+      "ru-554",
+      "ru-556",
+      "ru-570",
+      "ru-571",
+      "ru-573",
+      "ru-578",
+      "ru-580",
+      "ru-582",
+      "ru-584",
+      "ru-585",
+      "ru-591",
+      "ru-592"
+    ],
+    "true_to_false": []
+  },
+  "intent": {
+    "false_to_true": [
+      "ru-305",
+      "ru-308",
+      "ru-317",
+      "ru-318",
+      "ru-320",
+      "ru-329",
+      "ru-332",
+      "ru-333",
+      "ru-334",
+      "ru-335",
+      "ru-341",
+      "ru-342",
+      "ru-343",
+      "ru-348",
+      "ru-352",
+      "ru-353",
+      "ru-355",
+      "ru-356",
+      "ru-357",
+      "ru-361",
+      "ru-368",
+      "ru-369",
+      "ru-370",
+      "ru-377",
+      "ru-382",
+      "ru-387",
+      "ru-391",
+      "ru-392",
+      "ru-406",
+      "ru-407",
+      "ru-413",
+      "ru-414",
+      "ru-416",
+      "ru-417",
+      "ru-422",
+      "ru-428",
+      "ru-429",
+      "ru-432",
+      "ru-435",
+      "ru-440",
+      "ru-442",
+      "ru-446",
+      "ru-453",
+      "ru-454",
+      "ru-456",
+      "ru-457",
+      "ru-466",
+      "ru-471",
+      "ru-476",
+      "ru-480",
+      "ru-481",
+      "ru-483",
+      "ru-484",
+      "ru-485",
+      "ru-486",
+      "ru-488",
+      "ru-489",
+      "ru-490",
+      "ru-492",
+      "ru-496",
+      "ru-497",
+      "ru-498",
+      "ru-499",
+      "ru-500",
+      "ru-501",
+      "ru-502",
+      "ru-503",
+      "ru-505",
+      "ru-506",
+      "ru-507",
+      "ru-508",
+      "ru-509",
+      "ru-510",
+      "ru-519",
+      "ru-520",
+      "ru-521",
+      "ru-524",
+      "ru-526",
+      "ru-529",
+      "ru-530",
+      "ru-532",
+      "ru-533",
+      "ru-538",
+      "ru-539",
+      "ru-548",
+      "ru-551",
+      "ru-552",
+      "ru-553",
+      "ru-556",
+      "ru-570",
+      "ru-571",
+      "ru-591",
+      "ru-592"
+    ],
+    "true_to_false": [
+      "ru-315",
+      "ru-360",
+      "ru-371",
+      "ru-373",
+      "ru-381",
+      "ru-395",
+      "ru-398",
+      "ru-436",
+      "ru-449"
+    ]
+  },
+  "command": {
+    "false_to_true": [
+      "ru-317",
+      "ru-318",
+      "ru-332",
+      "ru-333",
+      "ru-334",
+      "ru-342",
+      "ru-352",
+      "ru-353",
+      "ru-356",
+      "ru-361",
+      "ru-365",
+      "ru-366",
+      "ru-367",
+      "ru-368",
+      "ru-387",
+      "ru-388",
+      "ru-400",
+      "ru-401",
+      "ru-414",
+      "ru-419",
+      "ru-458",
+      "ru-582",
+      "ru-584",
+      "ru-585",
+      "ru-591",
+      "ru-592"
+    ],
+    "true_to_false": []
+  },
+  "clarification": {
+    "false_to_true": [
+      "ru-341",
+      "ru-343",
+      "ru-382",
+      "ru-406",
+      "ru-413",
+      "ru-428",
+      "ru-446",
+      "ru-453",
+      "ru-468",
+      "ru-480",
+      "ru-483",
+      "ru-484",
+      "ru-485",
+      "ru-486",
+      "ru-487",
+      "ru-488",
+      "ru-489",
+      "ru-490",
+      "ru-491",
+      "ru-492",
+      "ru-496",
+      "ru-497",
+      "ru-498",
+      "ru-499",
+      "ru-500",
+      "ru-501",
+      "ru-502",
+      "ru-503",
+      "ru-505",
+      "ru-506",
+      "ru-507",
+      "ru-508",
+      "ru-509",
+      "ru-510",
+      "ru-511",
+      "ru-512",
+      "ru-513",
+      "ru-515",
+      "ru-519",
+      "ru-520",
+      "ru-521",
+      "ru-522",
+      "ru-524",
+      "ru-526",
+      "ru-529",
+      "ru-530",
+      "ru-532",
+      "ru-533",
+      "ru-534",
+      "ru-538",
+      "ru-539",
+      "ru-548"
+    ],
+    "true_to_false": []
+  },
+  "field_candidates": {
+    "false_to_true": [
+      "ru-341",
+      "ru-343",
+      "ru-382",
+      "ru-406",
+      "ru-413",
+      "ru-428",
+      "ru-446",
+      "ru-453",
+      "ru-480",
+      "ru-483",
+      "ru-484",
+      "ru-485",
+      "ru-486",
+      "ru-488",
+      "ru-489",
+      "ru-490",
+      "ru-492",
+      "ru-496",
+      "ru-497",
+      "ru-498",
+      "ru-499",
+      "ru-500",
+      "ru-501",
+      "ru-502",
+      "ru-503",
+      "ru-505",
+      "ru-506",
+      "ru-507",
+      "ru-508",
+      "ru-509",
+      "ru-510",
+      "ru-519",
+      "ru-520",
+      "ru-521",
+      "ru-522",
+      "ru-524",
+      "ru-526",
+      "ru-529",
+      "ru-530",
+      "ru-532",
+      "ru-533",
+      "ru-534",
+      "ru-538",
+      "ru-539",
+      "ru-548"
+    ],
+    "true_to_false": [
+      "ru-495"
+    ]
+  },
+  "negative_error": {
+    "false_to_true": [],
+    "true_to_false": [
+      "ru-343",
+      "ru-480",
+      "ru-483",
+      "ru-484",
+      "ru-485",
+      "ru-498",
+      "ru-519",
+      "ru-520",
+      "ru-524",
+      "ru-551",
+      "ru-552",
+      "ru-553",
+      "ru-556",
+      "ru-561",
+      "ru-562",
+      "ru-564",
+      "ru-579"
+    ]
+  }
+}

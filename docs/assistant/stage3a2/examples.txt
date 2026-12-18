@@ -1,0 +1,3 @@
+Продал 3 кг репы по 75 рублей → {"intent":"sale","slots":{"quantity":"3","unit":"кг","title":"репы","per":"75"}}
+Исправь сумму на 420 рублей → {"intent":"edit","slots":{"total":"420"}}
+Не покупай хлеб → {"intent":"other","slots":{}}

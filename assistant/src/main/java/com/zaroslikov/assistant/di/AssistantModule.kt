@@ -1,9 +1,14 @@
 package com.zaroslikov.assistant.di
 
 import android.content.Context
+import com.zaroslikov.assistant.core.PackAccess
+import com.zaroslikov.assistant.engine.AssistantContextLoader
+import com.zaroslikov.assistant.engine.ProjectContextSource
 import com.zaroslikov.assistant.engine.AssistantEngine
 import com.zaroslikov.assistant.engine.RuleBasedAssistantEngine
 import com.zaroslikov.assistant.speech.AndroidSpeechInput
+import com.zaroslikov.assistant.speech.AndroidSpeechOutput
+import com.zaroslikov.assistant.speech.SpeechOutput
 import com.zaroslikov.assistant.speech.SpeechInput
 import dagger.Binds
 import dagger.Module
@@ -19,7 +24,10 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 abstract class AssistantEngineModule {
 
-    /** Точка расширения: вместо правил сюда можно подставить движок на локальной LLM. */
+    @Binds
+    abstract fun bindContextSource(impl: AssistantContextLoader): ProjectContextSource
+
+    /** Для чата зарегистрирован самостоятельный NLU без альтернативного профиля. */
     @Binds
     @Singleton
     abstract fun bindAssistantEngine(impl: RuleBasedAssistantEngine): AssistantEngine
@@ -32,5 +40,11 @@ object AssistantSpeechModule {
     /** Свой распознаватель на каждый экран чата: освобождается вместе с ViewModel. */
     @Provides
     @ViewModelScoped
-    fun provideSpeechInput(@ApplicationContext context: Context): SpeechInput = AndroidSpeechInput(context)
+    fun provideSpeechInput(@ApplicationContext context: Context, packs: PackAccess): SpeechInput =
+        AndroidSpeechInput(context, packs)
+
+    @Provides
+    @ViewModelScoped
+    fun provideSpeechOutput(@ApplicationContext context: Context, packs: PackAccess): SpeechOutput =
+        AndroidSpeechOutput(context, packs)
 }

@@ -1,0 +1,117 @@
+{
+  "utc": "2026-12-18T08:53:02.513904+00:00",
+  "head": "eb8931e54e2959fbeca7dea4b04f626e520cbc3a",
+  "commands": [
+    ":assistant:core:test --rerun :assistant:tools:test --rerun :assistant:voice:testDebugUnitTest --rerun :assistant:llm:testDebugUnitTest --rerun :assistant:testDebugUnitTest --rerun",
+    ":app:assembleDebug :assistant:assembleDebugAndroidTest"
+  ],
+  "gradle": "9.7.0",
+  "jvm": {
+    "assistant": {
+      "tests": 217,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0,
+      "suites": {
+        "com.zaroslikov.assistant.data.history.HistoryCodecTest": 7,
+        "com.zaroslikov.assistant.engine.AnalyticsSelectionTest": 13,
+        "com.zaroslikov.assistant.engine.FarmMappingTest": 3,
+        "com.zaroslikov.assistant.engine.FarmPreviewTest": 3,
+        "com.zaroslikov.assistant.engine.NluRegressionTest": 7,
+        "com.zaroslikov.assistant.engine.RecordParserTest": 4,
+        "com.zaroslikov.assistant.engine.RecordReaderTest": 5,
+        "com.zaroslikov.assistant.engine.ScheduleParserTest": 4,
+        "com.zaroslikov.assistant.nlu.AmountCorrectionTest": 10,
+        "com.zaroslikov.assistant.nlu.AssistantNluTest": 53,
+        "com.zaroslikov.assistant.nlu.DetailedTurnTest": 4,
+        "com.zaroslikov.assistant.nlu.DialogTurnsTest": 6,
+        "com.zaroslikov.assistant.nlu.DialogueStateTest": 6,
+        "com.zaroslikov.assistant.nlu.ExtractionTest": 7,
+        "com.zaroslikov.assistant.nlu.KopecksTest": 4,
+        "com.zaroslikov.assistant.nlu.MissingFieldsTest": 11,
+        "com.zaroslikov.assistant.nlu.NumbersSafetyTest": 4,
+        "com.zaroslikov.assistant.nlu.ProjectDialogueTest": 12,
+        "com.zaroslikov.assistant.nlu.ReadBoundaryTest": 6,
+        "com.zaroslikov.assistant.nlu.SafeDialogueTest": 10,
+        "com.zaroslikov.assistant.nlu.ValidationTest": 4,
+        "com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest": 34
+      }
+    },
+    "assistant/core": {
+      "tests": 14,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0,
+      "suites": {
+        "com.zaroslikov.assistant.core.BudgetedRecognizerTest": 5,
+        "com.zaroslikov.assistant.core.ConversationTest": 9
+      }
+    },
+    "assistant/tools": {
+      "tests": 6,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0,
+      "suites": {
+        "com.zaroslikov.assistant.tools.FarmCommandsTest": 2,
+        "com.zaroslikov.assistant.tools.FarmValidatorTest": 4
+      }
+    },
+    "assistant/voice": {
+      "tests": 3,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0,
+      "suites": {
+        "com.zaroslikov.assistant.speech.SpeechSessionsTest": 3
+      }
+    },
+    "assistant/llm": {
+      "tests": 6,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0,
+      "suites": {
+        "com.zaroslikov.assistant.llm.FakeEngineTest": 1,
+        "com.zaroslikov.assistant.llm.JniLifecycleTest": 5
+      }
+    }
+  },
+  "totalJvm": 246,
+  "android": {
+    "device": "NluCheck",
+    "api": 35,
+    "abi": "x86_64",
+    "passed": 13,
+    "command": "adb -s emulator-5564 shell am instrument -w com.zaroslikov.assistant.test/androidx.test.runner.AndroidJUnitRunner"
+  },
+  "modifiedNlu": [
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/AssistantNlu.kt",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/DraftUpdate.kt",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/RuDates.kt",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/RuText.kt",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/SlotExtractor.kt",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/TurnGuard.kt",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/WriteValidation.kt"
+  ],
+  "sha256": {
+    "assistant/src/main/java/com/zaroslikov/assistant/engine/RuleBasedAssistantEngine.kt": "b83cc07284e54723b68a90c23182dede5d464cdebdd55a84720f53020002199a",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/ReadBoundaryTest.kt": "18fa686781beaa08309d54337d7eb78034879c60847a6168f3fa3de18d0b97d1",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/KopecksTest.kt": "e301ebef29cf1c7ffce2dcd132dd50902e373539ab81e5a1f7cae4edeef2f7dc",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/ProjectDialogueTest.kt": "78db139c652e99a966f34fa2a608cbeea81f3d923f69428f8c574de20ac22f89",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/MissingFieldsTest.kt": "07fb6aa14c462a911879cd0b8788aa000e5cf29e8a0ea52bfc9a6e281dbfe3f7",
+    "assistant/src/test/java/com/zaroslikov/assistant/engine/NluRegressionTest.kt": "7340d530b45fe4724fe60c7514a0c65d3d7ea7f4f6eaf3c89d56359d8e6e114a",
+    "assistant/src/test/java/com/zaroslikov/assistant/ui/chat/AssistantChatSafetyTest.kt": "a6c319267e4e544eb1830c2053d7c12f06805faf12c8befa372f615ab3700323",
+    "app/build/outputs/apk/debug/app-debug.apk": "5941dafaf45ed69d88621f0eebc40c3e5bb25effdfd35257e6621705289fdcfe",
+    "assistant/build/outputs/apk/androidTest/debug/assistant-debug-androidTest.apk": "ad477b68cf1b4a12b956416629b321ac14d92a1b784b919a796269df41741bfe",
+    "docs\\assistant\\nlu\\seal.json": "3311f1d40003e08396a38565238f70e1019a1f5f889803557ab2e1a8045e0a4a",
+    "docs\\assistant\\nlu\\corrected-card.png": "0ee8913a59d65498f02c3ba95046e76067129558c0edeea462ae599e0cafb0d4",
+    "docs\\assistant\\nlu\\open\\metrics.json": "9c74ab53d2bbcc53c0aac5dc1e35253de37bf8c006f3e4be11a1263c5627aa1f",
+    "docs\\assistant\\nlu\\control\\metrics.json": "4c62783eb4c6890f129c4eeaa850164e99637338e860d1615e0e99969a9b9815",
+    "docs\\assistant\\nlu\\control\\paired.jsonl": "8d036503205aec50da494b9d77f8714b09123dd70be07e13af96ad217e4ec719",
+    "docs\\assistant\\nlu\\open\\paired.jsonl": "b15fc3853189f80c35f9ad5906e55fba1117d362035cbccfd094ccc50ebbb11e",
+    "docs\\assistant\\nlu\\android-tests.txt": "a7bdc15657a0bb0df83b28799ea192ab01874bff32e7eb312941a15adc3cceee",
+    "docs/assistant/nlu/control/52/after/raw.jsonl": "8615d6cf2b10b38cb2676dcaebd5d68d78b9c41a3d64124a18452932f245ab5b",
+    "docs/assistant/nlu/control/52/before/raw.jsonl": "7d2ae78134bdbd7dc60fcf5bce69badad58cf312c684ac8899dca8db1c62383a"
+  }
+}

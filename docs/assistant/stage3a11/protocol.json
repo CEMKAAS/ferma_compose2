@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-17T11:03:11.073600+00:00",
+  "blind_sha256": "57c85d684db585e2ff2e12e71268f5561ee0032b432fc44061a6cce6c1f265a4",
+  "baseline_sources": "c939d9efffa128266966f30e07bd84e66bcc7f2a77e5dfa1a33fdbdec401e22f",
+  "known": 225,
+  "blind": 295,
+  "total": 520,
+  "comparison": "stage3a1 scorer, own-state rollouts; also report missed CLARIFY and all unexpected writes"
+}

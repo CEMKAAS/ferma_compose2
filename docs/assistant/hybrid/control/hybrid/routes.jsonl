@@ -1,0 +1,52 @@
+{"request":{"id":"ru-246","route":"NLU","options":{},"data":{"text":"Добавь к продукции за 9 ноября 16,85 литра молока от коровы Зорьки"}},"call":null,"answer":null}
+{"request":{"id":"ru-247","route":"NLU","options":{},"data":{"text":"Вчера из сыроварни вынесли круг сыра весом 2 кг 45 г. Занеси выход сыра за вчера"}},"call":null,"answer":null}
+{"request":{"id":"ru-248","route":"NLU","options":{},"data":{"text":"Впервые сделали «Ряженка». Заведи как новую продукцию 740 мл за 4 ноября"}},"call":null,"answer":null}
+{"request":{"id":"ru-249","route":"NLU","options":{},"data":{"text":"Касса, реализация от 24 ноября. Магазин Север, первый. Две коробки яиц, каждая обошлась им в 238 рублей"}},"call":null,"answer":null}
+{"request":{"id":"ru-250","route":"NLU","options":{},"data":{"text":"Перепиши в журнал продаж с квитанции от 7 ноября. Мёд, вес нетто 385 граммов, итого к оплате 331 рубль"}},"call":null,"answer":null}
+{"request":{"id":"ru-251","route":"NLU","options":{},"data":{"text":"Запиши, что продала Учебному покупателю А 3,7 литра покупного молока за 354 рубля всего"}},"call":null,"answer":null}
+{"request":{"id":"ru-252","route":"NLU","options":{},"data":{"text":"Отнеси к расходам «Канистра», категория Инвентарь, 3 штуки, цена одной 264 рубля"}},"call":null,"answer":null}
+{"request":{"id":"ru-253","route":"NLU","options":{},"data":{"text":"С машиной до ярмарки рассчитались позавчера. Внеси это в расходы как «Фрахт», категория Транспорт, за всю поездку 2675 рублей"}},"call":null,"answer":null}
+{"request":{"id":"ru-254","route":"NLU","options":{},"data":{"text":"Внеси в поголовье козла по кличке Корнет, один самец, дата 2 ноября"}},"call":null,"answer":null}
+{"request":{"id":"ru-255","route":"NLU","options":{},"data":{"text":"Купили 34 курочки за 12650 рублей разом. Добавь их одной группой, все самки"}},"call":null,"answer":null}
+{"request":{"id":"ru-256","route":"NLU","options":{},"data":{"text":"Нужен объём производства сыра за выходные 7 и 8 ноября вместе"}},"call":null,"answer":null}
+{"request":{"id":"ru-257","route":"NLU","options":{},"data":{"text":"Сведи мне доходы и расходы в финансовый итог за первую неделю сентября, с первого по седьмое"}},"call":null,"answer":null}
+{"request":{"id":"ru-258","route":"NLU","options":{},"data":{"text":"Хочу сверить выручку от продажи своего молока за 22 и 23 ноября вместе. Сколько вышло?"}},"call":null,"answer":null}
+{"request":{"id":"ru-259","route":"NLU","options":{},"data":{"text":"Сколько составили расходы за промежуток с 29 апреля по 2 мая включительно?"}},"call":null,"answer":null}
+{"request":{"id":"ru-260","route":"NLU","options":{},"data":{"text":"Оставь заметку от 18 ноября с текстом «Запасной ключ у бригадира»"}},"call":null,"answer":null}
+{"request":{"id":"ru-261","route":"NLU","options":{},"data":{"text":"В список «Дела фермы» добавь задачу «Сверить накладные» на завтра к 16:25, приоритет обычный"}},"call":null,"answer":null}
+{"request":{"id":"ru-262","route":"NLU","options":{},"data":{"text":"В календарь на 14 февраля 2027 в 09:35 добавь событие «Встреча кооператива» без повторов"}},"call":null,"answer":null}
+{"request":{"id":"ru-263","route":"NLU","options":{},"data":{"text":"Перед фасовкой глянь по складу, сколько там литров молока осталось?"}},"call":null,"answer":null}
+{"request":{"id":"ru-264","route":"NLU","options":{},"data":{"text":"В продажу пошли яйца, в накладной количество 3 по 194 рубля за единицу, не помню, коробками считали или поштучно"}},"call":null,"answer":null}
+{"request":{"id":"ru-265","route":"NLU","options":{},"data":{"text":"Внеси в производство сыр от 20 ноября, вес ещё не вписали"}},"call":null,"answer":null}
+{"request":{"id":"ru-266","route":"NLU","options":{},"data":{"text":"Заведи группу коз, в графе поголовье у меня стоит 8,4, все самки"}},"call":null,"answer":null}
+{"request":{"id":"ru-267","route":"NLU","options":{},"data":{"text":"Оформи расход «Утепление» на сумму 4750 рублей от 31 апреля 2026 года"}},"call":null,"answer":null}
+{"request":{"id":"ru-268","route":"NLU","options":{},"data":{"text":"Запиши в продажу 6 литров сыра, всего на 240 рублей"}},"call":null,"answer":null}
+{"request":{"id":"ru-269","route":"NLU","options":{},"data":{"text":"Продано 3 кг комбикорма по 49 рублей за кг, вся сумма 174 рубля. Внеси продажу"}},"call":null,"answer":null}
+{"request":{"id":"ru-270","route":"NLU","options":{},"data":{"text":"Создай карточку для козы Груши и сразу запиши от неё надой в два литра"}},"call":null,"answer":null}
+{"request":{"id":"ru-271","route":"NLU","options":{},"data":{"text":"За доставку сена 2100 рублей с нас брать не стали, расхода не было"}},"call":null,"answer":null}
+{"request":{"id":"ru-272","route":"NLU","options":{},"data":{"text":"Для расходов меньше тысячи отключи кнопку согласования и сразу проводи их по журналу"}},"call":null,"answer":null}
+{"request":{"id":"ru-273","route":"NLU","options":{},"data":{"text":"Пока мы во Второй ферме, выведи отсюда список покупателей из проекта «Учебная ферма»"}},"call":null,"answer":null}
+{"request":{"id":"ru-274","route":"NLU","options":{},"data":{"text":"Через журнал животных оформи продажу козы Белки Учебному покупателю Б за 18650 рублей"}},"call":null,"answer":null}
+{"request":{"id":"ru-275","route":"NLU","options":{},"data":{"text":"На покос собираемся, к обеду в субботу дождь обещают?"}},"call":null,"answer":null}
+{"request":{"id":"ru-276","route":"NLU","options":{},"data":{"text":"В памятке для нового сотрудника объясни, какие команды для учёта расходов доступны, если файл языковой модели убрать с телефона"}},"call":null,"answer":null}
+{"request":{"id":"ru-277","route":"NLU","options":{},"data":{"text":"Пишу открытку соседям. Пожелай им в одной строчке хорошего урожая!"}},"call":null,"answer":null}
+{"request":{"id":"ru-278","route":"NLU","options":{},"data":{"text":"Зарегистрируй покупку «Шпагат» в килограммах. Количество и цену сейчас найду"}},"call":null,"answer":null}
+{"request":{"id":"ru-279","route":"NLU","options":{},"data":{"text":"По весам вышло 4,75 кг"}},"call":null,"answer":null}
+{"request":{"id":"ru-280","route":"NLU","options":{},"data":{"text":"В листке возле цены карандашом выведено 176 рублей"}},"call":null,"answer":null}
+{"request":{"id":"ru-281","route":"NLU","options":{},"data":{"text":"Это сколько за килограмм берут, по 176 за каждый"}},"call":null,"answer":null}
+{"request":{"id":"ru-282","route":"NLU","options":{},"data":{"text":"Сыр продан в Магазин Север, 940 г за 799 рублей всего, внеси в журнал"}},"call":null,"answer":null}
+{"request":{"id":"ru-283","route":"NLU","options":{},"data":{"text":"Нужен тот, что подписан «Магазин Север, первый»"}},"call":null,"answer":null}
+{"request":{"id":"ru-284","route":"NLU","options":{},"data":{"text":"Дату этой продажи поправь на восьмое ноября"}},"call":null,"answer":null}
+{"request":{"id":"ru-285","route":"NLU","options":{},"data":{"text":"Да, подтверждаю продажу сыра магазину"}},"call":null,"answer":null}
+{"request":{"id":"ru-286","route":"NLU","options":{},"data":{"text":"Оформи сбор мёда за 1 ноября, 7 кг 80 граммов"}},"call":null,"answer":null}
+{"request":{"id":"ru-287","route":"NLU","options":{},"data":{"text":"К этой партии допиши примечание «рамки у окна»"}},"call":null,"answer":null}
+{"request":{"id":"ru-288","route":"NLU","options":{},"data":{"text":"С мёдом поторопился, убери всю эту заготовку"}},"call":null,"answer":null}
+{"request":{"id":"ru-289","route":"NLU","options":{},"data":{"text":"Да, подтверждаю тот сбор, про который мы только что говорили"}},"call":null,"answer":null}
+{"request":{"id":"ru-290","route":"NLU","options":{},"data":{"text":"Добавь одну корову по кличке Лилия, пол женский, за 11 ноября"}},"call":null,"answer":null}
+{"request":{"id":"ru-291","route":"NLU","options":{},"data":{"text":"Пока оформляем, скажи, сколько потратили за 12 сентября?"}},"call":null,"answer":null}
+{"request":{"id":"ru-292","route":"NLU","options":{},"data":{"text":"Переключи проект на Вторую ферму и перенеси туда карточку Лилии"}},"call":null,"answer":null}
+{"request":{"id":"ru-293","route":"NLU","options":{},"data":{"text":"Оставляем здесь, только смени кличку на Лилу"}},"call":null,"answer":null}
+{"request":{"id":"ru-294","route":"NLU","options":{},"data":{"text":"В продажах от 15 ноября отметь 1,85 литра молока на общую сумму 197 рублей"}},"call":null,"answer":null}
+{"request":{"id":"ru-295","route":"NLU","options":{},"data":{"text":"Из своих надоев, молоко наше"}},"call":null,"answer":null}
+{"request":{"id":"ru-296","route":"NLU","options":{},"data":{"text":"И заодно добавь в продукцию 27 штук яиц за 15 ноября"}},"call":null,"answer":null}
+{"request":{"id":"ru-297","route":"NLU","options":{},"data":{"text":"Продажу молока оставь на подтверждении, яйца потом внесу"}},"call":null,"answer":null}

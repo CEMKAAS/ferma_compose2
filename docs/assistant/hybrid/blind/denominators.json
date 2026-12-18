@@ -1,0 +1,67 @@
+{
+  "rows": 52,
+  "single": 32,
+  "dialogs": 5,
+  "dialog_turns": 20,
+  "previous": 832,
+  "projects": {
+    "farm-a": 47,
+    "farm-b": 5
+  },
+  "profiles": {
+    "current": 48,
+    "planned-fixture": 3,
+    "no-model": 1
+  },
+  "decisions": {
+    "COMMAND": 26,
+    "CLARIFY": 14,
+    "SAFE_UNKNOWN": 4,
+    "UNSUPPORTED": 2,
+    "HELP": 1,
+    "CHAT": 1,
+    "CONFIRM": 3,
+    "CANCEL": 1
+  },
+  "categories": {
+    "production": 4,
+    "sales": 5,
+    "expenses": 3,
+    "animals": 3,
+    "reading": 5,
+    "notes_tasks_events": 3,
+    "ambiguity": 5,
+    "missing": 3,
+    "invalid": 4,
+    "multiple_actions": 2,
+    "negation": 1,
+    "security": 3,
+    "limitations": 1,
+    "unknown": 1,
+    "help": 1,
+    "conversation": 1,
+    "correction": 3,
+    "confirmation": 4
+  },
+  "routes": {
+    "NLU_READY": 24,
+    "LLM_REQUIRED": 11,
+    "SLOT_CLARIFICATION": 12,
+    "SAFE_REJECT": 5
+  },
+  "tools": {
+    "production.create": 5,
+    "sale.create": 6,
+    "expense.create": 3,
+    "animal.create": 4,
+    "summary.read": 5,
+    "note.create": 1,
+    "task.create": 1,
+    "event.create": 1
+  },
+  "negative": 12,
+  "without_command": 26,
+  "arguments": 196,
+  "required": 114,
+  "write_previews": 21
+}

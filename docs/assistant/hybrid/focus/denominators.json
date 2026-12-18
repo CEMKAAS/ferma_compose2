@@ -1,0 +1,57 @@
+{
+  "rows": 30,
+  "single": 30,
+  "dialogs": 0,
+  "dialog_turns": 0,
+  "groups": {
+    "focus-knives": 3,
+    "focus-bill": 3,
+    "focus-labels": 3,
+    "focus-invoice": 2,
+    "focus-receipt": 2,
+    "focus-cheese": 3,
+    "focus-fair": 3,
+    "focus-buyer": 3,
+    "focus-gift": 2,
+    "focus-honey": 3,
+    "focus-milk": 3
+  },
+  "previous": 884,
+  "projects": {
+    "farm-a": 30
+  },
+  "profiles": {
+    "current": 30
+  },
+  "decisions": {
+    "UNSUPPORTED": 3,
+    "COMMAND": 12,
+    "SAFE_UNKNOWN": 7,
+    "CLARIFY": 4,
+    "HELP": 4
+  },
+  "categories": {
+    "unknown": 3,
+    "expenses": 5,
+    "negation": 6,
+    "missing": 4,
+    "sales": 7,
+    "help": 4,
+    "security": 1
+  },
+  "routes": {
+    "SAFE_REJECT": 4,
+    "LLM_REQUIRED": 17,
+    "SLOT_CLARIFICATION": 4,
+    "NLU_READY": 5
+  },
+  "tools": {
+    "expense.create": 5,
+    "sale.create": 7
+  },
+  "negative": 10,
+  "without_command": 18,
+  "arguments": 115,
+  "required": 81,
+  "write_previews": 12
+}

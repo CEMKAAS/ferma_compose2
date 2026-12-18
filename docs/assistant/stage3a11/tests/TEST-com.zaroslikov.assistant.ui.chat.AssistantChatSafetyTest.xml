@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-17T11:17:12.457Z" hostname="IMPERATOR" time="0.476">
+  <properties/>
+  <testcase name="failedContextBlocksPreviewAndSaveUntilRetry" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.165"/>
+  <testcase name="onlyLatestButtonExecutesAndOnlyUndoButtonDeletes" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.065"/>
+  <testcase name="editRequiresNewPreviewAndRejectsBadPrice" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.061"/>
+  <testcase name="clearInvalidatesQueuedTurnsAndButtons" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.021"/>
+  <testcase name="ambiguityAndCancellationRetireOldButtons" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.015"/>
+  <testcase name="cancelWhileChoosingCannotRestoreTheOldCard" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.019"/>
+  <testcase name="quantitiesAndPricesRoundTripAcrossEdits" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.017"/>
+  <testcase name="suspendedCardRequiresChoiceAndRetiresAllEarlierButtons" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.033"/>
+  <testcase name="currencyChangeInvalidatesConfirmation" classname="com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest" time="0.08"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

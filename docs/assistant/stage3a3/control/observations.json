@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-17T12:36:21.776365+00:00",
+  "files": {
+    "docs/assistant/stage3a3/seal.json": "055d7d9c3993d6fc916867dfaa05a0176f053bd0cf45f649cfbf069074b586a0",
+    "docs/assistant/stage3a3/control/environment.json": "7eaff1dedf8bb21c9a2d45441ee8c112262eabe5adb5f2847cf61c702b7db70d",
+    "docs/assistant/stage3a3/control/baseline/input.jsonl": "83457a9b1887aec0dc0ce108da8c286f99c97ad10221894310be69022485de54",
+    "docs/assistant/stage3a3/control/baseline/raw.jsonl": "a143c7a6610c4659597b7395f87d3d3311d8577ce11099c899bacf80e281c6d9",
+    "docs/assistant/stage3a3/control/hybrid/calls.jsonl": "8a757e8f91fbf9fc3289b12f4ea95d3899417b2e477631636255cf2fd4df8ebe",
+    "docs/assistant/stage3a3/control/hybrid/input.jsonl": "83457a9b1887aec0dc0ce108da8c286f99c97ad10221894310be69022485de54",
+    "docs/assistant/stage3a3/control/hybrid/raw.jsonl": "8375aabeb999d08fcc1085ec426f719d824878ee0e8c39f27ca8f1d95f87be5f",
+    "docs/assistant/stage3a3/control/improved/input.jsonl": "83457a9b1887aec0dc0ce108da8c286f99c97ad10221894310be69022485de54",
+    "docs/assistant/stage3a3/control/improved/raw.jsonl": "0f0191ba113cc0a6dae3bfab75f08f1916a080c7a4cb30cc436e0984f7a36192"
+  }
+}

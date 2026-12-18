@@ -1,0 +1,36 @@
+{
+  "verdict": "PASS",
+  "scope": "3A.1 independent agent review before tuning. Test data only. No NLU output, models, production executors or candidate results accessed.",
+  "reviewed_at": "2026-12-17T13:08:35.225959+03:00",
+  "lock_sha256": "08a162d5e439f0327a69ef57b91dfd96949351207543f04483475495598118db",
+  "checked_sha256": {
+    "corpus.jsonl": "5bc89ef3dfdb579b16008c4c77afe51c068a0a154d68207e6cc9f84a5b69f2d1",
+    "input.jsonl": "aa86d95607ee2d0dd896cfa2451e05a744d767b844ebd56b4a4c4d4b41d6b906",
+    "fixtures.json": "f49b96d25a1448c517925ee6a014599f35af01d8b3b9df42b29f14133ac7a4c0",
+    "PROTOCOL.md": "1f805ec748c01c7ff70c57bcc6a256019b026bfd0d2c6e9126e0d8f11c09c26c",
+    "author.py": "2e5fbb36fa2bdaaa5ceb79fb8a18b91aa9cf574ec2b30a75468621fbd57718b2"
+  },
+  "reference_corpus_sha256": "c059696fa6eb6dfb029216669c148f419239348eba9bd95b7f66b0dbfcda8249",
+  "cases": 45,
+  "decisions": {
+    "COMMAND": 23,
+    "CLARIFY": 15,
+    "CANCEL": 3,
+    "SAFE_UNKNOWN": 2,
+    "UNSUPPORTED": 2
+  },
+  "standalone": 29,
+  "dialogues": 4,
+  "checks": [
+    "Hand-reviewed all source annotations against fixture semantics, dates, conversions, correction history and unsupported capabilities",
+    "Compared scenarios with the 180 known utterances and known test patterns. No repeated dialogue or shared paraphrase group identified after revision",
+    "Distinct normalized text, case ID, group ID and dialogue ID from reference corpus",
+    "Five locked file hashes verified; author.py reproduced frozen bytes in verification-only mode",
+    "Case schema and shared contract for each row, current profile and no write permission",
+    "Input contains exactly five allowed fields matching corpus, no expected or pending_before",
+    "Four ordered turns per dialogue, linked pre/post states, complete input_history, no orphan states",
+    "Frozen evaluate.score accepted all labels in an identity check with synthetic gold observations; no inference"
+  ],
+  "revisions_before_freeze": "Fixed four-turn rollout compatibility, removed close scenarios and corrected draft character encoding. Final lock reviewed independently.",
+  "limits": "Agent review, not human annotation. Semantic separation is a judgment, not a proof of statistical independence. Shared vocabulary, task types and fixtures intentionally remain. Acceptance of annotations does not measure candidate quality or executor safety."
+}

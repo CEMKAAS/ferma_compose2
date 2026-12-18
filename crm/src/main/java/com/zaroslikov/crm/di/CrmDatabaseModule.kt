@@ -7,6 +7,8 @@ import com.zaroslikov.crm.data.room.dao.CrmContactDao
 import com.zaroslikov.crm.data.room.dao.CrmInteractionDao
 import com.zaroslikov.crm.data.room.dao.CrmTaskDao
 import com.zaroslikov.crm.data.room.database.CrmDatabase
+import com.zaroslikov.crm.data.room.database.CRM_MIGRATION_1_2
+import com.zaroslikov.crm.data.room.database.CRM_MIGRATION_2_3
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -22,7 +24,9 @@ object CrmDatabaseModule {
     @Provides
     @Singleton
     fun provideCrmDatabase(@ApplicationContext context: Context): CrmDatabase {
-        return Room.databaseBuilder(context, CrmDatabase::class.java, "crm_database").build()
+        return Room.databaseBuilder(context, CrmDatabase::class.java, "crm_database")
+            .addMigrations(CRM_MIGRATION_1_2, CRM_MIGRATION_2_3)
+            .build()
     }
 
     @Provides

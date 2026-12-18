@@ -1,0 +1,11 @@
+com.zaroslikov.data.FarmOperationTest:..............
+
+Time: 3,574
+
+OK (14 tests)
+
+com.zaroslikov.assistant.ui.chat.AssistantCardTest:..
+
+Time: 14,37
+
+OK (2 tests)

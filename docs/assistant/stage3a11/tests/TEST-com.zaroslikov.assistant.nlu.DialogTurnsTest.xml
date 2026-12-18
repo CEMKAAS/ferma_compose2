@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.assistant.nlu.DialogTurnsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-17T11:17:12.162Z" hostname="IMPERATOR" time="0.051">
+  <properties/>
+  <testcase name="analyticsAsksForUnitOrOrigin" classname="com.zaroslikov.assistant.nlu.DialogTurnsTest" time="0.005"/>
+  <testcase name="correctionsKeepAllUnrelatedSaleFields" classname="com.zaroslikov.assistant.nlu.DialogTurnsTest" time="0.028"/>
+  <testcase name="changeExpenseQuantityAndPrice" classname="com.zaroslikov.assistant.nlu.DialogTurnsTest" time="0.009"/>
+  <testcase name="newProductRequiresFreshUnitAndOrigin" classname="com.zaroslikov.assistant.nlu.DialogTurnsTest" time="0.003"/>
+  <testcase name="conversationAndUnsupportedOperationsProduceNoWrite" classname="com.zaroslikov.assistant.nlu.DialogTurnsTest" time="0.002"/>
+  <testcase name="newWriteNeedsChoiceAndCancellationDominatesCorrection" classname="com.zaroslikov.assistant.nlu.DialogTurnsTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

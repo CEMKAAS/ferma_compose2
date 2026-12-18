@@ -227,6 +227,7 @@ fun ActionCardView(
     onUndo: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val deleting = card.record?.name in setOf("farm.note.delete", "calendar.event.delete")
     AssistantCard(modifier = modifier) {
         Text(text = card.title, style = textBold_16, color = black_2)
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -235,7 +236,7 @@ fun ActionCardView(
         when (card.status) {
             ActionStatus.PENDING -> {
                 Text(
-                    text = stringResource(R.string.assistant_card_hint),
+                    text = stringResource(if (deleting) R.string.assistant_delete_hint else R.string.assistant_card_hint),
                     style = text_12,
                     color = gray_7
                 )
@@ -249,9 +250,9 @@ fun ActionCardView(
                         contentPadding = CardButtonPadding,
                         colors = ButtonDefaults.buttonColors(containerColor = green_6, contentColor = white)
                     ) {
-                        Text(text = stringResource(R.string.assistant_card_confirm), style = textBold_14)
+                        Text(text = stringResource(if (deleting) R.string.assistant_delete else R.string.assistant_card_confirm), style = textBold_14)
                     }
-                    OutlinedButton(
+                    if (card.command != null) OutlinedButton(
                         onClick = onEdit,
                         shape = RoundedCornerShape(12.dp),
                         contentPadding = CardButtonPadding,
@@ -282,12 +283,12 @@ fun ActionCardView(
                     modifier = Modifier.size(20.dp)
                 )
                 Text(
-                    text = stringResource(R.string.assistant_card_saved),
+                    text = stringResource(if (deleting) R.string.assistant_card_undone else R.string.assistant_card_saved),
                     style = textBold_14,
                     color = green_shamrock,
                     modifier = Modifier.weight(1f)
                 )
-                if (card.saved != null)
+                if (card.canUndo)
                     TextButton(onClick = onUndo, contentPadding = CardButtonPadding) {
                         Text(
                             text = stringResource(R.string.assistant_card_undo),
@@ -315,14 +316,15 @@ fun ActionCardView(
                 )
             }
 
-            ActionStatus.CANCELLED -> Text(
-                text = stringResource(R.string.assistant_card_cancelled),
+            ActionStatus.CANCELLED, ActionStatus.UNKNOWN -> Text(
+                text = stringResource(if (card.status == ActionStatus.UNKNOWN)
+                    R.string.assistant_card_unknown else R.string.assistant_card_cancelled),
                 style = textBold_14,
                 color = gray_7
             )
 
             ActionStatus.UNDONE -> Text(
-                text = stringResource(R.string.assistant_card_undone),
+                text = stringResource(if (card.record != null) R.string.assistant_action_undone else R.string.assistant_card_undone),
                 style = textBold_14,
                 color = gray_7
             )

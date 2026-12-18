@@ -139,10 +139,10 @@ class NativeSmokeTest {
                 cancelPhase.set(phase.get())
                 JniNativeCalls.cancel(handle)
             }
-            override fun begin(handle: Long, user: ByteArray, maxTokens: Int, json: Boolean): Int {
+            override fun begin(handle: Long, user: ByteArray, maxTokens: Int, json: Boolean, choices: Int): Int {
                 phase.set("prefill-call")
                 if (mode != "decode") entered.countDown()
-                return try { JniNativeCalls.begin(handle, user, maxTokens, json) }
+                return try { JniNativeCalls.begin(handle, user, maxTokens, json, choices) }
                 finally { phase.set("idle") }
             }
             override fun next(handle: Long): ByteArray? {

@@ -13,6 +13,9 @@ object RuNumbers {
         "десять" to 10.0, "десяти" to 10.0, "одиннадцать" to 11.0, "двенадцать" to 12.0, "тринадцать" to 13.0,
         "четырнадцать" to 14.0, "пятнадцать" to 15.0, "шестнадцать" to 16.0, "семнадцать" to 17.0,
         "восемнадцать" to 18.0, "девятнадцать" to 19.0,
+        "одиннадцати" to 11.0, "двенадцати" to 12.0, "тринадцати" to 13.0,
+        "четырнадцати" to 14.0, "пятнадцати" to 15.0, "шестнадцати" to 16.0,
+        "семнадцати" to 17.0, "восемнадцати" to 18.0, "девятнадцати" to 19.0,
         "полтора" to 1.5, "полторы" to 1.5
     )
     private val TENS = mapOf(
@@ -25,20 +28,26 @@ object RuNumbers {
         "пятьсот" to 500.0, "шестьсот" to 600.0, "семьсот" to 700.0, "восемьсот" to 800.0, "девятьсот" to 900.0
     )
     private val THOUSANDS = setOf("тысяча", "тысячи", "тысяч", "тысячу", "тыс")
-    private val MILLIONS = setOf("миллион", "миллиона", "миллионов")
-    private val HALF = setOf("половина", "половиной", "половину")
+    private val MILLIONS = setOf("миллион", "миллиона", "миллионов", "млн")
+    fun fraction(word: String?): Double? = when (word) {
+        "половиной" -> 0.5
+        "четвертью" -> 0.25
+        else -> null
+    }
 
     fun isNumberWord(word: String): Boolean =
         word in UNITS || word in TENS || word in HUNDREDS || word in THOUSANDS || word in MILLIONS
 
     data class Parsed(val value: Double, val consumed: Int)
 
-    /** Читает цепочку числительных начиная с [start]; [isNumberWord] для `words[start]` уже true. */
-    fun parseWords(words: List<String>, start: Int): Parsed {
+    fun isScale(word: String) = word in THOUSANDS || word in MILLIONS
+
+    /** [initial] — множитель цифрами перед «тысяч» или «миллионов». */
+    fun parseWords(words: List<String>, start: Int, initial: Double? = null): Parsed {
         var total = 0.0
-        var current = 0.0
+        var current = initial ?: 0.0
         var i = start
-        var seenSmall = false
+        var seenSmall = initial != null
         while (i < words.size) {
             val w = words[i]
             when {
@@ -57,18 +66,18 @@ object RuNumbers {
                     current += HUNDREDS[w]!!; seenSmall = true
                 }
 
-                w in THOUSANDS -> {
-                    total += (if (current == 0.0) 1.0 else current) * 1000
+                isScale(w) -> {
+                    val factor = if (seenSmall) current else 1.0
+                    val power = if (w in THOUSANDS) 3 else 6
+                    // Десятичный сдвиг: 1,001 тыс. — ровно 1001.
+                    total += if (factor.isFinite()) factor.toBigDecimal().scaleByPowerOfTen(power).toDouble() else factor
                     current = 0.0; seenSmall = false
                 }
 
-                w in MILLIONS -> {
-                    total += (if (current == 0.0) 1.0 else current) * 1_000_000
-                    current = 0.0; seenSmall = false
-                }
-
-                w == "с" && i + 1 < words.size && words[i + 1] in HALF -> {
-                    current += 0.5; i += 2; continue
+                w == "с" && fraction(words.getOrNull(i + 1)) != null -> {
+                    current += fraction(words[i + 1])!!
+                    i += 2
+                    break
                 }
 
                 else -> break

@@ -1,0 +1,8 @@
+{"id":"ru-301","intent":"sale","slots":{"date":"вчера","title":"мёд","per":"760","unit":"кг","buyer":"Учебный покупатель Б"}}
+{"id":"ru-304","intent":"edit","slots":{"quantity":"450","unit":"г"}}
+{"id":"ru-321","intent":"sale","slots":{"date":"позавчера","origin":"покупное","title":"молоко","quantity":"2,5","unit":"л"}}
+{"id":"ru-489","intent":"expense","slots":{"title":"сетка","quantity":"0","unit":"штук","total":"800"}}
+{"id":"ru-535","intent":"sale","slots":{"per":"35","unit":"кг","quantity":"5","title":"комбикорма","buyer":"магазину Север","date":"вчера"}}
+{"id":"ru-570","intent":"other","slots":{}}
+{"id":"ru-585","intent":"query","slots":{"unit":"штук","title":"яиц","date":"сегодня"}}
+{"id":"ru-590","intent":"production","slots":{"name":"Несушек","quantity":"2","unit":"коробки","title":"яиц","date":"21 ноября 2026"}}

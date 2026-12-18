@@ -3,6 +3,10 @@ package com.zaroslikov.assistant.ui.chat
 import com.zaroslikov.assistant.model.ChatMessage
 import com.zaroslikov.assistant.nlu.ParsedCommand
 import com.zaroslikov.assistant.speech.SpeechState
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.DateTimeParseException
+import java.time.format.ResolverStyle
 
 /** Поля шторки «Изменить» для карточки действия. Все значения — строки полей ввода. */
 data class ActionEditForm(
@@ -24,6 +28,14 @@ data class ActionEditForm(
     val note: String = ""
 )
 
+private val editDateFormat = DateTimeFormatter.ofPattern("dd.MM.uuuu").withResolverStyle(ResolverStyle.STRICT)
+
+internal fun ActionEditForm.parsedDate(): LocalDate? = try {
+    LocalDate.parse(date.trim(), editDateFormat)
+} catch (_: DateTimeParseException) {
+    null
+}
+
 data class AssistantChatState(
     val isLoading: Boolean = true,
     val projectTitle: String = "",
@@ -32,14 +44,13 @@ data class AssistantChatState(
     /** Помощник «думает» (запрос к БД) — индикатор печати. */
     val isThinking: Boolean = false,
     val speech: SpeechState = SpeechState.Idle,
-    val speechAvailable: Boolean = true,
-    /** Записывать без карточки подтверждения. */
-    val autoConfirm: Boolean = false,
+    val speechAvailable: Boolean = false,
+    val voiceDialog: VoiceDialogState = VoiceDialogState.OFF,
     val editForm: ActionEditForm? = null,
     val showMenu: Boolean = false,
     val showClearDialog: Boolean = false
 ) {
-    /** Есть карточка, ожидающая подтверждения — тогда «да/нет» голосом относятся к ней. */
+    /** Только эту карточку можно подтвердить кнопкой или изменить. */
     val pendingMessageId: Long?
         get() = messages.lastOrNull { it.action?.status == com.zaroslikov.assistant.model.ActionStatus.PENDING }?.id
 }

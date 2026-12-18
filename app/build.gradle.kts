@@ -94,6 +94,8 @@ dependencies {
     implementation(project(":domain"))
     implementation(project(":data"))
     implementation(project(":crm"))
+    implementation(project(":todo"))
+    implementation(project(":calendar"))
     implementation(project(":assistant"))
 
     // Compose
@@ -154,6 +156,7 @@ dependencies {
     // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
+    androidTestImplementation(project(":assistant:core"))
     androidTestImplementation(libs.androidx.espresso.core)
 }
 

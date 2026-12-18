@@ -1,0 +1,43 @@
+{
+  "model": {
+    "repo": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "source_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+    "license": "apache-2.0",
+    "architecture": "qwen35",
+    "modality": "text",
+    "quantization": "Q4_K_M",
+    "gguf": ".llama-stage2/models/qwen3.5-2b-q4_k_m.gguf",
+    "llama_cpp": "171527522610996f5f0acf12334e185156ca8f44",
+    "sha256": "daea036fb80c2b9bf26fbd657869d74053babacafd70e62f065aa7f1200b5066"
+  },
+  "host_sha256": "52bfb88ab511907d9348521edc809c87d66ec3839479fc8de65d3928f08d5896",
+  "template_sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+  "request": {
+    "id": "primary",
+    "prompt": "<|im_start|>user\nСколько будет два плюс три? Ответь одной цифрой.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "cache": false,
+    "thinking": false,
+    "grammar": "",
+    "limit": 64
+  },
+  "response": {
+    "id": "primary",
+    "raw_output": "5",
+    "input_tokens": 26,
+    "output_tokens": 1,
+    "ttft_ms": 382.3742,
+    "last_token_ms": 382.3742,
+    "final_start_ms": 382.3742,
+    "cached_tokens": 0,
+    "thinking_tokens": 0,
+    "eog": true,
+    "generation_ms": 383.2144,
+    "tokens_per_second": null,
+    "error": null,
+    "model_load_ms": 1192.6419,
+    "working_set_bytes": 2004914176,
+    "peak_working_set_bytes": 2007928832
+  },
+  "success": true
+}

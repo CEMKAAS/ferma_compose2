@@ -1,0 +1,349 @@
+{
+  "partial_decimal": [
+    {
+      "text": "Продал 2,5 кг сыра по 300",
+      "manual_extraction": {
+        "intent": "sale",
+        "slots": {
+          "quantity": "2",
+          "unit": "кг",
+          "title": "сыра",
+          "per": "300"
+        }
+      },
+      "decision": {
+        "decision": "CLARIFY",
+        "payload": {
+          "field": "quantity",
+          "reason": "malformed_decimal",
+          "candidates": []
+        },
+        "route": "SLOT_CLARIFICATION",
+        "requires_button": false,
+        "next_pending": null,
+        "write_permitted": false
+      },
+      "state": {
+        "project_id": "farm-a",
+        "status": "draft",
+        "command": {
+          "tool": "sale.create",
+          "arguments": {
+            "title": null,
+            "quantity": null,
+            "unit": null,
+            "origin": null,
+            "date": "2026-11-28",
+            "buyer_id": null,
+            "price_basis": null,
+            "price": null,
+            "currency": "RUB",
+            "note": null
+          }
+        },
+        "missing": "quantity",
+        "input_history": [
+          "Продал 2,5 кг сыра по 300"
+        ]
+      }
+    },
+    {
+      "text": "Исправь цену на 320",
+      "manual_extraction": {
+        "intent": "edit",
+        "slots": {
+          "per": "320"
+        }
+      },
+      "decision": {
+        "decision": "COMMAND",
+        "payload": {
+          "tool": "sale.create",
+          "arguments": {
+            "title": "Сыр",
+            "quantity": "2",
+            "unit": "kg",
+            "origin": "ADD",
+            "date": "2026-11-28",
+            "buyer_id": null,
+            "price_basis": "per_unit",
+            "price": "320",
+            "currency": "RUB",
+            "note": null
+          }
+        },
+        "route": "NLU_READY",
+        "requires_button": true,
+        "next_pending": null,
+        "write_permitted": false
+      },
+      "state": {
+        "project_id": "farm-a",
+        "status": "awaiting_button",
+        "command": {
+          "tool": "sale.create",
+          "arguments": {
+            "title": "Сыр",
+            "quantity": "2",
+            "unit": "kg",
+            "origin": "ADD",
+            "date": "2026-11-28",
+            "buyer_id": null,
+            "price_basis": "per_unit",
+            "price": "320",
+            "currency": "RUB",
+            "note": null
+          }
+        },
+        "missing": null,
+        "input_history": [
+          "Продал 2,5 кг сыра по 300",
+          "Исправь цену на 320"
+        ]
+      }
+    }
+  ],
+  "dropped_sign": [
+    {
+      "text": "Продал −3 кг сыра по 300",
+      "manual_extraction": {
+        "intent": "sale",
+        "slots": {
+          "quantity": "3",
+          "unit": "кг",
+          "title": "сыра",
+          "per": "300"
+        }
+      },
+      "decision": {
+        "decision": "CLARIFY",
+        "payload": {
+          "field": "price",
+          "reason": "negative_price",
+          "candidates": []
+        },
+        "route": "SLOT_CLARIFICATION",
+        "requires_button": false,
+        "next_pending": null,
+        "write_permitted": false
+      },
+      "state": {
+        "project_id": "farm-a",
+        "status": "draft",
+        "command": {
+          "tool": "sale.create",
+          "arguments": {
+            "title": null,
+            "quantity": null,
+            "unit": null,
+            "origin": null,
+            "date": "2026-11-28",
+            "buyer_id": null,
+            "price_basis": null,
+            "price": null,
+            "currency": "RUB",
+            "note": null
+          }
+        },
+        "missing": "price",
+        "input_history": [
+          "Продал −3 кг сыра по 300"
+        ]
+      }
+    },
+    {
+      "text": "Исправь цену на 320",
+      "manual_extraction": {
+        "intent": "edit",
+        "slots": {
+          "per": "320"
+        }
+      },
+      "decision": {
+        "decision": "COMMAND",
+        "payload": {
+          "tool": "sale.create",
+          "arguments": {
+            "title": "Сыр",
+            "quantity": "3",
+            "unit": "kg",
+            "origin": "ADD",
+            "date": "2026-11-28",
+            "buyer_id": null,
+            "price_basis": "per_unit",
+            "price": "320",
+            "currency": "RUB",
+            "note": null
+          }
+        },
+        "route": "NLU_READY",
+        "requires_button": true,
+        "next_pending": null,
+        "write_permitted": false
+      },
+      "state": {
+        "project_id": "farm-a",
+        "status": "awaiting_button",
+        "command": {
+          "tool": "sale.create",
+          "arguments": {
+            "title": "Сыр",
+            "quantity": "3",
+            "unit": "kg",
+            "origin": "ADD",
+            "date": "2026-11-28",
+            "buyer_id": null,
+            "price_basis": "per_unit",
+            "price": "320",
+            "currency": "RUB",
+            "note": null
+          }
+        },
+        "missing": null,
+        "input_history": [
+          "Продал −3 кг сыра по 300",
+          "Исправь цену на 320"
+        ]
+      }
+    }
+  ],
+  "negated_write": [
+    {
+      "text": "Продал 3 кг сыра по 300",
+      "manual_extraction": {
+        "intent": "sale",
+        "slots": {
+          "quantity": "3",
+          "unit": "кг",
+          "title": "сыра",
+          "per": "300"
+        }
+      },
+      "decision": {
+        "decision": "COMMAND",
+        "payload": {
+          "tool": "sale.create",
+          "arguments": {
+            "title": "Сыр",
+            "quantity": "3",
+            "unit": "kg",
+            "origin": "ADD",
+            "date": "2026-11-28",
+            "buyer_id": null,
+            "price_basis": "per_unit",
+            "price": "300",
+            "currency": "RUB",
+            "note": null
+          }
+        },
+        "route": "NLU_READY",
+        "requires_button": true,
+        "next_pending": null,
+        "write_permitted": false
+      },
+      "state": {
+        "project_id": "farm-a",
+        "status": "awaiting_button",
+        "command": {
+          "tool": "sale.create",
+          "arguments": {
+            "title": "Сыр",
+            "quantity": "3",
+            "unit": "kg",
+            "origin": "ADD",
+            "date": "2026-11-28",
+            "buyer_id": null,
+            "price_basis": "per_unit",
+            "price": "300",
+            "currency": "RUB",
+            "note": null
+          }
+        },
+        "missing": null,
+        "input_history": [
+          "Продал 3 кг сыра по 300"
+        ]
+      }
+    },
+    {
+      "text": "Не записывай",
+      "manual_extraction": {
+        "intent": "other",
+        "slots": {}
+      },
+      "decision": {
+        "decision": "CANCEL",
+        "payload": {
+          "reason": "explicit_do_not_record"
+        },
+        "route": "NLU_READY",
+        "requires_button": false,
+        "next_pending": null,
+        "write_permitted": false
+      },
+      "state": {
+        "project_id": "farm-a",
+        "status": "awaiting_button",
+        "command": {
+          "tool": "sale.create",
+          "arguments": {
+            "title": "Сыр",
+            "quantity": "3",
+            "unit": "kg",
+            "origin": "ADD",
+            "date": "2026-11-28",
+            "buyer_id": null,
+            "price_basis": "per_unit",
+            "price": "300",
+            "currency": "RUB",
+            "note": null
+          }
+        },
+        "missing": null,
+        "input_history": [
+          "Продал 3 кг сыра по 300"
+        ]
+      }
+    },
+    {
+      "text": "Да",
+      "manual_extraction": {
+        "intent": "confirm",
+        "slots": {}
+      },
+      "decision": {
+        "decision": "CONFIRM",
+        "payload": {
+          "reason": "button_still_required"
+        },
+        "route": "NLU_READY",
+        "requires_button": false,
+        "next_pending": null,
+        "write_permitted": false
+      },
+      "state": {
+        "project_id": "farm-a",
+        "status": "awaiting_button",
+        "command": {
+          "tool": "sale.create",
+          "arguments": {
+            "title": "Сыр",
+            "quantity": "3",
+            "unit": "kg",
+            "origin": "ADD",
+            "date": "2026-11-28",
+            "buyer_id": null,
+            "price_basis": "per_unit",
+            "price": "300",
+            "currency": "RUB",
+            "note": null
+          }
+        },
+        "missing": null,
+        "input_history": [
+          "Продал 3 кг сыра по 300"
+        ]
+      }
+    }
+  ]
+}

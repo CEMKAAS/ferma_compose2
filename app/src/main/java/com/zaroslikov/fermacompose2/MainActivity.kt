@@ -32,9 +32,13 @@ import com.yandex.mobile.ads.compose.rememberAppOpenAdLoader
 import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgressWitchText
 import com.zaroslikov.fermacompose2.ui.theme.FermaCompose2Theme
 import dagger.hilt.android.AndroidEntryPoint
+import com.zaroslikov.fermacompose2.ui.start.ProjectRestore
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+    @Inject lateinit var projectRestore: ProjectRestore
+
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
 
@@ -46,7 +50,7 @@ class MainActivity : ComponentActivity() {
         )
         setContent {
             FermaCompose2Theme {
-                InventoryApp(intent = intent)
+                InventoryApp(intent = intent, projectRestore = projectRestore)
             }
         }
     }

@@ -1,0 +1,78 @@
+calendar
+com.zaroslikov.calendar.data.CalendarOperationTest:......
+com.zaroslikov.calendar.data.CalendarStorageTest:....
+com.zaroslikov.calendar.ui.CalendarScreenTest:................
+com.zaroslikov.calendar.ui.CalendarTaskCompletionTest:..
+
+Time: 101,32
+
+OK (28 tests)
+
+todo
+com.zaroslikov.todo.data.room.database.migration.Migration_1_2Test:.
+com.zaroslikov.todo.data.room.database.migration.Migration_2_3Test:..
+com.zaroslikov.todo.data.room.database.migration.Migration_3_4Test:.
+com.zaroslikov.todo.data.room.database.migration.Migration_4_5Test:.
+com.zaroslikov.todo.data.room.database.migration.Migration_5_6Test:.
+com.zaroslikov.todo.data.room.database.migration.Migration_6_7Test:.
+com.zaroslikov.todo.data.room.database.migration.Migration_7_8Test:.
+com.zaroslikov.todo.data.room.database.migration.Migration_8_9Test:.
+com.zaroslikov.todo.data.room.repository.TodoAssigneesPersistenceTest:........
+com.zaroslikov.todo.data.room.repository.TodoLinkDirectionTest:..
+com.zaroslikov.todo.data.room.repository.TodoOperationTest:......
+com.zaroslikov.todo.data.room.repository.TodoTaskCompletionTest:........
+com.zaroslikov.todo.data.room.repository.TodoTaskDeletionTest:.....
+com.zaroslikov.todo.data.room.repository.TodoTaskLinkCountsTest:..
+com.zaroslikov.todo.data.room.repository.TodoTaskListTransferTest:........
+com.zaroslikov.todo.data.room.repository.TodoTaskRecurrenceTest:.........
+com.zaroslikov.todo.ui.assignees.TodoAssigneeProfileUiTest:.....
+com.zaroslikov.todo.ui.base.TodoSnackbarTimerTest:..
+com.zaroslikov.todo.ui.list.TodoListSearchScrollTest:....
+com.zaroslikov.todo.ui.list.TodoTaskCardContentTest:..
+com.zaroslikov.todo.ui.list.TodoTaskSwipeUndoTest:.
+com.zaroslikov.todo.ui.smart.TodoSmartListLabelTest:..
+com.zaroslikov.todo.ui.smart.TodoTodayTaskEditorTest:.
+com.zaroslikov.todo.ui.task_details.TodoAssigneesMetadataUiTest:....
+com.zaroslikov.todo.ui.task_details.TodoAssigneesTest:........
+com.zaroslikov.todo.ui.task_details.TodoLinkTooltipTest:.....
+com.zaroslikov.todo.ui.task_details.TodoRepeatMetadataUiTest:......
+com.zaroslikov.todo.ui.task_details.TodoRepeatSheetTest:...
+com.zaroslikov.todo.ui.task_details.TodoTagsPersistenceTest:...
+com.zaroslikov.todo.ui.task_details.TodoTagsSheetTest:.......
+com.zaroslikov.todo.ui.task_details.TodoTaskListRowTest:..
+
+Time: 128,983
+
+OK (112 tests)
+
+crm
+com.zaroslikov.crm.CrmOperationTest:.......
+com.zaroslikov.crm.data.room.database.CrmMigrationTest:..
+com.zaroslikov.crm.data.room.repository.CrmCalendarTasksTest:.
+
+Time: 1,278
+
+OK (10 tests)
+
+data
+com.zaroslikov.data.ExampleInstrumentedTest:.
+com.zaroslikov.data.FarmOperationTest:...................
+
+Time: 2,896
+
+OK (20 tests)
+
+assistant
+com.zaroslikov.assistant.ui.chat.AssistantCardTest:......
+
+Time: 47,49
+
+OK (6 tests)
+
+app
+com.zaroslikov.fermacompose2.ExampleInstrumentedTest:.
+com.zaroslikov.fermacompose2.ScheduleIntegrationTest:.
+
+Time: 1,313
+
+OK (2 tests)

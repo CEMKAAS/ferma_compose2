@@ -2,6 +2,7 @@ package com.zaroslikov.assistant.util
 
 import com.zaroslikov.assistant.nlu.Units
 import com.zaroslikov.domain.models.enums.Suffix
+import java.math.BigDecimal
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.util.Locale
@@ -13,10 +14,10 @@ private val NUMBER_FORMAT = ThreadLocal.withInitial {
         decimalSeparator = ','
         minusSign = '-'
     }
-    DecimalFormat("#,##0.##", symbols)
+    DecimalFormat("#,##0", symbols).apply { maximumFractionDigits = 340 }
 }
 
-/** `12345.5` → `12 345,5`: разделитель тысяч, до 2 знаков, без хвостовых нулей. */
+/** `12345.5` → `12 345,5`: разделитель тысяч, без округления малых количеств до нуля. */
 fun Double.assistantFormat(): String {
     val text = NUMBER_FORMAT.get()!!.format(this)
     return if (text == "-0") "0" else text
@@ -31,7 +32,13 @@ fun moneyLabel(value: Double, currency: Suffix): String =
     "${value.assistantFormat()} ${Units.label(currency)}".trim()
 
 /** Строка числа из поля ввода → Double; запятая допустима. */
-fun String.toInputDouble(): Double? = trim().replace(' ', ' ').replace(" ", "").replace(',', '.').toDoubleOrNull()
+private val inputNumber = Regex("""(?:[0-9]+|[0-9]{1,3}(?: [0-9]{3})+)(?:[,.][0-9]+)?""")
+
+fun String.toInputDouble(): Double? {
+    val raw = trim().takeIf { it.length <= 64 && inputNumber.matches(it) } ?: return null
+    val decimal = raw.replace(" ", "").replace(',', '.').toBigDecimalOrNull() ?: return null
+    return decimal.toDouble().takeIf { it.isFinite() && BigDecimal.valueOf(it).compareTo(decimal) == 0 }
+}
 
 /**
  * Склонение существительного по числу: `plural(3, "запись", "записи", "записей")` → «записи».

@@ -122,6 +122,8 @@ fun WarehouseScreen(
     navigateToStart: () -> Unit,
     navigateToEdit: (Long) -> Unit,
     navigateToNote: (Long) -> Unit,
+    navigateToTasks: (Long) -> Unit,
+    navigateToCalendar: (Long) -> Unit,
     navigateToAssistant: (Long) -> Unit,
     navigationToNewYear: (Pair<Boolean, Int>) -> Unit,
     navigationToAnalysis: (Triple<Long, String, Suffix>) -> Unit,
@@ -141,6 +143,8 @@ fun WarehouseScreen(
                     { navigateToEdit(state.idPT) }
                 },
                 onNoteClick = { navigateToNote(state.idPT) },
+                onTasksClick = if (state.isArchive || state.idPT <= 0) null else ({ navigateToTasks(state.idPT) }),
+                onCalendarClick = if (state.isArchive || state.idPT <= 0) null else ({ navigateToCalendar(state.idPT) }),
                 // В архивном проекте записи не ведутся — помощник скрыт вместе с настройками
                 onAssistantClick = if (state.isArchive) null else {
                     { navigateToAssistant(state.idPT) }

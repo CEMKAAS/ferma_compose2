@@ -1,0 +1,7 @@
+*.json text eol=lf
+*.py text eol=lf
+*.kt text eol=lf
+*.txt text eol=lf
+*.zip binary
+*.gz binary
+*.png binary

@@ -4,7 +4,7 @@ import com.zaroslikov.assistant.model.ChatMessage
 import com.zaroslikov.assistant.speech.SpeechState
 
 sealed interface AssistantChatIntent {
-    data class Loaded(val projectTitle: String, val autoConfirm: Boolean, val speechAvailable: Boolean) : AssistantChatIntent
+    data class Loaded(val projectTitle: String, val speechAvailable: Boolean) : AssistantChatIntent
     data class InputChanged(val value: String) : AssistantChatIntent
 
     /** Отправить текст из поля ввода (или подсказку-чип). */
@@ -14,6 +14,7 @@ sealed interface AssistantChatIntent {
     data class Thinking(val value: Boolean) : AssistantChatIntent
 
     // Голос
+    data object StartVoiceDialog : AssistantChatIntent
     data object MicClicked : AssistantChatIntent
 
     /** Экран ушёл в фон — прекратить запись с микрофона. */
@@ -25,6 +26,7 @@ sealed interface AssistantChatIntent {
     data class ConfirmCard(val messageId: Long) : AssistantChatIntent
     data class CancelCard(val messageId: Long) : AssistantChatIntent
     data class UndoCard(val messageId: Long) : AssistantChatIntent
+    data class ReceiptShown(val messageId: Long) : AssistantChatIntent
     data class EditCard(val messageId: Long) : AssistantChatIntent
 
     // Шторка правки
@@ -34,7 +36,6 @@ sealed interface AssistantChatIntent {
 
     // Меню
     data class MenuToggled(val show: Boolean) : AssistantChatIntent
-    data class AutoConfirmChanged(val value: Boolean) : AssistantChatIntent
     data class ClearDialogToggled(val show: Boolean) : AssistantChatIntent
     data object ClearChat : AssistantChatIntent
 }

@@ -1,8 +1,12 @@
 package com.zaroslikov.assistant.model
 
+import com.zaroslikov.assistant.core.Command
 import com.zaroslikov.assistant.nlu.ParsedCommand
 
 enum class ChatAuthor { USER, ASSISTANT }
+enum class Journal(val label: String) {
+    FARM("Хозяйство"), CRM("CRM"), TODO("Задачи"), CALENDAR("Календарь")
+}
 
 /** Строка карточки: подпись → значение («Количество» → «10 л»). */
 data class CardRow(val label: String, val value: String)
@@ -13,8 +17,10 @@ enum class ActionStatus {
     PENDING,
     /** Идёт запись в БД — кнопки заблокированы, повторное нажатие игнорируется. */
     SAVING,
-    /** Записано в БД; можно отменить ([SavedRecord]). */
+    /** Получен подтверждённый результат записи. */
     SAVED,
+    /** Нет доступа к журналу после попытки записи или отмены. */
+    UNKNOWN,
     /** Идёт удаление записи. */
     UNDOING,
     /** Отменено пользователем. */
@@ -23,25 +29,17 @@ enum class ActionStatus {
     UNDONE
 }
 
-/** Что именно записали — чтобы «Отменить» удалил ровно это. */
-data class SavedRecord(
-    val addId: Long? = null,
-    val saleId: Long? = null,
-    val expenseId: Long? = null,
-    val animalId: Long? = null
-) {
-    /** Ни одного id — отменять нечего. */
-    val isEmpty: Boolean get() = addId == null && saleId == null && expenseId == null && animalId == null
-}
-
 /** Карточка команды записи в чате: распознанные поля + кнопки «Записать / Изменить / Отмена». */
 data class ActionCard(
-    val command: ParsedCommand.Write,
+    val command: ParsedCommand.Write?,
     val title: String,
     val rows: List<CardRow>,
     val status: ActionStatus = ActionStatus.PENDING,
-    val saved: SavedRecord? = null
-)
+    val canUndo: Boolean = false,
+    val record: Command? = null
+) {
+    init { require((command == null) != (record == null)) }
+}
 
 /** Карточка ответа аналитики. */
 data class AnalysisCard(
@@ -62,5 +60,9 @@ data class ChatMessage(
     /** Чипы-подсказки под сообщением помощника. */
     val suggestions: List<String> = emptyList(),
     /** Сообщение-ошибка (микрофон, БД) — рисуется приглушённо. */
-    val isError: Boolean = false
+    val isError: Boolean = false,
+    val receiptId: String? = null,
+    val journal: Journal = Journal.FARM,
+    /** Стабильная ссылка на результат остаётся и после показа уведомления. */
+    val operationId: String? = receiptId
 )

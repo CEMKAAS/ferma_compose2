@@ -7,6 +7,23 @@ data class UnitMatch(val suffix: Suffix, val multiplier: Double = 1.0)
 
 object Units {
 
+    /** Показатель степени десяти относительно грамма или миллилитра. */
+    private val mass = mapOf(Suffix.GRAM to 0, Suffix.KILOGRAM to 3, Suffix.TONS to 6)
+    private val volume = mapOf(Suffix.MILLILITRES to 0, Suffix.LITERS to 3, Suffix.CUBIC_METERS to 6)
+
+    fun convert(value: Double, from: Suffix, to: Suffix): Double? {
+        if (!value.isFinite()) return null
+        if (from == to) return value
+        val scale = when (from) {
+            in mass -> mass
+            in volume -> volume
+            else -> return null
+        }
+        val shift = scale.getValue(from) - (scale[to] ?: return null)
+        val converted = value.toBigDecimal().scaleByPowerOfTen(shift).toDouble()
+        return converted.takeIf { it.isFinite() && (it != 0.0 || value == 0.0) }
+    }
+
     private val FORMS: Map<String, UnitMatch> = buildMap {
         fun put(unit: UnitMatch, vararg forms: String) = forms.forEach { put(it, unit) }
         put(UnitMatch(Suffix.LITERS), "л", "литр", "литра", "литров", "литры", "литре", "литрах", "литром", "литрами")
@@ -14,7 +31,7 @@ object Units {
         put(UnitMatch(Suffix.KILOGRAM), "кг", "килограмм", "килограмма", "килограммов", "килограммы", "кило", "килограммами")
         put(UnitMatch(Suffix.GRAM), "г", "гр", "грамм", "грамма", "граммов", "граммы")
         put(UnitMatch(Suffix.TONS), "т", "тонна", "тонны", "тонн", "тонну")
-        put(UnitMatch(Suffix.PIECES), "шт", "штук", "штука", "штуки", "штуку", "штуками", "штучки", "штучек", "штучка")
+        put(UnitMatch(Suffix.PIECES), "шт", "штук", "штука", "штуки", "штуку", "штуками", "штуках", "штучки", "штучек", "штучка")
         put(UnitMatch(Suffix.PIECES, 10.0), "десяток", "десятка", "десятков", "десятки")
         put(UnitMatch(Suffix.PIECES, 12.0), "дюжина", "дюжины", "дюжину", "дюжин")
         put(UnitMatch(Suffix.HEADS), "гол", "голов", "голова", "головы", "голову")

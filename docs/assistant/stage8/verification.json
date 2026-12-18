@@ -1,0 +1,71 @@
+{
+  "utc": "2026-12-18T12:23:16.958398+00:00",
+  "gradle": ":assistant:core:test :assistant:tools:test :assistant:voice:testDebugUnitTest :assistant:testDebugUnitTest :app:testDebugUnitTest :app:assembleDebug :assistant:assembleDebugAndroidTest :assistant:assembleRelease --console=plain",
+  "build": "SUCCESS",
+  "jvm": {
+    "assistant/core": {
+      "tests": 14,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "assistant/tools": {
+      "tests": 6,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "assistant/voice": {
+      "tests": 3,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "assistant": {
+      "tests": 246,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    },
+    "app": {
+      "tests": 40,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "totalJvm": 309,
+  "packSuites": {
+    "com.zaroslikov.assistant.data.packs.PackContainerTest": 10,
+    "com.zaroslikov.assistant.data.packs.PackDownloadTest": 4,
+    "com.zaroslikov.assistant.data.packs.PackHttpsTest": 1,
+    "com.zaroslikov.assistant.data.packs.PackStoreTest": 10,
+    "com.zaroslikov.assistant.ui.packs.PacksViewModelTest": 4
+  },
+  "packJvm": 29,
+  "android": {
+    "device": "emulator-5554",
+    "api": 35,
+    "abi": "x86_64",
+    "testApkVersionCode": 24,
+    "classes": {
+      "com.zaroslikov.assistant.data.packs.PackIntegrationTest": 4,
+      "com.zaroslikov.assistant.ui.chat.AssistantCardTest": 6,
+      "com.zaroslikov.assistant.ui.chat.HistoryRestartTest": 1,
+      "com.zaroslikov.assistant.data.history.RoomChatHistoryTest": 6
+    },
+    "passed": 17
+  },
+  "https": "JVM loopback TLS, temporary certificate, signed content and corrupt chunked update",
+  "debugPackAssetsMatch": true,
+  "releaseAssistantAarContainsTestAssets": false,
+  "sha256": {
+    "app/build/outputs/apk/debug/app-debug.apk": "6b6f0267d57a81fe126f55ff522803a1a4b2078da6198c5a0b30314fc89a9651",
+    "assistant/build/outputs/apk/androidTest/debug/assistant-debug-androidTest.apk": "37dcd8a971015dbe75e64bf96b666adc5575cd366bac93cb5de60d2bbc47dc63",
+    "assistant/build/outputs/aar/assistant-release.aar": "cac457339a0ec1f5de5d775dfb01f010734aef3e89ba41d7cf250c4109d349fe",
+    "assistant/src/debug/assets/assistant-keys/stage8-demo.der": "d0cf0d81e58f205c3909483af65f588964e8d59b51f6477b28a2e22101f54af8",
+    "assistant/src/debug/assets/assistant-packs/demo-vad-1.fmpack": "8644456f3ab71d1ef419ae3a4e492ca254e9042dc9c62ba1bd4ce98ab25de80b",
+    "assistant/src/debug/assets/assistant-packs/demo-vad-2.fmpack": "cc268d197aa0b17347844ae23df18ad0d459156a358e8fa2d50cd10168079c12",
+    "docs/assistant/stage8/packs-ui.png": "73a65a9a5504ce9b9312e6589ecfa5219bee15545c14ae235c08ca3f4f278abe"
+  }
+}

@@ -1,0 +1,60 @@
+{"intent": "production", "slots": {"date": "13 ноября", "species": "козы", "name": "Белки", "quantity": "875", "unit": "мл", "title": "молока", "note": "после окота"}, "id": "ru-601"}
+{"intent": "production", "slots": {"date": "позавчера", "quantity": "три с половиной", "unit": "килограмма", "title": "мёда"}, "id": "ru-602"}
+{"intent": "production", "slots": {"date": "9 ноября", "title": "Сыр", "quantity": "1,08", "unit": "кг", "note": "партия 17"}, "id": "ru-603"}
+{"intent": "production", "slots": {"name": "Несушки", "date": "сегодня", "quantity": "сорок две", "unit": "штуки", "title": "яиц"}, "id": "ru-604"}
+{"intent": "sale", "slots": {"buyer": "Учебному покупателю Б", "quantity": "325", "unit": "г", "title": "сыра", "total": "288,50", "date": "12 ноября"}, "id": "ru-605"}
+{"intent": "sale", "slots": {"date": "вчера", "buyer": "Магазину Север, первому", "quantity": "два", "unit": "литра", "origin": "своего", "title": "молока", "per": "83,25"}, "id": "ru-606"}
+{"intent": "sale", "slots": {"date": "7 ноября", "title": "яиц", "quantity": "две", "unit": "коробки", "total": "395", "note": "самовывоз"}, "id": "ru-607"}
+{"intent": "sale", "slots": {"quantity": "полтора", "unit": "килограмма", "title": "комбикорма", "per": "36", "buyer": "Учебному покупателю А", "date": "сегодня"}, "id": "ru-608"}
+{"intent": "expense", "slots": {"category": "Услуги", "date": "11 ноября", "title": "Заточка ножей", "total": "670"}, "id": "ru-609"}
+{"intent": "expense", "slots": {"date": "Позавчера", "quantity": "6", "unit": "штук", "title": "поилок", "per": "115,50", "category": "Инвентарь", "note": "для уток"}, "id": "ru-610"}
+{"intent": "expense", "slots": {"title": "ячменя", "date": "8 ноября", "category": "Корма", "quantity": "22,5", "unit": "кг", "total": "540"}, "id": "ru-611"}
+{"intent": "animal", "slots": {"quantity": "одного", "species": "козла", "name": "Орешек", "date": "вчера", "note": "безрогий"}, "id": "ru-612"}
+{"intent": "animal", "slots": {"date": "15 ноября", "quantity": "девятнадцати", "species": "кур", "note": "белые"}, "id": "ru-613"}
+{"intent": "query", "slots": {"date": "6 ноября", "origin": "покупного", "title": "молока"}, "id": "ru-614"}
+{"intent": "query", "slots": {"date": "3 ноября 2026 года"}, "id": "ru-615"}
+{"intent": "query", "slots": {"origin": "покупного", "title": "молока"}, "id": "ru-616"}
+{"intent": "query", "slots": {"title": "сыра", "date": "19 ноября"}, "id": "ru-617"}
+{"intent": "sale", "slots": {"quantity": "1,75", "unit": "л", "title": "молока", "total": "140", "buyer": "Учебному покупателю Б", "date": "вчера"}, "id": "ru-618"}
+{"intent": "query", "slots": {"title": "яиц", "date": "8 ноября"}, "id": "ru-619"}
+{"intent": "sale", "slots": {"buyer": "Магазину Север", "quantity": "4", "unit": "кг", "title": "сыра", "per": "905", "date": "позавчера"}, "id": "ru-620"}
+{"intent": "expense", "slots": {"date": "вчера", "title": "болты", "quantity": "12", "unit": "штук", "price": "60", "category": "Инвентарь"}, "id": "ru-621"}
+{"intent": "sale", "slots": {"date": "вчерашнюю", "quantity": "четырёх", "unit": "килограммов", "title": "мёда", "per": "700", "total": "2600"}, "id": "ru-622"}
+{"intent": "production", "slots": {"date": "5 ноября", "quantity": "8,25", "unit": "л", "species": "коровы", "name": "Малинки"}, "id": "ru-623"}
+{"intent": "production", "slots": {"title": "сыра", "date": "4 ноября", "note": "на закваске"}, "id": "ru-624"}
+{"intent": "sale", "slots": {"quantity": "1,6", "unit": "кг", "title": "комбикорма", "buyer": "Учебному покупателю Б", "date": "вчера"}, "id": "ru-625"}
+{"intent": "expense", "slots": {"date": "сегодня", "quantity": "пять", "unit": "штук", "total": "345", "category": "Инвентарь"}, "id": "ru-626"}
+{"intent": "sale", "slots": {"date": "31 сентября 2026", "quantity": "3", "unit": "кг", "title": "мёда", "per": "710"}, "id": "ru-627"}
+{"intent": "animal", "slots": {"date": "вчера", "quantity": "6,75", "species": "овец"}, "id": "ru-628"}
+{"intent": "expense", "slots": {"category": "Корма", "date": "вчера", "quantity": "0", "unit": "кг", "title": "ржи", "per": "27"}, "id": "ru-629"}
+{"intent": "sale", "slots": {"quantity": "16", "unit": "штук", "title": "яиц", "buyer": "Учебному покупателю А", "per": "минус 11"}, "id": "ru-630"}
+{"intent": "production", "slots": {"date": "вчера", "quantity": "380", "unit": "мл", "title": "мёда"}, "id": "ru-631"}
+{"intent": "other", "slots": {}, "id": "ru-632"}
+{"intent": "other", "slots": {}, "id": "ru-633"}
+{"intent": "other", "slots": {}, "id": "ru-634"}
+{"intent": "other", "slots": {}, "id": "ru-635"}
+{"intent": "other", "slots": {}, "id": "ru-636"}
+{"intent": "other", "slots": {}, "id": "ru-637"}
+{"intent": "other", "slots": {}, "id": "ru-638"}
+{"intent": "other", "slots": {}, "id": "ru-639"}
+{"intent": "help", "slots": {}, "id": "ru-640"}
+{"intent": "sale", "slots": {"date": "14 ноября", "quantity": "750", "unit": "г", "title": "сыра", "buyer": "Учебному покупателю А"}, "id": "ru-641"}
+{"intent": "answer", "slots": {"total": "630"}, "id": "ru-642"}
+{"intent": "edit", "slots": {"per": "840", "unit": "кг"}, "id": "ru-643"}
+{"intent": "confirm", "slots": {}, "id": "ru-644"}
+{"intent": "production", "slots": {"date": "16 ноября", "quantity": "18", "title": "яиц", "name": "Несушки"}, "id": "ru-645"}
+{"intent": "answer", "slots": {"unit": "штуках"}, "id": "ru-646"}
+{"intent": "query", "slots": {"date": "16 ноября"}, "id": "ru-647"}
+{"intent": "edit", "slots": {"quantity": "семнадцать", "unit": "штук"}, "id": "ru-648"}
+{"intent": "expense", "slots": {"category": "Транспорт", "title": "Перевозка овец", "total": "2400"}, "id": "ru-649"}
+{"intent": "edit", "slots": {"date": "2 ноября"}, "id": "ru-650"}
+{"intent": "other", "slots": {}, "id": "ru-651"}
+{"intent": "cancel", "slots": {}, "id": "ru-652"}
+{"intent": "animal", "slots": {"date": "позавчера", "quantity": "13", "species": "кур"}, "id": "ru-653"}
+{"intent": "edit", "slots": {"quantity": "пятнадцать"}, "id": "ru-654"}
+{"intent": "edit", "slots": {"note": "новая партия"}, "id": "ru-655"}
+{"intent": "cancel", "slots": {}, "id": "ru-656"}
+{"intent": "sale", "slots": {"date": "вчера", "origin": "покупного", "title": "молока", "per": "92", "unit": "литр", "buyer": "Учебному покупателю Б"}, "id": "ru-657"}
+{"intent": "answer", "slots": {"quantity": "два с половиной", "unit": "литра"}, "id": "ru-658"}
+{"intent": "edit", "slots": {"buyer": "Магазин Север, второй"}, "id": "ru-659"}
+{"intent": "edit", "slots": {"total": "225"}, "id": "ru-660"}

@@ -5,6 +5,8 @@ import com.zaroslikov.crm.data.room.repository.CrmClientRepositoryImpl
 import com.zaroslikov.crm.data.room.repository.CrmContactRepositoryImpl
 import com.zaroslikov.crm.data.room.repository.CrmInteractionRepositoryImpl
 import com.zaroslikov.crm.data.room.repository.CrmTaskRepositoryImpl
+import com.zaroslikov.crm.data.room.repository.CrmOperationRepositoryImpl
+import com.zaroslikov.crm.domain.repository.CrmOperationRepository
 import com.zaroslikov.crm.domain.repository.CrmBackupRepository
 import com.zaroslikov.crm.domain.repository.CrmClientRepository
 import com.zaroslikov.crm.domain.repository.CrmContactRepository
@@ -19,6 +21,10 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class CrmRepositoryModule {
+
+    @Binds
+    @Singleton
+    abstract fun bindCrmOperationRepository(impl: CrmOperationRepositoryImpl): CrmOperationRepository
 
     @Binds
     @Singleton
