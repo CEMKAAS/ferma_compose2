@@ -17,12 +17,12 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import com.zaroslikov.crm.domain.model.CrmClientActivity
 import com.zaroslikov.crm.domain.model.CrmContactType
 import com.zaroslikov.crm.domain.model.CrmInteractionType
-import com.zaroslikov.crm.ui.theme.blue_4
-import com.zaroslikov.crm.ui.theme.gray_7
-import com.zaroslikov.crm.ui.theme.green_6
-import com.zaroslikov.crm.ui.theme.green_shamrock
-import com.zaroslikov.crm.ui.theme.orang_9
-import com.zaroslikov.crm.ui.theme.purple
+import com.zaroslikov.desing.theme.blue_4
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.purple
 
 // Единые иконки и цвета типов CRM — одинаковые на всех экранах
 

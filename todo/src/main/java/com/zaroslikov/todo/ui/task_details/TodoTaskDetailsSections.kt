@@ -1,7 +1,7 @@
 package com.zaroslikov.todo.ui.task_details
 
-import com.zaroslikov.todo.ui.components.animateTodoTextSize
 import com.zaroslikov.todo.ui.components.TodoTaskListLabel
+import com.zaroslikov.todo.ui.components.animateTodoTextSize
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.expandVertically
@@ -107,54 +107,53 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
+import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_4
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.red_7
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoComment
 import com.zaroslikov.todo.domain.model.DomainTodoLinkedTask
-import com.zaroslikov.todo.domain.model.DomainTodoTask
-import com.zaroslikov.todo.domain.model.DomainTodoTaskItem
 import com.zaroslikov.todo.domain.model.DomainTodoList
 import com.zaroslikov.todo.domain.model.DomainTodoStatus
-import com.zaroslikov.todo.domain.model.TodoLinkType
+import com.zaroslikov.todo.domain.model.DomainTodoTask
+import com.zaroslikov.todo.domain.model.DomainTodoTaskItem
 import com.zaroslikov.todo.domain.model.TodoDefaultStatus
-import com.zaroslikov.todo.ui.components.TodoDoneCircle
-import com.zaroslikov.todo.ui.components.TodoTaskLinkCounters
-import com.zaroslikov.todo.ui.components.TodoTaskTags
-import com.zaroslikov.todo.ui.components.TodoPriorityMarks
-import com.zaroslikov.todo.ui.components.TodoRepeatMetadata
-import com.zaroslikov.todo.ui.components.TodoAssigneesMetadata
-import com.zaroslikov.todo.ui.components.icon
+import com.zaroslikov.todo.domain.model.TodoLinkType
 import com.zaroslikov.todo.domain.model.TodoPriority
-import com.zaroslikov.todo.domain.model.isTodoOverdue
 import com.zaroslikov.todo.domain.model.isDone
+import com.zaroslikov.todo.domain.model.isTodoOverdue
 import com.zaroslikov.todo.domain.model.todoToday
+import com.zaroslikov.todo.ui.components.TodoAssigneesMetadata
 import com.zaroslikov.todo.ui.components.TodoBottomSheet
 import com.zaroslikov.todo.ui.components.TodoChip
-import com.zaroslikov.todo.ui.components.TodoSegmentedButtons
 import com.zaroslikov.todo.ui.components.TodoColorDot
-import com.zaroslikov.todo.ui.components.TodoListBadge
 import com.zaroslikov.todo.ui.components.TodoDatePickerDialog
-import com.zaroslikov.todo.ui.components.TodoTextField
+import com.zaroslikov.todo.ui.components.TodoDoneCircle
+import com.zaroslikov.todo.ui.components.TodoListBadge
+import com.zaroslikov.todo.ui.components.TodoPriorityMarks
+import com.zaroslikov.todo.ui.components.TodoRepeatMetadata
+import com.zaroslikov.todo.ui.components.TodoTaskLinkCounters
+import com.zaroslikov.todo.ui.components.TodoTaskTags
 import com.zaroslikov.todo.ui.components.TodoTimePickerDialog
 import com.zaroslikov.todo.ui.components.color
 import com.zaroslikov.todo.ui.components.displayTitle
+import com.zaroslikov.todo.ui.components.icon
 import com.zaroslikov.todo.ui.components.titleRes
-import com.zaroslikov.todo.ui.theme.black_2
-import com.zaroslikov.todo.ui.theme.todoColor
-import com.zaroslikov.todo.ui.theme.blue_4
-import com.zaroslikov.todo.ui.theme.grey_2
-import com.zaroslikov.todo.ui.theme.gray_7
-import com.zaroslikov.todo.ui.theme.green_shamrock
-import com.zaroslikov.todo.ui.theme.red_7
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collect
-import com.zaroslikov.todo.ui.theme.gray_6
-import com.zaroslikov.todo.ui.theme.gray_8
-import com.zaroslikov.todo.ui.theme.orang_9
-import com.zaroslikov.todo.ui.theme.textBold_16
-import com.zaroslikov.todo.ui.theme.text_14
-import com.zaroslikov.todo.ui.theme.text_16
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.ui.theme.todoColor
-import com.zaroslikov.todo.ui.theme.white
 import com.zaroslikov.todo.util.TodoDayLabels
 import kotlin.math.roundToInt
 import com.zaroslikov.todo.util.dueToDisplay
@@ -1060,14 +1059,15 @@ internal fun TodoLinkSheet(
                 style = text_14,
                 color = gray_7
             )
-            TodoTextField(
+            FermaTextField(
                 value = draft.query,
                 onValueChange = { onIntent(TodoTaskDetailsIntent.LinkQueryChange(it)) },
                 label = stringResource(R.string.todo_search),
                 leadingIcon = Icons.Rounded.Search,
                 placeholder = stringResource(R.string.todo_card_link_search_hint)
             )
-            TodoSegmentedButtons(
+            FermaSegmentedButtons(
+                compact = true,
                 options = listOf(stringResource(R.string.todo_link_filter_unfinished), stringResource(R.string.todo_link_filter_all)),
                 selectedIndex = if (draft.showCompleted) 1 else 0,
                 onSelect = { onIntent(TodoTaskDetailsIntent.LinkShowCompletedChange(it == 1)) }
@@ -1174,7 +1174,7 @@ internal fun TodoCommentEditSheet(
         modifier = Modifier.imePadding(),
         onDismiss = { onIntent(TodoTaskDetailsIntent.CancelEditComment) }
     ) {
-        TodoTextField(
+        FermaTextField(
             value = draft.text,
             onValueChange = { onIntent(TodoTaskDetailsIntent.EditCommentTextChange(it)) },
             label = stringResource(R.string.todo_card_comment_hint),

@@ -44,52 +44,53 @@ import androidx.compose.ui.unit.dp
 import androidx.core.app.NotificationManagerCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.TopAppBarNew
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_13
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.blue_6
-import com.zaroslikov.fermacompose2.blue_7
-import com.zaroslikov.fermacompose2.blue_8
-import com.zaroslikov.fermacompose2.blue_9
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_11
-import com.zaroslikov.fermacompose2.green_8
-import com.zaroslikov.fermacompose2.green_9
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_17
-import com.zaroslikov.fermacompose2.orang_18
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.price_green_2
-import com.zaroslikov.fermacompose2.red_11
-import com.zaroslikov.fermacompose2.red_13
-import com.zaroslikov.fermacompose2.red_14
-import com.zaroslikov.fermacompose2.red_15
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_13
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.blue_6
+import com.zaroslikov.desing.theme.blue_7
+import com.zaroslikov.desing.theme.blue_8
+import com.zaroslikov.desing.theme.blue_9
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_11
+import com.zaroslikov.desing.theme.green_8
+import com.zaroslikov.desing.theme.green_9
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_17
+import com.zaroslikov.desing.theme.orang_18
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.price_green_2
+import com.zaroslikov.desing.theme.red_11
+import com.zaroslikov.desing.theme.red_13
+import com.zaroslikov.desing.theme.red_14
+import com.zaroslikov.desing.theme.red_15
 import com.zaroslikov.fermacompose2.supportFun.file
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CardNewWithTitle
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.IconTransaction2
-import com.zaroslikov.fermacompose2.ui.elements.TextMiniCard
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CardNewWithTitle
+import com.zaroslikov.desing.components.GradientButton
+import com.zaroslikov.desing.components.IconTransaction2
+import com.zaroslikov.desing.components.TextMiniCard
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.fermacompose2.ui.navigation.EventFile
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
-import com.zaroslikov.fermacompose2.violet_3
-import com.zaroslikov.fermacompose2.violet_5
-import com.zaroslikov.fermacompose2.violet_6
-import com.zaroslikov.fermacompose2.violet_8
-import com.zaroslikov.fermacompose2.violet_9
+import com.zaroslikov.desing.theme.violet_3
+import com.zaroslikov.desing.theme.violet_5
+import com.zaroslikov.desing.theme.violet_6
+import com.zaroslikov.desing.theme.violet_8
+import com.zaroslikov.desing.theme.violet_9
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -301,7 +302,7 @@ private fun DataManagementCard(
         SD(
             titleRes = R.string.settings_screen_clear_all_data,
             supportText = stringResource(R.string.settings_screen_delete_all_projects_and_settings),
-            icon = R.drawable.baseline_delete_24,
+            icon = DesingR.drawable.baseline_delete_24,
             color = red_15,
             iconColor = red_14,
             titleColor = error_base,
@@ -514,7 +515,7 @@ fun DeleteWarning(
                 colorIcon = orang_17,
                 colorTitle = orang_17,
                 colorText = red_14,
-                icon = R.drawable.baseline_delete_24,
+                icon = DesingR.drawable.baseline_delete_24,
                 title = R.string.settings_screen_delete_data_title,
                 text = R.string.settings_screen_delete_data_text
             )
@@ -525,7 +526,7 @@ fun DeleteWarning(
                     modifier = Modifier.fillMaxWidth(),
                     text = stringResource(R.string.settings_screen_delete_all_data),
                     onClick = { onDeleteDatabaseClick() },
-                    prefixIconRes = R.drawable.baseline_delete_24,
+                    prefixIconRes = DesingR.drawable.baseline_delete_24,
                     paddingValues = PaddingValues(16.dp),
                     colors = listOf(red_13, error_base)
                 )

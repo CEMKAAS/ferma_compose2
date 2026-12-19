@@ -19,19 +19,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.domain.models.table.template.DomainTemplateTable
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_1
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderButton
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.icon.IconBorder
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
+import com.zaroslikov.desing.theme.black_1
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderButton
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.GradientButton
+import com.zaroslikov.desing.components.IconBorder
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
 
 enum class QrCodeWarningType {
     GLOBAL, LOCAL

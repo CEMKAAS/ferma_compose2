@@ -2,6 +2,7 @@ package com.zaroslikov.fermacompose2.supportFun
 
 import android.content.Context
 import androidx.core.content.ContextCompat.getString
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
 import java.text.NumberFormat
 import java.time.Instant
@@ -92,7 +93,7 @@ fun getImageWriteOff(
     return if (status)
         R.drawable.baseline_cottage_24
     else
-        R.drawable.baseline_delete_24
+        DesingR.drawable.baseline_delete_24
 }
 
 
@@ -268,7 +269,7 @@ fun getVersionToStringError(version: Int): Int {
     return when (version) {
         0 -> R.string.error_no_weight_animal
         1 -> R.string.error_no_height_animal
-        2 -> R.string.error_no_count_product
+        2 -> DesingR.string.error_missing_quantity
         3 -> R.string.error_no_vaccination
         else -> R.string.is_empty
     }
@@ -310,7 +311,7 @@ fun getVersionToButtonMessage(version: Int): Int {
         1 -> R.string.button_sale_message_no_height
         2 -> R.string.button_sale_message_no_count
         3 -> R.string.button_sale_message_no_vaccination
-        else -> R.string.button_add
+        else -> DesingR.string.button_add
     }
 }
 

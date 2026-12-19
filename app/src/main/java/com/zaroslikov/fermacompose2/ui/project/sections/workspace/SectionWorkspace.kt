@@ -34,12 +34,12 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.grey_3
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.grey_3
 import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toDrawRes
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.text_10
+import com.zaroslikov.desing.theme.text_10
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.AddScreen
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.AddViewModel
@@ -51,7 +51,7 @@ import com.zaroslikov.fermacompose2.ui.project.sections.sale.list_screen.SaleScr
 import com.zaroslikov.fermacompose2.ui.project.sections.sale.list_screen.SaleViewModel
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.WriteOffScreen
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.WriteOffViewModel
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.white
 import kotlinx.coroutines.launch
 
 object HomeDestination : NavigationDestination {

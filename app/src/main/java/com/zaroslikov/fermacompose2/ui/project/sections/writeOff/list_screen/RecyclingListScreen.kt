@@ -22,18 +22,18 @@ import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.supportFun.dateBuilder
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.TopAppBarBack
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.EmptyBookmark
-import com.zaroslikov.fermacompose2.ui.elements.textBold_16
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.TopAppBarBack
+import com.zaroslikov.desing.components.CircularProgress
+import com.zaroslikov.desing.components.EmptyBookmark
+import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingMinuteRefresh
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingProductsBrief
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingRawLine
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseSectionSummary
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseSummaryMetric
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.violet_3
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.violet_3
 
 internal object RecyclingListDestination {
     const val route = "warehouse_recycling"

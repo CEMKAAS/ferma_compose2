@@ -31,23 +31,23 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.textBold_14
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.TodoListIcon
 import com.zaroslikov.todo.ui.components.TodoBottomSheet
 import com.zaroslikov.todo.ui.components.TodoColorPickerRow
 import com.zaroslikov.todo.ui.components.TodoListBadge
-import com.zaroslikov.todo.ui.components.TodoTextField
 import com.zaroslikov.todo.ui.components.imageVector
 import com.zaroslikov.todo.ui.components.titleRes
-import com.zaroslikov.todo.ui.theme.gray_6
-import com.zaroslikov.todo.ui.theme.gray_7
-import com.zaroslikov.todo.ui.theme.green_6
-import com.zaroslikov.todo.ui.theme.marengo
-import com.zaroslikov.todo.ui.theme.textBold_14
-import com.zaroslikov.todo.ui.theme.textBold_16
-import com.zaroslikov.todo.ui.theme.text_12
 import com.zaroslikov.todo.ui.theme.todoColor
-import com.zaroslikov.todo.ui.theme.white
 
 /** Значков в ряду сетки выбора. */
 private const val ICONS_PER_ROW = 6
@@ -104,7 +104,7 @@ fun TodoTitleColorSheet(
                 iconSize = 36.dp,
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             )
-        TodoTextField(
+        FermaTextField(
             value = if (form.titleEditable) form.title else lockedTitle,
             onValueChange = onTitleChange,
             label = stringResource(R.string.todo_field_title),

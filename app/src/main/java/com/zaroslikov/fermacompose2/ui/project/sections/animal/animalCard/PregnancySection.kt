@@ -19,24 +19,25 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyDates
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyProgress
 import com.zaroslikov.domain.models.animal.pregnancy.SpeciesPregnancyNorms
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.animal_1
-import com.zaroslikov.fermacompose2.animal_2
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.green_15
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.red_14
-import com.zaroslikov.fermacompose2.ui.elements.AlertDialog.AlertDialogStandard
-import com.zaroslikov.fermacompose2.ui.elements.BorderButton
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.animal_2
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.green_15
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.red_14
+import com.zaroslikov.desing.components.AlertDialogStandard
+import com.zaroslikov.desing.components.BorderButton
+import com.zaroslikov.desing.components.GradientButton
 import com.zaroslikov.fermacompose2.ui.elements.SecondAnimalCard
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.textBold_16
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.AnimalParameter
 
 /**
@@ -51,7 +52,7 @@ fun PregnancySection(
     onStartClick: () -> Unit
 ) {
     SecondAnimalCard(
-        icon = R.drawable.baseline_calendar_month_24,
+        icon = DesingR.drawable.baseline_calendar_month_24,
         intRes = R.string.pregnancy_title
     ) {
         val active = state.activePregnancy
@@ -65,7 +66,7 @@ fun PregnancySection(
                 AnimalParameter(
                     titleParameter = R.string.pregnancy_mating_date,
                     parameter = active.matingDate,
-                    icon = R.drawable.baseline_calendar_month_24,
+                    icon = DesingR.drawable.baseline_calendar_month_24,
                     iconColor = animal_1,
                     iconColorSecond = green_15,
                     isMore = true,
@@ -169,7 +170,7 @@ fun ArchivePregnancyDialog(
 ) {
     AlertDialogStandard(
         titleRes = R.string.pregnancy_archive_interrupt_title,
-        iconRes = R.drawable.baseline_archive_24,
+        iconRes = DesingR.drawable.baseline_archive_24,
         titleBackgroundColor = orang_4,
         onDismissRequest = onDismissRequest,
         onClick = { onConfirm(true) },
@@ -188,7 +189,7 @@ fun ArchivePregnancyDialog(
             BorderButton(
                 modifier = Modifier.fillMaxWidth(),
                 text = stringResource(R.string.pregnancy_archive_keep),
-                iconRes = R.drawable.baseline_archive_24,
+                iconRes = DesingR.drawable.baseline_archive_24,
                 onClick = { onConfirm(false) }
             )
         }

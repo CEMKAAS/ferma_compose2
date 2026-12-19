@@ -23,18 +23,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.domain.models.DomainAnimalTable.DomainAnimalTable
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.animal_1
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.gray_4
-import com.zaroslikov.fermacompose2.green_15
-import com.zaroslikov.fermacompose2.marengo
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.gray_4
+import com.zaroslikov.desing.theme.green_15
+import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.fermacompose2.supportFun.getAgeFromDate
 import com.zaroslikov.fermacompose2.ui.elements.SecondAnimalCard
-import com.zaroslikov.fermacompose2.ui.elements.text_14
+import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.AnimalParameter
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.violet_3
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.violet_3
 
 /** Сколько детей видно до «Показать все». */
 private const val CHILDREN_PREVIEW = 3

@@ -49,21 +49,22 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsControllerCompat
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_1
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.gray_8
-import com.zaroslikov.fermacompose2.green_6
-import com.zaroslikov.fermacompose2.green_8
-import com.zaroslikov.fermacompose2.green_shamrock
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.textBold_16
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.black_1
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_8
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.GradientButton
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.white
 import kotlinx.coroutines.launch
 
 @Composable
@@ -148,7 +149,7 @@ private fun TitleAppBar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = dimensionResource(id = R.dimen.padding_medium)),
+            .padding(horizontal = dimensionResource(id = DesingR.dimen.padding_medium)),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -194,7 +195,7 @@ private fun ButtonBar(
     onNextClick: () -> Unit
 ) {
     Column(
-        modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_medium)),
+        modifier = Modifier.padding(horizontal = dimensionResource(id = DesingR.dimen.padding_medium)),
         verticalArrangement = Arrangement.spacedBy(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {

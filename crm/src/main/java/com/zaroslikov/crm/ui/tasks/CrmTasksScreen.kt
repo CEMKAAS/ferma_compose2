@@ -43,25 +43,25 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.crm.R
 import com.zaroslikov.crm.ui.base.CrmUiEvent
-import com.zaroslikov.crm.ui.components.CrmCard
-import com.zaroslikov.crm.ui.components.CrmConfirmDialog
-import com.zaroslikov.crm.ui.components.CrmEmptyState
-import com.zaroslikov.crm.ui.components.CrmFab
-import com.zaroslikov.crm.ui.components.CrmSegmentedButtons
-import com.zaroslikov.crm.ui.components.CrmTopBar
-import com.zaroslikov.crm.ui.theme.black_2
-import com.zaroslikov.crm.ui.theme.error_base
-import com.zaroslikov.crm.ui.theme.gray_7
-import com.zaroslikov.crm.ui.theme.gray_8
-import com.zaroslikov.crm.ui.theme.green_6
-import com.zaroslikov.crm.ui.theme.green_shamrock
-import com.zaroslikov.crm.ui.theme.red_light
-import com.zaroslikov.crm.ui.theme.textBold_14
-import com.zaroslikov.crm.ui.theme.textBold_16
-import com.zaroslikov.crm.ui.theme.text_12
-import com.zaroslikov.crm.ui.theme.text_14
-import com.zaroslikov.crm.ui.theme.white
 import com.zaroslikov.crm.util.isoToDisplay
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaConfirmDialog
+import com.zaroslikov.desing.components.feature.FermaEmptyState
+import com.zaroslikov.desing.components.feature.FermaFab
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
+import com.zaroslikov.desing.components.feature.FermaTopBar
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.red_light
+import com.zaroslikov.desing.theme.textBold_14
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.white
 
 @Composable
 fun CrmTasksScreen(
@@ -83,10 +83,10 @@ fun CrmTasksScreen(
     }
 
     Scaffold(
-        topBar = { CrmTopBar(title = stringResource(R.string.crm_tasks_title), navigateBack = navigateBack) },
+        topBar = { FermaTopBar(title = stringResource(R.string.crm_tasks_title), navigateBack = navigateBack) },
         snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
-            CrmFab(
+            FermaFab(
                 onClick = { viewModel.onIntent(CrmTasksIntent.OpenSheet) },
                 contentDescription = stringResource(R.string.crm_new_task)
             )
@@ -110,7 +110,7 @@ fun CrmTasksScreen(
         )
 
     state.taskToDelete?.let { task ->
-        CrmConfirmDialog(
+        FermaConfirmDialog(
             title = stringResource(R.string.crm_delete_task_title),
             text = stringResource(R.string.crm_delete_task_text, task.title),
             confirmText = stringResource(R.string.crm_delete),
@@ -128,7 +128,7 @@ private fun CrmTasksBody(
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier.fillMaxSize()) {
-        CrmSegmentedButtons(
+        FermaSegmentedButtons(
             options = listOf(
                 stringResource(R.string.crm_tasks_active),
                 stringResource(R.string.crm_tasks_done)
@@ -144,7 +144,7 @@ private fun CrmTasksBody(
 
             state.groups.isEmpty() -> {
                 val isDone = state.tab == CrmTasksTab.DONE
-                CrmEmptyState(
+                FermaEmptyState(
                     icon = if (isDone) Icons.Rounded.TaskAlt else Icons.Rounded.EventAvailable,
                     title = stringResource(if (isDone) R.string.crm_tasks_done_empty_title else R.string.crm_tasks_empty_title),
                     text = stringResource(if (isDone) R.string.crm_tasks_done_empty_text else R.string.crm_tasks_empty_text),
@@ -207,7 +207,7 @@ fun CrmTaskRow(
     onDelete: (() -> Unit)? = null
 ) {
     val task = item.task
-    CrmCard(
+    FermaCard(
         modifier = modifier.fillMaxWidth(),
         containerColor = if (isOverdue) red_light else white,
         padding = PaddingValues(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),

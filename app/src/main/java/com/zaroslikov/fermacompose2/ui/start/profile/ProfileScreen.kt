@@ -32,44 +32,45 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_13
-import com.zaroslikov.fermacompose2.blue_14
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.blue_8
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_13
-import com.zaroslikov.fermacompose2.green_8
-import com.zaroslikov.fermacompose2.green_9
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.grey_3
-import com.zaroslikov.fermacompose2.orang_17
-import com.zaroslikov.fermacompose2.orang_18
-import com.zaroslikov.fermacompose2.orang_2
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.orang_8
-import com.zaroslikov.fermacompose2.price_green_2
-import com.zaroslikov.fermacompose2.red_11
-import com.zaroslikov.fermacompose2.red_12
-import com.zaroslikov.fermacompose2.red_14
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_13
+import com.zaroslikov.desing.theme.blue_14
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.blue_8
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_13
+import com.zaroslikov.desing.theme.green_8
+import com.zaroslikov.desing.theme.green_9
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.grey_3
+import com.zaroslikov.desing.theme.orang_17
+import com.zaroslikov.desing.theme.orang_18
+import com.zaroslikov.desing.theme.orang_2
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.orang_8
+import com.zaroslikov.desing.theme.price_green_2
+import com.zaroslikov.desing.theme.red_11
+import com.zaroslikov.desing.theme.red_12
+import com.zaroslikov.desing.theme.red_14
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
-import com.zaroslikov.fermacompose2.ui.elements.IconTransaction2
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.CircularProgress
+import com.zaroslikov.desing.components.IconTransaction2
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNew
-import com.zaroslikov.fermacompose2.ui.elements.TopAppBarBack
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.text_24
-import com.zaroslikov.fermacompose2.ui.elements.text_30
+import com.zaroslikov.desing.components.TopAppBarBack
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.text_24
+import com.zaroslikov.desing.theme.text_30
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
@@ -239,7 +240,7 @@ private fun ProjectSection(
                 fourthContainerColor = ghostly_white,
                 fourthTitleRes = R.string.card_scrap,
                 fourthTitleColor = grey_3,
-                fourthIconRes = R.drawable.baseline_delete_24,
+                fourthIconRes = DesingR.drawable.baseline_delete_24,
                 fourthValue = scrap,
                 fourthValueSuffix = priceSuffix,
                 fourthValueColor = gray_7,

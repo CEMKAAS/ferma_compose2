@@ -14,16 +14,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.domain.models.table.DomainProjectTable
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.alabaster
-import com.zaroslikov.fermacompose2.black_1
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.green_shamrock
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderButton
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.MessageNoData2
-import com.zaroslikov.fermacompose2.ui.elements.text_14
+import com.zaroslikov.desing.theme.alabaster
+import com.zaroslikov.desing.theme.black_1
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderButton
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.MessageNoData2
+import com.zaroslikov.desing.theme.text_14
 import kotlin.collections.forEach
 
 @Composable

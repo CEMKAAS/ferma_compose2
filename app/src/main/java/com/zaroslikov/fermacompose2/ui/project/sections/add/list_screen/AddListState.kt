@@ -23,8 +23,8 @@ import com.zaroslikov.fermacompose2.base.state.SearchState
 import com.zaroslikov.fermacompose2.base.state.SectionState
 import com.zaroslikov.fermacompose2.base.state.TemplateState
 import com.zaroslikov.fermacompose2.base.state.UiState
-import com.zaroslikov.fermacompose2.green_shamrock
-import com.zaroslikov.fermacompose2.price_green
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.price_green
 import com.zaroslikov.fermacompose2.supportFun.dateToday
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeWarningType
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent

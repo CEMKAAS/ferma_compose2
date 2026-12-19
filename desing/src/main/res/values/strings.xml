@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="desing_back">Назад</string>
+    <string name="desing_all">Все</string>
+    <string name="show_all_count">Показать все (%s)</string>
+    <string name="button_add">Добавить</string>
+    <string name="button_archive">В архив</string>
+    <string name="button_cancel">Отмена</string>
+    <string name="button_delete">Удалить</string>
+    <string name="button_edit_2">Изменить</string>
+    <string name="button_refresh">Обновить</string>
+    <string name="button_save">Сохранить</string>
+    <string name="button_text_cancel_2">Отменить</string>
+    <string name="button_text_edit_title">Сохранить изменения</string>
+    <string name="button_text_great">Отлично!</string>
+    <string name="button_text_take">Принять</string>
+    <string name="button_wrap">Свернуть</string>
+    <string name="date_picker_range_title">Выберите период</string>
+    <string name="date_picker_title">Установка даты</string>
+    <string name="error_missing_quantity">Количество не указано!</string>
+    <string name="item_entry_title">Add Item</string>
+    <string name="empty_state_press_button">Нажмите на кнопку</string>
+    <string name="empty_state_at_bottom">внизу экрана</string>
+</resources>

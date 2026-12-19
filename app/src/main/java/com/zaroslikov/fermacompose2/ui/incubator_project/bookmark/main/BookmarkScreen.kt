@@ -35,79 +35,80 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.TypeEgg
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.blue_13
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.blue_8
-import com.zaroslikov.fermacompose2.blue_9
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_11
-import com.zaroslikov.fermacompose2.green_12
-import com.zaroslikov.fermacompose2.green_13
-import com.zaroslikov.fermacompose2.green_5
-import com.zaroslikov.fermacompose2.green_6
-import com.zaroslikov.fermacompose2.green_8
-import com.zaroslikov.fermacompose2.green_9
-import com.zaroslikov.fermacompose2.green_g_2
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_12
-import com.zaroslikov.fermacompose2.orang_15
-import com.zaroslikov.fermacompose2.orang_16
-import com.zaroslikov.fermacompose2.orang_2
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_8
-import com.zaroslikov.fermacompose2.orang_9
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.price_green_2
-import com.zaroslikov.fermacompose2.red_11
-import com.zaroslikov.fermacompose2.red_12
-import com.zaroslikov.fermacompose2.red_13
-import com.zaroslikov.fermacompose2.red_14
-import com.zaroslikov.fermacompose2.red_15
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.blue_13
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.blue_8
+import com.zaroslikov.desing.theme.blue_9
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_11
+import com.zaroslikov.desing.theme.green_12
+import com.zaroslikov.desing.theme.green_13
+import com.zaroslikov.desing.theme.green_5
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_8
+import com.zaroslikov.desing.theme.green_9
+import com.zaroslikov.desing.theme.green_g_2
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_12
+import com.zaroslikov.desing.theme.orang_15
+import com.zaroslikov.desing.theme.orang_16
+import com.zaroslikov.desing.theme.orang_2
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_8
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.price_green_2
+import com.zaroslikov.desing.theme.red_11
+import com.zaroslikov.desing.theme.red_12
+import com.zaroslikov.desing.theme.red_13
+import com.zaroslikov.desing.theme.red_14
+import com.zaroslikov.desing.theme.red_15
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.BigButton
-import com.zaroslikov.fermacompose2.ui.elements.BigColorCard
-import com.zaroslikov.fermacompose2.ui.elements.BorderButton
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.EmptyBookmark
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.IconTransaction2
-import com.zaroslikov.fermacompose2.ui.elements.NeonGlowFab
-import com.zaroslikov.fermacompose2.ui.elements.TextField.BaseOutlinedTextNew3
-import com.zaroslikov.fermacompose2.ui.elements.TopAppBarBack
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.text_18
-import com.zaroslikov.fermacompose2.ui.elements.text_20
-import com.zaroslikov.fermacompose2.ui.elements.text_24
-import com.zaroslikov.fermacompose2.ui.elements.text_36
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.BaseSlider
+import com.zaroslikov.desing.components.BigButton
+import com.zaroslikov.desing.components.BigColorCard
+import com.zaroslikov.desing.components.BorderButton
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.CircularProgress
+import com.zaroslikov.desing.components.EmptyBookmark
+import com.zaroslikov.desing.components.GradientButton
+import com.zaroslikov.desing.components.IconTransaction2
+import com.zaroslikov.desing.components.NeonGlowFab
+import com.zaroslikov.desing.components.BaseOutlinedTextNew3
+import com.zaroslikov.desing.components.TopAppBarBack
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.text_18
+import com.zaroslikov.desing.theme.text_20
+import com.zaroslikov.desing.theme.text_24
+import com.zaroslikov.desing.theme.text_36
+import com.zaroslikov.desing.components.BaseSlider
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.elements.AdsCard
 import com.zaroslikov.fermacompose2.ui.incubator_project.journal.TranslucentCard
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.animalCard.NoteWidget
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.violet_10
-import com.zaroslikov.fermacompose2.violet_11
-import com.zaroslikov.fermacompose2.violet_12
-import com.zaroslikov.fermacompose2.violet_13
-import com.zaroslikov.fermacompose2.violet_14
-import com.zaroslikov.fermacompose2.violet_15
-import com.zaroslikov.fermacompose2.violet_3
-import com.zaroslikov.fermacompose2.violet_5
-import com.zaroslikov.fermacompose2.violet_6
-import com.zaroslikov.fermacompose2.violet_8
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.violet_10
+import com.zaroslikov.desing.theme.violet_11
+import com.zaroslikov.desing.theme.violet_12
+import com.zaroslikov.desing.theme.violet_13
+import com.zaroslikov.desing.theme.violet_14
+import com.zaroslikov.desing.theme.violet_15
+import com.zaroslikov.desing.theme.violet_3
+import com.zaroslikov.desing.theme.violet_5
+import com.zaroslikov.desing.theme.violet_6
+import com.zaroslikov.desing.theme.violet_8
+import com.zaroslikov.desing.theme.white
 
 
 object BookmarkDestination : NavigationDestination {
@@ -286,7 +287,7 @@ private fun BookmarkContainer(
             colors = if (state.isCompleteModeEnd) listOf(green_6, green_5)
             else listOf(orang_15, red_13),
             text = stringResource(R.string.bookmark_screen_сomplete_incubation),
-            prefixIconRes = R.drawable.icon_check,
+            prefixIconRes = DesingR.drawable.icon_check,
             isShadow = true,
             paddingValues = PaddingValues(vertical = 14.dp)
         ) {
@@ -415,7 +416,7 @@ private fun MainCard(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight(),
-                        iconRes = R.drawable.baseline_calendar_month_24,
+                        iconRes = DesingR.drawable.baseline_calendar_month_24,
                         value = dateBegin,
                         time = time,
                         supText = stringResource(R.string.bookmark_screen_mortgaged)
@@ -527,7 +528,7 @@ private fun CurrentParameters(
             )
             BorderButton(
                 text = stringResource(R.string.bookmark_screen_schedule),
-                iconRes = R.drawable.baseline_calendar_month_24,
+                iconRes = DesingR.drawable.baseline_calendar_month_24,
                 borderColor = orang_5,
                 textColor = orang_12,
                 iconColor = orang_12,
@@ -876,7 +877,7 @@ fun BottomPanel(
             modifier = Modifier.weight(1f),
             shape = RoundedCornerShape(8.dp),
             backgroundColor = white,
-            text = stringResource(R.string.button_cancel),
+            text = stringResource(DesingR.string.button_cancel),
             onClick = onCloseClick
         )
         GradientButton(

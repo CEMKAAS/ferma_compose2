@@ -10,14 +10,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.list.typeEggList
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.orang_15
-import com.zaroslikov.fermacompose2.orang_9
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.CardNewWithTitle
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
+import com.zaroslikov.desing.theme.orang_15
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.CardNewWithTitle
+import com.zaroslikov.desing.components.GradientButton
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedNumberNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedPriceInputNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
@@ -216,7 +217,7 @@ private fun SaveButton(
 ) {
     GradientButton(
         modifier = Modifier.fillMaxWidth(),
-        text = stringResource(if (isInsertProject) R.string.entry_bookmark_screen_save else R.string.button_text_edit_title),
+        text = stringResource(if (isInsertProject) R.string.entry_bookmark_screen_save else DesingR.string.button_text_edit_title),
         onClick = {
             if (isInsertProject) onInsertClick()
             else onUpdateClick()

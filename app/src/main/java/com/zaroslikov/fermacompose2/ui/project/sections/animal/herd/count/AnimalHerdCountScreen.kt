@@ -26,11 +26,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Checkbox
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.text_16
+import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.theme.text_16
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -44,7 +45,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
-import com.zaroslikov.fermacompose2.ui.elements.ExpandableRows
+import com.zaroslikov.desing.components.ExpandableRows
 import androidx.compose.ui.semantics.Role
 import androidx.compose.material3.Surface
 import androidx.compose.ui.draw.clip
@@ -76,30 +77,30 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.domain.models.enums.AnimalCountVersion
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.group.GroupSexCountFields
-import com.zaroslikov.fermacompose2.animal_1
-import com.zaroslikov.fermacompose2.animal_2
-import com.zaroslikov.fermacompose2.gray_4
-import com.zaroslikov.fermacompose2.green_15
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.marengo
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.animal_2
+import com.zaroslikov.desing.theme.gray_4
+import com.zaroslikov.desing.theme.green_15
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toDrawRes
 import com.zaroslikov.fermacompose2.supportFun.toIndicationStatus
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
+import com.zaroslikov.desing.components.CardFieldNew
 import com.zaroslikov.fermacompose2.ui.elements.CountColorGradientCard
-import com.zaroslikov.fermacompose2.ui.elements.FabMenuEntries
-import com.zaroslikov.fermacompose2.ui.elements.FabMenuEntry
+import com.zaroslikov.desing.components.FabMenuEntries
+import com.zaroslikov.desing.components.FabMenuEntry
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.AnimalEntryBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.AnimalListIntent
-import com.zaroslikov.fermacompose2.ui.elements.TopAppBarBack
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.textBold_16
-import com.zaroslikov.fermacompose2.ui.elements.textBold_18
+import com.zaroslikov.desing.components.TopAppBarBack
+import com.zaroslikov.desing.components.CircularProgress
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.textBold_18
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.animalCard.GroupConfirmDialog
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.group.MergeAnimalsBottomSheet
@@ -173,7 +174,7 @@ fun AnimalHerdCountScreen(
                     items = listOf(
                         // Новое животное — та же форма, что в списке животных; с ценой — покупка
                         FabMenuEntry(
-                            title = stringResource(R.string.button_add),
+                            title = stringResource(DesingR.string.button_add),
                             iconRes = AnimalCountVersion.ADD.toDrawRes(),
                             colors = AnimalCountVersion.ADD.toColorList(),
                             onClick = { viewModel.onAnimalEntryIntent(AnimalListIntent.OpenBottomSheetEntry(true)) }

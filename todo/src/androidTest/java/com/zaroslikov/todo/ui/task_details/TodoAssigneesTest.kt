@@ -23,9 +23,9 @@ import androidx.test.espresso.action.GeneralClickAction
 import androidx.test.espresso.action.Press
 import androidx.test.espresso.action.Tap
 import androidx.test.espresso.matcher.ViewMatchers.isRoot
+import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.todo.domain.model.DomainTodoTask
 import com.zaroslikov.todo.domain.model.DomainTodoTaskItem
-import com.zaroslikov.todo.ui.theme.green_shamrock
 import org.junit.Rule
 import org.junit.Test
 

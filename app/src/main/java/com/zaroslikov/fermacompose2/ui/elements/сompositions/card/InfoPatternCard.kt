@@ -14,13 +14,13 @@ import androidx.compose.ui.unit.sp
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.template.DomainTemplateTable
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.grey
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
 
 @Composable
 fun InfoPatternCard(

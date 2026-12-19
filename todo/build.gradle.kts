@@ -54,6 +54,8 @@ kotlin {
 }
 
 dependencies {
+    implementation(project(":desing"))
+
     // Compose
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)

@@ -43,32 +43,33 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.FilterDate
 import com.zaroslikov.domain.models.enums.FinanceCategory
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_1
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.blue_13
-import com.zaroslikov.fermacompose2.blue_14
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.blue_8
-import com.zaroslikov.fermacompose2.blue_9
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_7
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_2
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.red_10
+import com.zaroslikov.desing.theme.black_1
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.blue_13
+import com.zaroslikov.desing.theme.blue_14
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.blue_8
+import com.zaroslikov.desing.theme.blue_9
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_7
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_2
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.red_10
 import com.zaroslikov.fermacompose2.supportFun.toBorderCard
 import com.zaroslikov.fermacompose2.supportFun.toColorIconBorderSecond
 import com.zaroslikov.fermacompose2.supportFun.toColorIconSecond
@@ -78,36 +79,36 @@ import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.fermacompose2.supportFun.toTitleResId
 import com.zaroslikov.fermacompose2.supportFun.toTitleSecondResId
 import com.zaroslikov.fermacompose2.supportFun.toTransactionDrawRes
-import com.zaroslikov.fermacompose2.ui.elements.BigColorCard
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.CategoryBorderCard
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
+import com.zaroslikov.desing.components.BigColorCard
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.CategoryBorderCard
+import com.zaroslikov.desing.components.CircularProgress
 import com.zaroslikov.fermacompose2.ui.elements.CountColorCard
-import com.zaroslikov.fermacompose2.ui.elements.IconAndTextNew
-import com.zaroslikov.fermacompose2.ui.elements.IconFinance
-import com.zaroslikov.fermacompose2.ui.elements.IconText
-import com.zaroslikov.fermacompose2.ui.elements.IconTransaction2
-import com.zaroslikov.fermacompose2.ui.elements.TopAppBarBack
-import com.zaroslikov.fermacompose2.ui.elements.modifierBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.text_18
-import com.zaroslikov.fermacompose2.ui.elements.text_24
-import com.zaroslikov.fermacompose2.ui.elements.text_36
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.CircleShape
+import com.zaroslikov.desing.components.IconAndTextNew
+import com.zaroslikov.desing.components.IconFinance
+import com.zaroslikov.desing.components.IconText
+import com.zaroslikov.desing.components.IconTransaction2
+import com.zaroslikov.desing.components.TopAppBarBack
+import com.zaroslikov.desing.components.modifierBottomSheet
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.text_18
+import com.zaroslikov.desing.theme.text_24
+import com.zaroslikov.desing.theme.text_36
+import com.zaroslikov.desing.components.CircleShape
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.FilterDateElement
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.BaseSlider
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.DateRangePickerModal
+import com.zaroslikov.desing.components.BaseSlider
+import com.zaroslikov.desing.components.DateRangePickerModal
 import com.zaroslikov.fermacompose2.ui.finance.TransactionFinanceCard
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
 import com.zaroslikov.fermacompose2.ui.elements.AdsCard
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.white
 
 
 object FinanceIncomeExpensesDestination : NavigationDestination {
@@ -697,7 +698,7 @@ private fun TransitionGroupCard(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 IconAndTextNew(
-                    iconRes = R.drawable.baseline_calendar_month_24,
+                    iconRes = DesingR.drawable.baseline_calendar_month_24,
                     valueString = "${dateList[0]} ${stringResource(monthToResString(dateList[1].toInt()))} ${dateList[2]}",
                     iconColor = grey
                 )
@@ -705,7 +706,7 @@ private fun TransitionGroupCard(
                     val (iconRes, valueString) = if (status)
                         R.drawable.baseline_cottage_24 to R.string.ration_button_own_needs
                     else
-                        R.drawable.baseline_delete_24 to R.string.ration_button_disposal
+                        DesingR.drawable.baseline_delete_24 to R.string.ration_button_disposal
                     IconAndTextNew(
                         iconRes = iconRes,
                         valueString = stringResource(valueString),

@@ -39,41 +39,42 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.table.DomainBookmark
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.blue_4
-import com.zaroslikov.fermacompose2.blue_9
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_11
-import com.zaroslikov.fermacompose2.green_6
-import com.zaroslikov.fermacompose2.green_9
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_2
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.orang_8
-import com.zaroslikov.fermacompose2.price_green_2
-import com.zaroslikov.fermacompose2.red_13
-import com.zaroslikov.fermacompose2.ui.elements.BorderButton
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.ButtonForGroupButtons
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.IconText
-import com.zaroslikov.fermacompose2.ui.elements.TextField.BaseOutlinedTextNew4
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.GroupButton
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.blue_4
+import com.zaroslikov.desing.theme.blue_9
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_11
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_9
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_2
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.orang_8
+import com.zaroslikov.desing.theme.price_green_2
+import com.zaroslikov.desing.theme.red_13
+import com.zaroslikov.desing.components.BorderButton
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.ButtonForGroupButtons
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.IconText
+import com.zaroslikov.desing.components.BaseOutlinedTextNew4
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.components.GroupButton
 import com.zaroslikov.fermacompose2.ui.project.finance.analysis.FinanceAnalysisEnum
 import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
-import com.zaroslikov.fermacompose2.violet_4
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.violet_4
+import com.zaroslikov.desing.theme.white
 import io.appmetrica.analytics.impl.L
 import kotlinx.coroutines.launch
 import kotlin.collections.forEach
@@ -127,7 +128,7 @@ private fun TemplatesCard(
 ) {
     var isShowFastAddProduct by rememberSaveable { mutableStateOf(false) }
     val icon =
-        if (isShowFastAddProduct) R.drawable.icon_keyboard_arrow_up else R.drawable.icon_keyboard_arrow_down
+        if (isShowFastAddProduct) DesingR.drawable.icon_keyboard_arrow_up else DesingR.drawable.icon_keyboard_arrow_down
     BorderCard(
         borderColor = blue_9,
         containerColor = blue_3,
@@ -280,7 +281,7 @@ private fun TitleRow() {
     ) {
         IconToggle(
             stringRes = R.string.entry_bookmark_day_tooltip,
-            iconRes = R.drawable.baseline_calendar_month_24,
+            iconRes = DesingR.drawable.baseline_calendar_month_24,
             iconColor = dark
         )
         IconToggle(

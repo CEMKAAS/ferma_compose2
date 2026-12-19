@@ -51,6 +51,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.rememberAsyncImagePainter
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.animal.breed.DomainAnimalBreed
 import com.zaroslikov.domain.models.enums.AnimalSpecies
 import com.zaroslikov.domain.models.enums.AppIcon
@@ -61,34 +62,34 @@ import com.zaroslikov.domain.models.list.suffixWeightDayList
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.group.GroupSexCountFields
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.herd.card.GroupHeadsChips
-import com.zaroslikov.fermacompose2.animal_1
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_4
-import com.zaroslikov.fermacompose2.orang_9
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_4
+import com.zaroslikov.desing.theme.orang_9
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyPhase
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyProgress
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.ui.graphics.StrokeCap
-import com.zaroslikov.fermacompose2.animal_2
-import com.zaroslikov.fermacompose2.animal_3
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_8
-import com.zaroslikov.fermacompose2.green_g_3
-import com.zaroslikov.fermacompose2.green_g_4
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.gray_7
+import com.zaroslikov.desing.theme.animal_2
+import com.zaroslikov.desing.theme.animal_3
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.green_g_3
+import com.zaroslikov.desing.theme.green_g_4
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.animalCard.ArchivePregnancyDialog
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CardClips
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CardClips
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.CircularProgress
 import com.zaroslikov.fermacompose2.ui.elements.CountColorGradientCard
 import com.zaroslikov.fermacompose2.ui.elements.DateFactoryCardNew
-import com.zaroslikov.fermacompose2.ui.elements.NeonGlowFab
+import com.zaroslikov.desing.components.NeonGlowFab
 import com.zaroslikov.fermacompose2.ui.elements.TextField.AnimalNameOutlinedTextNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextAnimalBreedNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.DropdownMenuEdit
@@ -99,11 +100,11 @@ import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextSexNew
 import com.zaroslikov.fermacompose2.ui.elements.TopAppBarNavigationNew
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreenLazy
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.textBold_16
+import com.zaroslikov.desing.components.modifierScreenLazy
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.WarningDeleteBottomSheet
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
@@ -112,8 +113,8 @@ import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.Inventory
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.EntryBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.herd.AnimalHerdListCard
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.group.MergeAnimalsBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.TemplateFab
-import com.zaroslikov.fermacompose2.red_14
+import com.zaroslikov.desing.components.TemplateFab
+import com.zaroslikov.desing.theme.red_14
 import java.io.File
 
 
@@ -462,7 +463,7 @@ private fun AnimalContainer(
             title = R.string.message_no_data_title_animals_archive,
             message = R.string.message_no_data_message_animals_archive,
             support = R.string.message_no_data_message_support_animals_archive,
-            icon = R.drawable.baseline_archive_24
+            icon = DesingR.drawable.baseline_archive_24
         ),
         iconColor = animal_1,
         backgroundColor = animal_3,
@@ -536,7 +537,7 @@ fun AnimalCard(
                                         colorBorder = gray_8,
                                         colorText = marengo,
                                         value = stringResource(R.string.alert_dialog_info_archive_animal),
-                                        icon = R.drawable.baseline_archive_24,
+                                        icon = DesingR.drawable.baseline_archive_24,
                                         colorIcon = marengo
                                     )
                             }

@@ -25,23 +25,24 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.animal_3
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.blue_13
-import com.zaroslikov.fermacompose2.green_10
-import com.zaroslikov.fermacompose2.green_8
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_1
-import com.zaroslikov.fermacompose2.orang_20
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.textBold_18
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_18
+import com.zaroslikov.desing.theme.animal_3
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.blue_13
+import com.zaroslikov.desing.theme.green_10
+import com.zaroslikov.desing.theme.green_8
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_1
+import com.zaroslikov.desing.theme.orang_20
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.textBold_18
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_18
 
 @Composable
 fun TrainingScreen(
@@ -90,7 +91,7 @@ private fun TrainingScreen2(
 ) {
     val listRow = listOf(
         R.drawable.icon_add_product to R.string.training_screen_main_ferma_row_1,
-        R.drawable.baseline_delete_24 to R.string.training_screen_main_ferma_row_2,
+        DesingR.drawable.baseline_delete_24 to R.string.training_screen_main_ferma_row_2,
         R.drawable.baseline_pets_24 to R.string.training_screen_main_ferma_row_3,
         R.drawable.weight_24dp_000000_fill0_wght400_grad0_opsz24 to R.string.training_screen_main_ferma_row_4,
         R.drawable.vaccines_24dp_000000_fill0_wght400_grad0_opsz24 to R.string.training_screen_main_ferma_row_5,
@@ -114,7 +115,7 @@ private fun TrainingScreen3(
         R.drawable.outline_analytics_24 to R.string.training_screen_main_incubator_row_1,
         R.drawable.outline_percent_24 to R.string.training_screen_main_incubator_row_2,
         R.drawable.baseline_notifications_none_24 to R.string.training_screen_main_incubator_row_3,
-        R.drawable.icon_list to R.string.training_screen_main_incubator_row_4
+        DesingR.drawable.icon_list to R.string.training_screen_main_incubator_row_4
     )
     Base(
         innerPadding = innerPadding,
@@ -153,9 +154,9 @@ private fun TrainingScreen5(
     innerPadding: PaddingValues
 ) {
     val listRow = listOf(
-        R.drawable.icon_add to R.string.training_screen_main_end_row_1,
+        DesingR.drawable.icon_add to R.string.training_screen_main_end_row_1,
         R.drawable.baseline_notifications_none_24 to R.string.training_screen_main_end_row_2,
-        R.drawable.baseline_archive_24 to R.string.training_screen_main_end_row_3,
+        DesingR.drawable.baseline_archive_24 to R.string.training_screen_main_end_row_3,
         R.drawable.outline_download_24 to R.string.training_screen_main_end_row_4
     )
     Base(
@@ -163,7 +164,7 @@ private fun TrainingScreen5(
         titleRes = R.string.training_screen_main_end_title,
         supportRes = R.string.training_screen_main_end_title_sup,
         list = listRow,
-        iconRes = R.drawable.icon_check,
+        iconRes = DesingR.drawable.icon_check,
         iconColor = price_green,
         backgroundColor = green_8,
     )

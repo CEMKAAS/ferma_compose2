@@ -64,14 +64,14 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
-import com.zaroslikov.todo.ui.theme.black_2
-import com.zaroslikov.todo.ui.theme.gray_7
-import com.zaroslikov.todo.ui.theme.gray_8
-import com.zaroslikov.todo.ui.theme.grey_2
-import com.zaroslikov.todo.ui.theme.textBold_16
-import com.zaroslikov.todo.ui.theme.text_16
-import com.zaroslikov.todo.ui.theme.white
 import kotlinx.coroutines.flow.collect
 
 private class TodoAnimatedAssignee(val name: String, initiallyVisible: Boolean) {

@@ -2,10 +2,7 @@
 <resources>
     <!-- Общие -->
     <string name="crm_title">CRM</string>
-    <string name="crm_back">Назад</string>
-    <string name="crm_all">Все</string>
     <string name="crm_save">Сохранить</string>
-    <string name="crm_cancel">Отмена</string>
     <string name="crm_ok">ОК</string>
     <string name="crm_add">Добавить</string>
     <string name="crm_edit">Редактировать</string>

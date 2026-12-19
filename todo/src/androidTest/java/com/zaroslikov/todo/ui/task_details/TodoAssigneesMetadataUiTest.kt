@@ -11,12 +11,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performScrollTo
+import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.todo.domain.model.DomainTodoTask
 import com.zaroslikov.todo.domain.model.DomainTodoTaskItem
 import com.zaroslikov.todo.ui.components.TodoReminderRow
 import com.zaroslikov.todo.ui.list.TodoCardMeta
 import com.zaroslikov.todo.ui.list.TodoListRow
-import com.zaroslikov.todo.ui.theme.green_shamrock
 import com.zaroslikov.todo.util.TodoDayLabels
 import org.junit.Rule
 import org.junit.Test

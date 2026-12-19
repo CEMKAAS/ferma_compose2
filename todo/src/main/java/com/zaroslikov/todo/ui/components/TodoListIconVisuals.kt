@@ -31,10 +31,10 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.TodoListIcon
-import com.zaroslikov.todo.ui.theme.gray_7
-import com.zaroslikov.todo.ui.theme.white
 
 // Код значка списка → картинка. Только здесь: в БД и бэкапе лежит код (`TodoListIcon.code`)
 

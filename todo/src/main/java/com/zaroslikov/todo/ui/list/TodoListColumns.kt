@@ -72,24 +72,24 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.zaroslikov.todo.ui.components.TodoSubtaskProgress
-import com.zaroslikov.todo.ui.components.TodoReminderRow
-import com.zaroslikov.todo.ui.components.TodoPriorityMarks
-import com.zaroslikov.todo.ui.components.TodoTaskMetadata
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoSection
 import com.zaroslikov.todo.ui.components.TODO_ROW_TITLE_STYLE
-import com.zaroslikov.todo.ui.components.TodoTaskTextEditor
-import com.zaroslikov.todo.ui.components.TodoCard
 import com.zaroslikov.todo.ui.components.TodoDoneCircle
-import com.zaroslikov.todo.ui.components.TodoInlineTitleField
 import com.zaroslikov.todo.ui.components.TodoInfoButton
-import com.zaroslikov.todo.ui.theme.black_2
-import com.zaroslikov.todo.ui.theme.error_base
-import com.zaroslikov.todo.ui.theme.gray_7
-import com.zaroslikov.todo.ui.theme.gray_8
-import com.zaroslikov.todo.ui.theme.text_16
-import com.zaroslikov.todo.ui.theme.white
+import com.zaroslikov.todo.ui.components.TodoInlineTitleField
+import com.zaroslikov.todo.ui.components.TodoPriorityMarks
+import com.zaroslikov.todo.ui.components.TodoReminderRow
+import com.zaroslikov.todo.ui.components.TodoSubtaskProgress
+import com.zaroslikov.todo.ui.components.TodoTaskMetadata
+import com.zaroslikov.todo.ui.components.TodoTaskTextEditor
 import com.zaroslikov.todo.util.TodoDayLabels
 
 // Вид «столбцы»: подсписки горизонтальными столбцами, задачи — карточками, как столбцы
@@ -98,7 +98,7 @@ import com.zaroslikov.todo.util.TodoDayLabels
 
 private val COLUMN_WIDTH = 280.dp
 
-/** Как у [TodoCard]: пунктирная карточка новой задачи той же формы. */
+/** Как у [FermaCard]: пунктирная карточка новой задачи той же формы. */
 private val CARD_SHAPE = RoundedCornerShape(14.dp)
 private val COLUMN_TITLE_STYLE =
     TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold)
@@ -756,7 +756,7 @@ private fun TodoTaskCardBody(
 ) {
     val item = row.item
     val task = item.task
-    TodoCard(
+    FermaCard(
         modifier = Modifier.fillMaxWidth(),
         padding = PaddingValues(0.dp),
         elevation = 2.dp,
@@ -943,7 +943,7 @@ private fun TodoNewCard(
     accent: Color,
     onIntent: (TodoListIntent) -> Unit
 ) {
-    TodoCard(
+    FermaCard(
         modifier = Modifier.fillMaxWidth(),
         padding = PaddingValues(start = 2.dp, end = 12.dp),
         elevation = 2.dp,

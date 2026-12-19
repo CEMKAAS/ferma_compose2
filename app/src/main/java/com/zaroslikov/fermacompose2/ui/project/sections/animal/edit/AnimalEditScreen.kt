@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.animal.breed.DomainAnimalBreed
 import com.zaroslikov.domain.models.enums.AnimalSpecies
 import androidx.compose.ui.Modifier
@@ -26,32 +27,32 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.domain.models.list.suffixWeightDayList
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.group.GroupSexCountFields
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.blue_13
-import com.zaroslikov.fermacompose2.blue_14
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.blue_8
-import com.zaroslikov.fermacompose2.blue_9
-import com.zaroslikov.fermacompose2.green_shamrock
-import com.zaroslikov.fermacompose2.orang_2
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.red_14
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.price_green_2
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.blue_13
+import com.zaroslikov.desing.theme.blue_14
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.blue_8
+import com.zaroslikov.desing.theme.blue_9
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.orang_2
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.red_14
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.price_green_2
+import com.zaroslikov.desing.components.CircularProgress
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.elements.DateFactoryCardNew
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
+import com.zaroslikov.desing.components.GradientButton
 import com.zaroslikov.fermacompose2.ui.elements.TextField.AnimalNameOutlinedTextNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextAnimalBreedNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextAnimalTypeNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCountNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextSexNew
-import com.zaroslikov.fermacompose2.ui.elements.TopAppBarBack
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
+import com.zaroslikov.desing.components.TopAppBarBack
+import com.zaroslikov.desing.components.modifierScreen
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
 import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
 import com.zaroslikov.fermacompose2.ui.warehouse.MainSettingsCard
@@ -240,7 +241,7 @@ private fun SaveButton(
 ) {
     GradientButton(
         modifier = Modifier.fillMaxWidth(),
-        text = stringResource(R.string.button_text_edit_title),
+        text = stringResource(DesingR.string.button_text_edit_title),
         onClick = onClick,
         colors = listOf(price_green, green_shamrock),
         enabled = enabledButton,

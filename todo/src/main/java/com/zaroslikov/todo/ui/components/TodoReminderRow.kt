@@ -63,15 +63,15 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoTaskItem
 import com.zaroslikov.todo.domain.model.TodoDefaultStatus
 import com.zaroslikov.todo.domain.model.TodoLinkType
 import com.zaroslikov.todo.domain.model.TodoListIcon
-import com.zaroslikov.todo.ui.theme.black_2
-import com.zaroslikov.todo.ui.theme.gray_7
-import com.zaroslikov.todo.ui.theme.gray_8
-import com.zaroslikov.todo.ui.theme.grey_2
 import com.zaroslikov.todo.util.TodoDayLabels
 
 // Строка задачи в стиле «Напоминаний» iOS — общая для экрана списка, умных списков и поиска

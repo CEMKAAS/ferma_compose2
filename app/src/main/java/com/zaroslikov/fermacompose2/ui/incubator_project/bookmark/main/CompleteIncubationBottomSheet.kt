@@ -28,50 +28,51 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.DomainProjectTable
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_11
-import com.zaroslikov.fermacompose2.green_13
-import com.zaroslikov.fermacompose2.green_5
-import com.zaroslikov.fermacompose2.green_6
-import com.zaroslikov.fermacompose2.green_9
-import com.zaroslikov.fermacompose2.green_g_5
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_15
-import com.zaroslikov.fermacompose2.orang_17
-import com.zaroslikov.fermacompose2.orang_2
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.price_green_2
-import com.zaroslikov.fermacompose2.red_11
-import com.zaroslikov.fermacompose2.red_13
-import com.zaroslikov.fermacompose2.red_14
-import com.zaroslikov.fermacompose2.red_15
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.IconTransaction2
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_11
+import com.zaroslikov.desing.theme.green_13
+import com.zaroslikov.desing.theme.green_5
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_9
+import com.zaroslikov.desing.theme.green_g_5
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_15
+import com.zaroslikov.desing.theme.orang_17
+import com.zaroslikov.desing.theme.orang_2
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.price_green_2
+import com.zaroslikov.desing.theme.red_11
+import com.zaroslikov.desing.theme.red_13
+import com.zaroslikov.desing.theme.red_14
+import com.zaroslikov.desing.theme.red_15
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.IconTransaction2
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedNumberNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
-import com.zaroslikov.fermacompose2.ui.elements.textBold_28
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.text_18
-import com.zaroslikov.fermacompose2.ui.elements.text_24
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.SliderGradient
+import com.zaroslikov.desing.theme.textBold_28
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.text_18
+import com.zaroslikov.desing.theme.text_24
+import com.zaroslikov.desing.components.SliderGradient
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.incubator_project.bookmark.entry.IconToggle
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.white
 import kotlin.collections.forEach
 
 @Composable
@@ -238,7 +239,7 @@ fun CompleteIncubationBottomSheet(
                                     .weight(1f)
                                     .fillMaxHeight(),
                                 enabled = isChoiceProjectMode == true,
-                                iconRes = R.drawable.icon_add,
+                                iconRes = DesingR.drawable.icon_add,
                                 stringRes = R.string.bookmark_screen_new_project
                             ) {
                                 onIntent(BookmarkIntent.ChoiceProjectModeClick(true))

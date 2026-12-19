@@ -11,12 +11,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.green_6
-import com.zaroslikov.fermacompose2.green_shamrock
-import com.zaroslikov.fermacompose2.ui.elements.AlertDialog.AlertDialogStandard
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.components.AlertDialogStandard
 import com.zaroslikov.fermacompose2.supportFun.formatterTime
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -36,7 +37,7 @@ fun TimePicker(time: String, onDismiss: (() -> Unit)? = null, showDialog: (Strin
         onDismissRequest = { onDismiss?.invoke() ?: showDialog(time) },
         onClick = { showDialog(formatterTime(timeState.hour, timeState.minute)) },
         colors = listOf(green_6, green_shamrock),
-        textButtonRes = R.string.button_text_take
+        textButtonRes = DesingR.string.button_text_take
     ) {
         Column(
             modifier = Modifier

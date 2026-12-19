@@ -13,11 +13,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.animal_1
-import com.zaroslikov.fermacompose2.green_g_3
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.ui.elements.BorderButton
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.green_g_3
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.components.BorderButton
 import com.zaroslikov.fermacompose2.ui.elements.SecondAnimalCard
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.AnimalParameter
 
@@ -32,7 +33,7 @@ fun GroupSection(
 ) {
     if (state.isArchive || state.splitMax < 1) return
     SecondAnimalCard(
-        icon = R.drawable.icon_group,
+        icon = DesingR.drawable.icon_group,
         intRes = R.string.animal_group_card_title
     ) {
         GroupButton(R.string.animal_group_button_split, enabled = !state.isGroupOperationRunning) {

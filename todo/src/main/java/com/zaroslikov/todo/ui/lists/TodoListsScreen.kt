@@ -41,8 +41,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
-import com.zaroslikov.todo.ui.base.showTodoMessage
 import com.zaroslikov.todo.ui.base.TodoSnackbarHost
+import com.zaroslikov.todo.ui.base.showTodoMessage
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -81,16 +81,20 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaConfirmDialog
+import com.zaroslikov.desing.components.feature.FermaFab
+import com.zaroslikov.desing.components.feature.FermaTopBar
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoList
 import com.zaroslikov.todo.domain.model.TodoSmartList
 import com.zaroslikov.todo.domain.model.todoMoved
 import com.zaroslikov.todo.ui.base.TodoUiEvent
-import com.zaroslikov.todo.ui.components.TodoCard
-import com.zaroslikov.todo.ui.components.TodoConfirmDialog
-import com.zaroslikov.todo.ui.components.TodoFab
 import com.zaroslikov.todo.ui.components.TodoListBadge
-import com.zaroslikov.todo.ui.components.TodoTopBar
 import com.zaroslikov.todo.ui.components.color
 import com.zaroslikov.todo.ui.components.icon
 import com.zaroslikov.todo.ui.components.imageVector
@@ -107,15 +111,11 @@ import com.zaroslikov.todo.ui.list.todoAutoScrollStep
 import com.zaroslikov.todo.ui.list.todoColumnDropIndex
 import com.zaroslikov.todo.ui.list.todoDragContainer
 import com.zaroslikov.todo.ui.list.todoGridDropIndex
-import com.zaroslikov.todo.ui.theme.black_2
 import com.zaroslikov.todo.ui.theme.ios_blue
 import com.zaroslikov.todo.ui.theme.ios_gray
 import com.zaroslikov.todo.ui.theme.ios_red
 import com.zaroslikov.todo.ui.theme.ios_separator
-import com.zaroslikov.todo.ui.theme.orang_9
-import com.zaroslikov.todo.ui.theme.text_16
 import com.zaroslikov.todo.ui.theme.todoColor
-import com.zaroslikov.todo.ui.theme.white
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
@@ -164,7 +164,7 @@ fun TodoListsScreen(
     Scaffold(
         containerColor = white,
         topBar = {
-            TodoTopBar(
+            FermaTopBar(
                 title = stringResource(R.string.todo_lists_title),
                 navigateBack = navigateBack,
                 actions = {
@@ -207,7 +207,7 @@ fun TodoListsScreen(
             )
         },
         floatingActionButton = {
-            TodoFab(
+            FermaFab(
                 onClick = { onIntent(TodoListsIntent.OpenCreate) },
                 text = stringResource(R.string.todo_lists_new)
             )
@@ -245,7 +245,7 @@ fun TodoListsScreen(
     }
 
     state.listToDelete?.let { list ->
-        TodoConfirmDialog(
+        FermaConfirmDialog(
             title = stringResource(R.string.todo_lists_delete_title),
             text = stringResource(R.string.todo_lists_delete_text, list.title),
             confirmText = stringResource(R.string.todo_delete),
@@ -361,7 +361,7 @@ private fun TodoListsContent(
                 item(key = "my_lists") {
                     // Карточка — один элемент списка: держим её в композиции, пока строка переносится
                     TodoPinWhile(dragId != null)
-                    TodoCard(padding = PaddingValues(0.dp), verticalArrangement = Arrangement.Top) {
+                    FermaCard(padding = PaddingValues(0.dp), verticalArrangement = Arrangement.Top) {
                         if (state.lists.isEmpty())
                             Text(
                                 text = stringResource(R.string.todo_lists_no_lists),
@@ -574,7 +574,7 @@ private fun TodoTile(
     dragSource: Modifier = Modifier
 ) {
     // Карточка без своего клика: тап и удержание ловит содержимое, Card обрезает его по своей форме
-    TodoCard(modifier = modifier, padding = PaddingValues(0.dp), verticalArrangement = Arrangement.Top) {
+    FermaCard(modifier = modifier, padding = PaddingValues(0.dp), verticalArrangement = Arrangement.Top) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()

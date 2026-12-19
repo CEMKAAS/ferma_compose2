@@ -22,8 +22,6 @@
     <string name="warehouse_screen_calendar">Календарь</string>
     <string name="calendar_project_cleanup_error">Проект удалён. Не удалось очистить данные календаря.</string>
     <string name="time_picker_title">Установка времени</string>
-    <string name="date_picker_title">Установка даты</string>
-    <string name="date_picker_range_title">Выберите период</string>
 
 
     <string name="add_screen_title2">Продукция</string>
@@ -212,23 +210,15 @@
     <string name="title_location_no">Без</string>
 
     //Button
-    <string name="button_add">Добавить</string>
     <string name="button_add_and_scanner_again">Добавить и сканировать следующий</string>
     <string name="button_sale">Продать</string>
     <string name="button_insert">Внести</string>
-    <string name="button_archive">В архив</string>
     <string name="button_kill">Забой</string>
     <string name="button_expenses">Купить</string>
-    <string name="button_refresh">Обновить</string>
-    <string name="button_delete">Удалить</string>
     <string name="button_write_off">Списать</string>
     <string name="button_note">Записать</string>
-    <string name="button_cancel">Отмена</string>
     <string name="button_create_png">Сохранить PNG</string>
     <string name="button_edit">Редактировать</string>
-    <string name="button_edit_2">Изменить</string>
-    <string name="button_save">Сохранить</string>
-    <string name="button_wrap">Свернуть</string>
     <string name="button_scanner_again">Сканировать еще</string>
     <string name="button_recover">Восстановить</string>
     <string name="button_сomplete">Завершить</string>
@@ -272,18 +262,14 @@
     <string name="checkbox_auto_calculate_kill">Включить авторасчет продукции</string>
 
     //ButtonText
-    <string name="button_text_great">Отлично!</string>
     <string name="button_text_sale">Продать!</string>
     <string name="button_text_expenses">Купить!</string>
     <string name="button_text_add">Добавить!</string>
     <string name="button_text_add_title">Добавить позицю</string>
     <string name="button_text_add_notification">Добавить напоминание</string>
-    <string name="button_text_edit_title">Сохранить изменения</string>
     <string name="button_text_cancel">Отмена</string>
-    <string name="button_text_cancel_2">Отменить</string>
     <string name="button_text_edit">Изменить!</string>
     <string name="button_text_write_off">Списать!</string>
-    <string name="button_text_take">Принять</string>
     <string name="button_text_skip">Пропустить</string>
 
     //widget
@@ -993,7 +979,6 @@
     <string name="filter_date_period">Свой период</string>
 
     //Error
-    <string name="error_no_count_product">Количество не указано!</string>
     <string name="error_no_count_sale">Стоимость не указана!</string>
     <string name="error_slash">В имени товара указан /</string>
     <string name="error_no_product">Товар не указан!</string>
@@ -1086,8 +1071,6 @@
     //MessageNoData2
     <string name="message_no_date_empty">Пока пусто</string>
     <string name="message_no_date_empty_egg_1">Здесь появятся ваши закладки яиц</string>
-    <string name="message_no_date_empty_egg_2">Нажмите на кнопку</string>
-    <string name="message_no_date_empty_egg_3">внизу экрана</string>
 
 
     //MessageNoData
@@ -1378,7 +1361,6 @@
     <string name="animal_card_screen_category_sale">Продажа животных</string>
     <string name="animal_card_screen_add_category_expenses">Покупка животных</string>
     <string name="animal_card_screen_write_off_category_animal">Cписание животных</string>
-    <string name="animal_card_screen_show_product_all">Показать все (%s)</string>
 
     <string name="animal_card_screen_add_note_count">Было добавлено животных: %s %s</string>
     <string name="animal_card_screen_add_note_reason">По причине: %s </string>
@@ -1546,7 +1528,6 @@
     <string name="edit_item_title">Edit Item</string>
     <string name="item">Item</string>
     <string name="item_detail_title">Item Details</string>
-    <string name="item_entry_title">Add Item</string>
     <string name="item_name_req">Item Name*</string>
     <string name="item_price_req">Item Price*</string>
     <string name="no">No</string>

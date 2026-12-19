@@ -34,9 +34,9 @@ import androidx.compose.ui.unit.sp
 import com.zaroslikov.calendar.domain.CalendarEvent
 import com.zaroslikov.calendar.ui.color
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.blue_16
-import com.zaroslikov.fermacompose2.gray_9
-import com.zaroslikov.fermacompose2.gray_7
+import com.zaroslikov.desing.theme.blue_16
+import com.zaroslikov.desing.theme.gray_9
+import com.zaroslikov.desing.theme.gray_7
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale

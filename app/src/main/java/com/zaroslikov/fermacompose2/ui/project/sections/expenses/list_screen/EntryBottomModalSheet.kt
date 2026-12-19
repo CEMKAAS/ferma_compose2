@@ -38,35 +38,36 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.fastAny
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.base.intent.TemplateIntent
-import com.zaroslikov.fermacompose2.black
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.blue_14
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.blue_4
-import com.zaroslikov.fermacompose2.blue_8
-import com.zaroslikov.fermacompose2.blue_9
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_8
-import com.zaroslikov.fermacompose2.green_1
-import com.zaroslikov.fermacompose2.green_11
-import com.zaroslikov.fermacompose2.green_13
-import com.zaroslikov.fermacompose2.green_14
-import com.zaroslikov.fermacompose2.green_6
-import com.zaroslikov.fermacompose2.green_9
-import com.zaroslikov.fermacompose2.green_g_1
-import com.zaroslikov.fermacompose2.green_shamrock
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.price_green_2
+import com.zaroslikov.desing.theme.black
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.blue_14
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.blue_4
+import com.zaroslikov.desing.theme.blue_8
+import com.zaroslikov.desing.theme.blue_9
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.green_1
+import com.zaroslikov.desing.theme.green_11
+import com.zaroslikov.desing.theme.green_13
+import com.zaroslikov.desing.theme.green_14
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_9
+import com.zaroslikov.desing.theme.green_g_1
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.price_green_2
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.ButtonForGroupButtons
-import com.zaroslikov.fermacompose2.ui.elements.CustomCheckbox
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.ButtonForGroupButtons
+import com.zaroslikov.desing.components.CustomCheckbox
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedCountInputNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedNumberNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedPriceInputNew
@@ -74,13 +75,13 @@ import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCategoryNe
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextTitleAddNew
-import com.zaroslikov.fermacompose2.ui.elements.TextMiniCard
+import com.zaroslikov.desing.components.TextMiniCard
 import com.zaroslikov.fermacompose2.ui.elements.WarehouseCountCard
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.text_18
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.GroupButton
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.text_18
+import com.zaroslikov.desing.components.GroupButton
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedSwitch
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextTemplate
@@ -89,8 +90,8 @@ import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.WarningC
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.EntryBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.GroupCard
 import com.zaroslikov.fermacompose2.ui.project.sections.sale.list_screen.SaleListIntent
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.white
 
 @Composable
 fun ExpensesEntryBottomSheet(
@@ -250,7 +251,7 @@ fun ExpensesEntryBottomSheet(
             OutlinedSwitch(
                 checked = template.isDate,
                 onCheckedChange = { onIntent(ExpensesListIntent.DateTemplateChanged(it)) },
-                leadingIconRes = R.drawable.baseline_calendar_month_24,
+                leadingIconRes = DesingR.drawable.baseline_calendar_month_24,
                 labelIntRes = R.string.outlined_text_current_date,
                 supportingText = R.string.support_text_current_date,
             )
@@ -403,7 +404,7 @@ private fun ChoiceAnimalCard(
                 val leadingIcon: @Composable (() -> Unit)? = if (animal.ps) {
                     {
                         Icon(
-                            painterResource(R.drawable.icon_check),
+                            painterResource(DesingR.drawable.icon_check),
                             contentDescription = null,
                             modifier = Modifier.size(FilterChipDefaults.IconSize)
                         )
@@ -705,7 +706,7 @@ private fun AnimalList(
 ) {
     var isShowAnimalList by rememberSaveable { mutableStateOf(!isEntry) }
     val icon =
-        if (isShowAnimalList) R.drawable.icon_keyboard_arrow_up else R.drawable.icon_keyboard_arrow_down
+        if (isShowAnimalList) DesingR.drawable.icon_keyboard_arrow_up else DesingR.drawable.icon_keyboard_arrow_down
     BorderCard(
         modifier = modifier,
         borderColor = green_1,
@@ -1091,7 +1092,7 @@ private fun ShowAnimal(
                             label = { Text(animal.name) },
                             leadingIcon = {
                                 Icon(
-                                    painterResource(if (animal.ps) R.drawable.icon_check else R.drawable.icon_add),
+                                    painterResource(if (animal.ps) DesingR.drawable.icon_check else DesingR.drawable.icon_add),
                                     contentDescription = null,
                                     modifier = Modifier.size(FilterChipDefaults.IconSize)
                                 )
@@ -1227,7 +1228,7 @@ fun ChoiceAnimal(
                     leadingIcon = if (selected) {
                         {
                             Icon(
-                                painterResource(if (selected) R.drawable.icon_check else R.drawable.icon_add),
+                                painterResource(if (selected) DesingR.drawable.icon_check else DesingR.drawable.icon_add),
                                 contentDescription = "Done icon",
                                 modifier = Modifier.size(FilterChipDefaults.IconSize)
                             )
@@ -1266,7 +1267,7 @@ private fun InputText(
         versionDropMenu = DropdownMenu.COUNT,
         intRes = R.string.outlined_text_field_quantity,
         intResSup = R.string.support_text_count_animals,
-        intResError = R.string.error_no_count_product,
+        intResError = DesingR.string.error_missing_quantity,
         isError = state.error.isErrorCountAnimal,
         suffix = suffixCountAnimal,
         onSuffixChance = { suffixCountAnimal = it },

@@ -19,26 +19,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.green_1
-import com.zaroslikov.fermacompose2.green_2
-import com.zaroslikov.fermacompose2.green_g_1
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.red_11
-import com.zaroslikov.fermacompose2.red_14
-import com.zaroslikov.fermacompose2.red_15
-import com.zaroslikov.fermacompose2.red_3
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.green_1
+import com.zaroslikov.desing.theme.green_2
+import com.zaroslikov.desing.theme.green_g_1
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.red_11
+import com.zaroslikov.desing.theme.red_14
+import com.zaroslikov.desing.theme.red_15
+import com.zaroslikov.desing.theme.red_3
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.AlertDialog.AlertDialogStandard
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CustomCheckbox
+import com.zaroslikov.desing.components.AlertDialogStandard
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CustomCheckbox
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedNumberNew
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 
 @Composable
@@ -71,7 +72,7 @@ fun AlertDialogWeightAnimal(
         isShowCancelButton = false,
         enabled = if (checked) totalWeight.isNotEmpty() else weights.all { it.isNotBlank() },
         colors = colors,
-        textButtonRes = R.string.button_text_take,
+        textButtonRes = DesingR.string.button_text_take,
     ) {
         Column(
             modifier = Modifier.padding(vertical = 10.dp),

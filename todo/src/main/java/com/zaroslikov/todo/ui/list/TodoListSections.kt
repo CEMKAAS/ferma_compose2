@@ -45,20 +45,20 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoSection
 import com.zaroslikov.todo.ui.components.TodoBottomSheet
 import com.zaroslikov.todo.ui.components.TodoInlineTitleField
-import com.zaroslikov.todo.ui.components.TodoTextField
-import com.zaroslikov.todo.ui.theme.black_2
-import com.zaroslikov.todo.ui.theme.error_base
-import com.zaroslikov.todo.ui.theme.gray_7
-import com.zaroslikov.todo.ui.theme.gray_8
-import com.zaroslikov.todo.ui.theme.green_6
-import com.zaroslikov.todo.ui.theme.grey_2
-import com.zaroslikov.todo.ui.theme.textBold_16
-import com.zaroslikov.todo.ui.theme.text_16
-import com.zaroslikov.todo.ui.theme.white
 
 // Подсписки в виде «список»: заголовок с шевроном (название правится на месте, удержание —
 // перенос), пунктирная строка новой задачи, шторка нового подсписка, меню действий
@@ -230,7 +230,7 @@ internal fun TodoSectionSheet(
         title = stringResource(R.string.todo_section_new),
         onDismiss = onDismiss
     ) {
-        TodoTextField(
+        FermaTextField(
             value = form.title,
             onValueChange = onTitleChange,
             label = stringResource(R.string.todo_field_title),

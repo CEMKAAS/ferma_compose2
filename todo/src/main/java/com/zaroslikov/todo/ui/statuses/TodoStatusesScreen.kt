@@ -17,8 +17,8 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
-import com.zaroslikov.todo.ui.base.showTodoMessage
 import com.zaroslikov.todo.ui.base.TodoSnackbarHost
+import com.zaroslikov.todo.ui.base.showTodoMessage
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,22 +36,22 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaConfirmDialog
+import com.zaroslikov.desing.components.feature.FermaFab
+import com.zaroslikov.desing.components.feature.FermaTopBar
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoStatus
 import com.zaroslikov.todo.ui.base.TodoUiEvent
-import com.zaroslikov.todo.ui.components.TodoCard
 import com.zaroslikov.todo.ui.components.TodoColorDot
-import com.zaroslikov.todo.ui.components.TodoConfirmDialog
-import com.zaroslikov.todo.ui.components.TodoFab
-import com.zaroslikov.todo.ui.components.TodoTopBar
 import com.zaroslikov.todo.ui.components.color
 import com.zaroslikov.todo.ui.components.displayTitle
 import com.zaroslikov.todo.ui.lists.TodoTitleColorSheet
-import com.zaroslikov.todo.ui.theme.black_2
-import com.zaroslikov.todo.ui.theme.gray_7
-import com.zaroslikov.todo.ui.theme.green_6
-import com.zaroslikov.todo.ui.theme.textBold_16
-import com.zaroslikov.todo.ui.theme.text_12
 
 @Composable
 fun TodoStatusesScreen(
@@ -77,10 +77,10 @@ fun TodoStatusesScreen(
     }
 
     Scaffold(
-        topBar = { TodoTopBar(title = stringResource(R.string.todo_statuses_title), navigateBack = navigateBack) },
+        topBar = { FermaTopBar(title = stringResource(R.string.todo_statuses_title), navigateBack = navigateBack) },
         snackbarHost = { TodoSnackbarHost(snackbarHostState) },
         floatingActionButton = {
-            TodoFab(
+            FermaFab(
                 onClick = { viewModel.onIntent(TodoStatusesIntent.OpenCreate) },
                 contentDescription = stringResource(R.string.todo_statuses_new)
             )
@@ -125,7 +125,7 @@ fun TodoStatusesScreen(
     }
 
     state.statusToDelete?.let { status ->
-        TodoConfirmDialog(
+        FermaConfirmDialog(
             title = stringResource(R.string.todo_statuses_delete_title),
             text = stringResource(R.string.todo_statuses_delete_text, status.displayTitle()),
             confirmText = stringResource(R.string.todo_delete),
@@ -142,7 +142,7 @@ private fun TodoStatusRow(
     onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
-    TodoCard(
+    FermaCard(
         modifier = Modifier.fillMaxWidth(),
         padding = PaddingValues(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
         elevation = 2.dp,

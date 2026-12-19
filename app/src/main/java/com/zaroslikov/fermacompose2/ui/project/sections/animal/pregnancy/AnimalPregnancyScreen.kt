@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyBlock
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculator
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyDates
@@ -67,43 +68,43 @@ import com.zaroslikov.domain.models.enums.PregnancyStatus
 import com.zaroslikov.domain.models.table.DomainAnimalPregnancy
 import com.zaroslikov.domain.models.table.DomainAnimalPregnancyNote
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.animal_1
-import com.zaroslikov.fermacompose2.animal_2
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_4
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_15
-import com.zaroslikov.fermacompose2.green_g_3
-import com.zaroslikov.fermacompose2.green_g_4
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_13
-import com.zaroslikov.fermacompose2.orang_3
-import com.zaroslikov.fermacompose2.orang_9
-import com.zaroslikov.fermacompose2.red_11
-import com.zaroslikov.fermacompose2.red_13
-import com.zaroslikov.fermacompose2.red_5
-import com.zaroslikov.fermacompose2.red_15
-import com.zaroslikov.fermacompose2.ui.elements.BorderButton
-import com.zaroslikov.fermacompose2.ui.elements.CardClips
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.animal_2
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_4
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_15
+import com.zaroslikov.desing.theme.green_g_3
+import com.zaroslikov.desing.theme.green_g_4
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_13
+import com.zaroslikov.desing.theme.orang_3
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.red_11
+import com.zaroslikov.desing.theme.red_13
+import com.zaroslikov.desing.theme.red_5
+import com.zaroslikov.desing.theme.red_15
+import com.zaroslikov.desing.components.BorderButton
+import com.zaroslikov.desing.components.CardClips
+import com.zaroslikov.desing.components.CardFieldNew
 import com.zaroslikov.fermacompose2.ui.elements.CountColorGradientCard
-import com.zaroslikov.fermacompose2.ui.elements.EXPAND_MS
-import com.zaroslikov.fermacompose2.ui.elements.ExpandableRows
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.NeonGlowFab
+import com.zaroslikov.desing.components.EXPAND_MS
+import com.zaroslikov.desing.components.ExpandableRows
+import com.zaroslikov.desing.components.GradientButton
+import com.zaroslikov.desing.components.NeonGlowFab
 import com.zaroslikov.fermacompose2.ui.elements.SecondAnimalCard
-import com.zaroslikov.fermacompose2.ui.elements.TopAppBarBack
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.textBold_16
-import com.zaroslikov.fermacompose2.ui.elements.textBold_20
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
+import com.zaroslikov.desing.components.TopAppBarBack
+import com.zaroslikov.desing.components.CircularProgress
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.textBold_20
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.AnimalBreedText
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.AnimalParameter
@@ -384,7 +385,7 @@ private fun ProgressCard(
             InfoRow(
                 title = stringResource(R.string.pregnancy_expected, norms.terms.birthName.lowercase()),
                 value = PregnancyDates.format(progress.expectedDate),
-                icon = R.drawable.baseline_calendar_month_24,
+                icon = DesingR.drawable.baseline_calendar_month_24,
                 iconColor = accent,
                 iconColorSecond = orang_3
             )
@@ -717,7 +718,7 @@ private fun DayNoteItem(note: DomainAnimalPregnancyNote, day: Int?, onClick: (()
             }
             if (onClick != null)
                 Icon(
-                    painter = painterResource(R.drawable.icon_edit),
+                    painter = painterResource(DesingR.drawable.icon_edit),
                     contentDescription = stringResource(R.string.pregnancy_day_note_edit_title),
                     tint = gray_7,
                     modifier = Modifier
@@ -771,7 +772,7 @@ private fun DayNoteItem(note: DomainAnimalPregnancyNote, day: Int?, onClick: (()
             )
             if (isExpandable)
                 Text(
-                    text = stringResource(if (isExpanded) R.string.button_wrap else R.string.pregnancy_day_note_more),
+                    text = stringResource(if (isExpanded) DesingR.string.button_wrap else R.string.pregnancy_day_note_more),
                     style = text_12,
                     fontWeight = FontWeight.Medium,
                     color = animal_1

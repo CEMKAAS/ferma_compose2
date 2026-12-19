@@ -21,7 +21,7 @@ import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.rememberNavController
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.gray_6
+import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toDrawRes
 import com.zaroslikov.fermacompose2.supportFun.toNav

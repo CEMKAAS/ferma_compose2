@@ -30,17 +30,17 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_8
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.textBold_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
-import com.zaroslikov.todo.ui.theme.black_2
-import com.zaroslikov.todo.ui.theme.gray_8
-import com.zaroslikov.todo.ui.theme.green_6
-import com.zaroslikov.todo.ui.theme.green_8
-import com.zaroslikov.todo.ui.theme.green_shamrock
-import com.zaroslikov.todo.ui.theme.marengo
-import com.zaroslikov.todo.ui.theme.textBold_12
-import com.zaroslikov.todo.ui.theme.text_14
 import com.zaroslikov.todo.ui.theme.todoColorPalette
-import com.zaroslikov.todo.ui.theme.white
 
 /** Выбираемый чип; [fillWithColor] заполняет плашку цветом тега вместо цветной точки. */
 @Composable

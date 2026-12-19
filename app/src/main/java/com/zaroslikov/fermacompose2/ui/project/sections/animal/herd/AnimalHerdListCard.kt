@@ -25,18 +25,18 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.zaroslikov.domain.models.enums.AppIcon
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.animal_1
-import com.zaroslikov.fermacompose2.animal_2
-import com.zaroslikov.fermacompose2.gray_6
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.animal_2
+import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.herd.card.HeadsChip
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.herd.card.HerdHeadsChips
-import com.zaroslikov.fermacompose2.marengo
+import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.textBold_16
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.AnimalListUi
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.IconAnimal
 

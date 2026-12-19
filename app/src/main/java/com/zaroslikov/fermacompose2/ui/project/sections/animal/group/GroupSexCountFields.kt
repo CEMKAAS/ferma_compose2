@@ -30,15 +30,16 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.TextField.BaseOutlinedTextNew
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.BaseOutlinedTextNew
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
 import kotlinx.coroutines.launch
 
 /**
@@ -127,7 +128,7 @@ private fun SexCountLabel(@StringRes labelRes: Int, @StringRes infoRes: Int) {
             state = tooltipState
         ) {
             Icon(
-                painter = painterResource(R.drawable.icon_info),
+                painter = painterResource(DesingR.drawable.icon_info),
                 contentDescription = stringResource(R.string.animal_group_sex_info_description),
                 modifier = Modifier
                     .size(18.dp)

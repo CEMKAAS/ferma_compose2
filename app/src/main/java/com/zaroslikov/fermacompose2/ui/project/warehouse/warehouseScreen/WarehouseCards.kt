@@ -74,13 +74,14 @@ import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.WarehouseCard
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 
 private val CardGap = 14.dp
@@ -564,7 +565,7 @@ private data class WarehouseCardVisuals(
 
 private fun WarehouseCard.visuals(): WarehouseCardVisuals = when (this) {
     WarehouseCard.CALENDAR -> WarehouseCardVisuals(
-        R.string.warehouse_cards_calendar, R.drawable.baseline_calendar_month_24,
+        R.string.warehouse_cards_calendar, DesingR.drawable.baseline_calendar_month_24,
     )
     WarehouseCard.PRODUCTION -> WarehouseCardVisuals(
         R.string.add_screen_title2, R.drawable.icon_add_product,

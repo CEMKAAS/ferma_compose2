@@ -34,19 +34,19 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaConfirmDialog
+import com.zaroslikov.desing.components.feature.FermaEmptyState
+import com.zaroslikov.desing.components.feature.FermaFab
+import com.zaroslikov.desing.components.feature.FermaTopBar
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.ui.base.TodoSnackbarHost
 import com.zaroslikov.todo.ui.base.TodoUiEvent
 import com.zaroslikov.todo.ui.base.showTodoMessage
-import com.zaroslikov.todo.ui.components.TodoCard
-import com.zaroslikov.todo.ui.components.TodoConfirmDialog
-import com.zaroslikov.todo.ui.components.TodoEmptyState
-import com.zaroslikov.todo.ui.components.TodoFab
-import com.zaroslikov.todo.ui.components.TodoTopBar
-import com.zaroslikov.todo.ui.theme.black_2
-import com.zaroslikov.todo.ui.theme.gray_7
-import com.zaroslikov.todo.ui.theme.green_6
-import com.zaroslikov.todo.ui.theme.textBold_16
 
 @Composable
 internal fun TodoAssigneesScreen(
@@ -82,11 +82,11 @@ internal fun TodoAssigneesContent(
 ) {
     val openCreate = { onIntent(TodoAssigneesIntent.OpenForm()) }
     Scaffold(
-        topBar = { TodoTopBar(title = stringResource(R.string.todo_assignees), navigateBack = navigateBack) },
+        topBar = { FermaTopBar(title = stringResource(R.string.todo_assignees), navigateBack = navigateBack) },
         snackbarHost = snackbarHost,
         floatingActionButton = {
             if (state.assignees.isNotEmpty()) {
-                TodoFab(onClick = openCreate, contentDescription = stringResource(R.string.todo_assignee_add))
+                FermaFab(onClick = openCreate, contentDescription = stringResource(R.string.todo_assignee_add))
             }
         }
     ) { innerPadding ->
@@ -96,7 +96,7 @@ internal fun TodoAssigneesContent(
                 CircularProgressIndicator(color = green_6)
             }
 
-            state.assignees.isEmpty() -> TodoEmptyState(
+            state.assignees.isEmpty() -> FermaEmptyState(
                 icon = Icons.Rounded.Person,
                 title = stringResource(R.string.todo_assignees_empty),
                 text = stringResource(R.string.todo_assignees_empty_text),
@@ -135,7 +135,7 @@ internal fun TodoAssigneesContent(
         }
     }
     state.nameToDelete?.let { name ->
-        TodoConfirmDialog(
+        FermaConfirmDialog(
             title = stringResource(R.string.todo_assignee_delete_title),
             text = stringResource(R.string.todo_assignee_delete_text, name),
             confirmText = stringResource(R.string.todo_delete),
@@ -153,7 +153,7 @@ private fun TodoAssigneeRow(
     onEdit: () -> Unit,
     onDelete: () -> Unit
 ) {
-    TodoCard(
+    FermaCard(
         modifier = Modifier.fillMaxWidth(),
         padding = PaddingValues(start = 16.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
         elevation = 2.dp,

@@ -55,21 +55,22 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.Bitmap
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.table.template.DomainTemplateTable
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_8
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_8
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CloseButton
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.GroupButtonWitchAnimate
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CloseButton
+import com.zaroslikov.desing.components.GradientButton
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.components.GroupButtonWitchAnimate
 import kotlinx.coroutines.launch
 import androidx.core.graphics.createBitmap
 import com.yandex.mobile.ads.common.AdError
@@ -82,22 +83,22 @@ import com.yandex.mobile.ads.rewarded.RewardedAd
 import com.yandex.mobile.ads.rewarded.RewardedAdEventListener
 import com.yandex.mobile.ads.rewarded.RewardedAdLoadResult
 import com.zaroslikov.domain.models.enums.TemplateType
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_16
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.orang_8
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_16
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.orang_8
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.toastShort
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.card.InfoPatternCard
 import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.QrCodeData
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.white
 import io.appmetrica.analytics.AppMetrica
 
 
@@ -501,7 +502,7 @@ private fun ButtonPanel(
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         CloseButton(
-            text = R.string.button_cancel,
+            text = DesingR.string.button_cancel,
             onClick = onDismissRequest,
             modifier = Modifier
                 .weight(1f)

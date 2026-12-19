@@ -1,10 +1,10 @@
 package com.zaroslikov.todo
 
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.todo.domain.model.DomainTodoTask
 import com.zaroslikov.todo.domain.model.TodoRepeatPeriod
 import com.zaroslikov.todo.ui.components.todoRepeatMetadataColor
-import com.zaroslikov.todo.ui.theme.error_base
-import com.zaroslikov.todo.ui.theme.gray_7
 import java.time.LocalDateTime
 import org.junit.Assert.assertEquals
 import org.junit.Test

@@ -34,28 +34,29 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.dto.finance.DomainTransaction
 import com.zaroslikov.domain.models.enums.AppIcon
 import com.zaroslikov.domain.models.enums.FinanceCategory
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.TopAppBarNewFilter
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_1
-import com.zaroslikov.fermacompose2.green_2
-import com.zaroslikov.fermacompose2.green_6
-import com.zaroslikov.fermacompose2.green_9
-import com.zaroslikov.fermacompose2.green_shamrock
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_2
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.price_green_2
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_1
+import com.zaroslikov.desing.theme.green_2
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_9
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_2
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.price_green_2
 import com.zaroslikov.fermacompose2.supportFun.DomainChartPoint
 import com.zaroslikov.fermacompose2.supportFun.dateToday
 import com.zaroslikov.fermacompose2.supportFun.toColorIconBorderSecond
@@ -64,43 +65,43 @@ import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.fermacompose2.supportFun.toTransactionDrawRes
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
-import com.zaroslikov.fermacompose2.ui.elements.BigColorCard
-import com.zaroslikov.fermacompose2.ui.elements.ButtonForGroupButtons
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.CardNewWithTitle
-import com.zaroslikov.fermacompose2.ui.elements.CategoryBorderCard
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
+import com.zaroslikov.desing.components.BigColorCard
+import com.zaroslikov.desing.components.ButtonForGroupButtons
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.CardNewWithTitle
+import com.zaroslikov.desing.components.CategoryBorderCard
+import com.zaroslikov.desing.components.CircularProgress
 import com.zaroslikov.fermacompose2.ui.elements.CountColorCard
-import com.zaroslikov.fermacompose2.ui.elements.IconAndTextNew
-import com.zaroslikov.fermacompose2.ui.elements.IconCircle
-import com.zaroslikov.fermacompose2.ui.elements.IconCircleText
-import com.zaroslikov.fermacompose2.ui.elements.IconFinance
-import com.zaroslikov.fermacompose2.ui.elements.IconTransaction2
-import com.zaroslikov.fermacompose2.ui.elements.TextMiniCard
+import com.zaroslikov.desing.components.IconAndTextNew
+import com.zaroslikov.desing.components.IconCircle
+import com.zaroslikov.desing.components.IconCircleText
+import com.zaroslikov.desing.components.IconFinance
+import com.zaroslikov.desing.components.IconTransaction2
+import com.zaroslikov.desing.components.TextMiniCard
 import com.zaroslikov.fermacompose2.ui.elements.WhiteTenCard
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.text_18
-import com.zaroslikov.fermacompose2.ui.elements.text_36
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.CircleShape
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.text_18
+import com.zaroslikov.desing.theme.text_36
+import com.zaroslikov.desing.components.CircleShape
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.CustomLineChart
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.FilterDateElement
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.GroupButton
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.BaseSlider
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.DateRangePickerModal
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.SliderGradient
+import com.zaroslikov.desing.components.GroupButton
+import com.zaroslikov.desing.components.BaseSlider
+import com.zaroslikov.desing.components.DateRangePickerModal
+import com.zaroslikov.desing.components.SliderGradient
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.monthToResString2
 import com.zaroslikov.fermacompose2.ui.elements.AdsCard
-import com.zaroslikov.fermacompose2.ui.elements.BorderShowAllButton
+import com.zaroslikov.desing.components.BorderShowAllButton
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.IconAnimal
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.violet_4
-import com.zaroslikov.fermacompose2.violet_5
-import com.zaroslikov.fermacompose2.violet_6
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.violet_4
+import com.zaroslikov.desing.theme.violet_5
+import com.zaroslikov.desing.theme.violet_6
+import com.zaroslikov.desing.theme.white
 
 
 object FinanceAnalysisDestination : NavigationDestination {
@@ -943,7 +944,7 @@ private fun TransitionCard(
                             iconColor = grey
                         )
                     IconAndTextNew(
-                        iconRes = R.drawable.baseline_calendar_month_24,
+                        iconRes = DesingR.drawable.baseline_calendar_month_24,
                         valueString = "${dateList[2]} ${stringResource(monthToResString2(dateList[1].toInt()))} ${dateList[0]}",
                         iconColor = grey
                     )

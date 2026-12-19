@@ -29,46 +29,47 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.dto.finance.DomainIncomeExpenses
 import com.zaroslikov.domain.models.enums.FinanceCategory
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.TopAppBarNew
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_10
-import com.zaroslikov.fermacompose2.blue_11
-import com.zaroslikov.fermacompose2.blue_12
-import com.zaroslikov.fermacompose2.blue_16
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_6
-import com.zaroslikov.fermacompose2.green_7
-import com.zaroslikov.fermacompose2.green_shamrock
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.red_10
-import com.zaroslikov.fermacompose2.red_7
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_10
+import com.zaroslikov.desing.theme.blue_11
+import com.zaroslikov.desing.theme.blue_12
+import com.zaroslikov.desing.theme.blue_16
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_7
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.red_10
+import com.zaroslikov.desing.theme.red_7
 import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.BigColorCard
-import com.zaroslikov.fermacompose2.ui.elements.CardClips
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
+import com.zaroslikov.desing.components.BigColorCard
+import com.zaroslikov.desing.components.CardClips
+import com.zaroslikov.desing.components.CardFieldNew
 import com.zaroslikov.fermacompose2.ui.elements.CardFinanceNew
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
+import com.zaroslikov.desing.components.CircularProgress
 import com.zaroslikov.fermacompose2.ui.elements.CountColorCard
-import com.zaroslikov.fermacompose2.ui.elements.IconFinance
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.textBold_16
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.text_18
-import com.zaroslikov.fermacompose2.ui.elements.text_36
+import com.zaroslikov.desing.components.IconFinance
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.text_18
+import com.zaroslikov.desing.theme.text_36
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.monthToResString2
 import com.zaroslikov.fermacompose2.supportFun.monthToResString3
 import com.zaroslikov.fermacompose2.ui.elements.AdsCard
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.white
 import io.appmetrica.analytics.AppMetrica
 import java.time.LocalDate
 
@@ -406,7 +407,7 @@ private fun WriteOffFinanceCards(
             },
             titleRes = R.string.card_scrap,
             value = scrap,
-            icon = R.drawable.baseline_delete_24,
+            icon = DesingR.drawable.baseline_delete_24,
             colors = listOf(Color(0xFF4A5565), Color(0xFF364153)),
             suffix = suffix,
             titleRes2 = R.string.finance_scrap
@@ -515,7 +516,7 @@ fun TransactionFinanceCard(
                                 horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Icon(
-                                    painterResource(R.drawable.baseline_calendar_month_24),
+                                    painterResource(DesingR.drawable.baseline_calendar_month_24),
                                     modifier = Modifier.size(12.dp),
                                     contentDescription = null,
                                     tint = gray_7

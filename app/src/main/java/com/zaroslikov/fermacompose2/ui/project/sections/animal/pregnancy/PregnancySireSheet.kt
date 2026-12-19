@@ -21,26 +21,27 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.DomainAnimalTable.DomainAnimalTable
 import com.zaroslikov.domain.models.enums.AppIcon
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.animal_1
-import com.zaroslikov.fermacompose2.animal_2
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.gray_4
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_15
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_13
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.animal_2
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.gray_4
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_15
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_13
 import com.zaroslikov.fermacompose2.supportFun.getAgeFromDate
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.CardClips
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.CardClips
 import com.zaroslikov.fermacompose2.ui.elements.CountColorGradientCard
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
+import com.zaroslikov.desing.components.GradientButton
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.AnimalParameter
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.IconAnimal
 
@@ -195,7 +196,7 @@ private fun SireHeader(name: String, type: String?, animal: DomainAnimalTable?, 
                         colorBackground = gray_4,
                         colorBorder = gray_4,
                         colorText = dark,
-                        icon = R.drawable.baseline_archive_24,
+                        icon = DesingR.drawable.baseline_archive_24,
                         colorIcon = gray_7,
                         value = stringResource(R.string.pregnancy_sire_sheet_archive)
                     )
@@ -212,7 +213,7 @@ private fun SireDetails(sire: DomainAnimalTable, childrenCount: Int, matingsCoun
             AnimalParameter(
                 titleParameter = R.string.animal_list_age,
                 parameter = getAgeFromDate(context, sire.date) + " (${sire.date})",
-                icon = R.drawable.baseline_calendar_month_24,
+                icon = DesingR.drawable.baseline_calendar_month_24,
                 iconColor = animal_1,
                 iconColorSecond = green_15
             )

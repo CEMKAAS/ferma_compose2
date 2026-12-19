@@ -53,32 +53,32 @@ import com.zaroslikov.crm.domain.model.CrmClientSource
 import com.zaroslikov.crm.ui.base.CrmUiEvent
 import com.zaroslikov.crm.ui.components.CrmAvatar
 import com.zaroslikov.crm.ui.components.CrmBadge
-import com.zaroslikov.crm.ui.components.CrmCard
 import com.zaroslikov.crm.ui.components.CrmChip
-import com.zaroslikov.crm.ui.components.CrmConfirmDialog
-import com.zaroslikov.crm.ui.components.CrmEmptyState
-import com.zaroslikov.crm.ui.components.CrmFab
-import com.zaroslikov.crm.ui.components.CrmTextField
-import com.zaroslikov.crm.ui.components.CrmTopBar
 import com.zaroslikov.crm.ui.components.color
 import com.zaroslikov.crm.ui.navigation.CRM_NEW_CLIENT_ID
-import com.zaroslikov.crm.ui.theme.black_2
-import com.zaroslikov.crm.ui.theme.error_base
-import com.zaroslikov.crm.ui.theme.gray_7
-import com.zaroslikov.crm.ui.theme.green_6
-import com.zaroslikov.crm.ui.theme.green_shamrock
-import com.zaroslikov.crm.ui.theme.orang_9
-import com.zaroslikov.crm.ui.theme.price_green
-import com.zaroslikov.crm.ui.theme.purple
-import com.zaroslikov.crm.ui.theme.textBold_14
-import com.zaroslikov.crm.ui.theme.textBold_16
-import com.zaroslikov.crm.ui.theme.text_12
-import com.zaroslikov.crm.ui.theme.text_16
 import com.zaroslikov.crm.util.crmFormat
 import com.zaroslikov.crm.util.crmMoney
 import com.zaroslikov.crm.util.isoToDisplay
 import com.zaroslikov.crm.util.toCrmResId
 import com.zaroslikov.crm.util.toResId
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaConfirmDialog
+import com.zaroslikov.desing.components.feature.FermaEmptyState
+import com.zaroslikov.desing.components.feature.FermaFab
+import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.components.feature.FermaTopBar
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.purple
+import com.zaroslikov.desing.theme.textBold_14
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_16
 
 @Composable
 fun CrmClientsScreen(
@@ -103,7 +103,7 @@ fun CrmClientsScreen(
 
     Scaffold(
         topBar = {
-            CrmTopBar(
+            FermaTopBar(
                 title = stringResource(R.string.crm_clients_title),
                 navigateBack = navigateBack,
                 actions = {
@@ -130,7 +130,7 @@ fun CrmClientsScreen(
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
         floatingActionButton = {
-            CrmFab(
+            FermaFab(
                 onClick = { navigateToClientEdit(CRM_NEW_CLIENT_ID) },
                 icon = Icons.Rounded.PersonAdd,
                 contentDescription = stringResource(R.string.crm_action_add_client)
@@ -147,7 +147,7 @@ fun CrmClientsScreen(
     }
 
     if (state.clientToDelete != null)
-        CrmConfirmDialog(
+        FermaConfirmDialog(
             title = stringResource(R.string.crm_delete_forever_title),
             text = stringResource(R.string.crm_delete_forever_text),
             confirmText = stringResource(R.string.crm_delete_forever),
@@ -185,7 +185,8 @@ private fun CrmClientsBody(
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier.fillMaxSize()) {
-        CrmTextField(
+        FermaTextField(
+            singleLineLabel = false,
             value = state.query,
             onValueChange = { onIntent(CrmClientsIntent.Search(it)) },
             label = stringResource(R.string.crm_search),
@@ -223,13 +224,13 @@ private fun CrmClientsBody(
                 CircularProgressIndicator(color = green_6)
             }
 
-            !hasClients && isArchive -> CrmEmptyState(
+            !hasClients && isArchive -> FermaEmptyState(
                 icon = Icons.Rounded.Inventory2,
                 title = stringResource(R.string.crm_archive_empty_title),
                 text = stringResource(R.string.crm_archive_empty_text)
             )
 
-            !hasClients -> CrmEmptyState(
+            !hasClients -> FermaEmptyState(
                 icon = Icons.Rounded.PersonAdd,
                 title = stringResource(R.string.crm_clients_empty_title),
                 text = stringResource(R.string.crm_clients_empty_text),
@@ -237,7 +238,7 @@ private fun CrmClientsBody(
                 onButtonClick = { navigateToClientEdit(CRM_NEW_CLIENT_ID) }
             )
 
-            state.visible.isEmpty() -> CrmEmptyState(
+            state.visible.isEmpty() -> FermaEmptyState(
                 icon = Icons.Rounded.SearchOff,
                 title = stringResource(R.string.crm_clients_not_found_title),
                 text = stringResource(R.string.crm_clients_not_found_text)
@@ -275,7 +276,7 @@ private fun CrmClientRowCard(
     onDeleteForever: () -> Unit
 ) {
     val client = row.client
-    CrmCard(
+    FermaCard(
         modifier = Modifier.fillMaxWidth(),
         padding = PaddingValues(start = 14.dp, end = 4.dp, top = 12.dp, bottom = 12.dp),
         elevation = 2.dp,

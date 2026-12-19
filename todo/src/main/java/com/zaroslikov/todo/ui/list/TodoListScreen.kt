@@ -50,8 +50,8 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
-import com.zaroslikov.todo.ui.base.showTodoMessage
 import com.zaroslikov.todo.ui.base.TodoSnackbarHost
+import com.zaroslikov.todo.ui.base.showTodoMessage
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
@@ -99,43 +99,43 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import com.zaroslikov.desing.components.feature.FermaConfirmDialog
+import com.zaroslikov.desing.components.feature.FermaFab
+import com.zaroslikov.desing.components.feature.FermaTopBar
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.textBold_14
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.TodoListViewMode
 import com.zaroslikov.todo.domain.model.TodoPriority
 import com.zaroslikov.todo.ui.base.TodoUiEvent
+import com.zaroslikov.todo.ui.components.TODO_ROW_META_STYLE
+import com.zaroslikov.todo.ui.components.TODO_ROW_TEXT_SPACING
+import com.zaroslikov.todo.ui.components.TODO_ROW_TEXT_START
+import com.zaroslikov.todo.ui.components.TODO_ROW_TITLE_ACTIONS_WIDTH
 import com.zaroslikov.todo.ui.components.TodoBottomSheet
 import com.zaroslikov.todo.ui.components.TodoChip
-import com.zaroslikov.todo.ui.components.TodoConfirmDialog
-import com.zaroslikov.todo.ui.components.TodoFab
-import com.zaroslikov.todo.ui.components.TodoTopBar
 import com.zaroslikov.todo.ui.components.TodoDoneCircle
 import com.zaroslikov.todo.ui.components.TodoInfoButton
 import com.zaroslikov.todo.ui.components.TodoInlineTitleField
 import com.zaroslikov.todo.ui.components.TodoReminderRow
-import com.zaroslikov.todo.ui.components.animateTodoTextSize
-import com.zaroslikov.todo.ui.components.TODO_ROW_TEXT_START
-import com.zaroslikov.todo.ui.components.TODO_ROW_META_STYLE
-import com.zaroslikov.todo.ui.components.TODO_ROW_TEXT_SPACING
-import com.zaroslikov.todo.ui.components.TODO_ROW_TITLE_ACTIONS_WIDTH
 import com.zaroslikov.todo.ui.components.TodoTaskTextEditor
-import com.zaroslikov.todo.ui.components.marks
+import com.zaroslikov.todo.ui.components.animateTodoTextSize
 import com.zaroslikov.todo.ui.components.color
+import com.zaroslikov.todo.ui.components.marks
 import com.zaroslikov.todo.ui.components.titleRes
 import com.zaroslikov.todo.ui.lists.TodoTitleColorSheet
 import com.zaroslikov.todo.ui.task_details.TodoTaskDetailsHost
 import com.zaroslikov.todo.ui.task_details.TodoTaskDetailsIntent
 import com.zaroslikov.todo.ui.task_details.TodoTaskDetailsViewModel
-import com.zaroslikov.todo.ui.theme.black_2
-import com.zaroslikov.todo.ui.theme.error_base
-import com.zaroslikov.todo.ui.theme.gray_6
-import com.zaroslikov.todo.ui.theme.gray_7
-import com.zaroslikov.todo.ui.theme.green_6
-import com.zaroslikov.todo.ui.theme.grey_2
-import com.zaroslikov.todo.ui.theme.textBold_14
-import com.zaroslikov.todo.ui.theme.textBold_16
-import com.zaroslikov.todo.ui.theme.text_16
 import com.zaroslikov.todo.ui.theme.todoColor
-import com.zaroslikov.todo.ui.theme.white
 import com.zaroslikov.todo.util.TodoDayLabels
 import kotlinx.coroutines.launch
 
@@ -209,7 +209,7 @@ fun TodoListScreen(
         containerColor = white,
         topBar = {
             Column {
-                TodoTopBar(
+                FermaTopBar(
                     title = state.list?.title.orEmpty(),
                     navigateBack = if (state.query.isNotEmpty()) clearSearch else navigateBack,
                     actions = {
@@ -249,7 +249,7 @@ fun TodoListScreen(
         floatingActionButton = {
             // Во время ввода кнопка не нужна — Enter сам открывает строку для следующей задачи
             if (state.list != null && editor == null && state.query.isBlank())
-                TodoFab(
+                FermaFab(
                     onClick = {
                         val first = state.columns.firstOrNull()?.section
                         if (state.viewMode == TodoListViewMode.COLUMNS && first != null)
@@ -321,7 +321,7 @@ fun TodoListScreen(
     }
 
     state.deleteCandidate?.let {
-        TodoConfirmDialog(
+        FermaConfirmDialog(
             title = stringResource(R.string.todo_card_delete_title),
             text = stringResource(R.string.todo_card_delete_text),
             confirmText = stringResource(R.string.todo_delete),
@@ -331,7 +331,7 @@ fun TodoListScreen(
     }
 
     if (state.showClearCompleted)
-        TodoConfirmDialog(
+        FermaConfirmDialog(
             title = stringResource(R.string.todo_list_clear_title),
             text = stringResource(R.string.todo_list_clear_text),
             confirmText = stringResource(R.string.todo_delete),
@@ -349,7 +349,7 @@ fun TodoListScreen(
     }
 
     state.sectionToDelete?.let { section ->
-        TodoConfirmDialog(
+        FermaConfirmDialog(
             title = stringResource(R.string.todo_section_delete_title),
             text = stringResource(R.string.todo_section_delete_text, section.title),
             confirmText = stringResource(R.string.todo_delete),
@@ -362,7 +362,7 @@ fun TodoListScreen(
 
     val list = state.list
     if (state.showDeleteList && list != null)
-        TodoConfirmDialog(
+        FermaConfirmDialog(
             title = stringResource(R.string.todo_lists_delete_title),
             text = stringResource(R.string.todo_lists_delete_text, list.title),
             confirmText = stringResource(R.string.todo_delete),

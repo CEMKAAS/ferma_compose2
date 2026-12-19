@@ -24,21 +24,22 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculator
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyDates
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyStage
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyStageKind
 import com.zaroslikov.domain.models.animal.pregnancy.StageStatus
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.animal_1
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_4
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.white
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_4
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.white
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
 import java.time.LocalDate
 
 /**
@@ -139,7 +140,7 @@ private fun StageDot(status: StageStatus, accent: Color) {
             contentAlignment = Alignment.Center
         ) {
             Icon(
-                painterResource(R.drawable.icon_check),
+                painterResource(DesingR.drawable.icon_check),
                 contentDescription = null,
                 tint = white,
                 modifier = Modifier.size(12.dp)

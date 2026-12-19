@@ -1,0 +1,99 @@
+package com.zaroslikov.desing.components
+
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R
+
+fun Modifier.toOutlinedText(): Modifier {
+    return this
+        .fillMaxWidth()
+        .padding(bottom = 5.dp)
+}
+
+fun Modifier.toButton(): Modifier {
+    return this
+        .fillMaxWidth()
+}
+
+
+@Composable
+fun Modifier.modifierScreen(
+    innerPadding: PaddingValues,
+    horizontalPaddingValues: Dp = dimensionResource(id = R.dimen.padding_medium),
+    verticalPaddingValues: Dp = dimensionResource(R.dimen.padding_small)
+): Modifier {
+    val focusManager = LocalFocusManager.current
+    return this
+        .fillMaxHeight()
+        .padding(top = innerPadding.calculateTopPadding())
+        .padding(
+            horizontal = horizontalPaddingValues
+        )
+        .verticalScroll(rememberScrollState())
+        .pointerInput(Unit) {
+            detectTapGestures(onTap = {
+                focusManager.clearFocus() // Убираем фокус при тапе в любую область
+            })
+        }
+        .padding(vertical = verticalPaddingValues)
+
+}
+
+@Composable
+fun Modifier.modifierScreenLazy(
+    innerPadding: PaddingValues
+): Modifier {
+    return this
+        .fillMaxHeight()
+        .padding(top = innerPadding.calculateTopPadding())
+        .padding(
+            horizontal = dimensionResource(id = R.dimen.padding_medium),
+        )
+}
+
+@Composable
+fun Modifier.modifierDialogScreen(isScroll: Boolean): Modifier {
+    val focusManager = LocalFocusManager.current
+    return this
+        .then(
+            if (isScroll)
+                Modifier.verticalScroll(rememberScrollState())
+            else Modifier
+        )
+        .pointerInput(Unit) {
+            detectTapGestures(onTap = {
+                focusManager.clearFocus() // Убираем фокус при тапе в любую область
+            })
+        }
+}
+
+@Composable
+fun Modifier.modifierBottomSheet(
+    paddingValues: PaddingValues = PaddingValues(
+        start = dimensionResource(id = R.dimen.padding_medium),
+        end = dimensionResource(id = R.dimen.padding_medium),
+        top = dimensionResource(R.dimen.padding_small)
+    )
+): Modifier {
+    val focusManager = LocalFocusManager.current
+    return this
+        .padding(paddingValues)
+        .pointerInput(Unit) {
+            detectTapGestures(onTap = {
+                focusManager.clearFocus() // Убираем фокус при тапе в любую область
+            })
+        }
+
+}

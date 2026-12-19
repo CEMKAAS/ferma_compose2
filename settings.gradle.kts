@@ -28,6 +28,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "FermaCompose2"
 include(":app")
+include(":desing")
 include(":data")
 include(":domain")
 include(":crm")

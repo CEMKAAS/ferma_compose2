@@ -19,10 +19,10 @@ import androidx.compose.ui.unit.dp
 import com.zaroslikov.fermacompose2.base.intent.QrCodeIntent
 import com.zaroslikov.fermacompose2.base.intent.TemplateIntent
 import com.zaroslikov.fermacompose2.base.state.SectionState
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
-import com.zaroslikov.fermacompose2.ui.elements.NeonGlowFab
-import com.zaroslikov.fermacompose2.ui.elements.TemplateFab
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.components.CircularProgress
+import com.zaroslikov.desing.components.NeonGlowFab
+import com.zaroslikov.desing.components.TemplateFab
 import com.zaroslikov.fermacompose2.ui.elements.TopAppBarNavigationNew
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeCreateBottomSheet
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeWarningBottomSheet

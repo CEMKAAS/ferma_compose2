@@ -46,61 +46,62 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.data.room.dto.animal.AnimalExpensesDomain
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.animal_1
-import com.zaroslikov.fermacompose2.animal_3
-import com.zaroslikov.fermacompose2.animal_4
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_15
-import com.zaroslikov.fermacompose2.green_6
-import com.zaroslikov.fermacompose2.green_g_4
-import com.zaroslikov.fermacompose2.green_shamrock
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_17
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.orang_9
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.red_11
-import com.zaroslikov.fermacompose2.red_12
-import com.zaroslikov.fermacompose2.red_14
-import com.zaroslikov.fermacompose2.red_15
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.animal_3
+import com.zaroslikov.desing.theme.animal_4
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_15
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_g_4
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_17
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.red_11
+import com.zaroslikov.desing.theme.red_12
+import com.zaroslikov.desing.theme.red_14
+import com.zaroslikov.desing.theme.red_15
 import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.IconTransaction2
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.MessageNoData2
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.text_20
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.BaseSlider
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.ButtonPanelNew
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.GradientButton
+import com.zaroslikov.desing.components.IconTransaction2
+import com.zaroslikov.desing.components.MessageNoData2
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.text_20
+import com.zaroslikov.desing.components.BaseSlider
+import com.zaroslikov.desing.components.ButtonPanelNew
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.toCardDrawRes
 import com.zaroslikov.fermacompose2.supportFun.toCardResId
 import com.zaroslikov.fermacompose2.ui.elements.AdsCard
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.EmptyListNew
+import com.zaroslikov.desing.components.EmptyListNew
 import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.DetailBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.expenses.list_screen.Food
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.violet_3
-import com.zaroslikov.fermacompose2.violet_5
-import com.zaroslikov.fermacompose2.violet_6
-import com.zaroslikov.fermacompose2.violet_8
-import com.zaroslikov.fermacompose2.violet_9
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.violet_3
+import com.zaroslikov.desing.theme.violet_5
+import com.zaroslikov.desing.theme.violet_6
+import com.zaroslikov.desing.theme.violet_8
+import com.zaroslikov.desing.theme.violet_9
+import com.zaroslikov.desing.theme.white
 
 @Composable
 fun <T, B> InventoryBody(
@@ -543,7 +544,7 @@ fun DetailSectionBottomSheet(
             val (iconRes, valueString) = if (status)
                 R.drawable.baseline_cottage_24 to R.string.ration_button_own_needs
             else
-                R.drawable.baseline_delete_24 to R.string.ration_button_disposal
+                DesingR.drawable.baseline_delete_24 to R.string.ration_button_disposal
             ValueStandardCard(
                 titleRes = R.string.detail_card_status_write_off,
                 value = stringResource(valueString),
@@ -587,7 +588,7 @@ fun DetailSectionBottomSheet(
         ValueStandardCard(
             titleRes = R.string.detail_card_category,
             value = category ?: stringResource(R.string.support_text_no_category),
-            iconRes = R.drawable.icon_list,
+            iconRes = DesingR.drawable.icon_list,
             iconColor = iconColor,
             boxColor = boxColor
         )
@@ -611,7 +612,7 @@ fun DetailSectionBottomSheet(
         ValueStandardCard(
             titleRes = R.string.detail_card_date,
             value = date,
-            iconRes = R.drawable.baseline_calendar_month_24,
+            iconRes = DesingR.drawable.baseline_calendar_month_24,
             iconColor = iconColor,
             boxColor = boxColor
         )

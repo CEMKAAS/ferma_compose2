@@ -29,46 +29,47 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_1
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.blue_13
-import com.zaroslikov.fermacompose2.blue_14
-import com.zaroslikov.fermacompose2.blue_20
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.blue_9
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.green_11
-import com.zaroslikov.fermacompose2.green_9
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_2
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.price_green_2
-import com.zaroslikov.fermacompose2.red_14
+import com.zaroslikov.desing.theme.black_1
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.blue_13
+import com.zaroslikov.desing.theme.blue_14
+import com.zaroslikov.desing.theme.blue_20
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.blue_9
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.green_11
+import com.zaroslikov.desing.theme.green_9
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_2
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.price_green_2
+import com.zaroslikov.desing.theme.red_14
 import com.zaroslikov.fermacompose2.supportFun.toConvertZero
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BigButton
-import com.zaroslikov.fermacompose2.ui.elements.BigColorCard
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.IconTransaction2
-import com.zaroslikov.fermacompose2.ui.elements.InfoCard
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BigButton
+import com.zaroslikov.desing.components.BigColorCard
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.IconTransaction2
+import com.zaroslikov.desing.components.InfoCard
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedNumberNew
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.text_20
-import com.zaroslikov.fermacompose2.ui.elements.text_24
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.CircleShape
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.text_20
+import com.zaroslikov.desing.theme.text_24
+import com.zaroslikov.desing.components.CircleShape
 import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
-import com.zaroslikov.fermacompose2.violet_13
-import com.zaroslikov.fermacompose2.violet_14
-import com.zaroslikov.fermacompose2.violet_3
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.violet_13
+import com.zaroslikov.desing.theme.violet_14
+import com.zaroslikov.desing.theme.violet_3
+import com.zaroslikov.desing.theme.white
 
 @Composable
 fun OvoscopBottomSheet(
@@ -262,7 +263,7 @@ private fun BottomPanel(
             shape = RoundedCornerShape(8.dp),
             backgroundColors = listOf(violet_13, violet_14),
             text = R.string.button_сomplete,
-            icon = R.drawable.icon_check,
+            icon = DesingR.drawable.icon_check,
             textColor = white,
             onClick = { onCompleteClick(true) }
         )
@@ -383,7 +384,7 @@ private fun BottomPanel(
             modifier = Modifier.weight(1f),
             shape = RoundedCornerShape(8.dp),
             borderStroke = BorderStroke(1.dp, grey_2),
-            text = R.string.button_cancel,
+            text = DesingR.string.button_cancel,
             onClick = onCancelClick
         )
         BigButton(
@@ -393,7 +394,7 @@ private fun BottomPanel(
                 Color(0xFF00A63E),
                 Color(0xFF009966)
             ) /*listOf(violet_13, violet_14)*/,
-            text = R.string.button_save,
+            text = DesingR.string.button_save,
             textColor = white,
             enabled = enabled,
             onClick = onSaveClick

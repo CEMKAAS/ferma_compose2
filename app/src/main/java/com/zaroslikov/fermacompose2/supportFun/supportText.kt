@@ -1,6 +1,7 @@
 package com.zaroslikov.fermacompose2.supportFun
 
 import androidx.compose.material3.TimePickerState
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.AnimalCountVersion
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.FilterDate
@@ -101,7 +102,7 @@ fun AnimalCountVersion.toResId(): Int {
         AnimalCountVersion.EXPENSES -> R.string.button_expenses
         AnimalCountVersion.KILL -> R.string.button_kill
         AnimalCountVersion.WRITE_OFF -> R.string.button_write_off
-        AnimalCountVersion.ADD -> R.string.button_add
+        AnimalCountVersion.ADD -> DesingR.string.button_add
         AnimalCountVersion.INCUBATOR -> R.string.base_section_incubator_title
         AnimalCountVersion.TRANSFER_IN -> R.string.button_transfer_in
         AnimalCountVersion.TRANSFER_OUT -> R.string.button_transfer_out

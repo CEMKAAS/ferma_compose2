@@ -85,12 +85,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.calendar.R
 import com.zaroslikov.calendar.domain.CalendarCategory
 import com.zaroslikov.calendar.domain.CalendarEvent
+import com.zaroslikov.desing.theme.tertiaryLight
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.TextStyle
 
-private val selectedDayGreen = Color(0xFF3F6836)
+private val selectedDayGreen = tertiaryLight
 private const val monthTransitionMillis = 240
 
 private data class CalendarMonthPage(val state: CalendarState, val listState: LazyListState) {

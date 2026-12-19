@@ -20,6 +20,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.components.BaseDropdownMenu
+import com.zaroslikov.desing.components.BaseExposedDropdownMenu
+import com.zaroslikov.desing.components.BaseExposedDropdownMenu2
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.dto.add.TitleAndSuffixDomain
 import com.zaroslikov.domain.models.dto.animal.AnimalForAddDomain
@@ -30,14 +34,14 @@ import com.zaroslikov.domain.models.enums.FilterDate
 import com.zaroslikov.fermacompose2.supportFun.toAnimalIcon
 import com.zaroslikov.fermacompose2.ui.elements.icon.drawableRes
 import com.zaroslikov.domain.models.enums.Suffix
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.grey_3
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.grey_3
 import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toDrawRes
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.IconDone
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.violet_1
+import com.zaroslikov.desing.components.IconDone
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.violet_1
 
 
 @Composable
@@ -86,10 +90,10 @@ fun DropdownMenuEdit(
                     add(MenuItemData("Редактировать", R.drawable.outline_edit_square_24, color, it))
                 }
                 onGroupClick?.let {
-                    add(MenuItemData(groupTitle, R.drawable.icon_group, color, it))
+                    add(MenuItemData(groupTitle, DesingR.drawable.icon_group, color, it))
                 }
                 onArchiveClick?.let {
-                    add(MenuItemData("Архивировать", R.drawable.baseline_archive_24, color, it))
+                    add(MenuItemData("Архивировать", DesingR.drawable.baseline_archive_24, color, it))
                 }
                 onCreateQrCodeClick?.let {
                     add(MenuItemData("Создать QR-код", R.drawable.outline_qr_code_24, color, it))

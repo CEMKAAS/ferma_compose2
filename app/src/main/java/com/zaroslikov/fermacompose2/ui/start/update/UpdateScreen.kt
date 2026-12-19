@@ -26,44 +26,45 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.blue_21
-import com.zaroslikov.fermacompose2.blue_4
-import com.zaroslikov.fermacompose2.green_1
-import com.zaroslikov.fermacompose2.green_16
-import com.zaroslikov.fermacompose2.green_17
-import com.zaroslikov.fermacompose2.green_2
-import com.zaroslikov.fermacompose2.green_5
-import com.zaroslikov.fermacompose2.green_6
-import com.zaroslikov.fermacompose2.green_g_1
-import com.zaroslikov.fermacompose2.green_shamrock
-import com.zaroslikov.fermacompose2.orang_1
-import com.zaroslikov.fermacompose2.orang_22
-import com.zaroslikov.fermacompose2.orang_23
-import com.zaroslikov.fermacompose2.orang_9
-import com.zaroslikov.fermacompose2.price_green
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.blue_21
+import com.zaroslikov.desing.theme.blue_4
+import com.zaroslikov.desing.theme.green_1
+import com.zaroslikov.desing.theme.green_16
+import com.zaroslikov.desing.theme.green_17
+import com.zaroslikov.desing.theme.green_2
+import com.zaroslikov.desing.theme.green_5
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_g_1
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.orang_1
+import com.zaroslikov.desing.theme.orang_22
+import com.zaroslikov.desing.theme.orang_23
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.price_green
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CardFieldNew
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeType
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.TemplateCard
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_30
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_30
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.TemplateItem
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.CountOfWarehouse
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.ProductCard
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseItem
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseSection
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.violet_13
-import com.zaroslikov.fermacompose2.violet_15
-import com.zaroslikov.fermacompose2.violet_16
-import com.zaroslikov.fermacompose2.violet_4
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.violet_13
+import com.zaroslikov.desing.theme.violet_15
+import com.zaroslikov.desing.theme.violet_16
+import com.zaroslikov.desing.theme.violet_4
+import com.zaroslikov.desing.theme.white
 
 @Composable
 fun UpdateScreen(
@@ -125,7 +126,7 @@ private fun FirstUpdateScreen(
         tittleRes = R.string.update_screen_first_title,
         supportTitleRes = R.string.update_screen_first_support_title,
         list = listOf(
-            Triple(R.drawable.outline_description_24, R.string.update_screen_first_list_1, null),
+            Triple(DesingR.drawable.outline_description_24, R.string.update_screen_first_list_1, null),
             Triple(R.drawable.outline_qr_code_24, R.string.update_screen_first_list_2, null),
             Triple(R.drawable.baseline_warehouse_24, R.string.update_screen_first_list_3, null),
             Triple(R.drawable.outline_build_24, R.string.update_screen_first_list_4, null),

@@ -12,16 +12,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.gray_5
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.ui.elements.OutlineIconButtonNew
+import com.zaroslikov.desing.theme.gray_5
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.components.OutlineIconButtonNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.TimeOutlinedTextFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.fermacompose2.ui.incubator_project.bookmark.entry.NotificationParameters
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.count.ProductKillCard
 
@@ -76,7 +77,7 @@ fun NotificationFun(
                         onClick = onCancelClick
                     ) {
                         Text(
-                            stringResource(R.string.button_text_cancel_2),
+                            stringResource(DesingR.string.button_text_cancel_2),
                             style = text_12,
                             color = gray_7
                         )

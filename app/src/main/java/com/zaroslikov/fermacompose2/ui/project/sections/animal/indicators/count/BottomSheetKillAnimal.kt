@@ -31,47 +31,48 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_1
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_1
-import com.zaroslikov.fermacompose2.green_2
-import com.zaroslikov.fermacompose2.green_3
-import com.zaroslikov.fermacompose2.green_g_2
-import com.zaroslikov.fermacompose2.green_shamrock
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.orang_7
-import com.zaroslikov.fermacompose2.red_2
-import com.zaroslikov.fermacompose2.red_4
-import com.zaroslikov.fermacompose2.red_7
-import com.zaroslikov.fermacompose2.red_8
-import com.zaroslikov.fermacompose2.red_9
+import com.zaroslikov.desing.theme.black_1
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_1
+import com.zaroslikov.desing.theme.green_2
+import com.zaroslikov.desing.theme.green_3
+import com.zaroslikov.desing.theme.green_g_2
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.orang_7
+import com.zaroslikov.desing.theme.red_2
+import com.zaroslikov.desing.theme.red_4
+import com.zaroslikov.desing.theme.red_7
+import com.zaroslikov.desing.theme.red_8
+import com.zaroslikov.desing.theme.red_9
 import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDbInt
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroString
 import com.zaroslikov.fermacompose2.supportFun.toDrawRes
 import com.zaroslikov.fermacompose2.supportFun.toFormatNumber
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
+import com.zaroslikov.desing.components.BorderCard
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCountAnimalNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCountNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextTitleAddNew
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.incubator_project.bookmark.entry.IconToggle
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.EntryIndicationBottomSheet
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.white
 
 @Composable
 fun BottomSheetKillAnimal(
@@ -434,7 +435,7 @@ fun ProductKillCard(
                 onClick = onDeleteClick,
             ) {
                 Icon(
-                    painter = painterResource(R.drawable.baseline_delete_24),
+                    painter = painterResource(DesingR.drawable.baseline_delete_24),
                     tint = red_4,
                     contentDescription = null
                 )
@@ -490,7 +491,7 @@ private fun EditTitle(
                     onClick = onCancel
                 ) {
                     Text(
-                        stringResource(R.string.button_text_cancel_2),
+                        stringResource(DesingR.string.button_text_cancel_2),
                         style = text_12,
                         color = gray_7
                     )
@@ -530,7 +531,7 @@ private fun OutlinedCustomButton(
             Text(
                 stringResource(
                     if (isEntry) R.string.button_text_add_title
-                    else R.string.button_text_edit_title
+                    else DesingR.string.button_text_edit_title
                 ),
                 style = text_14,
                 color = if (enabled) green_2 else grey

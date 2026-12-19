@@ -20,8 +20,8 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.todo.R
-import com.zaroslikov.todo.ui.theme.gray_7
 
 @Composable
 fun TodoSubtaskProgress(

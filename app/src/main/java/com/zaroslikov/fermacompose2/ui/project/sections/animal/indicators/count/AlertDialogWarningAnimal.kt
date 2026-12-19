@@ -6,13 +6,14 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.red_3
-import com.zaroslikov.fermacompose2.red_4
-import com.zaroslikov.fermacompose2.red_5
-import com.zaroslikov.fermacompose2.ui.elements.AlertDialog.AlertDialogStandard
-import com.zaroslikov.fermacompose2.ui.elements.text_14
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.red_3
+import com.zaroslikov.desing.theme.red_4
+import com.zaroslikov.desing.theme.red_5
+import com.zaroslikov.desing.components.AlertDialogStandard
+import com.zaroslikov.desing.theme.text_14
 
 
 @Composable
@@ -31,7 +32,7 @@ fun AlertDialogWarningAnimal(
             onDismissRequest()
         },
         colors = listOf(red_4, red_5),
-        textButtonRes = R.string.button_text_take
+        textButtonRes = DesingR.string.button_text_take
     ) {
         Column(
             modifier = Modifier.padding(vertical = 16.dp)

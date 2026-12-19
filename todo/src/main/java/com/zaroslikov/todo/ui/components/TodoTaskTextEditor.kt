@@ -36,10 +36,10 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.TodoPriority
 import com.zaroslikov.todo.ui.list.CARD_META_STYLE
-import com.zaroslikov.todo.ui.theme.gray_7
 
 /** Один контейнер владеет изменением высоты; перенос удержанием использует точные размеры. */
 fun Modifier.animateTodoTextSize(enabled: Boolean = true): Modifier =

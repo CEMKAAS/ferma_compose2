@@ -1,5 +1,6 @@
 package com.zaroslikov.fermacompose2.supportFun
 
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.AnimalCountVersion
 import com.zaroslikov.domain.models.enums.AnimalSpecies
 import com.zaroslikov.domain.models.enums.ProductOrigin
@@ -72,7 +73,7 @@ fun AnimalCountVersion.toDrawRes(): Int {
         AnimalCountVersion.WRITE_OFF -> R.drawable.baseline_edit_note_24
         AnimalCountVersion.ADD -> R.drawable.baseline_add_circle_outline_24
         AnimalCountVersion.INCUBATOR -> R.drawable.outline_egg_24
-        AnimalCountVersion.TRANSFER_IN, AnimalCountVersion.TRANSFER_OUT -> R.drawable.icon_group
+        AnimalCountVersion.TRANSFER_IN, AnimalCountVersion.TRANSFER_OUT -> DesingR.drawable.icon_group
         AnimalCountVersion.HERD_JOIN -> R.drawable.ic_herd
         AnimalCountVersion.HERD_LEAVE -> R.drawable.ic_herd_leave
     }
@@ -109,7 +110,7 @@ fun FinanceCategory.toDrawRes(): Int {
         FinanceCategory.SALE -> R.drawable.icon_arrow_up
         FinanceCategory.EXPENSES -> R.drawable.icon_arrow_down
         FinanceCategory.OWN_NEED -> R.drawable.outline_savings_24
-        FinanceCategory.SCRAP -> R.drawable.baseline_delete_24
+        FinanceCategory.SCRAP -> DesingR.drawable.baseline_delete_24
         FinanceCategory.PROFIT -> R.drawable.baseline_currency_ruble_24
         FinanceCategory.RECYCLING -> R.drawable.baseline_autorenew_24
     }
@@ -120,7 +121,7 @@ fun FinanceCategory.toTransactionDrawRes(): Int {
         FinanceCategory.SALE -> R.drawable.icon_sale
         FinanceCategory.EXPENSES -> R.drawable.icon_expenses
         FinanceCategory.OWN_NEED -> R.drawable.outline_savings_24
-        FinanceCategory.SCRAP -> R.drawable.baseline_delete_24
+        FinanceCategory.SCRAP -> DesingR.drawable.baseline_delete_24
         FinanceCategory.PROFIT -> R.drawable.icon_add_product
         FinanceCategory.RECYCLING -> R.drawable.baseline_autorenew_24
     }

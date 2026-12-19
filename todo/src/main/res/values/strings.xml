@@ -2,10 +2,7 @@
 <resources>
     <!-- Общие -->
     <string name="todo_title">Задачи</string>
-    <string name="todo_back">Назад</string>
-    <string name="todo_all">Все</string>
     <string name="todo_save">Сохранить</string>
-    <string name="todo_cancel">Отмена</string>
     <string name="todo_ok">ОК</string>
     <string name="todo_add">Добавить</string>
     <string name="todo_create">Создать</string>

@@ -13,10 +13,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.domain.model.DomainTodoTag
-import com.zaroslikov.todo.ui.theme.text_14
 import com.zaroslikov.todo.ui.theme.todoColor
-import com.zaroslikov.todo.ui.theme.white
 
 @Composable
 internal fun TodoTaskTags(tags: List<DomainTodoTag>) {

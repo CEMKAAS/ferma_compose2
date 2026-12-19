@@ -23,24 +23,24 @@ import com.zaroslikov.domain.models.enums.AppIcon
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.DomainAnimalHerd
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.marengo
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.ButtonForGroupButtons
-import com.zaroslikov.fermacompose2.ui.elements.CustomCheckbox
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.ButtonForGroupButtons
+import com.zaroslikov.desing.components.CustomCheckbox
+import com.zaroslikov.desing.components.GradientButton
 import com.zaroslikov.fermacompose2.ui.elements.TextField.AnimalNameOutlinedTextNew
-import com.zaroslikov.fermacompose2.ui.elements.TextField.BaseExposedDropdownMenu2
-import com.zaroslikov.fermacompose2.ui.elements.TextField.BaseOutlinedTextNew
-import com.zaroslikov.fermacompose2.supportFun.keyboardOptionsNext
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.GroupButton
+import com.zaroslikov.desing.components.BaseExposedDropdownMenu2
+import com.zaroslikov.desing.components.BaseOutlinedTextNew
+import com.zaroslikov.desing.components.keyboardOptionsNext
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.components.GroupButton
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.IconAnimal
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.white
 
 /** Животное или обезличенная группа, которых можно объединить в сборную группу. */
 data class MergeCandidate(

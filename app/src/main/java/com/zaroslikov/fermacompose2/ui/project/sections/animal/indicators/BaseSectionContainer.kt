@@ -30,56 +30,57 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.IndicationStatus
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.herd.card.SexCountChip
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.blue_5
-import com.zaroslikov.fermacompose2.blue_6
-import com.zaroslikov.fermacompose2.blue_7
-import com.zaroslikov.fermacompose2.blue_8
-import com.zaroslikov.fermacompose2.blue_9
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_1
-import com.zaroslikov.fermacompose2.green_2
-import com.zaroslikov.fermacompose2.green_g_2
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.grey_3
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.red_1
-import com.zaroslikov.fermacompose2.red_2
-import com.zaroslikov.fermacompose2.red_3
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.blue_5
+import com.zaroslikov.desing.theme.blue_6
+import com.zaroslikov.desing.theme.blue_7
+import com.zaroslikov.desing.theme.blue_8
+import com.zaroslikov.desing.theme.blue_9
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_1
+import com.zaroslikov.desing.theme.green_2
+import com.zaroslikov.desing.theme.green_g_2
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.grey_3
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.red_1
+import com.zaroslikov.desing.theme.red_2
+import com.zaroslikov.desing.theme.red_3
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CardClips
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.EmptyBookmark
-import com.zaroslikov.fermacompose2.ui.elements.IconAndTextNew
-import com.zaroslikov.fermacompose2.ui.elements.IconIndicatorsAnimal
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CardClips
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.EmptyBookmark
+import com.zaroslikov.desing.components.IconAndTextNew
+import com.zaroslikov.desing.components.IconIndicatorsAnimal
 import com.zaroslikov.fermacompose2.ui.elements.NoteColorCard
 import com.zaroslikov.fermacompose2.ui.elements.ProductKillInfoCard
 import com.zaroslikov.fermacompose2.ui.elements.TextField.DropdownMenuEdit
-import com.zaroslikov.fermacompose2.ui.elements.textBold_16
-import com.zaroslikov.fermacompose2.ui.elements.textBold_18
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.ButtonPanelDetailNew
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.ButtonPanelNew
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.textBold_18
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.components.ButtonPanelDetailNew
+import com.zaroslikov.desing.components.ButtonPanelNew
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.count.ProductKill
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.violet_3
-import com.zaroslikov.fermacompose2.violet_5
-import com.zaroslikov.fermacompose2.violet_6
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.violet_3
+import com.zaroslikov.desing.theme.violet_5
+import com.zaroslikov.desing.theme.violet_6
 
 @Composable
 fun <T> InventoryAnimalBody(
@@ -319,7 +320,7 @@ fun AnimalIndicatorsDeleteCard(
                 textAlign = TextAlign.Center
             )
             IconAndTextNew(
-                iconRes = R.drawable.baseline_calendar_month_24,
+                iconRes = DesingR.drawable.baseline_calendar_month_24,
                 valueString = date,
                 iconColor = color
             )

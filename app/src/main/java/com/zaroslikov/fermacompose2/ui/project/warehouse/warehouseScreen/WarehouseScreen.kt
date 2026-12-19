@@ -65,52 +65,53 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.WarehouseCard
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.blue_4
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_6
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_2
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_9
-import com.zaroslikov.fermacompose2.red_11
-import com.zaroslikov.fermacompose2.red_12
-import com.zaroslikov.fermacompose2.red_14
-import com.zaroslikov.fermacompose2.red_3
-import com.zaroslikov.fermacompose2.red_4
-import com.zaroslikov.fermacompose2.red_5
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.blue_4
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_2
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.red_11
+import com.zaroslikov.desing.theme.red_12
+import com.zaroslikov.desing.theme.red_14
+import com.zaroslikov.desing.theme.red_3
+import com.zaroslikov.desing.theme.red_4
+import com.zaroslikov.desing.theme.red_5
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.AlertDialog.AlertDialogStandard
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.BorderShowAllButton
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.EmptyBookmark
-import com.zaroslikov.fermacompose2.ui.elements.IconAndTextNew
-import com.zaroslikov.fermacompose2.ui.elements.TextMiniCard
-import com.zaroslikov.fermacompose2.ui.elements.TopAppBarBack
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.BaseSlider
+import com.zaroslikov.desing.components.AlertDialogStandard
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.BorderShowAllButton
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.CircularProgress
+import com.zaroslikov.desing.components.EmptyBookmark
+import com.zaroslikov.desing.components.IconAndTextNew
+import com.zaroslikov.desing.components.TextMiniCard
+import com.zaroslikov.desing.components.TopAppBarBack
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.components.BaseSlider
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.elements.AdsCard
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingMinuteRefresh
 import com.zaroslikov.fermacompose2.ui.warehouse.WarehouseViewModel
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.white
 import io.appmetrica.analytics.AppMetrica
 
 object WarehouseDestination : NavigationDestination {
@@ -841,7 +842,7 @@ fun TextButtonWarehouse(
                 modifier = Modifier.weight(1f) // линия слева занимает свободное место
             )
             Icon(
-                painterResource(if (boolean) R.drawable.icon_keyboard_arrow_up else R.drawable.icon_keyboard_arrow_down),
+                painterResource(if (boolean) DesingR.drawable.icon_keyboard_arrow_up else DesingR.drawable.icon_keyboard_arrow_down),
                 contentDescription = "Показать меню",
                 modifier = Modifier.padding(horizontal = 4.dp)
             )

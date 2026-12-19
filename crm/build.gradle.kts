@@ -46,6 +46,7 @@ kotlin {
 
 dependencies {
     implementation(project(":domain"))
+    implementation(project(":desing"))
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))

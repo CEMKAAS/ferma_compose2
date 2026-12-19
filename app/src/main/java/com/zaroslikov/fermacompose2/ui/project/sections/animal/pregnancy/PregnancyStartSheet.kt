@@ -18,22 +18,23 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.DomainAnimalTable.DomainAnimalTable
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyRules
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.animal_1
-import com.zaroslikov.fermacompose2.animal_2
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderButton
-import com.zaroslikov.fermacompose2.ui.elements.TextField.BaseExposedDropdownMenu
-import com.zaroslikov.fermacompose2.ui.elements.TextField.BaseOutlinedTextNew
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.animal_2
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderButton
+import com.zaroslikov.desing.components.BaseExposedDropdownMenu
+import com.zaroslikov.desing.components.BaseOutlinedTextNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
 
 /**
  * Лист «Случка»: новая запись или правка существующей ([StartForm.editingId]).
@@ -127,7 +128,7 @@ fun PregnancyStartSheet(
                 isBorderCard = false
             )
             ConfirmButton(
-                text = stringResource(if (isNew) R.string.pregnancy_start_button else R.string.button_save),
+                text = stringResource(if (isNew) R.string.pregnancy_start_button else DesingR.string.button_save),
                 enabled = canConfirm
             ) {
                 focusManager.clearFocus()
@@ -136,8 +137,8 @@ fun PregnancyStartSheet(
             form.editingId?.let { id ->
                 BorderButton(
                     modifier = Modifier.fillMaxWidth(),
-                    text = stringResource(R.string.button_delete),
-                    iconRes = R.drawable.baseline_delete_24,
+                    text = stringResource(DesingR.string.button_delete),
+                    iconRes = DesingR.drawable.baseline_delete_24,
                     iconColor = error_base,
                     textColor = error_base,
                     paddingValues = PaddingValues(16.dp),

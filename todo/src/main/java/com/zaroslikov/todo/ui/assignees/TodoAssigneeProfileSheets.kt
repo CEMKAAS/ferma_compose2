@@ -38,19 +38,20 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoAssignee
 import com.zaroslikov.todo.domain.model.TodoAssigneeProfile
 import com.zaroslikov.todo.ui.components.TodoBottomSheet
 import com.zaroslikov.todo.ui.components.TodoDatePickerDialog
-import com.zaroslikov.todo.ui.components.TodoTextField
-import com.zaroslikov.todo.ui.theme.black_2
-import com.zaroslikov.todo.ui.theme.error_base
-import com.zaroslikov.todo.ui.theme.gray_7
-import com.zaroslikov.todo.ui.theme.green_shamrock
-import com.zaroslikov.todo.ui.theme.marengo
-import com.zaroslikov.todo.ui.theme.text_14
-import com.zaroslikov.todo.ui.theme.text_16
 import com.zaroslikov.todo.util.isoToDisplay
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -132,7 +133,7 @@ internal fun TodoAssigneeFormSheet(
         hideFooterOnIme = true,
         headerActions = {
             IconButton(onClick = onDismiss, enabled = !isSaving) {
-                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.todo_cancel), tint = gray_7)
+                Icon(Icons.Rounded.Close, contentDescription = stringResource(DesingR.string.button_cancel), tint = gray_7)
             }
         },
         footer = {
@@ -150,21 +151,21 @@ internal fun TodoAssigneeFormSheet(
         }
     ) {
         val focusManager = LocalFocusManager.current
-        TodoTextField(
+        FermaTextField(
             value = profile.firstName,
             onValueChange = { updateProfile(profile.copy(firstName = it)) },
             label = stringResource(R.string.todo_assignee_first_name),
             readOnly = isSaving,
             keyboardOptions = nameKeyboard
         )
-        TodoTextField(
+        FermaTextField(
             value = profile.lastName,
             onValueChange = { updateProfile(profile.copy(lastName = it)) },
             label = stringResource(R.string.todo_assignee_last_name),
             readOnly = isSaving,
             keyboardOptions = nameKeyboard
         )
-        TodoTextField(
+        FermaTextField(
             value = profile.middleName,
             onValueChange = { updateProfile(profile.copy(middleName = it)) },
             label = stringResource(R.string.todo_assignee_middle_name),
@@ -195,7 +196,7 @@ internal fun TodoAssigneeFormSheet(
                         if (birthday.isNotEmpty()) stateDescription = birthday
                     }
             ) {
-                TodoTextField(
+                FermaTextField(
                     value = birthday,
                     onValueChange = {},
                     label = stringResource(R.string.todo_assignee_birthday),
@@ -214,7 +215,7 @@ internal fun TodoAssigneeFormSheet(
                 }
             }
         }
-        TodoTextField(
+        FermaTextField(
             value = profile.phone,
             onValueChange = { updateProfile(profile.copy(phone = it)) },
             label = stringResource(R.string.todo_assignee_phone),
@@ -225,7 +226,7 @@ internal fun TodoAssigneeFormSheet(
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
             visualTransformation = TodoAssigneePhoneTransformation
         )
-        TodoTextField(
+        FermaTextField(
             value = profile.email,
             onValueChange = { updateProfile(profile.copy(email = it)) },
             label = stringResource(R.string.todo_assignee_email),
@@ -235,13 +236,13 @@ internal fun TodoAssigneeFormSheet(
             errorText = form.emailError?.let { stringResource(it) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email, autoCorrectEnabled = false)
         )
-        TodoTextField(
+        FermaTextField(
             value = profile.address,
             onValueChange = { updateProfile(profile.copy(address = it)) },
             label = stringResource(R.string.todo_assignee_address),
             readOnly = isSaving
         )
-        TodoTextField(
+        FermaTextField(
             value = profile.description,
             onValueChange = { updateProfile(profile.copy(description = it)) },
             label = stringResource(R.string.todo_assignee_description),

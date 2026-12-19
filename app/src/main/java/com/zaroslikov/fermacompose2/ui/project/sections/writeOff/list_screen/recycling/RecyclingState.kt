@@ -3,17 +3,18 @@ package com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.re
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.dto.shared.DomainCountSuffix
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.green_shamrock
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.fermacompose2.supportFun.currentTime
 import com.zaroslikov.fermacompose2.supportFun.dateToday
 import com.zaroslikov.fermacompose2.supportFun.isSlash
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
-import com.zaroslikov.fermacompose2.violet_1
+import com.zaroslikov.desing.theme.violet_1
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -27,7 +28,7 @@ enum class WriteOffType(
     val color: Color
 ) {
     OWN_NEEDS(R.drawable.baseline_cottage_24, R.string.ration_button_own_needs, violet_1),
-    DISPOSAL(R.drawable.baseline_delete_24, R.string.ration_button_disposal, error_base),
+    DISPOSAL(DesingR.drawable.baseline_delete_24, R.string.ration_button_disposal, error_base),
     RECYCLING(R.drawable.baseline_autorenew_24, R.string.write_off_type_recycling, green_shamrock)
 }
 

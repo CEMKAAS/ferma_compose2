@@ -7,7 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.domain.models.enums.FilterDate
 import com.zaroslikov.domain.models.list.filterDateList
-import com.zaroslikov.fermacompose2.gray_6
+import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextFilterNew
 
 @Composable

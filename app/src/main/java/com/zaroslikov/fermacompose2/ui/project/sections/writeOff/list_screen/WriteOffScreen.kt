@@ -27,6 +27,7 @@ import com.yandex.mobile.ads.rewarded.Reward
 import com.yandex.mobile.ads.rewarded.RewardedAd
 import com.yandex.mobile.ads.rewarded.RewardedAdEventListener
 import com.yandex.mobile.ads.rewarded.RewardedAdLoadResult
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.supportUi.TypeProduct
@@ -43,7 +44,7 @@ import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextTitleSaleNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedWriteOffStatus
 import com.zaroslikov.fermacompose2.ui.elements.WarehouseCountCard
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreenLazy
+import com.zaroslikov.desing.components.modifierScreenLazy
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.WarningDeleteBottomSheet
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedSwitch
@@ -59,8 +60,8 @@ import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.Inventory
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.WarningCard2
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.EntryBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BaseSectionScreen
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.violet_3
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.violet_3
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.OutlinedWriteOffType
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingDeleteBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingDetailBottomSheet
@@ -719,7 +720,7 @@ private fun WriteOffEntryBottomSheet(
             OutlinedSwitch(
                 checked = template.isDate,
                 onCheckedChange = { onIntent(WriteOffListIntent.DateTemplateChanged(it)) },
-                leadingIconRes = R.drawable.baseline_calendar_month_24,
+                leadingIconRes = DesingR.drawable.baseline_calendar_month_24,
                 labelIntRes = R.string.outlined_text_current_date,
                 supportingText = R.string.support_text_current_date,
             )

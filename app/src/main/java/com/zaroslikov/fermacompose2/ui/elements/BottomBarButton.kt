@@ -26,14 +26,15 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.zaroslikov.fermacompose2.black
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.grey_3
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.black
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.grey_3
 import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toDrawRes
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.fermacompose2.ui.project.mainScreen.Destination
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.white
 
 @Composable
 fun BottomBarButton(

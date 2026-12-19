@@ -59,26 +59,26 @@ import com.zaroslikov.crm.domain.model.CrmContactType
 import com.zaroslikov.crm.domain.model.crmSalesKey
 import com.zaroslikov.crm.ui.base.CrmUiEvent
 import com.zaroslikov.crm.ui.client_card.icon
-import com.zaroslikov.crm.ui.components.CrmCard
 import com.zaroslikov.crm.ui.components.CrmDatePickerField
-import com.zaroslikov.crm.ui.components.CrmSegmentedButtons
-import com.zaroslikov.crm.ui.components.CrmTextField
-import com.zaroslikov.crm.ui.components.CrmTopBar
-import com.zaroslikov.crm.ui.theme.black_2
-import com.zaroslikov.crm.ui.theme.error_base
-import com.zaroslikov.crm.ui.theme.gray_6
-import com.zaroslikov.crm.ui.theme.gray_7
-import com.zaroslikov.crm.ui.theme.gray_8
-import com.zaroslikov.crm.ui.theme.green_6
-import com.zaroslikov.crm.ui.theme.green_shamrock
-import com.zaroslikov.crm.ui.theme.marengo
-import com.zaroslikov.crm.ui.theme.textBold_16
-import com.zaroslikov.crm.ui.theme.textBold_18
-import com.zaroslikov.crm.ui.theme.text_12
-import com.zaroslikov.crm.ui.theme.text_14
-import com.zaroslikov.crm.ui.theme.text_16
-import com.zaroslikov.crm.ui.theme.white
 import com.zaroslikov.crm.util.toResId
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
+import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.components.feature.FermaTopBar
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.textBold_18
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.white
 
 @Composable
 fun CrmClientEditScreen(
@@ -100,7 +100,7 @@ fun CrmClientEditScreen(
 
     Scaffold(
         topBar = {
-            CrmTopBar(
+            FermaTopBar(
                 title = stringResource(if (state.isNew) R.string.crm_new_client else R.string.crm_edit_client),
                 navigateBack = navigateBack
             )
@@ -138,8 +138,9 @@ private fun CrmClientEditBody(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item {
-            CrmCard {
-                CrmTextField(
+            FermaCard {
+                FermaTextField(
+                    singleLineLabel = false,
                     value = state.name,
                     onValueChange = { onIntent(CrmClientEditIntent.NameChange(it)) },
                     label = stringResource(R.string.crm_field_name),
@@ -158,7 +159,7 @@ private fun CrmClientEditBody(
                     )
 
                 Text(text = stringResource(R.string.crm_field_status), style = text_14, color = marengo)
-                CrmSegmentedButtons(
+                FermaSegmentedButtons(
                     options = listOf(
                         stringResource(R.string.crm_status_regular),
                         stringResource(R.string.crm_status_vip)
@@ -198,7 +199,8 @@ private fun CrmClientEditBody(
                     )
                 }
 
-                CrmTextField(
+                FermaTextField(
+                    singleLineLabel = false,
                     value = state.note,
                     onValueChange = { onIntent(CrmClientEditIntent.NoteChange(it)) },
                     label = stringResource(R.string.crm_field_note),
@@ -261,12 +263,13 @@ private fun CrmContactEditor(
 ) {
     var expanded by remember { mutableStateOf(false) }
 
-    CrmCard(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    FermaCard(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         ExposedDropdownMenuBox(
             expanded = expanded,
             onExpandedChange = { expanded = it }
         ) {
-            CrmTextField(
+            FermaTextField(
+                singleLineLabel = false,
                 value = stringResource(contact.type.toResId()),
                 onValueChange = {},
                 label = stringResource(R.string.crm_field_contact_type),
@@ -293,7 +296,8 @@ private fun CrmContactEditor(
             }
         }
 
-        CrmTextField(
+        FermaTextField(
+            singleLineLabel = false,
             value = contact.value,
             onValueChange = { onIntent(CrmClientEditIntent.ContactValueChange(contact.key, it)) },
             label = stringResource(R.string.crm_field_contact_value),

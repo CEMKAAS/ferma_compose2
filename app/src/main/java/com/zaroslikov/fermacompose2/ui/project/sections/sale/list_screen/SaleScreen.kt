@@ -10,14 +10,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.DomainSaleTable
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.supportUi.TypeProduct
 import com.zaroslikov.fermacompose2.base.intent.QrCodeIntent
 import com.zaroslikov.fermacompose2.base.intent.TemplateIntent
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.blue_3
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.fermacompose2.supportFun.dateBuilder
 import com.zaroslikov.fermacompose2.ui.elements.BrieflyCountCardNew
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
@@ -30,7 +31,7 @@ import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextTitleSaleNew
 import com.zaroslikov.fermacompose2.ui.elements.WarehouseCountCard
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreenLazy
+import com.zaroslikov.desing.components.modifierScreenLazy
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.WarningDeleteBottomSheet
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedSwitch
@@ -488,7 +489,7 @@ private fun SaleEntryBottomSheet(
             OutlinedSwitch(
                 checked = template.isDate,
                 onCheckedChange = { onIntent(SaleListIntent.DateTemplateChanged(it)) },
-                leadingIconRes = R.drawable.baseline_calendar_month_24,
+                leadingIconRes = DesingR.drawable.baseline_calendar_month_24,
                 labelIntRes = R.string.outlined_text_current_date,
                 supportingText = R.string.support_text_current_date,
             )

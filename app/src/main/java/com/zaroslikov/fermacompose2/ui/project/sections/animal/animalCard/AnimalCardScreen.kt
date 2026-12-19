@@ -39,6 +39,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.DomainAnimalTable.DomainAnimalTable
 import com.zaroslikov.domain.models.enums.AppIcon
@@ -46,31 +47,31 @@ import com.zaroslikov.domain.models.table.DomainAnimalCount
 import com.zaroslikov.domain.models.table.DomainAnimalSize
 import com.zaroslikov.domain.models.table.DomainAnimalVaccination
 import com.zaroslikov.domain.models.table.DomainAnimalWeight
-import com.zaroslikov.fermacompose2.animal_1
-import com.zaroslikov.fermacompose2.animal_2
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.gray_4
-import com.zaroslikov.fermacompose2.green_15
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_1
-import com.zaroslikov.fermacompose2.orang_13
-import com.zaroslikov.fermacompose2.orang_3
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.animal_2
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.gray_4
+import com.zaroslikov.desing.theme.green_15
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_1
+import com.zaroslikov.desing.theme.orang_13
+import com.zaroslikov.desing.theme.orang_3
 import com.zaroslikov.fermacompose2.supportFun.getAgeFromDate
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.fermacompose2.ui.elements.AlertDialog.AlertDialogArchiveAnimal
-import com.zaroslikov.fermacompose2.ui.elements.AlertDialog.AlertDialogInfo
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
+import com.zaroslikov.desing.components.AlertDialogInfo
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.CircularProgress
 import com.zaroslikov.fermacompose2.ui.elements.CountColorGradientCard
 import com.zaroslikov.fermacompose2.ui.elements.ProductKillInfoCard
 import com.zaroslikov.fermacompose2.ui.elements.SecondAnimalCard
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
-import com.zaroslikov.fermacompose2.ui.elements.TopAppBarBack
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.textBold_16
+import com.zaroslikov.desing.components.TopAppBarBack
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
@@ -79,8 +80,8 @@ import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.Anima
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.IconAnimal
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.pregnancy.PregnancyStartSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.pregnancy.ParentInfoSheet
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.violet_3
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.violet_3
 
 
 object AnimalCardDestination : NavigationDestination {
@@ -360,7 +361,7 @@ private fun DataCardOne(
                 AnimalParameter(
                     titleParameter = R.string.animal_list_age,
                     parameter = getAgeFromDate(context, animal.date) + " (${animal.date})",
-                    icon = R.drawable.baseline_calendar_month_24,
+                    icon = DesingR.drawable.baseline_calendar_month_24,
                     iconColor = Color(0xFF009689),
                     iconColorSecond = Color(0xFFF0FDFA)
                 )
@@ -550,8 +551,8 @@ fun <T> PullOutCardNew(
                         horizontalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
                         Text(
-                            if (expanded) stringResource(R.string.button_wrap) else
-                                stringResource(R.string.animal_card_screen_show_product_all).format(
+                            if (expanded) stringResource(DesingR.string.button_wrap) else
+                                stringResource(DesingR.string.show_all_count).format(
                                     list.size
                                 ),
                             style = text_14,

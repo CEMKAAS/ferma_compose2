@@ -27,8 +27,8 @@ import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.Template
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.TemplatesState
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.QrCodeData
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.QrCodeWarning
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.violet_2
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.violet_2
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.RecyclingForm
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingItem
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.findRecycling

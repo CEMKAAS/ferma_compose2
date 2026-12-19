@@ -23,6 +23,12 @@ import com.zaroslikov.calendar.domain.CalendarCategory
 import com.zaroslikov.calendar.domain.CalendarEvent
 import com.zaroslikov.calendar.domain.CalendarEventKind
 import com.zaroslikov.calendar.domain.CalendarRepeat
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.orang_2
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.red_4
+import com.zaroslikov.desing.theme.violet_1
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.YearMonth
@@ -81,12 +87,12 @@ internal val CalendarRepeat.label: Int
 
 val CalendarCategory.color: Color
     get() = when (this) {
-        CalendarCategory.TASKS -> Color(0xFF155DFC)
-        CalendarCategory.VACCINATIONS -> Color(0xFFFF2056)
-        CalendarCategory.BIRTHS -> Color(0xFF00A63E)
-        CalendarCategory.BIRTHDAYS -> Color(0xFF9810FA)
-        CalendarCategory.PROCESSING_AND_FEED -> Color(0xFFE17100)
-        CalendarCategory.PERSONAL -> Color(0xFF009689)
+        CalendarCategory.TASKS -> blue_1
+        CalendarCategory.VACCINATIONS -> red_4
+        CalendarCategory.BIRTHS -> price_green
+        CalendarCategory.BIRTHDAYS -> violet_1
+        CalendarCategory.PROCESSING_AND_FEED -> orang_2
+        CalendarCategory.PERSONAL -> animal_1
     }
 
 @Composable

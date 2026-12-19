@@ -26,34 +26,35 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.blue_9
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_11
-import com.zaroslikov.fermacompose2.orang_12
-import com.zaroslikov.fermacompose2.orang_15
-import com.zaroslikov.fermacompose2.orang_8
-import com.zaroslikov.fermacompose2.orang_9
-import com.zaroslikov.fermacompose2.price_green_2
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.CardNewWithTitle
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.IconTransaction2
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.blue_9
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_11
+import com.zaroslikov.desing.theme.orang_12
+import com.zaroslikov.desing.theme.orang_15
+import com.zaroslikov.desing.theme.orang_8
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.price_green_2
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.CardNewWithTitle
+import com.zaroslikov.desing.components.CircularProgress
+import com.zaroslikov.desing.components.GradientButton
+import com.zaroslikov.desing.components.IconTransaction2
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedNumberNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDropdownMenuNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
-import com.zaroslikov.fermacompose2.ui.elements.TopAppBarBack
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
+import com.zaroslikov.desing.components.TopAppBarBack
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
 import com.zaroslikov.fermacompose2.ui.warehouse.CurrencySettingsCard
@@ -331,7 +332,7 @@ private fun SaveButton(
 ) {
     GradientButton(
         modifier = Modifier.fillMaxWidth(),
-        text = stringResource(if (isInsertProject) R.string.add_incubator_screen_save else R.string.button_text_edit_title),
+        text = stringResource(if (isInsertProject) R.string.add_incubator_screen_save else DesingR.string.button_text_edit_title),
         onClick = {
             if (isInsertProject) onInsertClick()
             else onUpdateClick()

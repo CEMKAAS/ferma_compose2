@@ -26,13 +26,13 @@ import com.zaroslikov.crm.R
 import com.zaroslikov.crm.domain.model.DomainCrmClient
 import com.zaroslikov.crm.ui.components.CrmBottomSheet
 import com.zaroslikov.crm.ui.components.CrmDatePickerField
-import com.zaroslikov.crm.ui.components.CrmTextField
-import com.zaroslikov.crm.ui.theme.black_2
-import com.zaroslikov.crm.ui.theme.green_6
-import com.zaroslikov.crm.ui.theme.textBold_16
-import com.zaroslikov.crm.ui.theme.text_16
-import com.zaroslikov.crm.ui.theme.white
 import com.zaroslikov.crm.util.today
+import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.white
 
 /**
  * Лист создания задачи: название (обязательно), срок (по умолчанию сегодня),
@@ -58,7 +58,8 @@ fun CrmTaskSheet(
     val clientName = clients.firstOrNull { it.id == clientId }?.name ?: noClient
 
     CrmBottomSheet(title = stringResource(R.string.crm_new_task), onDismiss = onDismiss) {
-        CrmTextField(
+        FermaTextField(
+            singleLineLabel = false,
             value = title,
             onValueChange = {
                 title = it
@@ -74,7 +75,8 @@ fun CrmTaskSheet(
             label = stringResource(R.string.crm_field_due_date)
         )
         ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
-            CrmTextField(
+            FermaTextField(
+                singleLineLabel = false,
                 value = clientName,
                 onValueChange = {},
                 label = stringResource(R.string.crm_field_client),
@@ -107,7 +109,8 @@ fun CrmTaskSheet(
                 }
             }
         }
-        CrmTextField(
+        FermaTextField(
+            singleLineLabel = false,
             value = note,
             onValueChange = { note = it },
             label = stringResource(R.string.crm_note),

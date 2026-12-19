@@ -1,10 +1,19 @@
 # Design
 
+## Shared Compose library
+
+`:app`, `:crm`, `:todo` and `:calendar` depend on `:desing`. The library has no project dependencies. Its source root is `desing/src/main/java/com/zaroslikov/desing`.
+
+- `theme/` owns `FermaCompose2Theme`, the Material color scheme, the shared palette, Nunito and the text styles. Text styles derive from the active `MaterialTheme.typography`.
+- `components/` holds reusable buttons, cards, fields, menus, sheets, dialogs, icons and layout modifiers. `components/feature/` contains the shared `Ferma*` controls used by CRM and Todo.
+- Use `com.zaroslikov.desing.R` for shared dimensions, icons and strings. In a file that also uses its own resources, import it as `DesingR`.
+- Pass display values, resource IDs and callbacks into shared components. Keep entity mappings, persisted color indices, navigation and screen-specific state in the consuming module.
+
 ## Source of truth
 
 Active, 2026-11-04. Scope: task details (`todo/ui/task_details`) and its link/comment sheets. This contract does not redesign the remaining task screens.
 
-Evidence: `app/src/main/java/com/zaroslikov/fermacompose2/ui/elements/BottomSheet.kt` (`BaseBottomSheet`), `todo/src/main/java/com/zaroslikov/todo/ui/components/TodoInputs.kt`, `todo/src/main/java/com/zaroslikov/todo/ui/components/TodoScaffoldParts.kt`, `todo/src/main/java/com/zaroslikov/todo/ui/theme/TodoColors.kt`, `todo/src/main/java/com/zaroslikov/todo/ui/theme/TodoTextStyles.kt`. No dedicated task-details mockup was supplied. Existing task UI contains explicit iOS styling; the user requests alignment with the farm app.
+The shared references are `components/BottomSheet.kt` (`BaseBottomSheet`), `components/feature/FermaInputs.kt` and `theme/TextStyle.kt` in `:desing`. The task-specific references are `todo/src/main/java/com/zaroslikov/todo/ui/components/TodoScaffoldParts.kt` and `todo/src/main/java/com/zaroslikov/todo/ui/theme/TodoColors.kt`.
 
 ## Brand
 
@@ -34,7 +43,7 @@ White background; `black_2` primary text, `gray_7` secondary text, `grey_2` sepa
 
 Task links (2026-11-11): creation offers «Связана с», «Блокирует» and «Заблокирована задачей», relative to the open task. Use a chain for ordinary links, a key for outgoing blocking links and a lock for incoming blocking links. Task rows show each applicable relation separately when a task has several kinds of links; accessible descriptions explain direction and count. These additions apply to task rows, subtasks and task details. Direction uses the existing `blocks` relation with reversed endpoints where needed; database and backup formats stay unchanged. Read-only query projections may expose direction counts for the row indicators.
 
-Header follows `BaseBottomSheet`: left title, close icon, neutral divider. Text fields follow `TodoTextField`'s outline and floating-label pattern while retaining existing focus and IME callbacks. Material switches, checkboxes, menus, chips and pickers remain the interaction vocabulary. Local section containers have subtle outlines; destructive action is an outlined button with delete icon. Nested forms reuse `TodoBottomSheet`, `TodoTextField` and `TodoSegmentedButtons`. «Новый тег» opens the shared `TodoTitleColorSheet` with required name and palette selection; creation attaches the tag to the current task, while dismissal discards the draft. Token ownership remains `todo/ui/theme`; do not change its shared palette globally for this screen.
+The header follows `BaseBottomSheet` with a left-aligned title, close icon and neutral divider. Text fields use `FermaTextField` with an outline and floating label while retaining existing focus and IME callbacks. Use Material switches, checkboxes, menus, chips and pickers. Local section containers have subtle outlines. The destructive action is an outlined button with a delete icon. Nested forms reuse `TodoBottomSheet`, `FermaTextField` and `FermaSegmentedButtons`. «Новый тег» opens `TodoTitleColorSheet` with a required name and palette selection. Creation attaches the tag to the current task and dismissal discards the draft. Keep the order of the indexed tag and status palette in `todo/ui/theme` stable.
 
 Tags (2026-11-13): show «Теги» as a property row matching «Приоритет», with an icon, label, selected tags as solid cards in their own colors, without an up/down indicator. Cards show white titles, wrap compactly to additional lines, and open the picker when tapped; the summary shows only saved tags. Tapping opens a nested bottom sheet containing all project tags with multiple selection and a «Новый тег» chip after the tags. Selection is a local draft until «Сохранить» applies it to the task and returns to details. Dismissal, Back and the header cross discard the draft. The shared title/color editor returns to the picker after creation or cancellation; newly created project tags are selected in the draft and attach to the task only on Save. Bottom actions are «Сброс» (clear the draft selection and stay in the picker) and «Сохранить». A cross opposite the «Теги» heading closes both the picker and task details.
 

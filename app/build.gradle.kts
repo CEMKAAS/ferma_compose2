@@ -96,10 +96,10 @@ dependencies {
     implementation(project(":crm"))
     implementation(project(":todo"))
     implementation(project(":calendar"))
+    implementation(project(":desing"))
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.compose.ui.text.google.fonts)
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.tooling)
     implementation(libs.androidx.ui.tooling.preview)

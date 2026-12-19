@@ -39,60 +39,62 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.AppIcon
 import com.zaroslikov.domain.models.table.DomainProjectTable
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.TopAppBarStart2
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.gray_8
-import com.zaroslikov.fermacompose2.green_11
-import com.zaroslikov.fermacompose2.green_6
-import com.zaroslikov.fermacompose2.green_8
-import com.zaroslikov.fermacompose2.green_9
-import com.zaroslikov.fermacompose2.green_g_1
-import com.zaroslikov.fermacompose2.green_shamrock
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_15
-import com.zaroslikov.fermacompose2.orang_17
-import com.zaroslikov.fermacompose2.orang_18
-import com.zaroslikov.fermacompose2.orang_2
-import com.zaroslikov.fermacompose2.orang_3
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.orang_8
-import com.zaroslikov.fermacompose2.orang_9
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.price_green_2
-import com.zaroslikov.fermacompose2.red_11
-import com.zaroslikov.fermacompose2.red_13
-import com.zaroslikov.fermacompose2.red_14
-import com.zaroslikov.fermacompose2.red_15
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CardClips
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.green_11
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_8
+import com.zaroslikov.desing.theme.green_9
+import com.zaroslikov.desing.theme.green_g_1
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_15
+import com.zaroslikov.desing.theme.orang_17
+import com.zaroslikov.desing.theme.orang_18
+import com.zaroslikov.desing.theme.orang_2
+import com.zaroslikov.desing.theme.orang_3
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.orang_8
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.price_green_2
+import com.zaroslikov.desing.theme.red_11
+import com.zaroslikov.desing.theme.red_13
+import com.zaroslikov.desing.theme.red_14
+import com.zaroslikov.desing.theme.red_15
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CardClips
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.CircularProgress
 import com.zaroslikov.fermacompose2.ui.elements.DrawerSheetNew
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.IconAndTextNew
-import com.zaroslikov.fermacompose2.ui.elements.IconTransaction2
-import com.zaroslikov.fermacompose2.ui.elements.NeonGlowFab
+import com.zaroslikov.desing.components.GradientButton
+import com.zaroslikov.desing.components.IconAndTextNew
+import com.zaroslikov.fermacompose2.ui.elements.ProjectIcon
+import com.zaroslikov.desing.components.IconTransaction2
+import com.zaroslikov.desing.components.NeonGlowFab
 import com.zaroslikov.fermacompose2.ui.elements.TextField.DropdownMenuEdit
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.ChoiceProjectBottomSheet
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.IncubatorChicksBottomSheet
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeWarningType
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeWarningBottomSheet
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrScannerScreen
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreenLazy
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
+import com.zaroslikov.desing.components.modifierScreenLazy
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
 import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
@@ -179,7 +181,7 @@ fun FirstScreen(
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = dimensionResource(R.dimen.padding_medium)),
+                            .padding(horizontal = dimensionResource(DesingR.dimen.padding_medium)),
                         horizontalArrangement = if (state.list.isNotEmpty()) Arrangement.SpaceBetween else Arrangement.End
                     ) {
                         if (state.list.isNotEmpty())
@@ -370,7 +372,7 @@ private fun StartScreenContainer2(
             title = R.string.start_screen_no_data_archive_title,
             message = R.string.start_screen_no_data_archive_message,
             support = R.string.is_empty,
-            icon = R.drawable.baseline_archive_24
+            icon = DesingR.drawable.baseline_archive_24
         ),
         iconColor = green_shamrock,
         backgroundColor = green_g_1,
@@ -408,7 +410,7 @@ private fun ProjectCard(
                 modifier = Modifier.weight(1f),
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                IconTransaction2(
+                ProjectIcon(
                     imagePath = projectTable.imagePath,
                     currentIcon = projectTable.currentIcon ?: iconProject,
                     color = iconColor,
@@ -428,11 +430,11 @@ private fun ProjectCard(
                         colorBorder = if (projectTable.archive) gray_8 else if (projectTable.mode) green_11 else orang_5,
                         colorText = if (projectTable.archive) marengo else if (projectTable.mode) green_9 else orang_6,
                         value = stringResource(if (projectTable.mode) R.string.start_screen_common_project else R.string.bottom_bar_incubator),
-                        icon = if (projectTable.archive) R.drawable.baseline_archive_24 else if (projectTable.mode) R.drawable.outline_work_24 else R.drawable.outline_egg_24,
+                        icon = if (projectTable.archive) DesingR.drawable.baseline_archive_24 else if (projectTable.mode) R.drawable.outline_work_24 else R.drawable.outline_egg_24,
                         colorIcon = if (projectTable.archive) marengo else if (projectTable.mode) green_9 else orang_6
                     )
                     IconAndTextNew(
-                        iconRes = R.drawable.baseline_calendar_month_24,
+                        iconRes = DesingR.drawable.baseline_calendar_month_24,
                         valueString = projectTable.date,
                         iconColor = gray_7
                     )
@@ -628,7 +630,7 @@ private fun WarningDeleteBottomSheet(
                 colorIcon = orang_17,
                 colorTitle = orang_17,
                 colorText = red_14,
-                icon = R.drawable.baseline_delete_24,
+                icon = DesingR.drawable.baseline_delete_24,
                 title = R.string.start_screen_delete_title,
                 text = if (isProject) R.string.start_screen_delete_project_text else R.string.start_screen_delete_incubator_text
             )

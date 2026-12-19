@@ -16,12 +16,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoTask
 import com.zaroslikov.todo.domain.model.TodoRepeatPeriod
 import com.zaroslikov.todo.domain.model.isTodoOverdue
-import com.zaroslikov.todo.ui.theme.error_base
-import com.zaroslikov.todo.ui.theme.gray_7
 import com.zaroslikov.todo.util.TodoDayLabels
 import com.zaroslikov.todo.util.dueToSmartDisplay
 import java.time.LocalDateTime

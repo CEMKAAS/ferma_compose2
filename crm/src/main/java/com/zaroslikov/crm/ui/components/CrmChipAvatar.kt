@@ -20,15 +20,15 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.crm.ui.theme.crmAvatarPalette
-import com.zaroslikov.crm.ui.theme.gray_8
-import com.zaroslikov.crm.ui.theme.green_6
-import com.zaroslikov.crm.ui.theme.green_8
-import com.zaroslikov.crm.ui.theme.green_shamrock
-import com.zaroslikov.crm.ui.theme.marengo
-import com.zaroslikov.crm.ui.theme.textBold_12
-import com.zaroslikov.crm.ui.theme.textBold_16
-import com.zaroslikov.crm.ui.theme.text_14
-import com.zaroslikov.crm.ui.theme.white
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_8
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.textBold_12
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.white
 
 /** Выбираемый чип фильтра. */
 @Composable

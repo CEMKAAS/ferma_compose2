@@ -20,17 +20,18 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderButton
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.MessageNoData2
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderButton
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.GradientButton
+import com.zaroslikov.desing.components.MessageNoData2
 import com.zaroslikov.fermacompose2.ui.elements.TextField.DropdownMenuEdit
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.EmptyListNew
+import com.zaroslikov.desing.components.EmptyListNew
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.TemplateItem
 
 @Composable
@@ -51,7 +52,7 @@ fun TemplatesBottomSheet(
     BaseBottomSheet(
         title = stringResource(R.string.pattern_bottom_sheet_title),
         supText = if (list.isNotEmpty()) stringResource(R.string.pattern_bottom_sheet_title_support) else null,
-        iconRes = R.drawable.outline_description_24,
+        iconRes = DesingR.drawable.outline_description_24,
         colors = colors,
         onDismissRequest = onDismissRequest,
         contentBottom = {
@@ -59,14 +60,14 @@ fun TemplatesBottomSheet(
                 BorderButton(
                     modifier = Modifier.fillMaxWidth(),
                     text = stringResource(R.string.pattern_bottom_sheet_create_pattern),
-                    iconRes = R.drawable.icon_add,
+                    iconRes = DesingR.drawable.icon_add,
                     onClick = onCreatePatternClick
                 )
             else
                 GradientButton(
                     modifier = Modifier.fillMaxWidth(1f),
                     text = stringResource(R.string.pattern_bottom_sheet_create_pattern),
-                    prefixIconRes = R.drawable.icon_add,
+                    prefixIconRes = DesingR.drawable.icon_add,
                     onClick = onCreatePatternClick,
                     colors = colors
                 )
@@ -95,12 +96,12 @@ fun TemplatesBottomSheet(
                 }
             }
         else EmptyListNew(
-            iconRes = R.drawable.outline_description_24,
+            iconRes = DesingR.drawable.outline_description_24,
             title = R.string.message_no_data_title_template,
             supportText = R.string.message_no_data_message_template,
             list = listOf(
                 R.drawable.baseline_electric_bolt_24 to R.string.message_no_data_message_template_item_1,
-                R.drawable.outline_description_24 to R.string.message_no_data_message_template_item_2,
+                DesingR.drawable.outline_description_24 to R.string.message_no_data_message_template_item_2,
                 R.drawable.outline_qr_code_24 to R.string.message_no_data_message_template_item_3
             ),
             primeColor = iconColor

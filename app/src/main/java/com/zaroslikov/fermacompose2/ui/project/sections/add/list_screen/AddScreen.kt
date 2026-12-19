@@ -13,20 +13,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.dto.add.DomainAddItemDto2
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.supportUi.TypeProduct
-import com.zaroslikov.fermacompose2.alabaster
+import com.zaroslikov.desing.theme.alabaster
 import com.zaroslikov.fermacompose2.base.intent.QrCodeIntent
 import com.zaroslikov.fermacompose2.base.intent.TemplateIntent
-import com.zaroslikov.fermacompose2.green_11
-import com.zaroslikov.fermacompose2.green_8
-import com.zaroslikov.fermacompose2.green_9
-import com.zaroslikov.fermacompose2.green_g_1
-import com.zaroslikov.fermacompose2.green_shamrock
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.price_green_2
+import com.zaroslikov.desing.theme.green_11
+import com.zaroslikov.desing.theme.green_8
+import com.zaroslikov.desing.theme.green_9
+import com.zaroslikov.desing.theme.green_g_1
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.price_green_2
 import com.zaroslikov.fermacompose2.supportFun.dateBuilder
 import com.zaroslikov.fermacompose2.ui.elements.BrieflyCountCardNew
 import com.zaroslikov.fermacompose2.ui.elements.DetailProductCardNew
@@ -37,7 +38,7 @@ import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextTitleAddNew
 import com.zaroslikov.fermacompose2.ui.elements.WarehouseCountCard
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreenLazy
+import com.zaroslikov.desing.components.modifierScreenLazy
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.WarningDeleteBottomSheet
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedSwitch
@@ -574,7 +575,7 @@ fun AddEntryBottomSheet(
             OutlinedSwitch(
                 checked = template.isDate,
                 onCheckedChange = { onIntent(AddListIntent.DateTemplateChanged(it)) },
-                leadingIconRes = R.drawable.baseline_calendar_month_24,
+                leadingIconRes = DesingR.drawable.baseline_calendar_month_24,
                 labelIntRes = R.string.outlined_text_current_date,
                 supportingText = R.string.support_text_current_date,
             )

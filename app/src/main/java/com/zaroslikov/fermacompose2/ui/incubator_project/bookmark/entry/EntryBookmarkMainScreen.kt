@@ -30,13 +30,14 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.orang_2
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
-import com.zaroslikov.fermacompose2.ui.elements.TopAppBarBack
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.text_14
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.orang_2
+import com.zaroslikov.desing.components.CircularProgress
+import com.zaroslikov.desing.components.TopAppBarBack
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
 import kotlinx.coroutines.launch
@@ -181,7 +182,7 @@ enum class Pages(
     val titleRes: Int,
 ) {
     INFORMATION(
-        iconRes = R.drawable.icon_info,
+        iconRes = DesingR.drawable.icon_info,
         titleRes = R.string.entry_bookmark_information,
     ),
     DAY_OF_PARAMETERS(

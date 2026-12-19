@@ -20,9 +20,9 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.ui.elements.TopAppBarBack
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
+import com.zaroslikov.desing.components.TopAppBarBack
+import com.zaroslikov.desing.components.CircularProgress
+import com.zaroslikov.desing.components.modifierScreen
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.animalCard.GroupConfirmDialog
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.animalCard.NoteWidget

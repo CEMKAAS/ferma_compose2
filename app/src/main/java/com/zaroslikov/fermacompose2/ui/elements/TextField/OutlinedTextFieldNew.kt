@@ -5,50 +5,44 @@ package com.zaroslikov.fermacompose2.ui.elements.TextField
 import android.util.Log
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import kotlinx.coroutines.launch
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.draw.clip
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.material3.rememberTooltipState
-import androidx.compose.material3.TooltipDefaults
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.RichTooltip
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Done
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.RichTooltip
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.rememberDatePickerState
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
@@ -58,108 +52,47 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.supportFun.KeyboardActionFocus
+import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.components.BaseOutlinedTextNew
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.DatePickerDialogSample
+import com.zaroslikov.desing.components.KeyboardActionFocus
+import com.zaroslikov.desing.components.MinDateSelectableDates
+import com.zaroslikov.desing.components.PastOrPresentSelectableDates
+import com.zaroslikov.desing.components.SwitchWitchText
+import com.zaroslikov.desing.components.keyboardOptionsNext
+import com.zaroslikov.desing.components.keyboardOptionsNextNumber
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.gray_9
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.domain.models.dto.add.TitleAndSuffixDomain
 import com.zaroslikov.domain.models.dto.animal.AnimalForAddDomain
 import com.zaroslikov.domain.models.dto.shared.DomainTitleSuffixCategory
-import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.AnimalTypeSuggestion
 import com.zaroslikov.domain.models.enums.FilterDate
-import com.zaroslikov.fermacompose2.supportFun.toAnimalIcon
-import com.zaroslikov.fermacompose2.ui.elements.icon.drawableRes
+import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.TypeEgg
 import com.zaroslikov.domain.models.list.suffixAllList
 import com.zaroslikov.domain.models.list.suffixWeightList
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.gray_9
-import com.zaroslikov.fermacompose2.grey
+import com.zaroslikov.fermacompose2.R
+import com.zaroslikov.fermacompose2.supportFun.dateBuilder
 import com.zaroslikov.fermacompose2.supportFun.formatDateToLong
-import com.zaroslikov.fermacompose2.supportFun.keyboardOptionsNext
-import com.zaroslikov.fermacompose2.supportFun.keyboardOptionsNextNumber
+import com.zaroslikov.fermacompose2.supportFun.monthToResString
+import com.zaroslikov.fermacompose2.supportFun.toAnimalIcon
 import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toDrawRes
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.fermacompose2.ui.elements.AutoCalculateCheckbox
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.supportFun.dateBuilder
 import com.zaroslikov.fermacompose2.ui.elements.AutoWeightCheckbox
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.DatePickerDialogSample
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.MinDateSelectableDates
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.PastOrPresentSelectableDates
+import com.zaroslikov.fermacompose2.ui.elements.icon.drawableRes
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.TimePicker
-import com.zaroslikov.fermacompose2.supportFun.monthToResString
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.SwitchWitchText
-import com.zaroslikov.fermacompose2.violet_1
-
-@Composable
-fun SearchBar(
-    value: String,
-    onValueChange: (String) -> Unit,
-    isGroup: Boolean? = null,
-    onClick: (Boolean) -> Unit = {},
-    @StringRes intRes: Int = R.string.search_section,
-    iconRes: Int = if (isGroup == true) R.drawable.icon_group else R.drawable.icon_list
-) {
-    val interactionSource = remember { MutableInteractionSource() }
-    val isFocused by interactionSource.collectIsFocusedAsState()
-
-    val borderWidth = when {
-        isFocused -> 2.dp//green_g_2 //green_1
-        else -> 1.dp
-    }
-    Row(
-        modifier = Modifier
-            .fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        BorderCard(
-            modifier = Modifier
-                .height(62.dp)
-                .weight(1f),
-            borderWidth = borderWidth
-        ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Icon(
-                    imageVector = Icons.Default.Search,
-                    contentDescription = null,
-                    tint = grey
-                )
-                BaseOutlinedTextNew2(
-                    value = value,
-                    onValueChange = onValueChange,
-                    intResSup = intRes,
-                    interactionSource = interactionSource
-                )
-            }
-        }
-        isGroup?.let {
-            BorderCard(
-                modifier = Modifier
-                    .size(62.dp)
-                    .wrapContentWidth(),
-                onClick = { onClick(!isGroup) }
-            ) {
-                Icon(
-                    painterResource(iconRes),
-                    contentDescription = null,
-                    modifier = Modifier.size(48.dp)
-                )
-            }
-        }
-    }
-}
-
+import kotlinx.coroutines.launch
 
 @Composable
 fun OutlinedTextNoteNew(
@@ -233,7 +166,6 @@ fun OutlinedTextNew(
     } else textField()
 }
 
-
 @Composable
 fun OutlinedTextTemplate(
     value: String,
@@ -272,7 +204,7 @@ fun OutlinedNumberNew(
     drawableColor2: Color = Color(0xFF9A9A9A),
     @StringRes intRes: Int? = R.string.outlined_text_field_quantity,
     @StringRes intResSup: Int = R.string.support_text_product,
-    @StringRes intResError: Int = R.string.error_no_count_product,
+    @StringRes intResError: Int = DesingR.string.error_missing_quantity,
     keyboardOptions: KeyboardOptions = keyboardOptionsNextNumber(),
     maxLength: Int? = null,
     isBorderCard: Boolean = true,
@@ -284,7 +216,7 @@ fun OutlinedNumberNew(
             modifier = modifier,
             value = value,
             onValueChange = onValueChange,
-            suffix = suffix,
+            suffixRes = suffix?.toResId(),
             isError = isError,
             leadingIconRes = drawableRes,
             labelIntRes = intRes,
@@ -520,14 +452,13 @@ fun OutlinedTextTitleAddNew(
     } else textField()
 }
 
-
 @Composable
 fun OutlinedTextDateNew(
     value: String,
     onValueChange: (String) -> Unit,
     @StringRes intRes: Int = R.string.outlined_text_date,
     @StringRes intResSup: Int = R.string.support_text_date,
-    drawableRes: Int = R.drawable.baseline_calendar_month_24,
+    drawableRes: Int = DesingR.drawable.baseline_calendar_month_24,
     enable: Boolean = true,
     isLimit: Boolean = true,
     isNecessarily: Boolean = false,
@@ -579,7 +510,6 @@ fun OutlinedTextDateNew(
     else textField()
 }
 
-
 @Composable
 fun TimeOutlinedTextFieldNew(
     time: String,
@@ -616,7 +546,6 @@ fun TimeOutlinedTextFieldNew(
     if (isBorderCard) BorderCard(onClick = { openDialog = !openDialog }) { textField() }
     else textField()
 }
-
 
 @Composable
 fun OutlinedTextCategoryNew(
@@ -743,7 +672,7 @@ fun OutlinedTextCountAnimalNew(
     drawableRes: Int = R.drawable.baseline_shopping_basket_24,
     @StringRes intRes: Int = R.string.outlined_text_field_quantity,
     @StringRes intResSup: Int = R.string.support_text_count_animals,
-    @StringRes intResError: Int = R.string.error_no_count_product,
+    @StringRes intResError: Int = DesingR.string.error_missing_quantity,
     @StringRes countZeroTextErrorRes: Int = R.string.error_count_zero_animals,
     @StringRes tooltipTextResAutoCal: Int = R.string.tooltip_auto_calculate_weight,
     keyboardOptions: KeyboardOptions = keyboardOptionsNextNumber(),
@@ -761,7 +690,7 @@ fun OutlinedTextCountAnimalNew(
             modifier = modifier,
             value = value,
             onValueChange = onValueChange,
-            suffix = suffix,
+            suffixRes = suffix.toResId(),
             isError = isError,
             isNecessarily = true,
             leadingIconRes = drawableRes,
@@ -784,7 +713,6 @@ fun OutlinedTextCountAnimalNew(
 
     if (isBorderCard) BorderCard { textField() } else textField()
 
-
     /*if (isWeightCalculate && suffix !in setOf(
             Suffix.KILOGRAM,
             Suffix.GRAM,
@@ -803,7 +731,6 @@ fun OutlinedTextCountAnimalNew(
         )*/
 }
 
-
 @Composable
 fun OutlinedTextCountNew(
     modifier: Modifier = Modifier,
@@ -817,7 +744,7 @@ fun OutlinedTextCountNew(
     drawableRes: Int = R.drawable.baseline_shopping_basket_24,
     @StringRes intRes: Int = R.string.outlined_text_field_quantity,
     @StringRes intResSup: Int = R.string.support_text_product,
-    @StringRes intResError: Int = R.string.error_no_count_product,
+    @StringRes intResError: Int = DesingR.string.error_missing_quantity,
     errorText: String? = null,
     keyboardOptions: KeyboardOptions = keyboardOptionsNextNumber(),
     isBorderCard: Boolean = true,
@@ -919,7 +846,6 @@ fun OutlinedTextCountNew(
     } else Box { textField() }
 }
 
-
 /*
 @Composable
 fun OutlinedTextCountAnimal2(
@@ -936,7 +862,7 @@ fun OutlinedTextCountAnimal2(
     val errorText = when {
         isErrorCountZero -> R.string.error_count_zero_animals
         isErrorCountMore -> R.string.error_count_sale_animals
-        else -> R.string.error_no_count_product
+        else -> DesingR.string.error_missing_quantity
     }
     Log.i("count23", "OutlinedTextCountAnimal2: $countAnimalAll ")
 
@@ -1003,8 +929,6 @@ fun OutlinedTextTitleAdd(
         }
     }
 }*/
-
-
 
 /*
 
@@ -1098,7 +1022,7 @@ fun OutlinedPriceInputNew(
                 intResSup = if (checked) R.string.is_empty_2 else supportText,
                 intResError = R.string.error_no_count_sale,
                 isError = isError,
-                suffix = priceSuffix,
+                suffixRes = priceSuffix.toResId(),
                 isNecessarily = isNecessarily,
                 enabled = !checked,
                 modifier = Modifier
@@ -1231,7 +1155,7 @@ fun WeightOutlinedTextField(
         modifier = modifier,
         value = value,
         onValueChange = onValueChange,
-        suffix = suffix,
+        suffixRes = suffix.toResId(),
         isError = false,
         leadingIconRes = R.drawable.weight_24dp_000000_fill0_wght400_grad0_opsz24,
         labelIntRes = R.string.weight_screen_title,
@@ -1253,7 +1177,7 @@ fun WeightOutlinedTextFieldNew(
     drawableRes: Int = R.drawable.weight_24dp_000000_fill0_wght400_grad0_opsz24,
     @StringRes intRes: Int = R.string.weight_screen_title,
     @StringRes intResSup: Int = R.string.support_text_product,
-    @StringRes intResError: Int = R.string.error_no_count_product,
+    @StringRes intResError: Int = DesingR.string.error_missing_quantity,
     @StringRes tooltipTextResAutoCal: Int = R.string.tooltip_auto_calculate_weight,
     keyboardOptions: KeyboardOptions = keyboardOptionsNextNumber(),
     isBorderCard: Boolean = false,
@@ -1315,7 +1239,6 @@ fun WeightOutlinedTextFieldNew(
     }
 }
 
-
 /*
 @Composable
 fun OutlinedTextPriceCount(
@@ -1376,7 +1299,7 @@ fun OutlinedTextPriceCount(
             trailingIcon = {
                 IconButton(onClick = { expanded.value = true }) {
                     Icon(
-                        painterResource(R.drawable.baseline_arrow_back_24),
+                        painterResource(DesingR.drawable.baseline_arrow_back_24),
                         contentDescription = null
                     )
                 }
@@ -1491,7 +1414,7 @@ fun OutlinedWriteOffStatus(
     var selectedItemIndex by remember { mutableIntStateOf(if (value) 0 else 1) }
     val statusList = listOf(
         Triple(R.drawable.baseline_cottage_24, R.string.ration_button_own_needs, true),
-        Triple(R.drawable.baseline_delete_24, R.string.ration_button_disposal, false)
+        Triple(DesingR.drawable.baseline_delete_24, R.string.ration_button_disposal, false)
     )
     BorderCard {
         ExposedDropdownMenuStatusWriteOff(
@@ -1525,7 +1448,8 @@ fun OutlinedWriteOffStatus(
         if (isShowSwitch)
             SwitchWitchText(
                 checked = checked,
-                onCheckedChange = onCheckedChange
+                onCheckedChange = onCheckedChange,
+                intRes = R.string.support_text_enter_when_applying
             )
     }
 }
@@ -1605,7 +1529,8 @@ fun OutlinedTextBuyerNew(
         if (isShowSwitch)
             SwitchWitchText(
                 checked = checked,
-                onCheckedChange = onCheckedChange
+                onCheckedChange = onCheckedChange,
+                intRes = R.string.support_text_enter_when_applying
             )
     }
 }
@@ -1618,7 +1543,7 @@ fun OutlinedTextAnimalTypeNew(
     onTrailingChance: () -> Unit = {},
     list: List<AnimalTypeSuggestion>,
     isError: Boolean = false,
-    @StringRes intResError: Int = R.string.error_no_count_product,
+    @StringRes intResError: Int = DesingR.string.error_missing_quantity,
 ) {
     val focusManager = LocalFocusManager.current
     // Выбран системный вид — показываем его иконку в поле рядом с названием
@@ -1750,7 +1675,7 @@ fun OutlinedSwitch(
                             state = tooltipState
                         ) {
                             Icon(
-                                painter = painterResource(R.drawable.icon_info),
+                                painter = painterResource(DesingR.drawable.icon_info),
                                 contentDescription = stringResource(R.string.content_description_info),
                                 modifier = Modifier
                                     .size(18.dp)
@@ -1779,6 +1704,3 @@ fun OutlinedSwitch(
         textField()
     } else textField()
 }
-
-
-

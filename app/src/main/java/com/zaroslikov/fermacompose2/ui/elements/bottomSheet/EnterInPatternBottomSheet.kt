@@ -20,15 +20,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.dto.add.TitleAndSuffixDomain
 import com.zaroslikov.domain.models.dto.animal.AnimalForAddDomain
 import com.zaroslikov.domain.models.dto.shared.DomainCountSuffix
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.base.state.BaseProductState
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.CloseButton
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.CloseButton
+import com.zaroslikov.desing.components.GradientButton
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedPriceInputNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextAnimalNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextBuyerNew
@@ -99,12 +100,12 @@ private fun ButtonPanel(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             CloseButton(
-                text = R.string.button_cancel,
+                text = DesingR.string.button_cancel,
                 onClick = onDismissRequest,
                 modifier = Modifier.weight(1f)
             )
             GradientButton(
-                text = stringResource(R.string.button_add),
+                text = stringResource(DesingR.string.button_add),
                 enabled = enabled,
                 onClick = onInsertClick,
                 modifier = Modifier.weight(1f),

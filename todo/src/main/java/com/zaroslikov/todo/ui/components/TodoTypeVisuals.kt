@@ -16,15 +16,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.theme.blue_4
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.red_7
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoStatus
 import com.zaroslikov.todo.domain.model.TodoDefaultStatus
 import com.zaroslikov.todo.domain.model.TodoLinkType
 import com.zaroslikov.todo.domain.model.TodoPriority
-import com.zaroslikov.todo.ui.theme.blue_4
-import com.zaroslikov.todo.ui.theme.gray_7
-import com.zaroslikov.todo.ui.theme.orang_9
-import com.zaroslikov.todo.ui.theme.red_7
 import com.zaroslikov.todo.ui.theme.todoColor
 
 // Единые подписи и цвета типов задач — одинаковые на всех экранах

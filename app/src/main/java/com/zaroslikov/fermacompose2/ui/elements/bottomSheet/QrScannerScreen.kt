@@ -87,20 +87,21 @@ import com.google.mlkit.vision.barcode.BarcodeScannerOptions
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderButton
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.icon.IconBorder
-import com.zaroslikov.fermacompose2.ui.elements.icon.IconCircleButton
-import com.zaroslikov.fermacompose2.ui.elements.textBold_20
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderButton
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.IconBorder
+import com.zaroslikov.desing.components.IconCircleButton
+import com.zaroslikov.desing.theme.textBold_20
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.white
 import io.appmetrica.analytics.AppMetrica
 import kotlinx.coroutines.delay
 
@@ -218,7 +219,7 @@ fun QrScannerScreen(
                         horizontalArrangement = Arrangement.SpaceEvenly
                     ) {
                         IconCircleButton(
-                            iconRes = R.drawable.baseline_clear_24
+                            iconRes = DesingR.drawable.baseline_clear_24
                         ) {
                             onDismissRequest()
                         }
@@ -233,7 +234,7 @@ fun QrScannerScreen(
                 }
             }
         else BorderCard(
-            modifier = Modifier.padding(horizontal = dimensionResource(R.dimen.padding_medium)),
+            modifier = Modifier.padding(horizontal = dimensionResource(DesingR.dimen.padding_medium)),
             containerColor = ghostly_white,
             borderColor = grey_2
         ) {

@@ -57,10 +57,13 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
-import com.zaroslikov.fermacompose2.ui.elements.AlertDialog.AlertDialogBase
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgressWitchText
-import com.zaroslikov.fermacompose2.ui.elements.text_14
+import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.white
+import com.zaroslikov.desing.components.AlertDialogBase
+import com.zaroslikov.desing.components.CircularProgress
+import com.zaroslikov.desing.components.CircularProgressWitchText
+import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.fermacompose2.ui.navigation.InventoryNavHost
 import com.zaroslikov.fermacompose2.ui.navigation.UiNotification
 import com.zaroslikov.fermacompose2.ui.start.first.FirstIntent
@@ -229,7 +232,7 @@ fun TopAppBarStart2(
         actions = {
             IconButton(onClick = onArchiveClick) {
                 Icon(
-                    painter = painterResource(id = if (isArchive) R.drawable.baseline_unarchive_24 else R.drawable.baseline_archive_24),
+                    painter = painterResource(id = if (isArchive) R.drawable.baseline_unarchive_24 else DesingR.drawable.baseline_archive_24),
                     contentDescription = "Localized description",
                 )
             }
@@ -253,7 +256,7 @@ fun TopAppBarEdit(
         navigationIcon = {
             IconButton(onClick = navigateUp) {
                 Icon(
-                    painterResource(R.drawable.icon_setting),
+                    painterResource(DesingR.drawable.icon_setting),
                     contentDescription = "Назад"
                 )
             }
@@ -278,7 +281,7 @@ fun TopAppBarNew(
             navigateBack?.let {
                 IconButton(onClick = it) {
                     Icon(
-                        painterResource(R.drawable.baseline_arrow_back_24),
+                        painterResource(DesingR.drawable.baseline_arrow_back_24),
                         contentDescription = "Назад"
                     )
                 }
@@ -299,7 +302,7 @@ fun TopAppBarNewFilter(
     TopAppBar(
         modifier = modifier,
         contentPadding = PaddingValues(
-            end = dimensionResource(id = R.dimen.padding_medium),
+            end = dimensionResource(id = DesingR.dimen.padding_medium),
             top = 16.dp,
             bottom = 8.dp
         ),
@@ -316,7 +319,7 @@ fun TopAppBarNewFilter(
                 ) {
                     navigateBack?.let {
                         Icon(
-                            painterResource(R.drawable.baseline_arrow_back_24),
+                            painterResource(DesingR.drawable.baseline_arrow_back_24),
                             contentDescription = "Назад",
                             modifier = Modifier
                                 .align(Alignment.CenterStart)

@@ -11,19 +11,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.animal_1
-import com.zaroslikov.fermacompose2.animal_2
-import com.zaroslikov.fermacompose2.green_15
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_15
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_9
-import com.zaroslikov.fermacompose2.ui.elements.AlertDialog.AlertDialogStandard
-import com.zaroslikov.fermacompose2.ui.elements.TextField.BaseOutlinedTextNew
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.animal_2
+import com.zaroslikov.desing.theme.green_15
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_15
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.components.AlertDialogStandard
+import com.zaroslikov.desing.components.BaseOutlinedTextNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCountNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextSexNew
-import com.zaroslikov.fermacompose2.ui.elements.text_14
+import com.zaroslikov.desing.theme.text_14
 
 /** Выделение особей из обезличенного счётчика группы. */
 @Composable
@@ -34,7 +35,7 @@ fun SplitCounterDialog(
     val focusManager = LocalFocusManager.current
     AlertDialogStandard(
         titleRes = R.string.animal_group_split_title,
-        iconRes = R.drawable.icon_group,
+        iconRes = DesingR.drawable.icon_group,
         titleBackgroundColor = green_15,
         onDismissRequest = { onIntent(AnimalCardIntent.OpenSplitDialog(false)) },
         onClick = {

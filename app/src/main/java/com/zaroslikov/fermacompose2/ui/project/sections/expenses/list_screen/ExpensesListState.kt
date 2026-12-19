@@ -19,8 +19,8 @@ import com.zaroslikov.fermacompose2.base.state.ProductError
 import com.zaroslikov.fermacompose2.base.state.SearchState
 import com.zaroslikov.fermacompose2.base.state.SectionState
 import com.zaroslikov.fermacompose2.base.state.UiState
-import com.zaroslikov.fermacompose2.orang_1
-import com.zaroslikov.fermacompose2.orang_2
+import com.zaroslikov.desing.theme.orang_1
+import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.fermacompose2.supportFun.dateToday
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BrieflyItem

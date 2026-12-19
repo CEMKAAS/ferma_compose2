@@ -27,36 +27,37 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_1
-import com.zaroslikov.fermacompose2.green_8
-import com.zaroslikov.fermacompose2.green_g_2
-import com.zaroslikov.fermacompose2.green_g_5
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.orang_16
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.red_11
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.IconText
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_1
+import com.zaroslikov.desing.theme.green_8
+import com.zaroslikov.desing.theme.green_g_2
+import com.zaroslikov.desing.theme.green_g_5
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.orang_16
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.red_11
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.IconText
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedNumberNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.violet_10
-import com.zaroslikov.fermacompose2.violet_11
-import com.zaroslikov.fermacompose2.violet_12
-import com.zaroslikov.fermacompose2.violet_3
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.violet_10
+import com.zaroslikov.desing.theme.violet_11
+import com.zaroslikov.desing.theme.violet_12
+import com.zaroslikov.desing.theme.violet_3
 
 
 @Composable
@@ -146,7 +147,7 @@ fun EditParametersBottomSheet(
             )
             BottomPanel(
                 enabled = true,
-                stringRes = R.string.button_save,
+                stringRes = DesingR.string.button_save,
                 onCloseClick = {
                     onIntent(
                         BookmarkIntent.OpenEditBottomSheetClick(false, ParametersIncubatorUi())

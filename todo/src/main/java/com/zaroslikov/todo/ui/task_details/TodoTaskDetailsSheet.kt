@@ -27,8 +27,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue
-import com.zaroslikov.todo.ui.base.showTodoMessage
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.todo.ui.base.TodoSnackbarHost
+import com.zaroslikov.todo.ui.base.showTodoMessage
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -51,19 +52,19 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import com.zaroslikov.desing.components.feature.FermaConfirmDialog
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.textBold_20
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoTask
 import com.zaroslikov.todo.ui.base.TodoUiEvent
-import com.zaroslikov.todo.ui.components.TodoConfirmDialog
 import com.zaroslikov.todo.ui.lists.TodoTitleColorSheet
-import com.zaroslikov.todo.ui.theme.black_2
-import com.zaroslikov.todo.ui.theme.green_shamrock
-import com.zaroslikov.todo.ui.theme.gray_7
-import com.zaroslikov.todo.ui.theme.textBold_20
-import com.zaroslikov.todo.ui.theme.text_14
-import com.zaroslikov.todo.ui.theme.gray_6
-import com.zaroslikov.todo.ui.theme.gray_8
-import com.zaroslikov.todo.ui.theme.white
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -245,7 +246,7 @@ internal fun TodoTaskDetailsSheet(
                 TodoCommentEditSheet(draft = draft, accent = accent, onIntent = onIntent)
             }
             if (state.showDeleteDialog)
-                TodoConfirmDialog(
+                FermaConfirmDialog(
                     title = stringResource(R.string.todo_card_delete_title),
                     text = stringResource(R.string.todo_card_delete_text),
                     confirmText = stringResource(R.string.todo_delete),
@@ -253,7 +254,7 @@ internal fun TodoTaskDetailsSheet(
                     onDismiss = { onIntent(TodoTaskDetailsIntent.DismissDeleteDialog) }
                 )
             if (state.commentToDelete != null)
-                TodoConfirmDialog(
+                FermaConfirmDialog(
                     title = stringResource(R.string.todo_card_comment_delete_title),
                     text = stringResource(R.string.todo_card_comment_delete_text),
                     confirmText = stringResource(R.string.todo_delete),
@@ -281,7 +282,7 @@ private fun TodoDetailsHeader(
                 IconButton(onClick = onBack) {
                     Icon(
                         Icons.AutoMirrored.Rounded.ArrowBack,
-                        contentDescription = stringResource(R.string.todo_back),
+                        contentDescription = stringResource(DesingR.string.desing_back),
                         tint = gray_7
                     )
                 }

@@ -3,37 +3,17 @@
 package com.zaroslikov.fermacompose2.ui.elements
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.DrawerState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FloatingToolbarHorizontalFabPosition
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalTextStyle
-import androidx.compose.material3.PlainTooltip
-import androidx.compose.material3.Text
-import androidx.compose.material3.TooltipAnchorPosition
-import androidx.compose.material3.TooltipBox
-import androidx.compose.material3.TooltipDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.dimensionResource
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.components.SearchBar
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.ui.elements.TextField.SearchBar
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.launch
 
 @Composable
 fun TopAppBarNavigationNew(
@@ -46,13 +26,13 @@ fun TopAppBarNavigationNew(
     isAnimal: Boolean = false,
 ) {
     val iconRes = when (isAnimal) {
-        true -> if (isGroup) R.drawable.baseline_archive_24 else R.drawable.baseline_unarchive_24
-        false -> if (isGroup) R.drawable.icon_group else R.drawable.icon_list
+        true -> if (isGroup) DesingR.drawable.baseline_archive_24 else R.drawable.baseline_unarchive_24
+        false -> if (isGroup) DesingR.drawable.icon_group else DesingR.drawable.icon_list
     }
 
     TopAppBar(
         contentPadding = PaddingValues(
-            end = dimensionResource(id = R.dimen.padding_medium),
+            end = dimensionResource(id = DesingR.dimen.padding_medium),
             top = 16.dp,
             bottom = 8.dp
         ),
@@ -69,54 +49,4 @@ fun TopAppBarNavigationNew(
         windowInsets = WindowInsets(0),
         scrollBehavior = scrollBehavior
     )
-}
-
-@Composable
-fun TopAppBarBack(
-    @StringRes intRes: Int? = null,
-    title: String = "",
-    onNavigateBackClick: ((() -> Unit)?) = null,
-    onSettingsClick: (() -> Unit)? = null,
-    scrollBehavior: TopAppBarScrollBehavior? = null,
-    isHorizontalDriver: Boolean = false,
-    additionalActions: @Composable RowScope.() -> Unit = {},
-    @StringRes settingsDescription: Int? = null,
-    titleStyle: TextStyle = TextStyle.Default,
-) {
-    Column {
-        CenterAlignedTopAppBar(
-            title = {
-                Text(
-                    text = if (intRes != null) stringResource(intRes) else title, maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    style = LocalTextStyle.current.merge(titleStyle),
-                )
-            },
-            navigationIcon = {
-                onNavigateBackClick?.let {
-                    IconButton(onClick = onNavigateBackClick) {
-                        Icon(
-                            painterResource(R.drawable.baseline_arrow_back_24),
-                            contentDescription = "Назад"
-                        )
-                    }
-                }
-            },
-            windowInsets = WindowInsets(0),
-            scrollBehavior = scrollBehavior,
-            actions = {
-                additionalActions()
-                onSettingsClick?.let {
-                    IconButton(onClick = it) {
-                        Icon(
-                            painterResource(R.drawable.icon_setting),
-                            contentDescription = settingsDescription?.let { stringResource(it) }
-                        )
-                    }
-                }
-            }
-        )
-        if (isHorizontalDriver)
-            HorizontalDivider(thickness = 1.dp, color = gray_6)
-    }
 }

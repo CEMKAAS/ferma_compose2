@@ -10,10 +10,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.TodoSmartHeader
 import com.zaroslikov.todo.domain.model.TodoSmartList
-import com.zaroslikov.todo.ui.theme.black_2
 import com.zaroslikov.todo.ui.theme.ios_blue
 import com.zaroslikov.todo.ui.theme.ios_dark_gray
 import com.zaroslikov.todo.ui.theme.ios_gray

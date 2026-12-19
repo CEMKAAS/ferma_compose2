@@ -12,12 +12,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.TodoRepeatPeriod
 import com.zaroslikov.todo.ui.components.TodoBottomSheet
 import com.zaroslikov.todo.ui.components.TodoDatePickerDialog
 import com.zaroslikov.todo.ui.components.titleRes
-import com.zaroslikov.todo.ui.theme.*
 import com.zaroslikov.todo.util.isoToDisplay
 
 @Composable
@@ -29,7 +38,7 @@ internal fun TodoRepeatSheet(draft: TodoRepeatDraft, dueDate: String, onIntent: 
         onDismiss = { onIntent(TodoTaskDetailsIntent.CloseRepeatSheet) },
         headerActions = {
             IconButton(onClick = { onIntent(TodoTaskDetailsIntent.CloseRepeatSheet) }) {
-                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.todo_cancel), tint = gray_7)
+                Icon(Icons.Rounded.Close, contentDescription = stringResource(DesingR.string.button_cancel), tint = gray_7)
             }
         },
         footer = {

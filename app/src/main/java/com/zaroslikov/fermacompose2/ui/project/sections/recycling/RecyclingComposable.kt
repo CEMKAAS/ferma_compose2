@@ -21,42 +21,43 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.table.DomainRecyclingProduct
 import com.zaroslikov.domain.models.table.DomainWriteOffTable
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.green_15
-import com.zaroslikov.fermacompose2.green_shamrock
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.orang_9
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.violet_1
-import com.zaroslikov.fermacompose2.violet_2
-import com.zaroslikov.fermacompose2.violet_3
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.green_15
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.violet_1
+import com.zaroslikov.desing.theme.violet_2
+import com.zaroslikov.desing.theme.violet_3
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.fermacompose2.supportFun.dateBuilder
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.formatterTime
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
 import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderButton
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CardClips
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderButton
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CardClips
+import com.zaroslikov.desing.components.CardFieldNew
 import com.zaroslikov.fermacompose2.ui.elements.CountColorCard
 import com.zaroslikov.fermacompose2.ui.elements.DetailProductCardNew
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.IconAndTextNew
+import com.zaroslikov.desing.components.GradientButton
+import com.zaroslikov.desing.components.IconAndTextNew
 import com.zaroslikov.fermacompose2.ui.elements.NoteColorCard
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.textBold_16
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.BaseSlider
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.SliderGradient
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.ButtonPanelDetailNew
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.textBold_16
+import com.zaroslikov.desing.components.BaseSlider
+import com.zaroslikov.desing.components.SliderGradient
+import com.zaroslikov.desing.components.ButtonPanelDetailNew
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.WarningDeleteBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.ValueStandardCard
 
@@ -269,7 +270,7 @@ fun RecyclingProductsBrief(item: RecyclingItem) {
                         colorBorder = green_shamrock,
                         colorText = green_shamrock,
                         colorIcon = green_shamrock,
-                        icon = R.drawable.icon_check,
+                        icon = DesingR.drawable.icon_check,
                         value = stringResource(R.string.recycling_status_done)
                     )
                 else productItem.minutesLeft?.let { TimeLeftClip(it) }
@@ -310,7 +311,7 @@ private fun ReadyDateText(product: DomainRecyclingProduct) {
         formatterTime(product.readyHour ?: 0, product.readyMinute ?: 0)
     )
     IconAndTextNew(
-        iconRes = R.drawable.baseline_calendar_month_24,
+        iconRes = DesingR.drawable.baseline_calendar_month_24,
         valueString = date,
         iconColor = violet_1
     )
@@ -377,7 +378,7 @@ fun RecyclingDetailBottomSheet(
                         formatterTime(hour, recycling.startMinute ?: 0)
                     )
                 } ?: date,
-                iconRes = R.drawable.baseline_calendar_month_24,
+                iconRes = DesingR.drawable.baseline_calendar_month_24,
                 iconColor = violet_1,
                 boxColor = violet_3
             )
@@ -431,9 +432,9 @@ private fun RecyclingButtonPanel(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 16.dp),
-                iconRes = R.drawable.baseline_delete_24,
+                iconRes = DesingR.drawable.baseline_delete_24,
                 iconColor = error_base,
-                text = stringResource(R.string.button_delete),
+                text = stringResource(DesingR.string.button_delete),
                 textColor = error_base,
                 onClick = onDeleteClick
             )
@@ -443,7 +444,7 @@ private fun RecyclingButtonPanel(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(bottom = 16.dp),
-                iconRes = R.drawable.baseline_delete_24,
+                iconRes = DesingR.drawable.baseline_delete_24,
                 iconColor = orang_9,
                 borderColor = orang_9,
                 text = stringResource(R.string.recycling_dispose_button),
@@ -486,7 +487,7 @@ private fun RecyclingProductCard(
                     colorBorder = green_shamrock,
                     colorText = green_shamrock,
                     colorIcon = green_shamrock,
-                    icon = R.drawable.icon_check,
+                    icon = DesingR.drawable.icon_check,
                     value = stringResource(R.string.recycling_status_done)
                 )
         }
@@ -497,7 +498,7 @@ private fun RecyclingProductCard(
             GradientButton(
                 modifier = Modifier.fillMaxWidth(),
                 text = stringResource(R.string.recycling_complete_now),
-                prefixIconRes = R.drawable.icon_check,
+                prefixIconRes = DesingR.drawable.icon_check,
                 colors = recyclingGradient,
                 onClick = it
             )
@@ -562,7 +563,7 @@ fun RecyclingProductDeleteBottomSheet(
 fun RecyclingDisposeRawCards(item: RecyclingItem) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         IconAndTextNew(
-            iconRes = R.drawable.baseline_delete_24,
+            iconRes = DesingR.drawable.baseline_delete_24,
             valueString = stringResource(R.string.recycling_delete_product_raw_title),
             iconColor = error_base,
             textStyle = textBold_16

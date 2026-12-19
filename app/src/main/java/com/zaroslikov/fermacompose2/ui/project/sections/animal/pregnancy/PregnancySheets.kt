@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.animal.pregnancy.LitterMode
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyDates
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyNorms
@@ -35,28 +36,28 @@ import com.zaroslikov.domain.models.animal.pregnancy.PregnancyRules
 import com.zaroslikov.domain.models.enums.PregnancyStatus
 import com.zaroslikov.domain.models.table.DomainAnimalPregnancy
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.animal_1
-import com.zaroslikov.fermacompose2.animal_2
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_9
-import com.zaroslikov.fermacompose2.red_13
+import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.animal_2
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.red_13
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.BaseBottomSheet
-import com.zaroslikov.fermacompose2.ui.elements.BorderButton
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.TextField.BaseExposedDropdownMenu
-import com.zaroslikov.fermacompose2.ui.elements.TextField.BaseOutlinedTextNew
+import com.zaroslikov.desing.components.BaseBottomSheet
+import com.zaroslikov.desing.components.BorderButton
+import com.zaroslikov.desing.components.GradientButton
+import com.zaroslikov.desing.components.BaseExposedDropdownMenu
+import com.zaroslikov.desing.components.BaseOutlinedTextNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.ExposedDropdownMenuEnum
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCountNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.GroupButtonWitchAnimate
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.components.GroupButtonWitchAnimate
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.TimePicker
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.WarningDeleteBottomSheet
 import java.time.LocalTime
@@ -100,7 +101,7 @@ fun PregnancySheets(
             WarningDeleteBottomSheet(
                 titleRes = R.string.pregnancy_day_note_delete_title,
                 supportRes = R.string.pregnancy_day_notes_title,
-                textButtonRes = R.string.button_delete,
+                textButtonRes = DesingR.string.button_delete,
                 textRes = R.string.pregnancy_day_note_delete_text,
                 onDismissRequest = { onIntent(AnimalPregnancyIntent.OpenDayNoteDelete(false)) },
                 onDeleteClick = { if (!state.isSaving) onIntent(AnimalPregnancyIntent.DayNoteDeleted) }
@@ -119,7 +120,7 @@ fun PregnancySheets(
         WarningDeleteBottomSheet(
             titleRes = R.string.pregnancy_delete_title,
             supportRes = R.string.pregnancy_title,
-            textButtonRes = R.string.button_delete,
+            textButtonRes = DesingR.string.button_delete,
             textRes = R.string.pregnancy_delete_text,
             onDismissRequest = { onIntent(AnimalPregnancyIntent.OpenDelete(null)) },
             onDeleteClick = { if (!state.isSaving) onIntent(AnimalPregnancyIntent.DeleteConfirmed) }
@@ -227,7 +228,7 @@ private fun PregnancyBirthSheet(
                     LitterMode.GROUP -> BaseOutlinedTextNew(
                         value = form.groupName,
                         onValueChange = { onIntent(AnimalPregnancyIntent.GroupNameChanged(it)) },
-                        leadingIconRes = R.drawable.icon_group,
+                        leadingIconRes = DesingR.drawable.icon_group,
                         labelIntRes = R.string.pregnancy_litter_group_name,
                         intResSup = R.string.pregnancy_litter_group,
                         isError = form.groupName.isBlank(),
@@ -248,7 +249,7 @@ private fun PregnancyBirthSheet(
                 isBorderCard = false
             )
             ConfirmButton(
-                text = terms?.birthName ?: stringResource(R.string.button_save),
+                text = terms?.birthName ?: stringResource(DesingR.string.button_save),
                 enabled = state.canConfirmBirth
             ) {
                 focusManager.clearFocus()
@@ -385,7 +386,7 @@ private fun PregnancyNoteSheet(
                 isBorderCard = false
             )
             ConfirmButton(
-                text = stringResource(R.string.button_save),
+                text = stringResource(DesingR.string.button_save),
                 enabled = !state.isSaving
             ) {
                 focusManager.clearFocus()
@@ -393,8 +394,8 @@ private fun PregnancyNoteSheet(
             }
             BorderButton(
                 modifier = Modifier.fillMaxWidth(),
-                text = stringResource(R.string.button_delete),
-                iconRes = R.drawable.baseline_delete_24,
+                text = stringResource(DesingR.string.button_delete),
+                iconRes = DesingR.drawable.baseline_delete_24,
                 iconColor = error_base,
                 textColor = error_base,
                 paddingValues = PaddingValues(16.dp),
@@ -460,7 +461,7 @@ private fun PregnancyDayNoteSheet(
                 isBorderCard = false
             )
             ConfirmButton(
-                text = stringResource(R.string.button_save),
+                text = stringResource(DesingR.string.button_save),
                 enabled = state.canConfirmDayNote
             ) {
                 focusManager.clearFocus()
@@ -469,8 +470,8 @@ private fun PregnancyDayNoteSheet(
             if (form.editingId != null)
                 BorderButton(
                     modifier = Modifier.fillMaxWidth(),
-                    text = stringResource(R.string.button_delete),
-                    iconRes = R.drawable.baseline_delete_24,
+                    text = stringResource(DesingR.string.button_delete),
+                    iconRes = DesingR.drawable.baseline_delete_24,
                     iconColor = error_base,
                     textColor = error_base,
                     paddingValues = PaddingValues(16.dp),

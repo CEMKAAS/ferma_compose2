@@ -39,67 +39,68 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.TypeEgg
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_13
-import com.zaroslikov.fermacompose2.blue_21
-import com.zaroslikov.fermacompose2.blue_4
-import com.zaroslikov.fermacompose2.blue_8
-import com.zaroslikov.fermacompose2.blue_9
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.error_base
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_6
-import com.zaroslikov.fermacompose2.green_7
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.orang_10
-import com.zaroslikov.fermacompose2.orang_12
-import com.zaroslikov.fermacompose2.orang_15
-import com.zaroslikov.fermacompose2.orang_17
-import com.zaroslikov.fermacompose2.orang_18
-import com.zaroslikov.fermacompose2.orang_19
-import com.zaroslikov.fermacompose2.orang_2
-import com.zaroslikov.fermacompose2.orang_20
-import com.zaroslikov.fermacompose2.orang_21
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.orang_8
-import com.zaroslikov.fermacompose2.orang_9
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.red_11
-import com.zaroslikov.fermacompose2.red_12
-import com.zaroslikov.fermacompose2.red_13
-import com.zaroslikov.fermacompose2.red_14
-import com.zaroslikov.fermacompose2.red_4
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_13
+import com.zaroslikov.desing.theme.blue_21
+import com.zaroslikov.desing.theme.blue_4
+import com.zaroslikov.desing.theme.blue_8
+import com.zaroslikov.desing.theme.blue_9
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_7
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.orang_10
+import com.zaroslikov.desing.theme.orang_12
+import com.zaroslikov.desing.theme.orang_15
+import com.zaroslikov.desing.theme.orang_17
+import com.zaroslikov.desing.theme.orang_18
+import com.zaroslikov.desing.theme.orang_19
+import com.zaroslikov.desing.theme.orang_2
+import com.zaroslikov.desing.theme.orang_20
+import com.zaroslikov.desing.theme.orang_21
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.orang_8
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.red_11
+import com.zaroslikov.desing.theme.red_12
+import com.zaroslikov.desing.theme.red_13
+import com.zaroslikov.desing.theme.red_14
+import com.zaroslikov.desing.theme.red_4
 import com.zaroslikov.fermacompose2.supportFun.toCardColor
 import com.zaroslikov.fermacompose2.supportFun.toColor
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.AlertDialog.AlertDialogStandard
-import com.zaroslikov.fermacompose2.ui.elements.BigColorCard
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CardClips
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
-import com.zaroslikov.fermacompose2.ui.elements.IconTransaction2
+import com.zaroslikov.desing.components.AlertDialogStandard
+import com.zaroslikov.desing.components.BigColorCard
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CardClips
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.CircularProgress
+import com.zaroslikov.desing.components.IconTransaction2
 import com.zaroslikov.fermacompose2.ui.elements.TextField.DropdownMenuEdit
-import com.zaroslikov.fermacompose2.ui.elements.TextMiniCard
-import com.zaroslikov.fermacompose2.ui.elements.TopAppBarBack
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.text_12
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.text_20
-import com.zaroslikov.fermacompose2.ui.elements.text_24
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.IconTitle
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.BaseSlider
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.SliderGradient
+import com.zaroslikov.desing.components.TextMiniCard
+import com.zaroslikov.desing.components.TopAppBarBack
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.text_20
+import com.zaroslikov.desing.theme.text_24
+import com.zaroslikov.desing.components.IconTitle
+import com.zaroslikov.desing.components.BaseSlider
+import com.zaroslikov.desing.components.SliderGradient
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.elements.AdsCard
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.white
 
 
 object JournalDestination : NavigationDestination {
@@ -258,7 +259,7 @@ private fun MainCard(
                     iconResOne = R.drawable.outline_egg_24,
                     stringResOne = R.string.add_incubator_screen_capacity,
                     valueOne = capacity.toString(),
-                    iconResTwo = R.drawable.baseline_calendar_month_24,
+                    iconResTwo = DesingR.drawable.baseline_calendar_month_24,
                     stringResTwo = R.string.journal_screen_bookmarks,
                     valueTwo = bookmarkCount.toString()
                 )
@@ -571,7 +572,7 @@ private fun SliderStatistics(
                     if (isBorder)
                         Icon(
                             painter = painterResource(
-                                if (isChoice) R.drawable.icon_keyboard_arrow_down
+                                if (isChoice) DesingR.drawable.icon_keyboard_arrow_down
                                 else R.drawable.baseline_chevron_right_24
                             ),
                             contentDescription = null,
@@ -724,7 +725,7 @@ private fun HistoryCard(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             IconText(
-                iconRes = R.drawable.baseline_calendar_month_24,
+                iconRes = DesingR.drawable.baseline_calendar_month_24,
                 value = "$startDate > $endDate",
                 iconColor = orang_9,
                 textColor = gray_7,
@@ -846,7 +847,7 @@ private fun ActivateBookmarkAlertDialog(
                 colorIcon = orang_12,
                 colorTitle = orang_18,
                 colorText = orang_6,
-                icon = R.drawable.baseline_calendar_month_24,
+                icon = DesingR.drawable.baseline_calendar_month_24,
                 title = R.string.journal_screen_new_date,
                 text = R.string.journal_screen_new_date_sup
             )
@@ -863,10 +864,10 @@ private fun DeleteBookmarkAlertDialog(
 ) {
     AlertDialogStandard(
         titleRes = R.string.journal_screen_delete_bookmark,
-        iconRes = R.drawable.baseline_delete_24,
+        iconRes = DesingR.drawable.baseline_delete_24,
         titleBackgroundColor = red_11,
         onDismissRequest = onDismissRequest,
-        textButtonRes = R.string.button_delete,
+        textButtonRes = DesingR.string.button_delete,
         onClick = onClick,
         colors = listOf(red_13, red_4)
     ) {

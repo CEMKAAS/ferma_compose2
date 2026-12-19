@@ -34,7 +34,7 @@ import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.theme.FermaCompose2Theme
+import com.zaroslikov.desing.theme.FermaCompose2Theme
 
 private object FeedSummaryTokens {
     val gradient = Brush.linearGradient(listOf(Color(0xFFA64B00), Color(0xFF933006)))

@@ -42,14 +42,15 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
+import com.zaroslikov.desing.components.feature.FermaFab
+import com.zaroslikov.desing.components.feature.FermaTopBar
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.TodoSmartList
 import com.zaroslikov.todo.ui.base.TodoSnackbarHost
 import com.zaroslikov.todo.ui.base.TodoUiEvent
 import com.zaroslikov.todo.ui.base.showTodoMessage
-import com.zaroslikov.todo.ui.components.TodoFab
 import com.zaroslikov.todo.ui.components.TodoReminderRow
-import com.zaroslikov.todo.ui.components.TodoTopBar
 import com.zaroslikov.todo.ui.components.color
 import com.zaroslikov.todo.ui.components.title
 import com.zaroslikov.todo.ui.components.titleRes
@@ -60,7 +61,6 @@ import com.zaroslikov.todo.ui.task_details.TodoTaskDetailsIntent
 import com.zaroslikov.todo.ui.task_details.TodoTaskDetailsViewModel
 import com.zaroslikov.todo.ui.theme.ios_gray
 import com.zaroslikov.todo.ui.theme.todoColor
-import com.zaroslikov.todo.ui.theme.white
 import com.zaroslikov.todo.util.TodoDayLabels
 import kotlinx.coroutines.launch
 
@@ -114,10 +114,10 @@ fun TodoSmartScreen(
     Scaffold(
         modifier = Modifier.pointerInput(focusManager) { detectTapGestures { focusManager.clearFocus() } },
         containerColor = white,
-        topBar = { TodoTopBar(title = title, navigateBack = goBack) },
+        topBar = { FermaTopBar(title = title, navigateBack = goBack) },
         floatingActionButton = {
             if (state.canAddTask && !state.isLoading && state.newTask == null)
-                TodoFab(
+                FermaFab(
                     onClick = { onIntent(TodoSmartIntent.OpenNewTask) },
                     contentDescription = stringResource(R.string.todo_task_new_title),
                     containerColor = accent

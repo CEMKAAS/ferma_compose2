@@ -25,19 +25,23 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.components.IconTransaction2
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.fermacompose2.BuildConfig
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_8
-import com.zaroslikov.fermacompose2.blue_9
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.grey
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_5
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.violet_5
-import com.zaroslikov.fermacompose2.violet_6
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_8
+import com.zaroslikov.desing.theme.blue_9
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_5
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.violet_5
+import com.zaroslikov.desing.theme.violet_6
 
 @Composable
 fun DrawerSheetNew(
@@ -58,14 +62,14 @@ fun DrawerSheetNew(
         ), DrawerRow(
             titleRes = R.string.drawer_sheer_settings,
             supRes = R.string.drawer_sheer_settings_support,
-            iconRes = R.drawable.icon_setting,
+            iconRes = DesingR.drawable.icon_setting,
             colorIcon = violet_6,
             color = violet_5,
             onClick = onSettingsClick
         ), DrawerRow(
             titleRes = R.string.drawer_sheer_about_app,
             supRes = R.string.drawer_sheer_about_app_support,
-            iconRes = R.drawable.icon_info,
+            iconRes = DesingR.drawable.icon_info,
             colorIcon = blue_8,
             color = blue_9,
             onClick = onAboutAppClick
@@ -100,7 +104,7 @@ fun DrawerSheetNew(
                         )
                         IconButton(onClick = onCloseClick) {
                             Icon(
-                                painterResource(R.drawable.baseline_clear_24),
+                                painterResource(DesingR.drawable.baseline_clear_24),
                                 contentDescription = null,
                                 tint = marengo
                             )

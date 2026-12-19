@@ -23,34 +23,35 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.DomainNoteTable
 import com.zaroslikov.fermacompose2.TopAppBarNewFilter
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_1
-import com.zaroslikov.fermacompose2.dark
-import com.zaroslikov.fermacompose2.grey_3
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_11
-import com.zaroslikov.fermacompose2.orang_12
-import com.zaroslikov.fermacompose2.orang_13
-import com.zaroslikov.fermacompose2.orang_14
-import com.zaroslikov.fermacompose2.orang_7
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.grey_3
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_11
+import com.zaroslikov.desing.theme.orang_12
+import com.zaroslikov.desing.theme.orang_13
+import com.zaroslikov.desing.theme.orang_14
+import com.zaroslikov.desing.theme.orang_7
+import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.CardFieldNew
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
-import com.zaroslikov.fermacompose2.ui.elements.IconAndTextNew
-import com.zaroslikov.fermacompose2.ui.elements.IconTransaction2
-import com.zaroslikov.fermacompose2.ui.elements.NeonGlowFab
+import com.zaroslikov.desing.components.CircularProgress
+import com.zaroslikov.desing.components.IconAndTextNew
+import com.zaroslikov.desing.components.IconTransaction2
+import com.zaroslikov.desing.components.NeonGlowFab
 import com.zaroslikov.fermacompose2.ui.elements.TextField.DropdownMenuEdit
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
-import com.zaroslikov.fermacompose2.ui.elements.TextField.SearchBar
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreenLazy
-import com.zaroslikov.fermacompose2.ui.elements.text_16
+import com.zaroslikov.desing.components.SearchBar
+import com.zaroslikov.desing.components.modifierScreenLazy
+import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.fermacompose2.supportFun.dateBuilder
-import com.zaroslikov.fermacompose2.ui.elements.text_14
+import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.WarningDeleteBottomSheet
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.EmptyState
@@ -260,7 +261,7 @@ fun NoteCard(
                 overflow = TextOverflow.Ellipsis
             )
             IconAndTextNew(
-                iconRes = R.drawable.baseline_calendar_month_24,
+                iconRes = DesingR.drawable.baseline_calendar_month_24,
                 valueString = date2,
                 iconColor = color
             )

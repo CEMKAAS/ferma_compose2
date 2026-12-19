@@ -55,6 +55,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.AppIcon
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.list.suffixCurrencyList
@@ -63,48 +64,49 @@ import com.zaroslikov.domain.models.list.suffixVolumeList
 import com.zaroslikov.domain.models.list.suffixWeightList
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.ui.elements.icon.drawableRes
-import com.zaroslikov.fermacompose2.black
-import com.zaroslikov.fermacompose2.black_2
-import com.zaroslikov.fermacompose2.blue_17
-import com.zaroslikov.fermacompose2.blue_3
-import com.zaroslikov.fermacompose2.blue_4
-import com.zaroslikov.fermacompose2.blue_8
-import com.zaroslikov.fermacompose2.ghostly_white
-import com.zaroslikov.fermacompose2.gray_6
-import com.zaroslikov.fermacompose2.gray_7
-import com.zaroslikov.fermacompose2.green_10
-import com.zaroslikov.fermacompose2.green_6
-import com.zaroslikov.fermacompose2.green_g_4
-import com.zaroslikov.fermacompose2.grey_2
-import com.zaroslikov.fermacompose2.marengo
-import com.zaroslikov.fermacompose2.orang_10
-import com.zaroslikov.fermacompose2.orang_20
-import com.zaroslikov.fermacompose2.orang_21
-import com.zaroslikov.fermacompose2.orang_4
-import com.zaroslikov.fermacompose2.orang_6
-import com.zaroslikov.fermacompose2.orang_9
-import com.zaroslikov.fermacompose2.price_green
-import com.zaroslikov.fermacompose2.price_green_2
+import com.zaroslikov.desing.theme.black
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_17
+import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.blue_4
+import com.zaroslikov.desing.theme.blue_8
+import com.zaroslikov.desing.theme.ghostly_white
+import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_10
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_g_4
+import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.orang_10
+import com.zaroslikov.desing.theme.orang_20
+import com.zaroslikov.desing.theme.orang_21
+import com.zaroslikov.desing.theme.orang_4
+import com.zaroslikov.desing.theme.orang_6
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.price_green
+import com.zaroslikov.desing.theme.price_green_2
 import com.zaroslikov.fermacompose2.supportFun.formatDateToLong
 import com.zaroslikov.fermacompose2.supportFun.toFullResId
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.BorderCard
+import com.zaroslikov.desing.components.BorderCard
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
-import com.zaroslikov.fermacompose2.ui.elements.CardFieldNew
-import com.zaroslikov.fermacompose2.ui.elements.empty_list.CircularProgress
-import com.zaroslikov.fermacompose2.ui.elements.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.IconTransaction2
+import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.CircularProgress
+import com.zaroslikov.desing.components.GradientButton
+import com.zaroslikov.fermacompose2.ui.elements.ProjectIcon
+import com.zaroslikov.desing.components.IconTransaction2
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNew
-import com.zaroslikov.fermacompose2.ui.elements.TextMiniCard
-import com.zaroslikov.fermacompose2.ui.elements.TopAppBarBack
-import com.zaroslikov.fermacompose2.ui.elements.modifierScreen
-import com.zaroslikov.fermacompose2.ui.elements.text_14
-import com.zaroslikov.fermacompose2.ui.elements.text_16
-import com.zaroslikov.fermacompose2.ui.elements.text_20
+import com.zaroslikov.desing.components.TextMiniCard
+import com.zaroslikov.desing.components.TopAppBarBack
+import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.text_16
+import com.zaroslikov.desing.theme.text_20
 import com.zaroslikov.fermacompose2.supportFun.dateBuilder
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.DatePickerDialogSample
+import com.zaroslikov.desing.components.DatePickerDialogSample
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.NotificationFun
-import com.zaroslikov.fermacompose2.ui.elements.сompositions.PastOrPresentSelectableDates
+import com.zaroslikov.desing.components.PastOrPresentSelectableDates
 import com.zaroslikov.fermacompose2.ui.incubator_project.bookmark.entry.NotificationParameters
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
@@ -112,12 +114,12 @@ import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseEditScreen.WarehouseEditIntent
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseEditScreen.WarehouseEditState
 import com.zaroslikov.fermacompose2.ui.start.settings.SD
-import com.zaroslikov.fermacompose2.violet_3
-import com.zaroslikov.fermacompose2.violet_4
-import com.zaroslikov.fermacompose2.violet_5
-import com.zaroslikov.fermacompose2.violet_6
-import com.zaroslikov.fermacompose2.violet_7
-import com.zaroslikov.fermacompose2.white
+import com.zaroslikov.desing.theme.violet_3
+import com.zaroslikov.desing.theme.violet_4
+import com.zaroslikov.desing.theme.violet_5
+import com.zaroslikov.desing.theme.violet_6
+import com.zaroslikov.desing.theme.violet_7
+import com.zaroslikov.desing.theme.white
 import java.io.ByteArrayOutputStream
 import java.io.File
 
@@ -212,7 +214,7 @@ private fun WarehouseEditBody(
             colorIconBackground = Color(0xFFDCFCE7),
             colorTitle = Color(0xFF008236),
             colorText = Color(0xFF008236),
-            icon = R.drawable.icon_info,
+            icon = DesingR.drawable.icon_info,
             title = R.string.warehouse_edit_screen_warning_title,
             text = R.string.warehouse_edit_screen_warning_text,
         )
@@ -268,7 +270,7 @@ fun MainSettingsCard(
                     verticalArrangement = Arrangement.spacedBy(16.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    IconTransaction2(
+                    ProjectIcon(
                         modifier = Modifier.clickable { expanded = !expanded },
                         imagePath = imagePath,
                         currentIcon = currentIcon,
@@ -369,7 +371,7 @@ private fun DateSettingsCard(
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             IconTransaction2(
-                icon = R.drawable.baseline_calendar_month_24,
+                icon = DesingR.drawable.baseline_calendar_month_24,
                 iconColor = green_10,
                 boxColor = green_g_4,
                 sizeCard = 36.dp
@@ -735,7 +737,7 @@ private fun SaveButton(
 ) {
     GradientButton(
         modifier = Modifier.fillMaxWidth(),
-        text = stringResource(if (isInsertProject) R.string.button_text_add else R.string.button_text_edit_title),
+        text = stringResource(if (isInsertProject) R.string.button_text_add else DesingR.string.button_text_edit_title),
         onClick = {
             if (isInsertProject) onIntent(WarehouseEditIntent.InsertClicked)
             else onIntent(WarehouseEditIntent.EditClicked)

@@ -47,44 +47,44 @@ import com.zaroslikov.crm.R
 import com.zaroslikov.crm.ui.base.CrmUiEvent
 import com.zaroslikov.crm.ui.components.CrmBarChart
 import com.zaroslikov.crm.ui.components.CrmBigCard
-import com.zaroslikov.crm.ui.components.CrmCard
-import com.zaroslikov.crm.ui.components.CrmEmptyState
 import com.zaroslikov.crm.ui.components.CrmHorizontalBar
-import com.zaroslikov.crm.ui.components.CrmIconCircle
 import com.zaroslikov.crm.ui.components.CrmKpiTile
-import com.zaroslikov.crm.ui.components.CrmSectionTitle
-import com.zaroslikov.crm.ui.components.CrmTopBar
 import com.zaroslikov.crm.ui.components.color
 import com.zaroslikov.crm.ui.components.icon
 import com.zaroslikov.crm.ui.navigation.CRM_NEW_CLIENT_ID
 import com.zaroslikov.crm.ui.tasks.CrmTaskRow
 import com.zaroslikov.crm.ui.tasks.CrmTaskSheet
-import com.zaroslikov.crm.ui.theme.black_2
-import com.zaroslikov.crm.ui.theme.blue_10
-import com.zaroslikov.crm.ui.theme.blue_11
-import com.zaroslikov.crm.ui.theme.blue_12
-import com.zaroslikov.crm.ui.theme.blue_4
 import com.zaroslikov.crm.ui.theme.crmAvatarPalette
-import com.zaroslikov.crm.ui.theme.gray_7
-import com.zaroslikov.crm.ui.theme.green_6
-import com.zaroslikov.crm.ui.theme.green_7
-import com.zaroslikov.crm.ui.theme.green_shamrock
-import com.zaroslikov.crm.ui.theme.orang_8
-import com.zaroslikov.crm.ui.theme.orang_9
-import com.zaroslikov.crm.ui.theme.purple
-import com.zaroslikov.crm.ui.theme.red_7
-import com.zaroslikov.crm.ui.theme.textBold_14
-import com.zaroslikov.crm.ui.theme.textBold_20
-import com.zaroslikov.crm.ui.theme.textBold_28
-import com.zaroslikov.crm.ui.theme.text_12
-import com.zaroslikov.crm.ui.theme.text_14
-import com.zaroslikov.crm.ui.theme.white
 import com.zaroslikov.crm.util.crmFormat
 import com.zaroslikov.crm.util.crmMoney
 import com.zaroslikov.crm.util.isoToDisplay
 import com.zaroslikov.crm.util.monthShortRu
 import com.zaroslikov.crm.util.toCrmResId
 import com.zaroslikov.crm.util.toResId
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaEmptyState
+import com.zaroslikov.desing.components.feature.FermaIconCircle
+import com.zaroslikov.desing.components.feature.FermaSectionTitle
+import com.zaroslikov.desing.components.feature.FermaTopBar
+import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_10
+import com.zaroslikov.desing.theme.blue_11
+import com.zaroslikov.desing.theme.blue_12
+import com.zaroslikov.desing.theme.blue_4
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.green_7
+import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.orang_8
+import com.zaroslikov.desing.theme.orang_9
+import com.zaroslikov.desing.theme.purple
+import com.zaroslikov.desing.theme.red_7
+import com.zaroslikov.desing.theme.textBold_14
+import com.zaroslikov.desing.theme.textBold_20
+import com.zaroslikov.desing.theme.textBold_28
+import com.zaroslikov.desing.theme.text_12
+import com.zaroslikov.desing.theme.text_14
+import com.zaroslikov.desing.theme.white
 import kotlin.math.roundToInt
 
 @Composable
@@ -110,7 +110,7 @@ fun CrmDashboardScreen(
     }
 
     Scaffold(
-        topBar = { CrmTopBar(title = stringResource(R.string.crm_title), navigateBack = navigateBack) },
+        topBar = { FermaTopBar(title = stringResource(R.string.crm_title), navigateBack = navigateBack) },
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
         if (state.isLoading)
@@ -165,7 +165,7 @@ private fun CrmDashboardBody(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         if (data.salesWithoutBuyer > 0)
-            CrmCard(containerColor = orang_8, elevation = 0.dp) {
+            FermaCard(containerColor = orang_8, elevation = 0.dp) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -221,8 +221,8 @@ private fun CrmDashboardBody(
             onNewTask = { onIntent(CrmDashboardIntent.OpenTaskSheet) }
         )
 
-        CrmCard {
-            CrmSectionTitle(title = stringResource(R.string.crm_revenue_by_month))
+        FermaCard {
+            FermaSectionTitle(title = stringResource(R.string.crm_revenue_by_month))
             Text(text = stringResource(R.string.crm_revenue_by_month_sup), style = text_12, color = gray_7)
             if (data.months.all { it.total <= 0.0 })
                 Text(
@@ -244,8 +244,8 @@ private fun CrmDashboardBody(
         }
 
         if (data.clientsCount == 0)
-            CrmCard {
-                CrmEmptyState(
+            FermaCard {
+                FermaEmptyState(
                     icon = Icons.Rounded.PersonAdd,
                     title = stringResource(R.string.crm_clients_empty_title),
                     text = stringResource(R.string.crm_clients_empty_text),
@@ -254,8 +254,8 @@ private fun CrmDashboardBody(
                 )
             }
         else
-            CrmCard {
-                CrmSectionTitle(
+            FermaCard {
+                FermaSectionTitle(
                     title = stringResource(R.string.crm_top_clients),
                     onAction = navigateToClients
                 )
@@ -273,8 +273,8 @@ private fun CrmDashboardBody(
                 }
             }
 
-        CrmCard {
-            CrmSectionTitle(
+        FermaCard {
+            FermaSectionTitle(
                 title = stringResource(R.string.crm_upcoming_tasks),
                 actionText = stringResource(R.string.crm_all_tasks),
                 onAction = navigateToTasks
@@ -291,8 +291,8 @@ private fun CrmDashboardBody(
             }
         }
 
-        CrmCard {
-            CrmSectionTitle(title = stringResource(R.string.crm_recent_interactions))
+        FermaCard {
+            FermaSectionTitle(title = stringResource(R.string.crm_recent_interactions))
             if (data.recentInteractions.isEmpty())
                 Text(text = stringResource(R.string.crm_no_interactions), style = text_14, color = gray_7)
             data.recentInteractions.forEach { item ->
@@ -370,7 +370,7 @@ private fun CrmQuickActions(
     onNewTask: () -> Unit
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        CrmSectionTitle(title = stringResource(R.string.crm_quick_actions))
+        FermaSectionTitle(title = stringResource(R.string.crm_quick_actions))
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             CrmQuickAction(
                 icon = Icons.Rounded.People,
@@ -405,13 +405,13 @@ private fun CrmQuickAction(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    CrmCard(
+    FermaCard(
         modifier = modifier,
         padding = PaddingValues(horizontal = 8.dp, vertical = 14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
         onClick = onClick
     ) {
-        CrmIconCircle(icon = icon, color = color, modifier = Modifier.align(Alignment.CenterHorizontally))
+        FermaIconCircle(icon = icon, color = color, modifier = Modifier.align(Alignment.CenterHorizontally))
         Text(
             text = text,
             style = textBold_14,
@@ -426,7 +426,7 @@ private fun CrmQuickAction(
 @Composable
 private fun CrmInteractionRow(item: CrmInteractionItem, onClick: () -> Unit) {
     val interaction = item.interaction
-    CrmCard(
+    FermaCard(
         padding = PaddingValues(12.dp),
         elevation = 0.dp,
         containerColor = white,
@@ -436,7 +436,7 @@ private fun CrmInteractionRow(item: CrmInteractionItem, onClick: () -> Unit) {
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            CrmIconCircle(
+            FermaIconCircle(
                 icon = interaction.type.icon(),
                 color = interaction.type.color(),
                 contentDescription = stringResource(interaction.type.toResId())
