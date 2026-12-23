@@ -1,5 +1,6 @@
 package com.zaroslikov.fermacompose2.ui.navigation
 
+import android.net.Uri
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -18,11 +19,14 @@ import com.zaroslikov.crm.ui.navigation.crmNavGraph
 import com.zaroslikov.domain.models.enums.WarehouseCard
 import com.zaroslikov.todo.ui.navigation.TodoDestination
 import com.zaroslikov.todo.ui.navigation.todoNavGraph
+import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.ui.finance.FinanceDestination
 import com.zaroslikov.fermacompose2.ui.finance.FinanceScreen
 import com.zaroslikov.fermacompose2.ui.project.finance.analysis.FinanceAnalysisDestination
 import com.zaroslikov.fermacompose2.ui.project.finance.analysis.FinanceAnalysisProduct
 import com.zaroslikov.fermacompose2.ui.project.finance.category.FinanceCategoryScreen2
+import com.zaroslikov.fermacompose2.ui.project.finance.traceBoard.TraceBoardDestination
+import com.zaroslikov.fermacompose2.ui.project.finance.traceBoard.TraceBoardScreen
 import com.zaroslikov.fermacompose2.ui.project.finance.category.FinanceIncomeExpensesDestination
 import com.zaroslikov.fermacompose2.ui.project.mainScreen.MainProjectsDestination
 import com.zaroslikov.fermacompose2.ui.project.sections.workspace.HomeDestination
@@ -123,16 +127,7 @@ fun ProjectNavHost(
             WarehouseBalanceScreen(
                 card = balanceCard,
                 navigateBack = { navController.popBackStack() },
-                navigateToAnalysis = {
-                    navController.navigate(
-                        nav(
-                            FinanceAnalysisDestination.route,
-                            it.first.toString(),
-                            it.second,
-                            it.third.toString()
-                        )
-                    )
-                },
+                navigateToAnalysis = { navController.navigateToAnalysis(it) },
                 viewModel = hiltViewModel(warehouseEntry)
             )
         }
@@ -205,7 +200,27 @@ fun ProjectNavHost(
                     type = NavType.StringType
                 })
         ) {
-            FinanceAnalysisProduct(navigateBack = { navController.popBackStack() })
+            FinanceAnalysisProduct(
+                navigateBack = { navController.popBackStack() },
+                navigateToTraceBoard = { navController.navigateToTraceBoard(it) }
+            )
+        }
+        composable(
+            route = TraceBoardDestination.routeWithArgs,
+            arguments = listOf(
+                navArgument(TraceBoardDestination.itemIdArg) {
+                    type = NavType.LongType
+                }, navArgument(TraceBoardDestination.itemIdArgTwo) {
+                    type = NavType.StringType
+                },
+                navArgument(TraceBoardDestination.itemIdArgTree) {
+                    type = NavType.StringType
+                })
+        ) {
+            TraceBoardScreen(
+                navigateBack = { navController.popBackStack() },
+                navigateToTraceBoard = { navController.navigateToTraceBoard(it) }
+            )
         }
 
         // Section
@@ -236,16 +251,7 @@ fun ProjectNavHost(
                         )
                     )
                 },
-                navigationToAnalysis = {
-                    navController.navigate(
-                        nav(
-                            FinanceAnalysisDestination.route,
-                            it.first.toString(),
-                            it.second,
-                            it.third.toString()
-                        )
-                    )
-                },
+                navigationToAnalysis = { navController.navigateToAnalysis(it) },
                 navigateToItemProject = { navController.navigate("${MainProjectsDestination.route}/${it.first}?${MainProjectsDestination.templateArg}=${it.second}") },
             )
         }
@@ -520,3 +526,30 @@ fun ProjectNavHost(
     }
 }
 
+
+/** Анализ продукта: название кодируется — в нём могут быть «/», «?», «%» и т. п. */
+private fun NavController.navigateToAnalysis(product: Triple<Long, String, Suffix>) {
+    if (product.second.isBlank()) return
+    navigate(
+        nav(
+            FinanceAnalysisDestination.route,
+            product.first.toString(),
+            Uri.encode(product.second),
+            product.third.toString()
+        )
+    )
+}
+
+/** Доска продукции: название продукта кодируется — в нём могут быть «/», пробелы и т. п. */
+private fun NavController.navigateToTraceBoard(product: Triple<Long, String, Suffix>) {
+    // Пустое название дало бы маршрут «traceBoard/1//KG», который не совпадает ни с одним экраном
+    if (product.second.isBlank()) return
+    navigate(
+        nav(
+            TraceBoardDestination.route,
+            product.first.toString(),
+            Uri.encode(product.second),
+            product.third.toString()
+        )
+    )
+}
