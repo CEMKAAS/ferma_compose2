@@ -1,0 +1,21 @@
+{
+  "scope": "Documentation of measurement limitations; sealed source files and original results are preserved",
+  "entries": [
+    {
+      "id": "resources_reason_legacy_host_wording",
+      "location": "score.py normalize: observations[].resources.reason",
+      "observed_text": "stage3A semantic host run, physical resource qualification deferred",
+      "issue": "The fixed reason string contains legacy host wording even for Android series. resources.status is not_measured; this field contains no resource measurement.",
+      "correct_interpretation": "For android-* series and additional Android series, runtime is the Android x86_64 Emulator specified by that series environment.json. NLU is host JVM. Host parity trials are separate excluded series. Consult environment.json and performance.environment for each timing.",
+      "data_impact": "No timing, token, model-output, metric or environment value changed. No physical-smartphone resource qualification exists.",
+      "resolution": "Preserve sealed score.py and observations; disclose this erratum when reporting resources and environment. Do not treat the legacy reason as runtime evidence."
+    },
+    {
+      "id": "strict_intent_metrics_require_structural_parse",
+      "location": "score.py normalize and supplement.py intent_only/intent_with_tool",
+      "issue": "An incomplete output schema can leave actual null, so these metrics include structural parsing failures despite their short intent labels.",
+      "resolution": "Preserve original strict metrics. Additional independently reviewed raw_diagnostics.py reports strict-JSON decision/tool/argument diagnostics before schema admission. Its outputs are not accepted-command successes and do not replace frozen scores.",
+      "data_impact": "Additional derived observations only; no prompt, schema, decoding, corpus or original score changes."
+    }
+  ]
+}

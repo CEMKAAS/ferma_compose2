@@ -1,0 +1,93 @@
+{
+  "count": 20,
+  "environment": "Android x86_64 Emulator; not physical smartphone qualification",
+  "percentile_method": "nearest-rank",
+  "population": "All attempts, including native errors. completed_native below excludes native errors, not semantic/JSON failures.",
+  "timeouts": 0,
+  "infrastructure_watchdog_timeouts": 0,
+  "truncated": 0,
+  "context_budget_errors": 0,
+  "prototype_input_limit": 1664,
+  "architecture_input_limit_with_128_reserve": 1536,
+  "architecture_reserve_enforced": false,
+  "architecture_reserve_exceedances_observed": 0,
+  "input_tokens_total": 27758,
+  "output_tokens_total": 1852,
+  "token_totals_scope": "Sum of measured values only; missing counts are not measured, not zero",
+  "input_token_counts_missing": 0,
+  "output_token_counts_missing": 0,
+  "input_tokens": {
+    "n": 20,
+    "p50": 1407,
+    "p95": 1452
+  },
+  "output_tokens": {
+    "n": 20,
+    "p50": 94,
+    "p95": 103
+  },
+  "ttft_ms": {
+    "n": 20,
+    "p50": 210046.7911,
+    "p95": 221543.5554
+  },
+  "generation_ms": {
+    "n": 20,
+    "p50": 232173.4767,
+    "p95": 246592.0583
+  },
+  "tokens_per_second": {
+    "n": 20,
+    "p50": 3.7889476274155647,
+    "p95": 3.862605955595975
+  },
+  "completed_native": {
+    "count": 20,
+    "ttft_ms": {
+      "n": 20,
+      "p50": 210046.7911,
+      "p95": 221543.5554
+    },
+    "generation_ms": {
+      "n": 20,
+      "p50": 232173.4767,
+      "p95": 246592.0583
+    },
+    "tokens_per_second": {
+      "n": 20,
+      "p50": 3.7889476274155647,
+      "p95": 3.862605955595975
+    },
+    "first_visible_chunk_ms": {
+      "n": 20,
+      "p50": 210046.7911,
+      "p95": 221543.5554
+    },
+    "adapter_roundtrip_ms": {
+      "n": 20,
+      "p50": 232937.99999999464,
+      "p95": 247656.99999999197
+    }
+  },
+  "latency_populations": {
+    "all_attempts": 20,
+    "native_completed": 20,
+    "native_completed_definition": "error is null; semantic and JSON failures remain included"
+  },
+  "first_visible_chunk_ms": {
+    "n": 20,
+    "p50": 210046.7911,
+    "p95": 221543.5554
+  },
+  "adapter_roundtrip_ms": {
+    "n": 20,
+    "p50": 232937.99999999464,
+    "p95": 247656.99999999197
+  },
+  "timing_bounds": {
+    "native": "Tokenization/prefill through end of native generation, excluding model load and ADB transport",
+    "adapter_roundtrip": "Host receipt through adb publish/poll and receipt of native row, including ADB overhead",
+    "missing_values": "N/A, never zero-filled",
+    "model_load": "One process open per condition; OS file cache uncontrolled; not a cold 30-repeat qualification"
+  }
+}

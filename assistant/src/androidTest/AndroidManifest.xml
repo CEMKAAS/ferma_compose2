@@ -1,0 +1,19 @@
+<!-- Тестовый APK библиотеки не наследует номер версии приложения. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools" android:versionCode="24">
+    <!-- В тестовом APK проверяем автономный запуск без доступа к сети. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <application>
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.test-packs"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/pack_test_paths" />
+        </provider>
+        <service
+            android:name="com.zaroslikov.assistant.ui.chat.ReceiptWriterService"
+            android:exported="false"
+            android:process=":receipt_writer" />
+    </application>
+</manifest>

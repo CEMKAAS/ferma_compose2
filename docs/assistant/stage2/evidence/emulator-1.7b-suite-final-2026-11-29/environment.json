@@ -1,0 +1,57 @@
+{
+  "environment": "x86_64 Emulator",
+  "serial": "emulator-5556",
+  "model": "qwen3-1.7b-q4_k_m.gguf",
+  "utc": "2026-11-29T19:11:02.085839+00:00",
+  "method": "",
+  "cache": "OS page cache uncontrolled; new instrumentation process",
+  "getprop ro.product.cpu.abilist": {
+    "startedUnix": 1795979462.08584,
+    "endedUnix": 1795979462.112889,
+    "exit": 0,
+    "stdout": "x86_64,arm64-v8a\r\n",
+    "stderr": ""
+  },
+  "getprop ro.build.version.sdk": {
+    "startedUnix": 1795979462.112889,
+    "endedUnix": 1795979462.1376448,
+    "exit": 0,
+    "stdout": "35\r\n",
+    "stderr": ""
+  },
+  "getprop ro.build.fingerprint": {
+    "startedUnix": 1795979462.1376448,
+    "endedUnix": 1795979462.1630878,
+    "exit": 0,
+    "stdout": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys\r\n",
+    "stderr": ""
+  },
+  "getconf PAGE_SIZE": {
+    "startedUnix": 1795979462.1630878,
+    "endedUnix": 1795979462.1873617,
+    "exit": 0,
+    "stdout": "4096\r\n",
+    "stderr": ""
+  },
+  "cat /proc/meminfo": {
+    "startedUnix": 1795979462.1873617,
+    "endedUnix": 1795979462.2133174,
+    "exit": 0,
+    "stdout": "MemTotal:        4014400 kB\r\nMemFree:          619132 kB\r\nMemAvailable:    2702256 kB\r\nBuffers:            2488 kB\r\nCached:          2424060 kB\r\nSwapCached:        10252 kB\r\nActive:            93148 kB\r\nInactive:        2717136 kB\r\nActive(anon):      53160 kB\r\nInactive(anon):   358228 kB\r\nActive(file):      39988 kB\r\nInactive(file):  2358908 kB\r\nUnevictable:        4292 kB\r\nMlocked:            4292 kB\r\nSwapTotal:       3010796 kB\r\nSwapFree:        2476268 kB\r\nDirty:                 0 kB\r\nWriteback:             0 kB\r\nAnonPages:        378036 kB\r\nMapped:           473028 kB\r\nShmem:             24440 kB\r\nKReclaimable:      57588 kB\r\nSlab:             197652 kB\r\nSReclaimable:      57588 kB\r\nSUnreclaim:       140064 kB\r\nKernelStack:       30104 kB\r\nPageTables:        59352 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:     5017996 kB\r\nCommitted_AS:   95731712 kB\r\nVmallocTotal:   34359738367 kB\r\nVmallocUsed:       57408 kB\r\nVmallocChunk:          0 kB\r\nPercpu:             4752 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:              0 kB\r\nCmaFree:               0 kB\r\nDirectMap4k:       44880 kB\r\nDirectMap2M:     3100672 kB\r\nDirectMap1G:     3145728 kB\r\n",
+    "stderr": ""
+  },
+  "df -k /data /sdcard": {
+    "startedUnix": 1795979462.2133174,
+    "endedUnix": 1795979462.2402823,
+    "exit": 0,
+    "stdout": "Filesystem       1K-blocks    Used Available Use% Mounted on\r\n/dev/block/dm-46   6082144 4524188   1415744  77% /data/user/0\r\n/dev/fuse          6082144 4524188   1415744  77% /storage/emulated\r\n",
+    "stderr": ""
+  },
+  "dumpsys thermalservice": {
+    "startedUnix": 1795979462.2402823,
+    "endedUnix": 1795979462.2662437,
+    "exit": 0,
+    "stdout": "IsStatusOverride: false\r\nThermalEventListeners:\r\n\tcallbacks: 5\r\n\tkilled: false\r\n\tbroadcasts count: -1\r\nThermalStatusListeners:\r\n\tcallbacks: 3\r\n\tkilled: false\r\n\tbroadcasts count: -1\r\nThermal Status: 0\r\nCached temperatures:\r\n\tTemperature{mValue=30.8, mType=3, mName=test temperature sensor, mStatus=0}\r\nHAL Ready: true\r\nHAL connection:\r\n\tThermalHAL 2.0 connected: yes\r\nCurrent temperatures from HAL:\r\n\tTemperature{mValue=30.8, mType=3, mName=test temperature sensor, mStatus=0}\r\nCurrent cooling devices from HAL:\r\n\tCoolingDevice{mValue=100, mType=0, mName=test cooling device}\r\nTemperature static thresholds from HAL:\r\n\tTemperatureThreshold{mType=3, mName=test temperature sensor, mHotThrottlingThresholds=[NaN, NaN, NaN, 48.0, NaN, NaN, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}\r\nTemperature headroom thresholds:\r\n[NaN, NaN, NaN, NaN, NaN, NaN, 1.4]\r\n",
+    "stderr": ""
+  }
+}

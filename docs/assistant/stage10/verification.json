@@ -1,0 +1,148 @@
+{
+  "utc": "2026-12-18T13:01:59.488118+00:00",
+  "gradle": ":assistant:core:test :assistant:tools:test :assistant:voice:testDebugUnitTest :assistant:testDebugUnitTest :app:testDebugUnitTest :app:assembleDebug :assistant:assembleDebugAndroidTest :assistant:assembleRelease :assistant:voice:assembleRelease --console=plain",
+  "build": "SUCCESS",
+  "jvm": {
+    "assistant/core": {
+      "tests": 14,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "assistant/tools": {
+      "tests": 6,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "assistant/voice": {
+      "tests": 16,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "assistant": {
+      "tests": 253,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0
+    },
+    "app": {
+      "tests": 40,
+      "failures": 0,
+      "skipped": 0,
+      "errors": 0
+    }
+  },
+  "totalJvm": 329,
+  "android": {
+    "device": "emulator-5554",
+    "api": "35",
+    "abi": "x86_64",
+    "classes": {
+      "com.zaroslikov.assistant.speech.OfflineVoiceTest": 1,
+      "com.zaroslikov.assistant.speech.MicrophoneTest": 2,
+      "com.zaroslikov.assistant.ui.chat.VoiceChatTest": 1,
+      "com.zaroslikov.assistant.data.packs.PackIntegrationTest": 7,
+      "com.zaroslikov.assistant.ui.chat.AssistantCardTest": 6,
+      "com.zaroslikov.assistant.ui.chat.HistoryRestartTest": 1,
+      "com.zaroslikov.assistant.data.history.RoomChatHistoryTest": 6
+    },
+    "passed": 24,
+    "internetPermission": false,
+    "microphonePermissionRestored": true,
+    "stage10Sale": true
+  },
+  "replay": {
+    "silence": {
+      "openMs": 2734,
+      "vadMs": 73,
+      "asrMs": 0,
+      "endpointMs": 0,
+      "totalMs": 2843
+    },
+    "noise": {
+      "openMs": 3146,
+      "vadMs": 40,
+      "asrMs": 0,
+      "endpointMs": 0,
+      "totalMs": 3212
+    },
+    "clean": {
+      "openMs": 2961,
+      "vadMs": 37,
+      "asrMs": 119,
+      "endpointMs": 8224,
+      "totalMs": 3142
+    },
+    "noisy": {
+      "openMs": 2592,
+      "vadMs": 37,
+      "asrMs": 136,
+      "endpointMs": 8192,
+      "totalMs": 2791
+    }
+  },
+  "nearestRankMs": {
+    "openMs": {
+      "n": 4,
+      "p50": 2734,
+      "p95": 3146
+    },
+    "vadMs": {
+      "n": 4,
+      "p50": 37,
+      "p95": 73
+    },
+    "asrMs": {
+      "n": 2,
+      "p50": 119,
+      "p95": 136
+    },
+    "totalMs": {
+      "n": 4,
+      "p50": 2843,
+      "p95": 3212
+    }
+  },
+  "sale": {
+    "openMs": 3681,
+    "vadMs": 22,
+    "asrMs": 65,
+    "endpointMs": 4128,
+    "saleToPreviewMs": 146,
+    "pcmSha256": "ad9e4fac781b12fc6f80e253c7fd2001ff647c35fe0bbce5735bccc185a53cfa",
+    "previewRub": 120,
+    "salesRows": 0,
+    "operationRows": 0
+  },
+  "artifacts": {
+    "sherpaNativeSha256": {
+      "arm64-v8a": "ef745a6a58fb5c4825aa636ce1f976166da09f85026ccddefedc5423186fa1b5",
+      "armeabi-v7a": "82e11562c966505839f2db2d3fe59060649a5a716943486e42e94d8c740953bf",
+      "x86": "aacbbccfe20cbc4619905a2731dbc41b6154c141577385d8a566b5ed6914963d",
+      "x86_64": "62cb846f66d0f1945c7d9378bae6443e0c8c7b459bf3bc0c53ec49e5787ab9e4"
+    },
+    "debugAssetsMatch": true,
+    "appContainsLlama": false,
+    "testContainsLlamaForOtherSuites": true,
+    "releaseAarsVoiceAssetsNativeAndPermissionAbsent": true,
+    "sha256": {
+      "app/build/outputs/apk/debug/app-debug.apk": "b4e476ab30b6eb89a5a28da64e0930b76924ac660c7e5776084557446e2fa4e2",
+      "assistant/build/outputs/apk/androidTest/debug/assistant-debug-androidTest.apk": "b7d2adca2316fea3033acdf205810b28bccfecf32f6780a17d229290f9fc8802",
+      "assistant/build/outputs/aar/assistant-release.aar": "fb837f920a3d8cc68c7210b0c246f0a86e4ca2f9447be4b8db97068de1e55e93",
+      "assistant/voice/build/outputs/aar/voice-release.aar": "a78d6597ad5dc2108a54bbf9761c4ac1af0a283b00b6461bbf0bb1912694ad1b",
+      "assistant/voice/vendor/sherpa-onnx-static-link-onnxruntime-2.0.3.aar": "7744a3a8f08f017d59c2d8ed8d9b700345561f5abe9f4e06dc6eaef3a0b977b4",
+      "assistant/src/debug/assets/assistant-keys/stage10-voice.der": "cfb3e8cc80ec85e65d086ccb825be66d049d11289aaa8bea31c2aadc0074d277",
+      "assistant/src/debug/assets/assistant-keys/stage8-demo.der": "d0cf0d81e58f205c3909483af65f588964e8d59b51f6477b28a2e22101f54af8",
+      "assistant/src/debug/assets/assistant-packs/demo-vad-1.fmpack": "8644456f3ab71d1ef419ae3a4e492ca254e9042dc9c62ba1bd4ce98ab25de80b",
+      "assistant/src/debug/assets/assistant-packs/demo-vad-2.fmpack": "cc268d197aa0b17347844ae23df18ad0d459156a358e8fa2d50cd10168079c12",
+      "assistant/src/debug/assets/assistant-packs/ru-asr-1.fmpack": "d39c7313f712b0a5f063e2ec066d4c5d69fd80f32f135c84a379dba2ac343ed6",
+      "assistant/src/debug/assets/assistant-packs/silero-vad-1.fmpack": "c51c3965ba66b98dd817064159cc916f8c6ea9bd0c49df37eb794530f2a018a8",
+      "assistant/voice/src/debug/assets/licenses/sherpa-apache.txt": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "assistant/voice/src/debug/assets/licenses/sherpa-onnxruntime.txt": "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c",
+      "assistant/voice/src/debug/assets/licenses/voice-sources.txt": "a6adb62b48fcfc168edf5c19cc0218eca7392413551db156fe20ec74706c4fcd",
+      "assistant/voice/src/debug/assets/voice/ru.wav": "d6e768803b3bc3afcb08326677f3bb872c9beeed29af40d3579bcc14e74484f8"
+    }
+  }
+}

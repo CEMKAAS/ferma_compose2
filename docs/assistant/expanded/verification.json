@@ -1,0 +1,130 @@
+{
+  "utc": "2026-12-18T10:21:26.091642+00:00",
+  "jvm": {
+    "assistant": {
+      "tests": 217,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0
+    },
+    "core": {
+      "tests": 14,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0
+    },
+    "llm": {
+      "tests": 8,
+      "skipped": 0,
+      "errors": 0,
+      "failures": 0
+    }
+  },
+  "apk": {
+    "assistant/llm/build/outputs/apk/androidTest/debug/llm-debug-androidTest.apk": {
+      "sha256": "54a4499125f378e356e3ed0e7fa08d5fa4f007bd878f4a445246e7b22bb5a458",
+      "jni": [
+        "lib/arm64-v8a/libllama.so",
+        "lib/x86_64/libllama.so",
+        "lib/arm64-v8a/libferma_llm.so",
+        "lib/x86_64/libferma_llm.so"
+      ],
+      "gguf": []
+    },
+    "assistant/build/outputs/apk/androidTest/debug/assistant-debug-androidTest.apk": {
+      "sha256": "e3c1cef7f3d8e5f888740921143780119974c17b6a1b3199657f9ddb2d609617",
+      "jni": [
+        "lib/arm64-v8a/libllama.so",
+        "lib/x86_64/libllama.so",
+        "lib/arm64-v8a/libferma_llm.so",
+        "lib/x86_64/libferma_llm.so"
+      ],
+      "gguf": []
+    },
+    "app/build/outputs/apk/debug/app-debug.apk": {
+      "sha256": "3f4d296f2c8f5a68009078eff763e5d02066836c1a3e2702c07aee478a3636f4",
+      "jni": [],
+      "gguf": []
+    }
+  },
+  "device": {
+    "emulator": true,
+    "api": "35",
+    "abi": "x86_64",
+    "page_size": "4096",
+    "mem_total": "MemTotal:        2019416 kB",
+    "physical_device": "ADB offline",
+    "physical_performance_measured": false,
+    "runtime_16kb": false,
+    "memory_pressure_test": false
+  },
+  "evidence": {
+    "FermaQwen35": [
+      "12-18 10:11:09.954 14996 15080 I FermaQwen35: sha256=daea036fb80c2b9bf26fbd657869d74053babacafd70e62f065aa7f1200b5066",
+      "12-18 10:11:23.177 14996 15080 I FermaQwen35: promptIds=[248045, 846, 198, 18727, 45527, 150535, 66494, 159233, 196174, 159226, 30, 180419, 4669, 171813, 154142, 170149, 13, 248046, 198, 248045, 74455, 198, 248068, 271, 248069, 271]",
+      "12-18 10:11:23.599 14996 15080 I FermaQwen35: cancelled=true",
+      "12-18 10:11:35.759 14996 15080 I FermaQwen35: smoke=LlmResult(text=5, promptTokens=26, outputTokens=1, ttftNanos=12046337600, totalNanos=12128475700, lastTokenNanos=12046337600)",
+      "12-18 10:12:15.855 14996 15080 I FermaQwen35: demo-1=LlmResult(text=B, promptTokens=176, outputTokens=1, ttftNanos=39932786200, totalNanos=40080331900, lastTokenNanos=39932786200)",
+      "12-18 10:12:39.012 14996 15080 I FermaQwen35: smoke=LlmResult(text=5, promptTokens=26, outputTokens=1, ttftNanos=17277414000, totalNanos=17299787600, lastTokenNanos=17277414000)",
+      "12-18 10:12:39.314 14996 15080 I FermaQwen35: reloaded=true unloaded=true"
+    ],
+    "FermaQwenChat": [
+      "12-18 10:16:18.003 16296 16421 I FermaQwenChat: direct route=TIMEOUT",
+      "12-18 10:16:37.537 16296 16421 I FermaQwenChat: replay choice=B input=106 output=1"
+    ]
+  },
+  "instrumentation": [
+    {
+      "package": "com.zaroslikov.assistant.llm.test",
+      "classes": "Qwen35SmokeTest",
+      "model": "qwen3.5-2b-q4_k_m.gguf",
+      "ok": 1,
+      "suite_seconds": 104.486
+    },
+    {
+      "package": "com.zaroslikov.assistant.test",
+      "classes": "ChoicePlanTest,QwenChatTest",
+      "model": "qwen3.5-2b-q4_k_m.gguf",
+      "ok": 10,
+      "suite_seconds": 52.812
+    },
+    {
+      "package": "com.zaroslikov.assistant.test",
+      "classes": "QwenChatTest#nativeChoiceOrMissingPackage",
+      "model": null,
+      "ok": 1,
+      "suite_seconds": 0.246
+    },
+    {
+      "package": "com.zaroslikov.assistant.llm.test",
+      "classes": "NativeSmokeTest#modelSmoke,NativeSmokeTest#invalidFileAndHandle",
+      "model": "qwen3-0.6b-q4_k_m.gguf",
+      "ok": 2,
+      "suite_seconds": 11.403
+    }
+  ],
+  "sha256": {
+    "docs/assistant/expanded/seal.json": "1a64ec9426fa6dcbab004b710a7698e139de5519b1a973314176c2e5cfb2fd40",
+    "docs/assistant/expanded/observations.json": "a0fb82011f9dee6827861a9d93cfd0c8f411ef91682a2099b5be3dfe58c7a832",
+    "docs/assistant/expanded/native-artifacts.json": "13af7e8cce37145c5397557fe9f1d338cb6aedf6a3134fe47875d54f2ead3f1d",
+    "docs/assistant/expanded/chat-host.json": "332a97d9fb9825adb1cf5b7096d2f01b81c3c872557b06e8a964d52310b4f2e9",
+    "docs/assistant/expanded/chat_host.py": "a0ac6b0ad506368b1b9e6ae979abefedac1ad1e2fbabf895a0b8d4fc9bdd64c8",
+    "docs/assistant/expanded/control/summary.json": "6e9beccc12f704a82dbdae707a9236c064289e7f6a8f0f74e9bfbd0cbd47486c",
+    "docs/assistant/expanded/control/decision.json": "af3687e49749522bb249a88554c2079a4ec6184efa92361a0bf4627ca7f88914",
+    "docs/assistant/expanded/control/routing.json": "0b7c32624c8ab8270dd832cb3dc592989992a4385f72497bb2124860489af123",
+    "assistant/build.gradle.kts": "a3aa3404fccd5de196fb22bdd9c4f10719661e1af9217ad0999c55345ddac7f6",
+    "assistant/llm/src/main/cpp/bridge.cpp": "3bad4c0258562f10267170cb1a7dedcfdd6b001f4241ede8633ee4978c790522",
+    "assistant/llm/src/main/java/com/zaroslikov/assistant/llm/LlmEngine.kt": "411c9ad6b1b41634ee4870f2576aa931af61b8dc6d78413bb8fd45ea180c9600",
+    "assistant/llm/src/androidTest/java/com/zaroslikov/assistant/llm/Qwen35SmokeTest.kt": "df90787af9b92206b6391f8fd903fa432a285eff821be340bd62e4803e8afa4f",
+    "assistant/llm/src/test/java/com/zaroslikov/assistant/llm/JniLifecycleTest.kt": "20f2d35aa1835eba34bc56353592270b23656d1d91ee93803e996a02ed521e63",
+    "assistant/src/androidTest/java/com/zaroslikov/assistant/expanded/ChoicePlanTest.kt": "ab30a2a7d2b81b137d99b2d8a85c24e508dad5421cfa85f48ce44385adc068d0",
+    "assistant/src/androidTest/java/com/zaroslikov/assistant/ui/chat/QwenChatTest.kt": "714f751668a5c24d3d0a751f3ca83cae61e94191a55aaf544e0c1f62e217b4f8"
+  },
+  "checks": {
+    "replay_matches": 966,
+    "unavailable_matches": 914,
+    "quality": "NO-GO",
+    "technical_go": false,
+    "app_profile_enabled": false
+  }
+}

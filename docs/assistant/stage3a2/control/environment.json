@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-17T11:44:11.290329+00:00",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "",
+  "arch": "",
+  "cores": 12,
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "nlu_command": [
+    "D:/Programms/Android Studio/jbr/bin/java.exe",
+    "-cp",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a11\\candidate.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-stdlib\\2.4.10\\8943c84ddc6d5cc00a10dbc3736c397066eeaab5\\kotlin-stdlib-2.4.10.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\com.google.code.gson\\gson\\2.11.0\\527175ca6d81050b53bdd4c457a6d6e017626b0e\\gson-2.11.0.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.11.0\\c1905c9bf7452b045d5af9248835abe64ddad6bf\\kotlinx-serialization-core-jvm-1.11.0.jar",
+    "stage3a.nlu.MainKt",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a2\\control\\nlu\\input.jsonl",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a2\\blind\\runtime.json",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a2\\control\\nlu\\raw.jsonl"
+  ],
+  "seal": "6d19292832089dab64f242913eb86eca75a8166b424277ef4495a7e631a0e1dc",
+  "snapshot": {
+    "processor": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "total_bytes": 17031884800,
+    "available_bytes": 4063760384,
+    "ac_line_status": 1,
+    "background": "uncontrolled",
+    "thermal": "unmeasured"
+  }
+}

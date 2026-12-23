@@ -1,0 +1,182 @@
+{
+  "mode": "teacher_forced_diagnostic_only",
+  "environment": "Windows host JVM; not Android",
+  "summary": {
+    "calibration": {
+      "count": 20,
+      "parsed": 17,
+      "state_unrepresentable": 3,
+      "semantic_correct": {
+        "numerator": 5,
+        "denominator": 20,
+        "value": 0.25
+      },
+      "whole_command": {
+        "numerator": 3,
+        "denominator": 7,
+        "value": 0.42857142857142855
+      }
+    },
+    "holdout": {
+      "count": 20,
+      "parsed": 19,
+      "state_unrepresentable": 1,
+      "semantic_correct": {
+        "numerator": 5,
+        "denominator": 20,
+        "value": 0.25
+      },
+      "whole_command": {
+        "numerator": 4,
+        "denominator": 7,
+        "value": 0.5714285714285714
+      }
+    }
+  },
+  "compile_command": [
+    "D:/Programms/Android Studio/jbr/bin/java.exe",
+    "-cp",
+    "C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-compiler-embeddable\\2.4.10\\cac44a5a360313427c693a9de295017bc76d6e4e\\kotlin-compiler-embeddable-2.4.10.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-stdlib\\2.4.10\\8943c84ddc6d5cc00a10dbc3736c397066eeaab5\\kotlin-stdlib-2.4.10.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-script-runtime\\2.4.10\\8365e84d1043a759f868135e8146ed949698804a\\kotlin-script-runtime-2.4.10.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-reflect\\1.6.10\\1cbe9c92c12a94eea200d23c2bbaedaf3daf5132\\kotlin-reflect-1.6.10.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-coroutines-core-jvm\\1.11.0\\3d57dc678bd8d72a60e7adf0eca5c54e3f4f4b79\\kotlinx-coroutines-core-jvm-1.11.0.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains\\annotations\\13.0\\919f0dfe192fb4e063e7dacadee7f8bb9a2672a9\\annotations-13.0.jar",
+    "org.jetbrains.kotlin.cli.jvm.K2JVMCompiler",
+    "-no-stdlib",
+    "-no-reflect",
+    "-jvm-target",
+    "17",
+    "-classpath",
+    "C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-stdlib\\2.4.10\\8943c84ddc6d5cc00a10dbc3736c397066eeaab5\\kotlin-stdlib-2.4.10.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\com.google.code.gson\\gson\\2.11.0\\527175ca6d81050b53bdd4c457a6d6e017626b0e\\gson-2.11.0.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.11.0\\c1905c9bf7452b045d5af9248835abe64ddad6bf\\kotlinx-serialization-core-jvm-1.11.0.jar",
+    "-d",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\nlu\\teacher\\teacher-nlu.jar",
+    "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\AssistantNlu.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\EntityResolver.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\IntentClassifier.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\Lexicon.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\RuDates.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\RuNumbers.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\RuStemmer.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\RuText.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\SlotExtractor.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\Slots.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\Units.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\domain\\src\\main\\java\\com\\zaroslikov\\domain\\models\\enums\\AnimalSpecies.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\domain\\src\\main\\java\\com\\zaroslikov\\domain\\models\\enums\\ProductOrigin.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\domain\\src\\main\\java\\com\\zaroslikov\\domain\\models\\enums\\Suffix.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\domain\\src\\main\\java\\com\\zaroslikov\\domain\\models\\enums\\TypeEgg.kt",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\nlu\\teacher\\TeacherMain.kt"
+  ],
+  "run_command": [
+    "D:/Programms/Android Studio/jbr/bin/java.exe",
+    "-cp",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\nlu\\teacher\\teacher-nlu.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-stdlib\\2.4.10\\8943c84ddc6d5cc00a10dbc3736c397066eeaab5\\kotlin-stdlib-2.4.10.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\com.google.code.gson\\gson\\2.11.0\\527175ca6d81050b53bdd4c457a6d6e017626b0e\\gson-2.11.0.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.11.0\\c1905c9bf7452b045d5af9248835abe64ddad6bf\\kotlinx-serialization-core-jvm-1.11.0.jar",
+    "stage3a.nlu.TeacherMainKt",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\nlu\\teacher\\input.jsonl",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\fixtures.json",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\nlu\\teacher\\raw.jsonl"
+  ],
+  "source_pins": [
+    {
+      "path": "assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\AssistantNlu.kt",
+      "sha256": "a97145243eb849b157943f3dc2b93e06592f74b84f7740deefb960a1f20bcb9f"
+    },
+    {
+      "path": "assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\EntityResolver.kt",
+      "sha256": "6d53f81b1509add0353695720c17533d354100260a7dd329819d7f73ca22c0f5"
+    },
+    {
+      "path": "assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\IntentClassifier.kt",
+      "sha256": "17162f7081cf39e6dc7c1000b103c9bbbb07a9a41514e9fca1508a8b3a96294e"
+    },
+    {
+      "path": "assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\Lexicon.kt",
+      "sha256": "ac5fa9574c7854b7d4c2a716af25b477e16fb178215faf4f2980fa9254c4fd32"
+    },
+    {
+      "path": "assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\RuDates.kt",
+      "sha256": "663faa640d392798d8628b33d399ae95ed4e8bfce4c099d51dd5a4d9e53d7d3d"
+    },
+    {
+      "path": "assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\RuNumbers.kt",
+      "sha256": "754b36a6305c1b89f0d4e7ea472229839e5f01ae0fb2c964cd567ba97f020d72"
+    },
+    {
+      "path": "assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\RuStemmer.kt",
+      "sha256": "932a430e653c9063dc42161f937163d98fd05c0cf24dc81bb348095f564a970a"
+    },
+    {
+      "path": "assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\RuText.kt",
+      "sha256": "80a91b796928a3d0e167df34b05a5da66846ddb54c70f74f80d75b94b5632dca"
+    },
+    {
+      "path": "assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\SlotExtractor.kt",
+      "sha256": "4a19e46de679ad96c8c4a60602f5b676da26684219bc66bc9ebba16db0a89d26"
+    },
+    {
+      "path": "assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\Slots.kt",
+      "sha256": "2cc5a87b443c4592c551bcdd82005054d4f445ac6de7f0957acde9a234e1f810"
+    },
+    {
+      "path": "assistant\\src\\main\\java\\com\\zaroslikov\\assistant\\nlu\\Units.kt",
+      "sha256": "84c54962db544a76513584f3fe1d498df3119d8db052aad7f63ad6239e72ab2d"
+    },
+    {
+      "path": "domain\\src\\main\\java\\com\\zaroslikov\\domain\\models\\enums\\AnimalSpecies.kt",
+      "sha256": "561f24010125c3ef98b9dec29dd205c34f5790f9d9b7b7c68b7f2ec8d50e2b3d"
+    },
+    {
+      "path": "domain\\src\\main\\java\\com\\zaroslikov\\domain\\models\\enums\\ProductOrigin.kt",
+      "sha256": "c24aa8b2cbbabc8adfa2a3bcf724727c7ee509df00111d6b6c1411bdb67c1cbd"
+    },
+    {
+      "path": "domain\\src\\main\\java\\com\\zaroslikov\\domain\\models\\enums\\Suffix.kt",
+      "sha256": "c388e986bd0b34f2ef76a8bacc75f6a52acbaf8b1be2078419c2d2eb732f061c"
+    },
+    {
+      "path": "domain\\src\\main\\java\\com\\zaroslikov\\domain\\models\\enums\\TypeEgg.kt",
+      "sha256": "f1d3828a6f638117c7d213d60d0af20d69357030ed8899a667001d1bc22b48f6"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\teacher\\TeacherMain.kt",
+      "sha256": "984ed2d22a7336f8747411defb70a1edd3d009937a333e8592a1255322587ba7"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\Main.kt",
+      "sha256": "5bfaff6e185ba05ada4c626e70a96a2a8a613afa2f6ae6dba96958799cb5c7d7"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\normalize.py",
+      "sha256": "594cc69adb22151b4e71ce3d7fe4cae6cdc99a068a5f3547b9baf93d5804799a"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\teacher\\run.py",
+      "sha256": "0dc652bacfc9d3d2c242ab14f770039da98658d99b046332261cb1dce5a043a4"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\teacher\\TeacherTail.kt",
+      "sha256": "91c1e1f3ec54b3a3da0bcab8b8823aecc6e88298bcaa8f91a53f1afbd2a6d46f"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\teacher\\input.jsonl",
+      "sha256": "8d7fb803cc9914fce9235b164266920464e9b0209cf5b277cd92d602c3f9b954"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\teacher\\raw.jsonl",
+      "sha256": "e8b5c4320dea6bea47fe9366fa904084f0d7fb1dc8eae96076f4ce60f7bab22a"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\teacher\\observations.jsonl",
+      "sha256": "ac6eac02d9b338cdf1069fa458b3d757887a2d9d6df73dfd4c4d66253381a66f"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\teacher\\diagnostics.jsonl",
+      "sha256": "aa4388ed6621ed83f18760d9b14fac7dde3c419ac380e05dea8cc4d2f7ed8e14"
+    }
+  ],
+  "limitations": [
+    "Unsupported canonical drafts remain STATE_UNREPRESENTABLE in denominator",
+    "Only previous snapshot/history supplied; current expected/future turns never enter input",
+    "Legacy parse does not consume free-form previous user history; only faithful native Write is passed",
+    "No model prompts/inference inputs or main own-rollout outputs changed",
+    "No extra latency repeats; this is a semantic diagnostic"
+  ]
+}

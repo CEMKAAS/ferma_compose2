@@ -91,6 +91,7 @@ import com.zaroslikov.desing.theme.violet_5
 import com.zaroslikov.desing.theme.violet_6
 import com.zaroslikov.desing.theme.violet_8
 import com.zaroslikov.desing.theme.violet_9
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
@@ -111,7 +112,17 @@ fun SettingsScreen(
     LaunchedEffect(Unit) {
         eventFlow.collect { event ->
             when (event) {
-                is EventFile.FileUri -> file(context, event.value)
+                is EventFile.FileUri -> {
+                    if (viewModel.state.value.backupDataText !== event.value) return@collect
+                    try {
+                        file(context, event.value)
+                        viewModel.onIntent(SettingsIntent.OpenExportBottomSheetClick(false))
+                    } catch (error: CancellationException) {
+                        throw error
+                    } catch (_: Exception) {
+                        viewModel.exportFailed()
+                    }
+                }
                 else -> Unit
             }
         }
@@ -135,6 +146,7 @@ fun SettingsScreen(
     if (state.isOpenExportBottomSheet)
         ExportChoice(
             backupDataText = state.backupDataText,
+            onExportFailure = viewModel::exportFailed,
             onDismissRequest = { viewModel.onIntent(SettingsIntent.OpenExportBottomSheetClick(false)) },
             onShapeFile = { viewModel.onIntent(SettingsIntent.ExportDatabasePress) }
         )
@@ -379,6 +391,7 @@ fun SD(
 @Composable
 private fun ExportChoice(
     backupDataText: String?,
+    onExportFailure: () -> Unit,
     onDismissRequest: () -> Unit,
     onShapeFile: () -> Unit
 ) {
@@ -388,17 +401,28 @@ private fun ExportChoice(
     ) { uri ->
         uri?.let {
             val text = backupDataText ?: return@let
-            context.contentResolver.openOutputStream(uri)?.use { stream ->
-                stream.write(text.toByteArray())
+            try {
+                checkNotNull(context.contentResolver.openOutputStream(uri)).use { stream ->
+                    stream.write(text.toByteArray())
+                }
+                onDismissRequest()
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                onExportFailure()
             }
         }
     }
     BaseBottomSheet(
         title = stringResource(R.string.settings_screen_export_data),
-        supText = stringResource(R.string.settings_screen_choice_save_data),
+        supText = if (backupDataText == null) null else stringResource(R.string.settings_screen_choice_save_data),
         skipPartiallyExpanded = false,
         onDismissRequest = onDismissRequest,
     ) {
+        if (backupDataText == null) {
+            Text("Подготовка резервной копии…")
+            return@BaseBottomSheet
+        }
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
@@ -411,7 +435,13 @@ private fun ExportChoice(
                 borderColor = green_11,
                 containerColor = price_green_2
             ) {
-                launcher.launch("ferma_data.json")
+                try {
+                    launcher.launch("ferma_data.json")
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (_: Exception) {
+                    onExportFailure()
+                }
             }
             ChoiceProjectCard(
                 titleRes = R.string.settings_screen_send_file,

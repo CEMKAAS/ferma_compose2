@@ -1,0 +1,43 @@
+Traceback (most recent call last):
+  File "D:\Work\_Project\ferma_compose2\docs\assistant\stage3a\android.py", line 266, in <module>
+    main()
+  File "D:\Work\_Project\ferma_compose2\docs\assistant\stage3a\android.py", line 214, in main
+    engine=Android(args.model,output,args.timeout,args.serial,args.install,autostart=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\_Project\ferma_compose2\docs\assistant\stage3a\android.py", line 65, in __init__
+    if envfile.exists():checkpoint.same_environment(run.read(envfile),self.environment)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Work\_Project\ferma_compose2\docs\assistant\stage3a\checkpoint.py", line 104, in same_environment
+    if old['meminfo'].splitlines()[0]!=new['meminfo'].splitlines()[0]:raise ValueError('Resume RAM changed')
+                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Resume RAM changed
+RESUME 31 completed
+ru-032 1293 84 None
+ru-033 1292 26 None
+ru-034 1293 99 None
+ru-035 1299 53 None
+ru-036 1306 79 None
+ru-037 1305 94 None
+ru-038 1286 80 None
+ru-039 1287 80 None
+ru-040 1302 84 None
+ru-141 1296 99 None
+ru-142 1413 97 None
+ru-143 1532 104 None
+ru-144 1653 104 None
+ru-145 1310 130 None
+ru-146 1455 80 None
+ru-147 1553 128 None
+ru-148 None 0 LIMIT: context budget
+ru-149 1294 103 None
+ru-150 1412 103 None
+ru-151 1532 103 None
+ru-152 1652 33 None
+ru-153 1300 76 None
+ru-154 1399 80 None
+ru-155 1493 80 None
+ru-156 1585 80 None
+ru-157 1299 95 None
+ru-158 1418 93 None
+ru-159 1525 95 None
+ru-160 1640 92 None

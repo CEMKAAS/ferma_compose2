@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.domain.models.animal.group.AnimalAutoNameTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:34.108Z" hostname="IMPERATOR" time="0.017">
+  <properties/>
+  <testcase name="ignoresOtherNames" classname="com.zaroslikov.domain.models.animal.group.AnimalAutoNameTest" time="0.013"/>
+  <testcase name="zeroCount" classname="com.zaroslikov.domain.models.animal.group.AnimalAutoNameTest" time="0.0"/>
+  <testcase name="escapesRegexChars" classname="com.zaroslikov.domain.models.animal.group.AnimalAutoNameTest" time="0.001"/>
+  <testcase name="emptyStartsFromOne" classname="com.zaroslikov.domain.models.animal.group.AnimalAutoNameTest" time="0.001"/>
+  <testcase name="continuesAfterMax" classname="com.zaroslikov.domain.models.animal.group.AnimalAutoNameTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,7 +1,8 @@
 package com.zaroslikov.fermacompose2.ui.start.first
 
-import android.util.Log
 import androidx.lifecycle.viewModelScope
+import com.zaroslikov.assistant.data.history.ChatMemory
+import com.zaroslikov.fermacompose2.ui.start.updateSeparateDatabases
 import com.zaroslikov.calendar.domain.CalendarBackupRepository
 import com.zaroslikov.crm.domain.repository.CrmBackupRepository
 import com.zaroslikov.todo.domain.repository.TodoBackupRepository
@@ -27,7 +28,6 @@ import com.zaroslikov.fermacompose2.utils.IncubatorChicksManager
 import com.zaroslikov.fermacompose2.utils.PregnancyReminderScheduler
 import com.zaroslikov.fermacompose2.utils.ResourceProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
@@ -59,6 +59,7 @@ class FirstViewModel @Inject constructor(
     private val crmBackupRepository: CrmBackupRepository,
     private val todoBackupRepository: TodoBackupRepository,
     private val calendarBackupRepository: CalendarBackupRepository,
+    private val chatMemory: ChatMemory,
 ) : BaseViewModel2<FirstState, FirstIntent, FirstReducer>(
     FirstState(),
     FirstReducer()
@@ -291,32 +292,27 @@ class FirstViewModel @Inject constructor(
     private fun deleteProject() {
         viewModelScope.launch {
             getState().currentProjectTable?.let {
+                try {
+                    chatMemory.deleteForProject(it.id)
+                } catch (error: kotlinx.coroutines.CancellationException) {
+                    throw error
+                } catch (_: Exception) {
+                    showMessage(resourceProvider.getString(R.string.project_history_cleanup_error))
+                    return@launch
+                }
                 pregnancyReminderScheduler.cancelForProject(it.id)
-                withContext(NonCancellable) {
+                val failed = withContext(NonCancellable) {
                     projectRepository.deleteProject(it)
-                    try {
-                        calendarBackupRepository.deleteForProject(it.id)
-                    } catch (e: Exception) {
-                        Log.i("error", "deleteProject: calendar $e")
-                        showMessage(resourceProvider.getString(R.string.calendar_project_cleanup_error))
-                    }
+                    // У разделов свои базы без внешнего ключа на проект.
+                    val projectId = it.id
+                    updateSeparateDatabases(
+                        calendar = { calendarBackupRepository.deleteForProject(projectId) },
+                        crm = { crmBackupRepository.deleteForProject(projectId) },
+                        todo = { todoBackupRepository.deleteForProject(projectId) },
+                    )
                 }
-                // CRM в отдельной базе без FK на проект — клиенты и задачи удаляются явно.
-                // Сбой CRM не должен мешать удалению проекта
-                try {
-                    crmBackupRepository.deleteForProject(it.id)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    Log.i("error", "deleteProject: CRM $e")
-                }
-                // Задачи — тоже отдельная база без FK на проект
-                try {
-                    todoBackupRepository.deleteForProject(it.id)
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    Log.i("error", "deleteProject: todo $e")
+                if (failed.isNotEmpty()) {
+                    showMessage(resourceProvider.getString(R.string.project_cleanup_error).format(failed.joinToString()))
                 }
                 if (it.mode) updateProjectNotifications() else updateIncubatorNotifications()
                 sendIntent(

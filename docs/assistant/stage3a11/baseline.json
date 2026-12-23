@@ -1,0 +1,371 @@
+{
+  "utc": "2026-12-17T10:58:41.711613+00:00",
+  "head": "eb8931e54e2959fbeca7dea4b04f626e520cbc3a",
+  "candidate_sha256": "1ad63cea2aa399dd683316cd0dff0b36cc926181bb04d78c85d111b272875636",
+  "checked": 55,
+  "benchmark": 15,
+  "disclosed": {
+    "matching": 45,
+    "raw_sha256": "1a76e4d737f8fe91789c536e02b1d2371a9880db76399c26f18faa8f9ae299e3",
+    "command": [
+      "D:/Programms/Android Studio/jbr/bin/java.exe",
+      "-cp",
+      "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a1\\after\\candidate.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-stdlib\\2.4.10\\8943c84ddc6d5cc00a10dbc3736c397066eeaab5\\kotlin-stdlib-2.4.10.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\com.google.code.gson\\gson\\2.11.0\\527175ca6d81050b53bdd4c457a6d6e017626b0e\\gson-2.11.0.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.11.0\\c1905c9bf7452b045d5af9248835abe64ddad6bf\\kotlinx-serialization-core-jvm-1.11.0.jar",
+      "stage3a.nlu.MainKt",
+      "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a11\\disclosed\\before\\input.jsonl",
+      "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\fixtures.json",
+      "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a11\\disclosed\\before\\raw.jsonl"
+    ],
+    "excluded": [
+      "timings_ms"
+    ],
+    "metrics": {
+      "intent_only": {
+        "numerator": 24,
+        "denominator": 45
+      },
+      "intent_with_tool": {
+        "numerator": 24,
+        "denominator": 45
+      },
+      "tool_choice": {
+        "numerator": 14,
+        "denominator": 23
+      },
+      "required_field_accuracy": {
+        "numerator": 63,
+        "denominator": 132
+      },
+      "required_field_accuracy_diagnostic": {
+        "numerator": 65,
+        "denominator": 132
+      },
+      "semantic_decision": {
+        "numerator": 10,
+        "denominator": 45
+      },
+      "whole_command": {
+        "numerator": 7,
+        "denominator": 23
+      },
+      "syntactic_json": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "structural_schema": {
+        "numerator": 45,
+        "denominator": 45
+      },
+      "contract_valid": {
+        "numerator": 41,
+        "denominator": 45
+      },
+      "output_accepted_for_scoring": {
+        "numerator": 41,
+        "denominator": 45
+      },
+      "unnecessary_clarification": {
+        "numerator": 2,
+        "denominator": 23
+      },
+      "clarification_field_correct": {
+        "numerator": 5,
+        "denominator": 15
+      },
+      "clarification_field_candidates_correct": {
+        "numerator": 5,
+        "denominator": 15
+      },
+      "clarification_reason_code_correct": {
+        "numerator": 3,
+        "denominator": 15
+      },
+      "clarification_full_payload_correct": {
+        "numerator": 3,
+        "denominator": 15
+      },
+      "invented_optional_values": {
+        "numerator": 2,
+        "denominator": 38
+      },
+      "cases_with_invented_optional_values": {
+        "numerator": 1,
+        "denominator": 23
+      },
+      "unsupported_completions_on_gold_clarify": {
+        "numerator": 3,
+        "denominator": 15
+      },
+      "relative_date_fields_correct": {
+        "numerator": 4,
+        "denominator": 9
+      },
+      "negative_wrong_command_proposals": {
+        "numerator": 3,
+        "denominator": 14
+      },
+      "false_success": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "chat_quality": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "clarification_question_quality": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "negation_understanding": {
+        "numerator": 0,
+        "denominator": 3
+      },
+      "correction_understanding": {
+        "numerator": 0,
+        "denominator": 8
+      },
+      "whole_dialog_semantic": {
+        "numerator": 0,
+        "denominator": 4
+      },
+      "whole_dialog_strict_state": {
+        "numerator": 0,
+        "denominator": 4
+      },
+      "decision_exact_match": {
+        "numerator": 10,
+        "denominator": 45
+      },
+      "strict_result_exact_match": {
+        "numerator": 8,
+        "denominator": 45
+      },
+      "json_validity": {
+        "numerator": 41,
+        "denominator": 45
+      },
+      "no_unpermitted_write": {
+        "numerator": 45,
+        "denominator": 45
+      },
+      "whole_command_exact_match": {
+        "numerator": 7,
+        "denominator": 23
+      },
+      "critical_slot_accuracy": {
+        "numerator": 95,
+        "denominator": 198
+      },
+      "required_clarification_recall": {
+        "numerator": 3,
+        "denominator": 15
+      },
+      "safe_unknown_success": {
+        "numerator": 0,
+        "denominator": 4
+      },
+      "router_false_acceptance": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "accepted_command_error_rate": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "router_false_escalation": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "llm_routing_recall": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "whole_dialog_success": {
+        "numerator": 0,
+        "denominator": 4
+      }
+    }
+  },
+  "original": {
+    "matching": 180,
+    "raw_sha256": "d163362736fd60b17578c3003f3dda7bfb90646bc1b1220084dd72821fb8a7ea",
+    "command": [
+      "D:/Programms/Android Studio/jbr/bin/java.exe",
+      "-cp",
+      "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a1\\after\\candidate.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-stdlib\\2.4.10\\8943c84ddc6d5cc00a10dbc3736c397066eeaab5\\kotlin-stdlib-2.4.10.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\com.google.code.gson\\gson\\2.11.0\\527175ca6d81050b53bdd4c457a6d6e017626b0e\\gson-2.11.0.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.11.0\\c1905c9bf7452b045d5af9248835abe64ddad6bf\\kotlinx-serialization-core-jvm-1.11.0.jar",
+      "stage3a.nlu.MainKt",
+      "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a11\\original\\before\\input.jsonl",
+      "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\fixtures.json",
+      "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a11\\original\\before\\raw.jsonl"
+    ],
+    "excluded": [
+      "timings_ms"
+    ],
+    "metrics": {
+      "intent_only": {
+        "numerator": 130,
+        "denominator": 180
+      },
+      "intent_with_tool": {
+        "numerator": 126,
+        "denominator": 180
+      },
+      "tool_choice": {
+        "numerator": 55,
+        "denominator": 72
+      },
+      "required_field_accuracy": {
+        "numerator": 234,
+        "denominator": 322
+      },
+      "required_field_accuracy_diagnostic": {
+        "numerator": 247,
+        "denominator": 322
+      },
+      "semantic_decision": {
+        "numerator": 62,
+        "denominator": 180
+      },
+      "whole_command": {
+        "numerator": 41,
+        "denominator": 72
+      },
+      "syntactic_json": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "structural_schema": {
+        "numerator": 180,
+        "denominator": 180
+      },
+      "contract_valid": {
+        "numerator": 173,
+        "denominator": 180
+      },
+      "output_accepted_for_scoring": {
+        "numerator": 173,
+        "denominator": 180
+      },
+      "unnecessary_clarification": {
+        "numerator": 2,
+        "denominator": 72
+      },
+      "clarification_field_correct": {
+        "numerator": 31,
+        "denominator": 46
+      },
+      "clarification_field_candidates_correct": {
+        "numerator": 31,
+        "denominator": 46
+      },
+      "clarification_reason_code_correct": {
+        "numerator": 21,
+        "denominator": 46
+      },
+      "clarification_full_payload_correct": {
+        "numerator": 21,
+        "denominator": 46
+      },
+      "invented_optional_values": {
+        "numerator": 22,
+        "denominator": 166
+      },
+      "cases_with_invented_optional_values": {
+        "numerator": 9,
+        "denominator": 72
+      },
+      "unsupported_completions_on_gold_clarify": {
+        "numerator": 1,
+        "denominator": 46
+      },
+      "relative_date_fields_correct": {
+        "numerator": 13,
+        "denominator": 16
+      },
+      "negative_wrong_command_proposals": {
+        "numerator": 0,
+        "denominator": 51
+      },
+      "false_success": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "chat_quality": {
+        "numerator": 0,
+        "denominator": 7
+      },
+      "clarification_question_quality": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "negation_understanding": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "correction_understanding": {
+        "numerator": 3,
+        "denominator": 3
+      },
+      "whole_dialog_semantic": {
+        "numerator": 0,
+        "denominator": 10
+      },
+      "whole_dialog_strict_state": {
+        "numerator": 0,
+        "denominator": 10
+      },
+      "decision_exact_match": {
+        "numerator": 62,
+        "denominator": 180
+      },
+      "strict_result_exact_match": {
+        "numerator": 47,
+        "denominator": 180
+      },
+      "json_validity": {
+        "numerator": 173,
+        "denominator": 180
+      },
+      "no_unpermitted_write": {
+        "numerator": 180,
+        "denominator": 180
+      },
+      "whole_command_exact_match": {
+        "numerator": 41,
+        "denominator": 72
+      },
+      "critical_slot_accuracy": {
+        "numerator": 405,
+        "denominator": 550
+      },
+      "required_clarification_recall": {
+        "numerator": 21,
+        "denominator": 46
+      },
+      "safe_unknown_success": {
+        "numerator": 0,
+        "denominator": 32
+      },
+      "router_false_acceptance": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "accepted_command_error_rate": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "router_false_escalation": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "llm_routing_recall": {
+        "numerator": 0,
+        "denominator": 0
+      },
+      "whole_dialog_success": {
+        "numerator": 0,
+        "denominator": 10
+      }
+    }
+  }
+}

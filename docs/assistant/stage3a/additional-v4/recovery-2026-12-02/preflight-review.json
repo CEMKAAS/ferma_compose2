@@ -1,0 +1,68 @@
+{
+  "verdict": "PASS",
+  "reviewer": "stage3a_final_audit",
+  "reviewer_type": "independent_agent",
+  "utc": "2026-12-02T06:22:29.404464+00:00",
+  "scope": "Preflight only; permits planned fresh Android continuation of ru-171..ru-180, no inference performed by reviewer",
+  "checks": {
+    "source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\raw.jsonl": true,
+    "source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\inputs.jsonl": true,
+    "source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\environment.json": true,
+    "source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\prompt.txt": true,
+    "source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\native-flush-before-resume-2026-12-02.bin": true,
+    "additional_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional.py": true,
+    "additional_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\test_additional.py": true,
+    "additional_seal_hash": true,
+    "seal_all_files_and_frozen_preflight": true,
+    "original_nine": true,
+    "native_ten": true,
+    "native_nine_prefix_exact": true,
+    "recovery_raw_original_exact": true,
+    "recovery_tenth_exact": true,
+    "recovery_native_copy_exact": true,
+    "all_twenty_inputs_regenerated_exact": true,
+    "recovery_ten_inputs_exact": true,
+    "remaining_ten_inputs_exact": true,
+    "remaining_ids_171_180": true,
+    "prompt_normalized:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\prompt.txt": true,
+    "prompt_normalized:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\recovery-2026-12-02\\prompt.txt": true,
+    "continuation_output_new": true,
+    "saved_preflight_environment_matches_original": true,
+    "model_local_sha": true,
+    "apk_local_sha": true,
+    "live_model_sha": true,
+    "live_installed_apk_sha": true,
+    "live_environment_matches_saved_preflight": true,
+    "no_host_inference": true,
+    "old_runner_23352_absent": true,
+    "no_other_stage3_driver": true
+  },
+  "source_hashes": {
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\raw.jsonl": "0aee8c495b314d1e0765a7b80f4450218cd55aeba7ad4b67df79a7b2c1eaa1f3",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\inputs.jsonl": "535c098039dcdd1f24a7a9faa8bc8e0f395690a52d0a133681fa64cf62df67c3",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\environment.json": "9b1d94d72d7383c8678a0c1975bb249ddd71e9b37fac3a234f5c0c6135f78b12",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\prompt.txt": "934f623beda0a403f3c8851c3bf8fcf13c5b2c8b4e317649abab19ced23a5b4e",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\native-flush-before-resume-2026-12-02.bin": "cab4603cad33753ab93a958f0084357b527a0de3582e09227827e853011b7847"
+  },
+  "original_manifest_sha256": "18f1d2a12219ded93d27badeab48edd5a04a30507a0cb2605e545d5a096aa251",
+  "original_manifest_status": "RUNNING",
+  "recovery_hashes": {
+    "inputs.jsonl": "daed08196e22fd4676caf9617fdf8b04e45ba8d9b5feee86ef62399c2942c1c2",
+    "prompt.txt": "934f623beda0a403f3c8851c3bf8fcf13c5b2c8b4e317649abab19ced23a5b4e",
+    "raw.jsonl": "1c3f8d04b1985f32d8cc4d819da616f9fe507ee40fec1d134e377ed53deeea9d",
+    "recovered-native-before-9-cab4603cad33753a.bin": "cab4603cad33753ab93a958f0084357b527a0de3582e09227827e853011b7847",
+    "remaining-inputs.jsonl": "399fbf1ca19890066ddb94aef189f2f774f0c560e9809fd5d729136472f3c52a",
+    "resume-plan.json": "aa9c29aeda2d03a5668b5bf0a872b07b61379c800b82b118ddaddc1e8cd8fc14"
+  },
+  "live_memory_kib": 6072640,
+  "saved_preflight_memory_kib": 6072640,
+  "conditions": [
+    "Fresh continuation output only; do not overwrite original raw or manifest",
+    "Assemble recovery10 plus continuation10 into separate final20 with explicit two-session provenance",
+    "Recheck continuation environment and final JUnit after generation"
+  ],
+  "gaps": [],
+  "risks": [
+    "Recovered ru-170 has adapter_roundtrip_ms null; original interrupted session lacks final JUnit; final assembled provenance must retain both facts"
+  ]
+}

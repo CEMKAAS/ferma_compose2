@@ -1,0 +1,108 @@
+{
+  "calls": {
+    "numerator": 13,
+    "denominator": 52
+  },
+  "reasons": {
+    "PURPOSE": 3,
+    "TITLE_SPAN": 1,
+    "REPORT": 4,
+    "HELP": 1,
+    "EDIT": 4
+  },
+  "by_expected_route": {
+    "LLM_REQUIRED": {
+      "numerator": 2,
+      "denominator": 11
+    },
+    "NLU_READY": {
+      "numerator": 9,
+      "denominator": 24
+    },
+    "SAFE_REJECT": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "SLOT_CLARIFICATION": {
+      "numerator": 2,
+      "denominator": 12
+    }
+  },
+  "ids": [
+    "ru-248",
+    "ru-253",
+    "ru-256",
+    "ru-258",
+    "ru-259",
+    "ru-276",
+    "ru-277",
+    "ru-278",
+    "ru-280",
+    "ru-281",
+    "ru-283",
+    "ru-291",
+    "ru-293"
+  ],
+  "errors": [],
+  "alternatives": [
+    "ru-248",
+    "ru-253",
+    "ru-256",
+    "ru-258",
+    "ru-259",
+    "ru-276",
+    "ru-277",
+    "ru-280",
+    "ru-281",
+    "ru-283",
+    "ru-291",
+    "ru-293"
+  ],
+  "choices": {
+    "B": 12,
+    "A": 1
+  },
+  "generation_ms": {
+    "n": 13,
+    "p50": 80.4,
+    "p95": 86.25,
+    "p100": 86.25
+  },
+  "ttft_ms": {
+    "n": 13,
+    "p50": 70.47,
+    "p95": 75.78,
+    "p100": 75.78
+  },
+  "input_tokens": {
+    "n": 13,
+    "p50": 149,
+    "p95": 181,
+    "p100": 181
+  },
+  "output_tokens": {
+    "n": 13,
+    "p50": 2,
+    "p95": 2,
+    "p100": 2
+  },
+  "false_to_true": {
+    "direct": [
+      "ru-253",
+      "ru-256",
+      "ru-258",
+      "ru-259",
+      "ru-276",
+      "ru-280",
+      "ru-281",
+      "ru-283",
+      "ru-291",
+      "ru-293"
+    ],
+    "without_call": []
+  },
+  "true_to_false": {
+    "direct": [],
+    "without_call": []
+  }
+}

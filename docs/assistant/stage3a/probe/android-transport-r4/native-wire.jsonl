@@ -1,0 +1,2 @@
+{"id":"transport-probe","raw_output":"OK.","input_tokens":38,"output_tokens":2,"ttft_ms":2137.56,"last_token_ms":2269.6318,"first_visible_chunk_ms":2137.56,"generation_ms":2271.2552,"tokens_per_second":7.571639062994523,"error":null,"model_load_ms":872.0465,"request_timeout_ms":600000}
+

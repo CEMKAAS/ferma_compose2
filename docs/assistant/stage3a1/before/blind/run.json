@@ -1,0 +1,14 @@
+{
+  "command": [
+    "D:/Programms/Android Studio/jbr/bin/java.exe",
+    "-cp",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a1\\before\\legacy-nlu.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-stdlib\\2.4.10\\8943c84ddc6d5cc00a10dbc3736c397066eeaab5\\kotlin-stdlib-2.4.10.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\com.google.code.gson\\gson\\2.11.0\\527175ca6d81050b53bdd4c457a6d6e017626b0e\\gson-2.11.0.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.11.0\\c1905c9bf7452b045d5af9248835abe64ddad6bf\\kotlinx-serialization-core-jvm-1.11.0.jar",
+    "stage3a.nlu.MainKt",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a1\\before\\blind\\input.jsonl",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\fixtures.json",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a1\\before\\blind\\raw.jsonl",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a1\\before\\blind\\parse-repeats.jsonl"
+  ],
+  "rows": 45,
+  "raw_sha256": "8c20c1e8547f246e0f2de3d15e84c6aacd69de5a1a87051568fe1a0ff6c1f6c5"
+}

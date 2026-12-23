@@ -1,0 +1,22 @@
+{
+  "start_wall": "2026-12-01T21:58:28.815884+00:00",
+  "model": "1.7b",
+  "stage": "3A",
+  "diagnostic_only": true,
+  "execution_mode": "fixed_warm_repeats",
+  "expected_measured_rows": 30,
+  "warmup_rows": 1,
+  "settings": {
+    "context": 2048,
+    "threads": 2,
+    "batch": 2048,
+    "max_output": 384,
+    "grammar": null,
+    "sampling": "greedy",
+    "timeout_seconds": 600
+  },
+  "cold_idle_memory_phone_qualification": "not_measured",
+  "status": "GENERATION_COMPLETE",
+  "finish_wall": "2026-12-01T23:48:14.866063+00:00",
+  "measured_rows": 30
+}

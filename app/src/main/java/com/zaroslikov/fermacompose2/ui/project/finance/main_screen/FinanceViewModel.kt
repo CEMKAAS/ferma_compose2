@@ -1,5 +1,6 @@
 package com.zaroslikov.fermacompose2.ui.finance
 
+import com.zaroslikov.domain.farmProfit
 import com.zaroslikov.domain.repository.RecyclingRepository
 import com.zaroslikov.fermacompose2.supportFun.nowIso
 import androidx.lifecycle.SavedStateHandle
@@ -76,7 +77,7 @@ class FinanceViewModel @Inject constructor(
                     expenses,
                     ownNeed,
                     scrap,
-                    income + ownNeed - expenses - scrap,
+                    farmProfit(income, ownNeed, expenses, scrap),
                     incomeMount,
                     expensesMount,
                     domainList,

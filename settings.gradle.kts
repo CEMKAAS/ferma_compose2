@@ -18,6 +18,18 @@ plugins {
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        // Официальный AAR из GitHub Releases. Используется только в debug-модуле голоса.
+        exclusiveContent {
+            forRepository {
+                ivy {
+                    name = "sherpaAndroid"
+                    url = uri("assistant/voice/vendor")
+                    patternLayout { artifact("[artifact]-[revision].[ext]") }
+                    metadataSources { artifact() }
+                }
+            }
+            filter { includeModule("com.k2fsa.sherpa.onnx", "sherpa-onnx-static-link-onnxruntime") }
+        }
         google()
         mavenCentral()
         maven {
@@ -34,3 +46,8 @@ include(":domain")
 include(":crm")
 include(":todo")
 include(":calendar")
+include(":assistant")
+include(":assistant:core")
+include(":assistant:tools")
+include(":assistant:voice")
+include(":assistant:llm")

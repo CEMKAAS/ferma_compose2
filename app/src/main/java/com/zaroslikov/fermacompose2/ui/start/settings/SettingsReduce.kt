@@ -17,7 +17,8 @@ class SettingsReduce : BaseReducer<SettingsState, SettingsIntent>() {
 
     private fun SettingsState.updateOpenExportBottomSheet(isOpenExportBottomSheet: Boolean): SettingsState {
         return copy(
-            isOpenExportBottomSheet = isOpenExportBottomSheet
+            isOpenExportBottomSheet = isOpenExportBottomSheet,
+            backupDataText = null
         )
     }
 

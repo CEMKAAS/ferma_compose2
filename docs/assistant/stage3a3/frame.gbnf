@@ -1,0 +1,4 @@
+root ::= "{\"intent\":\"" intent "\",\"field\":\"" field "\",\"value\":\"" char* "\"}"
+intent ::= "read" | "edit" | "expense" | "production" | "sale" | "animal" | "other"
+field ::= "date" | "category" | "note" | "title" | "none"
+char ::= [^"\\\x00-\x1f] | "\\" ["\\]

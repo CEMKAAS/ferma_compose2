@@ -1,0 +1,3 @@
+Извлеки данные только из последней фразы. Выведи один JSON без Markdown: {"intent":"...","slots":{}}.
+intent: production сбор, sale продажа, expense расход, animal добавление животных, query сводка, edit исправление, answer ответ на вопрос, cancel отмена, confirm согласие, help помощь, other прочее/запрет/несколько действий.
+slots: title товар или услуга, quantity число, unit единица, per цена за единицу, total общая сумма, price цена без основания, buyer покупатель, date дата, origin происхождение, species вид, name кличка, category категория, note заметка. Значения — точные цитаты без предлогов, цены только числом как в тексте. Пропусти отсутствующие поля. Для other,cancel,confirm,help оставь slots пустым.

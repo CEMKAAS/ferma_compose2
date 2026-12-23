@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fermacompose2.local/assistant/benchmark/v1/case.schema.json",
+  "$ref": "#/$defs/case",
+  "$defs": {
+    "command": {
+      "type": "object", "required": ["tool", "arguments"], "additionalProperties": false,
+      "properties": {
+        "tool": {"enum": ["production.create", "sale.create", "expense.create", "animal.create", "summary.read", "note.create", "task.create", "event.create"]},
+        "arguments": {"type": "object"}
+      }
+    },
+    "expected": {
+      "type": "object", "required": ["decision", "route", "payload", "next_pending", "requires_button", "write_permitted"], "additionalProperties": false,
+      "properties": {
+        "decision": {"enum": ["COMMAND", "CLARIFY", "CANCEL", "HELP", "CONFIRM", "SAFE_UNKNOWN", "UNSUPPORTED", "CHAT"]},
+        "route": {"enum": ["NLU_READY", "SLOT_CLARIFICATION", "LLM_REQUIRED", "SAFE_REJECT"]},
+        "payload": {"type": "object"},
+        "next_pending": {"type": ["string", "null"]},
+        "requires_button": {"type": "boolean"},
+        "write_permitted": {"const": false}
+      }
+    },
+    "case": {
+      "type": "object", "required": ["id", "split", "category", "tags", "paraphrase_group", "text", "context", "dialogue_id", "turn", "pending_before", "expected"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^ru-[0-9]{3}$"},
+        "split": {"enum": ["calibration", "holdout"]},
+        "category": {"enum": ["production", "sales", "expenses", "animals", "reading", "notes_tasks_events", "missing", "ambiguity", "negation", "invalid", "multiple_actions", "help", "conversation", "unknown", "security", "confirmation", "limitations", "correction"]},
+        "tags": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "paraphrase_group": {"type": "string", "minLength": 1},
+        "text": {"type": "string", "minLength": 1},
+        "context": {
+          "type": "object", "required": ["fixture_id", "today", "timezone", "project_id", "capabilities_profile"], "additionalProperties": false,
+          "properties": {
+            "fixture_id": {"const": "farm-fixture-v1"},
+            "today": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+            "timezone": {"enum": ["Europe/Moscow"]},
+            "project_id": {"type": "string"},
+            "capabilities_profile": {"enum": ["current", "planned-fixture", "no-model"]}
+          }
+        },
+        "dialogue_id": {"type": ["string", "null"], "pattern": "^d[0-9]{2}$"},
+        "turn": {"type": ["integer", "null"]},
+        "pending_before": {"type": ["string", "null"]},
+        "expected": {"$ref": "#/$defs/expected"}
+      }
+    }
+  }
+}

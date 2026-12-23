@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.data.room.database.migration.Migration_6_7Test" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:36.256Z" hostname="IMPERATOR" time="0.031">
+  <properties/>
+  <testcase name="запрос обновляет нужную колонку и обнуляет неопознанное" classname="com.zaroslikov.data.room.database.migration.Migration_6_7Test" time="0.025"/>
+  <testcase name="в запросе есть перевод всех значений выбранной таблицы" classname="com.zaroslikov.data.room.database.migration.Migration_6_7Test" time="0.004"/>
+  <testcase name="запрос переводит иконку инкубатора, на которой падала 3_1_1" classname="com.zaroslikov.data.room.database.migration.Migration_6_7Test" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

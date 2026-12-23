@@ -1,0 +1,104 @@
+{
+  "utc": "2026-12-18T09:35:32.156387+00:00",
+  "platform": "Windows x86_64, JVM, llama-server Vulkan",
+  "model": "Qwen/Qwen3.5-2B",
+  "quality": "NO-GO",
+  "checks": [
+    {
+      "command": "python -B docs/assistant/hybrid/freeze.py",
+      "matched_excluding_timing": 832
+    },
+    {
+      "command": "python -B docs/assistant/hybrid/test_hybrid.py",
+      "tests_passed": 6
+    },
+    {
+      "command": "python -B docs/assistant/hybrid/hybrid_trial.py check",
+      "fallback_matching_nlu": 832
+    },
+    {
+      "command": "python -B docs/assistant/hybrid/blind/author.py",
+      "sha256": "e45494e15b4745acb7d52a1fa812e92e99871e6b97686e9470b85697ffa10e39"
+    },
+    {
+      "command": "python -B docs/assistant/hybrid/focus/author.py",
+      "sha256": "5e5c32458185da8899d5b65171b127384deadd94bbf0699e99548f26e706483b"
+    },
+    {
+      "command": "python -B docs/assistant/hybrid/hybrid_trial.py replay",
+      "matched_open": 832,
+      "matched_demo": 5,
+      "matched_control_per_engine": 52
+    },
+    {
+      "command": "python -B docs/assistant/hybrid/diagnostic/diagnose.py replay",
+      "matched_per_engine": 30
+    },
+    {
+      "rescore_byte_identical": 11,
+      "pinned_file_counts": {
+        "seal.json": 56,
+        "baseline.json": 29,
+        "control/observations.json": 5,
+        "diagnostic/observations.json": 5,
+        "diagnostic/seal.json": 4,
+        "open/ready.json": 4,
+        "jars": 2
+      },
+      "gguf_server_template_verified": true,
+      "matched_request_hashes_and_choices": {
+        "calibration": {
+          "inputs": 832,
+          "calls": 45,
+          "extra_demo_calls": 5
+        },
+        "open": {
+          "inputs": 832,
+          "calls": 7,
+          "extra_demo_calls": 5
+        },
+        "control": {
+          "inputs": 52,
+          "calls": 0,
+          "extra_demo_calls": 0
+        },
+        "diagnostic": {
+          "inputs": 30,
+          "calls": 1,
+          "extra_demo_calls": 0
+        }
+      },
+      "main_control_nlu_hybrid_identical_excluding_timing": 52
+    }
+  ],
+  "files": {
+    "docs/assistant/hybrid/open/summary.json": "7de833d9faf598145f9e856d0cf98ac479650e2fc5ef65f50383f0c85be95fa3",
+    "docs/assistant/hybrid/open/paired.jsonl": "8d205f57fd0c6b304303993c3b319640e1bf4ef4f0243d9ffca11f258f12b44a",
+    "docs/assistant/hybrid/open/routing.json": "7497acc515f867eb7567ca70e4e51fe637a01509f4279ae6444fc7a9e97a5f12",
+    "docs/assistant/hybrid/control/summary.json": "3f94593a1205fd699328804213bab26d30aecb9210fb8863853bc2df1cf54ccc",
+    "docs/assistant/hybrid/control/paired.jsonl": "b44d79baf5f5ed0d5db60a78a6cadfcd603186d60b047c4af2bbb00ce72fb0fa",
+    "docs/assistant/hybrid/control/routing.json": "a74ccbd1a3f32c063c1b9c98b1fa319f128f6b1b42c16ac1c103b03fdc33f4cb",
+    "docs/assistant/hybrid/diagnostic/summary.json": "8753b6e421cd836f7f234147eb0aaa0caf38fcc2f8a70aaf40d0a8eb4f8a9412",
+    "docs/assistant/hybrid/diagnostic/paired.jsonl": "80d6380f726cea93cf542bcf9faf770d602e630ecb0efdb33e07e637857f7d71",
+    "docs/assistant/hybrid/diagnostic/routing.json": "118e1ea7082889e78ee515171d6f9bdd5572d51a1ea5d78c88b6e7be415b7602",
+    "docs/assistant/hybrid/control/decision.json": "6ff37894520b47e32cd9e2cda140fb165686120dfaec8c9015c3e1ada55e1bf5",
+    "docs/assistant/hybrid/open/ready.json": "e0d1b5f2f87109b75829e3e544e380395cc2e5e2c5cbd271fbe7c755c92b589c",
+    "docs/assistant/hybrid/seal.json": "5f0624f2b9151854e6adf527b21f4d5740e5644a608836bb7327b4c8d57683f3",
+    "docs/assistant/hybrid/baseline.json": "9a1170e3f15c96d0cbf7acff8d3fa0f5a80588cf3dcff2ac4aec7ff5e144c927",
+    "docs/assistant/hybrid/control/observations.json": "85cb570f3cc5aa61b06a605c313ac1318823f9a76aa0d74a05db2096e7bedc95",
+    "docs/assistant/hybrid/diagnostic/observations.json": "1300612761161f2617a1948f7be83733c9d6d05981a9daef7700822ce473ad8b",
+    "docs/assistant/hybrid/diagnostic/seal.json": "75e24603fe4b4801a857a14d7a6d7081050e534d3a2fa9b16e526b29dfea6e0e",
+    "docs/assistant/hybrid/REPORT.md": "be97620179d3598e2dc9a7985c565f334162a4a487bddf6708e9a7b0329ff385",
+    "docs/assistant/hybrid/README.md": "77c424b0a066b8febb47160e6eeb02fbaa5b87f05a1ff388f451ba9e921cc3b0",
+    "docs/assistant/hybrid/diagnostic/groups.json": "677a0e6569825e50e9fcc00a75181323b21a4d33fbc33e6abf7bdbd6fe19567d",
+    "docs/assistant/hybrid/diagnostic/diagnose.py": "f8a799ae683981453db2a834199dce93361739edc03de1f2b366b76b136e2085",
+    "docs/assistant/hybrid/focus/lock.json": "5e5c32458185da8899d5b65171b127384deadd94bbf0699e99548f26e706483b",
+    "docs/assistant/hybrid/blind/lock.json": "e45494e15b4745acb7d52a1fa812e92e99871e6b97686e9470b85697ffa10e39"
+  },
+  "not_measured": [
+    "Android qwen35 JNI",
+    "physical phone performance",
+    "app chat integration",
+    "business execution admission"
+  ]
+}

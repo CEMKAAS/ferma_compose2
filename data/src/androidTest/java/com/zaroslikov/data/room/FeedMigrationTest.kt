@@ -7,6 +7,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.zaroslikov.data.room.database.AppDatabase
 import com.zaroslikov.data.room.database.migration.MIGRATION_20_21
+import com.zaroslikov.data.room.database.migration.MIGRATION_21_22
 import com.zaroslikov.data.room.mapper.table.exportFeed
 import com.zaroslikov.data.room.mapper.table.restoreFeed
 import com.zaroslikov.data.room.table.ferma.FeedBatchTable
@@ -34,6 +35,48 @@ internal fun SupportSQLiteDatabase.dropFeedTables() {
 @RunWith(AndroidJUnit4::class)
 class FeedMigrationTest {
     @Test
+    fun migrationFrom21KeepsFeedAndWarehouseLayout() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val file = "feed-migration-21-${System.nanoTime()}.db"
+        try {
+            val original = Room.databaseBuilder(context, AppDatabase::class.java, file).build()
+            val snapshot = try {
+                original.projectDao().insertProject(ProjectTable(1, "Ферма", "2026-01-01", "", true, false, null, null))
+                original.feedDao().insert(
+                    FeedBatchTable(0, 1, "Овёс", 5.0, Suffix.KILOGRAM, 50.0, Suffix.RUBLE, "2026-12-19T10:00")
+                )
+                val feed = original.feedDao().exportFeed()
+                assertEquals("Овёс", feed.batches.single().name)
+                original.openHelper.writableDatabase.apply {
+                    execSQL("INSERT INTO settings_table VALUES (1,13,5,8,12,1,'[]')")
+                    execSQL("DROP TABLE farm_operation_table")
+                    version = 21
+                }
+                feed
+            } finally {
+                original.close()
+            }
+            val db = Room.databaseBuilder(context, AppDatabase::class.java, file)
+                .addMigrations(MIGRATION_21_22).build()
+            try {
+                assertEquals(snapshot, db.feedDao().exportFeed())
+                val sql = db.openHelper.writableDatabase
+                assertEquals(22, sql.version)
+                sql.query("SELECT warehouse_card_codes FROM settings_table WHERE idPT=1").use {
+                    assertTrue(it.moveToFirst())
+                    assertEquals("[]", it.getString(0))
+                }
+                assertTrue(sql.query("SELECT * FROM farm_operation_table").use { !it.moveToFirst() })
+                assertTrue(sql.query("PRAGMA foreign_key_check").use { !it.moveToFirst() })
+            } finally {
+                db.close()
+            }
+        } finally {
+            context.deleteDatabase(file)
+        }
+    }
+
+    @Test
     fun schemaMigrationBackupAndCascade() = runBlocking {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val file = "feed-migration-${System.nanoTime()}.db"
@@ -43,6 +86,7 @@ class FeedMigrationTest {
             try {
                 original.projectDao().insertProject(project)
                 original.openHelper.writableDatabase.apply {
+                    execSQL("DROP TABLE farm_operation_table")
                     dropFeedTables()
                     version = 20
                 }
@@ -50,7 +94,7 @@ class FeedMigrationTest {
                 original.close()
             }
             val db = Room.databaseBuilder(context, AppDatabase::class.java, file)
-                .addMigrations(MIGRATION_20_21).build()
+                .addMigrations(MIGRATION_20_21, MIGRATION_21_22).build()
             try {
                 val dao = db.feedDao()
                 assertEquals(FeedBackup(), dao.exportFeed())

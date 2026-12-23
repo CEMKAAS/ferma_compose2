@@ -1,0 +1,42 @@
+{
+  "normalizer": {
+    "path": "docs\\assistant\\stage3a\\nlu\\normalize.py",
+    "sha256": "594cc69adb22151b4e71ce3d7fe4cae6cdc99a068a5f3547b9baf93d5804799a"
+  },
+  "shared_contract_validator": {
+    "path": "docs\\assistant\\stage3a\\score.py",
+    "sha256": "bea68344f2fc42c6c47d6b5bd59dd082b219fd2faf4a3a6fe5f609fc61a5325b"
+  },
+  "shared_structure_validator": {
+    "path": "docs\\assistant\\stage3a\\run.py",
+    "sha256": "0573735db34346bd5bb5dc7656c5104adbdfd80b427ceb9c65f321c125c1c65c"
+  },
+  "inputs": [
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\calibration\\raw.jsonl",
+      "sha256": "f96e4534f7990b913c91c9dab9d181a705f54dedaecd2af56fe5fe0c6fd46fbc"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\calibration\\input.jsonl",
+      "sha256": "0acc2642b8b2a2dbf6760f336c433df5cdbcd89a1db82fc649ff278eaa8d1427"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\fixtures.json",
+      "sha256": "2d7a69d3600f9e4883ec7cb4bbc4cc29ffc82ae358c1cb1c561002ea38753240"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\calibration\\normalized.jsonl",
+      "sha256": "96a0cdce0ff418365c9269dd75441ca5a66905bb840e2865734af158bbaff9c1"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\calibration\\normalization-diagnostics.jsonl",
+      "sha256": "e266cdb890da0779642fb84b6d47f8e3f1223729e845ec952b2456f2a587bba4"
+    }
+  ],
+  "state_matching": "evaluator only; exact full state content incl input_history; unmatched states retained",
+  "json_valid_scope": "same structural RAW schema and output contract gates as LLM; structural metric also retained separately",
+  "gold_access": "Only scoring pass after all normalization is complete",
+  "initial_mapping_preserved": "mapping-v1-before-stock-period-correction; stock/animals period ignored by actual AnalyticsService"
+}

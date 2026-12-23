@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:25:07.870Z" hostname="IMPERATOR" time="0.164">
+  <properties/>
+  <testcase name="бэкап 3_1_1 читается" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.107"/>
+  <testcase name="ссылка на отсутствующую сборную группу обнуляется при импорте" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.001"/>
+  <testcase name="бэкап 3_0_0 читается" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.002"/>
+  <testcase name="бэкап 3_1_0 читается" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.002"/>
+  <testcase name="в старых бэкапах нет сборных групп" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.006"/>
+  <testcase name="сборная группа с членами и переводами переживает кодирование и декодирование" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.008"/>
+  <testcase name="беременности висячих самок при импорте отбрасываются" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.004"/>
+  <testcase name="в файлах старых версий лежат именно идентификаторы ресурсов" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.003"/>
+  <testcase name="беременности и родословная переживают кодирование и декодирование" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.001"/>
+  <testcase name="иконки старых версий восстанавливаются" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.007"/>
+  <testcase name="прочитанный бэкап переживает повторное сохранение" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.009"/>
+  <testcase name="шаблоны появляются с 3_1_0" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.004"/>
+  <testcase name="в старых бэкапах нет беременностей и родословной" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.003"/>
+  <testcase name="снимок имени матери остаётся без самой матери" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.0"/>
+  <testcase name="device_id появляется с 3_1_0" classname="com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

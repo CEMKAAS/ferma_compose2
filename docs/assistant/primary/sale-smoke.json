@@ -1,0 +1,43 @@
+{
+  "model": {
+    "repo": "Qwen/Qwen3.5-2B",
+    "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+    "source_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+    "license": "apache-2.0",
+    "architecture": "qwen35",
+    "modality": "text",
+    "quantization": "Q4_K_M",
+    "gguf": ".llama-stage2/models/qwen3.5-2b-q4_k_m.gguf",
+    "llama_cpp": "171527522610996f5f0acf12334e185156ca8f44",
+    "sha256": "daea036fb80c2b9bf26fbd657869d74053babacafd70e62f065aa7f1200b5066"
+  },
+  "host_sha256": "52bfb88ab511907d9348521edc809c87d66ec3839479fc8de65d3928f08d5896",
+  "template_sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+  "request": {
+    "id": "primary",
+    "prompt": "<|im_start|>user\nЯ продал пять литров молока по 100 рублей за литр. Какой товар я продал и на какую общую сумму? Ответь кратко по-русски.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+    "cache": false,
+    "thinking": false,
+    "grammar": "",
+    "limit": 64
+  },
+  "response": {
+    "id": "primary",
+    "raw_output": "Вы продали 5 литров молока за 500 рублей.",
+    "input_tokens": 47,
+    "output_tokens": 14,
+    "ttft_ms": 499.0922,
+    "last_token_ms": 1064.4925,
+    "final_start_ms": 499.0922,
+    "cached_tokens": 0,
+    "thinking_tokens": 0,
+    "eog": true,
+    "generation_ms": 1064.9775,
+    "tokens_per_second": 22.99255943090232,
+    "error": null,
+    "model_load_ms": 752.8448,
+    "working_set_bytes": 2007773184,
+    "peak_working_set_bytes": 2010800128
+  },
+  "success": true
+}

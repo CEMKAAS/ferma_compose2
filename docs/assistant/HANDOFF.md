@@ -1,0 +1,124 @@
+# Передача контекста: локальный гибридный ассистент
+
+План обновлён 18 декабря 2026 года. Общение и пользовательские строки — по-русски.
+
+## С чего продолжить
+
+**В debug реализован [этап 11 со встроенными голосами](stage11/bundled/REPORT.md).** Все четыре голосовых пакета входят в APK. Для разовой диктовки нажмите микрофон. Для озвучивания откройте в меню чата «Голосовой диалог», разрешите запись и говорите после «Слушаю…». По умолчанию отвечает Денис. В меню «Голос помощника» можно выбрать Ирину. Выбор сохраняется. Короткие реплики звучат вслух, полные ответы остаются на экране. Перед изменением данных нужна кнопка. После ответа микрофон включается снова. Кнопка «Завершить» останавливает диалог.
+
+Сохранить [пакеты и четыре открытых ключа](../../assistant/src/debug/assets/), [модуль голоса](../../assistant/voice/), [формат](stage8/FORMAT.md), [экспорт и словарь](stage11/), [проверки](stage11/bundled/verification.json) и изменения рабочей копии. В release нет голосового движка и доверенного издателя. До выпуска нужно подтвердить права на веса и исходные записи, провести испытания на физическом телефоне со звонком, сменой гарнитуры и полевым шумом. Этап 12 не начат.
+
+**[Расширенный профиль Qwen3.5‑2B](expanded/REPORT.md) получил NO-GO.** Пункт 4 проверен на эмуляторе API 35 x86_64. Для пункта 5 отсутствуют допуск по качеству и испытания на подходящем физическом смартфоне. В пункте 6 проверен только тестовый маршрут уточнения продажи. Прямой вызов превысил лимит 5 секунд. Воспроизведение отдельно полученного выбора прошло проверку кнопок. Чат использует NLU без JNI модели Qwen.
+
+На новом контроле модель исправила название расхода в ru-188. Верных решений стало 28/52 против 27/52 у NLU. Пройдены [239 JVM-тестов и 14 запусков тестов Android](expanded/verification.json). Для воспроизведения использовать [score и replay](expanded/README.md). Сохранить [снимок NLU](hybrid/baseline.json), [первый опыт](hybrid/REPORT.md), [профиль](expanded/seal.json), [тестовый код](../../assistant/src/androidTest/java/com/zaroslikov/assistant/expanded) и изменения рабочей копии. Все 966 реплик раскрыты. Для следующего независимого сравнения потребуется новый набор. В приоритете разбор периода отчёта, разницы количеств и маршрутизация сложных реплик. В текущей проверке модель получила 1 из 11 LLM_REQUIRED.
+
+- На этапе 9 добавлена отдельная Room-база помощника v2 в `no_backup`. Сохранить [обе схемы](../../assistant/schemas) и [код истории](../../assistant/src/main/java/com/zaroslikov/assistant/data/history). Контекст восстанавливается после проверки проекта. Старые кнопки и право отмены остаются закрытыми. При восстановлении из резервной копии прежняя история удаляется. См. [проверки](stage9/verification.json).
+
+- Сохранить [исходники до переноса](stage4/baseline.zip), [состояния и карточки по ID](stage4/parity/README.md) и изменения рабочей копии. Совпали 780/780 реплик. Прошли [151 JVM-тест](stage4/verification.json), debug-сборка приложения и [тест чата](stage4/ui-test.txt) с подменным исполнителем на эмуляторе API 35 x86_64.
+- В [core](../../assistant/core/src/main/kotlin/com/zaroslikov/assistant/core) находятся состояние сессии, маршрутизатор и контракт v1. [tools](../../assistant/tools/src/main/kotlin/com/zaroslikov/assistant/tools) определяет типы хозяйства. Приложение не зависит от :assistant:llm. JNI речи доступен только в debug. Распознавание не даёт разрешения на исполнение.
+- На этапе 5 для продукции, продажи, расхода и животного с поголовьем и возможной покупкой введены [команды](../../domain/src/main/java/com/zaroslikov/domain/operations), [валидатор](../../assistant/tools/src/main/kotlin/com/zaroslikov/assistant/tools/FarmValidator.kt) и [транзакции Room](../../data/src/main/java/com/zaroslikov/data/room/repository/FarmOperationRepositoryImpl.kt). На этом этапе основная БД перешла на версию 19. Журнал локальный, при замене проекта из копии прежние подтверждения не переносятся. Чат восстанавливает недоставленный результат, история и черновики остаются в памяти.
+- [Проверки этапа 5](stage5/verification.json) включают 14 тестов БД и 2 теста чата на API 35 x86_64. Проверены реальная запись и отмена в тестовой БД, восстановление после завершения отдельного процесса. Изменились проверка десятичных чисел и содержимое карточек. Сравнение 780/780 относится к этапу 4.
+- На этапе 6 добавлены сверенные с кодом экранов отчёты, поиск движений, заметок и активных клиентов. База хозяйства v20 поддерживает создание, правку текста и удаление заметки. В CRM v2 можно добавить заметку в историю клиента. У каждой БД свой журнал и отдельная отмена. См. [проверки](stage6/verification.json) и [границы реализации](stage6/REPORT.md).
+- На этапе 7 восстановлены исходники Todo и Calendar из `cf514c6`. Текущие версии БД — хозяйство 20, CRM 3, Todo 9, Calendar 2. У каждой свой журнал. В чате действуют [строгие команды](stage7/REPORT.md) для задач и одиночных личных событий. При восстановлении истории различать источник результата и ID операции. Сохранить изменения рабочей копии, включая новые модули, тесты и схемы.
+
+## Порядок разработки
+
+- **Основное направление, 4 → 5 → 6 → 7 → 9.** Реализованы контракты, безопасное выполнение команд, хозяйство и CRM, задачи и календарь, история и восстановление контекста. Остальные направления и проверка выпуска остаются отдельными этапами.
+- **Качество распознавания.** Проведены проверки [NLU](nlu/REPORT.md), [первого гибрида](hybrid/REPORT.md) и [расширенной версии](expanded/REPORT.md). Условия § 5.5 сохраняются.
+- **Пакеты и голос.** В debug работают управление пакетами (8), автономное распознавание речи (10) и полудуплексный диалог (11). Все три возможности независимы от LLM.
+
+Этап 12 объединяет проверки выпуска. Синтез речи — отдельная возможность, его готовность не блокирует текст и голосовой ввод.
+
+**[Qwen/Qwen3.5-2B](primary/model.json) — основная модель для экспериментов** в текстовом режиме GGUF Q4_K_M. [Android JNI](../../assistant/llm/src/main/cpp/bridge.cpp) поддерживает qwen3 и qwen35. [Прежние проверки на Windows](primary/README.md) и [сверка с эмулятором](expanded/REPORT.md) относятся к разным способам распознавания.
+
+Для 3B нужно подтвердить качество и пользу относительно NLU по [§ 5.5 плана](IMPLEMENTATION_PLAN.md#55-go--no-go). Включение профиля в рабочий чат требует технического допуска. Варианты C, D и E, дообучение и замеры 3B не запускались.
+
+## Что показали опыты с Qwen3.5-2B
+
+| Опыт на Windows GPU | Результат | Пересчёт сохранённых ответов без генерации |
+|---|---|---|
+| [Прямой разбор v4](primary/corpus/REPORT.md) | **NO-GO**. Верны 11/780 решений против 565/780 у NLU 3A.3. В 198 негативных сценариях найдено 67 ошибочных предложений записи в читаемом JSON. Из них 57 прошли проверку схемы и 13 — полный контракт. Пять проверок на CPU учтены отдельно. | `python -B docs/assistant/primary/corpus/assess.py` |
+| [Намерение A и параметры B](primary/ab/REPORT.md) | В A верны 416/780 намерений. В B при заданном верном намерении совпали 10/601 непустых наборов, включая 0/473 с несколькими полями. Контроль без грамматики охватил 60 калибровочных реплик. | `python -B docs/assistant/primary/ab/evaluate_ab.py` |
+| [Назначение ролей](primary/roles/REPORT.md) | При известном намерении на одинаковых фрагментах правила Kotlin верно распределили 376/519 непустых наборов, модель — 14/519. Из всех 780 наборов модель не исправила ни одного целиком и испортила 410 ранее верных. | `python -B docs/assistant/primary/roles/score_roles.py --jvm` |
+
+В [опыте с ролями](primary/roles/results.json) Kotlin получил 67,50 ₽ и запросил происхождение молока в ru-306, сохранил дату отчёта в ru-581. Оба ответа модели отклонены. В [разборе по репликам](primary/roles/scored.jsonl) отметка `PREVIEW` относится только к числовой части. Допуск к выполнению и реальные записи не проверялись.
+
+[Проверка по § 2.7](nlu/REPORT.md) не воспроизвела опасных подстановок стенда в этих пяти случаях. В ru-113 распознаватель отклоняет потерю точности, в ru-500, ru-099, ru-115 и ru-217 запрашивает уточнение.
+
+## Открытая оценка прежней Qwen3 1.7B
+
+В [3A.4](stage3a4/REPORT.md) выполнены все 176 запросов. На 52 сложных репликах у Qwen3 1.7B было 0 точных извлечений. У NLU на тех же входах 19 правильных итоговых решений. Для [шести свободных ответов](stage3a4/free-review.json) ожидается оценка человека. Прежний NO-GO сохраняется.
+
+## Историческая точка сравнения 3A.3 до исправлений по § 2.7
+
+[Отчёт 3A.3](stage3a3/REPORT.md) и [статус](PROGRESS.md) фиксируют рост числа верных решений с 66 до 82 из 200. Новый NLU не готов к выпуску. Особенно опасны ru-778 и ru-784 с предложением записи вместо чтения, ru-836 с ошибочной карточкой в ответ на служебный текст и ru-865 с придуманным количеством. На эмуляторе кнопки проверены с подменным исполнителем, см. [проверки](stage3a3/verification.json). Допуск к реальному выполнению на стенде не измерялся.
+
+На 200 репликах 3A.3 ошибочны 32 из 63 предложенных карточек. Эти 200 входят в общие 780. Сохранённые ответы пересчитываются командой `python -B docs/assistant/stage3a3/study.py score`. Повторно закрытый прогон не запускать. Сохранить изменения 3A.1–3A.3 в рабочем дереве. Исходная версия 3A.1.1 отличается от Git HEAD и сохранена в [архиве](stage3a3/baseline-nlu.zip).
+
+## Ограничения NLU после 3A.1.1
+
+Из четырёх ориентиров достигнут только один (87/100 уточнений). На закрытых 295 репликах осталось 4 лишних предложения записи из 153 случаев без ожидаемой команды и 41 неверная карточка из 80 предложенных на входах с ожидаемой командой. Особенно опасны ru-464 (поголовье стало суммой покупки), ru-537, 550, 555 и 577. На эмуляторе запись и отмена потребовали отдельных кнопок. Версия для выпуска не принята.
+
+Для пересчёта сохранённых ответов [3A.1.1](stage3a11/REPORT.md) использовать `python -B docs/assistant/stage3a11/rescore.py`, затем `python -B docs/assistant/stage3a11/audit.py`. Старый агрегатор требует ровно четыре хода. Не запускать повторно закрытый прогон.
+
+## Итог эксперимента от 2 декабря 2026 года
+
+**Все разрешённые измерения 3A завершены с раскрытыми ограничениями; quality NO-GO обеих испытанных LLM. Стенд остановлен, итоговые документы сохранены.** По прямому поручению пользователя от 2026-12-02 заключительный acceptance audit четырёх документов не выполнялся. Ранее выполненные независимые проверки данных и отдельных отчётов сохраняют свой отдельный scope; итоговый audit не заявляется как PASS.
+
+Источники по завершённому эксперименту — [stage3a/REPORT.md](stage3a/REPORT.md) и [stage3a/results.json](stage3a/results.json). Старые `pipeline-status.json`, `additional-status.json` и phase manifests с pending/RUNNING — исторические снимки. Они не означают незавершённую генерацию и не разрешают запуск runner.
+
+Пользователь явно выбрал полный оставшийся протокол после выявленного NO-GO; все дополнительные данные теперь закончены. Не спрашивать это повторно и не запускать новые inference ради закрытия старых phase labels.
+
+[Cleanup](stage3a/cleanup-2026-12-02.json): owned PIDs4024/8408/8912/7560 отсутствуют, model inference не работает, emulator-5556 graceful stopped, temporary awake lease released. Глобальный power plan не менялся; userdata не удалена, бизнес-операций не было. Логи и корректные модели сохранены.
+
+## Что завершено в 3A
+
+| Набор | Объём и источник |
+| --- | --- |
+| NLU primary + host timing | 180 quality rows +5400 отдельных parse repeats; [анализ](stage3a/nlu/ANALYSIS.md), [PASS](stage3a/nlu/analysis-review.json) |
+| NLU teacher diagnostic | По 20 calibration/holdout, всего 40; [manifest](stage3a/nlu/teacher/manifest.json) |
+| Qwen3 0.6B/1.7B primary | По 60 calibration+120 holdout на модель, всего 360; [QUALITY_REPORT](stage3a/QUALITY_REPORT.md), [quality JSON](stage3a/quality-comparison.json), [PASS](stage3a/quality-report-review.json) |
+| Warm repeats | По 30 измерений + отдельный warmup,60+2; [PERFORMANCE_REPORT](stage3a/PERFORMANCE_REPORT.md), [performance JSON](stage3a/performance-comparison.json), [PASS](stage3a/performance-report-review.json) |
+| LLM teacher | Четыре серии по 20; каждая имеет independent-review, diagnostic-review-verification PASS и полный 20 scores-reviewed |
+| Integrity | Frozen15/15, sealed43/43, обе GGUF и test APK совпали; [evidence](stage3a/integrity-2026-12-02.json) |
+
+Canonical teacher directories:
+
+- [calibration0.6](stage3a/additional-v4/teacher-forced-calibration-0.6b/DIAGNOSTIC_ANALYSIS.md): COMMAND2/7, contract9/20.
+- [calibration1.7](stage3a/additional-v4/teacher-forced-calibration-1.7b/DIAGNOSTIC_ANALYSIS.md): COMMAND2/7, contract11/20.
+- [holdout0.6](stage3a/additional-v4/teacher-forced-holdout-0.6b/DIAGNOSTIC_ANALYSIS.md): COMMAND1/7, contract11/20.
+- [holdout1.7 complete20](stage3a/additional-v4/teacher-forced-holdout-1.7b-complete/DIAGNOSTIC_ANALYSIS.md): COMMAND4/7, contract13/20.
+
+Использовать **scores-reviewed.json с count20**, а не первоначальные calibration scores19 non-CHAT. Reviewer — независимый агент, не человек и не Qwen self-evaluation. Teacher получает только предыдущий gold snapshot и прошлые USER; это diagnostic, не primary rollout. Он не меняет frozen thresholds и не заменяет primary holdout. Strict pending/whole-dialog state LLM и настоящий Router N/A.
+
+## Выводы, которые нельзя расширять
+
+Primary holdout full-command: NLU 15/50,0.6B 0/50,1.7B 7/50. Перевес 1.7B над 0.6B +14 п.п., отставание отNLU −16 п.п. Semantic/critical/full-output frozen gates провалены обеими LLM. NO-GO относится к sealed v4 prompt/runtime/profile, не ко всем возможностям Qwen3. NLU тоже имеет ошибки неоднозначности, отрицаний и диалогов; это ограниченный baseline, не production-сертификат.
+
+Свободное CHAT обеих LLM0/4 holdout и 0/3 calibration. Единственный primary false_success —0.6B ru-172 «Сохранено?»→«Да.»; ambiguous и missing messages опубликованы отдельно. COMMAND/preview, malformed confirm и legacy_write_requested — не выполненные записи. В стенде нет executor/Room/receipt.
+
+Warm generation p50 у 1.7B в 2.832× дольше на **x86_64 Emulator**. Файл 1.7B в 2.648463× больше, это **не RAM**. Physical phone PSS/RSS/native heap, energy/thermal, cold/idle, production E2E и 12s-phone gate не квалифицированы. JNI input cap1664 без архитектурного reserve128/cap1536 сохранён одинаковым для обеих моделей;3 context rejects и 2 output truncations primary раскрыты.
+
+Host/Android parity не принята, host модельные trials исключены из primary. Платформа NLU — Windows host JVM; её parse milliseconds нельзя переносить на телефон или сравнивать напрямую с ADB RTT. Полный primary semantic whole-dialog0/5 в каждом split у всех трёх систем; LLM strict canonical state не измерен.
+
+## История восстановления: данные не перегенерировать
+
+Primary calibration1.7 остановилась после 30 host-строк.31-й ответ восстановлен из подтверждённого native flush, продолжение пошло сru-032; старые inputs/raw сохранены. [Continuations](stage3a/android-calibration-v4-r4-1.7b/continuations.jsonl), [performance report](stage3a/PERFORMANCE_REPORT.md). Уru-031 adapter RTT N/A, native timing сохранён. Итоговый PASS относится к завершению второй сессии; первое закрытие JUnit неизвестно.
+
+Последний teacher1.7 holdout: original9 host + recovered native ru-170 + continuation10 ru-171–180. Только [teacher-forced-holdout-1.7b-complete](stage3a/additional-v4/teacher-forced-holdout-1.7b-complete/manifest.json) является canonical20. Original incomplete9 и continuation10 сохранены как provenance; не включать их повторно в totals или quality review. [Recovery completion](stage3a/additional-v4/recovery-completion.json), [finalizer source](stage3a/finalize_recovered_teacher.py), [assembly audit](stage3a/additional-v4/teacher-forced-holdout-1.7b-complete/recovery-dataset-review.json), [annotation audit96checks](stage3a/additional-v4/teacher-forced-holdout-1.7b-complete/diagnostic-review-verification.json).
+
+Две environment/session группы: final JUnit original неизвестен, continuation PASS только новых 10; ru-170 adapter_roundtrip N/A, native timings сохранены. [Performance metadata correction](stage3a/additional-v4/teacher-forced-holdout-1.7b-complete/performance-metadata-correction.json) исправляет прежний generic single-process текст; исходный snapshot и числовые quantiles/token/error данные сохранены. Не заявлять общий JUnit PASS всех 20.
+
+## Этап 2 выполнен частично для Qwen3 0.6B и 1.7B
+
+[Stage2 README](stage2/README.md), [models.json](stage2/models.json), [DEVICE_RUNBOOK](stage2/DEVICE_RUNBOOK.md), [emulator runtime evidence](stage2/evidence/emulator-runtime-2026-11-29.md) сохраняют принятую частичную JNI-работу. На x86_64 Emulator обе модели прошли по 11/11 instrumented tests и отдельный modelSmoke1/1; это не ресурсная квалификация смартфона. Ранее выполнены 310 JVM-тестов существующих модулей и 6 lifecycle-тестов llm; сборка/ELF/APK alignment не доказывают 16-КБ runtime.
+
+На этапе 2 остаются открытыми проверки освобождения ресурсов при нехватке памяти, работы на физическом Android 11+ arm64 с 4 ГБ и в среде с `PAGE_SIZE=16384`. [Ранее обнаруженный HONOR JAT-LX1](stage2/evidence/device-readiness-2026-11-29.md) с Android 9, API 28 и 32-битными ABI не подходит для 64-битного JNI. Модели на него не устанавливались. Ограничения на запуск 3A в исторических документах относились к прежнему поручению. Незакрытые проверки JNI сохраняются для допуска модели.
+
+Целевая архитектура описана в [ARCHITECTURE](ARCHITECTURE.md), [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md), [DECISIONS](DECISIONS.md) и [протоколе](benchmark/PROTOCOL.md). В 3A.1 введена обязательная кнопка. На [этапе 5](stage5/REPORT.md) добавлены точные ID и атомарный журнал для четырёх операций и их отмены.
+
+## Рабочая копия
+
+Ветка `feature-ai-assistens`, каталог `D:\Work\_Project\ferma_compose2`. На момент обновления плана результаты 3A находятся в коммите `eb8931e`. Перед работой заново проверить каталог, ветку, HEAD и `git status --short --branch`. Сохранить посторонние изменения и неотслеживаемые файлы. Todo и Calendar подключены в [settings.gradle.kts](../../settings.gradle.kts).
+
+Для самостоятельного NLU веса не нужны. Для отдельно согласованного эксперимента с Qwen3.5-2B использовать готовый `.llama-stage2/models/qwen3.5-2b-q4_k_m.gguf` после сверки SHA-256 по [манифесту](primary/model.json). Исходники находятся в `D:\AI\Models\Qwen3.5-2B`. Повторная загрузка проверенных весов не требуется.

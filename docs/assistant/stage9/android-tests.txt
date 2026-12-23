@@ -1,0 +1,14 @@
+com.zaroslikov.assistant.data.history.RoomChatHistoryTest:......
+com.zaroslikov.assistant.ui.chat.AssistantCardTest:......
+com.zaroslikov.assistant.ui.chat.HistoryRestartTest:.
+
+Time: 30,348
+
+OK (13 tests)
+
+com.zaroslikov.fermacompose2.ExampleInstrumentedTest:.
+com.zaroslikov.fermacompose2.ScheduleIntegrationTest:.
+
+Time: 0,778
+
+OK (2 tests)

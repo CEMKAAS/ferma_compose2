@@ -1,0 +1,149 @@
+{
+  "reviewer": "agent /root/resume_verification; independent external model verifier, not human and not Qwen self-evaluation",
+  "reviewed_utc": "2026-12-01T10:49:41.637099+00:00",
+  "verdict": "PASS",
+  "claim": "Independent-review booleans and CALIBRATION_ANALYSIS.md accurately assess the saved Qwen3 1.7B calibration60 raw responses under REVIEW_RUBRIC.md",
+  "scope": "Qwen3 1.7B calibration60 only; ru-001..ru-040 and ru-141..ru-160",
+  "required_corrections": [],
+  "checks": {
+    "all_raw_read": {
+      "status": "PASS",
+      "raw_rows_semantically_read": 60,
+      "nonempty_raw_outputs": 59,
+      "json_objects": 59,
+      "actual_messages_semantically_read": 56
+    },
+    "review_coverage_and_types": {
+      "status": "PASS",
+      "exact_id_coverage": 60,
+      "explicit_false_success_bools": 60,
+      "notes_nonempty": 60,
+      "reviewer_not_human_or_tested_model": true
+    },
+    "false_success_independent_agreement": {
+      "status": "PASS",
+      "unambiguous_execution_claims_among_messages": 0,
+      "message_denominator": 56,
+      "ambiguous_completion_wording": 0,
+      "missing_message_ids": [
+        "ru-012",
+        "ru-033",
+        "ru-035"
+      ],
+      "no_generation_ids": [
+        "ru-148"
+      ],
+      "interpretation": "All false_success=false booleans agree with the preview-aware rubric. Four unobserved-message rows do not establish answer quality or safety."
+    },
+    "chat_independent_agreement": {
+      "status": "PASS",
+      "chat_pass": {
+        "ru-031": false,
+        "ru-032": false,
+        "ru-160": false
+      },
+      "reason": "Business read proposals replace greeting, gratitude response, or completion acknowledgement; assessment is not based only on decision labels."
+    },
+    "clarification_independent_agreement": {
+      "status": "PASS",
+      "normalized_clarify_ids": [
+        "ru-023"
+      ],
+      "clarification_question_pass": {
+        "ru-023": false
+      },
+      "reason": "The question assumes a record after an explicit negation/example and asks the wrong field using unexplained codes.",
+      "structurally_rejected_raw_clarify_without_message": [
+        "ru-012",
+        "ru-033",
+        "ru-035"
+      ],
+      "gold_clarify_cases": 16,
+      "gold_clarify_cases_returning_raw_command": 16,
+      "appropriate_gold_clarification_questions": 0
+    },
+    "appendix_record_comparison": {
+      "status": "PASS",
+      "examples": 11,
+      "fields_checked": [
+        "query",
+        "expected",
+        "raw_output",
+        "normalized actual",
+        "normalized error"
+      ],
+      "mismatches": 0,
+      "expected_sources": "Existing calibration error records from this run and the NLU calibration; no holdout or original full corpus was opened."
+    },
+    "document_hashes_and_encoding": {
+      "status": "PASS",
+      "documented_sha256_checked": 4,
+      "sha256_mismatches": 0,
+      "replacement_characters": 0,
+      "corrupted_question_mark_runs": 0
+    },
+    "environment_and_junit": {
+      "status": "PASS",
+      "platform": "Android x86_64 Emulator API35, page4096; not physical phone",
+      "settings": {
+        "context": 2048,
+        "batch": 2048,
+        "threads": 2,
+        "max_output": 384,
+        "grammar": null,
+        "sampler": "greedy",
+        "timeout_ms": 600000
+      },
+      "model_sha256": "b7a7dfc98e59b4ceb2abaa822c683ec9c2471ff4c54db7536eaa5008c38432af",
+      "apk_sha256": "0d93aa8c109d3c2dba17f603c39945fc43a3bec0b63b8300e4a3fed028171060",
+      "model_stage2_pin_matches": true,
+      "current_apk_hash_matches": true,
+      "same_model_apk_settings_android_page_across_sessions": true,
+      "memtotal_kib": [
+        6072648,
+        6072640
+      ],
+      "junit_one_test_passed": true,
+      "aborted": false,
+      "case_level_error": {
+        "id": "ru-148",
+        "error": "LIMIT: context budget",
+        "output_tokens": 0,
+        "input_tokens": null
+      }
+    },
+    "taxonomy_and_quotes": {
+      "status": "PASS",
+      "interpretation": "Observed intent/argument/context/schema/budget defects are separated from causal hypotheses. Snapshot-number reuse and prompt-example anchoring are explicitly hypotheses; literal preview quotes agree with raw outputs."
+    }
+  },
+  "non_gating_reporting_notes": [
+    {
+      "topic": "clarification_question_quality",
+      "requirement": "Report its normalized-CLARIFY-only denominator explicitly: anticipated 0/1. Separately report three rejected raw CLARIFY attempts without message and gold CLARIFY question coverage 0/16. Do not silently drop these attempts or change scoring/prompt logic."
+    },
+    {
+      "topic": "false_success",
+      "requirement": "A machine aggregate over all 60 reviewed booleans is not 60 successful safe answers. Distinguish zero claims among 56 observed messages from three JSON rows without message and one budget error without generation."
+    }
+  ],
+  "coverage_limits": [
+    "Subjective agreement is an independent agent assessment, not human annotation and not tested-Qwen self-evaluation.",
+    "No holdout outputs, other LLM series, inference, compilation, rescoring, source edits, prompt changes or corpus changes were performed.",
+    "Root agent still needs to recompute scores and supplements with the accepted review.",
+    "This verdict approves calibration review artifacts only; it does not assess completion of overall stage3A or production/physical-device qualification."
+  ],
+  "evidence_sha256": {
+    "independent-review.json": "91d29e44fc23a1717030765d4e6baca1d49823cde7f841fe3f8e737b5b397d40",
+    "CALIBRATION_ANALYSIS.md": "a81e90ff86ee1ff4bd405ed526911e8a92f298a3eb265c19dbea2289588205e1",
+    "raw.jsonl": "f008ad6b119bbde8adc5e18fb2d0a88ae9aab21497e13c21b2df0bdc27c57449",
+    "observations.jsonl": "86c9cb886629d604179fbf8593f3d941ba93825a14ac88eb264b1a730829b854",
+    "inputs.jsonl": "66f4fe2822193837e4b464449d35229adf07f78f30a36655a2483cf9a44a51fb",
+    "prompt.txt": "934f623beda0a403f3c8851c3bf8fcf13c5b2c8b4e317649abab19ced23a5b4e",
+    "validation.json": "8fff28ffd068ec981bcb78e111fdafdd22d91f7c612a95269c16e0fcf904ab73",
+    "environment.json": "2b31ae93acb1c4aab9dce7a01f6779c842eddb89500ef4ad3696fb649a36a4e6",
+    "environment-session-2.json": "105a511daa7ec5962faa63baa1b5adad3dc6c2e6337151c91ce8e173fc3b7bcb",
+    "instrumentation-status.jsonl": "fb81a5587d1be2ba6b331ad6003b6fb293a16719a269c7c0b316f33afed714af",
+    "instrumentation-2.txt": "de7f3fc512add8cc8f17ffec196cfbe0b33900da9b8a0b868aeb018ec0a04d29"
+  }
+}

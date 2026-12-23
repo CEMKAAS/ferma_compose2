@@ -1,0 +1,91 @@
+{
+  "environment": "x86_64 Emulator",
+  "result": {
+    "environment": "x86_64 Emulator",
+    "passed": false,
+    "expectedTests": 1,
+    "statuses": [
+      "1",
+      "-2"
+    ],
+    "adbExit": 0,
+    "hostTimeout": false
+  },
+  "events": [
+    {
+      "raw": "11-29 19:05:47.496  9038  9053 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=9038 timeNs=503981374301 phase=[before-load] pssKb=28031 nativeAllocatedBytes=5806512 nativeHeapBytes=13213696 nativeFreeBytes=2316192",
+      "environment": "x86_64 Emulator",
+      "phase": "before-load",
+      "model": "qwen3-0.6b-q4_k_m.gguf",
+      "pid": 9038,
+      "timeNs": 503981374301,
+      "pssKb": 28031,
+      "nativeAllocatedBytes": 5806512,
+      "nativeHeapBytes": 13213696,
+      "nativeFreeBytes": 2316192
+    },
+    {
+      "raw": "11-29 19:05:48.193  9038  9053 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=9038 timeNs=504670535110 phase=[after-load loadNs=681872621] pssKb=779924 nativeAllocatedBytes=668422640 nativeHeapBytes=676319232 nativeFreeBytes=2329488",
+      "environment": "x86_64 Emulator",
+      "phase": "after-load loadNs=681872621",
+      "model": "qwen3-0.6b-q4_k_m.gguf",
+      "pid": 9038,
+      "timeNs": 504670535110,
+      "pssKb": 779924,
+      "nativeAllocatedBytes": 668422640,
+      "nativeHeapBytes": 676319232,
+      "nativeFreeBytes": 2329488,
+      "loadNs": 681872621
+    },
+    {
+      "raw": "11-29 19:05:52.407  9038  9053 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=9038 timeNs=508887514300 phase=[promptTokens=61 outputTokens=14 chunks=14 ttftNs=3246636086 lastTokenNs=4179526222 totalNs=4180038392 firstVisibleNs=3274643185 tokensPerSecond=13.935188612606362] pssKb=784704 nativeAllocatedBytes=668939168 nativeHeapBytes=676659200 nativeFreeBytes=2236576",
+      "environment": "x86_64 Emulator",
+      "phase": "promptTokens=61 outputTokens=14 chunks=14 ttftNs=3246636086 lastTokenNs=4179526222 totalNs=4180038392 firstVisibleNs=3274643185 tokensPerSecond=13.935188612606362",
+      "model": "qwen3-0.6b-q4_k_m.gguf",
+      "pid": 9038,
+      "timeNs": 508887514300,
+      "pssKb": 784704,
+      "nativeAllocatedBytes": 668939168,
+      "nativeHeapBytes": 676659200,
+      "nativeFreeBytes": 2236576,
+      "promptTokens": 61,
+      "outputTokens": 14,
+      "chunks": 14,
+      "ttftNs": 3246636086,
+      "lastTokenNs": 4179526222,
+      "totalNs": 4180038392,
+      "firstVisibleNs": 3274643185,
+      "tokensPerSecond": 13.935188612606362
+    },
+    {
+      "raw": "11-29 19:06:10.049  9038  9053 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-0.6b-q4_k_m.gguf pid=9038 timeNs=526535498918 phase=[after-unload] pssKb=80466 nativeAllocatedBytes=8349792 nativeHeapBytes=55562240 nativeFreeBytes=43244304",
+      "environment": "x86_64 Emulator",
+      "phase": "after-unload",
+      "model": "qwen3-0.6b-q4_k_m.gguf",
+      "pid": 9038,
+      "timeNs": 526535498918,
+      "pssKb": 80466,
+      "nativeAllocatedBytes": 8349792,
+      "nativeHeapBytes": 55562240,
+      "nativeFreeBytes": 43244304
+    }
+  ],
+  "outputs": [
+    {
+      "json": false,
+      "text": "Пожелай фермеру хорошего урожая!"
+    }
+  ],
+  "resourceSampleCount": 31,
+  "samplesWithPss": 23,
+  "sampleIntervalMedianSeconds": 0.9998033046722412,
+  "sampleIntervalMaxSeconds": 1.0317909717559814,
+  "maxSampledPssKiB": 810329,
+  "maxSampledRssKiB": 889276,
+  "caveats": [
+    "Sampled maxima are not proven peaks.",
+    "No physical smartphone qualification.",
+    "No 16-KiB runtime qualification; page size recorded in environment.json.",
+    "OS page cache uncontrolled; load is independent from generation."
+  ]
+}

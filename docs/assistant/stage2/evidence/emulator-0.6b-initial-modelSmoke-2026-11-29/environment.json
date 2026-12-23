@@ -1,0 +1,58 @@
+{
+  "environment": "x86_64 Emulator",
+  "serial": "emulator-5556",
+  "model": "qwen3-0.6b-q4_k_m.gguf",
+  "utc": "2026-11-29T18:59:53.341954+00:00",
+  "method": "modelSmoke",
+  "cache": "OS page cache uncontrolled; new instrumentation process",
+  "getprop ro.product.cpu.abilist": {
+    "startedUnix": 1795978793.3419542,
+    "endedUnix": 1795978793.3710852,
+    "exit": 0,
+    "stdout": "x86_64,arm64-v8a\r\n",
+    "stderr": ""
+  },
+  "getprop ro.build.version.sdk": {
+    "startedUnix": 1795978793.3710852,
+    "endedUnix": 1795978793.399584,
+    "exit": 0,
+    "stdout": "35\r\n",
+    "stderr": ""
+  },
+  "getprop ro.build.fingerprint": {
+    "startedUnix": 1795978793.399584,
+    "endedUnix": 1795978793.4290316,
+    "exit": 0,
+    "stdout": "google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.036/12592187:user/release-keys\r\n",
+    "stderr": ""
+  },
+  "getconf PAGE_SIZE": {
+    "startedUnix": 1795978793.4290316,
+    "endedUnix": 1795978793.455206,
+    "exit": 0,
+    "stdout": "4096\r\n",
+    "stderr": ""
+  },
+  "cat /proc/meminfo": {
+    "startedUnix": 1795978793.455206,
+    "endedUnix": 1795978793.4843175,
+    "exit": 0,
+    "stdout": "MemTotal:        4014400 kB\r\nMemFree:          312644 kB\r\nMemAvailable:    2234704 kB\r\nBuffers:           36224 kB\r\nCached:          2245480 kB\r\nSwapCached:         1932 kB\r\nActive:          1477752 kB\r\nInactive:        1701900 kB\r\nActive(anon):     767520 kB\r\nInactive(anon):   173772 kB\r\nActive(file):     710232 kB\r\nInactive(file):  1528128 kB\r\nUnevictable:        4292 kB\r\nMlocked:            4292 kB\r\nSwapTotal:       3010796 kB\r\nSwapFree:        2676972 kB\r\nDirty:            115112 kB\r\nWriteback:             0 kB\r\nAnonPages:        900596 kB\r\nMapped:           993964 kB\r\nShmem:             39960 kB\r\nKReclaimable:      56532 kB\r\nSlab:             215972 kB\r\nSReclaimable:      56532 kB\r\nSUnreclaim:       159440 kB\r\nKernelStack:       42032 kB\r\nPageTables:        90764 kB\r\nSecPageTables:         0 kB\r\nNFS_Unstable:          0 kB\r\nBounce:                0 kB\r\nWritebackTmp:          0 kB\r\nCommitLimit:     5017996 kB\r\nCommitted_AS:   169735668 kB\r\nVmallocTotal:   34359738367 kB\r\nVmallocUsed:       69452 kB\r\nVmallocChunk:          0 kB\r\nPercpu:             4720 kB\r\nAnonHugePages:         0 kB\r\nShmemHugePages:        0 kB\r\nShmemPmdMapped:        0 kB\r\nFileHugePages:         0 kB\r\nFilePmdMapped:         0 kB\r\nCmaTotal:              0 kB\r\nCmaFree:               0 kB\r\nDirectMap4k:       44880 kB\r\nDirectMap2M:     3100672 kB\r\nDirectMap1G:     3145728 kB\r\n",
+    "stderr": ""
+  },
+  "df -k /data /sdcard": {
+    "startedUnix": 1795978793.4843175,
+    "endedUnix": 1795978793.5373743,
+    "exit": 0,
+    "stdout": "Filesystem       1K-blocks    Used Available Use% Mounted on\r\n/dev/block/dm-46   6082144 1943060   3996872  33% /data/user/0\r\n/dev/fuse          6082144 1943060   3996872  33% /storage/emulated\r\n",
+    "stderr": ""
+  },
+  "dumpsys thermalservice": {
+    "startedUnix": 1795978793.5373743,
+    "endedUnix": 1795978793.5776973,
+    "exit": 0,
+    "stdout": "IsStatusOverride: false\r\nThermalEventListeners:\r\n\tcallbacks: 5\r\n\tkilled: false\r\n\tbroadcasts count: -1\r\nThermalStatusListeners:\r\n\tcallbacks: 3\r\n\tkilled: false\r\n\tbroadcasts count: -1\r\nThermal Status: 0\r\nCached temperatures:\r\n\tTemperature{mValue=30.8, mType=3, mName=test temperature sensor, mStatus=0}\r\nHAL Ready: true\r\nHAL connection:\r\n\tThermalHAL 2.0 connected: yes\r\nCurrent temperatures from HAL:\r\n\tTemperature{mValue=30.8, mType=3, mName=test temperature sensor, mStatus=0}\r\nCurrent cooling devices from HAL:\r\n\tCoolingDevice{mValue=100, mType=0, mName=test cooling device}\r\nTemperature static thresholds from HAL:\r\n\tTemperatureThreshold{mType=3, mName=test temperature sensor, mHotThrottlingThresholds=[NaN, NaN, NaN, 48.0, NaN, NaN, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}\r\nTemperature headroom thresholds:\r\n[NaN, NaN, NaN, NaN, NaN, NaN, 1.4]\r\n",
+    "stderr": ""
+  },
+  "qualification": "diagnostic only: unoptimized Debug native, background emulator first-boot activity; not final metrics"
+}

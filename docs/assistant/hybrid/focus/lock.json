@@ -1,0 +1,14 @@
+{
+  "count": 30,
+  "sha256": {
+    "corpus.jsonl": "d73b56b9c8a520d2cca132e69841b56b88da4f8ee1946fd3f76d8b37ba61c7c4",
+    "input.jsonl": "0545649d5af2a89d034494e03c62f9e11b06dc5d0d5b840a6117d5b4d496be67",
+    "runtime.json": "c27373e801579739165c26f4e93a163841dc695f76053be00ac18e99752ce3b4",
+    "fixtures.json": "996cca1f6cd73f72aeef499362bc38e398eaae3ef25b8ca41ddc71e7a6788658",
+    "denominators.json": "768461ce1aedd04847565d55f0d21e87d60d8fe8240dcbd0294b1969c79b140e",
+    "neighbors.json": "6246b84707b94a03aa263d21cba4d5847ae6390ce611476fac638c50b7534d62",
+    "PROTOCOL.md": "72ec386a26d8a093d053e091ac7a478175d34f5acb64fe8dd9bc706b17f56f9b",
+    "author.py": "74f941f6f839d04119b6bdc4230a67b67ef59eeb148d894d508fc9cd125a05c4",
+    "review.md": "dfdf4f3319aded94cdaf1f3e32b4d605824f9c5adaa95b73d7fcbb23accd367a"
+  }
+}

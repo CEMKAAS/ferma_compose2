@@ -1,0 +1,88 @@
+{
+  "utc": "2026-12-17T21:41:30.297457+00:00",
+  "jvm": {
+    "app": 29,
+    "crm": 77,
+    "domain": 111,
+    "data": 42,
+    "assistant": 143,
+    "assistant/core": 9,
+    "assistant/tools": 6,
+    "assistant/voice": 3,
+    "assistant/llm": 6
+  },
+  "android": {
+    "avd": "Medium_Phone",
+    "api": 35,
+    "abi": "x86_64",
+    "tests": [
+      {
+        "class": "com.zaroslikov.data.FarmOperationTest",
+        "passed": 14
+      },
+      {
+        "class": "com.zaroslikov.assistant.ui.chat.AssistantCardTest",
+        "passed": 2
+      }
+    ]
+  },
+  "apks": {
+    "app-debug.apk": {
+      "bytes": 63829602,
+      "sha256": "1263f822cf08a33b468fc1256e4d5290c19cd69343ddef551af4c893cadc7b54",
+      "model_or_llama_library": []
+    },
+    "assistant-debug-androidTest.apk": {
+      "bytes": 24469062,
+      "sha256": "98ff27992eae9db83523d81680fdaa9e365ca9ff2085551e32521b936f0003ab",
+      "model_or_llama_library": []
+    },
+    "data-debug-androidTest.apk": {
+      "bytes": 5263664,
+      "sha256": "f20c6804536ad0995e1821b63ecb7e5ba81fdf206fc6f7bc6c03a08caeecc154",
+      "model_or_llama_library": []
+    }
+  },
+  "total_jvm": 426,
+  "source_files": {
+    "assistant/build.gradle.kts": "5d3e5a87ada9a37dc50d58fea30cdba25df7d87c1546bdb6185ace97b07408ce",
+    "assistant/core/src/main/kotlin/com/zaroslikov/assistant/core/Conversation.kt": "b6874efbf3e8c52a15fd3ed78c48fb869a7b61c18e2f48041e5b7ff0b28da0c7",
+    "assistant/src/androidTest/AndroidManifest.xml": "f5b13c2e0d4283befbf59480158c58f69f101c55fdf1255d462df2eca6273cbf",
+    "assistant/src/androidTest/java/com/zaroslikov/assistant/ui/chat/AssistantCardTest.kt": "7b61c7dea0969e02d5ec73eaf05922aec2c230fee442782b4c4337032f9752fe",
+    "assistant/src/androidTest/java/com/zaroslikov/assistant/ui/chat/ReceiptWriterService.kt": "087e3d2435248e21fcea45d9a2a722c8f8447e4953ec76b6d2225ac0bd35ad71",
+    "assistant/src/main/java/com/zaroslikov/assistant/di/AssistantModule.kt": "fe5f7ae198a30e7a6a170e7eee346392bb8d77fbbeb26e7f0a6d9795f9bb7678",
+    "assistant/src/main/java/com/zaroslikov/assistant/engine/AnalyticsService.kt": "1b028b83dcdd95e841d11f67093ddb8e7da5f632c5e99e584bf8efda1d4a7a9c",
+    "assistant/src/main/java/com/zaroslikov/assistant/engine/AssistantEngine.kt": "062e284341da8b796ee012f2f2d32b1a4d1c63683427ffbfa69048b961de954a",
+    "assistant/src/main/java/com/zaroslikov/assistant/engine/CommandExecutor.kt": "1fec1d10f9c5e46007011639be6ade446d544007649c541114cd9653cfe0c99f",
+    "assistant/src/main/java/com/zaroslikov/assistant/engine/RuleBasedAssistantEngine.kt": "e3176dca3a1ddeff5a7e68946d87d49221178cfdfdc649d852f50820e154f383",
+    "assistant/src/main/java/com/zaroslikov/assistant/model/ChatModels.kt": "b8924763c854ffe8409761f8e0887f018ee4bac626f3836fa308f4a07fdcaed8",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/RuText.kt": "0001232043cad39c7176e5fcb3599b75263b3c276be9757924e51fadd3cb5e65",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/TurnGuard.kt": "760437efc2f2859fd663a1cace92982ec9db46a4a07d33611b04d54082316f65",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatIntent.kt": "84c0e50cb15db1785d083875dae9edf5c207fa8f6c17f002fad0cd7fbc59b4ef",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatReduce.kt": "90318f7bd8cf82f2b5dedfbb8f962c6c333df3309ac39fddc8191bd085c13b93",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatScreen.kt": "94c86b36d59249966bf245deaba5f5e0edb82e5377b21bc02182229e0a911b33",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/chat/AssistantChatViewModel.kt": "ba767088c462cb48d5ee7165f892ea962587e61b93b557802daf8b6cccfd3b36",
+    "assistant/src/main/java/com/zaroslikov/assistant/ui/components/ChatBubble.kt": "b42ca258e055f059a3ec187d10363fa9cbe8bb9879330299bb5d195a7f942b5f",
+    "assistant/src/main/java/com/zaroslikov/assistant/util/AssistantFormat.kt": "21876d6e6451007141039205e61bac77c2a2d508c1cb0d992375ba9e41322193",
+    "assistant/src/main/res/values/strings.xml": "4de85571bcdb04be8ada078bee6e21903d407dd154335277a119003df9826231",
+    "assistant/src/test/java/com/zaroslikov/assistant/engine/AnalyticsSelectionTest.kt": "789052b9852d9770b1157402e1a99924bf644a913e86a47e78da859a644330d1",
+    "assistant/src/test/java/com/zaroslikov/assistant/engine/FarmPreviewTest.kt": "3d65c43ddbce95bd86bbda5b24c3c6c48cdce2a1e4bbd1eaa756721d06397785",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/NumbersSafetyTest.kt": "a6f4d24875659e90038229984b9cfd5fe49665d3244a9dc9ec506561a363fcb8",
+    "assistant/src/test/java/com/zaroslikov/assistant/ui/chat/AssistantChatSafetyTest.kt": "06e67b3f8a433a57af4b95c79015a33ee1de17a62e14fd03e8f705f3d1957bed",
+    "assistant/tools/src/main/kotlin/com/zaroslikov/assistant/tools/FarmValidator.kt": "1bb529e15f1187f6f0e9084c95c4847a315539460670cb951ea2f7800539dc8b",
+    "assistant/tools/src/test/kotlin/com/zaroslikov/assistant/tools/FarmValidatorTest.kt": "0034a7c7ebbf582e25cb21f6f0d5df52bde30dd42b6e0c061cdbb33c1bb7bbe4",
+    "data/src/androidTest/assets/item_database_18.sql": "740817e00e3e4e5083adc2a154c3149fd4eb1760c0056a4a3e8d76c5f9409611",
+    "data/src/androidTest/java/com/zaroslikov/data/FarmOperationTest.kt": "d326567613695fc6ed1d2dd1634ac5b15929adc7b9bbf89a775f143fe71bbc46",
+    "data/src/main/java/com/zaroslikov/data/di/DatabaseModule.kt": "34447e6eed73dad6e99b4678f5cf3400c6aa063996a999ae80e10a6f1a9d1b30",
+    "data/src/main/java/com/zaroslikov/data/di/RoomRepositoryModule.kt": "d63b30c06c6377ac08959fc5f57367186d02d2bf73b8515f6d48b85c4700b32e",
+    "data/src/main/java/com/zaroslikov/data/room/dao/FarmOperationDao.kt": "391cce89fe7691d560b47a97e570c07f2ddff4cea5ca353cf0f6efa8c88a83de",
+    "data/src/main/java/com/zaroslikov/data/room/database/AppDatabase.kt": "bae66b868a3da2bc9a7a2bd0af70ffde0835f172f63e4a0f1f28a60878c8dddf",
+    "data/src/main/java/com/zaroslikov/data/room/database/migration/Migration_18_19.kt": "dd823db3180a5c8558520d40820b60f5eb9a4d4dd76a053875d9bcaa22217292",
+    "data/src/main/java/com/zaroslikov/data/room/repository/FarmOperationRepositoryImpl.kt": "d515b10f7ba3b9e4a092ff589d2b508974fb3c9e6f9a17331bbc42794e6bf6d9",
+    "data/src/main/java/com/zaroslikov/data/room/repository/FarmSnapshots.kt": "889dc38d91192f95866dde4ccc8bbff9b63b9da6cc996da2ed0edd978c337445",
+    "data/src/main/java/com/zaroslikov/data/room/table/ferma/FarmOperationTable.kt": "8703fbb349fd1e49898946d008563d8d60a8d29979eff91bfdbca7cfd54585bc",
+    "domain/src/main/java/com/zaroslikov/domain/operations/FarmOperation.kt": "31fa1c9d3e17da0e2d92a93560701a69fed6a3f74e54fbd6e5ae1ed86c07241c",
+    "domain/src/main/java/com/zaroslikov/domain/operations/FarmValidation.kt": "4f0cc7d733970cf1f144c2db1bc2dfb5ad073df05e327afde92d02884334d9e2",
+    "domain/src/test/java/com/zaroslikov/domain/operations/FarmOperationTest.kt": "cf5d0eb19f1c19f28c299c3c024cc35b5995545eaa97f786557353b481732ef1"
+  }
+}

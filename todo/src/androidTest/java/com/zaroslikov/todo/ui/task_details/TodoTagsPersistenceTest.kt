@@ -125,7 +125,12 @@ class TodoTagsPersistenceTest {
         assertEquals(0, writes.get())
         send(TodoTaskDetailsIntent.CloseTagsSheet, TodoTaskDetailsIntent.OpenTagsSheet)
         assertEquals(setOf(feedId), viewModel.state.value.tagSelection!!.selectedIds)
-        assertTrue(viewModel.state.value.data!!.tags.any { it.id == newTag.id })
+        // TagCreated обновляет черновик раньше, чем Room доставляет новый список тегов проекта.
+        val reopened = withTimeout(5_000) {
+            viewModel.state.first { state -> state.data!!.tags.any { it.id == newTag.id } }
+        }
+        assertTrue(reopened.data!!.tags.any { it == newTag })
+        assertEquals(setOf(feedId), reopened.tagSelection!!.selectedIds)
         send(TodoTaskDetailsIntent.ToggleTag(newTag.id), TodoTaskDetailsIntent.SaveTags)
         withTimeout(5_000) { tasks.getTask(taskId).first { it?.tags?.size == 2 } }
         assertEquals(setOf(feedId, newTag.id), tasks.getTaskTagIds(taskId))

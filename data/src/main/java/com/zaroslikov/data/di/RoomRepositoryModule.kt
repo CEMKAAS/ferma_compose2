@@ -1,6 +1,9 @@
 package com.zaroslikov.data.di
 
 import com.zaroslikov.data.room.repository.AddRepositoryImpl
+import com.zaroslikov.data.room.repository.FarmOperationRepositoryImpl
+import com.zaroslikov.domain.operations.FarmCatalogRepository
+import com.zaroslikov.domain.operations.FarmOperationRepository
 import com.zaroslikov.data.room.repository.TemplateRepositoryImpl
 import com.zaroslikov.data.room.repository.AnimalCountRepositoryImpl
 import com.zaroslikov.data.room.repository.AnimalHerdRepositoryImpl
@@ -71,6 +74,14 @@ abstract class RoomRepositoryModule {
     abstract fun bindFeedRepository(
         repository: com.zaroslikov.data.room.repository.FeedRepositoryImpl
     ): com.zaroslikov.domain.repository.FeedRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindFarmCatalogRepository(impl: FarmOperationRepositoryImpl): FarmCatalogRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindFarmOperationRepository(impl: FarmOperationRepositoryImpl): FarmOperationRepository
 
     @Binds
     @Singleton

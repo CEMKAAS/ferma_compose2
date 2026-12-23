@@ -10,12 +10,20 @@ import com.zaroslikov.calendar.domain.CalendarRepeat
 import com.zaroslikov.calendar.domain.CalendarSeriesBackup
 import com.zaroslikov.calendar.domain.occursOn
 import java.time.LocalDate
+import java.util.UUID
 import javax.inject.Inject
 
 internal class CalendarBackupRepositoryImpl @Inject constructor(
     private val database: CalendarDatabase,
 ) : CalendarBackupRepository {
     private val dao = database.calendarDao()
+    private val operations = database.operationDao()
+
+    private suspend fun resetJournal() {
+        operations.clear()
+        operations.clearGenerations()
+        operations.rotate(CalendarGeneration(0, UUID.randomUUID().toString()))
+    }
 
     override suspend fun export(): CalendarBackup = database.withTransaction {
         CalendarBackup(
@@ -60,6 +68,7 @@ internal class CalendarBackupRepositoryImpl @Inject constructor(
             .toList()
 
         database.withTransaction {
+            resetJournal()
             dao.clearSeries()
             dao.clearCategories()
             dao.importSeries(series)
@@ -70,6 +79,8 @@ internal class CalendarBackupRepositoryImpl @Inject constructor(
 
     override suspend fun deleteForProject(projectId: Long) {
         database.withTransaction {
+            operations.deleteForProject(projectId)
+            operations.rotate(CalendarGeneration(projectId, UUID.randomUUID().toString()))
             dao.deleteProjectSeries(projectId)
             dao.deleteProjectCategories(projectId)
         }
@@ -77,6 +88,7 @@ internal class CalendarBackupRepositoryImpl @Inject constructor(
 
     override suspend fun clearAll() {
         database.withTransaction {
+            resetJournal()
             dao.clearSeries()
             dao.clearCategories()
         }

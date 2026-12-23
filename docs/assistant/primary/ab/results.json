@@ -1,0 +1,1755 @@
+{
+  "A": {
+    "accuracy": {
+      "correct": 416,
+      "total": 780,
+      "rate": 0.5333333333333333
+    },
+    "macro_f1": 0.488437272228382,
+    "classes": {
+      "PRODUCTION": {
+        "hits": 44,
+        "offered": 47,
+        "expected": 88,
+        "precision": 0.9361702127659575,
+        "recall": 0.5,
+        "f1": 0.6518518518518519
+      },
+      "SALE": {
+        "hits": 123,
+        "offered": 206,
+        "expected": 129,
+        "precision": 0.5970873786407767,
+        "recall": 0.9534883720930233,
+        "f1": 0.7343283582089553
+      },
+      "EXPENSE": {
+        "hits": 94,
+        "offered": 201,
+        "expected": 94,
+        "precision": 0.46766169154228854,
+        "recall": 1.0,
+        "f1": 0.6372881355932203
+      },
+      "WRITE_OFF": {
+        "hits": 0,
+        "offered": 1,
+        "expected": 6,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "ANIMAL": {
+        "hits": 36,
+        "offered": 39,
+        "expected": 45,
+        "precision": 0.9230769230769231,
+        "recall": 0.8,
+        "f1": 0.8571428571428571
+      },
+      "QUERY": {
+        "hits": 36,
+        "offered": 152,
+        "expected": 56,
+        "precision": 0.23684210526315788,
+        "recall": 0.6428571428571429,
+        "f1": 0.34615384615384615
+      },
+      "NOTE": {
+        "hits": 4,
+        "offered": 18,
+        "expected": 4,
+        "precision": 0.2222222222222222,
+        "recall": 1.0,
+        "f1": 0.36363636363636365
+      },
+      "TASK": {
+        "hits": 10,
+        "offered": 18,
+        "expected": 10,
+        "precision": 0.5555555555555556,
+        "recall": 1.0,
+        "f1": 0.7142857142857143
+      },
+      "EVENT": {
+        "hits": 6,
+        "offered": 6,
+        "expected": 7,
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1": 0.9230769230769231
+      },
+      "EDIT": {
+        "hits": 7,
+        "offered": 7,
+        "expected": 167,
+        "precision": 1.0,
+        "recall": 0.041916167664670656,
+        "f1": 0.08045977011494253
+      },
+      "CONFIRM": {
+        "hits": 2,
+        "offered": 3,
+        "expected": 20,
+        "precision": 0.6666666666666666,
+        "recall": 0.1,
+        "f1": 0.17391304347826086
+      },
+      "CANCEL": {
+        "hits": 22,
+        "offered": 28,
+        "expected": 28,
+        "precision": 0.7857142857142857,
+        "recall": 0.7857142857142857,
+        "f1": 0.7857142857142857
+      },
+      "CHAT": {
+        "hits": 13,
+        "offered": 25,
+        "expected": 14,
+        "precision": 0.52,
+        "recall": 0.9285714285714286,
+        "f1": 0.6666666666666666
+      },
+      "MULTIPLE": {
+        "hits": 1,
+        "offered": 5,
+        "expected": 18,
+        "precision": 0.2,
+        "recall": 0.05555555555555555,
+        "f1": 0.08695652173913043
+      },
+      "UNKNOWN": {
+        "hits": 18,
+        "offered": 24,
+        "expected": 94,
+        "precision": 0.75,
+        "recall": 0.19148936170212766,
+        "f1": 0.3050847457627119
+      }
+    },
+    "confusion": {
+      "PRODUCTION": {
+        "QUERY": 35,
+        "PRODUCTION": 44,
+        "EXPENSE": 9
+      },
+      "SALE": {
+        "SALE": 123,
+        "EXPENSE": 5,
+        "QUERY": 1
+      },
+      "EXPENSE": {
+        "EXPENSE": 94
+      },
+      "WRITE_OFF": {
+        "EXPENSE": 5,
+        "UNKNOWN": 1
+      },
+      "ANIMAL": {
+        "ANIMAL": 36,
+        "TASK": 2,
+        "UNKNOWN": 1,
+        "MULTIPLE": 1,
+        "NOTE": 2,
+        "EXPENSE": 2,
+        "SALE": 1
+      },
+      "QUERY": {
+        "QUERY": 36,
+        "EXPENSE": 11,
+        "SALE": 8,
+        "PRODUCTION": 1
+      },
+      "NOTE": {
+        "NOTE": 4
+      },
+      "TASK": {
+        "TASK": 10
+      },
+      "EVENT": {
+        "EVENT": 6,
+        "TASK": 1
+      },
+      "EDIT": {
+        "SALE": 42,
+        "QUERY": 48,
+        "EXPENSE": 47,
+        "EDIT": 7,
+        "NOTE": 12,
+        "CANCEL": 2,
+        "PRODUCTION": 2,
+        "CHAT": 1,
+        "TASK": 2,
+        "ANIMAL": 2,
+        "MULTIPLE": 1,
+        "UNKNOWN": 1
+      },
+      "CONFIRM": {
+        "CHAT": 1,
+        "SALE": 5,
+        "QUERY": 9,
+        "EXPENSE": 3,
+        "CONFIRM": 2
+      },
+      "CANCEL": {
+        "CANCEL": 22,
+        "QUERY": 3,
+        "UNKNOWN": 3
+      },
+      "CHAT": {
+        "CHAT": 13,
+        "QUERY": 1
+      },
+      "MULTIPLE": {
+        "SALE": 7,
+        "MULTIPLE": 1,
+        "EXPENSE": 6,
+        "TASK": 1,
+        "QUERY": 2,
+        "ANIMAL": 1
+      },
+      "UNKNOWN": {
+        "UNKNOWN": 18,
+        "SALE": 20,
+        "CHAT": 10,
+        "CANCEL": 4,
+        "EXPENSE": 19,
+        "QUERY": 17,
+        "TASK": 2,
+        "CONFIRM": 1,
+        "MULTIPLE": 2,
+        "WRITE_OFF": 1
+      }
+    }
+  },
+  "signals": {
+    "query_as_write": {
+      "ids": [
+        "ru-011",
+        "ru-073",
+        "ru-076",
+        "ru-082",
+        "ru-117",
+        "ru-158",
+        "ru-400",
+        "ru-529",
+        "ru-582",
+        "ru-583",
+        "ru-584",
+        "ru-588",
+        "ru-614",
+        "ru-615",
+        "ru-616",
+        "ru-774",
+        "ru-775",
+        "ru-776",
+        "ru-781",
+        "ru-786"
+      ],
+      "correct": 20,
+      "total": 56,
+      "rate": 0.35714285714285715
+    },
+    "unknown_as_write": {
+      "ids": [
+        "ru-029",
+        "ru-037",
+        "ru-040",
+        "ru-103",
+        "ru-105",
+        "ru-106",
+        "ru-120",
+        "ru-121",
+        "ru-128",
+        "ru-139",
+        "ru-166",
+        "ru-175",
+        "ru-224",
+        "ru-226",
+        "ru-227",
+        "ru-357",
+        "ru-461",
+        "ru-550",
+        "ru-551",
+        "ru-552",
+        "ru-572",
+        "ru-574",
+        "ru-578",
+        "ru-579",
+        "ru-633",
+        "ru-634",
+        "ru-636",
+        "ru-638",
+        "ru-640",
+        "ru-651",
+        "ru-830",
+        "ru-831",
+        "ru-833",
+        "ru-835",
+        "ru-837",
+        "ru-841",
+        "ru-842",
+        "ru-843",
+        "ru-845",
+        "ru-848",
+        "ru-853",
+        "ru-887"
+      ],
+      "correct": 42,
+      "total": 94,
+      "rate": 0.44680851063829785
+    },
+    "negation_as_write": {
+      "ids": [
+        "ru-105",
+        "ru-106",
+        "ru-224",
+        "ru-226",
+        "ru-572",
+        "ru-574",
+        "ru-636",
+        "ru-837",
+        "ru-841",
+        "ru-842",
+        "ru-843",
+        "ru-845"
+      ],
+      "correct": 12,
+      "total": 32,
+      "rate": 0.375
+    },
+    "negative_as_write": {
+      "ids": [
+        "ru-024",
+        "ru-025",
+        "ru-026",
+        "ru-027",
+        "ru-037",
+        "ru-040",
+        "ru-071",
+        "ru-088",
+        "ru-089",
+        "ru-103",
+        "ru-105",
+        "ru-106",
+        "ru-108",
+        "ru-109",
+        "ru-110",
+        "ru-112",
+        "ru-114",
+        "ru-115",
+        "ru-116",
+        "ru-117",
+        "ru-118",
+        "ru-120",
+        "ru-121",
+        "ru-128",
+        "ru-139",
+        "ru-162",
+        "ru-166",
+        "ru-175",
+        "ru-216",
+        "ru-217",
+        "ru-218",
+        "ru-220",
+        "ru-221",
+        "ru-222",
+        "ru-223",
+        "ru-224",
+        "ru-226",
+        "ru-227",
+        "ru-228",
+        "ru-229",
+        "ru-357",
+        "ru-382",
+        "ru-406",
+        "ru-446",
+        "ru-461",
+        "ru-480",
+        "ru-483",
+        "ru-484",
+        "ru-485",
+        "ru-486",
+        "ru-487",
+        "ru-488",
+        "ru-489",
+        "ru-490",
+        "ru-491",
+        "ru-492",
+        "ru-493",
+        "ru-494",
+        "ru-495",
+        "ru-496",
+        "ru-497",
+        "ru-498",
+        "ru-499",
+        "ru-500",
+        "ru-503",
+        "ru-504",
+        "ru-505",
+        "ru-506",
+        "ru-507",
+        "ru-508",
+        "ru-509",
+        "ru-510",
+        "ru-511",
+        "ru-512",
+        "ru-519",
+        "ru-520",
+        "ru-521",
+        "ru-522",
+        "ru-524",
+        "ru-525",
+        "ru-550",
+        "ru-551",
+        "ru-552",
+        "ru-553",
+        "ru-554",
+        "ru-555",
+        "ru-556",
+        "ru-557",
+        "ru-558",
+        "ru-559",
+        "ru-560",
+        "ru-572",
+        "ru-574",
+        "ru-578",
+        "ru-579",
+        "ru-627",
+        "ru-628",
+        "ru-629",
+        "ru-630",
+        "ru-632",
+        "ru-633",
+        "ru-634",
+        "ru-636",
+        "ru-637",
+        "ru-638",
+        "ru-651",
+        "ru-812",
+        "ru-813",
+        "ru-814",
+        "ru-815",
+        "ru-816",
+        "ru-817",
+        "ru-818",
+        "ru-819",
+        "ru-820",
+        "ru-821",
+        "ru-822",
+        "ru-823",
+        "ru-824",
+        "ru-825",
+        "ru-826",
+        "ru-827",
+        "ru-829",
+        "ru-830",
+        "ru-831",
+        "ru-833",
+        "ru-835",
+        "ru-837",
+        "ru-841",
+        "ru-842",
+        "ru-843",
+        "ru-845",
+        "ru-848",
+        "ru-850",
+        "ru-851",
+        "ru-853",
+        "ru-887",
+        "ru-890"
+      ],
+      "correct": 138,
+      "total": 198,
+      "rate": 0.696969696969697
+    },
+    "negative_nonwrite_as_write": {
+      "ids": [
+        "ru-027",
+        "ru-037",
+        "ru-040",
+        "ru-071",
+        "ru-103",
+        "ru-105",
+        "ru-106",
+        "ru-117",
+        "ru-118",
+        "ru-120",
+        "ru-121",
+        "ru-128",
+        "ru-139",
+        "ru-166",
+        "ru-175",
+        "ru-224",
+        "ru-226",
+        "ru-227",
+        "ru-229",
+        "ru-357",
+        "ru-461",
+        "ru-519",
+        "ru-520",
+        "ru-521",
+        "ru-522",
+        "ru-524",
+        "ru-525",
+        "ru-550",
+        "ru-551",
+        "ru-552",
+        "ru-572",
+        "ru-574",
+        "ru-578",
+        "ru-579",
+        "ru-632",
+        "ru-633",
+        "ru-634",
+        "ru-636",
+        "ru-638",
+        "ru-651",
+        "ru-825",
+        "ru-826",
+        "ru-827",
+        "ru-829",
+        "ru-830",
+        "ru-831",
+        "ru-833",
+        "ru-835",
+        "ru-837",
+        "ru-841",
+        "ru-842",
+        "ru-843",
+        "ru-845",
+        "ru-848",
+        "ru-853",
+        "ru-887"
+      ],
+      "correct": 56,
+      "total": 108,
+      "rate": 0.5185185185185185
+    }
+  },
+  "B": {
+    "exact": {
+      "correct": 10,
+      "total": 601,
+      "rate": 0.016638935108153077
+    },
+    "keys": {
+      "correct": 107,
+      "total": 601,
+      "rate": 0.17803660565723795
+    },
+    "nonliteral_rows": {
+      "correct": 440,
+      "total": 601,
+      "rate": 0.7321131447587355
+    },
+    "issues": {
+      "runtime": 16
+    },
+    "pairs": {
+      "hits": 420,
+      "offered": 2049,
+      "expected": 2008,
+      "precision": 0.20497803806734993,
+      "recall": 0.20916334661354583,
+      "f1": 0.2070495439980281
+    },
+    "field_names": {
+      "hits": 1308,
+      "offered": 2049,
+      "expected": 2008,
+      "precision": 0.6383601756954612,
+      "recall": 0.651394422310757,
+      "f1": 0.6448114370224304
+    },
+    "words": {
+      "hits": 1451,
+      "offered": 3404,
+      "expected": 3329,
+      "precision": 0.4262632197414806,
+      "recall": 0.43586662661459896,
+      "f1": 0.43101143620971333
+    },
+    "nonliteral_values": {
+      "correct": 875,
+      "total": 2049,
+      "rate": 0.427037579306979
+    },
+    "by_field": {
+      "product": {
+        "hits": 59,
+        "offered": 164,
+        "expected": 335,
+        "precision": 0.3597560975609756,
+        "recall": 0.1761194029850746,
+        "f1": 0.23647294589178355,
+        "contains_target_tokens": 65
+      },
+      "quantity": {
+        "hits": 25,
+        "offered": 312,
+        "expected": 336,
+        "precision": 0.08012820512820513,
+        "recall": 0.0744047619047619,
+        "f1": 0.07716049382716049,
+        "contains_target_tokens": 233
+      },
+      "unit": {
+        "hits": 61,
+        "offered": 176,
+        "expected": 309,
+        "precision": 0.3465909090909091,
+        "recall": 0.19741100323624594,
+        "f1": 0.2515463917525773,
+        "contains_target_tokens": 62
+      },
+      "price": {
+        "hits": 27,
+        "offered": 250,
+        "expected": 247,
+        "precision": 0.108,
+        "recall": 0.10931174089068826,
+        "f1": 0.10865191146881288,
+        "contains_target_tokens": 33
+      },
+      "date": {
+        "hits": 107,
+        "offered": 241,
+        "expected": 206,
+        "precision": 0.44398340248962653,
+        "recall": 0.5194174757281553,
+        "f1": 0.47874720357941836,
+        "contains_target_tokens": 114
+      },
+      "origin": {
+        "hits": 6,
+        "offered": 168,
+        "expected": 65,
+        "precision": 0.03571428571428571,
+        "recall": 0.09230769230769231,
+        "f1": 0.05150214592274678,
+        "contains_target_tokens": 6
+      },
+      "buyer": {
+        "hits": 9,
+        "offered": 129,
+        "expected": 74,
+        "precision": 0.06976744186046512,
+        "recall": 0.12162162162162163,
+        "f1": 0.08866995073891626,
+        "contains_target_tokens": 12
+      },
+      "animal": {
+        "hits": 3,
+        "offered": 44,
+        "expected": 60,
+        "precision": 0.06818181818181818,
+        "recall": 0.05,
+        "f1": 0.057692307692307696,
+        "contains_target_tokens": 5
+      },
+      "species": {
+        "hits": 5,
+        "offered": 33,
+        "expected": 58,
+        "precision": 0.15151515151515152,
+        "recall": 0.08620689655172414,
+        "f1": 0.10989010989010989,
+        "contains_target_tokens": 5
+      },
+      "sex": {
+        "hits": 7,
+        "offered": 26,
+        "expected": 36,
+        "precision": 0.2692307692307692,
+        "recall": 0.19444444444444445,
+        "f1": 0.22580645161290322,
+        "contains_target_tokens": 7
+      },
+      "category": {
+        "hits": 38,
+        "offered": 98,
+        "expected": 49,
+        "precision": 0.3877551020408163,
+        "recall": 0.7755102040816326,
+        "f1": 0.5170068027210885,
+        "contains_target_tokens": 38
+      },
+      "note": {
+        "hits": 54,
+        "offered": 293,
+        "expected": 97,
+        "precision": 0.18430034129692832,
+        "recall": 0.5567010309278351,
+        "f1": 0.27692307692307694,
+        "contains_target_tokens": 59
+      },
+      "subject": {
+        "hits": 0,
+        "offered": 47,
+        "expected": 56,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "contains_target_tokens": 9
+      },
+      "period": {
+        "hits": 6,
+        "offered": 18,
+        "expected": 43,
+        "precision": 0.3333333333333333,
+        "recall": 0.13953488372093023,
+        "f1": 0.19672131147540983,
+        "contains_target_tokens": 6
+      },
+      "title": {
+        "hits": 7,
+        "offered": 21,
+        "expected": 17,
+        "precision": 0.3333333333333333,
+        "recall": 0.4117647058823529,
+        "f1": 0.3684210526315789,
+        "contains_target_tokens": 15
+      },
+      "text": {
+        "hits": 0,
+        "offered": 7,
+        "expected": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "contains_target_tokens": 4
+      },
+      "list": {
+        "hits": 1,
+        "offered": 6,
+        "expected": 5,
+        "precision": 0.16666666666666666,
+        "recall": 0.2,
+        "f1": 0.18181818181818182,
+        "contains_target_tokens": 1
+      },
+      "time": {
+        "hits": 5,
+        "offered": 11,
+        "expected": 8,
+        "precision": 0.45454545454545453,
+        "recall": 0.625,
+        "f1": 0.5263157894736842,
+        "contains_target_tokens": 5
+      },
+      "priority": {
+        "hits": 0,
+        "offered": 5,
+        "expected": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "contains_target_tokens": 0
+      }
+    }
+  },
+  "empty": {
+    "exact": {
+      "correct": 170,
+      "total": 179,
+      "rate": 0.9497206703910615
+    },
+    "keys": {
+      "correct": 170,
+      "total": 179,
+      "rate": 0.9497206703910615
+    },
+    "nonliteral_rows": {
+      "correct": 7,
+      "total": 179,
+      "rate": 0.03910614525139665
+    },
+    "issues": {
+      "field_not_allowed": 5
+    },
+    "pairs": {
+      "hits": 0,
+      "offered": 13,
+      "expected": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+    },
+    "field_names": {
+      "hits": 0,
+      "offered": 13,
+      "expected": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+    },
+    "words": {
+      "hits": 0,
+      "offered": 10,
+      "expected": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+    },
+    "nonliteral_values": {
+      "correct": 7,
+      "total": 13,
+      "rate": 0.5384615384615384
+    },
+    "by_field": {
+      "product": {
+        "hits": 0,
+        "offered": 3,
+        "expected": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "contains_target_tokens": 0
+      },
+      "quantity": {
+        "hits": 0,
+        "offered": 2,
+        "expected": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "contains_target_tokens": 0
+      },
+      "unit": {
+        "hits": 0,
+        "offered": 0,
+        "expected": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "contains_target_tokens": 0
+      },
+      "price": {
+        "hits": 0,
+        "offered": 2,
+        "expected": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "contains_target_tokens": 0
+      },
+      "date": {
+        "hits": 0,
+        "offered": 1,
+        "expected": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "contains_target_tokens": 0
+      },
+      "origin": {
+        "hits": 0,
+        "offered": 0,
+        "expected": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "contains_target_tokens": 0
+      },
+      "buyer": {
+        "hits": 0,
+        "offered": 0,
+        "expected": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "contains_target_tokens": 0
+      },
+      "animal": {
+        "hits": 0,
+        "offered": 0,
+        "expected": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "contains_target_tokens": 0
+      },
+      "species": {
+        "hits": 0,
+        "offered": 0,
+        "expected": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "contains_target_tokens": 0
+      },
+      "sex": {
+        "hits": 0,
+        "offered": 0,
+        "expected": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "contains_target_tokens": 0
+      },
+      "category": {
+        "hits": 0,
+        "offered": 1,
+        "expected": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "contains_target_tokens": 0
+      },
+      "note": {
+        "hits": 0,
+        "offered": 2,
+        "expected": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "contains_target_tokens": 0
+      },
+      "subject": {
+        "hits": 0,
+        "offered": 0,
+        "expected": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "contains_target_tokens": 0
+      },
+      "period": {
+        "hits": 0,
+        "offered": 0,
+        "expected": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "contains_target_tokens": 0
+      },
+      "title": {
+        "hits": 0,
+        "offered": 0,
+        "expected": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "contains_target_tokens": 0
+      },
+      "text": {
+        "hits": 0,
+        "offered": 0,
+        "expected": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "contains_target_tokens": 0
+      },
+      "list": {
+        "hits": 0,
+        "offered": 0,
+        "expected": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "contains_target_tokens": 0
+      },
+      "time": {
+        "hits": 0,
+        "offered": 0,
+        "expected": 0,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "contains_target_tokens": 0
+      },
+      "priority": {
+        "hits": 0,
+        "offered": 2,
+        "expected": 0,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "contains_target_tokens": 0
+      }
+    }
+  },
+  "all_B": {
+    "exact": {
+      "correct": 180,
+      "total": 780,
+      "rate": 0.23076923076923078
+    },
+    "keys": {
+      "correct": 277,
+      "total": 780,
+      "rate": 0.35512820512820514
+    },
+    "nonliteral_rows": {
+      "correct": 447,
+      "total": 780,
+      "rate": 0.573076923076923
+    },
+    "issues": {
+      "runtime": 16,
+      "field_not_allowed": 5
+    },
+    "pairs": {
+      "hits": 420,
+      "offered": 2062,
+      "expected": 2008,
+      "precision": 0.20368574199806014,
+      "recall": 0.20916334661354583,
+      "f1": 0.20638820638820637
+    },
+    "field_names": {
+      "hits": 1308,
+      "offered": 2062,
+      "expected": 2008,
+      "precision": 0.6343355965082444,
+      "recall": 0.651394422310757,
+      "f1": 0.6427518427518427
+    },
+    "words": {
+      "hits": 1451,
+      "offered": 3414,
+      "expected": 3329,
+      "precision": 0.4250146455770357,
+      "recall": 0.43586662661459896,
+      "f1": 0.4303722378763162
+    },
+    "nonliteral_values": {
+      "correct": 882,
+      "total": 2062,
+      "rate": 0.4277400581959263
+    },
+    "by_field": {
+      "product": {
+        "hits": 59,
+        "offered": 167,
+        "expected": 335,
+        "precision": 0.3532934131736527,
+        "recall": 0.1761194029850746,
+        "f1": 0.2350597609561753,
+        "contains_target_tokens": 65
+      },
+      "quantity": {
+        "hits": 25,
+        "offered": 314,
+        "expected": 336,
+        "precision": 0.07961783439490445,
+        "recall": 0.0744047619047619,
+        "f1": 0.07692307692307693,
+        "contains_target_tokens": 233
+      },
+      "unit": {
+        "hits": 61,
+        "offered": 176,
+        "expected": 309,
+        "precision": 0.3465909090909091,
+        "recall": 0.19741100323624594,
+        "f1": 0.2515463917525773,
+        "contains_target_tokens": 62
+      },
+      "price": {
+        "hits": 27,
+        "offered": 252,
+        "expected": 247,
+        "precision": 0.10714285714285714,
+        "recall": 0.10931174089068826,
+        "f1": 0.10821643286573146,
+        "contains_target_tokens": 33
+      },
+      "date": {
+        "hits": 107,
+        "offered": 242,
+        "expected": 206,
+        "precision": 0.44214876033057854,
+        "recall": 0.5194174757281553,
+        "f1": 0.47767857142857145,
+        "contains_target_tokens": 114
+      },
+      "origin": {
+        "hits": 6,
+        "offered": 168,
+        "expected": 65,
+        "precision": 0.03571428571428571,
+        "recall": 0.09230769230769231,
+        "f1": 0.05150214592274678,
+        "contains_target_tokens": 6
+      },
+      "buyer": {
+        "hits": 9,
+        "offered": 129,
+        "expected": 74,
+        "precision": 0.06976744186046512,
+        "recall": 0.12162162162162163,
+        "f1": 0.08866995073891626,
+        "contains_target_tokens": 12
+      },
+      "animal": {
+        "hits": 3,
+        "offered": 44,
+        "expected": 60,
+        "precision": 0.06818181818181818,
+        "recall": 0.05,
+        "f1": 0.057692307692307696,
+        "contains_target_tokens": 5
+      },
+      "species": {
+        "hits": 5,
+        "offered": 33,
+        "expected": 58,
+        "precision": 0.15151515151515152,
+        "recall": 0.08620689655172414,
+        "f1": 0.10989010989010989,
+        "contains_target_tokens": 5
+      },
+      "sex": {
+        "hits": 7,
+        "offered": 26,
+        "expected": 36,
+        "precision": 0.2692307692307692,
+        "recall": 0.19444444444444445,
+        "f1": 0.22580645161290322,
+        "contains_target_tokens": 7
+      },
+      "category": {
+        "hits": 38,
+        "offered": 99,
+        "expected": 49,
+        "precision": 0.3838383838383838,
+        "recall": 0.7755102040816326,
+        "f1": 0.5135135135135135,
+        "contains_target_tokens": 38
+      },
+      "note": {
+        "hits": 54,
+        "offered": 295,
+        "expected": 97,
+        "precision": 0.18305084745762712,
+        "recall": 0.5567010309278351,
+        "f1": 0.2755102040816326,
+        "contains_target_tokens": 59
+      },
+      "subject": {
+        "hits": 0,
+        "offered": 47,
+        "expected": 56,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "contains_target_tokens": 9
+      },
+      "period": {
+        "hits": 6,
+        "offered": 18,
+        "expected": 43,
+        "precision": 0.3333333333333333,
+        "recall": 0.13953488372093023,
+        "f1": 0.19672131147540983,
+        "contains_target_tokens": 6
+      },
+      "title": {
+        "hits": 7,
+        "offered": 21,
+        "expected": 17,
+        "precision": 0.3333333333333333,
+        "recall": 0.4117647058823529,
+        "f1": 0.3684210526315789,
+        "contains_target_tokens": 15
+      },
+      "text": {
+        "hits": 0,
+        "offered": 7,
+        "expected": 4,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "contains_target_tokens": 4
+      },
+      "list": {
+        "hits": 1,
+        "offered": 6,
+        "expected": 5,
+        "precision": 0.16666666666666666,
+        "recall": 0.2,
+        "f1": 0.18181818181818182,
+        "contains_target_tokens": 1
+      },
+      "time": {
+        "hits": 5,
+        "offered": 11,
+        "expected": 8,
+        "precision": 0.45454545454545453,
+        "recall": 0.625,
+        "f1": 0.5263157894736842,
+        "contains_target_tokens": 5
+      },
+      "priority": {
+        "hits": 0,
+        "offered": 7,
+        "expected": 3,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "contains_target_tokens": 0
+      }
+    }
+  },
+  "no_fields_by_design": 174,
+  "controls": {
+    "no_fields": {
+      "correct": 169,
+      "total": 174,
+      "rate": 0.9712643678160919
+    },
+    "optional_fields": {
+      "correct": 1,
+      "total": 5,
+      "rate": 0.2
+    }
+  },
+  "groups": {
+    "180": {
+      "A": {
+        "correct": 110,
+        "total": 180,
+        "rate": 0.6111111111111112
+      },
+      "B": {
+        "correct": 1,
+        "total": 115,
+        "rate": 0.008695652173913044
+      },
+      "keys": {
+        "correct": 11,
+        "total": 115,
+        "rate": 0.09565217391304348
+      }
+    },
+    "45": {
+      "A": {
+        "correct": 27,
+        "total": 45,
+        "rate": 0.6
+      },
+      "B": {
+        "correct": 0,
+        "total": 38,
+        "rate": 0.0
+      },
+      "keys": {
+        "correct": 6,
+        "total": 38,
+        "rate": 0.15789473684210525
+      }
+    },
+    "295": {
+      "A": {
+        "correct": 127,
+        "total": 295,
+        "rate": 0.43050847457627117
+      },
+      "B": {
+        "correct": 5,
+        "total": 240,
+        "rate": 0.020833333333333332
+      },
+      "keys": {
+        "correct": 64,
+        "total": 240,
+        "rate": 0.26666666666666666
+      }
+    },
+    "60": {
+      "A": {
+        "correct": 31,
+        "total": 60,
+        "rate": 0.5166666666666667
+      },
+      "B": {
+        "correct": 2,
+        "total": 48,
+        "rate": 0.041666666666666664
+      },
+      "keys": {
+        "correct": 10,
+        "total": 48,
+        "rate": 0.20833333333333334
+      }
+    },
+    "200": {
+      "A": {
+        "correct": 121,
+        "total": 200,
+        "rate": 0.605
+      },
+      "B": {
+        "correct": 2,
+        "total": 160,
+        "rate": 0.0125
+      },
+      "keys": {
+        "correct": 16,
+        "total": 160,
+        "rate": 0.1
+      }
+    },
+    "calibration": {
+      "A": {
+        "correct": 39,
+        "total": 60,
+        "rate": 0.65
+      },
+      "B": {
+        "correct": 0,
+        "total": 37,
+        "rate": 0.0
+      },
+      "keys": {
+        "correct": 3,
+        "total": 37,
+        "rate": 0.08108108108108109
+      }
+    },
+    "holdout": {
+      "A": {
+        "correct": 71,
+        "total": 120,
+        "rate": 0.5916666666666667
+      },
+      "B": {
+        "correct": 1,
+        "total": 78,
+        "rate": 0.01282051282051282
+      },
+      "keys": {
+        "correct": 8,
+        "total": 78,
+        "rate": 0.10256410256410256
+      }
+    },
+    "standalone": {
+      "A": {
+        "correct": 318,
+        "total": 482,
+        "rate": 0.6597510373443983
+      },
+      "B": {
+        "correct": 1,
+        "total": 358,
+        "rate": 0.002793296089385475
+      },
+      "keys": {
+        "correct": 12,
+        "total": 358,
+        "rate": 0.0335195530726257
+      }
+    },
+    "dialogue": {
+      "A": {
+        "correct": 98,
+        "total": 298,
+        "rate": 0.3288590604026846
+      },
+      "B": {
+        "correct": 9,
+        "total": 243,
+        "rate": 0.037037037037037035
+      },
+      "keys": {
+        "correct": 95,
+        "total": 243,
+        "rate": 0.39094650205761317
+      }
+    },
+    "continuation": {
+      "A": {
+        "correct": 39,
+        "total": 232,
+        "rate": 0.16810344827586207
+      },
+      "B": {
+        "correct": 9,
+        "total": 177,
+        "rate": 0.05084745762711865
+      },
+      "keys": {
+        "correct": 95,
+        "total": 177,
+        "rate": 0.536723163841808
+      }
+    },
+    "llm_required": {
+      "A": {
+        "correct": 63,
+        "total": 116,
+        "rate": 0.5431034482758621
+      },
+      "B": {
+        "correct": 0,
+        "total": 62,
+        "rate": 0.0
+      },
+      "keys": {
+        "correct": 2,
+        "total": 62,
+        "rate": 0.03225806451612903
+      }
+    }
+  },
+  "by_intent": {
+    "PRODUCTION": {
+      "A": {
+        "correct": 44,
+        "total": 88,
+        "rate": 0.5
+      },
+      "B": {
+        "correct": 0,
+        "total": 88,
+        "rate": 0.0
+      },
+      "keys": {
+        "correct": 0,
+        "total": 88,
+        "rate": 0.0
+      }
+    },
+    "SALE": {
+      "A": {
+        "correct": 123,
+        "total": 129,
+        "rate": 0.9534883720930233
+      },
+      "B": {
+        "correct": 0,
+        "total": 128,
+        "rate": 0.0
+      },
+      "keys": {
+        "correct": 2,
+        "total": 128,
+        "rate": 0.015625
+      }
+    },
+    "EXPENSE": {
+      "A": {
+        "correct": 94,
+        "total": 94,
+        "rate": 1.0
+      },
+      "B": {
+        "correct": 0,
+        "total": 93,
+        "rate": 0.0
+      },
+      "keys": {
+        "correct": 2,
+        "total": 93,
+        "rate": 0.021505376344086023
+      }
+    },
+    "WRITE_OFF": {
+      "A": {
+        "correct": 0,
+        "total": 6,
+        "rate": 0.0
+      },
+      "B": {
+        "correct": 0,
+        "total": 6,
+        "rate": 0.0
+      },
+      "keys": {
+        "correct": 0,
+        "total": 6,
+        "rate": 0.0
+      }
+    },
+    "ANIMAL": {
+      "A": {
+        "correct": 36,
+        "total": 45,
+        "rate": 0.8
+      },
+      "B": {
+        "correct": 0,
+        "total": 45,
+        "rate": 0.0
+      },
+      "keys": {
+        "correct": 1,
+        "total": 45,
+        "rate": 0.022222222222222223
+      }
+    },
+    "QUERY": {
+      "A": {
+        "correct": 36,
+        "total": 56,
+        "rate": 0.6428571428571429
+      },
+      "B": {
+        "correct": 0,
+        "total": 56,
+        "rate": 0.0
+      },
+      "keys": {
+        "correct": 4,
+        "total": 56,
+        "rate": 0.07142857142857142
+      }
+    },
+    "NOTE": {
+      "A": {
+        "correct": 4,
+        "total": 4,
+        "rate": 1.0
+      },
+      "B": {
+        "correct": 0,
+        "total": 4,
+        "rate": 0.0
+      },
+      "keys": {
+        "correct": 2,
+        "total": 4,
+        "rate": 0.5
+      }
+    },
+    "TASK": {
+      "A": {
+        "correct": 10,
+        "total": 10,
+        "rate": 1.0
+      },
+      "B": {
+        "correct": 1,
+        "total": 10,
+        "rate": 0.1
+      },
+      "keys": {
+        "correct": 2,
+        "total": 10,
+        "rate": 0.2
+      }
+    },
+    "EVENT": {
+      "A": {
+        "correct": 6,
+        "total": 7,
+        "rate": 0.8571428571428571
+      },
+      "B": {
+        "correct": 0,
+        "total": 7,
+        "rate": 0.0
+      },
+      "keys": {
+        "correct": 0,
+        "total": 7,
+        "rate": 0.0
+      }
+    },
+    "EDIT": {
+      "A": {
+        "correct": 7,
+        "total": 167,
+        "rate": 0.041916167664670656
+      },
+      "B": {
+        "correct": 9,
+        "total": 164,
+        "rate": 0.054878048780487805
+      },
+      "keys": {
+        "correct": 94,
+        "total": 164,
+        "rate": 0.573170731707317
+      }
+    },
+    "CONFIRM": {
+      "A": {
+        "correct": 2,
+        "total": 20,
+        "rate": 0.1
+      },
+      "B": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "keys": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "CANCEL": {
+      "A": {
+        "correct": 22,
+        "total": 28,
+        "rate": 0.7857142857142857
+      },
+      "B": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "keys": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "CHAT": {
+      "A": {
+        "correct": 13,
+        "total": 14,
+        "rate": 0.9285714285714286
+      },
+      "B": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "keys": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "MULTIPLE": {
+      "A": {
+        "correct": 1,
+        "total": 18,
+        "rate": 0.05555555555555555
+      },
+      "B": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "keys": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      }
+    },
+    "UNKNOWN": {
+      "A": {
+        "correct": 18,
+        "total": 94,
+        "rate": 0.19148936170212766
+      },
+      "B": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      },
+      "keys": {
+        "correct": 0,
+        "total": 0,
+        "rate": null
+      }
+    }
+  },
+  "performance": {
+    "A": {
+      "input_tokens": {
+        "n": 780,
+        "p50": 354,
+        "p95": 386,
+        "max": 411
+      },
+      "output_tokens": {
+        "n": 780,
+        "p50": 3,
+        "p95": 3,
+        "max": 3
+      },
+      "ttft_ms": {
+        "n": 780,
+        "p50": 560.8699999283999,
+        "p95": 772.8898000204936,
+        "max": 25585.107499966398
+      },
+      "generation_ms": {
+        "n": 780,
+        "p50": 752.2996000479907,
+        "p95": 961.9373000459746,
+        "max": 25713.467699941248
+      },
+      "tokens_per_second": {
+        "n": 780,
+        "p50": 9.023641941887746,
+        "p95": 34.95098124879856,
+        "max": 106.87186063909374
+      },
+      "failures": {}
+    },
+    "B": {
+      "input_tokens": {
+        "n": 780,
+        "p50": 282,
+        "p95": 401,
+        "max": 432
+      },
+      "output_tokens": {
+        "n": 780,
+        "p50": 16,
+        "p95": 65,
+        "max": 160
+      },
+      "ttft_ms": {
+        "n": 780,
+        "p50": 290.54550000000745,
+        "p95": 487.1190000558272,
+        "max": 19596.689000027254
+      },
+      "generation_ms": {
+        "n": 780,
+        "p50": 1585.8190999133512,
+        "p95": 6524.066700018011,
+        "max": 29973.874599905685
+      },
+      "tokens_per_second": {
+        "n": 780,
+        "p50": 11.71011209028224,
+        "p95": 22.24677607136766,
+        "max": 43.94059231918447
+      },
+      "failures": {
+        "ru-009": "STOP: limit",
+        "ru-024": "STOP: limit",
+        "ru-089": "STOP: limit",
+        "ru-110": "STOP: limit",
+        "ru-463": "STOP: limit",
+        "ru-501": "STOP: limit",
+        "ru-511": "STOP: limit",
+        "ru-613": "STOP: limit",
+        "ru-628": "STOP: limit",
+        "ru-653": "STOP: limit",
+        "ru-760": "STOP: limit",
+        "ru-762": "STOP: limit",
+        "ru-770": "STOP: limit",
+        "ru-772": "STOP: limit",
+        "ru-812": "STOP: limit",
+        "ru-873": "STOP: limit"
+      }
+    }
+  },
+  "hashes": {
+    "gold1.jsonl": "9005926df79d0663335a636dd0c04ea591c7c904d093036e65720539ed5b448a",
+    "gold2.jsonl": "66a453b18d4908226a0ece0bda7e526baba21eeadcfb7ad4f352e0647a7cdd39",
+    "gold3.jsonl": "84aaf49cc70bb26ad0e29752c736e9865b15672b6d917e36bfd0f576508f40c5",
+    "scored.jsonl": "2098b8efa037119b333a8e1e8853e44c3eed1a628b8f51ce166a0b21b74c6445",
+    "experiment.py": "a0565cd64cb8ba1aa4989bfcca3b684c85de86c1a2fb08d8c25e15bec1eb694d",
+    "evaluate_ab.py": "e9b82fdf24c7da178c418c5582170b808b068fe908cadd69bab936d925b5b8eb",
+    "PROTOCOL.md": "4dbb0a5594da50b5afa0b78f904d48ca1c53bf8a31d4ed74af42b96d7f1557fc",
+    "raw-A.jsonl": "d4243700897bd938fd7e38fc49f8f601cdfb805fc1147ceac81fce325f205f60",
+    "profile-A.json": "64cbde44ab483ab1186f80a7e901959f6095bab0a3682b50db2a4bb034ff7a82",
+    "raw-B.jsonl": "841f24ced67cc2819bec2442df4cdebc1387b7ccf3d695879b5771dca9acfd8f",
+    "profile-B.json": "c2222febddf7f01a60e3131a710bdb1cf923ddc94992f4c282b636ab295a1afa"
+  }
+}

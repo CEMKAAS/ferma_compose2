@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.domain.models.animal.pregnancy.PregnancyNormsTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:34.180Z" hostname="IMPERATOR" time="0.007">
+  <properties/>
+  <testcase name="speciesStagesFromTable" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyNormsTest" time="0.0"/>
+  <testcase name="mammalsHaveNormsBirdsAndUnknownDont" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyNormsTest" time="0.0"/>
+  <testcase name="termsAndTipsFilled" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyNormsTest" time="0.001"/>
+  <testcase name="resorptionOnlyForRabbit" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyNormsTest" time="0.0"/>
+  <testcase name="stageKeysUniqueAndNotBlank" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyNormsTest" time="0.0"/>
+  <testcase name="commonStagesPresent" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyNormsTest" time="0.001"/>
+  <testcase name="termsMatchRequirements" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyNormsTest" time="0.001"/>
+  <testcase name="stagesSortedAndWithinBounds" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyNormsTest" time="0.002"/>
+  <testcase name="gestationWithinRange" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyNormsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

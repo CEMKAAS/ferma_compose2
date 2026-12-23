@@ -126,6 +126,7 @@ object WarehouseDestination : NavigationDestination {
 fun WarehouseScreen(
     navigateToStart: () -> Unit,
     navigateToEdit: (Long) -> Unit,
+    navigateToAssistant: () -> Unit,
     navigateToCard: (WarehouseCard) -> Unit,
     viewModel: WarehouseViewModel = hiltViewModel()
 ) {
@@ -161,6 +162,16 @@ fun WarehouseScreen(
                         { navigateToEdit(state.idPT) }
                     },
                     settingsDescription = R.string.warehouse_project_settings,
+                    additionalActions = {
+                        if (!state.isLoading && !state.isArchive) {
+                            IconButton(onClick = navigateToAssistant) {
+                                Icon(
+                                    painterResource(R.drawable.outline_chat_bubble_24),
+                                    contentDescription = stringResource(R.string.warehouse_assistant_button)
+                                )
+                            }
+                        }
+                    },
                     titleStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold)
                 )
             }

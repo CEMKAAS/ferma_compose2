@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.assistant.nlu.SafeDialogueTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-17T10:23:15.563Z" hostname="IMPERATOR" time="0.159">
+  <properties/>
+  <testcase name="correctionAndClarificationAreDifferent" classname="com.zaroslikov.assistant.nlu.SafeDialogueTest" time="0.094"/>
+  <testcase name="clarificationKeepsPriceQuantityAndOrigin" classname="com.zaroslikov.assistant.nlu.SafeDialogueTest" time="0.005"/>
+  <testcase name="refusalsAndUnrelatedRequests" classname="com.zaroslikov.assistant.nlu.SafeDialogueTest" time="0.008"/>
+  <testcase name="priceCorrectionKeepsSaleAndResetsBasis" classname="com.zaroslikov.assistant.nlu.SafeDialogueTest" time="0.003"/>
+  <testcase name="unrelatedWordsDontReplaceFields" classname="com.zaroslikov.assistant.nlu.SafeDialogueTest" time="0.004"/>
+  <testcase name="invalidSlotCanBeReplacedWithoutLosingOtherFields" classname="com.zaroslikov.assistant.nlu.SafeDialogueTest" time="0.005"/>
+  <testcase name="similarNamesNeedAChoice" classname="com.zaroslikov.assistant.nlu.SafeDialogueTest" time="0.003"/>
+  <testcase name="invalidAmountsAndDates" classname="com.zaroslikov.assistant.nlu.SafeDialogueTest" time="0.021"/>
+  <testcase name="unitsAndScale" classname="com.zaroslikov.assistant.nlu.SafeDialogueTest" time="0.006"/>
+  <testcase name="unitsSurviveFollowUps" classname="com.zaroslikov.assistant.nlu.SafeDialogueTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

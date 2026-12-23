@@ -1,0 +1,8 @@
+﻿
+com.zaroslikov.assistant.ui.chat.AssistantCardTest:.
+
+Time: 11,155
+
+OK (1 test)
+
+

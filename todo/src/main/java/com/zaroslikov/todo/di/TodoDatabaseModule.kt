@@ -18,6 +18,7 @@ import com.zaroslikov.todo.data.room.database.migration.MIGRATION_4_5
 import com.zaroslikov.todo.data.room.database.migration.MIGRATION_5_6
 import com.zaroslikov.todo.data.room.database.migration.MIGRATION_6_7
 import com.zaroslikov.todo.data.room.database.migration.MIGRATION_7_8
+import com.zaroslikov.todo.data.room.database.migration.MIGRATION_8_9
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -36,7 +37,7 @@ object TodoDatabaseModule {
         return Room.databaseBuilder(context, TodoDatabase::class.java, "todo_database")
             .addMigrations(
                 MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7,
-                MIGRATION_7_8
+                MIGRATION_7_8, MIGRATION_8_9
             )
             .build()
     }

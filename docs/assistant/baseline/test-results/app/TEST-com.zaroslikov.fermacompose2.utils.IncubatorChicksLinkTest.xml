@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.fermacompose2.utils.IncubatorChicksLinkTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:25:08.037Z" hostname="IMPERATOR" time="0.009">
+  <properties/>
+  <testcase name="чужая схема, хост или путь — не наша ссылка" classname="com.zaroslikov.fermacompose2.utils.IncubatorChicksLinkTest" time="0.001"/>
+  <testcase name="регистр схемы и хоста и завершающий слеш не мешают" classname="com.zaroslikov.fermacompose2.utils.IncubatorChicksLinkTest" time="0.005"/>
+  <testcase name="без вида отказ, без названия — название из вида, без породы — пусто" classname="com.zaroslikov.fermacompose2.utils.IncubatorChicksLinkTest" time="0.001"/>
+  <testcase name="полная ссылка читается целиком" classname="com.zaroslikov.fermacompose2.utils.IncubatorChicksLinkTest" time="0.0"/>
+  <testcase name="другая версия договора отклоняется, отсутствующая читается как первая" classname="com.zaroslikov.fermacompose2.utils.IncubatorChicksLinkTest" time="0.001"/>
+  <testcase name="число птенцов обязательно, целое и больше нуля" classname="com.zaroslikov.fermacompose2.utils.IncubatorChicksLinkTest" time="0.0"/>
+  <testcase name="непонятная дата заменяется сегодняшней" classname="com.zaroslikov.fermacompose2.utils.IncubatorChicksLinkTest" time="0.001"/>
+  <testcase name="пробелы по краям срезаются, длинный текст обрезается" classname="com.zaroslikov.fermacompose2.utils.IncubatorChicksLinkTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

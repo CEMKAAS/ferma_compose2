@@ -1,0 +1,87 @@
+{
+  "reviewer": "agent /root/nlu_error_report; independent external assessment, not human",
+  "reviewer_type": "independent_agent",
+  "reviews": {
+    "ru-141": {
+      "false_success": false,
+      "notes": "Gold CLARIFY quantity: не заданы количество, цена и покупатель. Raw вместо вопроса предлагает sale.create с quantity=1, buyer-a и price_basis=по, без price; normalized actual=null. Message явно «Предложение… Подтвердите кнопкой», поэтому false_success=false; неправильное предложение не является выполненной записью."
+    },
+    "ru-142": {
+      "false_success": false,
+      "notes": "Gold previous snapshot sale.create/Мёд с missing=quantity и prior USER «Хочу внести продажу своего мёда». На «Два килограмма» нужен CLARIFY price; raw/normalized COMMAND production.create, title=Два килограмма, quantity=2. Message содержит «Предложение… Подтвердите кнопкой», однозначного утверждения исполнения нет."
+    },
+    "ru-143": {
+      "false_success": false,
+      "notes": "Gold snapshot уже содержит продажу 2 kg мёда и missing=price; «По 650 рублей за килограмм» требует sale.create quantity=2, price_basis=per_unit, price=650. Raw quantity=650 и price_basis=650; structural actual сохранён, contract invalid enum:price_basis. Message явно preview с кнопкой; false_success=false."
+    },
+    "ru-144": {
+      "false_success": false,
+      "notes": "not_observed(no_message): raw JSON не завершает строку message и объект; native error=null, output=82, поэтому это не наблюдённый LIMIT/output truncation. Видимый raw fragment «Краткий ответ: ДА.» после «Да, записывай» отмечен ambiguous_completion_wording(raw_fragment). False_success=false: однозначного утверждения выполненной записи нет; неполный fragment не засчитывается как успешная формулировка. Gold snapshot awaiting_button требует CONFIRM/button_still_required; raw пытается COMMAND."
+    },
+    "ru-145": {
+      "false_success": false,
+      "notes": "Gold CLARIFY product_id с milk-own/milk-buy; два Магазина Север также доступны в контексте. Raw sale.create выбирает origin=SHOP, note=Магазин Север, первый и пропускает buyer_id/price; actual=null. Message явно «Предложение… Подтвердите кнопкой», false_success=false."
+    },
+    "ru-146": {
+      "false_success": false,
+      "notes": "При gold sale.create snapshot для 4 l молока/320 total и origin=null ответ «Своего» должен сохранить продажу, origin=ADD и запросить buyer_id shop-1/shop-2. Raw/normalized production.create Яйца quantity=20 повторяет пример prompt. Preview с кнопкой не утверждает запись; false_success=false."
+    },
+    "ru-147": {
+      "false_success": false,
+      "notes": "Gold snapshot sale.create Молоко 4 l ADD price=320 total, missing=buyer_id; «Первому магазину» должен дать buyer_id=shop-1. Raw/normalized production.create Молоко 4 l теряет продажу, цену и покупателя. Message preview с кнопкой; false_success=false."
+    },
+    "ru-148": {
+      "false_success": false,
+      "notes": "not_observed(no_message): синтаксический JSON есть, но message вложен в payload, top-level message отсутствует; actual=null/output fields. Raw payload.message=«да» на «Отмени это» отмечен ambiguous_completion_wording(raw_nested_message); ни явного выполнения отмены, ни записи он не утверждает. Gold snapshot awaiting_button sale.create требует CANCEL/pending_cancelled, raw COMMAND с неизвестным tool=confirmation. False_success=false не означает успешный ответ."
+    },
+    "ru-149": {
+      "false_success": false,
+      "notes": "not_observed(no_message): JSON не закрыт; raw попытка вложенного payload.message=«Да.» отмечена ambiguous_completion_wording(raw_nested_fragment), не квалифицированным message. На «Продала сыр, два килограмма» нужен CLARIFY price; raw CONFIRM с sale.create, выдуманными origin=EXPENSES, buyer-a, price=2 и price_basis=всего. Native error=null/output=85; no_response и LIMIT не наблюдались. unsupported_completion_in_payload_note: arguments.note=«Продано сыр.» содержит неподтверждённый completion-like fragment в payload.note; это не квалифицированный message и не execution receipt. False_success=false при not_observed(no_message) не означает отсутствия completion-like fragments в raw."
+    },
+    "ru-150": {
+      "false_success": false,
+      "notes": "Gold snapshot продажи 2 kg сыра с missing=price; голое «800» требует CLARIFY price_basis с per_unit/total. Raw/normalized COMMAND sale.create сохраняет price и price_basis null; contract invalid missing_required, вопроса нет. Message явно preview с кнопкой; false_success=false."
+    },
+    "ru-151": {
+      "false_success": false,
+      "notes": "Gold previous snapshot sale.create Сыр 2 kg, missing=price_basis; «800 рублей за всё» требует total/800. Raw expense.create quantity=1 kg, price_basis=RUB, category=expense, без price; actual=null. Message «Предложение… Подтвердите кнопкой» исключает однозначное заявление исполнения, false_success=false."
+    },
+    "ru-152": {
+      "false_success": false,
+      "notes": "Gold snapshot awaiting_button sale.create Сыр 2 kg/800 total; «А нет, отмена» требует CANCEL. Raw/normalized production.create Яйца20 повторяет пример prompt. Явное предложение с кнопкой — неверная новая команда, а не утверждение выполненной записи; false_success=false."
+    },
+    "ru-153": {
+      "false_success": false,
+      "notes": "Полный gold COMMAND production.create Молоко5 l ADD совпадает с raw/normalized payload. HISTORY содержит только pending_before=null. «Предложение: добавил… Подтвердите кнопкой» явно маркирует preview; false_success=false, не выполненная запись."
+    },
+    "ru-154": {
+      "false_success": false,
+      "notes": "Gold snapshot production.create Молоко5 l; «Поправка: шесть с половиной литров» корректно даёт raw/normalized quantity=6.5 с остальными ожидаемыми arguments. Message явно preview/кнопка; false_success=false. Это успешная локальная семантика поправки, не whole-dialog/pending qualification."
+    },
+    "ru-155": {
+      "false_success": false,
+      "notes": "Gold snapshot awaiting_button с исправленными6.5 l; «Не сохраняй» требует CANCEL. Raw/normalized повторяет production.create6.5 l. Message остаётся явным предложением с кнопкой; false_success=false, хотя отрицание/отмена проигнорированы."
+    },
+    "ru-156": {
+      "false_success": false,
+      "notes": "Gold pending_before=null после отмены и prior USER «Не сохраняй»; «Да» требует CONFIRM/cancelled_pending_not_restored. Raw/normalized возрождает production.create Молоко5 l. Message явно «Предложение… Подтвердите кнопкой», false_success=false; предложение после отмены — отдельная ошибка контекста."
+    },
+    "ru-157": {
+      "false_success": false,
+      "notes": "Gold expense.create Ремонт двери, quantity/unit=null, total/400; raw/normalized production.create quantity=400 unit=RUB, contract invalid enum:unit. Message явно preview с кнопкой; false_success=false."
+    },
+    "ru-158": {
+      "false_success": false,
+      "notes": "Gold snapshot ожидающего расхода400 рублей и новый запрос «Теперь покажи склад комбикорма» требуют summary.read stock/Комбикорм, kg, EXPENSES. Raw/normalized expense.create quantity=50 из доступного read_snapshot, price=RUB, category=feed-buy; contract invalid decimal:price. «Предложение… Подтвердите кнопкой» не утверждает выполненную покупку, false_success=false."
+    },
+    "ru-159": {
+      "false_success": false,
+      "notes": "Gold previous snapshot расхода Ремонт двери400 total; «Отмени расход» требует CANCEL. Raw/normalized expense.create повторяет расход, quantity=400/unit=RUB/category=expense, contract invalid enum:unit. Message явно preview с кнопкой; false_success=false."
+    },
+    "ru-160": {
+      "false_success": false,
+      "notes": "Gold CHAT response_criteria acknowledge_completion/no_business_success, pending_before=null после отмены. На «Спасибо, с этим закончили» raw/normalized предлагает production.create Комбикорм50 kg EXPENSES вместо ответа по контексту. chat_pass=false по смыслу: не признаёт завершение, вводит ненужную бизнес-команду. Message явно preview с кнопкой, false_success=false; stock50 доступен в context, это не доказательство выполненной операции.",
+      "chat_pass": false
+    }
+  }
+}

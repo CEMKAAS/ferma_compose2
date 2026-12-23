@@ -12,6 +12,8 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
+import com.zaroslikov.assistant.ui.navigation.AssistantDestination
+import com.zaroslikov.assistant.ui.navigation.assistantNavGraph
 import com.zaroslikov.calendar.ui.calendarNavGraph
 import com.zaroslikov.calendar.ui.calendarRoute
 import com.zaroslikov.crm.ui.navigation.CrmDestination
@@ -64,6 +66,7 @@ import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.Warehou
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseBalanceScreen
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseScreen
 import com.zaroslikov.fermacompose2.ui.start.first.FirstDestination
+import io.appmetrica.analytics.AppMetrica
 
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -97,6 +100,10 @@ fun ProjectNavHost(
                     }
                 },
                 navigateToEdit = { rootNavController.navigate(nav(WarehouseEditDestination.route, it.toString())) },
+                navigateToAssistant = {
+                    navController.navigate(AssistantDestination.routeFor(warehouseProjectId)) { launchSingleTop = true }
+                    AppMetrica.reportEvent("Переход в помощник")
+                },
                 navigateToCard = { card ->
                     val id = warehouseProjectId.toString()
                     val route = when (card) {
@@ -177,6 +184,7 @@ fun ProjectNavHost(
         // Задачи проекта — модуль :todo, вход со склада
         todoNavGraph(navController)
         calendarNavGraph(navController)
+        assistantNavGraph(navController)
 
         composable(
             route = FinanceIncomeExpensesDestination.routeWithArgs,

@@ -1,0 +1,15 @@
+{
+  "results": {
+    "plain": {
+      "exact": 0,
+      "grounded": 0,
+      "count": 7
+    },
+    "examples": {
+      "exact": 1,
+      "grounded": 3,
+      "count": 7
+    }
+  },
+  "selected": "examples"
+}

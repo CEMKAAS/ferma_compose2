@@ -1,0 +1,23 @@
+{
+  "utc": "2026-12-02T07:15:04.090184+00:00",
+  "state": "COMPLETE",
+  "all_generation_complete": true,
+  "owned_processes_stopped": [
+    4024,
+    8408,
+    8912,
+    7560
+  ],
+  "owned_processes_running": [],
+  "emulator": "emulator-5556 gracefully stopped",
+  "model_inference_running": false,
+  "temporary_awake_lease": "released",
+  "global_power_plan_changed": false,
+  "business_operations_executed": false,
+  "userdata_deleted": false,
+  "sources": {
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\emulator-shutdown-2026-12-02.json": "a9d6506385c2b6c0384bbb2e2880dc8158aacd766266d75fab70f9ce954c0862",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\keepawake-status.json": "9d5111e6b4b5043203c3439f5a2598458d16982fee651bd064794385a65222d0",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\recovery-2026-12-02\\finalization-lease.json": "75277196f7192c70bd450c418b6a9e90425d6ac0772be0548bdbeccb31927e12"
+  }
+}

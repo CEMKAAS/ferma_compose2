@@ -4,6 +4,7 @@ import com.zaroslikov.todo.data.room.repository.TodoBackupRepositoryImpl
 import com.zaroslikov.todo.data.room.repository.TodoCommentRepositoryImpl
 import com.zaroslikov.todo.data.room.repository.TodoLinkRepositoryImpl
 import com.zaroslikov.todo.data.room.repository.TodoListRepositoryImpl
+import com.zaroslikov.todo.data.room.repository.TodoOperationRepositoryImpl
 import com.zaroslikov.todo.data.room.repository.TodoSectionRepositoryImpl
 import com.zaroslikov.todo.data.room.repository.TodoStatusRepositoryImpl
 import com.zaroslikov.todo.data.room.repository.TodoTagRepositoryImpl
@@ -12,6 +13,7 @@ import com.zaroslikov.todo.domain.repository.TodoBackupRepository
 import com.zaroslikov.todo.domain.repository.TodoCommentRepository
 import com.zaroslikov.todo.domain.repository.TodoLinkRepository
 import com.zaroslikov.todo.domain.repository.TodoListRepository
+import com.zaroslikov.todo.domain.repository.TodoOperationRepository
 import com.zaroslikov.todo.domain.repository.TodoSectionRepository
 import com.zaroslikov.todo.domain.repository.TodoStatusRepository
 import com.zaroslikov.todo.domain.repository.TodoTagRepository
@@ -25,6 +27,10 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class TodoRepositoryModule {
+
+    @Binds
+    @Singleton
+    abstract fun bindTodoOperationRepository(impl: TodoOperationRepositoryImpl): TodoOperationRepository
 
     @Binds
     @Singleton

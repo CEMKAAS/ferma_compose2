@@ -1,0 +1,25 @@
+{
+  "sources": {
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/AssistantNlu.kt": "2a4d419f00bfc2aef920414269c7c95ded61ab062050ae93793f27d98a66a66b",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/Dialogue.kt": "b116cd4703c8fe2c6c7dd3e79fec2aad63fd290d4b67e9f630d406be92459fb6",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/DraftUpdate.kt": "c649a0e706fbed8af03de4912b811b64ca8e6dd5f5baa1ecb6a8b0cdee1cfbad",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/EntityResolver.kt": "4e4782ea9b7c08b46fe823acca2ff7e981cbd00d535b8d5982f079d361bf905a",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/IntentClassifier.kt": "17162f7081cf39e6dc7c1000b103c9bbbb07a9a41514e9fca1508a8b3a96294e",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/Lexicon.kt": "597920e314f73b4ac8214bcb0038c053b5b0a62e19dd28a294ddb69d40b407d0",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/RuDates.kt": "1b222905770271b9d4da03243c0e1f10b2e078e12e4710a12debc401b6de037d",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/RuNumbers.kt": "0a12e5325fcbd34ce45c089c376bbee1b59785b45053da739d5eae6dd2f9e966",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/RuStemmer.kt": "932a430e653c9063dc42161f937163d98fd05c0cf24dc81bb348095f564a970a",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/RuText.kt": "44fdd51d629becdd967d10dcd1adf9731b26d35cf967337da2ad3d6d06d8f008",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/SlotExtractor.kt": "57abce252933fe01576ae50b32260a12c1ce8cc85526c464d7c4cda1adbe591b",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/Slots.kt": "7a8cdd78cc699e4157877b36c907ba748a239b907fd16deeaa5bc9c706ae8b19",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/TurnGuard.kt": "ef4ee44f164bd0f2826483e2ab679dc99879e64619a430d50a60d8476a2ff80c",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/Units.kt": "a7ba88ed6bd64fbeb698a5a73c3d4e6de3c85a838737cb020ac6b5fd7580b478",
+    "assistant/src/main/java/com/zaroslikov/assistant/nlu/WriteValidation.kt": "cc2fed3fcbaa26f3ebea9aca28d81ad0489829ddbc4bd4cb86a166e9ce01b593",
+    "domain/src/main/java/com/zaroslikov/domain/models/enums/AnimalSpecies.kt": "561f24010125c3ef98b9dec29dd205c34f5790f9d9b7b7c68b7f2ec8d50e2b3d",
+    "domain/src/main/java/com/zaroslikov/domain/models/enums/ProductOrigin.kt": "c24aa8b2cbbabc8adfa2a3bcf724727c7ee509df00111d6b6c1411bdb67c1cbd",
+    "domain/src/main/java/com/zaroslikov/domain/models/enums/Suffix.kt": "c388e986bd0b34f2ef76a8bacc75f6a52acbaf8b1be2078419c2d2eb732f061c",
+    "domain/src/main/java/com/zaroslikov/domain/models/enums/TypeEgg.kt": "f1d3828a6f638117c7d213d60d0af20d69357030ed8899a667001d1bc22b48f6",
+    "docs/assistant/stage3a11/Main.kt": "58844eb1d28bdb2b912b137423087a5122dccbbc63673b193475b6aafb40638e"
+  },
+  "jar": "54f9fc361417ddee244e047b5be37c32313f63434dcaf20e79653af9315eb22d"
+}

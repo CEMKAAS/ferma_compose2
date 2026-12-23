@@ -1,0 +1,380 @@
+[
+  {
+    "module": "domain",
+    "source": "domain\\build\\test-results\\test\\TEST-com.zaroslikov.domain.models.animal.breed.DomainAnimalBreedTest.xml",
+    "suite": "com.zaroslikov.domain.models.animal.breed.DomainAnimalBreedTest",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "domain",
+    "source": "domain\\build\\test-results\\test\\TEST-com.zaroslikov.domain.models.animal.group.AnimalAutoNameTest.xml",
+    "suite": "com.zaroslikov.domain.models.animal.group.AnimalAutoNameTest",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "domain",
+    "source": "domain\\build\\test-results\\test\\TEST-com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest.xml",
+    "suite": "com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest",
+    "tests": 11,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "domain",
+    "source": "domain\\build\\test-results\\test\\TEST-com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest.xml",
+    "suite": "com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest",
+    "tests": 16,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "domain",
+    "source": "domain\\build\\test-results\\test\\TEST-com.zaroslikov.domain.models.animal.pregnancy.PregnancyDayNoteTest.xml",
+    "suite": "com.zaroslikov.domain.models.animal.pregnancy.PregnancyDayNoteTest",
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "domain",
+    "source": "domain\\build\\test-results\\test\\TEST-com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest.xml",
+    "suite": "com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest",
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "domain",
+    "source": "domain\\build\\test-results\\test\\TEST-com.zaroslikov.domain.models.animal.pregnancy.PregnancyNormsTest.xml",
+    "suite": "com.zaroslikov.domain.models.animal.pregnancy.PregnancyNormsTest",
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "domain",
+    "source": "domain\\build\\test-results\\test\\TEST-com.zaroslikov.domain.models.animal.pregnancy.PregnancyRulesTest.xml",
+    "suite": "com.zaroslikov.domain.models.animal.pregnancy.PregnancyRulesTest",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "domain",
+    "source": "domain\\build\\test-results\\test\\TEST-com.zaroslikov.domain.models.enums.AnimalCountVersionTest.xml",
+    "suite": "com.zaroslikov.domain.models.enums.AnimalCountVersionTest",
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "domain",
+    "source": "domain\\build\\test-results\\test\\TEST-com.zaroslikov.domain.models.enums.AnimalSpeciesTest.xml",
+    "suite": "com.zaroslikov.domain.models.enums.AnimalSpeciesTest",
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "domain",
+    "source": "domain\\build\\test-results\\test\\TEST-com.zaroslikov.domain.models.enums.AppIconTest.xml",
+    "suite": "com.zaroslikov.domain.models.enums.AppIconTest",
+    "tests": 13,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "domain",
+    "source": "domain\\build\\test-results\\test\\TEST-com.zaroslikov.domain.models.enums.PregnancyEnumsTest.xml",
+    "suite": "com.zaroslikov.domain.models.enums.PregnancyEnumsTest",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.ExampleUnitTest.xml",
+    "suite": "com.zaroslikov.data.ExampleUnitTest",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.room.dao.AnimalCountSqlTest.xml",
+    "suite": "com.zaroslikov.data.room.dao.AnimalCountSqlTest",
+    "tests": 10,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.room.database.migration.Migration_10_11Test.xml",
+    "suite": "com.zaroslikov.data.room.database.migration.Migration_10_11Test",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.room.database.migration.Migration_11_12Test.xml",
+    "suite": "com.zaroslikov.data.room.database.migration.Migration_11_12Test",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.room.database.migration.Migration_12_13Test.xml",
+    "suite": "com.zaroslikov.data.room.database.migration.Migration_12_13Test",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.room.database.migration.Migration_13_14Test.xml",
+    "suite": "com.zaroslikov.data.room.database.migration.Migration_13_14Test",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.room.database.migration.Migration_14_15Test.xml",
+    "suite": "com.zaroslikov.data.room.database.migration.Migration_14_15Test",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.room.database.migration.Migration_15_16Test.xml",
+    "suite": "com.zaroslikov.data.room.database.migration.Migration_15_16Test",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.room.database.migration.Migration_16_17Test.xml",
+    "suite": "com.zaroslikov.data.room.database.migration.Migration_16_17Test",
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.room.database.migration.Migration_17_18Test.xml",
+    "suite": "com.zaroslikov.data.room.database.migration.Migration_17_18Test",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.room.database.migration.Migration_6_7Test.xml",
+    "suite": "com.zaroslikov.data.room.database.migration.Migration_6_7Test",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.room.database.migration.Migration_7_8Test.xml",
+    "suite": "com.zaroslikov.data.room.database.migration.Migration_7_8Test",
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.room.database.migration.Migration_8_9Test.xml",
+    "suite": "com.zaroslikov.data.room.database.migration.Migration_8_9Test",
+    "tests": 3,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.room.database.migration.Migration_9_10Test.xml",
+    "suite": "com.zaroslikov.data.room.database.migration.Migration_9_10Test",
+    "tests": 6,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "data",
+    "source": "data\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.data.room.mapper.dto.crm.CrmMapperTest.xml",
+    "suite": "com.zaroslikov.data.room.mapper.dto.crm.CrmMapperTest",
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "crm",
+    "source": "crm\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.crm.CrmClientActivityTest.xml",
+    "suite": "com.zaroslikov.crm.CrmClientActivityTest",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "crm",
+    "source": "crm\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.crm.CrmConvertersTest.xml",
+    "suite": "com.zaroslikov.crm.CrmConvertersTest",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "crm",
+    "source": "crm\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.crm.CrmFormatTest.xml",
+    "suite": "com.zaroslikov.crm.CrmFormatTest",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "crm",
+    "source": "crm\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.crm.CrmSalesKeyTest.xml",
+    "suite": "com.zaroslikov.crm.CrmSalesKeyTest",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "crm",
+    "source": "crm\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.crm.CrmUiHelpersTest.xml",
+    "suite": "com.zaroslikov.crm.CrmUiHelpersTest",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "crm",
+    "source": "crm\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.crm.ui.clients.CrmClientsReduceTest.xml",
+    "suite": "com.zaroslikov.crm.ui.clients.CrmClientsReduceTest",
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "crm",
+    "source": "crm\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest.xml",
+    "suite": "com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest",
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "crm",
+    "source": "crm\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest.xml",
+    "suite": "com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest",
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "crm",
+    "source": "crm\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.crm.ui.dashboard.CrmDashboardReduceTest.xml",
+    "suite": "com.zaroslikov.crm.ui.dashboard.CrmDashboardReduceTest",
+    "tests": 9,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "crm",
+    "source": "crm\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.crm.ui.tasks.CrmTasksReduceTest.xml",
+    "suite": "com.zaroslikov.crm.ui.tasks.CrmTasksReduceTest",
+    "tests": 7,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "assistant",
+    "source": "assistant\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.assistant.nlu.AssistantNluTest.xml",
+    "suite": "com.zaroslikov.assistant.nlu.AssistantNluTest",
+    "tests": 53,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "source": "app\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.fermacompose2.ExampleUnitTest.xml",
+    "suite": "com.zaroslikov.fermacompose2.ExampleUnitTest",
+    "tests": 1,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "source": "app\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.fermacompose2.ui.project.sections.animal.herd.card.HerdStatsTest.xml",
+    "suite": "com.zaroslikov.fermacompose2.ui.project.sections.animal.herd.card.HerdStatsTest",
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "source": "app\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest.xml",
+    "suite": "com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest",
+    "tests": 15,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  {
+    "module": "app",
+    "source": "app\\build\\test-results\\testDebugUnitTest\\TEST-com.zaroslikov.fermacompose2.utils.IncubatorChicksLinkTest.xml",
+    "suite": "com.zaroslikov.fermacompose2.utils.IncubatorChicksLinkTest",
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  }
+]

@@ -1,0 +1,19 @@
+﻿Compiled from "NativeSmokeTest.kt"
+public final class com.zaroslikov.assistant.llm.NativeSmokeTest {
+  public com.zaroslikov.assistant.llm.NativeSmokeTest();
+  public final void invalidFileAndHandle();
+  public final void modelSmoke();
+  public final void contextResetAndReload();
+  public final void concurrentRequestAndUnloadWithBlockedCollector();
+  public final void cancelDuringInference();
+  public final void cancelDuringDecode();
+  public final void coroutineCancelDuringInference();
+  public final void unloadDuringInference();
+  public final void repeatedLoadGenerateUnload();
+  public final void closedNativeHandleRejected();
+  static java.lang.Object generateChecked$default(com.zaroslikov.assistant.llm.NativeSmokeTest, com.zaroslikov.assistant.llm.LlmEngine, java.lang.String, boolean, kotlin.coroutines.Continuation, int, java.lang.Object);
+  public static final java.io.File access$modelFile(com.zaroslikov.assistant.llm.NativeSmokeTest);
+  public static final void access$sample(com.zaroslikov.assistant.llm.NativeSmokeTest, java.lang.String);
+  public static final java.lang.Object access$generateChecked(com.zaroslikov.assistant.llm.NativeSmokeTest, com.zaroslikov.assistant.llm.LlmEngine, java.lang.String, boolean, kotlin.coroutines.Continuation);
+  public static final java.lang.Object access$cancelInference(com.zaroslikov.assistant.llm.NativeSmokeTest, java.lang.String, kotlin.coroutines.Continuation);
+}

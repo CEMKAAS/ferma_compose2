@@ -8,6 +8,8 @@ import com.zaroslikov.crm.data.room.dao.CrmClientDao
 import com.zaroslikov.crm.data.room.dao.CrmContactDao
 import com.zaroslikov.crm.data.room.dao.CrmInteractionDao
 import com.zaroslikov.crm.data.room.dao.CrmTaskDao
+import com.zaroslikov.crm.data.room.dao.CrmOperationDao
+import com.zaroslikov.crm.data.room.table.CrmOperationTable
 import com.zaroslikov.crm.data.room.table.CrmClientTable
 import com.zaroslikov.crm.data.room.table.CrmContactTable
 import com.zaroslikov.crm.data.room.table.CrmInteractionTable
@@ -22,13 +24,15 @@ import com.zaroslikov.crm.data.room.table.CrmTaskTable
         CrmClientTable::class,
         CrmContactTable::class,
         CrmInteractionTable::class,
-        CrmTaskTable::class
+        CrmTaskTable::class,
+        CrmOperationTable::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = false
 )
 @TypeConverters(CrmConverters::class)
 abstract class CrmDatabase : RoomDatabase() {
+    abstract fun crmOperationDao(): CrmOperationDao
     abstract fun crmClientDao(): CrmClientDao
     abstract fun crmContactDao(): CrmContactDao
     abstract fun crmInteractionDao(): CrmInteractionDao

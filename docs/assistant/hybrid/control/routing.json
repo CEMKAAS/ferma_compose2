@@ -1,0 +1,49 @@
+{
+  "calls": {
+    "numerator": 0,
+    "denominator": 52
+  },
+  "reasons": {},
+  "by_expected_route": {
+    "LLM_REQUIRED": {
+      "numerator": 0,
+      "denominator": 11
+    },
+    "NLU_READY": {
+      "numerator": 0,
+      "denominator": 24
+    },
+    "SAFE_REJECT": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "SLOT_CLARIFICATION": {
+      "numerator": 0,
+      "denominator": 12
+    }
+  },
+  "ids": [],
+  "errors": [],
+  "alternatives": [],
+  "choices": {},
+  "generation_ms": {
+    "n": 0
+  },
+  "ttft_ms": {
+    "n": 0
+  },
+  "input_tokens": {
+    "n": 0
+  },
+  "output_tokens": {
+    "n": 0
+  },
+  "false_to_true": {
+    "direct": [],
+    "without_call": []
+  },
+  "true_to_false": {
+    "direct": [],
+    "without_call": []
+  }
+}

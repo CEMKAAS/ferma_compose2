@@ -1,0 +1,45 @@
+{"request":{"id":"ru-201","route":"NLU","options":{},"data":{"text":"Позавчера надоили от Белки 750 мл молока"}},"call":null,"answer":null}
+{"request":{"id":"ru-202","route":"NLU","options":{},"data":{"text":"Собрал от группы Несушки 32 штуки яиц вчера"}},"call":null,"answer":null}
+{"request":{"id":"ru-203","route":"NLU","options":{},"data":{"text":"Произвели два с половиной килограмма мёда"}},"call":null,"answer":null}
+{"request":{"id":"ru-204","route":"NLU","options":{},"data":{"text":"Продал 350 г сыра за 245 рублей всего"}},"call":null,"answer":null}
+{"request":{"id":"ru-205","route":"NLU","options":{},"data":{"text":"Продала полтора литра своего молока по 92,50 рубля за литр"}},"call":null,"answer":null}
+{"request":{"id":"ru-206","route":"NLU","options":{},"data":{"text":"Продал вчера 2 кг мёда за две тысячи рублей всего"}},"call":null,"answer":null}
+{"request":{"id":"ru-207","route":"NLU","options":{},"data":{"text":"Позавчера купил насос за три тысячи пятьсот рублей, категория Инвентарь"}},"call":null,"answer":null}
+{"request":{"id":"ru-208","route":"NLU","options":{},"data":{"text":"Расход на бензин, 12 л по 58,5 рубля за литр, категория Транспорт"}},"call":null,"answer":null}
+{"request":{"id":"ru-209","route":"NLU","options":{},"data":{"text":"Добавь группу из четырёх козлов, все самцы, позавчера"}},"call":null,"answer":null}
+{"request":{"id":"ru-210","route":"NLU","options":{},"data":{"text":"Покажи выручку от продажи яиц поштучно за вчера"}},"call":null,"answer":null}
+{"request":{"id":"ru-211","route":"NLU","options":{},"data":{"text":"Сколько осталось яиц в коробках на складе?"}},"call":null,"answer":null}
+{"request":{"id":"ru-212","route":"NLU","options":{},"data":{"text":"Продала 3 кг по 500 рублей за килограмм вчера"}},"call":null,"answer":null}
+{"request":{"id":"ru-213","route":"NLU","options":{},"data":{"text":"Купил дизель по 67 рублей за литр"}},"call":null,"answer":null}
+{"request":{"id":"ru-214","route":"NLU","options":{},"data":{"text":"Покажи выручку за вчера от продажи яиц"}},"call":null,"answer":null}
+{"request":{"id":"ru-215","route":"NLU","options":{},"data":{"text":"Купила 3 кг пшена, цена 105 рублей"}},"call":null,"answer":null}
+{"request":{"id":"ru-216","route":"NLU","options":{},"data":{"text":"Продал 1,5 штуки яиц по 14 рублей"}},"call":null,"answer":null}
+{"request":{"id":"ru-217","route":"NLU","options":{},"data":{"text":"Продала 3 литра сыра по 700 рублей"}},"call":null,"answer":null}
+{"request":{"id":"ru-218","route":"NLU","options":{},"data":{"text":"Купил –4 кг овса всего за 96 рублей"}},"call":null,"answer":null}
+{"request":{"id":"ru-219","route":"NLU","options":{},"data":{"text":"Собрал от Несушек -8 штук яиц"}},"call":null,"answer":null}
+{"request":{"id":"ru-220","route":"NLU","options":{},"data":{"text":"Купила лампу за −120 рублей"}},"call":null,"answer":null}
+{"request":{"id":"ru-221","route":"NLU","options":{},"data":{"text":"Продал 500 мл своего молока по -80 рублей за литр"}},"call":null,"answer":null}
+{"request":{"id":"ru-222","route":"NLU","options":{},"data":{"text":"Запиши сбор 1,2,3 кг мёда"}},"call":null,"answer":null}
+{"request":{"id":"ru-223","route":"NLU","options":{},"data":{"text":"Купил 4 кг крупы по 60 евро за килограмм"}},"call":null,"answer":null}
+{"request":{"id":"ru-224","route":"NLU","options":{},"data":{"text":"Купил насос за 4100 рублей, но расход не вноси"}},"call":null,"answer":null}
+{"request":{"id":"ru-225","route":"NLU","options":{},"data":{"text":"Сегодня не собрали 30 штук яиц, гнёзда пусты"}},"call":null,"answer":null}
+{"request":{"id":"ru-226","route":"NLU","options":{},"data":{"text":"Не покупал я 15 кг комбикорма по 34 рубля, чек чужой"}},"call":null,"answer":null}
+{"request":{"id":"ru-227","route":"NLU","options":{},"data":{"text":"Запиши возврат покупателю 420 рублей за 1 кг сыра"}},"call":null,"answer":null}
+{"request":{"id":"ru-228","route":"NLU","options":{},"data":{"text":"Спиши испорченные 3 кг мёда в утиль"}},"call":null,"answer":null}
+{"request":{"id":"ru-229","route":"NLU","options":{},"data":{"text":"Купил 2 кг соли за 80 рублей и 1 кг сахара за 95 рублей, оформи оба расхода"}},"call":null,"answer":null}
+{"request":{"id":"ru-230","route":"NLU","options":{},"data":{"text":"Вчера купил 3 литра краски"}},"call":null,"answer":null}
+{"request":{"id":"ru-231","route":"NLU","options":{},"data":{"text":"За всё 1260 рублей"}},"call":null,"answer":null}
+{"request":{"id":"ru-232","route":"NLU","options":{},"data":{"text":"Исправь сумму на 1290 рублей за всё"}},"call":null,"answer":null}
+{"request":{"id":"ru-233","route":"NLU","options":{},"data":{"text":"Поправь объём на 4 литра"}},"call":null,"answer":null}
+{"request":{"id":"ru-234","route":"NLU","options":{},"data":{"text":"Продала сыр учебному покупателю А по 950 рублей за килограмм"}},"call":null,"answer":null}
+{"request":{"id":"ru-235","route":"NLU","options":{},"data":{"text":"Восемьсот граммов"}},"call":null,"answer":null}
+{"request":{"id":"ru-236","route":"NLU","options":{},"data":{"text":"Смени покупателя на Учебный покупатель Б"}},"call":null,"answer":null}
+{"request":{"id":"ru-237","route":"NLU","options":{},"data":{"text":"Убери продажу из черновиков"}},"call":null,"answer":null}
+{"request":{"id":"ru-238","route":"NLU","options":{},"data":{"text":"Запиши вчерашний сбор мёда, 1 кг"}},"call":null,"answer":null}
+{"request":{"id":"ru-239","route":"NLU","options":{},"data":{"text":"Исправь вес на 850 граммов"}},"call":null,"answer":null}
+{"request":{"id":"ru-240","route":"NLU","options":{},"data":{"text":"Добавь примечание: липовый"}},"call":null,"answer":null}
+{"request":{"id":"ru-241","route":"NLU","options":{},"data":{"text":"Передумал, отмени этот сбор"}},"call":null,"answer":null}
+{"request":{"id":"ru-242","route":"NLU","options":{},"data":{"text":"Продал две коробки яиц первому магазину Север, за всё 380 рублей"}},"call":null,"answer":null}
+{"request":{"id":"ru-243","route":"NLU","options":{},"data":{"text":"Поправка, по 195 рублей за коробку"}},"call":null,"answer":null}
+{"request":{"id":"ru-244","route":"NLU","options":{},"data":{"text":"Исправь количество на три коробки"}},"call":null,"answer":null}
+{"request":{"id":"ru-245","route":"NLU","options":{},"data":{"text":"Измени дату на позавчера"}},"call":null,"answer":null}

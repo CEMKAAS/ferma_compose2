@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-02T07:07:44.068181+00:00",
+  "target": "emulator-5556",
+  "action": "graceful emu kill after all generation completed",
+  "exit_code": 0,
+  "stdout": "OK: killing emulator, bye bye\r\r\nOK\r\r\n",
+  "stderr": "",
+  "business_app_modified": false,
+  "userdata_not_deleted": true,
+  "phone_resource_qualification": false
+}

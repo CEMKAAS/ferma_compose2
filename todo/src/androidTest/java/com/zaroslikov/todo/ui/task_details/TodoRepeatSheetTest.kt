@@ -40,7 +40,10 @@ class TodoRepeatSheetTest {
         period("Каждую неделю").performClick().assertIsSelected()
         compose.onNodeWithText("Дата окончания повтора").assertIsDisplayed()
         compose.onNode(isToggleable() and hasAnySibling(hasText("Без окончания"))).performClick()
-        compose.onNodeWithText("14.11.2026").performClick()
+        // На основной карточке виден такой же срок задачи. Нужна кнопка окончания повтора.
+        compose.onNode(
+            hasText("14.11.2026") and SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
+        ).performClick()
         compose.onNodeWithText("ОК", ignoreCase = true).performClick()
         compose.onNodeWithText("Сохранить").performClick()
         compose.onNodeWithText("Каждую неделю").assertIsDisplayed()

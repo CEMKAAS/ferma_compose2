@@ -1,0 +1,135 @@
+{
+  "calls": {
+    "numerator": 47,
+    "denominator": 832
+  },
+  "reasons": {
+    "PURPOSE": 39,
+    "HELP": 3,
+    "TITLE_SPAN": 1,
+    "TITLE": 2,
+    "PAYMENT": 2
+  },
+  "by_expected_route": {
+    "LLM_REQUIRED": {
+      "numerator": 8,
+      "denominator": 124
+    },
+    "NLU_READY": {
+      "numerator": 24,
+      "denominator": 433
+    },
+    "SAFE_REJECT": {
+      "numerator": 2,
+      "denominator": 74
+    },
+    "SLOT_CLARIFICATION": {
+      "numerator": 13,
+      "denominator": 201
+    }
+  },
+  "ids": [
+    "ru-001",
+    "ru-029",
+    "ru-056",
+    "ru-201",
+    "ru-208",
+    "ru-301",
+    "ru-306",
+    "ru-341",
+    "ru-346",
+    "ru-356",
+    "ru-516",
+    "ru-535",
+    "ru-538",
+    "ru-591",
+    "ru-592",
+    "ru-605",
+    "ru-608",
+    "ru-610",
+    "ru-620",
+    "ru-640",
+    "ru-701",
+    "ru-704",
+    "ru-719",
+    "ru-720",
+    "ru-727",
+    "ru-731",
+    "ru-733",
+    "ru-734",
+    "ru-739",
+    "ru-741",
+    "ru-747",
+    "ru-748",
+    "ru-755",
+    "ru-757",
+    "ru-767",
+    "ru-794",
+    "ru-805",
+    "ru-807",
+    "ru-825",
+    "ru-853",
+    "ru-854",
+    "ru-885",
+    "ru-907",
+    "ru-919",
+    "ru-920",
+    "ru-930",
+    "ru-941"
+  ],
+  "errors": [],
+  "alternatives": [
+    "ru-029",
+    "ru-640",
+    "ru-748",
+    "ru-825",
+    "ru-853",
+    "ru-854",
+    "ru-920",
+    "ru-930"
+  ],
+  "choices": {
+    "A": 39,
+    "B": 8
+  },
+  "generation_ms": {
+    "n": 47,
+    "p50": 81.4,
+    "p95": 835.03,
+    "p100": 13176.59
+  },
+  "ttft_ms": {
+    "n": 47,
+    "p50": 72.34,
+    "p95": 819.95,
+    "p100": 12852.13
+  },
+  "input_tokens": {
+    "n": 47,
+    "p50": 128,
+    "p95": 139,
+    "p100": 145
+  },
+  "output_tokens": {
+    "n": 47,
+    "p50": 2,
+    "p95": 2,
+    "p100": 2
+  },
+  "false_to_true": {
+    "direct": [
+      "ru-029",
+      "ru-640",
+      "ru-748",
+      "ru-853",
+      "ru-854",
+      "ru-920",
+      "ru-930"
+    ],
+    "without_call": []
+  },
+  "true_to_false": {
+    "direct": [],
+    "without_call": []
+  }
+}

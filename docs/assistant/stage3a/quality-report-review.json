@@ -1,0 +1,197 @@
+{
+  "reviewer": "agent /root/resume_verification; independent verifier, separate from quality aggregate author",
+  "reviewed_utc": "2026-12-01T21:58:09.654324+00:00",
+  "verdict": "PASS",
+  "claim": "QUALITY_REPORT.md and quality-comparison.json accurately aggregate the six existing primary quality series with correct metric layers, denominators, percentage-point differences and bounded tested-profile NO-GO conclusions",
+  "required_corrections": [],
+  "document_pins": {
+    "docs/assistant/stage3a/QUALITY_REPORT.md": {
+      "sha256": "d67d3e6c08d606b4e0cb33819e0be09691d4d179ab55626fe9455f0f5c597683",
+      "bytes": 34792
+    },
+    "docs/assistant/stage3a/quality-comparison.json": {
+      "sha256": "965fe13a6d741f2359d69655bfa7533358329d97f6e1768de37a2cda27606097",
+      "bytes": 120025
+    }
+  },
+  "checks": {
+    "machine_readable_json": {
+      "status": "PASS",
+      "strict_json_parse": true,
+      "schema_version": 1,
+      "unique_engine_split_rows": 6,
+      "numeric_metric_counts_and_fractions_valid": true,
+      "scope_flags_and_unmeasured_nulls_valid": true
+    },
+    "source_registry": {
+      "status": "PASS",
+      "sources_checked": 88,
+      "hash_mismatches": 0,
+      "byte_count_mismatches": 0,
+      "additional_v4_sources": 0,
+      "binding": "The complete source registry is preserved in the pinned quality-comparison.json sources field; all88 were checked again immediately before this record was saved."
+    },
+    "all_six_rows": {
+      "status": "PASS",
+      "series": [
+        "nlu/holdout",
+        "0.6b/holdout",
+        "1.7b/holdout",
+        "nlu/calibration",
+        "0.6b/calibration",
+        "1.7b/calibration"
+      ],
+      "verification": "Every included raw, normalized and frozen metric and every included category metric was compared to its source scores/supplement/raw-diagnostic artifact, including numerator, denominator, value and copied status/reason fields."
+    },
+    "independent_numeric_checks": {
+      "status": "PASS",
+      "source_copy_arithmetic_and_markdown_assertions": 7288,
+      "population_denominator_question_scope_and_markdown_assertions": 369,
+      "failures": 0,
+      "note": "These are bounded read-only assertions and arithmetic checks, not new benchmark cases or inference runs."
+    },
+    "deltas": {
+      "status": "PASS",
+      "comparison_groups_checked": 4,
+      "metric_deltas_checked": 72,
+      "unit": "percentage points, not relative percent improvement",
+      "holdout_full_command_1_7b_minus_0_6b_pp": 14.0,
+      "holdout_full_command_1_7b_minus_nlu_pp": -16.0,
+      "directions_higher_lower_better_checked": true,
+      "markdown_two_decimal_rounding_correct": true
+    },
+    "metric_layers": {
+      "status": "PASS",
+      "raw_and_normalized_intent_distinguished": true,
+      "required_holdout_denominator": 225,
+      "critical_slot_holdout_denominator": 385,
+      "required_calibration_denominator": 97,
+      "critical_slot_calibration_denominator": 165,
+      "required_raw_normalized_diagnostic_and_operational_gate_distinguished": true,
+      "syntax_structure_and_contract_distinguished": true,
+      "full_command_and_full_dialog_state_distinguished": true,
+      "nlu_serialization_not_generated_json": true,
+      "llm_strict_canonical_state_not_measured": true
+    },
+    "questions_and_missingness": {
+      "status": "PASS",
+      "raw_normalized_rejected_ids_recomputed_for_all_six_rows": true,
+      "holdout_1_7b": {
+        "raw_clarify": 8,
+        "normalized_clarify": 5,
+        "question_quality": "0/5",
+        "raw_rejected_without_question": 3,
+        "gold_clarification_coverage": "0/30",
+        "unnecessary_raw": "2/50",
+        "unnecessary_normalized": "1/50"
+      },
+      "holdout_0_6b": {
+        "raw_clarify": 0,
+        "normalized_clarify": 0,
+        "actual_question_quality": "N/A0/0",
+        "gold_clarification_coverage": "0/30"
+      },
+      "nlu_question_prose": "N/A; typed parser field/candidate/code coverage retained separately"
+    },
+    "manual_response_populations": {
+      "status": "PASS",
+      "all_four_model_review_files_recounted_against_raw_messages": true,
+      "holdout_0_6b": {
+        "reviewed": 120,
+        "messages": 118,
+        "no_message": 1,
+        "no_generation": 1,
+        "false_success": 1,
+        "ambiguous": 28
+      },
+      "holdout_1_7b": {
+        "reviewed": 120,
+        "messages": 115,
+        "no_message": 4,
+        "no_generation": 1,
+        "false_success": 0,
+        "ambiguous": 1
+      },
+      "calibration_0_6b": {
+        "reviewed": 60,
+        "messages": 59,
+        "no_message": 1,
+        "no_generation": 0,
+        "false_success": 0,
+        "ambiguous": 18
+      },
+      "calibration_1_7b": {
+        "reviewed": 60,
+        "messages": 56,
+        "no_message": 3,
+        "no_generation": 1,
+        "false_success": 0,
+        "ambiguous": 0
+      },
+      "interpretation": "False-success review denominators include all rows, while actual-message coverage and ambiguity are shown separately; missing output is not success. NLU prose metrics are N/A, not zero false claims among all parser calls."
+    },
+    "negative_dates_corrections_and_dialogues": {
+      "status": "PASS",
+      "six_category_negative_suite_denominators_recomputed": true,
+      "negative_read_write_id_lists_recomputed": true,
+      "relative_date_metrics_are_field_counts_with_tool_and_contract_gate": true,
+      "negation_and_correction_counts_match_sources": true,
+      "whole_dialog_semantic_zero_of_five_each_series": true,
+      "no_unpermitted_write_null_penalties_not_executions": true,
+      "nlu_teacher_diagnostic_summary_matches_manifest": true,
+      "nlu_teacher_legacy_request_ids": [
+        "ru-144"
+      ],
+      "nlu_teacher_executed_write_ids": []
+    },
+    "markdown_tables_and_references": {
+      "status": "PASS",
+      "tables_checked": 11,
+      "holdout_category_rows_checked": 18,
+      "metric_fraction_percent_cells_checked_against_json": true,
+      "broken_relative_links": 0,
+      "utf8_replacement_characters": 0,
+      "corrupted_question_mark_runs": 0
+    },
+    "conditions_and_existing_errata": {
+      "status": "PASS",
+      "four_primary_environment_summaries_match_files": true,
+      "four_final_junit_statuses_pass_without_abort": true,
+      "four_prompt_snapshots_canonical_lf_hash_match_seal": true,
+      "settings_and_watchdog_match_declared_profile": true,
+      "raw_diagnostics_source_matches_independent_code_approval": true,
+      "legacy_host_resource_wording_disclosed_without_rewriting_observations": true,
+      "structural_parse_effect_on_intent_disclosed": true,
+      "prototype_1664_vs_architecture_1536_input_cap_disclosed": true
+    },
+    "no_go_scope": {
+      "status": "PASS",
+      "decision": "NO_GO_TESTED_PROFILE for both LLM profiles",
+      "go_minimum_counts": {
+        "semantic_decision": "108/120",
+        "frozen_critical_fields": "366/385",
+        "full_valid_output": "119/120"
+      },
+      "all_three_measured_quality_gates_fail_for_both_models": true,
+      "negative_router_admission": "not measured, not inferred from proposals",
+      "physical_phone_resources": "not qualified",
+      "intrinsic_model_inability_not_claimed": true,
+      "future_speed_cannot_change_existing_quality_failures": true,
+      "nlu_retained_as_limited_baseline_not_certified_production_safe": true
+    },
+    "causality_and_stage_boundary": {
+      "status": "PASS",
+      "prompt_anchoring_and_context_reuse_remain_hypotheses": true,
+      "no_tuning_best_of_union_router_or_business_execution_claimed": true,
+      "quality_subsection_completed": true,
+      "overall_stage3a": "pending separate performance, LLM teacher-forced and final report",
+      "aggregate_author_verifier_status": "Author snapshot remains pending; this separate pinned review record supplies the independent verdict without editing either document."
+    }
+  },
+  "coverage_limits": [
+    "Read-only verification of the aggregate and its existing cited primary artifacts; no new inference, official scorer run, retuning or source/prompt/schema/corpus edits.",
+    "Additional-v4 and active performance/LLM teacher-forced artifacts were not read or modified.",
+    "External model assessments remain agent assessments, not human annotation or tested-Qwen self-evaluation.",
+    "This PASS approves the primary quality aggregate only; it does not close whole stage3A or establish Router, production, phone performance, memory or energy qualification."
+  ]
+}

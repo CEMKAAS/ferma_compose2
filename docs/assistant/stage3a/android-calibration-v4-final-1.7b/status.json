@@ -1,0 +1,5 @@
+{
+  "status": "excluded_infrastructure_startup_poll_bug",
+  "reason": "Early cat missing-file diagnostic was classified as malformed native output; all rows are transport failures, not model quality. Fixed adapter and added6 passing fault tests.",
+  "count": 60
+}

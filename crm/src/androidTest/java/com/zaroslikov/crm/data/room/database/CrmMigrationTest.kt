@@ -54,6 +54,41 @@ class CrmMigrationTest {
         }
     }
 
+    @Test
+    fun migrationFromAssistantVersion2PreservesUndeliveredReceipt() = runBlocking {
+        val context = InstrumentationRegistry.getInstrumentation().context
+        val name = "crm_database"
+        context.deleteDatabase(name)
+        try {
+            val path = context.getDatabasePath(name)
+            path.parentFile?.mkdirs()
+            SQLiteDatabase.openOrCreateDatabase(path, null).use { sql ->
+                createVersion1(sql)
+                sql.execSQL("""
+                    CREATE TABLE crm_operation_table (
+                        operationId TEXT NOT NULL PRIMARY KEY, projectId INTEGER NOT NULL,
+                        tool TEXT NOT NULL, payloadHash TEXT NOT NULL, clientId INTEGER NOT NULL,
+                        interactionId INTEGER NOT NULL, originalId TEXT, rowHash TEXT NOT NULL,
+                        delivered INTEGER NOT NULL
+                    )
+                """.trimIndent())
+                sql.execSQL("CREATE UNIQUE INDEX index_crm_operation_table_originalId ON crm_operation_table(originalId)")
+                sql.execSQL("CREATE INDEX index_crm_operation_table_projectId ON crm_operation_table(projectId)")
+                sql.execSQL("INSERT INTO crm_operation_table VALUES ('op',7,'crm.note.add','hash',1,1,NULL,'row',0)")
+                sql.version = 2
+            }
+            val database = CrmDatabaseModule.provideCrmDatabase(context)
+            try {
+                assertNull(database.crmClientDao().getClients(7).first().single().birthDate)
+                assertEquals("op", database.crmOperationDao().unreported(7).single().operationId)
+            } finally {
+                database.close()
+            }
+        } finally {
+            context.deleteDatabase(name)
+        }
+    }
+
     // Схема, сгенерированная Room для CRM версии 1, до добавления birth_date.
     private fun createVersion1(db: SQLiteDatabase) {
         db.execSQL(

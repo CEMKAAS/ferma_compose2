@@ -1,0 +1,6 @@
+{
+  "status": "stopped_calibration_exploration",
+  "count": 23,
+  "reason": "superseded by prompt v2 after format failures; initial raw/input evidence preserved; not a full calibration series",
+  "utc": "2026-11-30T15:29:19.523609+00:00"
+}

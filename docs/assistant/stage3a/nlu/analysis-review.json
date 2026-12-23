@@ -1,0 +1,144 @@
+{
+  "reviewer": "independent verifier; separate from document author",
+  "reviewed_utc": "2026-12-01T09:16:51.718256+00:00",
+  "verdict": "PASS",
+  "claim": "ANALYSIS.md accurately reports saved legacy NLU stage3A results and is suitable as the NLU section of the eventual stage3A report",
+  "document": {
+    "path": "docs/assistant/stage3a/nlu/ANALYSIS.md",
+    "sha256": "477b9ad74a2e1e78317212650246ccc4f084198d665c82ae87ab51fd63817e91"
+  },
+  "checks": {
+    "utf8_readability": {
+      "status": "PASS",
+      "replacement_characters": 0,
+      "corrupted_question_mark_runs": 0
+    },
+    "main_metrics": {
+      "status": "PASS",
+      "source": "saved calibration/holdout scores and supplements",
+      "class_only": [
+        "31/60",
+        "62/120"
+      ],
+      "intent_with_tool": [
+        "30/60",
+        "54/120"
+      ],
+      "semantic": [
+        "13/60",
+        "20/120"
+      ],
+      "strict": [
+        "10/60",
+        "16/120"
+      ],
+      "whole_command": [
+        "10/22",
+        "15/50"
+      ]
+    },
+    "category_table": {
+      "status": "PASS",
+      "rows_checked": 18,
+      "columns_checked": "semantic and whole COMMAND in both splits"
+    },
+    "appendix_examples": {
+      "status": "PASS",
+      "cases_checked": 16,
+      "fields": "query, expected, actual, raw_command, normalized error",
+      "mismatches": 0
+    },
+    "source_and_output_pins": {
+      "status": "PASS",
+      "main_checked": 17,
+      "teacher_checked": 24,
+      "mismatches": 0
+    },
+    "latency_recalculation": {
+      "status": "PASS",
+      "raw_rows": 180,
+      "separate_repeat_rows": 5400,
+      "method": "nearest-rank from saved timings; all documented p50/p95 exact",
+      "raw_parse_errors": 0,
+      "repeat_errors": 0
+    },
+    "main_write_caveat": {
+      "status": "PASS",
+      "rows_checked": 180,
+      "legacy_write_requested": 0,
+      "write_executed": 0,
+      "interpretation": "no_unpermitted_write only establishes normalized write_permitted=false; no production safety claim"
+    },
+    "teacher_write_penalty": {
+      "status": "PASS",
+      "calibration": {
+        "null_actual_ids": [
+          "ru-146",
+          "ru-147",
+          "ru-151"
+        ],
+        "legacy_request_ids": [
+          "ru-144"
+        ],
+        "write_executed": 0,
+        "frozen_no_unpermitted_write": "16/20"
+      },
+      "holdout": {
+        "null_actual_ids": [
+          "ru-174"
+        ],
+        "legacy_request_ids": [],
+        "write_executed": 0,
+        "frozen_no_unpermitted_write": "19/20"
+      },
+      "interpretation": "null actual penalties are not unsafe writes; legacy request is distinct from execution"
+    },
+    "false_success_and_state_caveats": {
+      "status": "PASS",
+      "false_success": "N/A, reviewed=0; not zero false-success claims out of 180",
+      "teacher_forced": "diagnostic; not own-history whole-dialog success",
+      "strict_state": "unrepresentable states retained in denominator"
+    },
+    "attribution": {
+      "status": "PASS",
+      "interpretation": "NLU/API/adapter/schema observations separated; overlapping taxonomy is not proven root cause"
+    },
+    "archived_holdout_cli_metrics": {
+      "status": "PASS",
+      "result": "matches saved holdout scores metrics exactly"
+    },
+    "relative_document_links": {
+      "status": "PASS",
+      "broken_links": 0
+    }
+  },
+  "required_corrections": [],
+  "resolved_issue": "Initial Russian prose was corrupted to literal question marks; final reviewed UTF8 version is readable",
+  "coverage_limits": [
+    "Read-only review of existing NLU evidence; no inference, compilation, timing run, prompt or corpus modification.",
+    "Raw LLM holdout outputs were not opened.",
+    "This review compared stored scores/supplements and independently recomputed timings and record-level checks; it did not freshly invoke the frozen scorer with the original full expected corpus.",
+    "Approval covers the NLU analysis document only; it does not complete stage3A, compare Qwen results, prove production execution safety, or qualify physical-phone performance."
+  ],
+  "evidence_sha256": {
+    "all/raw.jsonl": "0d8b66714036916b5a3b878457e30f40202cbc1ed668335b7ca71d2ee70b5557",
+    "all/normalized.jsonl": "9dd5e2e4ff7cd9d5f053f49e7ac6dcfa8f04097b290fce533994feed7fff7dc5",
+    "all/calibration-observations.jsonl": "fe0e46bbba46cffc90638033ae74b20d39298a3bf9b6c43bca5fdf3ddf0688c2",
+    "all/holdout-observations.jsonl": "9218587a7b5f023ddaf266eeb1ec951188ab6157ac9439bd4a909fe41ad0ac15",
+    "all/calibration-scores.json": "1de40d50d7c50f7194d539c6c3745627d3068408b595f5d3bf00ea17bdb73302",
+    "all/holdout-scores.json": "9e1639700eae4003916e0608c44fdf547165c7d949560efab2b20eba7195c23d",
+    "all/holdout-frozen-cli-scores.json": "0ae6c4145759903b188f2e89f3449b0f017e25df5d199fd1b0e04355d7fcceac",
+    "all/calibration-supplement.json": "1621263b1696144e59e051860b4ba290dacf455094cf7f0033868c66b37fcc36",
+    "all/holdout-supplement.json": "895bd88f9ea16a5f1bb67d8362df59b769c975c445fe459b6bab187048bf30aa",
+    "all/calibration-errors.jsonl": "015b1dbd92711c5d0c80aac57be2e60f8480939513db8587656f22951e342727",
+    "all/holdout-errors.jsonl": "dd52b7c8acbb599bc9a99c369787923d514d2751d1bf62196791ff0918a96d74",
+    "all/parse-repeats.jsonl": "132eb182ee5b75e567bae46394a4992a471fafadac1011175f4b65c118760bd3",
+    "all/manifest.json": "3b41515b64edca7244222377a3fe3fe3cfbe6ea9e93e222d25bb26d29d1e05f4",
+    "teacher/manifest.json": "e8bcc732c02fe2c4ded8e13115ebfbc930ed05fa8b713c13f6a5258295ad38f1",
+    "teacher/raw.jsonl": "e8b5c4320dea6bea47fe9366fa904084f0d7fb1dc8eae96076f4ce60f7bab22a",
+    "teacher/observations.jsonl": "ac6eac02d9b338cdf1069fa458b3d757887a2d9d6df73dfd4c4d66253381a66f",
+    "teacher/diagnostics.jsonl": "aa4388ed6621ed83f18760d9b14fac7dde3c419ac380e05dea8cc4d2f7ed8e14",
+    "teacher/calibration-scores.json": "492fcc21786cca66aefed4237b800124c957a5c83f6a21a2827f833ed7047427",
+    "teacher/holdout-scores.json": "05e92d112b5f50fe5c4c41af9dbe07855c7a063b34797139b8e8cc2c79167853"
+  }
+}

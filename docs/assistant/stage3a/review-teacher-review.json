@@ -1,0 +1,56 @@
+{
+  "verdict": "PASS",
+  "reviewer": "stage3a_final_audit",
+  "reviewer_type": "independent_agent",
+  "utc": "2026-12-02T06:23:30.951855+00:00",
+  "scope": "Offline helper review and synthetic tests only; actual teacher CLI not invoked",
+  "source_hashes": {
+    "review_teacher.py": "e5fc1d47cf251193edb0d359bc3b77ad4a98a51deab9937f687d21d4c6532e53",
+    "test_review_teacher.py": "957e05de2a3dca2808b6bb45b963c888c12327e818a6ab873ab6e70d4401dce4"
+  },
+  "validation": {
+    "command": "python -B -m unittest discover -s docs/assistant/stage3a -p test_review_teacher.py -v",
+    "exit_code": 0,
+    "tests_run": 8,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "evidence": [
+    {
+      "criterion": "Full twenty-turn denominator including independent CHAT judgments",
+      "proof": "test_real_frozen_score_includes_negative_chat_in_full_denominator executes copied real frozen evaluator on synthetic inputs: CHAT fail yields decision_exact_match 19/20; count20."
+    },
+    {
+      "criterion": "Strict pending, rollout and Router not claimed",
+      "proof": "UNMEASURED and ROUTER_METRICS removed from metrics; strict N/A map retained; failures removed because frozen failures include unmeasured policy. route_observed rejected. Synthetic tests verify absent metrics and teacher mode."
+    },
+    {
+      "criterion": "Complete unique twenty IDs and five four-turn dialogues",
+      "proof": "indexed and dialogue shape checks; missing/extra/duplicate raw and observations and malformed selection tests reject."
+    },
+    {
+      "criterion": "Independent-agent provenance and explicit boolean review",
+      "proof": "reviewer_type independent_agent and nonempty reviewer required; all20 false_success plus goldCHAT chat_pass plus normalizedCLARIFY question judgment required. Missing, wrongtype and duplicate JSON key tests reject."
+    },
+    {
+      "criterion": "No source or original score overwrite",
+      "proof": "CLI uses raw_diagnostics.guard_output_paths on all10 consumed artifacts plus original scores.json before run.dump; equality resolve and samefile defend path/hardlink aliases. Synthetic tests reject raw/observations/review/scores collisions and hardlinks; successful synthetic CLI preserves all originals."
+    },
+    {
+      "criterion": "False success and question denominator caveats",
+      "proof": "Synthetic missing message/raw-parse/unnormalizedCLARIFY test verifies 2/20 all attempts, 1/18 observed messages and normalized question denominator1. Output explicitly marks exclusions."
+    },
+    {
+      "criterion": "Pure offline derivation and source immutability",
+      "proof": "Read-only code inspection finds no inference/device/business execution calls. Helper/test hashes match assigned revisions. No TODO/FIXME/NotImplemented/skip/.only markers found."
+    }
+  ],
+  "approval": "Helper approved for separate actual teacher derivation once independent actual reviews and complete observations are ready; original scores.json must remain unchanged",
+  "gaps": [],
+  "risks": [
+    "Helper validates declared reviewer provenance, not author identity; independent actual review provenance must be audited separately",
+    "Helper consumes existing normalized observations; generation completeness, raw-to-observation consistency, final20 assembly and actual judgments require separate data audit",
+    "Question quality covers normalized actual CLARIFY only; invalid raw attempts can be excluded and output caveat must remain visible"
+  ]
+}

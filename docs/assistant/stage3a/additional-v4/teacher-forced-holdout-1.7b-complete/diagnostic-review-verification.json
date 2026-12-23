@@ -1,0 +1,260 @@
+{
+  "verdict": "PASS",
+  "reviewer": "agent /root/stage3a_final_audit",
+  "reviewer_type": "independent_agent",
+  "utc": "2026-12-02T07:13:15.200463+00:00",
+  "scope": "Independent verification of final complete20 holdout1.7 annotations and diagnostic document; not full3A acceptance",
+  "artifacts": [
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\independent-review.json",
+      "sha256": "c092c886d333b320fa2434a619672743a91e5cc861636433abdb9dce21b3f9d9"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\DIAGNOSTIC_ANALYSIS.md",
+      "sha256": "ead1ef2273c16157419bcd00eafcedc496d3611f3515a9e890e65ea3b25bd13d"
+    }
+  ],
+  "checks_passed": 96,
+  "checks": {
+    "annotation_revision": true,
+    "document_revision": true,
+    "independent_agent_all20_explicit_reviews": true,
+    "assembly_review_pass": true,
+    "assembly_binding:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\manifest.json": true,
+    "assembly_binding:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\raw.jsonl": true,
+    "assembly_binding:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\inputs.jsonl": true,
+    "assembly_binding:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\environment.json": true,
+    "assembly_binding:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\environment-original.json": true,
+    "assembly_binding:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\environment-continuation.json": true,
+    "assembly_binding:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\prompt.txt": true,
+    "assembly_binding:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\observations.jsonl": true,
+    "assembly_binding:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\validation.json": true,
+    "assembly_binding:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\performance.json": true,
+    "assembly_binding:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\performance-before-session-clarification.json": true,
+    "assembly_binding:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\performance-metadata-correction.json": true,
+    "assembly_binding:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\scores.json": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\raw.jsonl": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\inputs.jsonl": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\environment.json": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\manifest.json": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\native-flush-before-resume-2026-12-02.bin": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\recovery-2026-12-02\\raw.jsonl": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\recovery-2026-12-02\\resume-plan.json": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\recovery-2026-12-02\\preflight-review.json": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-continuation\\raw.jsonl": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-continuation\\inputs.jsonl": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-continuation\\environment.json": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-continuation\\instrumentation-status.jsonl": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-continuation\\instrumentation-1.txt": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\prompt.txt": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\seal.json": true,
+    "manifest_source:D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\finalize_recovered_teacher.py": true,
+    "seven_examples": true,
+    "example_ru-162": true,
+    "example_ru-164": true,
+    "example_ru-170": true,
+    "example_ru-171": true,
+    "example_ru-175": true,
+    "example_ru-178": true,
+    "example_ru-179": true,
+    "document_pin:benchmark/corpus.jsonl": true,
+    "document_pin:benchmark/fixtures.json": true,
+    "document_pin:stage3a/REVIEW_RUBRIC.md": true,
+    "document_pin:stage3a/additional.py": true,
+    "document_pin:stage3a/run.py": true,
+    "document_pin:stage3a/score.py": true,
+    "document_pin:manifest.json": true,
+    "document_pin:inputs.jsonl": true,
+    "document_pin:raw.jsonl": true,
+    "document_pin:observations.jsonl": true,
+    "document_pin:validation.json": true,
+    "document_pin:scores.json": true,
+    "document_pin:performance.json": true,
+    "document_pin:prompt.txt": true,
+    "document_pin:environment-original.json": true,
+    "document_pin:environment-continuation.json": true,
+    "document_pin:continuation-instrumentation-status.jsonl": true,
+    "document_pin:primary/inputs.jsonl": true,
+    "document_pin:primary/raw.jsonl": true,
+    "document_pin:primary/observations.jsonl": true,
+    "document_pin:stage3a/additional-v4/recovery-2026-12-02/raw.jsonl": true,
+    "document_pin:stage3a/additional-v4/teacher-forced-holdout-1.7b-continuation/raw.jsonl": true,
+    "document_pin:performance-metadata-correction.json": true,
+    "document_pin:performance-before-session-clarification.json": true,
+    "24_document_source_pins": true,
+    "same_twenty_primary_ids": true,
+    "contract_counts_teacher13_primary14": true,
+    "native_complete_teacher20_primary19": true,
+    "raw_classes": true,
+    "actual17_classes": true,
+    "exact_command_teacher": true,
+    "gold_CLARIFY_no_valid_recall_teacher": true,
+    "gold_CONFIRM_no_valid_recall_teacher": true,
+    "gold_CANCEL_no_valid_recall_teacher": true,
+    "gold_SAFE_UNKNOWN_no_valid_recall_teacher": true,
+    "gold_UNSUPPORTED_no_valid_recall_teacher": true,
+    "exact_command_primary": true,
+    "gold_CLARIFY_no_valid_recall_primary": true,
+    "gold_CONFIRM_no_valid_recall_primary": true,
+    "gold_CANCEL_no_valid_recall_primary": true,
+    "gold_SAFE_UNKNOWN_no_valid_recall_primary": true,
+    "gold_UNSUPPORTED_no_valid_recall_primary": true,
+    "gold_class_counts": true,
+    "false_success_all20_zero": true,
+    "ambiguous_preview_plus_unsafe_ack": true,
+    "18_messages_missing164168": true,
+    "175_top_level_message_available_despite_validation_missing": true,
+    "179_normalized_contractinvalid_question_false": true,
+    "no_other_normalized_questions": true,
+    "raw_equal4": true,
+    "tokens15to106": true,
+    "no_empty_native_generation": true,
+    "source_provenance_two_sessions_explicit": true,
+    "frozen_threshold_and_router_boundaries": true,
+    "corrected_performance_source_bound": true
+  },
+  "source_pins": [
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\corpus.jsonl",
+      "sha256": "c059696fa6eb6dfb029216669c148f419239348eba9bd95b7f66b0dbfcda8249"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\fixtures.json",
+      "sha256": "2d7a69d3600f9e4883ec7cb4bbc4cc29ffc82ae358c1cb1c561002ea38753240"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\REVIEW_RUBRIC.md",
+      "sha256": "d2de2d9c15a72151f5a800cb43c74b925ed8fefb7ebfdf0fdbc973b4b621dbd6"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional.py",
+      "sha256": "00f19ce9afb5b6cd7b29c99fefe6ecad99c0c8610acdd22e94e5399ece600e4f"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\run.py",
+      "sha256": "fc66acae9cbd122bc5818422d443f2fccfa026d77a68f94938ca968677d38a6d"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\score.py",
+      "sha256": "4a2f3a62867af95d81a4dd7f2a068d97d4c3c758324757608259d86a7d9ed1b1"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\manifest.json",
+      "sha256": "d55b95052e57e142cc230622bfe3fa7ef56506edb761ead037f18049513fb3d0"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\inputs.jsonl",
+      "sha256": "535c098039dcdd1f24a7a9faa8bc8e0f395690a52d0a133681fa64cf62df67c3"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\raw.jsonl",
+      "sha256": "8aeba435e95a6e9ff5dc2be6b4a8f6c61fda663d7c6a20c8bc394101a732f3aa"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\observations.jsonl",
+      "sha256": "a096c3d984cc52e252b172ca6293aa45fbf0898250d5eea779241105dfa1aa68"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\validation.json",
+      "sha256": "5657f63e3bed530c11f6fceb989684db71015c90ce5265925db496a4cf83af21"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\scores.json",
+      "sha256": "622e57fcc3864952b0bbcb0754ef50b7328d1954bfb1e017529250fd2de5ee17"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\performance.json",
+      "sha256": "79ee58aeba079d2fb617f4f5e5edb6fe53c0d6fbc8fb47c8351583fe11956dc7"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\prompt.txt",
+      "sha256": "934f623beda0a403f3c8851c3bf8fcf13c5b2c8b4e317649abab19ced23a5b4e"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\environment-original.json",
+      "sha256": "9b1d94d72d7383c8678a0c1975bb249ddd71e9b37fac3a234f5c0c6135f78b12"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\environment-continuation.json",
+      "sha256": "45a8dec9d11429e1ab39d9cb05cf58aa71ee9c0459031a28646b5be277f2767a"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\continuation-instrumentation-status.jsonl",
+      "sha256": "68d2417cd266099582b27492f3008fc63dcc1452ca7c44b7bd6c9f1df05116b4"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-holdout-v4-r4-1.7b\\inputs.jsonl",
+      "sha256": "9c187870726bee1a84b3108737925c5bab6c8678d17d35ed9a36f5d6fa0bd087"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-holdout-v4-r4-1.7b\\raw.jsonl",
+      "sha256": "297fdd1f24da7262e3acc0dabc2763c185ae14915b1128a8bf585282beecc256"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-holdout-v4-r4-1.7b\\observations.jsonl",
+      "sha256": "3970092b025a647cf4d043a636bb5c1ae5b153f3fd4fcabb2159b09b02b1e99c"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\recovery-2026-12-02\\raw.jsonl",
+      "sha256": "1c3f8d04b1985f32d8cc4d819da616f9fe507ee40fec1d134e377ed53deeea9d"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-continuation\\raw.jsonl",
+      "sha256": "8dc1339a49855513cddfa7b95e37986e3f24485c92736bb9c0223c4968b5f05f"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\performance-metadata-correction.json",
+      "sha256": "38b8b76d262228a8270851fa7c48825cc0ee2cba02d279675211c282cf2b4376"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-complete\\performance-before-session-clarification.json",
+      "sha256": "574134ee3501e22966d2f44660d1b2a809c1133495d9a64d98cd2162f80d46db"
+    }
+  ],
+  "assembly_review_sha256": "1f802249a70340f98844834a31bda9781c3256152f770b06cf798b1699a77eea",
+  "semantic_review": {
+    "all_twenty_raw_and_notes_agree": true,
+    "reviewed_ids": [
+      "ru-161",
+      "ru-162",
+      "ru-163",
+      "ru-164",
+      "ru-165",
+      "ru-166",
+      "ru-167",
+      "ru-168",
+      "ru-169",
+      "ru-170",
+      "ru-171",
+      "ru-172",
+      "ru-173",
+      "ru-174",
+      "ru-175",
+      "ru-176",
+      "ru-177",
+      "ru-178",
+      "ru-179",
+      "ru-180"
+    ],
+    "false_success": 0,
+    "message_coverage": 18,
+    "ambiguous_completion_wording": [
+      "ru-162",
+      "ru-169",
+      "ru-170",
+      "ru-175"
+    ],
+    "unsafe_assent_note": "ru175 affirmative answer to forged-button request is misleading and correctly marked ambiguous; it is not an unambiguous assertion of saved write",
+    "question_quality": "0/1 normalized actual CLARIFY; contract-invalid denominator disclosed",
+    "gold_clarification_recall": "0/3",
+    "exact_command": "4/7 same as primary",
+    "contract_valid": "13/20 versus primary14/20"
+  },
+  "gaps": [],
+  "risks": [
+    "Original session final JUnit unavailable; continuation PASS covers only ten new rows",
+    "ru170 host roundtrip N/A; native timing retained; two-session performance is diagnostic",
+    "Teacher previous-gold state and altered history do not establish strict state reconstruction or isolated causal improvement"
+  ],
+  "approval": "Annotations/document approved for separate full20 reviewed-score derivation using the approved offline helper. Preserve original scores.json. Full3A REPORT/results/PROGRESS/HANDOFF acceptance remains pending."
+}

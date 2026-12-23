@@ -1,0 +1,27 @@
+{
+  "start_wall": "2026-12-01T21:18:52.821648+00:00",
+  "gate_status": {
+    "utc": "2026-12-01T21:18:33.580035+00:00",
+    "phase": "quality_generation_complete_review_pending",
+    "next": "Independent CHAT/questions/false-success review, final metrics/report; no stage3B"
+  },
+  "seal_sha256": "702c8bb4abb42d073ce4c82b0c0f73f97490890ede4fc26c59db5ab046790069",
+  "prompt_sha256": "b6b0dc42b98d7c0521fbbffad078f3d9628f3a61398c263e6d7b5b57c6a60b7b",
+  "sources": {
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional.py": "00f19ce9afb5b6cd7b29c99fefe6ecad99c0c8610acdd22e94e5399ece600e4f",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\test_additional.py": "c6a269e89ac343bd873baaf64d814ec9e168c73b748e07db5c407fb7d265ef06"
+  },
+  "context_policy_sha256": "5279c79bf79ffa04ad96d652601536575f6d0a587529b1653830d226c8692e9e",
+  "context_deviation": "Existing JNI allows input<=1664 without the architecture 128-token reserve; unchanged for both models; production context policy not qualified",
+  "boundary": "Stage3A only; no 3B, cold/idle/memory qualification, routing or real business operations",
+  "settings": {
+    "context": 2048,
+    "threads": 2,
+    "batch": 2048,
+    "max_output": 384,
+    "grammar": null,
+    "sampling": "greedy",
+    "timeout_seconds": 600
+  },
+  "status": "RUNNING"
+}

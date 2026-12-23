@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-30T16:38:14.959937+00:00",
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "nominal_registry_mhz": 2496,
+  "ac_line_status": 1,
+  "battery_percent": null,
+  "power_method": "Windows GetSystemPowerStatus; registry nominal CPU metadata, not measured clock",
+  "battery_note": "255 is unknown/no battery; desktop AC observed"
+}

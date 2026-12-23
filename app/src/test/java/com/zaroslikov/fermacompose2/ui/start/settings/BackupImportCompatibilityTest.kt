@@ -1,6 +1,8 @@
 package com.zaroslikov.fermacompose2.ui.start.settings
 
 import com.zaroslikov.calendar.domain.CalendarBackup
+import com.zaroslikov.todo.domain.model.DomainTodoBackup
+import com.zaroslikov.todo.domain.model.DomainTodoList
 import com.zaroslikov.calendar.domain.CalendarDisabledCategoryBackup
 import com.zaroslikov.calendar.domain.CalendarExceptionBackup
 import com.zaroslikov.calendar.domain.CalendarSeriesBackup
@@ -279,7 +281,9 @@ class BackupImportCompatibilityTest {
     @Test
     fun `старый бэкап читается без данных календаря`() {
         listOf("3.0.0", "3.1.0", "3.1.1").forEach { version ->
-            assertEquals(CalendarBackup(), import(version).calendar)
+            val backup = import(version)
+            assertEquals(CalendarBackup(), backup.calendar)
+            assertNull(backup.todo)
         }
     }
 
@@ -318,6 +322,7 @@ class BackupImportCompatibilityTest {
         val backup = BackupData(
             version = 1,
             projectTable = listOf(DomainProjectTable(id = 1)),
+            todo = DomainTodoBackup(lists = listOf(DomainTodoList(1, 1, "Работы"))),
             calendar = CalendarBackup(
                 series = listOf(
                     CalendarSeriesBackup(1, 1, "Серия", "2026-01-31", "09:00", "Заметка", "monthly", "2026-06-30"),

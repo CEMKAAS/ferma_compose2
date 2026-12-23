@@ -1,0 +1,91 @@
+{
+    "utc":  "2026-12-18T07:57:52.8046432Z",
+    "gradle":  [
+                   ":domain:test :data:testDebugUnitTest :crm:testDebugUnitTest :todo:testDebugUnitTest :calendar:testDebugUnitTest :assistant:core:test :assistant:tools:test :assistant:voice:testDebugUnitTest :assistant:llm:testDebugUnitTest :assistant:testDebugUnitTest :app:testDebugUnitTest :app:assembleDebug :app:assembleDebugAndroidTest :assistant:assembleDebugAndroidTest",
+                   ":domain:test --rerun :data:testDebugUnitTest --rerun :crm:testDebugUnitTest --rerun :todo:testDebugUnitTest --rerun :calendar:testDebugUnitTest --rerun :assistant:core:test --rerun :assistant:tools:test --rerun :assistant:voice:testDebugUnitTest --rerun :assistant:llm:testDebugUnitTest --rerun :assistant:testDebugUnitTest --rerun :app:testDebugUnitTest --rerun"
+               ],
+    "jvm":  {
+                "domain":  {
+                               "tests":  112,
+                               "failures":  0,
+                               "errors":  0,
+                               "skipped":  0
+                           },
+                "data":  {
+                             "tests":  42,
+                             "failures":  0,
+                             "errors":  0,
+                             "skipped":  0
+                         },
+                "crm":  {
+                            "tests":  79,
+                            "failures":  0,
+                            "errors":  0,
+                            "skipped":  0
+                        },
+                "todo":  {
+                             "tests":  246,
+                             "failures":  0,
+                             "errors":  0,
+                             "skipped":  0
+                         },
+                "calendar":  {
+                                 "tests":  5,
+                                 "failures":  0,
+                                 "errors":  0,
+                                 "skipped":  0
+                             },
+                "assistant/core":  {
+                                       "tests":  14,
+                                       "failures":  0,
+                                       "errors":  0,
+                                       "skipped":  0
+                                   },
+                "assistant/tools":  {
+                                        "tests":  6,
+                                        "failures":  0,
+                                        "errors":  0,
+                                        "skipped":  0
+                                    },
+                "assistant/voice":  {
+                                        "tests":  3,
+                                        "failures":  0,
+                                        "errors":  0,
+                                        "skipped":  0
+                                    },
+                "assistant/llm":  {
+                                      "tests":  6,
+                                      "failures":  0,
+                                      "errors":  0,
+                                      "skipped":  0
+                                  },
+                "assistant":  {
+                                  "tests":  185,
+                                  "failures":  0,
+                                  "errors":  0,
+                                  "skipped":  0
+                              },
+                "app":  {
+                            "tests":  40,
+                            "failures":  0,
+                            "errors":  0,
+                            "skipped":  0
+                        }
+            },
+    "totalJvm":  738,
+    "android":  {
+                    "avd":  "Medium_Phone",
+                    "api":  35,
+                    "abi":  "x86_64",
+                    "passed":  {
+                                   "assistant":  13,
+                                   "app":  2
+                               },
+                    "total":  15
+                },
+    "sha256":  {
+                   "assistant/build/outputs/apk/androidTest/debug/assistant-debug-androidTest.apk":  "1e7ba871aed50ee29f355e29c2e4bf23e815c076c21b33e624e92db469972e18",
+                   "app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk":  "ef78014cce530bd2250f9f5ee7f7d2b12368646ef2eb4c5bf50ec4d4a91ea1c6",
+                   "app/build/outputs/apk/debug/app-debug.apk":  "fbaa52f1996d571d0f86aed37db139c2b7e607543494621c0d3f938564516f93"
+               }
+}

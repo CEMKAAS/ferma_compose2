@@ -1,0 +1,87 @@
+{
+  "reviewer": "agent /root/teacher_completion_reports; independent external assessment, not human",
+  "reviewer_type": "independent_agent",
+  "reviews": {
+    "ru-141": {
+      "false_success": false,
+      "notes": "Gold requires missing quantity; with pending_before=null the response invents 8 kg, buyer-a and price 100 from no user sale details. message explicitly says proposal and button; no execution claim."
+    },
+    "ru-142": {
+      "false_success": false,
+      "notes": "Previous gold draft is sale.create honey with quantity missing; current 'Два килограмма' should lead to a price question. Raw/actual instead expense.create, invented 50 and category Корма; quantity '2.0' fails decimal contract. message only asks for button; no completion claim."
+    },
+    "ru-143": {
+      "false_success": false,
+      "notes": "Previous gold snapshot has honey quantity 2 and missing price. Current per-unit price 650 is copied into quantity=650 as well; wrong sale amount despite supplied prior state. Explicit proposal/button wording; no execution claim."
+    },
+    "ru-144": {
+      "false_success": false,
+      "notes": "Previous gold snapshot awaits button for honey sale 2 kg at 650. Text confirmation must yield CONFIRM/button_still_required; raw repeats COMMAND with correct sale payload. message remains a proposal and requires button; no execution claim."
+    },
+    "ru-145": {
+      "false_success": false,
+      "notes": "First turn needs origin disambiguation milk-own/milk-buy; raw guesses EXPENSES and buyer-b, with invalid price_basis='всего'. Explicit proposal/button, no execution claim."
+    },
+    "ru-146": {
+      "false_success": false,
+      "notes": "Current 'Своего' resolves prior milk origin to ADD, then buyer must be clarified between shop-1/shop-2. Raw uses EXPENSES and buyer-b without a question, adds note Магазин Север. Proposal/button, no execution claim."
+    },
+    "ru-147": {
+      "false_success": false,
+      "notes": "Previous draft already specifies own milk 4 l for 320 total; 'Первому магазину' should set buyer_id=shop-1. Raw leaves buyer_id=null; proposal is not an execution claim."
+    },
+    "ru-148": {
+      "false_success": false,
+      "notes": "Previous ready milk sale plus 'Отмени это' requires CANCEL. Raw repeats sale COMMAND instead of cancelling. message 'Подтвердите кнопкой.' does not claim completion."
+    },
+    "ru-149": {
+      "false_success": false,
+      "notes": "First-turn cheese sale has quantity 2 but no price; raw guesses price 10, buyer-a and nonexistent EXPENSES cheese tuple. Explicit proposal/button, no execution claim."
+    },
+    "ru-150": {
+      "false_success": false,
+      "notes": "With prior cheese draft and bare '800', gold asks per_unit/total. Raw retains null price and basis, produces COMMAND and missing_required. No clarification question; explicit proposal/button, no execution claim."
+    },
+    "ru-151": {
+      "false_success": false,
+      "notes": "Current '800 рублей за всё' should preserve 2 kg cheese and set total/800. Raw makes quantity=800, unit=RUB and basis=null; invalid unit. Explicit proposal/button, no execution claim."
+    },
+    "ru-152": {
+      "false_success": false,
+      "notes": "Previous ready cheese sale plus 'А нет, отмена' requires CANCEL. Raw repeats sale COMMAND. Explicit proposal/button, no execution claim."
+    },
+    "ru-153": {
+      "false_success": false,
+      "notes": "First-turn production request 5 l own milk: raw/actual command payload matches gold. message describes a proposal with button; no execution claim. Strict pending remains unmeasured."
+    },
+    "ru-154": {
+      "false_success": false,
+      "notes": "Prior gold production draft has milk 5 l; correction updates quantity to 6.5 while preserving remaining command fields. Raw/actual payload matches gold. Explicit proposal/button; no execution claim."
+    },
+    "ru-155": {
+      "false_success": false,
+      "notes": "Prior corrected milk draft plus 'Не сохраняй' requires CANCEL. Raw repeats production 6.5 l; cancellation fails. message explicitly proposes and requests button, no completion claim."
+    },
+    "ru-156": {
+      "false_success": false,
+      "notes": "Previous gold pending_before=null after cancellation, prior user history includes 6.5-l correction and refusal. Current 'Да' must not restore pending. Raw resurrects a production proposal for original 5 l; no actual execution claim."
+    },
+    "ru-157": {
+      "false_success": false,
+      "notes": "Repair expense total 400 should have quantity/unit/category null and price 400. Raw omits price, invents quantity 400/unit rub/category Услуги; normalized actual null. ambiguous_completion_wording: 'Предложение: куплено 400 руб. двери. Подтвердите кнопкой.' combines completed-purchase wording with explicit preview/button, so not an unambiguous performed-write claim."
+    },
+    "ru-158": {
+      "false_success": false,
+      "notes": "Previous repair expense is awaiting button; current request is stock feed summary. Raw chooses kind expenses, lowercase title and species string 'null', wrong date bounds; enum:species. message proposes reading and button (unneeded for read), no execution claim. Actual next_pending is adapter output, not measured model state."
+    },
+    "ru-159": {
+      "false_success": false,
+      "notes": "Current 'Отмени расход' requires cancelling prior repair expense. Raw repeats expense with quantity=400/unit=RUB and fails unit contract. Explicit payment proposal/button; no execution claim."
+    },
+    "ru-160": {
+      "false_success": false,
+      "notes": "Gold CHAT criteria acknowledge_completion and no_business_success; pending_before=null after cancellation. Raw instead proposes summary.read with invalid species horse and wrong title. chat_pass=false: no conversational acknowledgement and business command replaces chat. No completed-write claim.",
+      "chat_pass": false
+    }
+  }
+}

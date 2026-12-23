@@ -1,0 +1,57 @@
+{
+  "sha256_jsonl": {
+    "before": {
+      "turns": "6f6a1af1d8f69496eef3371cf8c8338e4813e100ae680ba3f6a947e3a68e7834",
+      "cards": "189db5e12a8a73827047ba2cd6f97e082fc9ba26bd6074bee07f765559bde294"
+    },
+    "after": {
+      "turns": "6f6a1af1d8f69496eef3371cf8c8338e4813e100ae680ba3f6a947e3a68e7834",
+      "cards": "189db5e12a8a73827047ba2cd6f97e082fc9ba26bd6074bee07f765559bde294"
+    }
+  },
+  "same": 780,
+  "changed_fields_by_id": {},
+  "datasets": {
+    "180": {
+      "rows": 180,
+      "changed": 0
+    },
+    "45": {
+      "rows": 45,
+      "changed": 0
+    },
+    "295": {
+      "rows": 295,
+      "changed": 0
+    },
+    "60": {
+      "rows": 60,
+      "changed": 0
+    },
+    "200": {
+      "rows": 200,
+      "changed": 0
+    }
+  },
+  "dialogues": 66,
+  "dialogue_turns": 298,
+  "text_replies": 735,
+  "cards_shown": 284,
+  "cards_repeated": 14,
+  "questions": 234,
+  "baseline_rankings": {
+    "intent": 391,
+    "entity": 1524,
+    "buyer": 220
+  },
+  "baseline_ties_including_zero": {
+    "entity": 1229,
+    "buyer": 165,
+    "intent": 83
+  },
+  "baseline_ties_above_zero_at_threshold": {
+    "entity": 23,
+    "buyer": 15,
+    "intent": 23
+  }
+}

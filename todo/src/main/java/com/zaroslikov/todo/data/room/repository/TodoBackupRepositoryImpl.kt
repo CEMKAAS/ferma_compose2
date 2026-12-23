@@ -4,6 +4,8 @@ import androidx.room.withTransaction
 import com.zaroslikov.todo.data.room.database.TodoDatabase
 import com.zaroslikov.todo.data.room.mapper.toDomain
 import com.zaroslikov.todo.data.room.mapper.toTable
+import com.zaroslikov.todo.data.room.table.TodoGeneration
+import java.util.UUID
 import com.zaroslikov.todo.domain.model.DomainTodoBackup
 import com.zaroslikov.todo.domain.model.DomainTodoAssignee
 import com.zaroslikov.todo.domain.model.DomainTodoTask
@@ -83,6 +85,9 @@ class TodoBackupRepositoryImpl @Inject constructor(
 
     override suspend fun deleteForProject(idPT: Long) {
         database.withTransaction {
+            database.todoOperationDao().deleteForProject(idPT)
+            database.todoOperationDao().deleteGeneration(idPT)
+            database.todoOperationDao().insertGeneration(TodoGeneration(idPT, UUID.randomUUID().toString()))
             database.todoListDao().deleteForProject(idPT)
             database.todoStatusDao().deleteForProject(idPT)
             database.todoTagDao().deleteForProject(idPT)
@@ -96,6 +101,9 @@ class TodoBackupRepositoryImpl @Inject constructor(
 
     // Порядок: сначала дочерние таблицы, потом задачи, подсписки, теги, статусы и списки
     private suspend fun clearTables() {
+        database.todoOperationDao().clear()
+        database.todoOperationDao().clearGenerations()
+        database.todoOperationDao().insertGeneration(TodoGeneration(0, UUID.randomUUID().toString()))
         database.todoAssigneeDao().clear()
         database.todoCommentDao().clear()
         database.todoLinkDao().clear()

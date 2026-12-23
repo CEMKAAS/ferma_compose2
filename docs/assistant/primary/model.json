@@ -1,0 +1,12 @@
+{
+  "repo": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "source_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+  "license": "apache-2.0",
+  "architecture": "qwen35",
+  "modality": "text",
+  "quantization": "Q4_K_M",
+  "gguf": ".llama-stage2/models/qwen3.5-2b-q4_k_m.gguf",
+  "llama_cpp": "171527522610996f5f0acf12334e185156ca8f44",
+  "sha256": "daea036fb80c2b9bf26fbd657869d74053babacafd70e62f065aa7f1200b5066"
+}

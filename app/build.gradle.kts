@@ -97,6 +97,7 @@ dependencies {
     implementation(project(":todo"))
     implementation(project(":calendar"))
     implementation(project(":desing"))
+    implementation(project(":assistant"))
 
     // Compose
     implementation(platform(libs.androidx.compose.bom))
@@ -155,6 +156,7 @@ dependencies {
     // Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
+    debugImplementation(project(":assistant:core"))
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")

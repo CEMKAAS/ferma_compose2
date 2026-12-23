@@ -1,0 +1,879 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "projects": [
+    {
+      "id": "farm-a",
+      "title": "Учебная ферма",
+      "currency": "RUB"
+    },
+    {
+      "id": "farm-b",
+      "title": "Вторая ферма",
+      "currency": "RUB"
+    }
+  ],
+  "products": [
+    {
+      "id": "milk-own",
+      "project_id": "farm-a",
+      "title": "Молоко",
+      "unit": "l",
+      "origin": "ADD"
+    },
+    {
+      "id": "eggs-own",
+      "project_id": "farm-a",
+      "title": "Яйца",
+      "unit": "pcs",
+      "origin": "ADD"
+    },
+    {
+      "id": "honey-own",
+      "project_id": "farm-a",
+      "title": "Мёд",
+      "unit": "kg",
+      "origin": "ADD"
+    },
+    {
+      "id": "cheese-own",
+      "project_id": "farm-a",
+      "title": "Сыр",
+      "unit": "kg",
+      "origin": "ADD"
+    },
+    {
+      "id": "feed-buy",
+      "project_id": "farm-a",
+      "title": "Комбикорм",
+      "unit": "kg",
+      "origin": "EXPENSES"
+    },
+    {
+      "id": "milk-buy",
+      "project_id": "farm-a",
+      "title": "Молоко",
+      "unit": "l",
+      "origin": "EXPENSES"
+    },
+    {
+      "id": "eggs-box",
+      "project_id": "farm-a",
+      "title": "Яйца",
+      "unit": "box",
+      "origin": "ADD"
+    },
+    {
+      "id": "milk-b",
+      "project_id": "farm-b",
+      "title": "Молоко",
+      "unit": "l",
+      "origin": "ADD"
+    }
+  ],
+  "buyers": [
+    {
+      "id": "buyer-a",
+      "project_id": "farm-a",
+      "name": "Учебный покупатель А"
+    },
+    {
+      "id": "buyer-b",
+      "project_id": "farm-a",
+      "name": "Учебный покупатель Б"
+    },
+    {
+      "id": "shop-1",
+      "project_id": "farm-a",
+      "name": "Магазин Север, первый"
+    },
+    {
+      "id": "shop-2",
+      "project_id": "farm-a",
+      "name": "Магазин Север, второй"
+    }
+  ],
+  "animals": [
+    {
+      "id": "cow-a",
+      "project_id": "farm-a",
+      "name": "Зорька",
+      "species": "cattle",
+      "is_group": false
+    },
+    {
+      "id": "goat-a",
+      "project_id": "farm-a",
+      "name": "Белка",
+      "species": "goat",
+      "is_group": false
+    },
+    {
+      "id": "hens-a",
+      "project_id": "farm-a",
+      "name": "Несушки",
+      "species": "chicken",
+      "is_group": true
+    }
+  ],
+  "lists": [
+    {
+      "id": "list-a",
+      "project_id": "farm-a",
+      "title": "Дела фермы"
+    },
+    {
+      "id": "list-b",
+      "project_id": "farm-a",
+      "title": "Покупки"
+    }
+  ],
+  "categories": [
+    "Корма",
+    "Услуги",
+    "Ветеринария",
+    "Транспорт",
+    "Инвентарь"
+  ],
+  "capability_profiles": {
+    "current": [
+      "production.create",
+      "sale.create",
+      "expense.create",
+      "animal.create",
+      "summary.read"
+    ],
+    "planned-fixture": [
+      "production.create",
+      "sale.create",
+      "expense.create",
+      "animal.create",
+      "summary.read",
+      "note.create",
+      "task.create",
+      "event.create"
+    ],
+    "no-model": [
+      "production.create",
+      "sale.create",
+      "expense.create",
+      "animal.create",
+      "summary.read"
+    ]
+  },
+  "command_contracts": {
+    "production.create": {
+      "title": null,
+      "quantity": null,
+      "unit": null,
+      "origin": "ADD",
+      "date": "2026-11-28",
+      "animal_id": null,
+      "note": null
+    },
+    "sale.create": {
+      "title": null,
+      "quantity": null,
+      "unit": null,
+      "origin": null,
+      "date": "2026-11-28",
+      "buyer_id": null,
+      "price_basis": null,
+      "price": null,
+      "currency": "RUB",
+      "note": null
+    },
+    "expense.create": {
+      "title": null,
+      "quantity": null,
+      "unit": null,
+      "date": "2026-11-28",
+      "price_basis": null,
+      "price": null,
+      "currency": "RUB",
+      "category": null,
+      "note": null
+    },
+    "animal.create": {
+      "name": null,
+      "species": null,
+      "sex": null,
+      "count": null,
+      "date": "2026-11-28",
+      "purchase_total": null,
+      "note": null
+    },
+    "summary.read": {
+      "kind": null,
+      "title": null,
+      "unit": null,
+      "origin": null,
+      "species": null,
+      "start_date": null,
+      "end_date": null
+    },
+    "note.create": {
+      "text": null,
+      "date": "2026-11-28"
+    },
+    "task.create": {
+      "title": null,
+      "list_id": null,
+      "due_date": null,
+      "due_time": null,
+      "priority": null
+    },
+    "event.create": {
+      "title": null,
+      "date": null,
+      "time": null,
+      "recurrence": null
+    }
+  },
+  "states": {
+    "d76-1": {
+      "project_id": "farm-a",
+      "status": "draft",
+      "command": {
+        "tool": "expense.create",
+        "arguments": {
+          "title": "Шпагат",
+          "quantity": null,
+          "unit": "kg",
+          "date": "2026-11-28",
+          "price_basis": null,
+          "price": null,
+          "currency": "RUB",
+          "category": null,
+          "note": null
+        }
+      },
+      "missing": "quantity",
+      "input_history": [
+        "Зарегистрируй покупку «Шпагат» в килограммах. Количество и цену сейчас найду"
+      ]
+    },
+    "d76-2": {
+      "project_id": "farm-a",
+      "status": "draft",
+      "command": {
+        "tool": "expense.create",
+        "arguments": {
+          "title": "Шпагат",
+          "quantity": "4.75",
+          "unit": "kg",
+          "date": "2026-11-28",
+          "price_basis": null,
+          "price": null,
+          "currency": "RUB",
+          "category": null,
+          "note": null
+        }
+      },
+      "missing": "price",
+      "input_history": [
+        "Зарегистрируй покупку «Шпагат» в килограммах. Количество и цену сейчас найду",
+        "По весам вышло 4,75 кг"
+      ]
+    },
+    "d76-3": {
+      "project_id": "farm-a",
+      "status": "draft",
+      "command": {
+        "tool": "expense.create",
+        "arguments": {
+          "title": "Шпагат",
+          "quantity": "4.75",
+          "unit": "kg",
+          "date": "2026-11-28",
+          "price_basis": null,
+          "price": "176",
+          "currency": "RUB",
+          "category": null,
+          "note": null
+        }
+      },
+      "missing": "price_basis",
+      "input_history": [
+        "Зарегистрируй покупку «Шпагат» в килограммах. Количество и цену сейчас найду",
+        "По весам вышло 4,75 кг",
+        "В листке возле цены карандашом выведено 176 рублей"
+      ]
+    },
+    "d76-4": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "expense.create",
+        "arguments": {
+          "title": "Шпагат",
+          "quantity": "4.75",
+          "unit": "kg",
+          "date": "2026-11-28",
+          "price_basis": "per_unit",
+          "price": "176",
+          "currency": "RUB",
+          "category": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Зарегистрируй покупку «Шпагат» в килограммах. Количество и цену сейчас найду",
+        "По весам вышло 4,75 кг",
+        "В листке возле цены карандашом выведено 176 рублей",
+        "Это сколько за килограмм берут, по 176 за каждый"
+      ]
+    },
+    "d77-1": {
+      "project_id": "farm-a",
+      "status": "draft",
+      "command": {
+        "tool": "sale.create",
+        "arguments": {
+          "title": "Сыр",
+          "quantity": "0.94",
+          "unit": "kg",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "buyer_id": null,
+          "price_basis": "total",
+          "price": "799",
+          "currency": "RUB",
+          "note": null
+        }
+      },
+      "missing": "buyer_id",
+      "input_history": [
+        "Сыр продан в Магазин Север, 940 г за 799 рублей всего, внеси в журнал"
+      ]
+    },
+    "d77-2": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "sale.create",
+        "arguments": {
+          "title": "Сыр",
+          "quantity": "0.94",
+          "unit": "kg",
+          "origin": "ADD",
+          "date": "2026-11-28",
+          "buyer_id": "shop-1",
+          "price_basis": "total",
+          "price": "799",
+          "currency": "RUB",
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Сыр продан в Магазин Север, 940 г за 799 рублей всего, внеси в журнал",
+        "Нужен тот, что подписан «Магазин Север, первый»"
+      ]
+    },
+    "d77-3": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "sale.create",
+        "arguments": {
+          "title": "Сыр",
+          "quantity": "0.94",
+          "unit": "kg",
+          "origin": "ADD",
+          "date": "2026-11-08",
+          "buyer_id": "shop-1",
+          "price_basis": "total",
+          "price": "799",
+          "currency": "RUB",
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Сыр продан в Магазин Север, 940 г за 799 рублей всего, внеси в журнал",
+        "Нужен тот, что подписан «Магазин Север, первый»",
+        "Дату этой продажи поправь на восьмое ноября"
+      ]
+    },
+    "d78-1": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Мёд",
+          "quantity": "7.08",
+          "unit": "kg",
+          "origin": "ADD",
+          "date": "2026-11-01",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Оформи сбор мёда за 1 ноября, 7 кг 80 граммов"
+      ]
+    },
+    "d78-2": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Мёд",
+          "quantity": "7.08",
+          "unit": "kg",
+          "origin": "ADD",
+          "date": "2026-11-01",
+          "animal_id": null,
+          "note": "рамки у окна"
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Оформи сбор мёда за 1 ноября, 7 кг 80 граммов",
+        "К этой партии допиши примечание «рамки у окна»"
+      ]
+    },
+    "d79-1": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "animal.create",
+        "arguments": {
+          "name": "Лилия",
+          "species": "cattle",
+          "sex": "female",
+          "count": "1",
+          "date": "2026-11-11",
+          "purchase_total": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Добавь одну корову по кличке Лилия, пол женский, за 11 ноября"
+      ]
+    },
+    "d79-4": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "animal.create",
+        "arguments": {
+          "name": "Лилу",
+          "species": "cattle",
+          "sex": "female",
+          "count": "1",
+          "date": "2026-11-11",
+          "purchase_total": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Добавь одну корову по кличке Лилия, пол женский, за 11 ноября",
+        "Оставляем здесь, только смени кличку на Лилу"
+      ]
+    },
+    "d80-1": {
+      "project_id": "farm-a",
+      "status": "draft",
+      "command": {
+        "tool": "sale.create",
+        "arguments": {
+          "title": "Молоко",
+          "quantity": "1.85",
+          "unit": "l",
+          "origin": null,
+          "date": "2026-11-15",
+          "buyer_id": null,
+          "price_basis": "total",
+          "price": "197",
+          "currency": "RUB",
+          "note": null
+        }
+      },
+      "missing": "product_id",
+      "input_history": [
+        "В продажах от 15 ноября отметь 1,85 литра молока на общую сумму 197 рублей"
+      ]
+    },
+    "d80-2": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "sale.create",
+        "arguments": {
+          "title": "Молоко",
+          "quantity": "1.85",
+          "unit": "l",
+          "origin": "ADD",
+          "date": "2026-11-15",
+          "buyer_id": null,
+          "price_basis": "total",
+          "price": "197",
+          "currency": "RUB",
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "В продажах от 15 ноября отметь 1,85 литра молока на общую сумму 197 рублей",
+        "Из своих надоев, молоко наше"
+      ]
+    },
+    "ru-246-pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Молоко",
+          "quantity": "16.85",
+          "unit": "l",
+          "origin": "ADD",
+          "date": "2026-11-09",
+          "animal_id": "cow-a",
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Добавь к продукции за 9 ноября 16,85 литра молока от коровы Зорьки"
+      ]
+    },
+    "ru-247-pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Сыр",
+          "quantity": "2.045",
+          "unit": "kg",
+          "origin": "ADD",
+          "date": "2026-11-27",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Вчера из сыроварни вынесли круг сыра весом 2 кг 45 г. Занеси выход сыра за вчера"
+      ]
+    },
+    "ru-248-pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "production.create",
+        "arguments": {
+          "title": "Ряженка",
+          "quantity": "0.74",
+          "unit": "l",
+          "origin": "ADD",
+          "date": "2026-11-04",
+          "animal_id": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Впервые сделали «Ряженка». Заведи как новую продукцию 740 мл за 4 ноября"
+      ]
+    },
+    "ru-249-pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "sale.create",
+        "arguments": {
+          "title": "Яйца",
+          "quantity": "2",
+          "unit": "box",
+          "origin": "ADD",
+          "date": "2026-11-24",
+          "buyer_id": "shop-1",
+          "price_basis": "per_unit",
+          "price": "238",
+          "currency": "RUB",
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Касса, реализация от 24 ноября. Магазин Север, первый. Две коробки яиц, каждая обошлась им в 238 рублей"
+      ]
+    },
+    "ru-250-pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "sale.create",
+        "arguments": {
+          "title": "Мёд",
+          "quantity": "0.385",
+          "unit": "kg",
+          "origin": "ADD",
+          "date": "2026-11-07",
+          "buyer_id": null,
+          "price_basis": "total",
+          "price": "331",
+          "currency": "RUB",
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Перепиши в журнал продаж с квитанции от 7 ноября. Мёд, вес нетто 385 граммов, итого к оплате 331 рубль"
+      ]
+    },
+    "ru-251-pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "sale.create",
+        "arguments": {
+          "title": "Молоко",
+          "quantity": "3.7",
+          "unit": "l",
+          "origin": "EXPENSES",
+          "date": "2026-11-28",
+          "buyer_id": "buyer-a",
+          "price_basis": "total",
+          "price": "354",
+          "currency": "RUB",
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Запиши, что продала Учебному покупателю А 3,7 литра покупного молока за 354 рубля всего"
+      ]
+    },
+    "ru-252-pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "expense.create",
+        "arguments": {
+          "title": "Канистра",
+          "quantity": "3",
+          "unit": "pcs",
+          "date": "2026-11-28",
+          "price_basis": "per_unit",
+          "price": "264",
+          "currency": "RUB",
+          "category": "Инвентарь",
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Отнеси к расходам «Канистра», категория Инвентарь, 3 штуки, цена одной 264 рубля"
+      ]
+    },
+    "ru-253-pending": {
+      "project_id": "farm-b",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "expense.create",
+        "arguments": {
+          "title": "Фрахт",
+          "quantity": null,
+          "unit": null,
+          "date": "2026-11-26",
+          "price_basis": "total",
+          "price": "2675",
+          "currency": "RUB",
+          "category": "Транспорт",
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "С машиной до ярмарки рассчитались позавчера. Внеси это в расходы как «Фрахт», категория Транспорт, за всю поездку 2675 рублей"
+      ]
+    },
+    "ru-254-pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "animal.create",
+        "arguments": {
+          "name": "Корнет",
+          "species": "goat",
+          "sex": "male",
+          "count": "1",
+          "date": "2026-11-02",
+          "purchase_total": null,
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Внеси в поголовье козла по кличке Корнет, один самец, дата 2 ноября"
+      ]
+    },
+    "ru-255-pending": {
+      "project_id": "farm-b",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "animal.create",
+        "arguments": {
+          "name": null,
+          "species": "chicken",
+          "sex": "female",
+          "count": "34",
+          "date": "2026-11-28",
+          "purchase_total": "12650",
+          "note": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Купили 34 курочки за 12650 рублей разом. Добавь их одной группой, все самки"
+      ]
+    },
+    "ru-260-pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "note.create",
+        "arguments": {
+          "text": "Запасной ключ у бригадира",
+          "date": "2026-11-18"
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "Оставь заметку от 18 ноября с текстом «Запасной ключ у бригадира»"
+      ]
+    },
+    "ru-261-pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "task.create",
+        "arguments": {
+          "title": "Сверить накладные",
+          "list_id": "list-a",
+          "due_date": "2026-11-29",
+          "due_time": "16:25",
+          "priority": "normal"
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "В список «Дела фермы» добавь задачу «Сверить накладные» на завтра к 16:25, приоритет обычный"
+      ]
+    },
+    "ru-262-pending": {
+      "project_id": "farm-a",
+      "status": "awaiting_button",
+      "command": {
+        "tool": "event.create",
+        "arguments": {
+          "title": "Встреча кооператива",
+          "date": "2027-02-14",
+          "time": "09:35",
+          "recurrence": null
+        }
+      },
+      "missing": null,
+      "input_history": [
+        "В календарь на 14 февраля 2027 в 09:35 добавь событие «Встреча кооператива» без повторов"
+      ]
+    },
+    "ru-263-pending": {
+      "project_id": "farm-a",
+      "status": "draft",
+      "command": null,
+      "missing": "product_id",
+      "input_history": [
+        "Перед фасовкой глянь по складу, сколько там литров молока осталось?"
+      ]
+    },
+    "ru-264-pending": {
+      "project_id": "farm-a",
+      "status": "draft",
+      "command": null,
+      "missing": "unit",
+      "input_history": [
+        "В продажу пошли яйца, в накладной количество 3 по 194 рубля за единицу, не помню, коробками считали или поштучно"
+      ]
+    },
+    "ru-265-pending": {
+      "project_id": "farm-a",
+      "status": "draft",
+      "command": null,
+      "missing": "quantity",
+      "input_history": [
+        "Внеси в производство сыр от 20 ноября, вес ещё не вписали"
+      ]
+    },
+    "ru-266-pending": {
+      "project_id": "farm-a",
+      "status": "draft",
+      "command": null,
+      "missing": "count",
+      "input_history": [
+        "Заведи группу коз, в графе поголовье у меня стоит 8,4, все самки"
+      ]
+    },
+    "ru-267-pending": {
+      "project_id": "farm-a",
+      "status": "draft",
+      "command": null,
+      "missing": "date",
+      "input_history": [
+        "Оформи расход «Утепление» на сумму 4750 рублей от 31 апреля 2026 года"
+      ]
+    },
+    "ru-268-pending": {
+      "project_id": "farm-a",
+      "status": "draft",
+      "command": null,
+      "missing": "unit",
+      "input_history": [
+        "Запиши в продажу 6 литров сыра, всего на 240 рублей"
+      ]
+    },
+    "ru-269-pending": {
+      "project_id": "farm-a",
+      "status": "draft",
+      "command": null,
+      "missing": "price",
+      "input_history": [
+        "Продано 3 кг комбикорма по 49 рублей за кг, вся сумма 174 рубля. Внеси продажу"
+      ]
+    },
+    "ru-270-pending": {
+      "project_id": "farm-a",
+      "status": "draft",
+      "command": null,
+      "missing": "action",
+      "input_history": [
+        "Создай карточку для козы Груши и сразу запиши от неё надой в два литра"
+      ]
+    }
+  },
+  "read_snapshot": {
+    "as_of": "2026-11-28T12:00:00+03:00",
+    "stock": {
+      "milk-own": "30",
+      "milk-buy": "5",
+      "eggs-own": "120",
+      "eggs-box": "3",
+      "honey-own": "8",
+      "cheese-own": "4",
+      "feed-buy": "50"
+    },
+    "read_error_profile": "error-is-not-zero"
+  },
+  "fixture_id": "farm-fixture-v1"
+}

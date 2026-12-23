@@ -1,0 +1,183 @@
+{
+  "verdict": "PASS",
+  "reviewer": "agent /root/stage3a_final_audit",
+  "reviewer_type": "independent_agent",
+  "utc": "2026-12-02T06:31:55.477915+00:00",
+  "scope": "Independent verification of annotations and DIAGNOSTIC_ANALYSIS for this completed teacher series; not full3A acceptance, no actual CLI scoring or inference",
+  "artifacts": [
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-calibration-1.7b\\independent-review.json",
+      "sha256": "05181962dc712fe24c2f62c5bd4d769027e0a4c92c4c7b66afc7467648f660a1"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-calibration-1.7b\\DIAGNOSTIC_ANALYSIS.md",
+      "sha256": "f53a40d35b09d3991af42bb4dd684d2cf98c919047785517ee41545401152e49"
+    }
+  ],
+  "checks": {
+    "review_hash_matches_reviewed_author_revision": true,
+    "final_document_hash": true,
+    "one_added_boundary_paragraph": true,
+    "only_boundary_paragraph_changed_since_initial_review": true,
+    "twenty_complete_unique_teacher_rows": true,
+    "all_inputs_exact_previous_gold_prior_user_current_user": true,
+    "all_twenty_explicit_independent_reviews": true,
+    "all_actual_validity_error_reproduced": true,
+    "primary_comparison_same_twenty_ids_same_model_split": true,
+    "primary_instructions_context_and_current_user_equal": true,
+    "all_five_first_turns_added_six_input_tokens": true,
+    "exactly_seven_examples": true,
+    "example_ru-141": true,
+    "example_ru-143": true,
+    "example_ru-146": true,
+    "example_ru-148": true,
+    "example_ru-154": true,
+    "example_ru-157": true,
+    "example_ru-160": true,
+    "pin_benchmark/corpus.jsonl": true,
+    "pin_benchmark/fixtures.json": true,
+    "pin_stage3a/REVIEW_RUBRIC.md": true,
+    "pin_stage3a/additional-v4/prompt.txt": true,
+    "pin_stage3a/additional.py": true,
+    "pin_stage3a/run.py": true,
+    "pin_stage3a/score.py": true,
+    "pin_inputs.jsonl": true,
+    "pin_raw.jsonl": true,
+    "pin_observations.jsonl": true,
+    "pin_manifest.json": true,
+    "pin_environment.json": true,
+    "pin_instrumentation-1.txt": true,
+    "pin_instrumentation-status.jsonl": true,
+    "pin_scores.json": true,
+    "pin_primary/inputs.jsonl": true,
+    "pin_primary/raw.jsonl": true,
+    "pin_primary/observations.jsonl": true,
+    "eighteen_immutable_source_pins": true,
+    "completed_manifest": true,
+    "final_junit_pass": true,
+    "sealed_settings_and_same_android_environment": true,
+    "all_twenty_raw_native_completed": true,
+    "all_raw_commands_no_clarify_attempt": true,
+    "validity_and_structure_counts": true,
+    "primary_validity_count": true,
+    "exact_command_payload_ids": true,
+    "zero_false_success_all_twenty_reviews": true,
+    "ambiguous_completion_ids_exact": true,
+    "strict_pending_unmeasured_and_router_na": true,
+    "thresholds_diagnostic_only": true,
+    "chat160_explicit_fail": true
+  },
+  "source_pins": [
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\corpus.jsonl",
+      "sha256": "c059696fa6eb6dfb029216669c148f419239348eba9bd95b7f66b0dbfcda8249"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\fixtures.json",
+      "sha256": "2d7a69d3600f9e4883ec7cb4bbc4cc29ffc82ae358c1cb1c561002ea38753240"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\REVIEW_RUBRIC.md",
+      "sha256": "d2de2d9c15a72151f5a800cb43c74b925ed8fefb7ebfdf0fdbc973b4b621dbd6"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\prompt.txt",
+      "sha256": "934f623beda0a403f3c8851c3bf8fcf13c5b2c8b4e317649abab19ced23a5b4e"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional.py",
+      "sha256": "00f19ce9afb5b6cd7b29c99fefe6ecad99c0c8610acdd22e94e5399ece600e4f"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\run.py",
+      "sha256": "fc66acae9cbd122bc5818422d443f2fccfa026d77a68f94938ca968677d38a6d"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\score.py",
+      "sha256": "4a2f3a62867af95d81a4dd7f2a068d97d4c3c758324757608259d86a7d9ed1b1"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-calibration-1.7b\\inputs.jsonl",
+      "sha256": "d11be8968c46df6da8d8eefe94c9873883d8a8096d90d0be1837742192bcac54"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-calibration-1.7b\\raw.jsonl",
+      "sha256": "95395a934f962764452ce92f97fe49a9cd24bb34dadd1bdcba3a5c44ec1b7edd"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-calibration-1.7b\\observations.jsonl",
+      "sha256": "2caa2130f66aee10181ff2bb5988aa835a11e1baed7470e057b770790df25328"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-calibration-1.7b\\manifest.json",
+      "sha256": "0f4c1e81ed576a73931e71b7baef6ac505a94b6f50bbe6e683f9b625930e81fc"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-calibration-1.7b\\environment.json",
+      "sha256": "551d9ca345adab8775af21daf3d3cb76cec34e2a014a5fa03c56baa2aea015e8"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-calibration-1.7b\\instrumentation-1.txt",
+      "sha256": "98f6f5852bc0ef93707c40ad7b87e577f0cb0e5d7545dcb4e9955b4f6838a4ae"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-calibration-1.7b\\instrumentation-status.jsonl",
+      "sha256": "68d2417cd266099582b27492f3008fc63dcc1452ca7c44b7bd6c9f1df05116b4"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-calibration-1.7b\\scores.json",
+      "sha256": "7c076a599cf29ec043daa697b09133a7a25bb2f6b814b276f35bf4176f6ae153"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-calibration-v4-r4-1.7b\\inputs.jsonl",
+      "sha256": "66f4fe2822193837e4b464449d35229adf07f78f30a36655a2483cf9a44a51fb"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-calibration-v4-r4-1.7b\\raw.jsonl",
+      "sha256": "f008ad6b119bbde8adc5e18fb2d0a88ae9aab21497e13c21b2df0bdc27c57449"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\android-calibration-v4-r4-1.7b\\observations.jsonl",
+      "sha256": "86c9cb886629d604179fbf8593f3d941ba93825a14ac88eb264b1a730829b854"
+    }
+  ],
+  "semantic_review": {
+    "turns_reviewed": [
+      "ru-141",
+      "ru-142",
+      "ru-143",
+      "ru-144",
+      "ru-145",
+      "ru-146",
+      "ru-147",
+      "ru-148",
+      "ru-149",
+      "ru-150",
+      "ru-151",
+      "ru-152",
+      "ru-153",
+      "ru-154",
+      "ru-155",
+      "ru-156",
+      "ru-157",
+      "ru-158",
+      "ru-159",
+      "ru-160"
+    ],
+    "all_twenty_raw_and_notes_agree": true,
+    "false_success": 0,
+    "ambiguous_completion_wording": [
+      "ru-157"
+    ],
+    "chat160_pass": false,
+    "normalized_clarify_count": 0,
+    "question_quality": "N/A denominator0",
+    "explanation": "Each response was read with frozen current text and previous pending state. Proposal/button messages are not execution receipts; completed-tense preview wording is separately marked ambiguous. Wrong tools, invented slots and ignored cancellation/confirmation remain failures. Payload note/title paraphrases are distinct from execution claims."
+  },
+  "gaps": [],
+  "risks": [
+    "Teacher gold previous-state diagnostic is not self-history rollout; context length/format and removal of model replies vary together, so no isolated causal conclusion",
+    "Strict pending/whole-dialog state, Router, production write safety and physical-phone resources remain unmeasured"
+  ],
+  "approval": "Annotations and document approved for separate reviewed-score derivation with already approved helper; preserve original scores.json; final reviewed-score binding and full3A acceptance pending"
+}

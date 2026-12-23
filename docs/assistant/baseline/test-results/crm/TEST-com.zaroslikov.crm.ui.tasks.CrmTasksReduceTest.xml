@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.crm.ui.tasks.CrmTasksReduceTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:39.939Z" hostname="IMPERATOR" time="0.014">
+  <properties/>
+  <testcase name="завтра на стыке годов" classname="com.zaroslikov.crm.ui.tasks.CrmTasksReduceTest" time="0.005"/>
+  <testcase name="отметка переносит задачу в выполненные" classname="com.zaroslikov.crm.ui.tasks.CrmTasksReduceTest" time="0.002"/>
+  <testcase name="имя клиента подставляется по clientId" classname="com.zaroslikov.crm.ui.tasks.CrmTasksReduceTest" time="0.0"/>
+  <testcase name="выполненные группируются по датам, свежие сверху" classname="com.zaroslikov.crm.ui.tasks.CrmTasksReduceTest" time="0.002"/>
+  <testcase name="активные группируются просрочено, сегодня, завтра, затем по датам" classname="com.zaroslikov.crm.ui.tasks.CrmTasksReduceTest" time="0.0"/>
+  <testcase name="создание задачи закрывает лист" classname="com.zaroslikov.crm.ui.tasks.CrmTasksReduceTest" time="0.001"/>
+  <testcase name="подтверждение удаления убирает задачу и закрывает диалог" classname="com.zaroslikov.crm.ui.tasks.CrmTasksReduceTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

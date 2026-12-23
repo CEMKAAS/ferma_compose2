@@ -1,0 +1,10 @@
+{
+  "environment": "x86_64 Emulator",
+  "passed": false,
+  "expectedTests": 1,
+  "statuses": [
+    "1"
+  ],
+  "adbExit": 0,
+  "hostTimeout": false
+}

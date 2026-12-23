@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-28T21:20:12.009879+00:00",
+  "cwd": "D:\\Work\\_Project\\ferma_compose2",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "disk_before_models": {
+    "C:/": {
+      "total": 337851379712,
+      "used": 318897225728,
+      "free": 18954153984
+    },
+    "D:/": {
+      "total": 684720123904,
+      "used": 334078562304,
+      "free": 350641561600
+    }
+  },
+  "adb_devices": "List of devices attached\n\n",
+  "head": "ba01798b9dd090c58277e0040381c89aa621e3e6",
+  "device_runtime": "not measured: no ADB devices",
+  "RTK.md": "referenced by provided instructions but absent in workspace root"
+}

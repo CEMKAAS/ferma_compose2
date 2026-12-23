@@ -1,0 +1,200 @@
+[
+  {
+    "repo": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "license": "apache-2.0",
+    "files": [
+      {
+        "name": "model.safetensors",
+        "bytes": 1503300328,
+        "lfs": {
+          "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+          "size": 1503300328,
+          "pointerSize": 135
+        }
+      }
+    ],
+    "q4_k_m": {
+      "status": "produced; GGUF structure validated",
+      "path": ".llama-stage2/models/qwen3-0.6b-q4_k_m.gguf",
+      "bytes": 484220288,
+      "sha256": "373db06783953f0981572d008f183eb2167b93304f5adbf7c4ce6ed6a91ee437",
+      "architecture": "qwen3",
+      "file_type": 15,
+      "tensor_count": 311,
+      "tensor_types": {
+        "Q6_K": 29,
+        "F32": 113,
+        "Q4_K": 169
+      }
+    },
+    "source_verified": [
+      {
+        "path": ".llama-stage2/models/Qwen3-0.6B/model.safetensors",
+        "bytes": 1503300328,
+        "sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b"
+      }
+    ],
+    "license_file": {
+      "path": ".llama-stage2/models/Qwen3-0.6B/LICENSE",
+      "bytes": 11343,
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+    },
+    "f16": {
+      "path": ".llama-stage2/models/qwen3-0.6b-f16.gguf",
+      "bytes": 1509347712,
+      "sha256": "74878aba1d10648eae3d6cfef822f8c59ce3217b3808b35fce2dd02d975952a2"
+    },
+    "converter_runtime_revision": "171527522610996f5f0acf12334e185156ca8f44",
+    "converter": {
+      "path": ".llama-stage2/llama.cpp/convert_hf_to_gguf.py",
+      "bytes": 15520,
+      "sha256": "6b404eb7164d3fa4418ff0b8f81fa50d59ad47a7308a8a4ee720c67199b6e005"
+    },
+    "quantizer": {
+      "path": ".llama-stage2/host/bin/llama-quantize.exe",
+      "bytes": 7459328,
+      "sha256": "53b4655eabb3c678f6af1ff7076e114372d8627e4bda600af7d930a9c39e8d4a"
+    },
+    "conversion_command": ".llama-stage2/venv/Scripts/python.exe .llama-stage2/llama.cpp/convert_hf_to_gguf.py .llama-stage2/models/Qwen3-0.6B --outfile .llama-stage2/models/qwen3-0.6b-f16.gguf --outtype f16",
+    "quantization_command": ".llama-stage2/host/bin/llama-quantize.exe .llama-stage2/models/qwen3-0.6b-f16.gguf .llama-stage2/models/qwen3-0.6b-q4_k_m.gguf Q4_K_M 4",
+    "host_validation": {
+      "status": "PASS",
+      "environment": "Windows x86_64 host; not Android",
+      "command": [
+        "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\host\\bin\\llama-cli.exe",
+        "-m",
+        "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\models\\qwen3-0.6b-q4_k_m.gguf",
+        "--check-tensors",
+        "--no-warmup",
+        "--single-turn",
+        "-c",
+        "256",
+        "-t",
+        "2",
+        "-n",
+        "1",
+        "-p",
+        "Hello"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "docs/assistant/stage2/evidence/host-load-0.6b-2026-11-29.log",
+        "bytes": 1012,
+        "sha256": "f0431940950f83c249b493d83e21ef6ce4abafbcc56c3aec3a97418a782786a9"
+      }
+    },
+    "host_libraries": [],
+    "converter_dependencies": {
+      "path": "docs/assistant/stage2/evidence/converter-dependencies-2026-11-29.txt",
+      "bytes": 511,
+      "sha256": "b45f77d1f081880abcf033373a45416ba95464f28ac44d7b1ea0009a021e9774"
+    }
+  },
+  {
+    "repo": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "license": "apache-2.0",
+    "files": [
+      {
+        "name": "model-00001-of-00002.safetensors",
+        "bytes": 3441185608,
+        "lfs": {
+          "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5",
+          "size": 3441185608,
+          "pointerSize": 135
+        }
+      },
+      {
+        "name": "model-00002-of-00002.safetensors",
+        "bytes": 622329984,
+        "lfs": {
+          "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9",
+          "size": 622329984,
+          "pointerSize": 134
+        }
+      }
+    ],
+    "q4_k_m": {
+      "status": "produced; GGUF structure validated",
+      "path": ".llama-stage2/models/qwen3-1.7b-q4_k_m.gguf",
+      "bytes": 1282439552,
+      "sha256": "b7a7dfc98e59b4ceb2abaa822c683ec9c2471ff4c54db7536eaa5008c38432af",
+      "architecture": "qwen3",
+      "file_type": 15,
+      "tensor_count": 311,
+      "tensor_types": {
+        "Q6_K": 29,
+        "F32": 113,
+        "Q4_K": 169
+      }
+    },
+    "source_verified": [
+      {
+        "path": ".llama-stage2/models/Qwen3-1.7B/model-00001-of-00002.safetensors",
+        "bytes": 3441185608,
+        "sha256": "169ad53ec313c3a34b06c0809216e4fc072cce444a5d4ff2b59690d064130ed5"
+      },
+      {
+        "path": ".llama-stage2/models/Qwen3-1.7B/model-00002-of-00002.safetensors",
+        "bytes": 622329984,
+        "sha256": "912becff8d60672aa8628ef08c05898d9adf17c2ad4ae3caf99b065622fdeff9"
+      }
+    ],
+    "license_file": {
+      "path": ".llama-stage2/models/Qwen3-1.7B/LICENSE",
+      "bytes": 11343,
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e"
+    },
+    "f16": {
+      "path": ".llama-stage2/models/qwen3-1.7b-f16.gguf",
+      "bytes": 4069679488,
+      "sha256": "fc14489d533f56104b2285b9e1a328d88edb1813b3d99ed94a8d619f5ba61738"
+    },
+    "converter_runtime_revision": "171527522610996f5f0acf12334e185156ca8f44",
+    "converter": {
+      "path": ".llama-stage2/llama.cpp/convert_hf_to_gguf.py",
+      "bytes": 15520,
+      "sha256": "6b404eb7164d3fa4418ff0b8f81fa50d59ad47a7308a8a4ee720c67199b6e005"
+    },
+    "quantizer": {
+      "path": ".llama-stage2/host/bin/llama-quantize.exe",
+      "bytes": 7459328,
+      "sha256": "53b4655eabb3c678f6af1ff7076e114372d8627e4bda600af7d930a9c39e8d4a"
+    },
+    "host_libraries": [],
+    "converter_dependencies": {
+      "path": "docs/assistant/stage2/evidence/converter-dependencies-2026-11-29.txt",
+      "bytes": 511,
+      "sha256": "b45f77d1f081880abcf033373a45416ba95464f28ac44d7b1ea0009a021e9774"
+    },
+    "conversion_command": ".llama-stage2/venv/Scripts/python.exe .llama-stage2/llama.cpp/convert_hf_to_gguf.py .llama-stage2/models/Qwen3-1.7B --outfile .llama-stage2/models/qwen3-1.7b-f16.gguf --outtype f16",
+    "quantization_command": ".llama-stage2/host/bin/llama-quantize.exe .llama-stage2/models/qwen3-1.7b-f16.gguf .llama-stage2/models/qwen3-1.7b-q4_k_m.gguf Q4_K_M 4",
+    "host_validation": {
+      "status": "PASS",
+      "environment": "Windows x86_64 host; not Android",
+      "command": [
+        "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\host\\bin\\llama-cli.exe",
+        "-m",
+        "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\models\\qwen3-1.7b-q4_k_m.gguf",
+        "--check-tensors",
+        "--no-warmup",
+        "--single-turn",
+        "-c",
+        "256",
+        "-t",
+        "2",
+        "-n",
+        "1",
+        "-p",
+        "Hello"
+      ],
+      "exit_code": 0,
+      "log": {
+        "path": "docs/assistant/stage2/evidence/host-load-1.7b-2026-11-29.log",
+        "bytes": 1011,
+        "sha256": "ac54c8e60175a2b91562b7780ceeac7977c7c370325afac9f59b6e8f82f59917"
+      }
+    }
+  }
+]

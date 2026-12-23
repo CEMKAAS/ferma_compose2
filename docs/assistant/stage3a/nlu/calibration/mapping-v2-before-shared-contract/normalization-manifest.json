@@ -1,0 +1,34 @@
+{
+  "normalizer": {
+    "path": "docs\\assistant\\stage3a\\nlu\\normalize.py",
+    "sha256": "534a8b9eb603b62bbdebbdb7323f416d28795aac464350c3a8e8ff4d2634448e"
+  },
+  "inputs": [
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\calibration\\raw.jsonl",
+      "sha256": "f96e4534f7990b913c91c9dab9d181a705f54dedaecd2af56fe5fe0c6fd46fbc"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\calibration\\input.jsonl",
+      "sha256": "0acc2642b8b2a2dbf6760f336c433df5cdbcd89a1db82fc649ff278eaa8d1427"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\fixtures.json",
+      "sha256": "2d7a69d3600f9e4883ec7cb4bbc4cc29ffc82ae358c1cb1c561002ea38753240"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\calibration\\normalized.jsonl",
+      "sha256": "a38fc611c4572186cb7e7335f60901ec6af05b0e7d76e6cdef24064fedda75bf"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\calibration\\normalization-diagnostics.jsonl",
+      "sha256": "95063ec3f7c13e553f82ce66015f6f4a8d2334629c8bd04f5091f163106f8ffd"
+    }
+  ],
+  "state_matching": "evaluator only; exact full state content incl input_history; unmatched states retained",
+  "json_valid_scope": "structural normalized adapter output; semantic command errors reported separately",
+  "gold_access": "Only scoring pass after all normalization is complete",
+  "initial_mapping_preserved": "mapping-v1-before-stock-period-correction; stock/animals period ignored by actual AnalyticsService"
+}

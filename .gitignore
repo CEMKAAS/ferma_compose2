@@ -31,3 +31,8 @@ data/schemas/
 
 # Служебное состояние oh-my-claudecode
 .omc/
+/.llama-stage2/
+assistant/llm/build/
+assistant/llm/.cxx/
+/stage2-build.log
+/stage2-checks.log

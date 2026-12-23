@@ -29,7 +29,8 @@ class Migration_7_8Test {
         helper.runMigrationsAndValidate(name, 8, true, MIGRATION_7_8).close()
 
         val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val database = Room.databaseBuilder(context, TodoDatabase::class.java, name).build()
+        val database = Room.databaseBuilder(context, TodoDatabase::class.java, name)
+            .addMigrations(MIGRATION_8_9).build()
         try {
             val assignee = database.todoAssigneeDao().getProfiles(7).first().single().toDomain()
             assertEquals(TodoAssigneeProfile(firstName = "Иван Иванов"), assignee.profile)

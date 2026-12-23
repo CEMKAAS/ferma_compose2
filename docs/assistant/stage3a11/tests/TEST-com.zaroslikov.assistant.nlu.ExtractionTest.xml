@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.assistant.nlu.ExtractionTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-17T11:17:12.293Z" hostname="IMPERATOR" time="0.024">
+  <properties/>
+  <testcase name="expenseNeedsPriceBasis" classname="com.zaroslikov.assistant.nlu.ExtractionTest" time="0.012"/>
+  <testcase name="groupMarkerRestrictsCandidates" classname="com.zaroslikov.assistant.nlu.ExtractionTest" time="0.001"/>
+  <testcase name="noteNumbersAndDatesAreNotBusinessFields" classname="com.zaroslikov.assistant.nlu.ExtractionTest" time="0.003"/>
+  <testcase name="contradictoryPriceDoesNotBecomeTotal" classname="com.zaroslikov.assistant.nlu.ExtractionTest" time="0.001"/>
+  <testcase name="amountAloneDoesNotSupplyProductQuantity" classname="com.zaroslikov.assistant.nlu.ExtractionTest" time="0.002"/>
+  <testcase name="sameNamedShopsNeedBranch" classname="com.zaroslikov.assistant.nlu.ExtractionTest" time="0.003"/>
+  <testcase name="unitRateDoesNotInventOneLitre" classname="com.zaroslikov.assistant.nlu.ExtractionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

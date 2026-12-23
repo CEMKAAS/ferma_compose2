@@ -1,0 +1,12 @@
+Offline speech for FermaCompose2, debug builds
+
+sherpa-onnx v2.0.3, k2-fsa contributors, Apache-2.0 (sherpa-apache.txt)
+https://github.com/k2-fsa/sherpa-onnx/releases/tag/v2.0.3
+Includes ONNX Runtime, Microsoft Corporation, MIT (sherpa-onnxruntime.txt).
+
+Russian Zipformer INT8, tokens and reference recording voice/ru.wav (test.wav)
+Alpha Cephei Inc., Apache-2.0 (sherpa-apache.txt)
+https://huggingface.co/alphacep/vosk-model-small-ru/tree/4d68c4017bcfa44e2a79581f7933339e916a35da
+
+Silero VAD v6.3, Silero Team, MIT (license.txt in silero-vad-1.fmpack)
+https://github.com/snakers4/silero-vad/tree/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01

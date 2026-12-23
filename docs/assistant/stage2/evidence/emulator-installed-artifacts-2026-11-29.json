@@ -1,0 +1,23 @@
+{
+  "environment": "x86_64 Emulator",
+  "serial": "emulator-5556",
+  "apk_sha256": "089f1967ded957cbcca959ec5d312404c5c9732bab0072472bd35246b6d2f050",
+  "native_entries": [
+    "lib/arm64-v8a/libferma_llm.so",
+    "lib/arm64-v8a/libggml-base.so",
+    "lib/arm64-v8a/libggml-cpu.so",
+    "lib/arm64-v8a/libggml.so",
+    "lib/arm64-v8a/libllama.so",
+    "lib/x86_64/libferma_llm.so",
+    "lib/x86_64/libggml-base.so",
+    "lib/x86_64/libggml-cpu.so",
+    "lib/x86_64/libggml.so",
+    "lib/x86_64/libllama.so"
+  ],
+  "device_sha256": {
+    "exit": 0,
+    "stdout": "373db06783953f0981572d008f183eb2167b93304f5adbf7c4ce6ed6a91ee437  files/qwen3-0.6b-q4_k_m.gguf\nb7a7dfc98e59b4ceb2abaa822c683ec9c2471ff4c54db7536eaa5008c38432af  files/qwen3-1.7b-q4_k_m.gguf\n",
+    "stderr": ""
+  },
+  "build": "Android debug / native RelWithDebInfo -O2 -g -DNDEBUG"
+}

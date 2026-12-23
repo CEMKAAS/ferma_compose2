@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.domain.models.animal.breed.DomainAnimalBreedTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:34.061Z" hostname="IMPERATOR" time="0.045">
+  <properties/>
+  <testcase name="свой тип сравнивается по названию" classname="com.zaroslikov.domain.models.animal.breed.DomainAnimalBreedTest" time="0.037"/>
+  <testcase name="породы только своего вида, независимо от пола в названии" classname="com.zaroslikov.domain.models.animal.breed.DomainAnimalBreedTest" time="0.001"/>
+  <testcase name="без типа подсказок нет" classname="com.zaroslikov.domain.models.animal.breed.DomainAnimalBreedTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,40 @@
+﻿D:\Work\_Project\ferma_compose2\assistant\llm\build\intermediates\cxx\Debug\654h6w1j\obj\arm64-v8a\libferma_llm.so
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x01ae60 0x01ae60 R E 0x4000
+  LOAD           0x01ae60 0x000000000001ee60 0x000000000001ee60 0x000718 0x0011a0 RW  0x4000
+  LOAD           0x01b578 0x0000000000023578 0x0000000000023578 0x000038 0x000908 RW  0x4000
+D:\Work\_Project\ferma_compose2\assistant\llm\build\intermediates\cxx\Debug\654h6w1j\obj\arm64-v8a\libggml-base.so
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x1ae440 0x1ae440 R E 0x1000
+  LOAD           0x1ae440 0x00000000001af440 0x00000000001af440 0x006220 0x006bc0 RW  0x1000
+  LOAD           0x1b4660 0x00000000001b6660 0x00000000001b6660 0x000998 0x001bd0 RW  0x1000
+D:\Work\_Project\ferma_compose2\assistant\llm\build\intermediates\cxx\Debug\654h6w1j\obj\arm64-v8a\libggml-cpu.so
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x1c0410 0x1c0410 R E 0x1000
+  LOAD           0x1c0410 0x00000000001c1410 0x00000000001c1410 0x002458 0x002bf0 RW  0x1000
+  LOAD           0x1c2868 0x00000000001c4868 0x00000000001c4868 0x000108 0x085840 RW  0x1000
+D:\Work\_Project\ferma_compose2\assistant\llm\build\intermediates\cxx\Debug\654h6w1j\obj\arm64-v8a\libggml.so
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x030ce0 0x030ce0 R E 0x1000
+  LOAD           0x030ce0 0x0000000000031ce0 0x0000000000031ce0 0x0008a0 0x001320 RW  0x1000
+  LOAD           0x031580 0x0000000000033580 0x0000000000033580 0x000028 0x0008b0 RW  0x1000
+D:\Work\_Project\ferma_compose2\assistant\llm\build\intermediates\cxx\Debug\654h6w1j\obj\arm64-v8a\libllama.so
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0xbace90 0xbace90 R E 0x1000
+  LOAD           0xbace90 0x0000000000bade90 0x0000000000bade90 0x02c7f0 0x02d170 RW  0x1000
+  LOAD           0xbd9680 0x0000000000bdb680 0x0000000000bdb680 0x000938 0x003600 RW  0x1000
+D:\Work\_Project\ferma_compose2\assistant\llm\build\intermediates\cxx\Debug\654h6w1j\obj\x86_64\libferma_llm.so
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x019c30 0x019c30 R E 0x4000
+  LOAD           0x019c30 0x000000000001dc30 0x000000000001dc30 0x0006d8 0x0013d0 RW  0x4000
+  LOAD           0x01a308 0x0000000000022308 0x0000000000022308 0x000038 0x0008f8 RW  0x4000
+D:\Work\_Project\ferma_compose2\assistant\llm\build\intermediates\cxx\Debug\654h6w1j\obj\x86_64\libggml-base.so
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x1a7df0 0x1a7df0 R E 0x1000
+  LOAD           0x1a7df0 0x00000000001a8df0 0x00000000001a8df0 0x0061b8 0x006210 RW  0x1000
+  LOAD           0x1adfb0 0x00000000001affb0 0x00000000001affb0 0x0009b8 0x001bf0 RW  0x1000
+D:\Work\_Project\ferma_compose2\assistant\llm\build\intermediates\cxx\Debug\654h6w1j\obj\x86_64\libggml-cpu.so
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x1b0870 0x1b0870 R E 0x1000
+  LOAD           0x1b0870 0x00000000001b1870 0x00000000001b1870 0x002428 0x002790 RW  0x1000
+  LOAD           0x1b2ca0 0x00000000001b4ca0 0x00000000001b4ca0 0x000110 0x085850 RW  0x1000
+D:\Work\_Project\ferma_compose2\assistant\llm\build\intermediates\cxx\Debug\654h6w1j\obj\x86_64\libggml.so
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0x02f0e0 0x02f0e0 R E 0x1000
+  LOAD           0x02f0e0 0x00000000000300e0 0x00000000000300e0 0x000840 0x000f20 RW  0x1000
+  LOAD           0x02f920 0x0000000000031920 0x0000000000031920 0x000028 0x0008b0 RW  0x1000
+D:\Work\_Project\ferma_compose2\assistant\llm\build\intermediates\cxx\Debug\654h6w1j\obj\x86_64\libllama.so
+  LOAD           0x000000 0x0000000000000000 0x0000000000000000 0xbe9480 0xbe9480 R E 0x1000
+  LOAD           0xbe9480 0x0000000000bea480 0x0000000000bea480 0x02c7c8 0x02cb80 RW  0x1000
+  LOAD           0xc15c50 0x0000000000c17c50 0x0000000000c17c50 0x000938 0x003620 RW  0x1000

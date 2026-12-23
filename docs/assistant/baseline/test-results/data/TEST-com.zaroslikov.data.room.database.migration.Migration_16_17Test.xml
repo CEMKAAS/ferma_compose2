@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.data.room.database.migration.Migration_16_17Test" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:36.251Z" hostname="IMPERATOR" time="0.001">
+  <properties/>
+  <testcase name="старая таблица удаляется только после переноса продукции" classname="com.zaroslikov.data.room.database.migration.Migration_16_17Test" time="0.001"/>
+  <testcase name="миграция совпадает с эталоном построчно" classname="com.zaroslikov.data.room.database.migration.Migration_16_17Test" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

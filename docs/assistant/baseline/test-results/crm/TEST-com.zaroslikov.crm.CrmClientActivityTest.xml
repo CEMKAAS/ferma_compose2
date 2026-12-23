@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.crm.CrmClientActivityTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:39.535Z" hostname="IMPERATOR" time="0.032">
+  <properties/>
+  <testcase name="new_whenFirstPurchaseWithin30Days" classname="com.zaroslikov.crm.CrmClientActivityTest" time="0.023"/>
+  <testcase name="active_whenBoughtWithin90Days" classname="com.zaroslikov.crm.CrmClientActivityTest" time="0.0"/>
+  <testcase name="missingFirstDate_usesLastDate" classname="com.zaroslikov.crm.CrmClientActivityTest" time="0.001"/>
+  <testcase name="noSales_whenNoPurchaseDates" classname="com.zaroslikov.crm.CrmClientActivityTest" time="0.0"/>
+  <testcase name="inactive_whenLastPurchaseOlderThan90Days" classname="com.zaroslikov.crm.CrmClientActivityTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

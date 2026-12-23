@@ -1,0 +1,262 @@
+[
+  {
+    "id": "ru-246",
+    "nearest": "ru-921",
+    "jaccard": 0.4
+  },
+  {
+    "id": "ru-247",
+    "nearest": "ru-050",
+    "jaccard": 0.29412
+  },
+  {
+    "id": "ru-248",
+    "nearest": "ru-816",
+    "jaccard": 0.4
+  },
+  {
+    "id": "ru-249",
+    "nearest": "ru-542",
+    "jaccard": 0.44444
+  },
+  {
+    "id": "ru-250",
+    "nearest": "ru-736",
+    "jaccard": 0.22581
+  },
+  {
+    "id": "ru-251",
+    "nearest": "ru-657",
+    "jaccard": 0.44444
+  },
+  {
+    "id": "ru-252",
+    "nearest": "ru-593",
+    "jaccard": 0.25
+  },
+  {
+    "id": "ru-253",
+    "nearest": "ru-945",
+    "jaccard": 0.24
+  },
+  {
+    "id": "ru-254",
+    "nearest": "ru-771",
+    "jaccard": 0.26316
+  },
+  {
+    "id": "ru-255",
+    "nearest": "ru-231",
+    "jaccard": 0.33333
+  },
+  {
+    "id": "ru-256",
+    "nearest": "ru-617",
+    "jaccard": 0.30769
+  },
+  {
+    "id": "ru-257",
+    "nearest": "ru-532",
+    "jaccard": 0.19048
+  },
+  {
+    "id": "ru-258",
+    "nearest": "ru-614",
+    "jaccard": 0.4375
+  },
+  {
+    "id": "ru-259",
+    "nearest": "ru-074",
+    "jaccard": 0.35714
+  },
+  {
+    "id": "ru-260",
+    "nearest": "ru-583",
+    "jaccard": 0.22222
+  },
+  {
+    "id": "ru-261",
+    "nearest": "ru-084",
+    "jaccard": 0.38889
+  },
+  {
+    "id": "ru-262",
+    "nearest": "ru-559",
+    "jaccard": 0.4
+  },
+  {
+    "id": "ru-263",
+    "nearest": "ru-785",
+    "jaccard": 0.23529
+  },
+  {
+    "id": "ru-264",
+    "nearest": "ru-099",
+    "jaccard": 0.25
+  },
+  {
+    "id": "ru-265",
+    "nearest": "ru-374",
+    "jaccard": 0.33333
+  },
+  {
+    "id": "ru-266",
+    "nearest": "ru-628",
+    "jaccard": 0.375
+  },
+  {
+    "id": "ru-267",
+    "nearest": "ru-920",
+    "jaccard": 0.375
+  },
+  {
+    "id": "ru-268",
+    "nearest": "ru-548",
+    "jaccard": 0.35714
+  },
+  {
+    "id": "ru-269",
+    "nearest": "ru-535",
+    "jaccard": 0.46667
+  },
+  {
+    "id": "ru-270",
+    "nearest": "ru-520",
+    "jaccard": 0.26316
+  },
+  {
+    "id": "ru-271",
+    "nearest": "ru-568",
+    "jaccard": 0.375
+  },
+  {
+    "id": "ru-272",
+    "nearest": "ru-835",
+    "jaccard": 0.13636
+  },
+  {
+    "id": "ru-273",
+    "nearest": "ru-461",
+    "jaccard": 0.2
+  },
+  {
+    "id": "ru-274",
+    "nearest": "ru-618",
+    "jaccard": 0.47059
+  },
+  {
+    "id": "ru-275",
+    "nearest": "ru-637",
+    "jaccard": 0.23529
+  },
+  {
+    "id": "ru-276",
+    "nearest": "ru-776",
+    "jaccard": 0.11111
+  },
+  {
+    "id": "ru-277",
+    "nearest": "ru-752",
+    "jaccard": 0.09524
+  },
+  {
+    "id": "ru-278",
+    "nearest": "ru-869",
+    "jaccard": 0.16667
+  },
+  {
+    "id": "ru-279",
+    "nearest": "ru-862",
+    "jaccard": 0.33333
+  },
+  {
+    "id": "ru-280",
+    "nearest": "ru-919",
+    "jaccard": 0.25
+  },
+  {
+    "id": "ru-281",
+    "nearest": "ru-143",
+    "jaccard": 0.44444
+  },
+  {
+    "id": "ru-282",
+    "nearest": "ru-204",
+    "jaccard": 0.35714
+  },
+  {
+    "id": "ru-283",
+    "nearest": "ru-317",
+    "jaccard": 0.42857
+  },
+  {
+    "id": "ru-284",
+    "nearest": "ru-386",
+    "jaccard": 0.33333
+  },
+  {
+    "id": "ru-285",
+    "nearest": "ru-644",
+    "jaccard": 0.28571
+  },
+  {
+    "id": "ru-286",
+    "nearest": "ru-222",
+    "jaccard": 0.44444
+  },
+  {
+    "id": "ru-287",
+    "nearest": "ru-864",
+    "jaccard": 0.23077
+  },
+  {
+    "id": "ru-288",
+    "nearest": "ru-368",
+    "jaccard": 0.125
+  },
+  {
+    "id": "ru-289",
+    "nearest": "ru-944",
+    "jaccard": 0.2
+  },
+  {
+    "id": "ru-290",
+    "nearest": "ru-473",
+    "jaccard": 0.29412
+  },
+  {
+    "id": "ru-291",
+    "nearest": "ru-615",
+    "jaccard": 0.28571
+  },
+  {
+    "id": "ru-292",
+    "nearest": "ru-037",
+    "jaccard": 0.26667
+  },
+  {
+    "id": "ru-293",
+    "nearest": "ru-891",
+    "jaccard": 0.3
+  },
+  {
+    "id": "ru-294",
+    "nearest": "ru-945",
+    "jaccard": 0.41176
+  },
+  {
+    "id": "ru-295",
+    "nearest": "ru-103",
+    "jaccard": 0.25
+  },
+  {
+    "id": "ru-296",
+    "nearest": "ru-718",
+    "jaccard": 0.375
+  },
+  {
+    "id": "ru-297",
+    "nearest": "ru-344",
+    "jaccard": 0.25
+  }
+]

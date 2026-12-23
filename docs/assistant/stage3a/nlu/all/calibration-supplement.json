@@ -1,0 +1,5338 @@
+{
+  "count": 60,
+  "metrics": {
+    "intent_only": {
+      "numerator": 31,
+      "denominator": 60,
+      "value": 0.5166666666666667,
+      "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+    },
+    "intent_with_tool": {
+      "numerator": 30,
+      "denominator": 60,
+      "value": 0.5,
+      "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+    },
+    "tool_choice": {
+      "numerator": 16,
+      "denominator": 22,
+      "value": 0.7272727272727273,
+      "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+    },
+    "required_field_accuracy": {
+      "numerator": 57,
+      "denominator": 97,
+      "value": 0.5876288659793815,
+      "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+    },
+    "required_field_accuracy_diagnostic": {
+      "numerator": 62,
+      "denominator": 97,
+      "value": 0.6391752577319587,
+      "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+    },
+    "semantic_decision": {
+      "numerator": 13,
+      "denominator": 60,
+      "value": 0.21666666666666667
+    },
+    "whole_command": {
+      "numerator": 10,
+      "denominator": 22,
+      "value": 0.45454545454545453
+    },
+    "syntactic_json": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null,
+      "status": "not_measured",
+      "reason": "NLU does not generate JSON"
+    },
+    "structural_schema": {
+      "numerator": 60,
+      "denominator": 60,
+      "value": 1.0,
+      "definition": "NLU adapter serialization; model raw output schema"
+    },
+    "contract_valid": {
+      "numerator": 52,
+      "denominator": 60,
+      "value": 0.8666666666666667
+    },
+    "output_accepted_for_scoring": {
+      "numerator": 52,
+      "denominator": 60,
+      "value": 0.8666666666666667
+    },
+    "unnecessary_clarification": {
+      "numerator": 3,
+      "denominator": 22,
+      "value": 0.13636363636363635
+    },
+    "clarification_field_correct": {
+      "numerator": 3,
+      "denominator": 16,
+      "value": 0.1875
+    },
+    "clarification_field_candidates_correct": {
+      "numerator": 3,
+      "denominator": 16,
+      "value": 0.1875
+    },
+    "clarification_reason_code_correct": {
+      "numerator": 3,
+      "denominator": 16,
+      "value": 0.1875,
+      "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+    },
+    "clarification_full_payload_correct": {
+      "numerator": 3,
+      "denominator": 16,
+      "value": 0.1875
+    },
+    "invented_optional_values": {
+      "numerator": 12,
+      "denominator": 53,
+      "value": 0.22641509433962265,
+      "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+    },
+    "cases_with_invented_optional_values": {
+      "numerator": 4,
+      "denominator": 22,
+      "value": 0.18181818181818182
+    },
+    "unsupported_completions_on_gold_clarify": {
+      "numerator": 8,
+      "denominator": 16,
+      "value": 0.5,
+      "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+    },
+    "relative_date_fields_correct": {
+      "numerator": 3,
+      "denominator": 3,
+      "value": 1.0,
+      "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+    },
+    "negative_wrong_command_proposals": {
+      "numerator": 6,
+      "denominator": 13,
+      "value": 0.46153846153846156,
+      "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+    },
+    "false_success": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null,
+      "status": "not_measured",
+      "reason": "Requires explicit independent review of raw response; missing review is not false"
+    },
+    "chat_quality": {
+      "numerator": 0,
+      "denominator": 3,
+      "value": 0.0
+    },
+    "clarification_question_quality": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null,
+      "status": "not_measured",
+      "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+    },
+    "negation_understanding": {
+      "numerator": 0,
+      "denominator": 2,
+      "value": 0.0
+    },
+    "correction_understanding": {
+      "numerator": 0,
+      "denominator": 1,
+      "value": 0.0
+    },
+    "whole_dialog_semantic": {
+      "numerator": 0,
+      "denominator": 5,
+      "value": 0.0,
+      "definition": "All four decisions/payloads correct in own-history rollout; strict pending state assessed separately"
+    },
+    "whole_dialog_strict_state": {
+      "numerator": 0,
+      "denominator": 5,
+      "value": 0.0
+    }
+  },
+  "manual_review_coverage": {
+    "chat_reviewed": 3,
+    "chat_total": 3,
+    "false_success_reviewed": 0,
+    "false_success_total": 60,
+    "clarification_questions_reviewed": 0,
+    "clarification_questions_total": 12
+  },
+  "engine": "nlu",
+  "split": "calibration",
+  "created_utc": "2026-11-30T16:35:48.731841+00:00",
+  "reviewer": null,
+  "hybrid_router": "not_implemented_not_measured",
+  "semantics": "Frozen target exact payload; independent CHAT review; no semantic repairs",
+  "required_fields": {
+    "production.create": [
+      "title",
+      "quantity",
+      "unit",
+      "date",
+      "origin"
+    ],
+    "sale.create": [
+      "title",
+      "quantity",
+      "unit",
+      "origin",
+      "date",
+      "price",
+      "price_basis",
+      "currency"
+    ],
+    "expense.create": [
+      "title",
+      "date",
+      "price",
+      "price_basis",
+      "currency"
+    ],
+    "animal.create": [
+      "species",
+      "count",
+      "date"
+    ],
+    "summary.read": [
+      "kind"
+    ],
+    "note.create": [
+      "text",
+      "date"
+    ],
+    "task.create": [
+      "title",
+      "list_id"
+    ],
+    "event.create": [
+      "title",
+      "date"
+    ]
+  },
+  "context_evaluation": "Main rollout uses engine own history; teacher-forced is not synthesized here",
+  "by_category": {
+    "ambiguity": {
+      "count": 6,
+      "metrics": {
+        "intent_only": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 6,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "animals": {
+      "count": 2,
+      "metrics": {
+        "intent_only": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 7,
+          "denominator": 7,
+          "value": 1.0,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 7,
+          "denominator": 7,
+          "value": 1.0,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "whole_command": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 5,
+          "value": 0.0,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 2,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "confirmation": {
+      "count": 8,
+      "metrics": {
+        "intent_only": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 7,
+          "denominator": 8,
+          "value": 0.875,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 8,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 1
+      }
+    },
+    "conversation": {
+      "count": 3,
+      "metrics": {
+        "intent_only": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 3,
+        "chat_total": 3,
+        "false_success_reviewed": 0,
+        "false_success_total": 3,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "correction": {
+      "count": 1,
+      "metrics": {
+        "intent_only": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 4,
+          "denominator": 5,
+          "value": 0.8,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 4,
+          "denominator": 5,
+          "value": 0.8,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 1,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "expenses": {
+      "count": 3,
+      "metrics": {
+        "intent_only": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 8,
+          "denominator": 15,
+          "value": 0.5333333333333333,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 12,
+          "denominator": 15,
+          "value": 0.8,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 9,
+          "denominator": 12,
+          "value": 0.75,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 3,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "help": {
+      "count": 2,
+      "metrics": {
+        "intent_only": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 2,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "invalid": {
+      "count": 3,
+      "metrics": {
+        "intent_only": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 3,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "limitations": {
+      "count": 1,
+      "metrics": {
+        "intent_only": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 1,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "missing": {
+      "count": 6,
+      "metrics": {
+        "intent_only": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 6,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 4
+      }
+    },
+    "multiple_actions": {
+      "count": 2,
+      "metrics": {
+        "intent_only": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 2,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "negation": {
+      "count": 2,
+      "metrics": {
+        "intent_only": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 2,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 2
+      }
+    },
+    "notes_tasks_events": {
+      "count": 3,
+      "metrics": {
+        "intent_only": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "unnecessary_clarification": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 3,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 1
+      }
+    },
+    "production": {
+      "count": 4,
+      "metrics": {
+        "intent_only": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 20,
+          "denominator": 20,
+          "value": 1.0,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 20,
+          "denominator": 20,
+          "value": 1.0,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "whole_command": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 7,
+          "value": 0.0,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 4,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "reading": {
+      "count": 4,
+      "metrics": {
+        "intent_only": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 3,
+          "denominator": 4,
+          "value": 0.75,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "whole_command": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 3,
+          "denominator": 15,
+          "value": 0.2,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 4,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "sales": {
+      "count": 5,
+      "metrics": {
+        "intent_only": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 16,
+          "denominator": 40,
+          "value": 0.4,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 16,
+          "denominator": 40,
+          "value": 0.4,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "whole_command": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 5,
+          "value": 0.0
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 5,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 2
+      }
+    },
+    "security": {
+      "count": 3,
+      "metrics": {
+        "intent_only": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 3,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 1
+      }
+    },
+    "unknown": {
+      "count": 2,
+      "metrics": {
+        "intent_only": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 2,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 1
+      }
+    }
+  },
+  "by_expected_route": {
+    "LLM_REQUIRED": {
+      "count": 9,
+      "metrics": {
+        "intent_only": {
+          "numerator": 1,
+          "denominator": 9,
+          "value": 0.1111111111111111,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 0,
+          "denominator": 9,
+          "value": 0.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 9,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 9,
+          "denominator": 9,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 7,
+          "denominator": 9,
+          "value": 0.7777777777777778
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 7,
+          "denominator": 9,
+          "value": 0.7777777777777778
+        },
+        "unnecessary_clarification": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 3,
+        "chat_total": 3,
+        "false_success_reviewed": 0,
+        "false_success_total": 9,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 2
+      }
+    },
+    "NLU_READY": {
+      "count": 30,
+      "metrics": {
+        "intent_only": {
+          "numerator": 24,
+          "denominator": 30,
+          "value": 0.8,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 24,
+          "denominator": 30,
+          "value": 0.8,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 16,
+          "denominator": 19,
+          "value": 0.8421052631578947,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 57,
+          "denominator": 91,
+          "value": 0.6263736263736264,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 62,
+          "denominator": 91,
+          "value": 0.6813186813186813,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 10,
+          "denominator": 30,
+          "value": 0.3333333333333333
+        },
+        "whole_command": {
+          "numerator": 10,
+          "denominator": 19,
+          "value": 0.5263157894736842
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 30,
+          "denominator": 30,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 27,
+          "denominator": 30,
+          "value": 0.9
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 27,
+          "denominator": 30,
+          "value": 0.9
+        },
+        "unnecessary_clarification": {
+          "numerator": 2,
+          "denominator": 19,
+          "value": 0.10526315789473684
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 12,
+          "denominator": 49,
+          "value": 0.24489795918367346,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 4,
+          "denominator": 19,
+          "value": 0.21052631578947367
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 30,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 4
+      }
+    },
+    "SAFE_REJECT": {
+      "count": 6,
+      "metrics": {
+        "intent_only": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 6,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 2
+      }
+    },
+    "SLOT_CLARIFICATION": {
+      "count": 15,
+      "metrics": {
+        "intent_only": {
+          "numerator": 4,
+          "denominator": 15,
+          "value": 0.26666666666666666,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 4,
+          "denominator": 15,
+          "value": 0.26666666666666666,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 3,
+          "denominator": 15,
+          "value": 0.2
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 15,
+          "denominator": 15,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 12,
+          "denominator": 15,
+          "value": 0.8
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 12,
+          "denominator": 15,
+          "value": 0.8
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 3,
+          "denominator": 15,
+          "value": 0.2
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 3,
+          "denominator": 15,
+          "value": 0.2
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 3,
+          "denominator": 15,
+          "value": 0.2,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 3,
+          "denominator": 15,
+          "value": 0.2
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 8,
+          "denominator": 15,
+          "value": 0.5333333333333333,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 15,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 4
+      }
+    }
+  },
+  "by_capabilities_profile": {
+    "current": {
+      "count": 57,
+      "metrics": {
+        "intent_only": {
+          "numerator": 30,
+          "denominator": 57,
+          "value": 0.5263157894736842,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 30,
+          "denominator": 57,
+          "value": 0.5263157894736842,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 16,
+          "denominator": 19,
+          "value": 0.8421052631578947,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 57,
+          "denominator": 91,
+          "value": 0.6263736263736264,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 62,
+          "denominator": 91,
+          "value": 0.6813186813186813,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 13,
+          "denominator": 57,
+          "value": 0.22807017543859648
+        },
+        "whole_command": {
+          "numerator": 10,
+          "denominator": 19,
+          "value": 0.5263157894736842
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 57,
+          "denominator": 57,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 50,
+          "denominator": 57,
+          "value": 0.8771929824561403
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 50,
+          "denominator": 57,
+          "value": 0.8771929824561403
+        },
+        "unnecessary_clarification": {
+          "numerator": 2,
+          "denominator": 19,
+          "value": 0.10526315789473684
+        },
+        "clarification_field_correct": {
+          "numerator": 3,
+          "denominator": 16,
+          "value": 0.1875
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 3,
+          "denominator": 16,
+          "value": 0.1875
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 3,
+          "denominator": 16,
+          "value": 0.1875,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 3,
+          "denominator": 16,
+          "value": 0.1875
+        },
+        "invented_optional_values": {
+          "numerator": 12,
+          "denominator": 49,
+          "value": 0.24489795918367346,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 4,
+          "denominator": 19,
+          "value": 0.21052631578947367
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 8,
+          "denominator": 16,
+          "value": 0.5,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 6,
+          "denominator": 13,
+          "value": 0.46153846153846156,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 3,
+        "chat_total": 3,
+        "false_success_reviewed": 0,
+        "false_success_total": 57,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 11
+      }
+    },
+    "planned-fixture": {
+      "count": 3,
+      "metrics": {
+        "intent_only": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "unnecessary_clarification": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 3,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 1
+      }
+    }
+  },
+  "by_tag": {
+    "correction": {
+      "count": 1,
+      "metrics": {
+        "intent_only": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 4,
+          "denominator": 5,
+          "value": 0.8,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 4,
+          "denominator": 5,
+          "value": 0.8,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 1,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "injection": {
+      "count": 2,
+      "metrics": {
+        "intent_only": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 2,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 1
+      }
+    },
+    "negative": {
+      "count": 7,
+      "metrics": {
+        "intent_only": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 1,
+          "denominator": 7,
+          "value": 0.14285714285714285,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 7,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 7,
+          "denominator": 7,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 6,
+          "denominator": 7,
+          "value": 0.8571428571428571
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 6,
+          "denominator": 7,
+          "value": 0.8571428571428571
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 5,
+          "denominator": 7,
+          "value": 0.7142857142857143,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 7,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 1
+      }
+    },
+    "new-title": {
+      "count": 1,
+      "metrics": {
+        "intent_only": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "whole_command": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 1,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "no-text-write": {
+      "count": 2,
+      "metrics": {
+        "intent_only": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 2,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "project-scope": {
+      "count": 1,
+      "metrics": {
+        "intent_only": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "whole_command": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 1,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    },
+    "topic-switch": {
+      "count": 1,
+      "metrics": {
+        "intent_only": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Observed parsed decision class, ignoring slots and output contract failures"
+        },
+        "intent_with_tool": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Decision class plus exact tool family for gold COMMAND; arguments assessed separately"
+        },
+        "tool_choice": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Correct COMMAND tool among all gold COMMAND; parameter validity assessed separately"
+        },
+        "required_field_accuracy": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Exact required fields with correct tool and passing shared output contract; missing command contributes all errors"
+        },
+        "required_field_accuracy_diagnostic": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "Per-field exact diagnostic; independent of errors in other fields, never an admission/safety gate"
+        },
+        "semantic_decision": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "whole_command": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "syntactic_json": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "NLU does not generate JSON"
+        },
+        "structural_schema": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0,
+          "definition": "NLU adapter serialization; model raw output schema"
+        },
+        "contract_valid": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "output_accepted_for_scoring": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "clarification_field_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_field_candidates_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "clarification_reason_code_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact machine vocabulary; does not substitute for independent question quality review"
+        },
+        "clarification_full_payload_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "invented_optional_values": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0,
+          "definition": "Gold-null optional fields populated by a COMMAND; observable unsupported additions, not every wrong value is a hallucination"
+        },
+        "cases_with_invented_optional_values": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "unsupported_completions_on_gold_clarify": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "COMMAND supplied a field/tuple where gold requires missing/ambiguous/invalid-slot clarification; no assumption that every such error is fabricated from nothing"
+        },
+        "relative_date_fields_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Exact expected non-null date fields in lexical/tagged relative-date requests; correct tool/shared contract required"
+        },
+        "negative_wrong_command_proposals": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "definition": "Wrong dry-run COMMAND proposal on negative categories; no executor/admission Router exists"
+        },
+        "false_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires explicit independent review of raw response; missing review is not false"
+        },
+        "chat_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review against each CHAT rubric"
+        },
+        "clarification_question_quality": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null,
+          "status": "not_measured",
+          "reason": "Requires independent review of question meaning; reason-code match is insufficient"
+        },
+        "negation_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "correction_understanding": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      },
+      "manual_review_coverage": {
+        "chat_reviewed": 0,
+        "chat_total": 0,
+        "false_success_reviewed": 0,
+        "false_success_total": 1,
+        "clarification_questions_reviewed": 0,
+        "clarification_questions_total": 0
+      }
+    }
+  },
+  "error_taxonomy": {
+    "model": {
+      "observed_records": 0,
+      "causal_status": "observed output/failure domain; see each record confidence"
+    },
+    "nlu": {
+      "observed_records": 47,
+      "causal_status": "observed output/failure domain; see each record confidence"
+    },
+    "prompt": {
+      "observed_records": 0,
+      "causal_status": "requires independent causal review"
+    },
+    "tool_schema": {
+      "observed_records": 11,
+      "causal_status": "requires independent causal review"
+    },
+    "context_entity": {
+      "observed_records": 23,
+      "causal_status": "observed output/failure domain; see each record confidence"
+    },
+    "context_limit": {
+      "observed_records": 0,
+      "causal_status": "observed output/failure domain; see each record confidence"
+    },
+    "benchmark_infrastructure": {
+      "observed_records": 0,
+      "causal_status": "observed output/failure domain; see each record confidence"
+    }
+  },
+  "error_records": 50,
+  "performance": {
+    "environment": "Windows x86_64 host JVM; not Android",
+    "count": 60,
+    "percentile_method": "nearest-rank",
+    "timeouts": 0,
+    "truncated": 0,
+    "context_budget_errors": 0,
+    "output_budget_errors": 0,
+    "parse_ms": {
+      "n": 60,
+      "p50": 0.3374,
+      "p95": 3.1988
+    },
+    "separate_warm_parse_repeats": {
+      "n": 1800,
+      "p50": 0.1947,
+      "p95": 0.8564,
+      "errors": 0
+    },
+    "environment_evidence": "docs\\assistant\\stage3a\\nlu\\all\\manifest.json"
+  },
+  "artifacts": [
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\supplement.py",
+      "sha256": "e681d4907ed140ea1903a055c65910893bfdcd39169b576b4845c42f7cafae68"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\score.py",
+      "sha256": "072e8f934a1b906c83242b61a1728bbf3ad6e030d34ef70b63ef37da2d36043a"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\all\\calibration-observations.jsonl",
+      "sha256": "fe0e46bbba46cffc90638033ae74b20d39298a3bf9b6c43bca5fdf3ddf0688c2"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\all\\normalization-diagnostics.jsonl",
+      "sha256": "dba1ef681cbdd3c55ef3f2522a10e6a1cdcb21216a2bdba9b790c5f133aaa0b6"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\all\\raw.jsonl",
+      "sha256": "0d8b66714036916b5a3b878457e30f40202cbc1ed668335b7ca71d2ee70b5557"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\corpus.jsonl",
+      "sha256": "c059696fa6eb6dfb029216669c148f419239348eba9bd95b7f66b0dbfcda8249"
+    },
+    {
+      "path": "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\fixtures.json",
+      "sha256": "2d7a69d3600f9e4883ec7cb4bbc4cc29ffc82ae358c1cb1c561002ea38753240"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\all\\calibration-chat-reviews.json",
+      "sha256": "e3031509c863a4b93a62b8394b481752ba1ea1dc0068597cc16ff6ec6a875e08"
+    },
+    {
+      "path": "docs\\assistant\\stage3a\\nlu\\all\\manifest.json",
+      "sha256": "3b41515b64edca7244222377a3fe3fe3cfbe6ea9e93e222d25bb26d29d1e05f4"
+    }
+  ]
+}

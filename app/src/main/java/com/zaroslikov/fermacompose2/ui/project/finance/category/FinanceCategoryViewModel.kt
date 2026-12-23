@@ -1,5 +1,6 @@
 package com.zaroslikov.fermacompose2.ui.project.finance.category
 
+import com.zaroslikov.domain.farmProfit
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.zaroslikov.domain.models.dto.shared.DomainCategoryPrice
@@ -92,7 +93,7 @@ class FinanceCategoryViewModel @Inject constructor(
                             ownNeed = ownNeed,
                             expenses = expenses,
                             scrap = scrap,
-                            profit = income + ownNeed - expenses - scrap
+                            profit = farmProfit(income, ownNeed, expenses, scrap)
                         )
                     }
                 }

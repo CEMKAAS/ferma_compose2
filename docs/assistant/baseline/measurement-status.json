@@ -1,0 +1,25 @@
+﻿{
+    "nlu":  {
+                "source":  "nlu-53-legacy.xml",
+                "status":  "historical_pass",
+                "timestamp":  "2026-11-27T09:26:35.179Z",
+                "tests":  53,
+                "failures":  0,
+                "errors":  0,
+                "skipped":  0,
+                "timeSeconds":  "0.166",
+                "rerunThisSession":  false
+            },
+    "models":  {
+                   "nluLatency":  "not_measured",
+                   "qwen3_0_6b":  "not_measured",
+                   "qwen3_1_7b":  "not_measured",
+                   "hybrid":  "not_measured",
+                   "router":  "not_measured",
+                   "asr":  "not_measured",
+                   "tts":  "not_measured",
+                   "thermal":  "not_measured",
+                   "energy":  "not_measured",
+                   "targetDeviceAvailable":  false
+               }
+}

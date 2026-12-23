@@ -1,0 +1,80 @@
+{
+  "status": "RECOVERED_DATASET_COMPLETE_REVIEW_PENDING",
+  "stage": "3A",
+  "model": "1.7b",
+  "execution_mode": "teacher_forced",
+  "measured_rows": 20,
+  "expected_measured_rows": 20,
+  "settings": {
+    "context": 2048,
+    "threads": 2,
+    "batch": 2048,
+    "max_output": 384,
+    "grammar": null,
+    "sampling": "greedy",
+    "timeout_seconds": 600
+  },
+  "sources": {
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\raw.jsonl": "0aee8c495b314d1e0765a7b80f4450218cd55aeba7ad4b67df79a7b2c1eaa1f3",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\inputs.jsonl": "535c098039dcdd1f24a7a9faa8bc8e0f395690a52d0a133681fa64cf62df67c3",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\environment.json": "9b1d94d72d7383c8678a0c1975bb249ddd71e9b37fac3a234f5c0c6135f78b12",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\manifest.json": "18f1d2a12219ded93d27badeab48edd5a04a30507a0cb2605e545d5a096aa251",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b\\native-flush-before-resume-2026-12-02.bin": "cab4603cad33753ab93a958f0084357b527a0de3582e09227827e853011b7847",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\recovery-2026-12-02\\raw.jsonl": "1c3f8d04b1985f32d8cc4d819da616f9fe507ee40fec1d134e377ed53deeea9d",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\recovery-2026-12-02\\resume-plan.json": "aa9c29aeda2d03a5668b5bf0a872b07b61379c800b82b118ddaddc1e8cd8fc14",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\recovery-2026-12-02\\preflight-review.json": "aa41a50501814a3e13703d4f56491d1b78c726c44898aacf84534ee61818632d",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-continuation\\raw.jsonl": "8dc1339a49855513cddfa7b95e37986e3f24485c92736bb9c0223c4968b5f05f",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-continuation\\inputs.jsonl": "399fbf1ca19890066ddb94aef189f2f774f0c560e9809fd5d729136472f3c52a",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-continuation\\environment.json": "45a8dec9d11429e1ab39d9cb05cf58aa71ee9c0459031a28646b5be277f2767a",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-continuation\\instrumentation-status.jsonl": "68d2417cd266099582b27492f3008fc63dcc1452ca7c44b7bd6c9f1df05116b4",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\teacher-forced-holdout-1.7b-continuation\\instrumentation-1.txt": "9be57733e4971ce0f56202381e8f7532fc96f76499d743f11912b3f6474dce22",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\additional-v4\\prompt.txt": "934f623beda0a403f3c8851c3bf8fcf13c5b2c8b4e317649abab19ced23a5b4e",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\seal.json": "702c8bb4abb42d073ce4c82b0c0f73f97490890ede4fc26c59db5ab046790069",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\finalize_recovered_teacher.py": "8231e3edad5c57f8d57223a88f35f45a1f5f32308e0608e715ed653e450609ed"
+  },
+  "source_groups": [
+    {
+      "ids": [
+        "ru-161",
+        "ru-162",
+        "ru-163",
+        "ru-164",
+        "ru-165",
+        "ru-166",
+        "ru-167",
+        "ru-168",
+        "ru-169",
+        "ru-170"
+      ],
+      "environment": "environment-original.json",
+      "original_host_rows": 9,
+      "recovered_native_id": "ru-170",
+      "final_junit": "not_available_for_interrupted_original_session"
+    },
+    {
+      "ids": [
+        "ru-171",
+        "ru-172",
+        "ru-173",
+        "ru-174",
+        "ru-175",
+        "ru-176",
+        "ru-177",
+        "ru-178",
+        "ru-179",
+        "ru-180"
+      ],
+      "environment": "environment-continuation.json",
+      "continuation_rows": 10,
+      "final_junit": "PASS_for_continuation_session_only"
+    }
+  ],
+  "missing_adapter_roundtrip_ids": [
+    "ru-170"
+  ],
+  "original_files_preserved": true,
+  "no_repeat_of_recorded_requests": true,
+  "phone_resource_qualification": "not_measured",
+  "strict_pending_state": "not_measured",
+  "completed_utc": "2026-12-02T07:06:22.007447+00:00"
+}

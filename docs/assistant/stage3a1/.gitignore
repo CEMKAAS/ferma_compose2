@@ -1,0 +1,4 @@
+*.jar
+__pycache__/
+before/compile.log
+before/run.log

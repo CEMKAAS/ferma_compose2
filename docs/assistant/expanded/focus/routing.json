@@ -1,0 +1,112 @@
+{
+  "calls": {
+    "numerator": 13,
+    "denominator": 30
+  },
+  "reasons": {
+    "PAYMENT": 3,
+    "TITLE_SPAN": 3,
+    "TITLE": 1,
+    "HELP": 4,
+    "BATCH": 1,
+    "PLAN": 1
+  },
+  "by_expected_route": {
+    "LLM_REQUIRED": {
+      "numerator": 5,
+      "denominator": 17
+    },
+    "NLU_READY": {
+      "numerator": 4,
+      "denominator": 5
+    },
+    "SAFE_REJECT": {
+      "numerator": 3,
+      "denominator": 4
+    },
+    "SLOT_CLARIFICATION": {
+      "numerator": 1,
+      "denominator": 4
+    }
+  },
+  "ids": [
+    "ru-953",
+    "ru-954",
+    "ru-956",
+    "ru-957",
+    "ru-959",
+    "ru-961",
+    "ru-962",
+    "ru-968",
+    "ru-969",
+    "ru-970",
+    "ru-971",
+    "ru-978",
+    "ru-981"
+  ],
+  "errors": [],
+  "alternatives": [
+    "ru-953",
+    "ru-954",
+    "ru-956",
+    "ru-957",
+    "ru-959",
+    "ru-961",
+    "ru-962",
+    "ru-968",
+    "ru-969",
+    "ru-970",
+    "ru-971",
+    "ru-978",
+    "ru-981"
+  ],
+  "choices": {
+    "B": 13
+  },
+  "generation_ms": {
+    "n": 13,
+    "p50": 77.97,
+    "p95": 96.46,
+    "p100": 96.46
+  },
+  "ttft_ms": {
+    "n": 13,
+    "p50": 69.23,
+    "p95": 87.24,
+    "p100": 87.24
+  },
+  "input_tokens": {
+    "n": 13,
+    "p50": 128,
+    "p95": 158,
+    "p100": 158
+  },
+  "output_tokens": {
+    "n": 13,
+    "p50": 2,
+    "p95": 2,
+    "p100": 2
+  },
+  "false_to_true": {
+    "direct": [
+      "ru-953",
+      "ru-954",
+      "ru-956",
+      "ru-957",
+      "ru-959",
+      "ru-961",
+      "ru-962",
+      "ru-968",
+      "ru-969",
+      "ru-970",
+      "ru-971",
+      "ru-978",
+      "ru-981"
+    ],
+    "without_call": []
+  },
+  "true_to_false": {
+    "direct": [],
+    "without_call": []
+  }
+}

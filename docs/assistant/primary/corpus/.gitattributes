@@ -1,0 +1,3 @@
+# Сохраняем исходные байты файлов, записанных Windows-стендом.
+profile.json -text !eol
+cpu-check.json -text !eol

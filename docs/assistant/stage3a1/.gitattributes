@@ -1,0 +1,5 @@
+*.jsonl -text
+*.json -text
+*.py -text
+*.kt -text
+*.xml -text

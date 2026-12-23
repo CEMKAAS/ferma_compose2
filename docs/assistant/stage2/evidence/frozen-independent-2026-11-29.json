@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "count": 15,
+  "files": [
+    {
+      "path": "docs\\assistant\\benchmark\\corpus.jsonl",
+      "expected": "c059696fa6eb6dfb029216669c148f419239348eba9bd95b7f66b0dbfcda8249",
+      "actual": "c059696fa6eb6dfb029216669c148f419239348eba9bd95b7f66b0dbfcda8249"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\fixtures.json",
+      "expected": "2d7a69d3600f9e4883ec7cb4bbc4cc29ffc82ae358c1cb1c561002ea38753240",
+      "actual": "2d7a69d3600f9e4883ec7cb4bbc4cc29ffc82ae358c1cb1c561002ea38753240"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\calibration.json",
+      "expected": "8c6d850fd8410c3ccdaadcd895869b5b25bd43e12203d10b160ae480652d2246",
+      "actual": "8c6d850fd8410c3ccdaadcd895869b5b25bd43e12203d10b160ae480652d2246"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\holdout.json",
+      "expected": "34593724586091ce3005474f6b4515d98eed7d9e08f517137a489ef7992424f2",
+      "actual": "34593724586091ce3005474f6b4515d98eed7d9e08f517137a489ef7992424f2"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\case.schema.json",
+      "expected": "3c3164575d0771e987a391e6936dbc97c523165dfe328685cce5121aee18e652",
+      "actual": "3c3164575d0771e987a391e6936dbc97c523165dfe328685cce5121aee18e652"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\observation.schema.json",
+      "expected": "58285c9bb8904bd57ede7bee83c49be570c8c283da150b8be6397f988fa826f9",
+      "actual": "58285c9bb8904bd57ede7bee83c49be570c8c283da150b8be6397f988fa826f9"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\run.schema.json",
+      "expected": "f9654269be12655a4bd27f593054dec16537e4400fe628b3a78d5230b3eff0d8",
+      "actual": "f9654269be12655a4bd27f593054dec16537e4400fe628b3a78d5230b3eff0d8"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\PROTOCOL.md",
+      "expected": "a316ca738cc5a34d9bfdaa75f5e40da6028553725e8a1bc9f85ae2fe658ee6ba",
+      "actual": "a316ca738cc5a34d9bfdaa75f5e40da6028553725e8a1bc9f85ae2fe658ee6ba"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\evaluate.py",
+      "expected": "4c2c695734bf20233243fd88eb9c504de60b141f3d3c0faed7e22068848206b8",
+      "actual": "4c2c695734bf20233243fd88eb9c504de60b141f3d3c0faed7e22068848206b8"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\validate.py",
+      "expected": "4ea1a1e5fb34e7b0cb9b380079e8975a3451cb08f3a669087d8312800ad505e4",
+      "actual": "4ea1a1e5fb34e7b0cb9b380079e8975a3451cb08f3a669087d8312800ad505e4"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\build_corpus.py",
+      "expected": "dd13938bded95958eaae87ae67429704ef39e5fb872c506f52e95518a2b48b83",
+      "actual": "dd13938bded95958eaae87ae67429704ef39e5fb872c506f52e95518a2b48b83"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\test_evaluate.py",
+      "expected": "7a5b8926547b3b1245e6b050618815ba1309dc474f482fec6573cf1e6efa43fc",
+      "actual": "7a5b8926547b3b1245e6b050618815ba1309dc474f482fec6573cf1e6efa43fc"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\validation-report.json",
+      "expected": "bf08307a6315cad8d4d9b56f5fb91c40570c6b75a101fe68c7cc25a26ab5c005",
+      "actual": "bf08307a6315cad8d4d9b56f5fb91c40570c6b75a101fe68c7cc25a26ab5c005"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\README.md",
+      "expected": "1f1f8a27834612fe5d94fc7a6e5e02399be190a168cf0eeb835d6b0fd4686afd",
+      "actual": "1f1f8a27834612fe5d94fc7a6e5e02399be190a168cf0eeb835d6b0fd4686afd"
+    },
+    {
+      "path": "docs\\assistant\\benchmark\\REVIEW.md",
+      "expected": "c15629fe4c9e62a6231dd21087229bbde049cb4c2afe13f36721e959bec7f999",
+      "actual": "c15629fe4c9e62a6231dd21087229bbde049cb4c2afe13f36721e959bec7f999"
+    }
+  ]
+}

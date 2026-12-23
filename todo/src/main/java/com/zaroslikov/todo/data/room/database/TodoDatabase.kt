@@ -9,6 +9,9 @@ import com.zaroslikov.todo.data.room.converter.TodoConverters
 import com.zaroslikov.todo.data.room.dao.TodoCommentDao
 import com.zaroslikov.todo.data.room.dao.TodoLinkDao
 import com.zaroslikov.todo.data.room.dao.TodoListDao
+import com.zaroslikov.todo.data.room.dao.TodoOperationDao
+import com.zaroslikov.todo.data.room.table.TodoOperationTable
+import com.zaroslikov.todo.data.room.table.TodoGeneration
 import com.zaroslikov.todo.data.room.dao.TodoSectionDao
 import com.zaroslikov.todo.data.room.dao.TodoStatusDao
 import com.zaroslikov.todo.data.room.dao.TodoTagDao
@@ -31,6 +34,8 @@ import com.zaroslikov.todo.data.room.table.TodoTaskTagTable
     entities = [
         TodoAssigneeTable::class,
         TodoListTable::class,
+        TodoOperationTable::class,
+        TodoGeneration::class,
         TodoSectionTable::class,
         TodoStatusTable::class,
         TodoTaskTable::class,
@@ -39,13 +44,14 @@ import com.zaroslikov.todo.data.room.table.TodoTaskTagTable
         TodoTaskLinkTable::class,
         TodoCommentTable::class
     ],
-    version = 8,
+    version = 9,
     exportSchema = true
 )
 @TypeConverters(TodoConverters::class)
 abstract class TodoDatabase : RoomDatabase() {
     abstract fun todoAssigneeDao(): TodoAssigneeDao
     abstract fun todoListDao(): TodoListDao
+    abstract fun todoOperationDao(): TodoOperationDao
     abstract fun todoStatusDao(): TodoStatusDao
     abstract fun todoTaskDao(): TodoTaskDao
     abstract fun todoTagDao(): TodoTagDao

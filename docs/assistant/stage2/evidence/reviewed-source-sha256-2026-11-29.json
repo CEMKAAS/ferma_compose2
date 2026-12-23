@@ -1,0 +1,9 @@
+{
+  "assistant/llm/src/main/cpp/bridge.cpp": "d69746d4201842fc5a411a5f356064046b37f815a70b94d7cf2377218fa928a6",
+  "assistant/llm/src/main/cpp/CMakeLists.txt": "995c1ef30ba4e7eec822cda27da175b401bee34a31e3dec1f24761e9ad89944d",
+  "assistant/llm/src/main/java/com/zaroslikov/assistant/llm/LlmEngine.kt": "e8718814421ffc5b8dfd77d850126628e0b400b35a9ae17e25bf070a889bd35c",
+  "assistant/llm/src/androidTest/java/com/zaroslikov/assistant/llm/NativeSmokeTest.kt": "7945f884ff61a57edec5ceb0b64324cdcf67045d496d2baf272bc7c077d39393",
+  "assistant/llm/src/test/java/com/zaroslikov/assistant/llm/JniLifecycleTest.kt": "b8fa0efd9ec411cc193b45c8ddb8c5becdd02139363bde5cec61ed901ce06977",
+  "assistant/llm/build.gradle.kts": "bd35a3f1e6af9b72fd97f1dea82a5959436d4892907c77da756f2a8473af261b",
+  "assistant/llm/consumer-rules.pro": "d927b1e52911c968424875538081ea4c151acac32118cc2079b4298622c4ec11"
+}

@@ -1,0 +1,68 @@
+{
+  "reviewer": "agent /root/resume_verification; independent verifier, separate from executor",
+  "reviewed_utc": "2026-12-01T14:37:13.599385+00:00",
+  "verdict": "PASS",
+  "claim": "New unsealed raw_diagnostics.py is an additive schema-independent typed raw-output diagnostic; original frozen metrics and inference conditions remain unchanged",
+  "source_sha256": {
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\raw_diagnostics.py": "356d1e4d6dc3996734b2cbe4e28841a34abfd46d3492c488f56e70f6f9590698",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a\\test_raw_diagnostics.py": "4567dd9a5ccedd786ae2fc3655d0f1829e25e80ecd8ad417ba6e2c06324334ea"
+  },
+  "tests": {
+    "command": "python -B -m unittest discover -s docs/assistant/stage3a -p test_raw_diagnostics.py -v",
+    "fresh_result": "PASS",
+    "tests_run": 13,
+    "synthetic_only": true,
+    "executed_outside_sandbox_for_temp_file_access": true
+  },
+  "checks": {
+    "decision_and_tool": {
+      "status": "PASS",
+      "definition": "Exact parsed decision; gold COMMAND requires exact tool; no schema/contract gate and no tool coercion."
+    },
+    "required_and_complete_arguments": {
+      "status": "PASS",
+      "definition": "Recursive type-strict equality; missing/extra keys and optional null differences fail full argument exactness. Required fields are micro-averaged over all gold COMMAND; individual animal count string1 additionally requires name."
+    },
+    "strict_json": {
+      "status": "PASS",
+      "definition": "Shared run.strict_json rejects duplicate keys, trailing garbage/fences, constants and missing output; original actual is preserved without repair."
+    },
+    "clarification_denominators": {
+      "status": "PASS",
+      "definition": "Coverage and typed field/candidate comparisons use every gold CLARIFY; candidate order matters; missing candidates are not filled with an empty list. No question-wording or reason-code quality claim."
+    },
+    "nlu_source_fairness": {
+      "status": "PASS",
+      "definition": "Uses original normalized actual independently of json_valid. This is NLU adapter serialization, not generated JSON or native ParsedCommand; serializer caveat is explicit."
+    },
+    "id_fail_closed": {
+      "status": "PASS",
+      "definition": "Unknown, invalid, duplicate or missing selected IDs reject; known IDs from other official split may be present for combined NLU sources. Independent synthetic60-from180 check passed, including duplicate nonselected and unknown rows."
+    },
+    "runtime_error_separation": {
+      "status": "PASS",
+      "definition": "Runtime errors are recorded separately; valid emitted JSON may match semantically even with runtime error. This diagnostic is not operational acceptance or admission."
+    },
+    "input_output_preservation": {
+      "status": "PASS",
+      "definition": "New guard checks both fixed output paths against every pinned input and each other using resolve and samefile before either write.13-test suite proves exact-path and hardlink collisions reject without any temp-directory mutation."
+    },
+    "artifact_scope_and_provenance": {
+      "status": "PASS",
+      "definition": "Only separate raw-diagnostics.json/.jsonl are emitted; sources are hashed; metadata labels post-seal derivation, not Router/production admission or published whole_command. New source/test are not in seal; sealed run.py and score.py dependencies still match pins."
+    }
+  },
+  "resolved_blocker": {
+    "description": "Original --observations path could equal raw-diagnostics.jsonl; CLI overwrote that source and invalidated its own recorded input hash.",
+    "direct_synthetic_reproduction_before_fix": true,
+    "fix_independently_reviewed": true,
+    "regression_tests_passed": true
+  },
+  "required_corrections": [],
+  "coverage_limits": [
+    "Tests and extra scenarios used synthetic data only; no real LLM holdout or original full corpus was read for this code review.",
+    "No inference, production admission or fresh real-data derived metrics were executed.",
+    "NLU raw_syntactic_json denotes serializer JSON and is not comparable as a model-generated syntax capability. Normalized actual already includes the established NLU adapter mapping; the new derivation does not reconstruct native parser state.",
+    "This verdict approves the additive measurement tool only, not whole stage3A completion."
+  ]
+}

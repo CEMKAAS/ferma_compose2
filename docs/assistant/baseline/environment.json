@@ -1,0 +1,33 @@
+﻿{
+    "capturedAtUtc":  "2026-11-28T08:19:34.1533731Z",
+    "cwd":  "D:\\Work\\_Project\\ferma_compose2",
+    "branch":  "feature-ai-assistens",
+    "head":  "ba01798b9dd090c58277e0040381c89aa621e3e6",
+    "javaHome":  "D:\\Programms\\Android Studio\\jbr",
+    "gradle":  "9.7.0",
+    "sdk":  "D:\\Programms\\Android\\Sdk",
+    "keystorePropertiesPresent":  true,
+    "modules":  [
+                    "app",
+                    "domain",
+                    "data",
+                    "crm",
+                    "assistant"
+                ],
+    "androidJvmTarget":  "17",
+    "domainJvmTarget":  "11",
+    "appVersionCode":  24,
+    "appVersionName":  "v3.1.1ag",
+    "compileSdk":  37,
+    "minSdk":  26,
+    "targetSdk":  37,
+    "appDatabaseVersion":  18,
+    "crmDatabaseVersion":  1,
+    "agp":  "9.2.1",
+    "kotlin":  "2.4.10",
+    "ksp":  "2.3.11",
+    "hilt":  "2.60.1",
+    "room":  "2.8.4",
+    "composeBom":  "2026.08.00",
+    "material3":  "1.5.0-alpha26"
+}

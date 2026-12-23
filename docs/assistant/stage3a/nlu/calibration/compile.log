@@ -1,0 +1,6 @@
+assistant\src\main\java\com\zaroslikov\assistant\nlu\AssistantNlu.kt:75:101: warning: condition is always 'true'.
+                val fillPerUnit = fill.pricePerUnit ?: if (priceMissing && pending.count != null && fill.pricePerUnit == null && fill.priceTotal == null) fill.count else null
+                                                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+assistant\src\main\java\com\zaroslikov\assistant\nlu\SlotExtractor.kt:269:58: warning: unnecessary safe call on a non-null receiver of type 'SlotExtractor.Money'.
+            if (best == null || (currency != null && best?.currency == null)) {
+                                                         ^^

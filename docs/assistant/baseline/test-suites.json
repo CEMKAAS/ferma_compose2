@@ -1,0 +1,412 @@
+﻿[
+    {
+        "module":  "domain",
+        "suite":  "com.zaroslikov.domain.models.animal.breed.DomainAnimalBreedTest",
+        "tests":  3,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:34.061Z",
+        "xmlSha256":  "843F476130BBCC746384CD6E3D520AF543EDAC9E1B38796E8DE0B7FD1CB6F9B5"
+    },
+    {
+        "module":  "domain",
+        "suite":  "com.zaroslikov.domain.models.animal.group.AnimalAutoNameTest",
+        "tests":  5,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:34.108Z",
+        "xmlSha256":  "FB51C4F5755757845BB1D0F4310771553BEAD8B7EB81B8EC0B06341BBF97DE3E"
+    },
+    {
+        "module":  "domain",
+        "suite":  "com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest",
+        "tests":  11,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:34.130Z",
+        "xmlSha256":  "B158BAEFC88E5DD802E8A0B86D38E2B3161CC269212F638B2C0AC961A77A392C"
+    },
+    {
+        "module":  "domain",
+        "suite":  "com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest",
+        "tests":  16,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:34.144Z",
+        "xmlSha256":  "697AD2E415CFF6C89DCAD7A2F5891960C9059AA2CBBD4F021856E31444B2F9C6"
+    },
+    {
+        "module":  "domain",
+        "suite":  "com.zaroslikov.domain.models.animal.pregnancy.PregnancyDayNoteTest",
+        "tests":  6,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:34.165Z",
+        "xmlSha256":  "1D8655673BBF93B9CD5A198C2693A2FBF8905CD85804A61511AEAC9A515FE778"
+    },
+    {
+        "module":  "domain",
+        "suite":  "com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest",
+        "tests":  13,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:34.174Z",
+        "xmlSha256":  "EF1FBC67BA7A8EF2776BB9CA48D0599FAC24EEF752CACE18A6DF1121CDCAF803"
+    },
+    {
+        "module":  "domain",
+        "suite":  "com.zaroslikov.domain.models.animal.pregnancy.PregnancyNormsTest",
+        "tests":  9,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:34.180Z",
+        "xmlSha256":  "BE691652D0EF9717FB6FFCF7B8BDDBF4F93C9B6AF711F43FAB72037FF73E1340"
+    },
+    {
+        "module":  "domain",
+        "suite":  "com.zaroslikov.domain.models.animal.pregnancy.PregnancyRulesTest",
+        "tests":  7,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:34.188Z",
+        "xmlSha256":  "8394D66B2CA7AC5959B8A9BD24841B395C0C24CD168DCA900C2DEAECDAF7D787"
+    },
+    {
+        "module":  "domain",
+        "suite":  "com.zaroslikov.domain.models.enums.AnimalCountVersionTest",
+        "tests":  6,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:34.192Z",
+        "xmlSha256":  "97B6B613617D1C1DA0ED340BD71C9673C63B40ABF05E90C10D7E55D250B20C2D"
+    },
+    {
+        "module":  "domain",
+        "suite":  "com.zaroslikov.domain.models.enums.AnimalSpeciesTest",
+        "tests":  13,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:34.200Z",
+        "xmlSha256":  "74C024962312EB0980ACD8E14B5D205BE5DD63D15E0DBFCAF120553E0BEEA596"
+    },
+    {
+        "module":  "domain",
+        "suite":  "com.zaroslikov.domain.models.enums.AppIconTest",
+        "tests":  13,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:34.207Z",
+        "xmlSha256":  "4F38F5CF4F3388A98D5ECC9DA724BB769CC01F54AFCF1DA1FED32A384EE6B812"
+    },
+    {
+        "module":  "domain",
+        "suite":  "com.zaroslikov.domain.models.enums.PregnancyEnumsTest",
+        "tests":  7,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:34.265Z",
+        "xmlSha256":  "C0E366096B1C931A8C1A176D867BB8C97501E6FF3AA5230AD50EF3A4E91CFA39"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.ExampleUnitTest",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.168Z",
+        "xmlSha256":  "334E60AB2295A4C24CAE80FAA3E330BAA1539062FF82AE919A64A18AD67CD626"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.room.dao.AnimalCountSqlTest",
+        "tests":  10,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.179Z",
+        "xmlSha256":  "B37E6A50A8ED24F5FF7D2FCAD3C1CCA8CCBC1B7DEF61B6563A4B26603FBFF693"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.room.database.migration.Migration_10_11Test",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.234Z",
+        "xmlSha256":  "D33491FE93CDE712FF7A8C72A8469BF026AD572DF0A761AA06AA48C4051431BB"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.room.database.migration.Migration_11_12Test",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.239Z",
+        "xmlSha256":  "91AD1CD52F07ACC681D48C1F39FBC325B2F7776E45A1829D03C79EF35EB52FD5"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.room.database.migration.Migration_12_13Test",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.242Z",
+        "xmlSha256":  "671B54E4DA351252FECEB39848F4E7DF0E23B71C6D0F92BA7D2E7D22F3B466CE"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.room.database.migration.Migration_13_14Test",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.245Z",
+        "xmlSha256":  "2AA1BD7C28A3A09E574E553D358835A26F56162CE3E5521E3603010B36DB4B0C"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.room.database.migration.Migration_14_15Test",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.248Z",
+        "xmlSha256":  "FB1DA9563E2A9BFE2D47A47A9B6FDC0F4AB4560C8BA59FEEB4F9AD7F6024D609"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.room.database.migration.Migration_15_16Test",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.250Z",
+        "xmlSha256":  "1AFF452726C26A86949D236056A84065D83B2605FF72142930AFEF46E58D9645"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.room.database.migration.Migration_16_17Test",
+        "tests":  2,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.251Z",
+        "xmlSha256":  "1A20FDBAF18DEEEF35F97861CA7D6F55C69F83723067BCD3ABD30B0D943F215C"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.room.database.migration.Migration_17_18Test",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.254Z",
+        "xmlSha256":  "7AA31421B2DCE0734395F441FE46122F4D3DC5354A0D69CBFB312E80A9959160"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.room.database.migration.Migration_6_7Test",
+        "tests":  3,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.256Z",
+        "xmlSha256":  "ABC84F35CCA1A27D95491A9AC65FC577F8E4B21BE9124CF46687BC3F1CF52F08"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.room.database.migration.Migration_7_8Test",
+        "tests":  6,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.289Z",
+        "xmlSha256":  "C303303940DBD2B5ADE7AF6D8516699521EB22300830CC9A9F04EC6836595816"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.room.database.migration.Migration_8_9Test",
+        "tests":  3,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.296Z",
+        "xmlSha256":  "255D24E4364FDBFA7EAB449AE0B59813041E04D3109A38ECF3772E05C2D0461C"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.room.database.migration.Migration_9_10Test",
+        "tests":  6,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.306Z",
+        "xmlSha256":  "DB2B4841505236BBE8E32E13DCDA3430E78127CC39E2C04D98B155F3A5758069"
+    },
+    {
+        "module":  "data",
+        "suite":  "com.zaroslikov.data.room.mapper.dto.crm.CrmMapperTest",
+        "tests":  4,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:36.318Z",
+        "xmlSha256":  "F9417A95197146C7C5B6E002F4E5C7EA2142CF37C0BD98693109D62C9330A94B"
+    },
+    {
+        "module":  "crm",
+        "suite":  "com.zaroslikov.crm.CrmClientActivityTest",
+        "tests":  5,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:39.535Z",
+        "xmlSha256":  "3FAEDEB6B9A5C28D1509F7AD8EE96A431BD57A2A43B0CCBBC6526BA8CDD986F3"
+    },
+    {
+        "module":  "crm",
+        "suite":  "com.zaroslikov.crm.CrmConvertersTest",
+        "tests":  7,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:39.571Z",
+        "xmlSha256":  "E71149621409D60CA88CA2954DE18A1FCD7870B890757A48D3245754A17C8514"
+    },
+    {
+        "module":  "crm",
+        "suite":  "com.zaroslikov.crm.CrmFormatTest",
+        "tests":  8,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:39.769Z",
+        "xmlSha256":  "FFD3A9F976C89A54DCA9AFA01EC8C65728964F265A3FEF8831C2F6D868C6D87D"
+    },
+    {
+        "module":  "crm",
+        "suite":  "com.zaroslikov.crm.CrmSalesKeyTest",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:39.806Z",
+        "xmlSha256":  "072F4BDBD8B84F455F32BC9E44B445613520B0A0DA9DB80D866F030986164738"
+    },
+    {
+        "module":  "crm",
+        "suite":  "com.zaroslikov.crm.CrmUiHelpersTest",
+        "tests":  5,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:39.810Z",
+        "xmlSha256":  "8B30307C993A24E9D732C07DD23198723BDE12585623F0F788C06AFF5D0989CC"
+    },
+    {
+        "module":  "crm",
+        "suite":  "com.zaroslikov.crm.ui.clients.CrmClientsReduceTest",
+        "tests":  9,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:39.887Z",
+        "xmlSha256":  "73939C011F31EE240D7CB069C08067AF5A1EAFE5BC58CC6103E39884DD80A7B8"
+    },
+    {
+        "module":  "crm",
+        "suite":  "com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest",
+        "tests":  12,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:39.836Z",
+        "xmlSha256":  "D4930A8230CA2EED6698BE05B5E7454F84ACBBB6268ADAED5168650344F330B3"
+    },
+    {
+        "module":  "crm",
+        "suite":  "com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest",
+        "tests":  14,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:39.862Z",
+        "xmlSha256":  "8E5616DFF44B3E0F0EF6A24CC8A891D320833BC0582DEA8F1CBB6DB0FF4FD5DF"
+    },
+    {
+        "module":  "crm",
+        "suite":  "com.zaroslikov.crm.ui.dashboard.CrmDashboardReduceTest",
+        "tests":  9,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:39.911Z",
+        "xmlSha256":  "DDEAF403C4C0B03B786D11A0850D74CCB2EC95824764960E652A69C67347A527"
+    },
+    {
+        "module":  "crm",
+        "suite":  "com.zaroslikov.crm.ui.tasks.CrmTasksReduceTest",
+        "tests":  7,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:24:39.939Z",
+        "xmlSha256":  "13B2BC11F35DDAAB3581E4BA3D6C680670F900DC17D376B0CAFAD110DF825740"
+    },
+    {
+        "module":  "app",
+        "suite":  "com.zaroslikov.fermacompose2.ExampleUnitTest",
+        "tests":  1,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:25:07.818Z",
+        "xmlSha256":  "A09F02CBC3551E03EC2DA24E3050547B21991C803E6A63079F996F8A200124AB"
+    },
+    {
+        "module":  "app",
+        "suite":  "com.zaroslikov.fermacompose2.ui.project.sections.animal.herd.card.HerdStatsTest",
+        "tests":  5,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:25:07.827Z",
+        "xmlSha256":  "A06EAF569D84417BC48354145E7D6145FCCE5D0EA2AD9D35C80139908FC3D18E"
+    },
+    {
+        "module":  "app",
+        "suite":  "com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest",
+        "tests":  15,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:25:07.870Z",
+        "xmlSha256":  "E16AF875CACD68BC6B4BBCD9545143D3541B77F0E4767794276FF3CE318DFA95"
+    },
+    {
+        "module":  "app",
+        "suite":  "com.zaroslikov.fermacompose2.utils.IncubatorChicksLinkTest",
+        "tests":  8,
+        "failures":  0,
+        "errors":  0,
+        "skipped":  0,
+        "timestamp":  "2026-11-28T08:25:08.037Z",
+        "xmlSha256":  "62E4C3E2D9B3BC2241E77FDA4AF142E1994373EC1F23449F80AD56CAFBA34A9C"
+    }
+]

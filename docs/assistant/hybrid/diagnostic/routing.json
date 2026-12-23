@@ -1,0 +1,71 @@
+{
+  "calls": {
+    "numerator": 1,
+    "denominator": 30
+  },
+  "reasons": {
+    "PAYMENT": 1
+  },
+  "by_expected_route": {
+    "LLM_REQUIRED": {
+      "numerator": 0,
+      "denominator": 17
+    },
+    "NLU_READY": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "SAFE_REJECT": {
+      "numerator": 1,
+      "denominator": 4
+    },
+    "SLOT_CLARIFICATION": {
+      "numerator": 0,
+      "denominator": 4
+    }
+  },
+  "ids": [
+    "ru-959"
+  ],
+  "errors": [],
+  "alternatives": [
+    "ru-959"
+  ],
+  "choices": {
+    "B": 1
+  },
+  "generation_ms": {
+    "n": 1,
+    "p50": 15264.48,
+    "p95": 15264.48,
+    "p100": 15264.48
+  },
+  "ttft_ms": {
+    "n": 1,
+    "p50": 15091.75,
+    "p95": 15091.75,
+    "p100": 15091.75
+  },
+  "input_tokens": {
+    "n": 1,
+    "p50": 179,
+    "p95": 179,
+    "p100": 179
+  },
+  "output_tokens": {
+    "n": 1,
+    "p50": 2,
+    "p95": 2,
+    "p100": 2
+  },
+  "false_to_true": {
+    "direct": [
+      "ru-959"
+    ],
+    "without_call": []
+  },
+  "true_to_false": {
+    "direct": [],
+    "without_call": []
+  }
+}

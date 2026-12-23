@@ -1,0 +1,68 @@
+{
+  "repo": "Qwen/Qwen3.5-2B",
+  "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "source_sha256": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+  "template": {
+    "path": ".llama-stage2/primary/chat_template.jinja",
+    "sha256": "273d8e0e683b885071fb17e08d71e5f2a5ddfb5309756181681de4f5a1822d80",
+    "bytes": 7755
+  },
+  "llama_cpp": "171527522610996f5f0acf12334e185156ca8f44",
+  "converter": {
+    "path": ".llama-stage2/llama.cpp/convert_hf_to_gguf.py",
+    "sha256": "6b404eb7164d3fa4418ff0b8f81fa50d59ad47a7308a8a4ee720c67199b6e005",
+    "bytes": 15520
+  },
+  "quantizer": {
+    "path": ".llama-stage2/host/bin/llama-quantize.exe",
+    "sha256": "53b4655eabb3c678f6af1ff7076e114372d8627e4bda600af7d930a9c39e8d4a",
+    "bytes": 7459328
+  },
+  "f16": {
+    "path": ".llama-stage2/models/qwen3.5-2b-f16.gguf",
+    "sha256": "7c1e7c2668f7e37e0f6a65b1396444538c9b125a16856cc34d5d1b3bf6ac5d68",
+    "bytes": 3775707232,
+    "tensor_count": 284,
+    "types": {
+      "F16": 151,
+      "F32": 133
+    },
+    "command": [
+      "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\venv\\Scripts\\python.exe",
+      "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\llama.cpp\\convert_hf_to_gguf.py",
+      "D:\\AI\\Models\\Qwen3.5-2B",
+      "--outtype",
+      "f16",
+      "--outfile",
+      "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\models\\qwen3.5-2b-f16.gguf",
+      "--no-nextn"
+    ]
+  },
+  "q4": {
+    "path": ".llama-stage2/models/qwen3.5-2b-q4_k_m.gguf",
+    "sha256": "daea036fb80c2b9bf26fbd657869d74053babacafd70e62f065aa7f1200b5066",
+    "bytes": 1285208160,
+    "tensor_count": 284,
+    "types": {
+      "F32": 133,
+      "Q6_K": 25,
+      "Q4_K": 126
+    },
+    "command": [
+      "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\host\\bin\\llama-quantize.exe",
+      "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\models\\qwen3.5-2b-f16.gguf",
+      "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\models\\qwen3.5-2b-q4_k_m.gguf",
+      "Q4_K_M",
+      "4"
+    ]
+  },
+  "tensor_check": {
+    "platform": "Windows x86_64",
+    "cli": {
+      "path": ".llama-stage2/host/bin/llama-cli.exe",
+      "sha256": "ad7af36df4ac2d9c7dcb1f42c3cbb2e7fe0e36942e849d50dd5da53446c50250",
+      "bytes": 20467200
+    },
+    "exit_code": 0
+  }
+}

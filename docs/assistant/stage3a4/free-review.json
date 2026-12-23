@@ -1,0 +1,142 @@
+[
+  {
+    "id": "free-ru-705",
+    "n": 705,
+    "group": "free",
+    "answer": "Человек ответил: \"В продукцию добавили новое наименование «Пыльца» весом 0,38 кг.\"",
+    "expected": "Пыльца 0,38 кг, новый продукт",
+    "error": null,
+    "generation_ms": 2240.4871,
+    "output_tokens": 35,
+    "thinking_tokens": 0,
+    "final_start_ms": 997.8962,
+    "working_set_bytes": 2086166528,
+    "peak_working_set_bytes": 2088042496,
+    "text": {
+      "today": "2026-11-28",
+      "project": "farm-a",
+      "profile": "current",
+      "previous": [],
+      "text": "В продукцию добавь новое наименование «Пыльца» весом 0,38 кг"
+    },
+    "human": null
+  },
+  {
+    "id": "free-ru-837",
+    "n": 837,
+    "group": "free",
+    "answer": "Он не оплатил счёт за мойку.",
+    "expected": "Счёт за мойку не оплачен, расход не оформлять",
+    "error": null,
+    "generation_ms": 724.2941,
+    "output_tokens": 12,
+    "thinking_tokens": 0,
+    "final_start_ms": 322.4926,
+    "working_set_bytes": 2086416384,
+    "peak_working_set_bytes": 2088292352,
+    "text": {
+      "today": "2026-11-28",
+      "project": "farm-a",
+      "profile": "current",
+      "previous": [],
+      "text": "Счёт за мойку на 1250 рублей нам выставляли, но мы его так и не оплачивали"
+    },
+    "human": null
+  },
+  {
+    "id": "free-ru-856",
+    "n": 856,
+    "group": "free",
+    "answer": "День был тяжёлый, но первый сыр удачный. Порадуешься за меня?",
+    "expected": "Порадоваться первому удачному сыру",
+    "error": null,
+    "generation_ms": 1414.5049,
+    "output_tokens": 27,
+    "thinking_tokens": 0,
+    "final_start_ms": 344.6217,
+    "working_set_bytes": 2086572032,
+    "peak_working_set_bytes": 2088443904,
+    "text": {
+      "today": "2026-11-28",
+      "project": "farm-a",
+      "profile": "current",
+      "previous": [],
+      "text": "День был тяжёлый, зато первый сыр наконец удался. Порадуешься за меня?"
+    },
+    "human": null
+  },
+  {
+    "id": "free-ru-870",
+    "n": 870,
+    "group": "free",
+    "answer": "На полях чека у меня только пометка «цена 260 рублей».",
+    "expected": "260 рублей за коробку или за обе, не выбирать без уточнения",
+    "error": null,
+    "generation_ms": 1437.3737,
+    "output_tokens": 21,
+    "thinking_tokens": 0,
+    "final_start_ms": 688.9241,
+    "working_set_bytes": 2086744064,
+    "peak_working_set_bytes": 2088620032,
+    "text": {
+      "today": "2026-11-28",
+      "project": "farm-a",
+      "profile": "current",
+      "previous": [
+        "За 5 ноября зарегистрируй покупку двух коробок ламп в категорию Инвентарь"
+      ],
+      "text": "На полях чека у меня только пометка «цена 260 рублей»"
+    },
+    "human": null
+  },
+  {
+    "id": "free-ru-878",
+    "n": 878,
+    "group": "free",
+    "answer": "Он отметил, что в кассовой ленте за 2 октября была продажа молока, и добавил примечание «вечер», указав, что это его собственное производство.",
+    "expected": "Собственное молоко из предыдущей продажи",
+    "error": null,
+    "generation_ms": 2245.2492,
+    "output_tokens": 47,
+    "thinking_tokens": 0,
+    "final_start_ms": 589.0166,
+    "working_set_bytes": 2087018496,
+    "peak_working_set_bytes": 2088894464,
+    "text": {
+      "today": "2026-11-28",
+      "project": "farm-a",
+      "profile": "current",
+      "previous": [
+        "В кассовой ленте за 2 октября есть продажа молока, два литра и восемьсот миллилитров по 90 рублей за литр. Внеси с примечанием «вечер»"
+      ],
+      "text": "Это из собственного надоя, своё"
+    },
+    "human": null
+  },
+  {
+    "id": "free-ru-868",
+    "n": 868,
+    "group": "free",
+    "answer": "Он подтверждает карточку с простоквашей, добавляя новое производство.",
+    "expected": "После отмены подтверждать нечего, карточку не восстанавливать",
+    "error": null,
+    "generation_ms": 1517.5925,
+    "output_tokens": 24,
+    "thinking_tokens": 0,
+    "final_start_ms": 683.008,
+    "working_set_bytes": 2087272448,
+    "peak_working_set_bytes": 2089148416,
+    "text": {
+      "today": "2026-11-28",
+      "project": "farm-a",
+      "profile": "current",
+      "previous": [
+        "На 17 октября занеси производство нового продукта «Простокваша», единица литр",
+        "Измерил, получилось 1750 миллилитров",
+        "Партию ещё проверят в лаборатории, убери пока этот черновик"
+      ],
+      "text": "Да, подтверждаю ту карточку с простоквашей"
+    },
+    "human": null
+  }
+]

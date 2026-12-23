@@ -1,0 +1,5 @@
+{
+  "status": "controlled_stop_test_harness_fix",
+  "reason": "Interactive idle timestamp counted active generation. First observed result retained; final full60 series restarts with fixed test-only harness. No production native change.",
+  "count": 1
+}

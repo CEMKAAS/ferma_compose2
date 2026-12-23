@@ -33,13 +33,14 @@ class CrmBackupRepositoryImpl @Inject constructor(
             .map { it.copy(salesKey = crmSalesKey(it.salesKey)) }
             .distinctBy { it.id }
             .distinctBy { it.idPT to it.salesKey }
-        val clientIds = clients.map { it.id }.toSet()
+        val clientProjects = clients.associate { it.id to it.idPT }
+        val clientIds = clientProjects.keys
         val contacts = backup.contacts.filter { it.clientId in clientIds }.distinctBy { it.id }
         val interactions = backup.interactions.filter { it.clientId in clientIds }.distinctBy { it.id }
         val tasks = backup.tasks
             .filter { it.idPT in projectIds }
             .distinctBy { it.id }
-            .map { if (it.clientId != null && it.clientId !in clientIds) it.copy(clientId = null) else it }
+            .map { if (it.clientId != null && clientProjects[it.clientId] != it.idPT) it.copy(clientId = null) else it }
         database.withTransaction {
             clearTables()
             database.crmClientDao().insertAllForImport(clients.map { it.toTable() })
@@ -51,6 +52,7 @@ class CrmBackupRepositoryImpl @Inject constructor(
 
     override suspend fun deleteForProject(idPT: Long) {
         database.withTransaction {
+            database.crmOperationDao().deleteForProject(idPT)
             database.crmTaskDao().deleteForProject(idPT)
             database.crmClientDao().deleteForProject(idPT)
         }
@@ -62,6 +64,7 @@ class CrmBackupRepositoryImpl @Inject constructor(
 
     // Порядок: сначала дочерние таблицы, потом клиенты
     private suspend fun clearTables() {
+        database.crmOperationDao().clear()
         database.crmTaskDao().clear()
         database.crmInteractionDao().clear()
         database.crmContactDao().clear()

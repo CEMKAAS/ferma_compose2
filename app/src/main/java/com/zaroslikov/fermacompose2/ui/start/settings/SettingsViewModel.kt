@@ -5,6 +5,10 @@ import android.util.Base64
 import android.util.Log
 import androidx.lifecycle.viewModelScope
 import androidx.room.withTransaction
+import com.zaroslikov.fermacompose2.ui.start.ProjectRestore
+import com.zaroslikov.fermacompose2.ui.start.replaceOrClear
+import com.zaroslikov.fermacompose2.ui.start.updateSeparateDatabases
+import com.zaroslikov.assistant.data.history.ChatMemory
 import com.zaroslikov.calendar.domain.CalendarBackupRepository
 import com.zaroslikov.crm.domain.model.DomainCrmBackup
 import com.zaroslikov.crm.domain.repository.CrmBackupRepository
@@ -55,6 +59,8 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import io.appmetrica.analytics.AppMetrica
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -105,6 +111,8 @@ class SettingsViewModel @Inject constructor(
     private val crmBackupRepository: CrmBackupRepository,
     private val todoBackupRepository: TodoBackupRepository,
     private val calendarBackupRepository: CalendarBackupRepository,
+    private val projectRestore: ProjectRestore,
+    private val chatMemory: ChatMemory,
 
 ) :
     BaseViewModel2<SettingsState, SettingsIntent, SettingsReduce>(
@@ -128,7 +136,8 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 workManagerRepository.cancelAllNotifications()
-                withContext(NonCancellable) {
+                val failed = withContext(NonCancellable) {
+                    chatMemory.clearAll()
                     database.withTransaction {
                         database.clearAllTables()
 
@@ -147,17 +156,17 @@ class SettingsViewModel @Inject constructor(
                         )
                     }
                     // После очистки проектов сбрасываем и базы с отдельным хранением.
-                    try {
-                        calendarBackupRepository.clearAll()
-                    } finally {
-                        crmBackupRepository.clearAll()
-                        todoBackupRepository.clearAll()
-                    }
+                    updateSeparateDatabases(
+                        calendarBackupRepository::clearAll,
+                        crmBackupRepository::clearAll,
+                        todoBackupRepository::clearAll,
+                    )
                 }
 
                 withContext(Dispatchers.Main) {
                     sendIntent(SettingsIntent.OpenDeleteBottomSheetClick(false))
-                    showMessage("База данных очищена")
+                    if (failed.isEmpty()) showMessage("База данных очищена")
+                    else showMessage("Не удалось очистить разделы ${failed.joinToString()}.")
                 }
                 AppMetrica.reportEvent("Удаление базы данных")
             } catch (e: Exception) {
@@ -169,17 +178,40 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    private var exportJob: Job? = null
+
     private fun shapeExportDatabase() {
-        getState().backupDataText?.let { event(EventFile.FileUri(it)) }
+        val text = getState().backupDataText ?: return
+        event(EventFile.FileUri(text))
         AppMetrica.reportEvent("Экспорт базы данных через отправку")
     }
 
+    fun exportFailed() {
+        sendIntent(SettingsIntent.OpenExportBottomSheetClick(false))
+        showMessage("Не удалось выгрузить резервную копию. Повторите попытку.")
+    }
+
     private fun createDatabaseForUploading(isOpenExportBottomSheet: Boolean) {
-        viewModelScope.launch {
-            if (!isOpenExportBottomSheet) {
-                updateState { state -> state.copy(backupDataText = null) }
+        exportJob?.cancel()
+        if (!isOpenExportBottomSheet) return
+        exportJob = viewModelScope.launch {
+            val json = try {
+                buildExport()
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                ensureActive()
+                exportFailed()
                 return@launch
             }
+            ensureActive()
+            updateState { state -> state.copy(backupDataText = json) }
+            AppMetrica.reportEvent("Экспорт базы данных в фаил")
+        }
+    }
+
+    private suspend fun buildExport(): String =
+        withContext(Dispatchers.IO) {
             // Готовность и списание меняют сразу несколько таблиц. Читаем их одним снимком.
             val warehouseBackup = database.withTransaction {
                 BackupData(
@@ -275,12 +307,8 @@ class SettingsViewModel @Inject constructor(
                 todo = todo,
                 calendar = calendar,
             )
-            val json = Json.encodeToString(backupData)
-            updateState { state -> state.copy(backupDataText = json) }
-            AppMetrica.reportEvent("Экспорт базы данных в фаил")
-            return@launch
+            Json.encodeToString(backupData)
         }
-    }
 
     private fun setAllData(value: String?, context: Context) {
         viewModelScope.launch {
@@ -308,110 +336,112 @@ class SettingsViewModel @Inject constructor(
                     )
                 }
                 val projectIds = projects.map { it.id }.toSet()
-                // Календарь хранит идентификаторы проектов в отдельной базе. После замены
-                // проектов доводим до конца замену календаря даже при закрытии экрана.
-                withContext(NonCancellable) {
-                    projectRepository.clearAndInsertProjectTableForImport(projects)
-                    try {
-                        calendarBackupRepository.import(backup.calendar, projectIds)
-                    } catch (error: Exception) {
-                        try {
-                            calendarBackupRepository.clearAll()
-                        } catch (clearError: Exception) {
-                            error.addSuppressed(clearError)
+                // После замены проектов старые записи из других БД не должны перейти
+                // к проектам с теми же номерами. Каждая база заменяется независимо.
+                require(projects.size == projectIds.size && projectIds.all { it > 0 })
+                val failed = withContext(NonCancellable + Dispatchers.IO) {
+                    projectRestore.guard.restore { markPending ->
+                        database.withTransaction {
+                            projectRepository.clearAndInsertProjectTableForImport(projects)
+                            settingsRepository.clearAndInsertSettingsTableForImport(backup.settingsTable)
+                            timeNotificationProjectRepository.clearAndInsertTimeNotificationTableForImport(
+                                backup.timeNotificationProjectTable
+                            )
+                            // Сборные группы — раньше животных: на них ссылается animal_table.herd_id
+                            val herds = backup.animalHerdTable
+                                .normalizedHerdsForImport(projectIds = backup.projectTable.map { it.id }.toSet())
+                                .map { herd ->
+                                herd.copy(imagePath = herd.imagePath?.let { base64 ->
+                                    decodeImage(base64 = base64, herd.id, context, prefix = "herd")
+                                })
+                            }
+                            animalHerdRepository.clearAndInsertForImport(herds)
+                            animalRepository.clearAndInsertAnimalTableForImport(backup.animalTable.map { animalTable ->
+                                val newPath = animalTable.imagePath?.let { base64 ->
+                                    decodeImage(base64 = base64, animalTable.id, context)
+                                }
+                                animalTable.copy(
+                                    imagePath = newPath
+                                )
+                            }, herds)
+
+                            noteRepository.clearAndInsertNoteTableForImport(backup.noteTable)
+
+                            templateRepository.clearAndInsertAddTemplateTableForImport(backup.templateTable)
+
+                            // Метка несуществующей сборной группы нарушила бы FK — запись остаётся вне группы
+                            val herdIds = herds.map { it.id }.toSet()
+                            animalCountRepository.clearAndInsertAnimalCountTableForImport(
+                                backup.animalCountTable.map { count ->
+                                    if (count.herdId != null && count.herdId !in herdIds) count.copy(herdId = null) else count
+                                }
+                            )
+                            animalWeightRepository.clearAndInsertAnimalWeightTableForImport(backup.animalWeightTable)
+                            animalSizeRepository.clearAndInsertAnimalSizeTableForImport(backup.animalSizeTable)
+                            animalVaccinationRepository.clearAndInsertAnimalVaccinationTableForImport(backup.animalVaccinationTable)
+                            // Только после животных: их пересоздание каскадно удаляет беременности
+                            val pregnancies = backup.animalPregnancyTable.normalizedForImport(
+                                animals = backup.animalTable,
+                                projectIds = backup.projectTable.map { it.id }.toSet()
+                            )
+                            animalPregnancyRepository.clearAndInsertForImport(pregnancies)
+                            // Заметки — после беременностей (каскад) и только к уцелевшим
+                            animalPregnancyRepository.clearAndInsertNotesForImport(
+                                backup.animalPregnancyNoteTable.normalizedNotesForImport(
+                                    pregnancyIds = pregnancies.map { it.id }.toSet()
+                                )
+                            )
+
+                            // Движения склада и выданные порции должны появиться одновременно, после поголовья.
+                            addRepository.clearAndInsertAddTableForImport(backup.addTable)
+                            saleRepository.clearAndInsertSaleTableForImport(backup.saleTable)
+                            writeOffRepository.clearAndInsertWriteOffTableForImport(backup.writeOff)
+                            recyclingRepository.clearAndInsertRecyclingForImport(
+                                backup.recyclingTable,
+                                backup.recyclingProductTable,
+                                backup.recyclingInterruptionTable
+                            )
+                            expensesRepository.clearAndInsertExpensesTableForImport(backup.expensesTable)
+                            expensesAnimalRepository.clearAndInsertExpensesAnimalTableForImport(backup.expensesAnimal)
+                            database.feedDao().restoreFeed(backup.feed)
+
+                            incubatorTableRepository.clearAndInsertIncubatorTableForImport(backup.incubatorTable)
+                            bookmarkRepository.clearAndInsertBookmarkTableForImport(backup.bookmarkTable)
+                            incubatorParametersRepository.clearAndInsertIncubatorParametersTableForImport(backup.incubatorParameters)
+                            timeNotificationIncubatorRepository.clearAndInsertTimeNotificationTableForImport(
+                                backup.timeNotificationIncubatorTable
+                            )
+
+                            profileRepository.clearAndInsertProfileTableForImport(backup.profileTable)
+                            appSettingsRepository.clearAndInsertAppSettingsTableForImport(backup.appSettingsTable.map {
+                                it.copy(
+                                    currentVersionApp = BuildConfig.VERSION_NAME,
+                                    deviceId = it.deviceId.ifBlank { UUID.randomUUID().toString() }
+                                )
+                            })
+                            markPending()
                         }
-                        throw error
+                        // Пока прежняя история не очищена, открывать заменённые проекты нельзя.
+                        chatMemory.clearAll()
+                        updateSeparateDatabases(
+                            calendar = {
+                                replaceOrClear(calendarBackupRepository::clearAll) {
+                                    calendarBackupRepository.import(backup.calendar, projectIds)
+                                }
+                            },
+                            crm = {
+                                replaceOrClear(crmBackupRepository::clearAll) {
+                                    crmBackupRepository.import(backup.crm ?: DomainCrmBackup(), projectIds)
+                                }
+                            },
+                            todo = {
+                                replaceOrClear(todoBackupRepository::clearAll) {
+                                    todoBackupRepository.import(backup.todo ?: DomainTodoBackup(), projectIds)
+                                }
+                            },
+                        )
                     }
                 }
-                settingsRepository.clearAndInsertSettingsTableForImport(backup.settingsTable)
-                timeNotificationProjectRepository.clearAndInsertTimeNotificationTableForImport(
-                    backup.timeNotificationProjectTable
-                )
-                // Сборные группы — раньше животных: на них ссылается animal_table.herd_id
-                val herds = backup.animalHerdTable
-                    .normalizedHerdsForImport(projectIds = backup.projectTable.map { it.id }.toSet())
-                    .map { herd ->
-                    herd.copy(imagePath = herd.imagePath?.let { base64 ->
-                        decodeImage(base64 = base64, herd.id, context, prefix = "herd")
-                    })
-                }
-                animalHerdRepository.clearAndInsertForImport(herds)
-                animalRepository.clearAndInsertAnimalTableForImport(backup.animalTable.map { animalTable ->
-                    val newPath = animalTable.imagePath?.let { base64 ->
-                        decodeImage(base64 = base64, animalTable.id, context)
-                    }
-                    animalTable.copy(
-                        imagePath = newPath
-                    )
-                }, herds)
-
-                noteRepository.clearAndInsertNoteTableForImport(backup.noteTable)
-
-                templateRepository.clearAndInsertAddTemplateTableForImport(backup.templateTable)
-
-                // Метка несуществующей сборной группы нарушила бы FK — запись остаётся вне группы
-                val herdIds = herds.map { it.id }.toSet()
-                animalCountRepository.clearAndInsertAnimalCountTableForImport(
-                    backup.animalCountTable.map { count ->
-                        if (count.herdId != null && count.herdId !in herdIds) count.copy(herdId = null) else count
-                    }
-                )
-                animalWeightRepository.clearAndInsertAnimalWeightTableForImport(backup.animalWeightTable)
-                animalSizeRepository.clearAndInsertAnimalSizeTableForImport(backup.animalSizeTable)
-                animalVaccinationRepository.clearAndInsertAnimalVaccinationTableForImport(backup.animalVaccinationTable)
-                // Только после животных: их пересоздание каскадно удаляет беременности
-                val pregnancies = backup.animalPregnancyTable.normalizedForImport(
-                    animals = backup.animalTable,
-                    projectIds = backup.projectTable.map { it.id }.toSet()
-                )
-                animalPregnancyRepository.clearAndInsertForImport(pregnancies)
-                // Заметки — после беременностей (каскад) и только к уцелевшим
-                animalPregnancyRepository.clearAndInsertNotesForImport(
-                    backup.animalPregnancyNoteTable.normalizedNotesForImport(
-                        pregnancyIds = pregnancies.map { it.id }.toSet()
-                    )
-                )
-
-                // Движения склада и выданные порции должны появиться одновременно, после поголовья.
-                database.withTransaction {
-                    addRepository.clearAndInsertAddTableForImport(backup.addTable)
-                    saleRepository.clearAndInsertSaleTableForImport(backup.saleTable)
-                    writeOffRepository.clearAndInsertWriteOffTableForImport(backup.writeOff)
-                    recyclingRepository.clearAndInsertRecyclingForImport(
-                        backup.recyclingTable,
-                        backup.recyclingProductTable,
-                        backup.recyclingInterruptionTable
-                    )
-                    expensesRepository.clearAndInsertExpensesTableForImport(backup.expensesTable)
-                    expensesAnimalRepository.clearAndInsertExpensesAnimalTableForImport(backup.expensesAnimal)
-                    database.feedDao().restoreFeed(backup.feed)
-                }
-
-                incubatorTableRepository.clearAndInsertIncubatorTableForImport(backup.incubatorTable)
-                bookmarkRepository.clearAndInsertBookmarkTableForImport(backup.bookmarkTable)
-                incubatorParametersRepository.clearAndInsertIncubatorParametersTableForImport(backup.incubatorParameters)
-                timeNotificationIncubatorRepository.clearAndInsertTimeNotificationTableForImport(
-                    backup.timeNotificationIncubatorTable
-                )
-
-                profileRepository.clearAndInsertProfileTableForImport(backup.profileTable)
-                appSettingsRepository.clearAndInsertAppSettingsTableForImport(backup.appSettingsTable.map {
-                    it.copy(
-                        currentVersionApp = BuildConfig.VERSION_NAME,
-                        deviceId = it.deviceId.ifBlank { UUID.randomUUID().toString() }
-                    )
-                })
-                // CRM всегда перезаписывается: иначе старые клиенты прилипнут к чужим idPT.
-                // Берутся только строки проектов этого же бэкапа
-                crmBackupRepository.import(
-                    backup.crm ?: DomainCrmBackup(),
-                    projectIds = projectIds
-                )
-                // Задачи — так же: всегда перезаписываются, только проекты этого бэкапа
-                todoBackupRepository.import(
-                    backup.todo ?: DomainTodoBackup(),
-                    projectIds = projectIds
-                )
                 // Напоминания старых беременностей сняты, новые — по импортированным данным
                 pregnancyReminderScheduler.resetAfterImport()
                 feedRepository.refresh()
@@ -419,25 +449,16 @@ class SettingsViewModel @Inject constructor(
                 // equal the previous one, so the observer may not see a change.
                 FeedWorker.enqueue(context.applicationContext, feedRepository.nextTime())
                 launchNotification()
+                if (failed.isNotEmpty()) {
+                    showMessage("Импорт выполнен частично. Не удалось восстановить разделы ${failed.joinToString()}.")
+                    return@launch
+                }
                 showMessage("Импорт прошел успешно")
                 AppMetrica.reportEvent("Импорт базы данных")
                 return@launch
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
-                // Импорт оборвался — старые клиенты CRM не должны остаться при чужих idPT
-                try {
-                    crmBackupRepository.clearAll()
-                } catch (clearError: CancellationException) {
-                    throw clearError
-                } catch (clearError: Exception) {
-                    Log.i("error", "setAllData: clear CRM $clearError")
-                }
-                try {
-                    todoBackupRepository.clearAll()
-                } catch (clearError: CancellationException) {
-                    throw clearError
-                } catch (clearError: Exception) {
-                    Log.i("error", "setAllData: clear todo $clearError")
-                }
                 showMessage("Ошибка при импорте базы данных!\nОбратитесь в службу поддержки.")
                 Log.i("error", "setAllData: $e")
             }

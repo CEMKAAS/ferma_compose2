@@ -1,0 +1,109 @@
+{
+  "utc": "2026-11-30T17:07:31.448050+00:00",
+  "count": 25,
+  "all_match": true,
+  "snapshot_sha256": "b6b0dc42b98d7c0521fbbffad078f3d9628f3a61398c263e6d7b5b57c6a60b7b",
+  "restored_source_matches_snapshot": true,
+  "checks": [
+    {
+      "id": "ru-001",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-002",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-003",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-004",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-005",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-006",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-007",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-008",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-009",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-010",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-011",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-012",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-013",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-014",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-015",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-016",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-017",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-018",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-019",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-020",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-021",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-022",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-023",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-024",
+      "prefix_matches_snapshot": true
+    },
+    {
+      "id": "ru-025",
+      "prefix_matches_snapshot": true
+    }
+  ]
+}

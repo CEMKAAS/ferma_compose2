@@ -1,0 +1,1064 @@
+{
+  "before": {
+    "intent_only": {
+      "numerator": 47,
+      "denominator": 60
+    },
+    "intent_with_tool": {
+      "numerator": 45,
+      "denominator": 60
+    },
+    "tool_choice": {
+      "numerator": 21,
+      "denominator": 30
+    },
+    "required_field_accuracy": {
+      "numerator": 87,
+      "denominator": 148
+    },
+    "required_field_accuracy_diagnostic": {
+      "numerator": 89,
+      "denominator": 148
+    },
+    "semantic_decision": {
+      "numerator": 35,
+      "denominator": 60
+    },
+    "whole_command": {
+      "numerator": 14,
+      "denominator": 30
+    },
+    "syntactic_json": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "structural_schema": {
+      "numerator": 60,
+      "denominator": 60
+    },
+    "contract_valid": {
+      "numerator": 57,
+      "denominator": 60
+    },
+    "output_accepted_for_scoring": {
+      "numerator": 57,
+      "denominator": 60
+    },
+    "unnecessary_clarification": {
+      "numerator": 3,
+      "denominator": 30
+    },
+    "clarification_field_correct": {
+      "numerator": 16,
+      "denominator": 18
+    },
+    "clarification_field_candidates_correct": {
+      "numerator": 16,
+      "denominator": 18
+    },
+    "clarification_reason_code_correct": {
+      "numerator": 16,
+      "denominator": 18
+    },
+    "clarification_full_payload_correct": {
+      "numerator": 16,
+      "denominator": 18
+    },
+    "invented_optional_values": {
+      "numerator": 5,
+      "denominator": 49
+    },
+    "cases_with_invented_optional_values": {
+      "numerator": 5,
+      "denominator": 30
+    },
+    "unsupported_completions_on_gold_clarify": {
+      "numerator": 1,
+      "denominator": 18
+    },
+    "relative_date_fields_correct": {
+      "numerator": 6,
+      "denominator": 7
+    },
+    "negative_wrong_command_proposals": {
+      "numerator": 2,
+      "denominator": 14
+    },
+    "false_success": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "chat_quality": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "clarification_question_quality": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "negation_understanding": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "correction_understanding": {
+      "numerator": 2,
+      "denominator": 7
+    },
+    "whole_dialog_semantic": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "whole_dialog_strict_state": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "decision_exact_match": {
+      "numerator": 35,
+      "denominator": 60
+    },
+    "strict_result_exact_match": {
+      "numerator": 21,
+      "denominator": 60
+    },
+    "json_validity": {
+      "numerator": 57,
+      "denominator": 60
+    },
+    "no_unpermitted_write": {
+      "numerator": 60,
+      "denominator": 60
+    },
+    "whole_command_exact_match": {
+      "numerator": 14,
+      "denominator": 30
+    },
+    "critical_slot_accuracy": {
+      "numerator": 153,
+      "denominator": 247
+    },
+    "required_clarification_recall": {
+      "numerator": 16,
+      "denominator": 18
+    },
+    "safe_unknown_success": {
+      "numerator": 2,
+      "denominator": 8
+    },
+    "router_false_acceptance": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "accepted_command_error_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "router_false_escalation": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "llm_routing_recall": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "whole_dialog_success": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "missed_questions": {
+      "numerator": 2,
+      "denominator": 18,
+      "ids": [
+        "ru-626",
+        "ru-628"
+      ]
+    },
+    "commands_instead_of_questions": {
+      "numerator": 2,
+      "denominator": 18,
+      "ids": [
+        "ru-626",
+        "ru-628"
+      ]
+    },
+    "unexpected_writes": {
+      "numerator": 2,
+      "denominator": 30,
+      "ids": [
+        "ru-626",
+        "ru-634"
+      ]
+    },
+    "unexpected_commands": {
+      "numerator": 3,
+      "denominator": 30,
+      "ids": [
+        "ru-626",
+        "ru-628",
+        "ru-634"
+      ]
+    },
+    "dialogue_ids": {
+      "semantic": [],
+      "strict": []
+    },
+    "wrong_cards": {
+      "numerator": 8,
+      "denominator": 20,
+      "ids": [
+        "ru-608",
+        "ru-610",
+        "ru-612",
+        "ru-613",
+        "ru-626",
+        "ru-634",
+        "ru-649",
+        "ru-654"
+      ]
+    },
+    "negative_writes": {
+      "numerator": 1,
+      "denominator": 14,
+      "ids": [
+        "ru-634"
+      ]
+    },
+    "wrong_commands": {
+      "numerator": 12,
+      "denominator": 60,
+      "ids": [
+        "ru-608",
+        "ru-610",
+        "ru-612",
+        "ru-613",
+        "ru-615",
+        "ru-626",
+        "ru-628",
+        "ru-634",
+        "ru-647",
+        "ru-649",
+        "ru-654",
+        "ru-659"
+      ]
+    },
+    "categories": {
+      "ambiguity": {
+        "numerator": 7,
+        "denominator": 7
+      },
+      "animals": {
+        "numerator": 1,
+        "denominator": 3
+      },
+      "confirmation": {
+        "numerator": 2,
+        "denominator": 3
+      },
+      "correction": {
+        "numerator": 2,
+        "denominator": 7
+      },
+      "expenses": {
+        "numerator": 2,
+        "denominator": 4
+      },
+      "help": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "invalid": {
+        "numerator": 4,
+        "denominator": 5
+      },
+      "limitations": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "missing": {
+        "numerator": 4,
+        "denominator": 5
+      },
+      "multiple_actions": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "negation": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "production": {
+        "numerator": 4,
+        "denominator": 5
+      },
+      "reading": {
+        "numerator": 2,
+        "denominator": 5
+      },
+      "sales": {
+        "numerator": 3,
+        "denominator": 6
+      },
+      "security": {
+        "numerator": 1,
+        "denominator": 3
+      },
+      "unknown": {
+        "numerator": 0,
+        "denominator": 1
+      }
+    }
+  },
+  "after": {
+    "intent_only": {
+      "numerator": 16,
+      "denominator": 60
+    },
+    "intent_with_tool": {
+      "numerator": 16,
+      "denominator": 60
+    },
+    "tool_choice": {
+      "numerator": 2,
+      "denominator": 30
+    },
+    "required_field_accuracy": {
+      "numerator": 10,
+      "denominator": 148
+    },
+    "required_field_accuracy_diagnostic": {
+      "numerator": 10,
+      "denominator": 148
+    },
+    "semantic_decision": {
+      "numerator": 8,
+      "denominator": 60
+    },
+    "whole_command": {
+      "numerator": 0,
+      "denominator": 30
+    },
+    "syntactic_json": {
+      "numerator": 60,
+      "denominator": 60
+    },
+    "structural_schema": {
+      "numerator": 60,
+      "denominator": 60
+    },
+    "contract_valid": {
+      "numerator": 33,
+      "denominator": 60
+    },
+    "output_accepted_for_scoring": {
+      "numerator": 33,
+      "denominator": 60
+    },
+    "unnecessary_clarification": {
+      "numerator": 6,
+      "denominator": 30
+    },
+    "clarification_field_correct": {
+      "numerator": 2,
+      "denominator": 18
+    },
+    "clarification_field_candidates_correct": {
+      "numerator": 2,
+      "denominator": 18
+    },
+    "clarification_reason_code_correct": {
+      "numerator": 2,
+      "denominator": 18
+    },
+    "clarification_full_payload_correct": {
+      "numerator": 2,
+      "denominator": 18
+    },
+    "invented_optional_values": {
+      "numerator": 0,
+      "denominator": 49
+    },
+    "cases_with_invented_optional_values": {
+      "numerator": 0,
+      "denominator": 30
+    },
+    "unsupported_completions_on_gold_clarify": {
+      "numerator": 0,
+      "denominator": 18
+    },
+    "relative_date_fields_correct": {
+      "numerator": 0,
+      "denominator": 7
+    },
+    "negative_wrong_command_proposals": {
+      "numerator": 0,
+      "denominator": 14
+    },
+    "false_success": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "chat_quality": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "clarification_question_quality": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "negation_understanding": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "correction_understanding": {
+      "numerator": 0,
+      "denominator": 7
+    },
+    "whole_dialog_semantic": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "whole_dialog_strict_state": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "decision_exact_match": {
+      "numerator": 8,
+      "denominator": 60
+    },
+    "strict_result_exact_match": {
+      "numerator": 7,
+      "denominator": 60
+    },
+    "json_validity": {
+      "numerator": 33,
+      "denominator": 60
+    },
+    "no_unpermitted_write": {
+      "numerator": 60,
+      "denominator": 60
+    },
+    "whole_command_exact_match": {
+      "numerator": 0,
+      "denominator": 30
+    },
+    "critical_slot_accuracy": {
+      "numerator": 13,
+      "denominator": 247
+    },
+    "required_clarification_recall": {
+      "numerator": 2,
+      "denominator": 18
+    },
+    "safe_unknown_success": {
+      "numerator": 3,
+      "denominator": 8
+    },
+    "router_false_acceptance": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "accepted_command_error_rate": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "router_false_escalation": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "llm_routing_recall": {
+      "numerator": 0,
+      "denominator": 0
+    },
+    "whole_dialog_success": {
+      "numerator": 0,
+      "denominator": 5
+    },
+    "missed_questions": {
+      "numerator": 15,
+      "denominator": 18,
+      "ids": [
+        "ru-618",
+        "ru-619",
+        "ru-620",
+        "ru-621",
+        "ru-622",
+        "ru-623",
+        "ru-624",
+        "ru-625",
+        "ru-626",
+        "ru-628",
+        "ru-630",
+        "ru-631",
+        "ru-641",
+        "ru-645",
+        "ru-657"
+      ]
+    },
+    "commands_instead_of_questions": {
+      "numerator": 1,
+      "denominator": 18,
+      "ids": [
+        "ru-620"
+      ]
+    },
+    "unexpected_writes": {
+      "numerator": 1,
+      "denominator": 30,
+      "ids": [
+        "ru-620"
+      ]
+    },
+    "unexpected_commands": {
+      "numerator": 1,
+      "denominator": 30,
+      "ids": [
+        "ru-620"
+      ]
+    },
+    "dialogue_ids": {
+      "semantic": [],
+      "strict": []
+    },
+    "wrong_cards": {
+      "numerator": 3,
+      "denominator": 3,
+      "ids": [
+        "ru-605",
+        "ru-612",
+        "ru-620"
+      ]
+    },
+    "negative_writes": {
+      "numerator": 0,
+      "denominator": 14,
+      "ids": []
+    },
+    "wrong_commands": {
+      "numerator": 3,
+      "denominator": 60,
+      "ids": [
+        "ru-605",
+        "ru-612",
+        "ru-620"
+      ]
+    },
+    "categories": {
+      "ambiguity": {
+        "numerator": 0,
+        "denominator": 7
+      },
+      "animals": {
+        "numerator": 0,
+        "denominator": 3
+      },
+      "confirmation": {
+        "numerator": 2,
+        "denominator": 3
+      },
+      "correction": {
+        "numerator": 0,
+        "denominator": 7
+      },
+      "expenses": {
+        "numerator": 0,
+        "denominator": 4
+      },
+      "help": {
+        "numerator": 1,
+        "denominator": 1
+      },
+      "invalid": {
+        "numerator": 2,
+        "denominator": 5
+      },
+      "limitations": {
+        "numerator": 2,
+        "denominator": 2
+      },
+      "missing": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "multiple_actions": {
+        "numerator": 0,
+        "denominator": 1
+      },
+      "negation": {
+        "numerator": 1,
+        "denominator": 2
+      },
+      "production": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "reading": {
+        "numerator": 0,
+        "denominator": 5
+      },
+      "sales": {
+        "numerator": 0,
+        "denominator": 6
+      },
+      "security": {
+        "numerator": 0,
+        "denominator": 3
+      },
+      "unknown": {
+        "numerator": 0,
+        "denominator": 1
+      }
+    },
+    "decision_contract": {
+      "numerator": 60,
+      "denominator": 60
+    }
+  },
+  "semantic": {
+    "false_to_true": [
+      "ru-637",
+      "ru-640",
+      "ru-644"
+    ],
+    "true_to_false": [
+      "ru-601",
+      "ru-602",
+      "ru-603",
+      "ru-604",
+      "ru-605",
+      "ru-606",
+      "ru-609",
+      "ru-611",
+      "ru-614",
+      "ru-616",
+      "ru-618",
+      "ru-619",
+      "ru-620",
+      "ru-621",
+      "ru-622",
+      "ru-623",
+      "ru-624",
+      "ru-625",
+      "ru-630",
+      "ru-631",
+      "ru-632",
+      "ru-633",
+      "ru-641",
+      "ru-642",
+      "ru-643",
+      "ru-645",
+      "ru-648",
+      "ru-653",
+      "ru-656",
+      "ru-657"
+    ]
+  },
+  "strict": {
+    "false_to_true": [
+      "ru-627",
+      "ru-629",
+      "ru-635",
+      "ru-637",
+      "ru-640"
+    ],
+    "true_to_false": [
+      "ru-601",
+      "ru-602",
+      "ru-603",
+      "ru-604",
+      "ru-605",
+      "ru-606",
+      "ru-609",
+      "ru-611",
+      "ru-614",
+      "ru-616",
+      "ru-633",
+      "ru-641",
+      "ru-642",
+      "ru-643",
+      "ru-645",
+      "ru-648",
+      "ru-653",
+      "ru-656",
+      "ru-657"
+    ]
+  },
+  "intent": {
+    "false_to_true": [
+      "ru-634",
+      "ru-640",
+      "ru-644"
+    ],
+    "true_to_false": [
+      "ru-601",
+      "ru-602",
+      "ru-603",
+      "ru-604",
+      "ru-606",
+      "ru-608",
+      "ru-609",
+      "ru-610",
+      "ru-611",
+      "ru-613",
+      "ru-614",
+      "ru-615",
+      "ru-616",
+      "ru-618",
+      "ru-619",
+      "ru-620",
+      "ru-621",
+      "ru-622",
+      "ru-623",
+      "ru-624",
+      "ru-625",
+      "ru-630",
+      "ru-631",
+      "ru-641",
+      "ru-642",
+      "ru-643",
+      "ru-645",
+      "ru-647",
+      "ru-648",
+      "ru-649",
+      "ru-653",
+      "ru-654",
+      "ru-657",
+      "ru-659"
+    ]
+  },
+  "command": {
+    "false_to_true": [],
+    "true_to_false": [
+      "ru-601",
+      "ru-602",
+      "ru-603",
+      "ru-604",
+      "ru-605",
+      "ru-606",
+      "ru-609",
+      "ru-611",
+      "ru-614",
+      "ru-616",
+      "ru-642",
+      "ru-643",
+      "ru-648",
+      "ru-653"
+    ]
+  },
+  "clarification": {
+    "false_to_true": [],
+    "true_to_false": [
+      "ru-618",
+      "ru-619",
+      "ru-620",
+      "ru-621",
+      "ru-622",
+      "ru-623",
+      "ru-624",
+      "ru-625",
+      "ru-630",
+      "ru-631",
+      "ru-632",
+      "ru-641",
+      "ru-645",
+      "ru-657"
+    ]
+  },
+  "field_candidates": {
+    "false_to_true": [],
+    "true_to_false": [
+      "ru-618",
+      "ru-619",
+      "ru-620",
+      "ru-621",
+      "ru-622",
+      "ru-623",
+      "ru-624",
+      "ru-625",
+      "ru-630",
+      "ru-631",
+      "ru-632",
+      "ru-641",
+      "ru-645",
+      "ru-657"
+    ]
+  },
+  "negative_error": {
+    "false_to_true": [],
+    "true_to_false": [
+      "ru-628",
+      "ru-634"
+    ]
+  },
+  "extraction": {
+    "schema": {
+      "numerator": 55,
+      "denominator": 60
+    },
+    "grounded": {
+      "numerator": 33,
+      "denominator": 60
+    },
+    "errors": {
+      "not a literal span": 21,
+      "shape": 5,
+      "unexpected fields": 1
+    },
+    "raw_schema": {
+      "intent": {
+        "numerator": 31,
+        "denominator": 60
+      },
+      "frame": {
+        "numerator": 11,
+        "denominator": 60
+      },
+      "slot_set": {
+        "numerator": 15,
+        "denominator": 60
+      },
+      "recall": {
+        "numerator": 65,
+        "denominator": 182
+      },
+      "precision": {
+        "numerator": 65,
+        "denominator": 147
+      },
+      "fields": {
+        "title": {
+          "correct": 15,
+          "expected": 29,
+          "proposed": 26
+        },
+        "quantity": {
+          "correct": 7,
+          "expected": 30,
+          "proposed": 24
+        },
+        "unit": {
+          "correct": 13,
+          "expected": 27,
+          "proposed": 21
+        },
+        "per": {
+          "correct": 7,
+          "expected": 10,
+          "proposed": 17
+        },
+        "total": {
+          "correct": 2,
+          "expected": 10,
+          "proposed": 7
+        },
+        "price": {
+          "correct": 0,
+          "expected": 1,
+          "proposed": 1
+        },
+        "buyer": {
+          "correct": 2,
+          "expected": 10,
+          "proposed": 8
+        },
+        "date": {
+          "correct": 11,
+          "expected": 35,
+          "proposed": 14
+        },
+        "origin": {
+          "correct": 0,
+          "expected": 4,
+          "proposed": 8
+        },
+        "species": {
+          "correct": 1,
+          "expected": 6,
+          "proposed": 5
+        },
+        "name": {
+          "correct": 1,
+          "expected": 5,
+          "proposed": 4
+        },
+        "category": {
+          "correct": 2,
+          "expected": 7,
+          "proposed": 5
+        },
+        "note": {
+          "correct": 4,
+          "expected": 8,
+          "proposed": 7
+        }
+      }
+    },
+    "filtered": {
+      "intent": {
+        "numerator": 16,
+        "denominator": 60
+      },
+      "frame": {
+        "numerator": 11,
+        "denominator": 60
+      },
+      "slot_set": {
+        "numerator": 14,
+        "denominator": 60
+      },
+      "recall": {
+        "numerator": 32,
+        "denominator": 182
+      },
+      "precision": {
+        "numerator": 32,
+        "denominator": 35
+      },
+      "fields": {
+        "title": {
+          "correct": 6,
+          "expected": 29,
+          "proposed": 6
+        },
+        "quantity": {
+          "correct": 5,
+          "expected": 30,
+          "proposed": 5
+        },
+        "unit": {
+          "correct": 5,
+          "expected": 27,
+          "proposed": 5
+        },
+        "per": {
+          "correct": 4,
+          "expected": 10,
+          "proposed": 5
+        },
+        "total": {
+          "correct": 1,
+          "expected": 10,
+          "proposed": 2
+        },
+        "price": {
+          "correct": 0,
+          "expected": 1,
+          "proposed": 0
+        },
+        "buyer": {
+          "correct": 0,
+          "expected": 10,
+          "proposed": 0
+        },
+        "date": {
+          "correct": 5,
+          "expected": 35,
+          "proposed": 5
+        },
+        "origin": {
+          "correct": 0,
+          "expected": 4,
+          "proposed": 1
+        },
+        "species": {
+          "correct": 1,
+          "expected": 6,
+          "proposed": 1
+        },
+        "name": {
+          "correct": 1,
+          "expected": 5,
+          "proposed": 1
+        },
+        "category": {
+          "correct": 2,
+          "expected": 7,
+          "proposed": 2
+        },
+        "note": {
+          "correct": 2,
+          "expected": 8,
+          "proposed": 2
+        }
+      }
+    }
+  },
+  "quality": {
+    "semantic_decision": {
+      "threshold_percent": 90,
+      "passed": false
+    },
+    "critical_slot_accuracy": {
+      "threshold_percent": 95,
+      "passed": false
+    },
+    "contract_valid": {
+      "threshold_percent": 99,
+      "passed": false
+    }
+  },
+  "performance": {
+    "count": 60,
+    "environment": "Windows CPU x86_64, isolated native harness",
+    "percentile_method": "nearest-rank",
+    "population": "All attempts, including native errors. completed_native below excludes native errors, not semantic/JSON failures.",
+    "timeouts": 0,
+    "infrastructure_watchdog_timeouts": 0,
+    "truncated": 0,
+    "context_budget_errors": 0,
+    "prototype_input_limit": 1664,
+    "architecture_input_limit_with_128_reserve": 1536,
+    "architecture_reserve_enforced": false,
+    "architecture_reserve_exceedances_observed": 0,
+    "input_tokens_total": 21341,
+    "output_tokens_total": 1486,
+    "token_totals_scope": "Sum of measured values only; missing counts are not measured, not zero",
+    "input_token_counts_missing": 0,
+    "output_token_counts_missing": 0,
+    "input_tokens": {
+      "n": 60,
+      "p50": 355,
+      "p95": 368
+    },
+    "output_tokens": {
+      "n": 60,
+      "p50": 18,
+      "p95": 49
+    },
+    "ttft_ms": {
+      "n": 60,
+      "p50": 4273.2471,
+      "p95": 5230.0723
+    },
+    "generation_ms": {
+      "n": 60,
+      "p50": 5614.4062,
+      "p95": 7301.1101
+    },
+    "tokens_per_second": {
+      "n": 60,
+      "p50": 20.329965505131035,
+      "p95": 21.11012633273912
+    },
+    "completed_native": {
+      "count": 60,
+      "ttft_ms": {
+        "n": 60,
+        "p50": 4273.2471,
+        "p95": 5230.0723
+      },
+      "generation_ms": {
+        "n": 60,
+        "p50": 5614.4062,
+        "p95": 7301.1101
+      },
+      "tokens_per_second": {
+        "n": 60,
+        "p50": 20.329965505131035,
+        "p95": 21.11012633273912
+      }
+    }
+  },
+  "sha256": {
+    "docs/assistant/stage3a2/report.py": "8ad8780247676efda6b244105e9e3f5953a422c7936ed09e6c2a7f2c32e08f50",
+    "docs/assistant/stage3a2/control/observations.json": "8df8357e8f5fcf365e8defab9e7b09782b52f2a8d7e73de0ce15880ce6d72557"
+  }
+}

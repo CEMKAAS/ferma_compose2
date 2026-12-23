@@ -1,0 +1,14 @@
+[
+  {
+    "path": ".llama-stage2/models/qwen3-0.6b-q4_k_m.gguf",
+    "bytes": 484220288,
+    "sha256": "373db06783953f0981572d008f183eb2167b93304f5adbf7c4ce6ed6a91ee437",
+    "pass": true
+  },
+  {
+    "path": ".llama-stage2/models/qwen3-1.7b-q4_k_m.gguf",
+    "bytes": 1282439552,
+    "sha256": "b7a7dfc98e59b4ceb2abaa822c683ec9c2471ff4c54db7536eaa5008c38432af",
+    "pass": true
+  }
+]

@@ -1,0 +1,136 @@
+{
+  "utc": "2026-12-17T12:56:14.914214+00:00",
+  "head": "eb8931e54e2959fbeca7dea4b04f626e520cbc3a",
+  "counts": {
+    "free": 6,
+    "intent": 30,
+    "slot": 26,
+    "plain": 4,
+    "old": 4,
+    "reversed": 4,
+    "changed": 4,
+    "direct": 66,
+    "off": 8,
+    "forced": 8,
+    "think": 8,
+    "f16": 8
+  },
+  "dialogues": [
+    "d82",
+    "d83",
+    "d85",
+    "d88",
+    "d89"
+  ],
+  "files": {
+    "docs/assistant/stage3a3/blind/corpus.jsonl": "350b120a6d4f43c6c2abdc6042988b3c83dbccbbb6aee5c71c5740cab28d8a9d",
+    "docs/assistant/stage3a3/blind/input.jsonl": "83457a9b1887aec0dc0ce108da8c286f99c97ad10221894310be69022485de54",
+    "docs/assistant/stage3a3/blind/runtime.json": "c27373e801579739165c26f4e93a163841dc695f76053be00ac18e99752ce3b4",
+    "docs/assistant/stage3a3/blind/fixtures.json": "0df8adf3d89692a85a137bd7185300b3b1a84d9e0df2f15d8572d3cb2f0dcb2d",
+    "docs/assistant/stage3a3/blind/denominators.json": "0f0f7e817cd49b148b287ba4d1e8a2c560b1e5b7702d8d034aa662fba02e08c4",
+    "docs/assistant/stage3a3/blind/neighbors.json": "af70465f75e29c24dd14f7f9db38a69e2ec777cdb4826bdb5f2c44d0a8155c3b",
+    "docs/assistant/stage3a3/blind/PROTOCOL.md": "fe6d34e4413770858f766cc2289c245be5f01b72e84187cd52004713dc65d5ef",
+    "docs/assistant/stage3a3/blind/author.py": "d132814cd648bbf6cf0d2cf116bb9ab30f62621e110179ec2d77c868cfd10482",
+    "docs/assistant/stage3a3/blind/review.md": "0d4c055f77607eb5d115c93c1138a5c3f5c887d6757dcdce4025a0f956ef121b",
+    "docs/assistant/stage3a3/control/hybrid/calls.jsonl": "8a757e8f91fbf9fc3289b12f4ea95d3899417b2e477631636255cf2fd4df8ebe",
+    "docs/assistant/stage3a3/control/model_effect/paired.jsonl": "8e526894e2a30cea36e80e8af5631d351692dafc03e0e621852795ecd401dc0c",
+    "docs/assistant/stage3a3/frame.gbnf": "06e5c50bac482f1e9eaa8925b0acfcbb23c7451939c02888fdb76d9fd4edc62c",
+    "docs/assistant/stage3a3/control/routing.json": "3b033329d880238879318cbe91795224694111d2a2ddc3c79bffdada1b7b1343",
+    "docs/assistant/stage3a3/blind/lock.json": "3c4090267f0b3c7798ff583dad019fcc088a548d82a683de514e216e0c6a5ff1",
+    "docs/assistant/stage2/models.json": "652a01c0e12a90336172d3c3d8e6e2b50a4ccf745625dbe64133599d2437c27b",
+    "docs/assistant/stage3a4/jobs.jsonl": "f7ba54a92596e606335846987d24580b6c5a7b5011d9c92425f9020ade0a6109",
+    "docs/assistant/stage3a4/selection.json": "52d28f2a00d138e936bee03b61ed3239d2bbc1a838c1df28542c7169d8bbb7ad",
+    "docs/assistant/stage3a4/answer.gbnf": "3198554e2493db63d2089a1e27c587747d0201a810fd0d92ff2508c506764184",
+    "docs/assistant/stage3a4/run.py": "9c19377562aabfb2f7a99059a39aa78c9e1cc292016088566297f808ca6e64ed",
+    "docs/assistant/stage3a4/design.py": "82fffaa4e1ce2b80cf62b48e3c493a6431b324db66d3e63abaa5f231208e30ee",
+    "docs/assistant/stage3a4/slots.py": "7778a97e8014497dd27708ee437ce21938e767e4ac677daec828220a15f91ea5",
+    "docs/assistant/stage3a4/host.cpp": "9bdaf851a47161ff042a831848df99076598ff573c75a52169fe0af94960e6e2",
+    "docs/assistant/stage3a4/build_host4.py": "d5986d6df6a1c7adf2639b8ad41d70cea32575ca1c07b9bee0ebd45d7b025dfc",
+    "docs/assistant/stage3a4/PROTOCOL.md": "eaa3d73dbdd2b73442585b1e543b82307cc685c45565a938c200bc4aedd3515e"
+  },
+  "model": {
+    "repo": "Qwen/Qwen3-1.7B",
+    "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+    "q4_k_m": {
+      "status": "produced; GGUF structure validated",
+      "path": ".llama-stage2/models/qwen3-1.7b-q4_k_m.gguf",
+      "bytes": 1282439552,
+      "sha256": "b7a7dfc98e59b4ceb2abaa822c683ec9c2471ff4c54db7536eaa5008c38432af",
+      "architecture": "qwen3",
+      "file_type": 15,
+      "tensor_count": 311,
+      "tensor_types": {
+        "Q6_K": 29,
+        "F32": 113,
+        "Q4_K": 169
+      }
+    },
+    "f16": {
+      "path": ".llama-stage2/models/qwen3-1.7b-f16.gguf",
+      "bytes": 4069679488,
+      "sha256": "fc14489d533f56104b2285b9e1a328d88edb1813b3d99ed94a8d619f5ba61738"
+    }
+  },
+  "llama": "171527522610996f5f0acf12334e185156ca8f44",
+  "runtime": {
+    ".llama-stage2/stage3a-host/llama/src/libllama.a": "2be50342ef11a1f300400aa863334c4e885f10921894cc29a6281245a6a86112",
+    ".llama-stage2/stage3a-host/llama/ggml/src/ggml.a": "deee9832006f8fa9b4b630a9058f80a57a2d7af3fb8c2ca125287ac33e332c9a",
+    ".llama-stage2/stage3a-host/llama/ggml/src/ggml-cpu.a": "c5d49dfed2e2f62b3e5bb5fc66cd64c587a9bce4c91799e8254521a1f29658cd",
+    ".llama-stage2/stage3a-host/llama/ggml/src/ggml-base.a": "0841f626942edfba0c2a17f66359e849b723105372f37ffe4f4fed2f7b934a5e",
+    "docs/assistant/stage3a4/host.exe": "eccd22053a5a350d6f9da76fca46b909a110ce3fb8abf1ee48d4626c23ec6e48",
+    ".llama-stage2/toolchain/llvm-mingw-20261117-ucrt-x86_64/bin/libc++.dll": "d284515521a5e52bd5f86a4705f86340848c8ab8b0618cbf5df83a02d89b1589",
+    ".llama-stage2/toolchain/llvm-mingw-20261117-ucrt-x86_64/bin/libunwind.dll": "3475aabb06b363cc03fbb425d23e7ff1fd19e07a2db32b452affb778ce34da39",
+    ".llama-stage2/stage3a-host/compile_commands.json": "fda9e72609557592eeafce6aa86e9de1495e8930000939a1c7bbb674a0f999bd"
+  },
+  "build": [
+    "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\toolchain\\llvm-mingw-20261117-ucrt-x86_64\\bin\\clang++.exe",
+    "-std=c++17",
+    "-O2",
+    "-DNDEBUG",
+    "-D_WIN32_WINNT=0x0A00",
+    "-ID:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\llama.cpp\\include",
+    "-ID:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\llama.cpp\\ggml\\include",
+    "-ID:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\llama.cpp\\vendor",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a4\\host.cpp",
+    "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\stage3a-host\\llama\\src\\libllama.a",
+    "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\stage3a-host\\llama\\ggml\\src\\ggml.a",
+    "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\stage3a-host\\llama\\ggml\\src\\ggml-cpu.a",
+    "D:\\Work\\_Project\\ferma_compose2\\.llama-stage2\\stage3a-host\\llama\\ggml\\src\\ggml-base.a",
+    "-pthread",
+    "-lpsapi",
+    "-o",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a4\\host.exe"
+  ],
+  "warmup": {
+    "id": "warm",
+    "prompt": "Ответь цифрой 1.",
+    "grammar": "",
+    "thinking": false,
+    "limit": 8,
+    "cache": false
+  },
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "environment": {
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+    "architecture": "",
+    "os": "Windows-11-10.0.26300-SP0",
+    "threads": 12,
+    "total_bytes": 17031884800,
+    "available_bytes": 4897787904,
+    "background": "uncontrolled",
+    "ac": 1
+  },
+  "parameters": {
+    "ctx": 2048,
+    "batch": 2048,
+    "ubatch": 512,
+    "threads": 4,
+    "threads_batch": 4,
+    "gpu_layers": 0,
+    "seed": null,
+    "sampler": "greedy",
+    "stop": "EOG",
+    "timeout_ms": 180000,
+    "template": "chatml"
+  }
+}

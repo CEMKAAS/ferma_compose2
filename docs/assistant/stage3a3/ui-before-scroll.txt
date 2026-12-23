@@ -1,0 +1,21 @@
+
+com.zaroslikov.assistant.ui.chat.AssistantCardTest:
+Error in correctedSaleNeedsSaveAndUndoButtons(com.zaroslikov.assistant.ui.chat.AssistantCardTest):
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Записать' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.zaroslikov.assistant.ui.chat.AssistantCardTest.correctedSaleNeedsSaveAndUndoButtons$send(AssistantCardTest.kt:84)
+	at com.zaroslikov.assistant.ui.chat.AssistantCardTest.correctedSaleNeedsSaveAndUndoButtons(AssistantCardTest.kt:102)
+
+
+Time: 6,682
+There was 1 failure:
+1) correctedSaleNeedsSaveAndUndoButtons(com.zaroslikov.assistant.ui.chat.AssistantCardTest)
+java.lang.AssertionError: Assert failed: The component with Text + InputText + EditableText contains 'Записать' (ignoreCase: false) is not displayed!
+	at androidx.compose.ui.test.AssertionsKt.assertIsDisplayed(Assertions.kt:34)
+	at com.zaroslikov.assistant.ui.chat.AssistantCardTest.correctedSaleNeedsSaveAndUndoButtons$send(AssistantCardTest.kt:84)
+	at com.zaroslikov.assistant.ui.chat.AssistantCardTest.correctedSaleNeedsSaveAndUndoButtons(AssistantCardTest.kt:102)
+
+FAILURES!!!
+Tests run: 1,  Failures: 1
+
+

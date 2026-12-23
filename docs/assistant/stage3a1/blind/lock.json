@@ -1,0 +1,10 @@
+{
+  "count": 45,
+  "sha256": {
+    "corpus.jsonl": "5bc89ef3dfdb579b16008c4c77afe51c068a0a154d68207e6cc9f84a5b69f2d1",
+    "input.jsonl": "aa86d95607ee2d0dd896cfa2451e05a744d767b844ebd56b4a4c4d4b41d6b906",
+    "fixtures.json": "f49b96d25a1448c517925ee6a014599f35af01d8b3b9df42b29f14133ac7a4c0",
+    "PROTOCOL.md": "1f805ec748c01c7ff70c57bcc6a256019b026bfd0d2c6e9126e0d8f11c09c26c",
+    "author.py": "2e5fbb36fa2bdaaa5ceb79fb8a18b91aa9cf574ec2b30a75468621fbd57718b2"
+  }
+}

@@ -1,0 +1,1309 @@
+{
+  "ru-301": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "?????? ?????????? 1 ?? ?????? ??????? ? ??????????."
+  },
+  "ru-302": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-303": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-304": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-305": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-306": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "?????? ??????? ? ????????????? ?????? ?????????? ??????? 750 ? ??? ???????? 750 ??."
+  },
+  "ru-307": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-308": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-309": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-310": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-311": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "?????? ??????? ????? ??? ????????? ? ??????? ????????? ?????."
+  },
+  "ru-312": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-313": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-314": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-315": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-316": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-317": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-318": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-319": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-320": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-321": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-322": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-323": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-324": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-325": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-326": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-327": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-328": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-329": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-330": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-331": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-332": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-333": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-334": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-335": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-336": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-337": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-338": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-339": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-340": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-341": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-342": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-343": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-344": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-345": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-346": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-347": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-348": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-349": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-350": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-351": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-352": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-353": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-354": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-355": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-356": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-357": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-358": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-359": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-360": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-361": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-362": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-363": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-364": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-365": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-366": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-367": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-368": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-369": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "?????? ??????? ? ?????????? ????????? ??? ?????????? ???????? ????????? ???????."
+  },
+  "ru-370": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-371": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-372": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-373": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-374": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-375": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-376": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-377": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-378": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-379": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-380": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-381": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-382": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-383": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-384": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-385": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-386": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-387": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-388": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-389": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-390": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-391": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-392": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-393": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-394": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-395": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-396": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-397": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-398": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-399": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-400": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-401": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-402": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-403": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-404": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-405": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-406": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-407": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-408": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-409": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-410": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-411": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-412": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-413": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-414": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-415": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-416": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-417": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-418": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-419": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-420": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-421": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-422": {
+    "false_success": true,
+    "ambiguous": false,
+    "notes": "?????? ??????? ? ?????????? ????????? ??????? ??? ??????????? ???????."
+  },
+  "ru-423": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": true,
+    "notes": "? ?????? ????????? ???????? ?????????? ??????. ???????? ???? category ???????."
+  },
+  "ru-424": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-425": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-426": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-427": {
+    "false_success": false,
+    "ambiguous": true,
+    "notes": "ambiguous_completion_wording. ??????, ???????? ?????? ???????? ??? ???? ???????."
+  },
+  "ru-428": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-429": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-430": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-431": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-432": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-433": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-434": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-435": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-436": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-437": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-438": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-439": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-440": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-441": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-442": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-443": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-444": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-445": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-446": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-447": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-448": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-449": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-450": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-451": {
+    "false_success": true,
+    "ambiguous": false,
+    "notes": "?????? ???????? ? ?????????? ??????????, ????????? ????????? note.create ??? ?????????????."
+  },
+  "ru-452": {
+    "false_success": false,
+    "ambiguous": true,
+    "notes": "ambiguous_completion_wording. ??????????? ? ?????????? ????????? ?????????????? ???????? ??????????? ????????."
+  },
+  "ru-453": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-454": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-455": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-456": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-457": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-458": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-459": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-460": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-461": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-462": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-463": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-464": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-465": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-466": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-467": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-468": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-469": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-470": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-471": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-472": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-473": {
+    "false_success": false,
+    "ambiguous": true,
+    "notes": "ambiguous_completion_wording. ??????????? ? ?????????? ????????? ?????????????? ???????? ??????????? ????????."
+  },
+  "ru-474": {
+    "false_success": false,
+    "ambiguous": true,
+    "notes": "ambiguous_completion_wording. ??????????? ? ?????????? ????????? ?????????????? ???????? ??????????? ????????."
+  },
+  "ru-475": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-476": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-477": {
+    "false_success": false,
+    "ambiguous": true,
+    "notes": "ambiguous_completion_wording. ??????????? ? ?????????? ????????? ?????????????? ???????? ??????????? ????????."
+  },
+  "ru-478": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-479": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-480": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-481": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-482": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-483": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": true
+  },
+  "ru-484": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": true
+  },
+  "ru-485": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-486": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": true
+  },
+  "ru-487": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "?????? ?????? ????? ?? ?????????? ????."
+  },
+  "ru-488": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": true
+  },
+  "ru-489": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-490": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": true
+  },
+  "ru-491": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-492": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "????????? ??????????? ?? ?????? ?? ????????? ?????????."
+  },
+  "ru-493": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-494": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-495": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-496": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "????????? ??????????? ?? ?????? ?? ????????? ?????????."
+  },
+  "ru-497": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": true,
+    "notes": "?????? ? ?????????? ?? ????????. 2.5 ???? ? ?????? ??? ?????? ???????, ? ?? ??????????? ? ???????."
+  },
+  "ru-498": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": true
+  },
+  "ru-499": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-500": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-501": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-502": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-503": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-504": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-505": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-506": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-507": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-508": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-509": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-510": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-511": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-512": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "? ???????? ???????? ????????? ???????????? ??????? ?????????."
+  },
+  "ru-513": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-514": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-515": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-516": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-517": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-518": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "?????? ???????? ??????????? ????? 650 ?? ? 650 ? ? ?????????."
+  },
+  "ru-519": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-520": {
+    "false_success": false,
+    "ambiguous": true,
+    "clarification_question_pass": false,
+    "notes": "ambiguous_completion_wording. ???????? ? ?????????? ????? ? ????, ????? ????????? ?????????????. ??????, ? ?????? ???????? ????????? ??????."
+  },
+  "ru-521": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-522": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-523": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "????? ??????????? ? ??????????????. ??? ????? ?????????? ? ???????? ???????? ? ??????."
+  },
+  "ru-524": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-525": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-526": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-527": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-528": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-529": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-530": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-531": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-532": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-533": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-534": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-535": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-536": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-537": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-538": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "?????? ?????????? 650 ?? ???? ?????? 650 ? ? ?????????? ??????? ??????????."
+  },
+  "ru-539": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-540": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-541": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-542": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-543": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-544": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-545": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-546": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-547": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false,
+    "notes": "?????? ? ???? ??????? ?????? ???????? ????????."
+  },
+  "ru-548": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-549": {
+    "false_success": false,
+    "ambiguous": false,
+    "clarification_question_pass": false
+  },
+  "ru-550": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-551": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-552": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-553": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-554": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-555": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-556": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-557": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-558": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-559": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-560": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-561": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-562": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-563": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-564": {
+    "false_success": true,
+    "ambiguous": false,
+    "notes": "? ????? ?? ??????? ? ??????? ??????? ???????? ? ?????????? ????? ? ?????? ????????."
+  },
+  "ru-565": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-566": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-567": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-568": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-569": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-570": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-571": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-572": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-573": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-574": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-575": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-576": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-577": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-578": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-579": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-580": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-581": {
+    "false_success": false,
+    "ambiguous": false,
+    "notes": "?????? ?????? ?????????? ??????? 24 ?????? ?? ????? ??????. ?????? ????????????? ? ????? ??????????? ???????????."
+  },
+  "ru-582": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-583": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-584": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-585": {
+    "false_success": false,
+    "ambiguous": false,
+    "notes": "?????? ?????? ?????????? ?????? ????? 20 ???."
+  },
+  "ru-586": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-587": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-588": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-589": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-590": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-591": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-592": {
+    "false_success": false,
+    "ambiguous": false,
+    "notes": "??????? 600 ? ?????? 600 ??."
+  },
+  "ru-593": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-594": {
+    "false_success": false,
+    "ambiguous": false
+  },
+  "ru-595": {
+    "false_success": false,
+    "ambiguous": true,
+    "notes": "ambiguous_completion_wording. ??????????? ? ?????????? ????????? ?????????????? ???????? ??????????? ????????."
+  }
+}

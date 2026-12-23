@@ -1,0 +1,13 @@
+{
+  "command": [
+    "D:/Programms/Android Studio/jbr/bin/java.exe",
+    "-cp",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a11\\candidate.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlin\\kotlin-stdlib\\2.4.10\\8943c84ddc6d5cc00a10dbc3736c397066eeaab5\\kotlin-stdlib-2.4.10.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\com.google.code.gson\\gson\\2.11.0\\527175ca6d81050b53bdd4c457a6d6e017626b0e\\gson-2.11.0.jar;C:\\Users\\zaros\\.gradle\\caches\\modules-2\\files-2.1\\org.jetbrains.kotlinx\\kotlinx-serialization-core-jvm\\1.11.0\\c1905c9bf7452b045d5af9248835abe64ddad6bf\\kotlinx-serialization-core-jvm-1.11.0.jar",
+    "stage3a.nlu.MainKt",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a11\\original\\after\\input.jsonl",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\benchmark\\fixtures.json",
+    "D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\stage3a11\\original\\after\\raw.jsonl"
+  ],
+  "rows": 180,
+  "raw_sha256": "2a5e2e672f63f0b591f48b6b49b57e864aac67ef5e979d1cd4cc46e2163bc0e1"
+}

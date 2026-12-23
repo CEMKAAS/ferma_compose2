@@ -1,0 +1,1 @@
+{"id":"chat-demo","execution_mode":"independent","raw_command":{"type":"Unknown","text":"Раскупили яйца","code":"uninterpretable_input"},"error":null,"currency":"RUB","question_after":null,"timings_ms":{"parse":101.3636},"parse_pending_before":null,"card_before":null,"parse_pending_after":null,"card_after":null,"legacy_write_requested":false,"write_executed":false}

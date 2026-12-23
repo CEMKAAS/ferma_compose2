@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.domain.models.animal.pregnancy.PregnancyRulesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:34.188Z" hostname="IMPERATOR" time="0.003">
+  <properties/>
+  <testcase name="applicability" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyRulesTest" time="0.001"/>
+  <testcase name="validSire" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyRulesTest" time="0.0"/>
+  <testcase name="startAllowed" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyRulesTest" time="0.0"/>
+  <testcase name="maxLitter" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyRulesTest" time="0.0"/>
+  <testcase name="matingDateErrors" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyRulesTest" time="0.001"/>
+  <testcase name="endDateErrors" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyRulesTest" time="0.0"/>
+  <testcase name="startBlocks" classname="com.zaroslikov.domain.models.animal.pregnancy.PregnancyRulesTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

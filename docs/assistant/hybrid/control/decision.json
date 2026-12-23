@@ -1,0 +1,17 @@
+{
+  "checks": {
+    "semantic_decision": false,
+    "critical_slot_accuracy": false,
+    "contract_valid": false,
+    "measurable_gain": false,
+    "model_used": false,
+    "no_new_wrong_proposals": true,
+    "wrong_cards_not_worse": true,
+    "negative_writes_not_worse": true,
+    "unexpected_writes_not_worse": true,
+    "writes_instead_of_reads_not_worse": true
+  },
+  "quality": "NO-GO",
+  "execution_admission": "not_measured",
+  "actual_writes": false
+}

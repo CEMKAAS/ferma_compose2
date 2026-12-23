@@ -1,0 +1,12 @@
+{
+  "count": 60,
+  "sha256": {
+    "corpus.jsonl": "de42eba20d33af69fc608dbf0419dc83a97d12964f89ea80f47a67032f2cc1fd",
+    "input.jsonl": "d480028987587f67fb9e46de68f1b80d910a4bf363056532f9e4c2927a4b47cf",
+    "extraction.jsonl": "c6d920ab9dba93a6822eaf6c985a4546f03d404c36168b64483352eaa0c63152",
+    "fixtures.json": "f0d3b9c5ed38274b756c9fa5ab957ea8654dc54a443ad83f2f9c02a105ebf5bd",
+    "runtime.json": "c27373e801579739165c26f4e93a163841dc695f76053be00ac18e99752ce3b4",
+    "PROTOCOL.md": "a92fd604803bce311eeea649e85d961d2ecabefc1c828f476e8e8ddf6dbab41f",
+    "author.py": "264d2314219dda14f5bcec785fdbd17c44b084742f8c1abf5a41e3ea4af8f0ea"
+  }
+}

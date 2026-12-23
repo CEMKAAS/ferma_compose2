@@ -1,0 +1,127 @@
+{
+  "environment": "x86_64 Emulator",
+  "result": {
+    "environment": "x86_64 Emulator",
+    "passed": true,
+    "expectedTests": 1,
+    "statuses": [
+      "1",
+      "0"
+    ],
+    "adbExit": 0,
+    "hostTimeout": false
+  },
+  "events": [
+    {
+      "raw": "11-29 19:10:08.954 12100 12114 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-1.7b-q4_k_m.gguf pid=12100 timeNs=765438528957 phase=[before-load] pssKb=29283 nativeAllocatedBytes=5800144 nativeHeapBytes=13213696 nativeFreeBytes=2325888",
+      "environment": "x86_64 Emulator",
+      "phase": "before-load",
+      "model": "qwen3-1.7b-q4_k_m.gguf",
+      "pid": 12100,
+      "timeNs": 765438528957,
+      "pssKb": 29283,
+      "nativeAllocatedBytes": 5800144,
+      "nativeHeapBytes": 13213696,
+      "nativeFreeBytes": 2325888
+    },
+    {
+      "raw": "11-29 19:10:10.567 12100 12114 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-1.7b-q4_k_m.gguf pid=12100 timeNs=767041911985 phase=[after-load loadNs=1596094124] pssKb=1557905 nativeAllocatedBytes=676802032 nativeHeapBytes=684707840 nativeFreeBytes=2349520",
+      "environment": "x86_64 Emulator",
+      "phase": "after-load loadNs=1596094124",
+      "model": "qwen3-1.7b-q4_k_m.gguf",
+      "pid": 12100,
+      "timeNs": 767041911985,
+      "pssKb": 1557905,
+      "nativeAllocatedBytes": 676802032,
+      "nativeHeapBytes": 684707840,
+      "nativeFreeBytes": 2349520,
+      "loadNs": 1596094124
+    },
+    {
+      "raw": "11-29 19:10:21.588 12100 12114 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-1.7b-q4_k_m.gguf pid=12100 timeNs=778056256514 phase=[promptTokens=61 outputTokens=8 chunks=8 ttftNs=9712243515 lastTokenNs=10985028287 totalNs=10985775981 firstVisibleNs=9727494554 tokensPerSecond=5.499751532225277] pssKb=1567570 nativeAllocatedBytes=677402960 nativeHeapBytes=685146112 nativeFreeBytes=2270512",
+      "environment": "x86_64 Emulator",
+      "phase": "promptTokens=61 outputTokens=8 chunks=8 ttftNs=9712243515 lastTokenNs=10985028287 totalNs=10985775981 firstVisibleNs=9727494554 tokensPerSecond=5.499751532225277",
+      "model": "qwen3-1.7b-q4_k_m.gguf",
+      "pid": 12100,
+      "timeNs": 778056256514,
+      "pssKb": 1567570,
+      "nativeAllocatedBytes": 677402960,
+      "nativeHeapBytes": 685146112,
+      "nativeFreeBytes": 2270512,
+      "promptTokens": 61,
+      "outputTokens": 8,
+      "chunks": 8,
+      "ttftNs": 9712243515,
+      "lastTokenNs": 10985028287,
+      "totalNs": 10985775981,
+      "firstVisibleNs": 9727494554,
+      "tokensPerSecond": 5.499751532225277
+    },
+    {
+      "raw": "11-29 19:10:37.552 12100 12114 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-1.7b-q4_k_m.gguf pid=12100 timeNs=794026942685 phase=[promptTokens=87 outputTokens=7 chunks=7 ttftNs=14306879289 lastTokenNs=15926585259 totalNs=15945938428 firstVisibleNs=14309265170 tokensPerSecond=3.7043760479564076] pssKb=1581028 nativeAllocatedBytes=677588576 nativeHeapBytes=692666368 nativeFreeBytes=10797792",
+      "environment": "x86_64 Emulator",
+      "phase": "promptTokens=87 outputTokens=7 chunks=7 ttftNs=14306879289 lastTokenNs=15926585259 totalNs=15945938428 firstVisibleNs=14309265170 tokensPerSecond=3.7043760479564076",
+      "model": "qwen3-1.7b-q4_k_m.gguf",
+      "pid": 12100,
+      "timeNs": 794026942685,
+      "pssKb": 1581028,
+      "nativeAllocatedBytes": 677588576,
+      "nativeHeapBytes": 692666368,
+      "nativeFreeBytes": 10797792,
+      "promptTokens": 87,
+      "outputTokens": 7,
+      "chunks": 7,
+      "ttftNs": 14306879289,
+      "lastTokenNs": 15926585259,
+      "totalNs": 15945938428,
+      "firstVisibleNs": 14309265170,
+      "tokensPerSecond": 3.7043760479564076
+    },
+    {
+      "raw": "11-29 19:10:37.568 12100 12114 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-1.7b-q4_k_m.gguf pid=12100 timeNs=794043132211 phase=[after-generate] pssKb=1581132 nativeAllocatedBytes=677592016 nativeHeapBytes=692666368 nativeFreeBytes=10794352",
+      "environment": "x86_64 Emulator",
+      "phase": "after-generate",
+      "model": "qwen3-1.7b-q4_k_m.gguf",
+      "pid": 12100,
+      "timeNs": 794043132211,
+      "pssKb": 1581132,
+      "nativeAllocatedBytes": 677592016,
+      "nativeHeapBytes": 692666368,
+      "nativeFreeBytes": 10794352
+    },
+    {
+      "raw": "11-29 19:10:37.645 12100 12114 I FermaStage2: STAGE2 environment=[x86_64 Emulator] model=qwen3-1.7b-q4_k_m.gguf pid=12100 timeNs=794131079878 phase=[after-unload] pssKb=81975 nativeAllocatedBytes=8330576 nativeHeapBytes=55562240 nativeFreeBytes=43127024",
+      "environment": "x86_64 Emulator",
+      "phase": "after-unload",
+      "model": "qwen3-1.7b-q4_k_m.gguf",
+      "pid": 12100,
+      "timeNs": 794131079878,
+      "pssKb": 81975,
+      "nativeAllocatedBytes": 8330576,
+      "nativeHeapBytes": 55562240,
+      "nativeFreeBytes": 43127024
+    }
+  ],
+  "outputs": [
+    {
+      "json": false,
+      "text": "Хорошего урожая!"
+    },
+    {
+      "json": true,
+      "text": "{\"answer\":\"Привет\"}"
+    }
+  ],
+  "resourceSampleCount": 37,
+  "samplesWithPss": 29,
+  "sampleIntervalMedianSeconds": 0.9992611408233643,
+  "sampleIntervalMaxSeconds": 1.0618922710418701,
+  "maxSampledPssKiB": 1581443,
+  "maxSampledRssKiB": 1670444,
+  "caveats": [
+    "Sampled maxima are not proven peaks.",
+    "No physical smartphone qualification.",
+    "No 16-KiB runtime qualification; page size recorded in environment.json.",
+    "OS page cache uncontrolled; load is independent from generation."
+  ]
+}

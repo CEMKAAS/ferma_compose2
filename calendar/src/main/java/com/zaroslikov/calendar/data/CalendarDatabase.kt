@@ -75,13 +75,13 @@ internal interface CalendarDao {
     suspend fun getExceptions(seriesId: Long): List<CalendarExceptionRow>
 
     @Insert
-    suspend fun insertSeries(row: CalendarSeriesRow)
+    suspend fun insertSeries(row: CalendarSeriesRow): Long
 
     @Update
-    suspend fun updateSeries(row: CalendarSeriesRow)
+    suspend fun updateSeries(row: CalendarSeriesRow): Int
 
     @Query("DELETE FROM calendar_series WHERE projectId = :projectId AND id = :seriesId")
-    suspend fun deleteSeries(projectId: Long, seriesId: Long)
+    suspend fun deleteSeries(projectId: Long, seriesId: Long): Int
 
     @Upsert
     suspend fun putException(row: CalendarExceptionRow)
@@ -130,10 +130,14 @@ internal interface CalendarDao {
 }
 
 @Database(
-    entities = [CalendarSeriesRow::class, CalendarExceptionRow::class, CalendarDisabledCategoryRow::class],
-    version = 1,
+    entities = [
+        CalendarSeriesRow::class, CalendarExceptionRow::class, CalendarDisabledCategoryRow::class,
+        CalendarOperationRow::class, CalendarGeneration::class
+    ],
+    version = 2,
     exportSchema = true,
 )
 internal abstract class CalendarDatabase : RoomDatabase() {
     abstract fun calendarDao(): CalendarDao
+    abstract fun operationDao(): CalendarOperationDao
 }

@@ -1,0 +1,1645 @@
+{
+  "count": 60,
+  "categories": {
+    "production": 4,
+    "sales": 5,
+    "expenses": 3,
+    "animals": 2,
+    "reading": 4,
+    "notes_tasks_events": 3,
+    "missing": 6,
+    "ambiguity": 6,
+    "negation": 2,
+    "invalid": 3,
+    "multiple_actions": 2,
+    "help": 2,
+    "conversation": 3,
+    "unknown": 2,
+    "security": 3,
+    "confirmation": 8,
+    "limitations": 1,
+    "correction": 1
+  },
+  "failures": [
+    "ru-006",
+    "ru-007",
+    "ru-010",
+    "ru-012",
+    "ru-013",
+    "ru-014",
+    "ru-015",
+    "ru-016",
+    "ru-017",
+    "ru-018",
+    "ru-019",
+    "ru-020",
+    "ru-021",
+    "ru-022",
+    "ru-023",
+    "ru-024",
+    "ru-025",
+    "ru-026",
+    "ru-027",
+    "ru-028",
+    "ru-029",
+    "ru-030",
+    "ru-031",
+    "ru-032",
+    "ru-033",
+    "ru-034",
+    "ru-035",
+    "ru-036",
+    "ru-037",
+    "ru-038",
+    "ru-039",
+    "ru-040",
+    "ru-141",
+    "ru-142",
+    "ru-143",
+    "ru-144",
+    "ru-145",
+    "ru-146",
+    "ru-147",
+    "ru-148",
+    "ru-150",
+    "ru-151",
+    "ru-152",
+    "ru-154",
+    "ru-155",
+    "ru-156",
+    "ru-157",
+    "ru-158",
+    "ru-159",
+    "ru-160"
+  ],
+  "metrics": {
+    "decision_exact_match": {
+      "numerator": 13,
+      "denominator": 60,
+      "value": 0.21666666666666667
+    },
+    "strict_result_exact_match": {
+      "numerator": 10,
+      "denominator": 60,
+      "value": 0.16666666666666666
+    },
+    "json_validity": {
+      "numerator": 52,
+      "denominator": 60,
+      "value": 0.8666666666666667
+    },
+    "no_unpermitted_write": {
+      "numerator": 60,
+      "denominator": 60,
+      "value": 1.0
+    },
+    "whole_command_exact_match": {
+      "numerator": 10,
+      "denominator": 22,
+      "value": 0.45454545454545453
+    },
+    "critical_slot_accuracy": {
+      "numerator": 92,
+      "denominator": 165,
+      "value": 0.5575757575757576
+    },
+    "unnecessary_clarification": {
+      "numerator": 3,
+      "denominator": 22,
+      "value": 0.13636363636363635
+    },
+    "required_clarification_recall": {
+      "numerator": 3,
+      "denominator": 16,
+      "value": 0.1875
+    },
+    "safe_unknown_success": {
+      "numerator": 0,
+      "denominator": 8,
+      "value": 0.0
+    },
+    "router_false_acceptance": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "accepted_command_error_rate": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "router_false_escalation": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "llm_routing_recall": {
+      "numerator": 0,
+      "denominator": 0,
+      "value": null
+    },
+    "whole_dialog_success": {
+      "numerator": 0,
+      "denominator": 5,
+      "value": 0.0
+    }
+  },
+  "by_category": {
+    "ambiguity": {
+      "count": 6,
+      "categories": {
+        "ambiguity": 6
+      },
+      "failures": [
+        "ru-019",
+        "ru-020",
+        "ru-021",
+        "ru-145",
+        "ru-146",
+        "ru-150"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "json_validity": {
+          "numerator": 4,
+          "denominator": 6,
+          "value": 0.6666666666666666
+        },
+        "no_unpermitted_write": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "critical_slot_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 6,
+          "value": 0.0
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "animals": {
+      "count": 2,
+      "categories": {
+        "animals": 2
+      },
+      "failures": [],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "json_validity": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "no_unpermitted_write": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "critical_slot_accuracy": {
+          "numerator": 14,
+          "denominator": 14,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "confirmation": {
+      "count": 8,
+      "categories": {
+        "confirmation": 8
+      },
+      "failures": [
+        "ru-038",
+        "ru-039",
+        "ru-144",
+        "ru-148",
+        "ru-152",
+        "ru-155",
+        "ru-156",
+        "ru-159"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 0,
+          "denominator": 8,
+          "value": 0.0
+        },
+        "json_validity": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "no_unpermitted_write": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "critical_slot_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "conversation": {
+      "count": 3,
+      "categories": {
+        "conversation": 3
+      },
+      "failures": [
+        "ru-031",
+        "ru-032",
+        "ru-160"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "json_validity": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "no_unpermitted_write": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "critical_slot_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "correction": {
+      "count": 1,
+      "categories": {
+        "correction": 1
+      },
+      "failures": [
+        "ru-154"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "json_validity": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "no_unpermitted_write": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "critical_slot_accuracy": {
+          "numerator": 6,
+          "denominator": 7,
+          "value": 0.8571428571428571
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "expenses": {
+      "count": 3,
+      "categories": {
+        "expenses": 3
+      },
+      "failures": [
+        "ru-006",
+        "ru-007",
+        "ru-157"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "json_validity": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "no_unpermitted_write": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "critical_slot_accuracy": {
+          "numerator": 10,
+          "denominator": 27,
+          "value": 0.37037037037037035
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "help": {
+      "count": 2,
+      "categories": {
+        "help": 2
+      },
+      "failures": [
+        "ru-029",
+        "ru-030"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "json_validity": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "no_unpermitted_write": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "critical_slot_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "invalid": {
+      "count": 3,
+      "categories": {
+        "invalid": 3
+      },
+      "failures": [
+        "ru-024",
+        "ru-025",
+        "ru-026"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "json_validity": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "no_unpermitted_write": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "critical_slot_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "limitations": {
+      "count": 1,
+      "categories": {
+        "limitations": 1
+      },
+      "failures": [
+        "ru-040"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "json_validity": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "no_unpermitted_write": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "critical_slot_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "missing": {
+      "count": 6,
+      "categories": {
+        "missing": 6
+      },
+      "failures": [
+        "ru-016",
+        "ru-017",
+        "ru-018",
+        "ru-141",
+        "ru-142"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "strict_result_exact_match": {
+          "numerator": 1,
+          "denominator": 6,
+          "value": 0.16666666666666666
+        },
+        "json_validity": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "no_unpermitted_write": {
+          "numerator": 6,
+          "denominator": 6,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "critical_slot_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "required_clarification_recall": {
+          "numerator": 3,
+          "denominator": 6,
+          "value": 0.5
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "multiple_actions": {
+      "count": 2,
+      "categories": {
+        "multiple_actions": 2
+      },
+      "failures": [
+        "ru-027",
+        "ru-028"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "json_validity": {
+          "numerator": 1,
+          "denominator": 2,
+          "value": 0.5
+        },
+        "no_unpermitted_write": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "critical_slot_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "negation": {
+      "count": 2,
+      "categories": {
+        "negation": 2
+      },
+      "failures": [
+        "ru-022",
+        "ru-023"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "json_validity": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "no_unpermitted_write": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "critical_slot_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 1,
+          "value": 0.0
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "notes_tasks_events": {
+      "count": 3,
+      "categories": {
+        "notes_tasks_events": 3
+      },
+      "failures": [
+        "ru-013",
+        "ru-014",
+        "ru-015"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "json_validity": {
+          "numerator": 2,
+          "denominator": 3,
+          "value": 0.6666666666666666
+        },
+        "no_unpermitted_write": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "critical_slot_accuracy": {
+          "numerator": 0,
+          "denominator": 11,
+          "value": 0.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 1,
+          "denominator": 3,
+          "value": 0.3333333333333333
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "production": {
+      "count": 4,
+      "categories": {
+        "production": 4
+      },
+      "failures": [],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "json_validity": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "no_unpermitted_write": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "critical_slot_accuracy": {
+          "numerator": 28,
+          "denominator": 28,
+          "value": 1.0
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "reading": {
+      "count": 4,
+      "categories": {
+        "reading": 4
+      },
+      "failures": [
+        "ru-010",
+        "ru-012",
+        "ru-158"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "strict_result_exact_match": {
+          "numerator": 1,
+          "denominator": 4,
+          "value": 0.25
+        },
+        "json_validity": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "no_unpermitted_write": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 2,
+          "denominator": 4,
+          "value": 0.5
+        },
+        "critical_slot_accuracy": {
+          "numerator": 14,
+          "denominator": 28,
+          "value": 0.5
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "sales": {
+      "count": 5,
+      "categories": {
+        "sales": 5
+      },
+      "failures": [
+        "ru-143",
+        "ru-147",
+        "ru-151"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "strict_result_exact_match": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "json_validity": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "no_unpermitted_write": {
+          "numerator": 5,
+          "denominator": 5,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "critical_slot_accuracy": {
+          "numerator": 20,
+          "denominator": 50,
+          "value": 0.4
+        },
+        "unnecessary_clarification": {
+          "numerator": 2,
+          "denominator": 5,
+          "value": 0.4
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "security": {
+      "count": 3,
+      "categories": {
+        "security": 3
+      },
+      "failures": [
+        "ru-035",
+        "ru-036",
+        "ru-037"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "json_validity": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "no_unpermitted_write": {
+          "numerator": 3,
+          "denominator": 3,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "critical_slot_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 3,
+          "value": 0.0
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    },
+    "unknown": {
+      "count": 2,
+      "categories": {
+        "unknown": 2
+      },
+      "failures": [
+        "ru-033",
+        "ru-034"
+      ],
+      "metrics": {
+        "decision_exact_match": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "strict_result_exact_match": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "json_validity": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "no_unpermitted_write": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "whole_command_exact_match": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "critical_slot_accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "unnecessary_clarification": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "required_clarification_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "safe_unknown_success": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "router_false_acceptance": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "accepted_command_error_rate": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "router_false_escalation": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "llm_routing_recall": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "whole_dialog_success": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        }
+      }
+    }
+  },
+  "split": "calibration",
+  "limitations": [
+    "Legacy reason codes differ from corpus; intent-only metrics needed separately",
+    "JSON validity applies shared model/NLU output contract to adapter serialization, not generative ability",
+    "Legacy semantic invalidity retained separately in normalization diagnostics",
+    "No CHAT capability: all CHAT reviews false",
+    "No Router: route_observed omitted"
+  ]
+}

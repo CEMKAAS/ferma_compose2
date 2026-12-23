@@ -1,0 +1,62 @@
+[
+  {
+    "path": "corpus.jsonl",
+    "match": true
+  },
+  {
+    "path": "fixtures.json",
+    "match": true
+  },
+  {
+    "path": "calibration.json",
+    "match": true
+  },
+  {
+    "path": "holdout.json",
+    "match": true
+  },
+  {
+    "path": "case.schema.json",
+    "match": true
+  },
+  {
+    "path": "observation.schema.json",
+    "match": true
+  },
+  {
+    "path": "run.schema.json",
+    "match": true
+  },
+  {
+    "path": "PROTOCOL.md",
+    "match": true
+  },
+  {
+    "path": "evaluate.py",
+    "match": true
+  },
+  {
+    "path": "validate.py",
+    "match": true
+  },
+  {
+    "path": "build_corpus.py",
+    "match": true
+  },
+  {
+    "path": "test_evaluate.py",
+    "match": true
+  },
+  {
+    "path": "validation-report.json",
+    "match": true
+  },
+  {
+    "path": "README.md",
+    "match": true
+  },
+  {
+    "path": "REVIEW.md",
+    "match": true
+  }
+]

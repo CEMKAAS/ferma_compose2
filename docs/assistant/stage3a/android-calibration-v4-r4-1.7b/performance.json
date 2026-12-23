@@ -1,0 +1,62 @@
+{
+  "count": 60,
+  "environment": "Android x86_64 Emulator; not physical smartphone qualification",
+  "percentile_method": "nearest-rank",
+  "population": "All attempts, including native errors. completed_native below excludes native errors, not semantic/JSON failures.",
+  "timeouts": 0,
+  "infrastructure_watchdog_timeouts": 0,
+  "truncated": 0,
+  "context_budget_errors": 1,
+  "prototype_input_limit": 1664,
+  "architecture_input_limit_with_128_reserve": 1536,
+  "architecture_reserve_enforced": false,
+  "architecture_reserve_exceedances_observed": 5,
+  "input_tokens_total": 79725,
+  "output_tokens_total": 5132,
+  "token_totals_scope": "Sum of measured values only; missing counts are not measured, not zero",
+  "input_token_counts_missing": 1,
+  "output_token_counts_missing": 0,
+  "input_tokens": {
+    "n": 59,
+    "p50": 1301,
+    "p95": 1640
+  },
+  "output_tokens": {
+    "n": 60,
+    "p50": 85,
+    "p95": 124
+  },
+  "ttft_ms": {
+    "n": 59,
+    "p50": 180163.6906,
+    "p95": 223705.4719
+  },
+  "generation_ms": {
+    "n": 60,
+    "p50": 200539.9792,
+    "p95": 248134.9326
+  },
+  "tokens_per_second": {
+    "n": 59,
+    "p50": 4.218143024048248,
+    "p95": 4.373101702769542
+  },
+  "completed_native": {
+    "count": 59,
+    "ttft_ms": {
+      "n": 59,
+      "p50": 180163.6906,
+      "p95": 223705.4719
+    },
+    "generation_ms": {
+      "n": 59,
+      "p50": 200748.6728,
+      "p95": 249198.7671
+    },
+    "tokens_per_second": {
+      "n": 59,
+      "p50": 4.218143024048248,
+      "p95": 4.373101702769542
+    }
+  }
+}

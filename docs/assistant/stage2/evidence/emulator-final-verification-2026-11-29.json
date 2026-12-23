@@ -1,0 +1,893 @@
+{
+  "environment": "x86_64 Emulator",
+  "verifiedUtc": "2026-11-29T19:15:45.456957+00:00",
+  "runs": {
+    "emulator-0.6b-json-retest-2026-11-29": {
+      "tests": 1,
+      "passed": true,
+      "instrumentationSeconds": 9.064,
+      "throughputEventsRecalculated": 2,
+      "sampleCount": 17,
+      "maxSampledPssKiB": 813686,
+      "maxSampledRssKiB": 894200,
+      "sampleIntervalMedianSeconds": 0.9980394840240479,
+      "sampleIntervalMaxSeconds": 1.020451307296753,
+      "generation": [
+        {
+          "promptTokens": 61,
+          "outputTokens": 14,
+          "chunks": 14,
+          "ttftNs": 2758628799,
+          "lastTokenNs": 3914715442,
+          "totalNs": 3915230823,
+          "firstVisibleNs": 2770411984,
+          "tokensPerSecond": 11.244831932549195,
+          "pssKb": 786490,
+          "nativeAllocatedBytes": 668932416,
+          "nativeHeapBytes": 676659200,
+          "nativeFreeBytes": 2284032,
+          "phase": "promptTokens=61 outputTokens=14 chunks=14 ttftNs=2758628799 lastTokenNs=3914715442 totalNs=3915230823 firstVisibleNs=2770411984 tokensPerSecond=11.244831932549195"
+        },
+        {
+          "promptTokens": 87,
+          "outputTokens": 7,
+          "chunks": 7,
+          "ttftNs": 3863611309,
+          "lastTokenNs": 4589214221,
+          "totalNs": 4609111283,
+          "firstVisibleNs": 3866661500,
+          "tokensPerSecond": 8.268985557764685,
+          "pssKb": 798821,
+          "nativeAllocatedBytes": 668933936,
+          "nativeHeapBytes": 683999232,
+          "nativeFreeBytes": 10768464,
+          "phase": "promptTokens=87 outputTokens=7 chunks=7 ttftNs=3863611309 lastTokenNs=4589214221 totalNs=4609111283 firstVisibleNs=3866661500 tokensPerSecond=8.268985557764685"
+        }
+      ],
+      "cancel": [],
+      "cycleUnload": [],
+      "firstProcessLoad": [
+        {
+          "loadNs": 403176549,
+          "pssKb": 777798,
+          "nativeAllocatedBytes": 668528112,
+          "nativeHeapBytes": 676319232,
+          "nativeFreeBytes": 2284688,
+          "phase": "after-load loadNs=403176549"
+        }
+      ],
+      "endSamplesWithoutPid": 6
+    },
+    "emulator-0.6b-suite-final-2026-11-29": {
+      "tests": 11,
+      "passed": true,
+      "instrumentationSeconds": 72.443,
+      "throughputEventsRecalculated": 14,
+      "sampleCount": 79,
+      "maxSampledPssKiB": 815609,
+      "maxSampledRssKiB": 899024,
+      "sampleIntervalMedianSeconds": 0.9992004632949829,
+      "sampleIntervalMaxSeconds": 1.2531311511993408,
+      "generation": [
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 2231962892,
+          "lastTokenNs": 2455932376,
+          "totalNs": 2456731283,
+          "firstVisibleNs": 2242020273,
+          "tokensPerSecond": 13.394681929079232,
+          "pssKb": 787383,
+          "nativeAllocatedBytes": 668912128,
+          "nativeHeapBytes": 676659200,
+          "nativeFreeBytes": 2221184,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=2231962892 lastTokenNs=2455932376 totalNs=2456731283 firstVisibleNs=2242020273 tokensPerSecond=13.394681929079232"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 2,
+          "chunks": 2,
+          "ttftNs": 1885275913,
+          "lastTokenNs": 1953854310,
+          "totalNs": 1954390643,
+          "firstVisibleNs": 1887053324,
+          "tokensPerSecond": 14.581851483055225,
+          "pssKb": 787503,
+          "nativeAllocatedBytes": 668919072,
+          "nativeHeapBytes": 676659200,
+          "nativeFreeBytes": 2214240,
+          "phase": "promptTokens=42 outputTokens=2 chunks=2 ttftNs=1885275913 lastTokenNs=1953854310 totalNs=1954390643 firstVisibleNs=1887053324 tokensPerSecond=14.581851483055225"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 1852299246,
+          "lastTokenNs": 2048137000,
+          "totalNs": 2048584396,
+          "firstVisibleNs": 1853819737,
+          "tokensPerSecond": 15.31880313537501,
+          "pssKb": 787423,
+          "nativeAllocatedBytes": 668922080,
+          "nativeHeapBytes": 676659200,
+          "nativeFreeBytes": 2211232,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=1852299246 lastTokenNs=2048137000 totalNs=2048584396 firstVisibleNs=1853819737 tokensPerSecond=15.31880313537501"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 1863105419,
+          "lastTokenNs": 2065301168,
+          "totalNs": 2065707048,
+          "firstVisibleNs": 1864121689,
+          "tokensPerSecond": 14.837107183692572,
+          "pssKb": 321050,
+          "nativeAllocatedBytes": 668927136,
+          "nativeHeapBytes": 678236160,
+          "nativeFreeBytes": 3813088,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=1863105419 lastTokenNs=2065301168 totalNs=2065707048 firstVisibleNs=1864121689 tokensPerSecond=14.837107183692572"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 2166201856,
+          "lastTokenNs": 2374264846,
+          "totalNs": 2374634775,
+          "firstVisibleNs": 2168070028,
+          "tokensPerSecond": 14.418710410727059,
+          "pssKb": 815617,
+          "nativeAllocatedBytes": 670588752,
+          "nativeHeapBytes": 679964672,
+          "nativeFreeBytes": 4164848,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=2166201856 lastTokenNs=2374264846 totalNs=2374634775 firstVisibleNs=2168070028 tokensPerSecond=14.418710410727059"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 2127409008,
+          "lastTokenNs": 2341448777,
+          "totalNs": 2341872816,
+          "firstVisibleNs": 2128957377,
+          "tokensPerSecond": 14.016086888974357,
+          "pssKb": 791773,
+          "nativeAllocatedBytes": 668926560,
+          "nativeHeapBytes": 678498304,
+          "nativeFreeBytes": 4360672,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=2127409008 lastTokenNs=2341448777 totalNs=2341872816 firstVisibleNs=2128957377 tokensPerSecond=14.016086888974357"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 1926521794,
+          "lastTokenNs": 2127566579,
+          "totalNs": 2128194662,
+          "firstVisibleNs": 1927443599,
+          "tokensPerSecond": 14.922048338632608,
+          "pssKb": 791769,
+          "nativeAllocatedBytes": 668927456,
+          "nativeHeapBytes": 678498304,
+          "nativeFreeBytes": 4359776,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=1926521794 lastTokenNs=2127566579 totalNs=2128194662 firstVisibleNs=1927443599 tokensPerSecond=14.922048338632608"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 2463743434,
+          "lastTokenNs": 2803125643,
+          "totalNs": 2803953131,
+          "firstVisibleNs": 2465506961,
+          "tokensPerSecond": 8.839591235025523,
+          "pssKb": 791769,
+          "nativeAllocatedBytes": 668926928,
+          "nativeHeapBytes": 678498304,
+          "nativeFreeBytes": 4360304,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=2463743434 lastTokenNs=2803125643 totalNs=2803953131 firstVisibleNs=2465506961 tokensPerSecond=8.839591235025523"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 2288297957,
+          "lastTokenNs": 2483309318,
+          "totalNs": 2484099296,
+          "firstVisibleNs": 2290978818,
+          "tokensPerSecond": 15.38371910547304,
+          "pssKb": 799613,
+          "nativeAllocatedBytes": 670588896,
+          "nativeHeapBytes": 679964672,
+          "nativeFreeBytes": 4168032,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=2288297957 lastTokenNs=2483309318 totalNs=2484099296 firstVisibleNs=2290978818 tokensPerSecond=15.38371910547304"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 2225520168,
+          "lastTokenNs": 2497683139,
+          "totalNs": 2498566012,
+          "firstVisibleNs": 2226675412,
+          "tokensPerSecond": 11.022807360520767,
+          "pssKb": 791904,
+          "nativeAllocatedBytes": 668935584,
+          "nativeHeapBytes": 678498304,
+          "nativeFreeBytes": 4354976,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=2225520168 lastTokenNs=2497683139 totalNs=2498566012 firstVisibleNs=2226675412 tokensPerSecond=11.022807360520767"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 2140379391,
+          "lastTokenNs": 2332060864,
+          "totalNs": 2332458462,
+          "firstVisibleNs": 2141366831,
+          "tokensPerSecond": 15.650964869202564,
+          "pssKb": 791683,
+          "nativeAllocatedBytes": 668936256,
+          "nativeHeapBytes": 678498304,
+          "nativeFreeBytes": 4354304,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=2140379391 lastTokenNs=2332060864 totalNs=2332458462 firstVisibleNs=2141366831 tokensPerSecond=15.650964869202564"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 2752721711,
+          "lastTokenNs": 3072351275,
+          "totalNs": 3072785197,
+          "firstVisibleNs": 2754271169,
+          "tokensPerSecond": 9.385865194872899,
+          "pssKb": 799491,
+          "nativeAllocatedBytes": 670595968,
+          "nativeHeapBytes": 679964672,
+          "nativeFreeBytes": 4160960,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=2752721711 lastTokenNs=3072351275 totalNs=3072785197 firstVisibleNs=2754271169 tokensPerSecond=9.385865194872899"
+        },
+        {
+          "promptTokens": 61,
+          "outputTokens": 14,
+          "chunks": 14,
+          "ttftNs": 2702502594,
+          "lastTokenNs": 3590740132,
+          "totalNs": 3591343159,
+          "firstVisibleNs": 2703520554,
+          "tokensPerSecond": 14.635724616268131,
+          "pssKb": 792855,
+          "nativeAllocatedBytes": 668941120,
+          "nativeHeapBytes": 678498304,
+          "nativeFreeBytes": 4349440,
+          "phase": "promptTokens=61 outputTokens=14 chunks=14 ttftNs=2702502594 lastTokenNs=3590740132 totalNs=3591343159 firstVisibleNs=2703520554 tokensPerSecond=14.635724616268131"
+        },
+        {
+          "promptTokens": 87,
+          "outputTokens": 7,
+          "chunks": 7,
+          "ttftNs": 4598212693,
+          "lastTokenNs": 5509735692,
+          "totalNs": 5534328256,
+          "firstVisibleNs": 4600325406,
+          "tokensPerSecond": 6.582390138902024,
+          "pssKb": 802656,
+          "nativeAllocatedBytes": 668948272,
+          "nativeHeapBytes": 685051904,
+          "nativeFreeBytes": 11835088,
+          "phase": "promptTokens=87 outputTokens=7 chunks=7 ttftNs=4598212693 lastTokenNs=5509735692 totalNs=5534328256 firstVisibleNs=4600325406 tokensPerSecond=6.582390138902024"
+        }
+      ],
+      "cancel": [
+        {
+          "mode": "decode",
+          "observedPhase": "decode-call",
+          "nativeCancelPhase": "decode-call",
+          "cancelNs": 6699846,
+          "pssKb": 815657,
+          "nativeAllocatedBytes": 670635712,
+          "nativeHeapBytes": 679964672,
+          "nativeFreeBytes": 4102912,
+          "phase": "mode=decode observedPhase=decode-call nativeCancelPhase=decode-call cancelNs=6699846"
+        },
+        {
+          "mode": "job",
+          "observedPhase": "prefill-call",
+          "nativeCancelPhase": "prefill-call",
+          "cancelNs": 455746199,
+          "pssKb": 796489,
+          "nativeAllocatedBytes": 670490800,
+          "nativeHeapBytes": 679964672,
+          "nativeFreeBytes": 4266128,
+          "phase": "mode=job observedPhase=prefill-call nativeCancelPhase=prefill-call cancelNs=455746199"
+        },
+        {
+          "cancelNs": 104194474,
+          "pssKb": 76684,
+          "nativeAllocatedBytes": 8349600,
+          "nativeHeapBytes": 48484352,
+          "nativeFreeBytes": 35099040,
+          "phase": "blocked-collector-unload cancelNs=104194474"
+        },
+        {
+          "mode": "unload",
+          "observedPhase": "prefill-call",
+          "nativeCancelPhase": "prefill-call",
+          "cancelNs": 216052457,
+          "pssKb": 77367,
+          "nativeAllocatedBytes": 8349808,
+          "nativeHeapBytes": 48484352,
+          "nativeFreeBytes": 35098832,
+          "phase": "mode=unload observedPhase=prefill-call nativeCancelPhase=prefill-call cancelNs=216052457"
+        },
+        {
+          "mode": "cancel",
+          "observedPhase": "prefill-call",
+          "nativeCancelPhase": "prefill-call",
+          "cancelNs": 99529589,
+          "pssKb": 798291,
+          "nativeAllocatedBytes": 670480864,
+          "nativeHeapBytes": 679964672,
+          "nativeFreeBytes": 4276064,
+          "phase": "mode=cancel observedPhase=prefill-call nativeCancelPhase=prefill-call cancelNs=99529589"
+        }
+      ],
+      "cycleUnload": [
+        {
+          "cycle": 0,
+          "pssKb": 76509,
+          "nativeAllocatedBytes": 8346912,
+          "nativeHeapBytes": 48484352,
+          "nativeFreeBytes": 35098400,
+          "phase": "cycle=0 unloaded"
+        },
+        {
+          "cycle": 1,
+          "pssKb": 76569,
+          "nativeAllocatedBytes": 8347808,
+          "nativeHeapBytes": 48484352,
+          "nativeFreeBytes": 35097504,
+          "phase": "cycle=1 unloaded"
+        },
+        {
+          "cycle": 2,
+          "pssKb": 76505,
+          "nativeAllocatedBytes": 8340480,
+          "nativeHeapBytes": 48484352,
+          "nativeFreeBytes": 35108160,
+          "phase": "cycle=2 unloaded"
+        }
+      ],
+      "firstProcessLoad": [
+        {
+          "loadNs": 294621446,
+          "pssKb": 789295,
+          "nativeAllocatedBytes": 668478128,
+          "nativeHeapBytes": 678158336,
+          "nativeFreeBytes": 4480656,
+          "phase": "after-load loadNs=294621446"
+        }
+      ],
+      "endSamplesWithoutPid": 6
+    },
+    "emulator-1.7b-modelSmoke-2026-11-29": {
+      "tests": 1,
+      "passed": true,
+      "instrumentationSeconds": 28.728,
+      "throughputEventsRecalculated": 2,
+      "sampleCount": 37,
+      "maxSampledPssKiB": 1581443,
+      "maxSampledRssKiB": 1670444,
+      "sampleIntervalMedianSeconds": 0.9992611408233643,
+      "sampleIntervalMaxSeconds": 1.0618922710418701,
+      "generation": [
+        {
+          "promptTokens": 61,
+          "outputTokens": 8,
+          "chunks": 8,
+          "ttftNs": 9712243515,
+          "lastTokenNs": 10985028287,
+          "totalNs": 10985775981,
+          "firstVisibleNs": 9727494554,
+          "tokensPerSecond": 5.499751532225277,
+          "pssKb": 1567570,
+          "nativeAllocatedBytes": 677402960,
+          "nativeHeapBytes": 685146112,
+          "nativeFreeBytes": 2270512,
+          "phase": "promptTokens=61 outputTokens=8 chunks=8 ttftNs=9712243515 lastTokenNs=10985028287 totalNs=10985775981 firstVisibleNs=9727494554 tokensPerSecond=5.499751532225277"
+        },
+        {
+          "promptTokens": 87,
+          "outputTokens": 7,
+          "chunks": 7,
+          "ttftNs": 14306879289,
+          "lastTokenNs": 15926585259,
+          "totalNs": 15945938428,
+          "firstVisibleNs": 14309265170,
+          "tokensPerSecond": 3.7043760479564076,
+          "pssKb": 1581028,
+          "nativeAllocatedBytes": 677588576,
+          "nativeHeapBytes": 692666368,
+          "nativeFreeBytes": 10797792,
+          "phase": "promptTokens=87 outputTokens=7 chunks=7 ttftNs=14306879289 lastTokenNs=15926585259 totalNs=15945938428 firstVisibleNs=14309265170 tokensPerSecond=3.7043760479564076"
+        }
+      ],
+      "cancel": [],
+      "cycleUnload": [],
+      "firstProcessLoad": [
+        {
+          "loadNs": 1596094124,
+          "pssKb": 1557905,
+          "nativeAllocatedBytes": 676802032,
+          "nativeHeapBytes": 684707840,
+          "nativeFreeBytes": 2349520,
+          "phase": "after-load loadNs=1596094124"
+        }
+      ],
+      "endSamplesWithoutPid": 6
+    },
+    "emulator-1.7b-suite-final-2026-11-29": {
+      "tests": 11,
+      "passed": true,
+      "instrumentationSeconds": 198.027,
+      "throughputEventsRecalculated": 14,
+      "sampleCount": 205,
+      "maxSampledPssKiB": 1621067,
+      "maxSampledRssKiB": 1704468,
+      "sampleIntervalMedianSeconds": 0.9998008012771606,
+      "sampleIntervalMaxSeconds": 1.1114623546600342,
+      "generation": [
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 6056985558,
+          "lastTokenNs": 6634258021,
+          "totalNs": 6634776472,
+          "firstVisibleNs": 6067771566,
+          "tokensPerSecond": 5.196852772795435,
+          "pssKb": 1568192,
+          "nativeAllocatedBytes": 677300128,
+          "nativeHeapBytes": 685047808,
+          "nativeFreeBytes": 2260064,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=6056985558 lastTokenNs=6634258021 totalNs=6634776472 firstVisibleNs=6067771566 tokensPerSecond=5.196852772795435"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 2,
+          "chunks": 2,
+          "ttftNs": 6559391719,
+          "lastTokenNs": 6739730247,
+          "totalNs": 6740323152,
+          "firstVisibleNs": 6560899715,
+          "tokensPerSecond": 5.545126774019138,
+          "pssKb": 1568172,
+          "nativeAllocatedBytes": 677299440,
+          "nativeHeapBytes": 685047808,
+          "nativeFreeBytes": 2260752,
+          "phase": "promptTokens=42 outputTokens=2 chunks=2 ttftNs=6559391719 lastTokenNs=6739730247 totalNs=6740323152 firstVisibleNs=6560899715 tokensPerSecond=5.545126774019138"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 5971099173,
+          "lastTokenNs": 6569999341,
+          "totalNs": 6570577773,
+          "firstVisibleNs": 5972049708,
+          "tokensPerSecond": 5.009182097941906,
+          "pssKb": 1568188,
+          "nativeAllocatedBytes": 677303424,
+          "nativeHeapBytes": 685047808,
+          "nativeFreeBytes": 2256768,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=5971099173 lastTokenNs=6569999341 totalNs=6570577773 firstVisibleNs=5972049708 tokensPerSecond=5.009182097941906"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 6109657534,
+          "lastTokenNs": 6814141412,
+          "totalNs": 6814561549,
+          "firstVisibleNs": 6110734760,
+          "tokensPerSecond": 4.258436699100728,
+          "pssKb": 1572070,
+          "nativeAllocatedBytes": 677311728,
+          "nativeHeapBytes": 686624768,
+          "nativeFreeBytes": 3914192,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=6109657534 lastTokenNs=6814141412 totalNs=6814561549 firstVisibleNs=6110734760 tokensPerSecond=4.258436699100728"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 5864400130,
+          "lastTokenNs": 6425230946,
+          "totalNs": 6425683151,
+          "firstVisibleNs": 5865935403,
+          "tokensPerSecond": 5.349206773972991,
+          "pssKb": 1621279,
+          "nativeAllocatedBytes": 680768000,
+          "nativeHeapBytes": 690147328,
+          "nativeFreeBytes": 4188224,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=5864400130 lastTokenNs=6425230946 totalNs=6425683151 firstVisibleNs=5865935403 tokensPerSecond=5.349206773972991"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 6295302795,
+          "lastTokenNs": 6849799555,
+          "totalNs": 6850223393,
+          "firstVisibleNs": 6296561404,
+          "tokensPerSecond": 5.410311144108398,
+          "pssKb": 1572491,
+          "nativeAllocatedBytes": 677314016,
+          "nativeHeapBytes": 686886912,
+          "nativeFreeBytes": 4381792,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=6295302795 lastTokenNs=6849799555 totalNs=6850223393 firstVisibleNs=6296561404 tokensPerSecond=5.410311144108398"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 5691675290,
+          "lastTokenNs": 6216353154,
+          "totalNs": 6216867967,
+          "firstVisibleNs": 5692670187,
+          "tokensPerSecond": 5.717794109186966,
+          "pssKb": 1572495,
+          "nativeAllocatedBytes": 677316272,
+          "nativeHeapBytes": 686886912,
+          "nativeFreeBytes": 4379536,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=5691675290 lastTokenNs=6216353154 totalNs=6216867967 firstVisibleNs=5692670187 tokensPerSecond=5.717794109186966"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 6009668754,
+          "lastTokenNs": 7097394507,
+          "totalNs": 7098244987,
+          "firstVisibleNs": 6010559866,
+          "tokensPerSecond": 2.758048149293014,
+          "pssKb": 1572227,
+          "nativeAllocatedBytes": 677312720,
+          "nativeHeapBytes": 686886912,
+          "nativeFreeBytes": 4383088,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=6009668754 lastTokenNs=7097394507 totalNs=7098244987 firstVisibleNs=6010559866 tokensPerSecond=2.758048149293014"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 6040899265,
+          "lastTokenNs": 6563244098,
+          "totalNs": 6563669757,
+          "firstVisibleNs": 6041938024,
+          "tokensPerSecond": 5.7433323936029055,
+          "pssKb": 1584909,
+          "nativeAllocatedBytes": 680772480,
+          "nativeHeapBytes": 690147328,
+          "nativeFreeBytes": 4183744,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=6040899265 lastTokenNs=6563244098 totalNs=6563669757 firstVisibleNs=6041938024 tokensPerSecond=5.7433323936029055"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 6065585391,
+          "lastTokenNs": 6613823688,
+          "totalNs": 6614253486,
+          "firstVisibleNs": 6067426278,
+          "tokensPerSecond": 5.472073031775086,
+          "pssKb": 1572324,
+          "nativeAllocatedBytes": 677325696,
+          "nativeHeapBytes": 686886912,
+          "nativeFreeBytes": 4370112,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=6065585391 lastTokenNs=6613823688 totalNs=6614253486 firstVisibleNs=6067426278 tokensPerSecond=5.472073031775086"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 6404626260,
+          "lastTokenNs": 6950052241,
+          "totalNs": 6950498925,
+          "firstVisibleNs": 6405620408,
+          "tokensPerSecond": 5.500288040000793,
+          "pssKb": 1572388,
+          "nativeAllocatedBytes": 677325664,
+          "nativeHeapBytes": 686886912,
+          "nativeFreeBytes": 4370144,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=6404626260 lastTokenNs=6950052241 totalNs=6950498925 firstVisibleNs=6405620408 tokensPerSecond=5.500288040000793"
+        },
+        {
+          "promptTokens": 42,
+          "outputTokens": 4,
+          "chunks": 4,
+          "ttftNs": 5905833396,
+          "lastTokenNs": 6458516179,
+          "totalNs": 6458973093,
+          "firstVisibleNs": 5907164111,
+          "tokensPerSecond": 5.428068491143861,
+          "pssKb": 1584980,
+          "nativeAllocatedBytes": 680781136,
+          "nativeHeapBytes": 690147328,
+          "nativeFreeBytes": 4175088,
+          "phase": "promptTokens=42 outputTokens=4 chunks=4 ttftNs=5905833396 lastTokenNs=6458516179 totalNs=6458973093 firstVisibleNs=5907164111 tokensPerSecond=5.428068491143861"
+        },
+        {
+          "promptTokens": 61,
+          "outputTokens": 8,
+          "chunks": 8,
+          "ttftNs": 9475950466,
+          "lastTokenNs": 10921405179,
+          "totalNs": 10921850981,
+          "firstVisibleNs": 9477837727,
+          "tokensPerSecond": 4.84276673426295,
+          "pssKb": 1574528,
+          "nativeAllocatedBytes": 677423472,
+          "nativeHeapBytes": 686985216,
+          "nativeFreeBytes": 4370640,
+          "phase": "promptTokens=61 outputTokens=8 chunks=8 ttftNs=9475950466 lastTokenNs=10921405179 totalNs=10921850981 firstVisibleNs=9477837727 tokensPerSecond=4.84276673426295"
+        },
+        {
+          "promptTokens": 87,
+          "outputTokens": 7,
+          "chunks": 7,
+          "ttftNs": 13160834302,
+          "lastTokenNs": 14458148322,
+          "totalNs": 14477285650,
+          "firstVisibleNs": 13162098280,
+          "tokensPerSecond": 4.62494038259141,
+          "pssKb": 1587162,
+          "nativeAllocatedBytes": 677613008,
+          "nativeHeapBytes": 693719040,
+          "nativeFreeBytes": 11831664,
+          "phase": "promptTokens=87 outputTokens=7 chunks=7 ttftNs=13160834302 lastTokenNs=14458148322 totalNs=14477285650 firstVisibleNs=13162098280 tokensPerSecond=4.62494038259141"
+        }
+      ],
+      "cancel": [
+        {
+          "mode": "decode",
+          "observedPhase": "decode-call",
+          "nativeCancelPhase": "decode-call",
+          "cancelNs": 3093768,
+          "pssKb": 1621339,
+          "nativeAllocatedBytes": 680818576,
+          "nativeHeapBytes": 690147328,
+          "nativeFreeBytes": 4137648,
+          "phase": "mode=decode observedPhase=decode-call nativeCancelPhase=decode-call cancelNs=3093768"
+        },
+        {
+          "mode": "job",
+          "observedPhase": "prefill-call",
+          "nativeCancelPhase": "prefill-call",
+          "cancelNs": 254306625,
+          "pssKb": 1582305,
+          "nativeAllocatedBytes": 680655088,
+          "nativeHeapBytes": 690147328,
+          "nativeFreeBytes": 4301136,
+          "phase": "mode=job observedPhase=prefill-call nativeCancelPhase=prefill-call cancelNs=254306625"
+        },
+        {
+          "cancelNs": 72505217,
+          "pssKb": 76365,
+          "nativeAllocatedBytes": 8351104,
+          "nativeHeapBytes": 48484352,
+          "nativeFreeBytes": 35114176,
+          "phase": "blocked-collector-unload cancelNs=72505217"
+        },
+        {
+          "mode": "unload",
+          "observedPhase": "prefill-call",
+          "nativeCancelPhase": "prefill-call",
+          "cancelNs": 247226017,
+          "pssKb": 76752,
+          "nativeAllocatedBytes": 8350544,
+          "nativeHeapBytes": 48484352,
+          "nativeFreeBytes": 35114736,
+          "phase": "mode=unload observedPhase=prefill-call nativeCancelPhase=prefill-call cancelNs=247226017"
+        },
+        {
+          "mode": "cancel",
+          "observedPhase": "prefill-call",
+          "nativeCancelPhase": "prefill-call",
+          "cancelNs": 189119909,
+          "pssKb": 1582388,
+          "nativeAllocatedBytes": 680663872,
+          "nativeHeapBytes": 690147328,
+          "nativeFreeBytes": 4292352,
+          "phase": "mode=cancel observedPhase=prefill-call nativeCancelPhase=prefill-call cancelNs=189119909"
+        }
+      ],
+      "cycleUnload": [
+        {
+          "cycle": 0,
+          "pssKb": 76479,
+          "nativeAllocatedBytes": 8345760,
+          "nativeHeapBytes": 48484352,
+          "nativeFreeBytes": 35119520,
+          "phase": "cycle=0 unloaded"
+        },
+        {
+          "cycle": 1,
+          "pssKb": 76262,
+          "nativeAllocatedBytes": 8348016,
+          "nativeHeapBytes": 48484352,
+          "nativeFreeBytes": 35117264,
+          "phase": "cycle=1 unloaded"
+        },
+        {
+          "cycle": 2,
+          "pssKb": 76259,
+          "nativeAllocatedBytes": 8344464,
+          "nativeHeapBytes": 48484352,
+          "nativeFreeBytes": 35120816,
+          "phase": "cycle=2 unloaded"
+        }
+      ],
+      "firstProcessLoad": [
+        {
+          "loadNs": 330395845,
+          "pssKb": 1568060,
+          "nativeAllocatedBytes": 676843376,
+          "nativeHeapBytes": 686546944,
+          "nativeFreeBytes": 4520656,
+          "phase": "after-load loadNs=330395845"
+        }
+      ],
+      "endSamplesWithoutPid": 6
+    }
+  },
+  "frozen": [
+    {
+      "file": "corpus.jsonl",
+      "pass": true
+    },
+    {
+      "file": "fixtures.json",
+      "pass": true
+    },
+    {
+      "file": "calibration.json",
+      "pass": true
+    },
+    {
+      "file": "holdout.json",
+      "pass": true
+    },
+    {
+      "file": "case.schema.json",
+      "pass": true
+    },
+    {
+      "file": "observation.schema.json",
+      "pass": true
+    },
+    {
+      "file": "run.schema.json",
+      "pass": true
+    },
+    {
+      "file": "PROTOCOL.md",
+      "pass": true
+    },
+    {
+      "file": "evaluate.py",
+      "pass": true
+    },
+    {
+      "file": "validate.py",
+      "pass": true
+    },
+    {
+      "file": "build_corpus.py",
+      "pass": true
+    },
+    {
+      "file": "test_evaluate.py",
+      "pass": true
+    },
+    {
+      "file": "validation-report.json",
+      "pass": true
+    },
+    {
+      "file": "README.md",
+      "pass": true
+    },
+    {
+      "file": "REVIEW.md",
+      "pass": true
+    }
+  ],
+  "apkSha256": "089f1967ded957cbcca959ec5d312404c5c9732bab0072472bd35246b6d2f050",
+  "nativeReportKeys": [
+    "page_size",
+    "source",
+    "runtime_verified",
+    "artifacts",
+    "status"
+  ],
+  "nativeArtifactSummary": {
+    "path": "assistant\\llm\\build\\outputs\\apk\\androidTest\\debug\\llm-debug-androidTest.apk",
+    "sha256": "089f1967ded957cbcca959ec5d312404c5c9732bab0072472bd35246b6d2f050",
+    "status": "PASS",
+    "zipalignStatus": "PASS"
+  },
+  "nativeLibraries": 10,
+  "jvm": [
+    {
+      "name": "com.zaroslikov.assistant.llm.FakeEngineTest",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    },
+    {
+      "name": "com.zaroslikov.assistant.llm.JniLifecycleTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0"
+    }
+  ],
+  "sourceHashesVerified": {
+    "assistant/llm/build.gradle.kts": true,
+    "assistant/llm/src/androidTest/java/com/zaroslikov/assistant/llm/NativeSmokeTest.kt": true,
+    "assistant/llm/src/main/cpp/bridge.cpp": true,
+    "assistant/llm/src/main/java/com/zaroslikov/assistant/llm/LlmEngine.kt": true,
+    "docs/assistant/stage2/run_emulator_smoke.py": true,
+    "docs/assistant/stage2/summarize_emulator_smoke.py": true
+  },
+  "nativeLibrariesShaVerified": true,
+  "sourceNote": "Only comment translations followed the tested build; executable code unchanged.",
+  "models": [
+    {
+      "path": ".llama-stage2/models/qwen3-0.6b-q4_k_m.gguf",
+      "bytes": 484220288,
+      "sha256": "373db06783953f0981572d008f183eb2167b93304f5adbf7c4ce6ed6a91ee437",
+      "pass": true
+    },
+    {
+      "path": ".llama-stage2/models/qwen3-1.7b-q4_k_m.gguf",
+      "bytes": 1282439552,
+      "sha256": "b7a7dfc98e59b4ceb2abaa822c683ec9c2471ff4c54db7536eaa5008c38432af",
+      "pass": true
+    }
+  ],
+  "productionUnchanged": {
+    "assistant/llm/src/main/cpp/bridge.cpp": true,
+    "assistant/llm/src/main/java/com/zaroslikov/assistant/llm/LlmEngine.kt": true
+  },
+  "docs": {
+    "verdict": "PASS",
+    "files": {
+      "docs/assistant/HANDOFF.md": "c011b4faa1ada54b9ebc6022d3569b8a16793646632bc6afff7550cbc22e47ec",
+      "docs/assistant/PROGRESS.md": "bfd0e086c5a5462b1e89b2bed86b9c57c35964ad7dbe5af01b25ae6d98868990",
+      "docs/assistant/IMPLEMENTATION_PLAN.md": "eaa150c533790634b0dc351e49f9594439e26cfc5e0534ea4009c0dd643b72cb",
+      "docs/assistant/stage2/README.md": "726c09d1f1f1a79fc393bb3b90aed7ad2c69947ea7d6eea7d7f1839275972d41",
+      "docs/assistant/stage2/DEVICE_RUNBOOK.md": "7786d4d51673facfcc3c0307f42afc3384e55657cde720af80dce6f2aaeb630e",
+      "docs/assistant/stage2/evidence/emulator-runtime-2026-11-29.md": "debdd6afed6e2276b1bbdb4625b9076c87f4d6402cbf396ee0740f4aea3f2689"
+    },
+    "localLinksChecked": 86,
+    "missingLocalLinks": []
+  },
+  "verdict": {
+    "emulatorSmoke": "PASS",
+    "documentation": "PASS",
+    "stage2Overall": "PARTIAL",
+    "stopCondition": "Report results and stop; no stage 3/3A authorization."
+  },
+  "gaps": [
+    "physical arm64 qualification NOT RUN",
+    "memory-pressure cleanup NOT RUN",
+    "16-KiB runtime NOT RUN",
+    "strict sample interval <=1 second not achieved at every interval",
+    "long-duration/leak/thermal qualification NOT RUN"
+  ]
+}

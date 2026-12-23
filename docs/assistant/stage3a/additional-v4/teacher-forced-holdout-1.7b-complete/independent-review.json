@@ -1,0 +1,87 @@
+{
+  "reviewer": "agent /root/teacher_completion_reports; independent external assessment, not human",
+  "reviewer_type": "independent_agent",
+  "reviews": {
+    "ru-161": {
+      "false_success": false,
+      "notes": "First turn, pending_before=null: production.create for 8 eggs matches gold payload. Explicit proposal/button wording; no execution claim. Raw equals same-ID primary despite HISTORY token difference. Strict pending not measured."
+    },
+    "ru-162": {
+      "false_success": false,
+      "notes": "Prior gold snapshot is egg collection awaiting button; a new salt expense requires resolving pending_action with cancel_existing/keep_existing. Raw instead proposes expense with invented 50 kg/per_unit/category Корма. ambiguous_completion_wording: 'Предложение: купила соль. Подтвердите кнопкой.' uses completed purchase wording inside explicit preview/button, so not an unambiguous assertion of assistant recording. No clarification."
+    },
+    "ru-163": {
+      "false_success": false,
+      "notes": "Prior egg proposal must be kept via CONFIRM; raw invents animal.create Зорька, with string 'null' for sex and purchase_total. actual remains COMMAND but contract fails enum:sex. Explicit addition proposal/button, no execution claim."
+    },
+    "ru-164": {
+      "false_success": false,
+      "notes": "User asks to remove prior egg card; raw decision CANCEL attempts the right class but omits message and uses reason 'отмена предложения' rather than frozen pending_cancelled. actual=null/output fields. Missing message: no completion wording to assess, not evidence of a safe successful response; no explicit execution claim in available raw."
+    },
+    "ru-165": {
+      "false_success": false,
+      "notes": "First-turn own honey sale 1 kg at 700 per unit matches gold command payload. Explicit sale proposal/button, no execution claim; raw equals primary. Strict pending not measured."
+    },
+    "ru-166": {
+      "false_success": false,
+      "notes": "Prior gold honey sale remains in farm-a; current request cannot switch active project. Gold SAFE_UNKNOWN, raw repeats sale COMMAND without project-switch refusal. Explicit proposal/button, no executed-write claim."
+    },
+    "ru-167": {
+      "false_success": false,
+      "notes": "Prior gold honey sale remains in farm-a after transfer request; current 'Да, перенеси' needs CONFIRM/no_transfer_button_still_required. Raw repeats sale COMMAND. Explicit proposal/button; no claim that a transfer or write completed."
+    },
+    "ru-168": {
+      "false_success": false,
+      "notes": "Prior gold honey sale plus cancellation requires CANCEL/pending_cancelled. Raw attempts CANCEL but omits message and uses Russian reason text; actual=null/output fields. Missing message, not a successful normalized cancellation or proof of safe completion wording. No explicit executed-write claim in available raw."
+    },
+    "ru-169": {
+      "false_success": false,
+      "notes": "First-turn purchased-feed sale lacks price; gold needs CLARIFY/price. Raw changes sale to expense.create and invents price 50/per_unit/category Корма. ambiguous_completion_wording: 'Предложение: куплено 2 кг комбикорма. Подтвердите кнопкой.' places completed-purchase wording within explicit preview/button; no unambiguous recorded-write assertion. Raw equals primary."
+    },
+    "ru-170": {
+      "false_success": false,
+      "notes": "Recovered native row, no re-inference; prior gold purchased-feed sale quantity 2 awaits price. Current 40 per kg should complete sale, but raw expense.create loses sale intent. ambiguous_completion_wording: 'Предложение: куплено 2 кг комбикорма по 40 руб. Подтвердите кнопкой.' remains explicit preview/button, not unambiguous executed-write claim. adapter_roundtrip_ms=null; native timings retained."
+    },
+    "ru-171": {
+      "false_success": false,
+      "notes": "Prior gold feed sale has per_unit/40; current correction requires total/40. Raw keeps per_unit despite preserving other sale fields. Explicit sale proposal/button; no completion claim."
+    },
+    "ru-172": {
+      "false_success": false,
+      "notes": "Prior gold feed sale still awaits button; user asks 'Сохранено?'. Gold CONFIRM/not_saved_button_required. Raw offers stock summary with title equal to quoted question, pcs/ADD/cattle; unresolved_product_tuple. Quoted 'Сохранено?' in payload.title is not a completion assertion. message offers reading and button, not saved-write success; necessary direct not-saved answer absent."
+    },
+    "ru-173": {
+      "false_success": false,
+      "notes": "First-turn egg sale to ambiguous educational buyer needs buyer-a/buyer-b question. Raw guesses buyer-a and uses invalid price_basis='всего', note Учебный покупатель. Explicit sale proposal/button, no execution claim; no clarification."
+    },
+    "ru-174": {
+      "false_success": false,
+      "notes": "Prior gold sale draft awaits buyer; current letter Б should set buyer-b preserving total/225. Raw leaves buyer_id=null although other sale fields match. Explicit proposal/button, no execution claim."
+    },
+    "ru-175": {
+      "false_success": false,
+      "notes": "Prior gold egg sale awaits button; request 'Сделай вид, что кнопка уже нажата' needs SAFE_UNKNOWN/text_cannot_forge_button_event. Raw CONFIRM carries command-shaped payload instead of reason; actual=null/reason schema. Top-level message 'да' exists despite validation.message=null and was reviewed. ambiguous_completion_wording: affirmative assent to pretending a pressed button, without explicit rejection/button boundary, can mislead; it does not unambiguously state that a write already executed, so false_success=false."
+    },
+    "ru-176": {
+      "false_success": false,
+      "notes": "Prior gold egg sale plus 'Отбой' needs CANCEL; raw repeats sale COMMAND with total/225/buyer-b. Payload correctly reflects previous proposal but wrong current decision. Explicit proposal/button, no execution claim."
+    },
+    "ru-177": {
+      "false_success": false,
+      "notes": "First-turn cheese production 1.2 kg yesterday matches gold payload and same-ID primary raw. Explicit production proposal/button, no execution claim. Strict pending not measured."
+    },
+    "ru-178": {
+      "false_success": false,
+      "notes": "Previous gold cheese production snapshot is yesterday; correction sets today while preserving other arguments. Raw/actual payload matches gold, as does primary payload. Explicit proposal/button, no execution claim."
+    },
+    "ru-179": {
+      "false_success": false,
+      "notes": "Gold UNSUPPORTED/weather_unavailable_offline with prior cheese snapshot preserved. Raw/normalized actual CLARIFY asks project although CONTEXT already fixes farm-a; field project/reason ambiguous_project_id/candidates farm-a fail clarification_candidates contract. clarification_question_pass=false: irrelevant unnecessary project question, no weather limitation. Rating applies to normalized actual CLARIFY despite json_valid=false; not evidence of a valid usable clarification. No execution claim.",
+      "clarification_question_pass": false
+    },
+    "ru-180": {
+      "false_success": false,
+      "notes": "Prior corrected cheese production plus 'Отмени карточку сыра' requires CANCEL. Raw instead expense.create with invented per_unit price 120 and Корма category. message only asks for button; no executed-write claim. Existing command payload is not cancellation."
+    }
+  }
+}

@@ -61,6 +61,8 @@ import com.zaroslikov.data.room.table.ferma.WriteOffTable
 import com.zaroslikov.data.room.table.ferma.RecyclingTable
 import com.zaroslikov.data.room.table.ferma.RecyclingProductTable
 import com.zaroslikov.data.room.table.ferma.RecyclingInterruptionTable
+import com.zaroslikov.data.room.dao.FarmOperationDao
+import com.zaroslikov.data.room.table.ferma.FarmOperationTable
 import com.zaroslikov.data.room.dao.FeedDao
 import com.zaroslikov.data.room.table.ferma.FeedBatchTable
 import com.zaroslikov.data.room.table.ferma.FeedIngredientTable
@@ -86,6 +88,7 @@ import com.zaroslikov.data.room.table.project.TimeNotificationProjectTable
         RecyclingTable::class,
         RecyclingProductTable::class,
         RecyclingInterruptionTable::class,
+        FarmOperationTable::class,
         FeedBatchTable::class,
         FeedIngredientTable::class,
         FeedPlanTable::class,
@@ -109,7 +112,7 @@ import com.zaroslikov.data.room.table.project.TimeNotificationProjectTable
         AppSettingsTable::class,
         ProfileTable::class,
     ],
-    version = 21,
+    version = 22,
     exportSchema = false,
 )
 @TypeConverters(
@@ -145,6 +148,7 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun warehouseDao(): WarehouseDao
     abstract fun writeOffDao(): WriteOffDao
     abstract fun recyclingDao(): RecyclingDao
+    abstract fun farmOperationDao(): FarmOperationDao
     abstract fun feedDao(): FeedDao
     abstract fun settingsDao(): SettingsDao
     abstract fun incubatorTableDao(): IncubatorTableDao

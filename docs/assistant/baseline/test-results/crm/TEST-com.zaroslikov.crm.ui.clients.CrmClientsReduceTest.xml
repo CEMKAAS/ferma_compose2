@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.crm.ui.clients.CrmClientsReduceTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-11-28T08:24:39.887Z" hostname="IMPERATOR" time="0.019">
+  <properties/>
+  <testcase name="по умолчанию сортировка по выручке" classname="com.zaroslikov.crm.ui.clients.CrmClientsReduceTest" time="0.008"/>
+  <testcase name="сортировка по имени и по последней покупке" classname="com.zaroslikov.crm.ui.clients.CrmClientsReduceTest" time="0.002"/>
+  <testcase name="статистика матчится по salesKey и считает активность" classname="com.zaroslikov.crm.ui.clients.CrmClientsReduceTest" time="0.001"/>
+  <testcase name="поиск по имени, контакту и цифрам телефона" classname="com.zaroslikov.crm.ui.clients.CrmClientsReduceTest" time="0.001"/>
+  <testcase name="восстановление переносит клиента из архива" classname="com.zaroslikov.crm.ui.clients.CrmClientsReduceTest" time="0.001"/>
+  <testcase name="клиент из продаж навсегда не удаляется" classname="com.zaroslikov.crm.ui.clients.CrmClientsReduceTest" time="0.001"/>
+  <testcase name="избранное переключается оптимистично" classname="com.zaroslikov.crm.ui.clients.CrmClientsReduceTest" time="0.001"/>
+  <testcase name="удаление навсегда убирает клиента из архива после подтверждения" classname="com.zaroslikov.crm.ui.clients.CrmClientsReduceTest" time="0.0"/>
+  <testcase name="фильтры избранные, VIP, новые, неактивные" classname="com.zaroslikov.crm.ui.clients.CrmClientsReduceTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
