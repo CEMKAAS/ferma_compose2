@@ -8,8 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.zaroslikov.domain.models.dto.shared.DomainTitleCountSuffix
 import com.zaroslikov.domain.models.enums.WarehouseCard
 import com.zaroslikov.domain.models.table.DomainSettings
-import com.zaroslikov.domain.models.table.DomainWriteOffTable
-import com.zaroslikov.domain.repository.ExpensesRepository
+import com.zaroslikov.domain.repository.FeedRepository
 import com.zaroslikov.domain.repository.NoteRepository
 import com.zaroslikov.domain.repository.ProjectRepository
 import com.zaroslikov.domain.repository.SettingsRepository
@@ -19,9 +18,7 @@ import com.zaroslikov.fermacompose2.base.viewModel.BaseViewModel2
 import com.zaroslikov.fermacompose2.supportFun.YandexMetricRepository
 import com.zaroslikov.fermacompose2.supportFun.conversation3
 import com.zaroslikov.fermacompose2.supportFun.conversation4
-import com.zaroslikov.fermacompose2.supportFun.dateTodayArray
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.CountOfWarehouse
-import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.FoodListUi
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.LoadDataWarehouse
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseCardLayout
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseCalendarPreviewSource
@@ -41,7 +38,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -60,7 +56,7 @@ internal data class WarehouseRecordCounts(
 class WarehouseViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val warehouseRepository: WarehouseRepository,
-    private val expensesRepository: ExpensesRepository,
+    private val feedRepository: FeedRepository,
     private val settingsRepository: SettingsRepository,
     private val resourceProvider: ResourceProvider,
     private val projectRepository: ProjectRepository,
@@ -125,14 +121,13 @@ class WarehouseViewModel @Inject constructor(
             val isArchive = projectRepository.getIsArchiveProject(itemId).first()
             combine(
                 warehouseRepository.getCurrentBalanceWarehouse(itemId),
-                expensesRepository.getCurrentFoodWarehouse(itemId).distinctUntilChanged(),
+                feedRepository.observe(itemId),
                 warehouseRepository.getCurrentExpensesWarehouse(itemId),
                 settingsRepository.getSettings(itemId),
-                warehouseCalendarDates(),
-            ) { products, foodList, expenses, settings, today ->
+            ) { products, feed, expenses, settings ->
                 LoadDataWarehouse(
                     productList = build(products, settings),
-                    feed = calculateWarehouseFeed(foodList, today),
+                    feed = calculateWarehouseFeed(feed.batches),
                     expensesList = build(expenses, settings),
                     settings = settings,
                 )
@@ -154,11 +149,6 @@ class WarehouseViewModel @Inject constructor(
                         settings = newState.settings
                     )
                 }
-                for (food in newState.feed.exhausted) {
-                    if (expensesRepository.hideExhaustedFeed(food.id, itemId)) {
-                        showMessage(resourceProvider.getString(R.string.warehouse_feed_exhausted).format(food.title))
-                    }
-                }
             }
         }
     }
@@ -168,10 +158,9 @@ class WarehouseViewModel @Inject constructor(
         sendIntent(WarehouseIntent.OpenWarningWriteOffAlterDialogClicked(null))
         viewModelScope.launch {
             try {
-                if (expensesRepository.writeOffFood(currentFoodOnWriteOff.id, currentFoodOnWriteOff.toUi())) {
-                    showMessage(resourceProvider.getString(R.string.warehouse_screen_write_off))
-                    yandexMetricRepository.metricalWriteOffFood(currentFoodOnWriteOff)
-                }
+                feedRepository.dispose(itemId, currentFoodOnWriteOff.id, currentFoodOnWriteOff.weightAll)
+                showMessage(resourceProvider.getString(R.string.warehouse_screen_write_off))
+                yandexMetricRepository.metricalWriteOffFood(currentFoodOnWriteOff)
             } catch (error: CancellationException) {
                 throw error
             } catch (error: Exception) {
@@ -230,25 +219,4 @@ class WarehouseViewModel @Inject constructor(
                 )
             }.sortedByDescending { it.count }
     }
-
-
-    private fun FoodListUi.toUi(): DomainWriteOffTable {
-        val date = dateTodayArray()
-        return DomainWriteOffTable(
-            title = title,
-            count = weightAll,
-            countSuffix = weightSuffix,
-            priceSuffix = getState().settings.currencySuffix,
-            price = price,
-            category = resourceProvider.getString(R.string.warehouse_screen_warehouse_food_write_off),
-            day = date[0],
-            month = date[1],
-            year = date[2],
-            status = false,
-            note = resourceProvider.getString(R.string.warehouse_screen_warehouse_food_write_off),
-            idPT = itemId,
-            productOrigin = null
-        )
-    }
-
 }

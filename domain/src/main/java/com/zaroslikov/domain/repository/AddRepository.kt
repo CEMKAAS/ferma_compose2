@@ -13,6 +13,7 @@ import com.zaroslikov.domain.models.dto.shared.DomainCountSuffix
 import kotlinx.coroutines.flow.Flow
 
 interface AddRepository {
+    suspend fun isFeedLinked(id: Long): Boolean
     fun getAllAddTableForExport(): Flow<List<DomainAddTable>>
 
     suspend fun clearAndInsertAddTableForImport(domainAddTable: List<DomainAddTable>)

@@ -2,6 +2,7 @@
 
 package com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen
 
+import com.zaroslikov.domain.repository.FeedState
 import androidx.annotation.DrawableRes
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
@@ -75,6 +76,7 @@ fun AddScreen(
     navigationToAnalysis: (Triple<Long, String, Suffix>) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val feed by viewModel.feed.collectAsStateWithLifecycle(FeedState())
     val idProject = state.idPT
     val eventFlow = viewModel.navigation
 
@@ -95,6 +97,7 @@ fun AddScreen(
         onTemplateIntent = viewModel::onTemplateIntent,
         content = { innerPadding ->
             AddContainer2(
+                feed = feed,
                 modifier = Modifier
                     .modifierScreenLazy(innerPadding),
                 iconRes = state.ui.iconRes,
@@ -347,7 +350,8 @@ fun AddContainer2(
     onDetailsClick: (String) -> Unit,
     recyclingItems: List<RecyclingItem>,
     onRecyclingClick: (recyclingId: Long, productId: Long) -> Unit,
-    searchQuery: String = ""
+    searchQuery: String = "",
+    feed: FeedState = FeedState(),
 ) {
     val recyclingByAddId = remember(recyclingItems) { recyclingItems.associateByAddId() }
     // В группировке товар в переработке показывается внутри своей группы; если на складе
@@ -356,6 +360,12 @@ fun AddContainer2(
         recyclingItems.inProgressOnlyGroups(brieflyList)
     }
     val query = searchQuery.trim().lowercase()
+    val batches = remember(feed.batches, query) {
+        feed.batches.filter { batch ->
+            batch.legacyId == null && (batch.name.contains(query, ignoreCase = true) ||
+                batch.ingredients.any { it.input.key.title.contains(query, ignoreCase = true) })
+        }.sortedByDescending { it.created }
+    }
     InventoryBody(
         modifier = modifier,
         itemList = itemList,
@@ -407,8 +417,14 @@ fun AddContainer2(
         details = details,
         iconColor = green_shamrock,
         backgroundColor = green_g_1, isArchive = isArchive,
-        header = if (!details || !recyclingItems.hasInProgress()) null else {
-            { RecyclingInProgressBlock(items = recyclingItems, onClick = onRecyclingClick) }
+        header = if (batches.isEmpty() && (!details || !recyclingItems.hasInProgress())) null else {
+            {
+                androidx.compose.foundation.layout.Column {
+                    if (details && recyclingItems.hasInProgress())
+                        RecyclingInProgressBlock(items = recyclingItems, onClick = onRecyclingClick)
+                    if (batches.isNotEmpty()) ProductionFeedCard(batches, feed.animals)
+                }
+            }
         }
     )
 }
@@ -624,5 +640,5 @@ fun WarningCard2() {
 }
 
 enum class Page {
-    WRITE_OFF, SALE, ADD, EXPENSES, ANIMAL
+    WRITE_OFF, SALE, ADD, EXPENSES, FEED, ANIMAL
 }

@@ -1,5 +1,8 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.expenses.list_screen
 
+import androidx.room.withTransaction
+import com.zaroslikov.data.room.database.AppDatabase
+import com.zaroslikov.domain.repository.FeedSourceLocked
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.zaroslikov.data.room.dto.animal.AnimalExpensesDomain
@@ -29,7 +32,6 @@ import com.zaroslikov.fermacompose2.supportFun.conversation3
 import com.zaroslikov.fermacompose2.supportFun.conversation4
 import com.zaroslikov.fermacompose2.supportFun.formatDateToString
 import com.zaroslikov.fermacompose2.supportFun.toConvertDbDouble
-import com.zaroslikov.fermacompose2.supportFun.toConvertDbOnlyInt
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeWarningType
@@ -48,12 +50,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.time.temporal.ChronoUnit
 import javax.inject.Inject
-import kotlin.collections.component1
-import kotlin.collections.component2
 import kotlin.text.contains
 import kotlin.text.isNotBlank
 import kotlin.text.trim
@@ -61,6 +58,7 @@ import kotlin.text.trim
 @HiltViewModel
 class ExpensesViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
+    private val database: AppDatabase,
     private val qrGenerator: QrGenerator,
     private val qrNavigationManager: QrNavigationManager,
     private val expensesAnimalRepository: ExpensesAnimalRepository,
@@ -295,6 +293,10 @@ class ExpensesViewModel @Inject constructor(
                 )
                 return@launch
             }
+            if (!isTemplate && id != null && expensesRepository.isFeedLinked(id)) {
+                showMessage(resourceProvider.getString(R.string.feed_source_locked))
+                return@launch
+            }
             val newState =
                 if (!getState().bottomSheetState.isSaveStateForBottomSheet || id != null) {
                     val baseState = loadDataForPickList(id)
@@ -355,9 +357,10 @@ class ExpensesViewModel @Inject constructor(
     override fun insert() {
         viewModelScope.launch {
             val currentProduct = getState().currentProduct
-            val id =
-                expensesRepository.insertExpenses(currentProduct.product.toDomainMap(true))
-            setExpensesAnimal(id)
+            database.withTransaction {
+                val id = expensesRepository.insertExpenses(currentProduct.product.toDomainMap())
+                setExpensesAnimal(id, currentProduct)
+            }
             yandexMetricRepository.metricalExpenses(currentProduct)
             if (currentProduct.template.isTemplateEntry)
                 sendIntent(ExpensesListIntent.OpenTemplateBottomSheetClick(false))
@@ -370,20 +373,35 @@ class ExpensesViewModel @Inject constructor(
 
     override fun update() {
         viewModelScope.launch {
-            expensesRepository.updateExpenses(getState().currentProduct.product.toDomainMap(false))
-            saveExpensesAnimal()
-            showSnackbar(ProductOperation.EDIT)
-            loadDataForEntryOrEdit(false, null)
+            try {
+                val currentProduct = getState().currentProduct
+                database.withTransaction {
+                    expensesRepository.updateExpenses(currentProduct.product.toDomainMap())
+                    saveExpensesAnimal(currentProduct)
+                }
+                showSnackbar(ProductOperation.EDIT)
+                loadDataForEntryOrEdit(false, null)
+            } catch (_: FeedSourceLocked) {
+                loadDataForEntryOrEdit(false, null)
+                showMessage(resourceProvider.getString(R.string.feed_source_locked))
+            }
         }
     }
 
     override fun delete() {
         viewModelScope.launch {
-            getState().productDetail?.let { product ->
-                expensesRepository.deleteExpensesById(product.id)
-                showSnackbar(ProductOperation.DELETE)
-                deleteExpensesAnimalById(product.id)
+            try {
+                getState().productDetail?.let { product ->
+                    database.withTransaction {
+                        expensesRepository.deleteExpensesById(product.id)
+                        expensesAnimalRepository.deleteExpensesAnimalById(product.id)
+                    }
+                    showSnackbar(ProductOperation.DELETE)
+                    sendIntent(ExpensesListIntent.OpenBottomSheetDelete(null))
+                }
+            } catch (_: FeedSourceLocked) {
                 sendIntent(ExpensesListIntent.OpenBottomSheetDelete(null))
+                showMessage(resourceProvider.getString(R.string.feed_source_locked))
             }
         }
     }
@@ -413,10 +431,10 @@ class ExpensesViewModel @Inject constructor(
         }
     }
 
-    private suspend fun setExpensesAnimal(id: Long) {
-        getState().currentProduct.pickList.animalList2.filter { it.ps }.map {
+    private suspend fun setExpensesAnimal(id: Long, currentProduct: ExpensesProductState) {
+        currentProduct.pickList.animalList2.filter { it.ps }.map {
             DomainExpensesAnimal(
-                id = it.id,
+                id = 0,
                 idExpenses = id,
                 idAnimal = it.id,
                 percentExpenses = it.presentException,
@@ -427,11 +445,11 @@ class ExpensesViewModel @Inject constructor(
         }
     }
 
-    private suspend fun saveExpensesAnimal() {
-        getState().currentProduct.pickList.animalList2.forEach {
+    private suspend fun saveExpensesAnimal(currentProduct: ExpensesProductState) {
+        currentProduct.pickList.animalList2.forEach {
             val table = DomainExpensesAnimal(
                 id = it.idExpensesAnimal,
-                idExpenses = getState().currentProduct.product.itemId,
+                idExpenses = currentProduct.product.itemId,
                 idAnimal = it.id,
                 percentExpenses = it.presentException,
                 idPT = _itemIdPT
@@ -446,11 +464,6 @@ class ExpensesViewModel @Inject constructor(
             }
         }
     }
-
-    private suspend fun deleteExpensesAnimalById(id: Long) {
-        expensesAnimalRepository.deleteExpensesAnimalById(id)
-    }
-
 
     private fun showSnackbar(productOperation: ProductOperation) {
         val (title, count) =
@@ -482,24 +495,6 @@ class ExpensesViewModel @Inject constructor(
         val isIndicatorsValue =
             setOf(domain.animalId, domain.animalVaccinationId, domain.animalCountId)
                 .any { it != null }
-        val isAutoWeight = domain.weight != null
-        val weightAll = when {
-            domain.isFood && isAutoWeight -> ((domain.weight ?: 0.0) * domain.count).formatNumber()
-            domain.isFood && !isAutoWeight -> domain.count.formatNumber()
-            else -> ""
-        }
-
-        val weightSuffix = when (domain.countSuffix) {
-            Suffix.LITERS -> Suffix.KILOGRAM_TO_LITERS
-            Suffix.CUBIC_METERS -> Suffix.KILOGRAM_TO_CUBIC_METERS
-            else -> domain.weightSuffix
-        }
-
-        val weightAllSuffix = when (domain.countSuffix) {
-            Suffix.LITERS, Suffix.CUBIC_METERS -> Suffix.KILOGRAM
-            else -> weightSuffix
-        }
-
         return copy(
             product = product.copy(
                 itemId = domain.id,
@@ -517,19 +512,6 @@ class ExpensesViewModel @Inject constructor(
                 category = domain.category
                     ?: resourceProvider.getString(R.string.support_text_no_category),
                 note = domain.note,
-                isFood = domain.isFood,
-                isShowFood = domain.isShowFood,
-                feedFood = domain.feedFood?.formatNumber() ?: "",
-                feedFoodSuffix = domain.feedFoodSuffix ?: Suffix.GRAM,
-                countAnimalFood = domain.countAnimal?.formatNumber() ?: "",
-                daysFood = domain.foodDesignedDay ?: 0,
-                dateEndFood = domain.lastDayFood ?: "",
-                isShowAutoWeightCheckbox = isAutoWeight,
-                isAutoWeight = isAutoWeight,
-                weight = domain.weight?.formatNumber(false) ?: "",
-                weightSuffix = weightSuffix ?: Suffix.KILOGRAM,
-                weightAll = weightAll,
-                weightAllSuffix = weightAllSuffix ?: Suffix.KILOGRAM,
                 hasIndicators = isIndicatorsValue,
                 isEntry = false,
                 projectId = domain.idPT,
@@ -541,11 +523,8 @@ class ExpensesViewModel @Inject constructor(
         )
     }
 
-    private fun ExpensesProduct.toDomainMap(isEntry: Boolean): DomainExpensesTable {
+    private fun ExpensesProduct.toDomainMap(): DomainExpensesTable {
         val dateList = date.split(".")
-        val (weight, weightSuffix) = if (isFood) {
-            if (isAutoWeight) weight.toConvertDbDouble() to weightSuffix else null to null
-        } else null to null
         val category = category.trim()
         return DomainExpensesTable(
             id = itemId,
@@ -561,15 +540,15 @@ class ExpensesViewModel @Inject constructor(
             category = if (category.contains(resourceProvider.getString(R.string.support_text_no_category)) || category.isEmpty())
                 null else category,
             note = note.trim(),
-            isShowFood = if (isFood && isEntry) true else isShowFood,
-            isFood = isFood,
-            countAnimal = if (isFood) countAnimalFood.toConvertDbOnlyInt() else null,
-            feedFood = if (isFood) feedFood.toConvertDbDouble() else null,
-            feedFoodSuffix = if (isFood) feedFoodSuffix else null,
-            foodDesignedDay = if (isFood) daysFood else null,
-            lastDayFood = if (isFood) dateEndFood else null,
-            weight = weight,
-            weightSuffix = weightSuffix,
+            isShowFood = false,
+            isFood = false,
+            countAnimal = null,
+            feedFood = null,
+            feedFoodSuffix = null,
+            foodDesignedDay = null,
+            lastDayFood = null,
+            weight = null,
+            weightSuffix = null,
             idPT = _itemIdPT,
             animalId = animalId,
             animalVaccinationId = animalVaccinationId,
@@ -668,39 +647,9 @@ class ExpensesViewModel @Inject constructor(
             feedFoodSuffix = feedFoodSuffix,
             weight = weight,
             weightSuffix = weightSuffix,
-            food = this.food(),
             typeProduct = typeProduct,
         )
     }
-
-    private suspend fun DomainExpensesTable.food(): Food? {
-        if (!isFood) return null
-
-        val animals = updateAnimalList(id).filter { it.ps }
-
-        val startDate = formatDateToString(day, month, year)
-
-        val weightAll = weight?.let { it * count } ?: count
-        val feedPerDay = feedFood ?: 0.0
-
-        val (percent, daysLeft, remainingFood) = percent(
-            startDate = startDate,
-            weight = weightAll,
-            feedPerDay = feedPerDay
-        )
-
-        return Food(
-            feedFood = feedPerDay,
-            feedFoodSuffix = feedFoodSuffix ?: Suffix.KILOGRAM_DAY,
-            weightAll = weightAll,
-            weightSuffix = weightSuffix ?: Suffix.KILOGRAM,
-            remainingFood = remainingFood,
-            percentFloat = percent,
-            animalList = animals,
-            daysEnd = daysLeft
-        )
-    }
-
 
     private fun ExpensesProductState.toDomainTemplate(): DomainTemplateTable {
         val activeField = template.activeField
@@ -748,39 +697,10 @@ class ExpensesViewModel @Inject constructor(
         )
     }
 
-    //TODO нейронка предлогает в общий поток зафигачить, а не каждый раз запрашивать я даже хзх
     private suspend fun updateAnimalList(id: Long?): List<AnimalExpensesDomain> {
         return expensesRepository.getItemsAnimalExpensesList2(
             _itemIdPT,
             id ?: 0
         ).first()
-    }
-
-    private fun percent(
-        startDate: String,
-        weight: Double,
-        feedPerDay: Double
-    ): Triple<Float, Int, Double> {
-
-        if (feedPerDay == 0.0) return Triple(1f, 0, weight)
-
-        val formatter = DateTimeFormatter.ofPattern("dd.MM.yyyy")
-
-        val start = LocalDate.parse(startDate, formatter)
-        val now = LocalDate.now()
-
-        val totalDays = weight / feedPerDay
-        val passedDays = ChronoUnit.DAYS.between(start, now).toDouble()
-
-        val daysLeft = (totalDays - passedDays)
-            .coerceAtLeast(0.0)
-
-        val remainingFood = daysLeft * feedPerDay
-            .coerceAtLeast(0.0)
-
-        val percentLeft = (daysLeft / totalDays)
-            .coerceIn(0.0, 1.0)
-
-        return Triple(percentLeft.toFloat(), daysLeft.toInt(), remainingFood)
     }
 }

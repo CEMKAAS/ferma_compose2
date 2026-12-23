@@ -13,6 +13,6 @@
         <item quantity="one">%1$s день</item>
         <item quantity="few">%1$s дня</item>
         <item quantity="many">%1$s дней</item>
-        <item quantity="other">%1$s дня</item>
+        <item quantity="other">%1$s дн.</item>
     </plurals>
 </resources>

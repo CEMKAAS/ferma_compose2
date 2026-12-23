@@ -38,6 +38,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.zaroslikov.domain.repository.FeedState
+import com.zaroslikov.domain.repository.FeedBatch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
@@ -105,6 +107,7 @@ fun AnimalCardProduct(
     onNavigatePregnancy: (Pair<Long, Long>) -> Unit,
     viewModel: AnimalCardViewModel = hiltViewModel()
 ) {
+    val feed by viewModel.feed.collectAsStateWithLifecycle(FeedState())
     val eventFlow = viewModel.navigation
     val state by viewModel.state.collectAsStateWithLifecycle()
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
@@ -136,6 +139,7 @@ fun AnimalCardProduct(
             )
         else
             AnimalCardContainer(
+                feedBatches = feed.batches,
                 modifier = Modifier
                     .modifierScreen(innerPadding),
                 state = state,
@@ -163,6 +167,7 @@ fun AnimalCardContainer(
     onNavigateAnimalCard: (Long) -> Unit,
     onNavigateHerdCard: (Long) -> Unit,
     onNavigatePregnancy: () -> Unit,
+    feedBatches: List<FeedBatch> = emptyList(),
 ) {
     Column(
         modifier = modifier,
@@ -194,6 +199,7 @@ fun AnimalCardContainer(
             onNavigateWeight = onNavigateWeight,
             onNavigateVaccination = onNavigateVaccination
         )
+        AnimalFeedCard(setOf(state.itemId), feedBatches)
         if (state.isGroup)
             GroupSection(state = state, onIntent = onIntent)
         if (state.isPregnancySectionVisible)

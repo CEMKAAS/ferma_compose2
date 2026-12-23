@@ -1,5 +1,6 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.animal.herd.card
 
+import com.zaroslikov.domain.repository.FeedRepository
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.zaroslikov.domain.repository.AnimalHerdRepository
@@ -26,6 +27,7 @@ import javax.inject.Inject
 @HiltViewModel
 class AnimalHerdCardViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
+    feedRepository: FeedRepository,
     private val animalHerdRepository: AnimalHerdRepository,
     private val projectRepository: ProjectRepository,
     private val settingsRepository: SettingsRepository,
@@ -37,6 +39,8 @@ class AnimalHerdCardViewModel @Inject constructor(
 ) {
     private val itemIdPT: Long = checkNotNull(savedStateHandle[AnimalHerdCardDestination.itemIdPT])
     private val herdId: Long = checkNotNull(savedStateHandle[AnimalHerdCardDestination.itemId])
+
+    val feed = feedRepository.observe(itemIdPT)
 
     init {
         loadData()

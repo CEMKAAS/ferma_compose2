@@ -524,6 +524,24 @@ private fun AnimalProducers(
                         currentIcon = producer.currentIcon,
                         imagePath = producer.imagePath,
                     )
+                    producer.feedCharges.forEach { (currency, total) ->
+                        val cost = total.cost
+                        val money = stringResource(currency.toResId())
+                        val unit = stringResource(producer.suffix.toResId())
+                        val rate = if (producer.count > 0) {
+                            " · ${(cost / producer.count).formatNumber()} $money/$unit"
+                        } else ""
+                        Text(
+                            "Корм за период · ${cost.formatNumber()} $money$rate",
+                            style = text_14,
+                            color = black_2,
+                        )
+                        Text(
+                            "Из них новых начислений · ${total.charged.formatNumber()} $money",
+                            style = text_14,
+                            color = black_2,
+                        )
+                    }
                     if (index == visibleList.lastIndex && animalProducer.size > 2)
                         BorderShowAllButton(
                             listSize = animalProducer.size,

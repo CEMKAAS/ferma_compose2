@@ -6,6 +6,7 @@ import com.zaroslikov.domain.models.dto.finance.DomainAnimalWitchCountAndImage
 fun AnimalWitchCountAndImageDto.toDomainAnimalWitchCountAndImage(): DomainAnimalWitchCountAndImage {
     return DomainAnimalWitchCountAndImage(
         title = this.title,
+        animalId = animalId,
         type = this.type,
         count = this.count,
         countSuffix = this.suffix,

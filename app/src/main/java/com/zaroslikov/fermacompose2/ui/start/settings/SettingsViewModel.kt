@@ -41,6 +41,10 @@ import com.zaroslikov.domain.repository.WriteOffRepository
 import com.zaroslikov.domain.repository.RecyclingRepository
 import com.zaroslikov.domain.repository.template.TemplateRepository
 import com.zaroslikov.fermacompose2.BuildConfig
+import com.zaroslikov.data.room.mapper.table.exportFeed
+import com.zaroslikov.data.room.mapper.table.restoreFeed
+import com.zaroslikov.domain.repository.FeedRepository
+import com.zaroslikov.fermacompose2.data.worker.FeedWorker
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.base.viewModel.BaseViewModel2
 import com.zaroslikov.fermacompose2.data.worker.WorkManagerRepository
@@ -73,6 +77,7 @@ class SettingsViewModel @Inject constructor(
     private val saleRepository: SaleRepository,
     private val writeOffRepository: WriteOffRepository,
     private val recyclingRepository: RecyclingRepository,
+    private val feedRepository: FeedRepository,
     private val expensesRepository: ExpensesRepository,
     private val noteRepository: NoteRepository,
 
@@ -181,24 +186,23 @@ class SettingsViewModel @Inject constructor(
                     version = 1,
                     projectTable = projectRepository.getAllProjectTableForExport().first(),
                     addTable = addRepository.getAllAddTableForExport().first(),
+                    saleTable = saleRepository.getAllSaleTableForExport().first(),
+                    expensesAnimal = expensesAnimalRepository.getAllExpensesAnimalTableForExport().first(),
                     writeOff = writeOffRepository.getAllWriteOffTableForExport().first(),
                     expensesTable = expensesRepository.getAllExpensesTableForExport().first(),
                     recyclingTable = recyclingRepository.getAllRecyclingForExport().first(),
                     recyclingProductTable = recyclingRepository.getAllRecyclingProductsForExport().first(),
                     recyclingInterruptionTable = recyclingRepository.getAllRecyclingInterruptionsForExport().first(),
+                    feed = database.feedDao().exportFeed(),
                 )
             }
             val settingsTable = settingsRepository.getAllSettingsTableForExport().first()
             val timeNotificationProjectTable =
                 timeNotificationProjectRepository.getAllTimeNotificationTableForExport().first()
 
-            val saleTable = saleRepository.getAllSaleTableForExport().first()
             val noteTable = noteRepository.getAllNoteTableForExport().first()
 
             val templateTable = templateRepository.getAllAddTemplateTableForExport().first()
-
-            val expensesAnimalTable =
-                expensesAnimalRepository.getAllExpensesAnimalTableForExport().first()
 
             val animalHerdTable = animalHerdRepository.getAllForExport().first()
             val animalTable = animalRepository.getAllAnimalTableForExport().first()
@@ -238,8 +242,6 @@ class SettingsViewModel @Inject constructor(
                 },
                 settingsTable = settingsTable,
                 timeNotificationProjectTable = timeNotificationProjectTable,
-                saleTable = saleTable,
-                expensesAnimal = expensesAnimalTable,
                 noteTable = noteTable,
                 templateTable = templateTable,
                 animalHerdTable = animalHerdTable.map { herd ->
@@ -343,18 +345,7 @@ class SettingsViewModel @Inject constructor(
                     )
                 }, herds)
 
-                database.withTransaction {
-                    addRepository.clearAndInsertAddTableForImport(backup.addTable)
-                    saleRepository.clearAndInsertSaleTableForImport(backup.saleTable)
-                    writeOffRepository.clearAndInsertWriteOffTableForImport(backup.writeOff)
-                    recyclingRepository.clearAndInsertRecyclingForImport(
-                        backup.recyclingTable,
-                        backup.recyclingProductTable,
-                        backup.recyclingInterruptionTable
-                    )
-                }
                 noteRepository.clearAndInsertNoteTableForImport(backup.noteTable)
-                expensesAnimalRepository.clearAndInsertExpensesAnimalTableForImport(backup.expensesAnimal)
 
                 templateRepository.clearAndInsertAddTemplateTableForImport(backup.templateTable)
 
@@ -381,7 +372,20 @@ class SettingsViewModel @Inject constructor(
                     )
                 )
 
-                expensesRepository.clearAndInsertExpensesTableForImport(backup.expensesTable)
+                // Движения склада и выданные порции должны появиться одновременно, после поголовья.
+                database.withTransaction {
+                    addRepository.clearAndInsertAddTableForImport(backup.addTable)
+                    saleRepository.clearAndInsertSaleTableForImport(backup.saleTable)
+                    writeOffRepository.clearAndInsertWriteOffTableForImport(backup.writeOff)
+                    recyclingRepository.clearAndInsertRecyclingForImport(
+                        backup.recyclingTable,
+                        backup.recyclingProductTable,
+                        backup.recyclingInterruptionTable
+                    )
+                    expensesRepository.clearAndInsertExpensesTableForImport(backup.expensesTable)
+                    expensesAnimalRepository.clearAndInsertExpensesAnimalTableForImport(backup.expensesAnimal)
+                    database.feedDao().restoreFeed(backup.feed)
+                }
 
                 incubatorTableRepository.clearAndInsertIncubatorTableForImport(backup.incubatorTable)
                 bookmarkRepository.clearAndInsertBookmarkTableForImport(backup.bookmarkTable)
@@ -410,6 +414,10 @@ class SettingsViewModel @Inject constructor(
                 )
                 // Напоминания старых беременностей сняты, новые — по импортированным данным
                 pregnancyReminderScheduler.resetAfterImport()
+                feedRepository.refresh()
+                // cancelAllNotifications cancels all jobs. The restored next time may
+                // equal the previous one, so the observer may not see a change.
+                FeedWorker.enqueue(context.applicationContext, feedRepository.nextTime())
                 launchNotification()
                 showMessage("Импорт прошел успешно")
                 AppMetrica.reportEvent("Импорт базы данных")

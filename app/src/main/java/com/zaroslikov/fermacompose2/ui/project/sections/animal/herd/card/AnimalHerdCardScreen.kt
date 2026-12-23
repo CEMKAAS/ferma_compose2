@@ -2,6 +2,9 @@
 
 package com.zaroslikov.fermacompose2.ui.project.sections.animal.herd.card
 
+import com.zaroslikov.domain.repository.FeedState
+import com.zaroslikov.domain.repository.FeedBatch
+import com.zaroslikov.fermacompose2.ui.project.sections.animal.animalCard.AnimalFeedCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -49,6 +52,7 @@ fun AnimalHerdCardScreen(
     viewModel: AnimalHerdCardViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val feed by viewModel.feed.collectAsStateWithLifecycle(FeedState())
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
     // Срабатывает и когда экран вернулся на вершину стека после закрытия в фоне
@@ -73,6 +77,7 @@ fun AnimalHerdCardScreen(
             CircularProgress(modifier = Modifier.padding(innerPadding))
         else
             AnimalHerdCardContainer(
+                batches = feed.batches,
                 modifier = Modifier.modifierScreen(innerPadding),
                 state = state,
                 onIntent = viewModel::onIntent,
@@ -86,6 +91,7 @@ fun AnimalHerdCardScreen(
 private fun AnimalHerdCardContainer(
     modifier: Modifier,
     state: AnimalHerdCardState,
+    batches: List<FeedBatch>,
     onIntent: (AnimalHerdCardIntent) -> Unit,
     onAdjustClick: () -> Unit,
     onMemberClick: (Long) -> Unit
@@ -102,6 +108,7 @@ private fun AnimalHerdCardContainer(
             onAdjustClick = onAdjustClick,
             onMemberClick = onMemberClick
         )
+        AnimalFeedCard(state.herd.members.map { it.id }.toSet(), batches, herd = true)
         AnimalHerdProducts(products = state.products)
         AnimalHerdProductsByMember(
             products = state.products,

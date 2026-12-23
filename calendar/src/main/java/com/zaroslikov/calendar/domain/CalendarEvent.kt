@@ -22,6 +22,7 @@ enum class CalendarEventKind(val category: CalendarCategory) {
     EXPECTED_BIRTH(CalendarCategory.BIRTHS),
     BIRTHDAY(CalendarCategory.BIRTHDAYS),
     RECYCLING_READY(CalendarCategory.PROCESSING_AND_FEED),
+    FEEDING(CalendarCategory.PROCESSING_AND_FEED),
     FEED_END(CalendarCategory.PROCESSING_AND_FEED),
     PERSONAL(CalendarCategory.PERSONAL),
 }
@@ -53,6 +54,8 @@ data class CalendarEvent(
     val statusTitle: String? = null,
     val repeat: CalendarRepeat? = null,
     val repeatUntil: LocalDate? = null,
+    /** Интервал внешнего расписания, которое разворачивается только для открытого месяца. */
+    val intervalDays: Int? = null,
 ) {
     val category: CalendarCategory get() = kind.category
 }

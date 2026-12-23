@@ -12,5 +12,6 @@ data class AnimalWitchCountAndImageDto(
     @ColumnInfo(name = "current_icon")
     val currentIcon: AppIcon?,
     @ColumnInfo(name = "image_path")
-    val imagePath: String?
+    val imagePath: String?,
+    val animalId: Long? = null
 )

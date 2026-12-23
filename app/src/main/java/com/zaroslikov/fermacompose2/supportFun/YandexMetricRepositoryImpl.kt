@@ -119,8 +119,7 @@ class YandexMetricRepositoryImpl @Inject constructor(
         val eventParameters: MutableMap<String, Any> = HashMap()
         eventParameters["Имя"] = domainExpensesTable.product.title
         eventParameters["Категория"] = domainExpensesTable.product.category
-        eventParameters["Корм"] =
-            if (domainExpensesTable.product.isShowFood) "Корм" else "Обычная покупка"
+        eventParameters["Корм"] = "Обычная покупка"
         eventParameters["Примечание"] =
             domainExpensesTable.product.note.ifBlank { "Заметка не указана" }
         eventParameters["Через шаблон"] = domainExpensesTable.template.isTemplateEntry

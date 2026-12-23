@@ -1,6 +1,8 @@
 package com.zaroslikov.fermacompose2.ui.project.finance.analysis
 
 import android.util.Log
+import com.zaroslikov.domain.repository.FeedRepository
+import com.zaroslikov.domain.repository.FeedState
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.zaroslikov.domain.models.dto.add.DomainAnimalCountSuffix
@@ -48,6 +50,7 @@ import kotlin.collections.first
 class FinanceAnalysisViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val addRepository: AddRepository,
+    private val feedRepository: FeedRepository,
     private val saleRepository: SaleRepository,
     private val writeOffRepository: WriteOffRepository,
     private val financeRepository: FinanceRepository,
@@ -119,7 +122,8 @@ class FinanceAnalysisViewModel @Inject constructor(
                 saleRepository.getAnalysisSaleRangeList(itemId, titleProduct, start, end),
                 settingsRepository.getSettings(itemId),
                 writeOffRepository.getAnalysisRecyclingRangeList(itemId, titleProduct, start, end),
-                recyclingRepository.getAnalysisRecyclingProducts(itemId, titleProduct, start, end)
+                recyclingRepository.getAnalysisRecyclingProducts(itemId, titleProduct, start, end),
+                feedRepository.observe(itemId)
             ) { values: Array<Any?> ->
                 buildUiState(
                     transactionList = values[0] as List<DomainTransaction>,
@@ -132,6 +136,7 @@ class FinanceAnalysisViewModel @Inject constructor(
                     settings = values[7] as DomainSettings,
                     totalRecycling = values[8] as List<DomainCountSuffixPriceDate>,
                     recyclingProducts = values[9] as List<DomainTitleCountSuffix>,
+                    feed = values[10] as FeedState,
                     start = start,
                     end = end,
                 )
@@ -178,11 +183,12 @@ class FinanceAnalysisViewModel @Inject constructor(
         settings: DomainSettings,
         totalRecycling: List<DomainCountSuffixPriceDate>,
         recyclingProducts: List<DomainTitleCountSuffix>,
+        feed: FeedState,
         start: String,
         end: String,
     ): AnalysisUiCalculatedState {
         val topBuyer = topBuyersList(buyersList, settings)
-        val animalProducerList = animalProducerList(animalProducerList, settings)
+        val animalProducerList = animalProducerList(animalProducerList, settings, feedCharges(feed, start, end))
         val char = char(productList, saleProduct, totalOwnNeed, totalScrap, totalRecycling, settings, start, end)
 
         val transactionList2 =
@@ -293,12 +299,13 @@ class FinanceAnalysisViewModel @Inject constructor(
 
     private fun animalProducerList(
         animalProducerList: List<DomainAnimalWitchCountAndImage>,
-        domainSettings: DomainSettings
+        domainSettings: DomainSettings,
+        charges: Map<Long, Map<Suffix, FeedCostTotal>>,
     ): List<AnimalProducer> {
         val groupedAnimalProducerList = animalProducerList
             .filter { it.countSuffix.conversation4(domainSettings) == baseSuffix }
-            .groupBy { it.title } // название животного
-            .map { (animalName, items) ->
+            .groupBy { it.animalId to it.title }
+            .map { (animal, items) ->
                 val totalCount = items.sumOf {
                     it.count.conversation22(
                         suffix = it.countSuffix,
@@ -307,7 +314,8 @@ class FinanceAnalysisViewModel @Inject constructor(
                     )
                 }
                 AnimalProducer(
-                    name = animalName,
+                    name = animal.second,
+                    feedCharges = animal.first?.let(charges::get).orEmpty(),
                     type = items.first().type, // тип одинаковый внутри группы
                     count = totalCount,
                     suffix = baseSuffix,

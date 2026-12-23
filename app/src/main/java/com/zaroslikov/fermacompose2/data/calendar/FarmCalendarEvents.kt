@@ -2,7 +2,8 @@ package com.zaroslikov.fermacompose2.data.calendar
 
 import com.zaroslikov.calendar.domain.CalendarEvent
 import com.zaroslikov.calendar.domain.CalendarEventKind
-import com.zaroslikov.domain.models.DomainExpensesTable
+import com.zaroslikov.domain.repository.FeedBatch
+import java.time.LocalDateTime
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculator
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyNorms
 import com.zaroslikov.domain.models.enums.PregnancyStatus
@@ -120,17 +121,80 @@ internal fun recyclingEvents(batches: List<DomainRecyclingWithProducts>): List<C
         }
     }
 
-internal fun feedEvents(batches: List<DomainExpensesTable>): List<CalendarEvent> =
-    batches.mapNotNull { batch ->
-        val date = calendarDate(batch.lastDayFood) ?: return@mapNotNull null
-        CalendarEvent(
-            id = "feed:${batch.id}",
-            kind = CalendarEventKind.FEED_END,
-            title = "Окончание корма · ${batch.title}",
-            date = date,
-            note = batch.note
-        )
+internal fun feedEvents(batches: List<FeedBatch>): List<CalendarEvent> =
+    batches.flatMap(::batchEvents)
+
+private fun batchEvents(batch: FeedBatch): List<CalendarEvent> {
+    val plan = batch.plan?.takeIf { it.automatic && !it.paused } ?: return emptyList()
+    val next = batch.next?.let { validDateTime { LocalDateTime.parse(it) } } ?: return emptyList()
+    val first = next.toLocalDate()
+    val last = calendarDate(plan.end) ?: LocalDate.of(9999, 12, 31)
+    val slots = plan.slots.mapNotNull { slot ->
+        calendarTime(slot.time)?.let { it to slot.quantity.toBigDecimal() }
+    }.sortedBy { it.first }
+    if (slots.isEmpty() || batch.remaining <= 0.0 || plan.everyDays <= 0) return emptyList()
+
+    // Отсчёт от ближайшей выдачи. Прошедшие сегодня порции уже вычтены из остатка.
+    val skipped = slots.takeWhile { it.first < next.toLocalTime() }.sumOf { it.second }
+    val capacity = batch.remaining.toBigDecimal() + skipped
+    val dayTotal = slots.sumOf { it.second }
+    if (dayTotal.signum() <= 0) return emptyList()
+    val interval = if (plan.weekdays.isEmpty()) plan.everyDays else 7
+    val offsets = if (plan.weekdays.isEmpty()) listOf(0) else
+        (0..6).filter { first.plusDays(it.toLong()).dayOfWeek.value in plan.weekdays }
+    if (offsets.isEmpty()) return emptyList()
+    fun dateAt(index: Long): LocalDate {
+        val weeks = index / offsets.size
+        val days = (weeks * interval + offsets[(index % offsets.size).toInt()])
+            .coerceAtMost(LocalDate.of(10000, 1, 1).toEpochDay() - first.toEpochDay())
+        return first.plusDays(days)
     }
+
+    // Не создаём по объекту на каждый будущий день. На слот достаточно одной
+    // серии для каждого выбранного дня недели и даты последней полной выдачи.
+    val fullDays = capacity.divideToIntegralValue(dayTotal).min(4_000_000.toBigDecimal()).toLong()
+    val tail = capacity.remainder(dayTotal)
+    val events = mutableListOf<CalendarEvent>()
+    var used = java.math.BigDecimal.ZERO
+    var depletion: LocalDateTime? = null
+    var shortage = false
+    for ((time, quantity) in slots) {
+        used += quantity
+        val start = if (time < next.toLocalTime()) 1L else 0L
+        val end = if (used <= tail) fullDays else fullDays - 1
+        val until = minOf(last, dateAt(end.coerceAtLeast(0)))
+        for (index in start until start + offsets.size) {
+            if (index > end) break
+            val day = dateAt(index)
+            if (day > until) break
+            events.add(CalendarEvent(
+                id = "feeding:" + batch.id + ":" + time + ":" + index,
+                kind = CalendarEventKind.FEEDING,
+                title = "Кормление · " + batch.name,
+                date = day,
+                time = time,
+                intervalDays = interval,
+                repeatUntil = until,
+            ))
+        }
+        if (tail.signum() == 0) {
+            if (used == dayTotal) depletion = dateAt(fullDays - 1).atTime(time)
+        } else if (depletion == null && used >= tail) {
+            depletion = dateAt(fullDays).atTime(time)
+            shortage = used > tail
+        }
+    }
+    depletion?.takeIf { it.toLocalDate() <= last }?.let {
+        events.add(CalendarEvent(
+            id = "feed:" + batch.id,
+            kind = CalendarEventKind.FEED_END,
+            title = (if (shortage) "Не хватит на порцию · " else "Окончание корма · ") + batch.name,
+            date = it.toLocalDate(),
+            time = it.toLocalTime(),
+        ))
+    }
+    return events
+}
 
 internal fun birthdayEvent(id: String, name: String, storedDate: String?): CalendarEvent? {
     val date = calendarDate(storedDate) ?: return null

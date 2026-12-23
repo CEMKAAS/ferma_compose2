@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feed_source_locked">Запись связана с кормом и доступна только для просмотра. Откройте раздел «Корм» для управления партией.</string>
+</resources>

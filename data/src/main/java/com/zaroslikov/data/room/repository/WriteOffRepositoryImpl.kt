@@ -25,6 +25,8 @@ import kotlin.collections.map
 
 class WriteOffRepositoryImpl @Inject constructor(private val writeOffDao: WriteOffDao) :
     WriteOffRepository {
+    override suspend fun isFeedLinked(id: Long) = writeOffDao.isFeedLinked(id)
+
     override fun getAllWriteOffTableForExport(): Flow<List<DomainWriteOffTable>> {
         return writeOffDao.getAllWriteOffTableForExport().map { it -> it.map { it.toDomainMap() } }
     }

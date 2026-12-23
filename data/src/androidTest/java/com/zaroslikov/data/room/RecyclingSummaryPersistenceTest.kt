@@ -6,6 +6,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.zaroslikov.data.room.database.AppDatabase
 import com.zaroslikov.data.room.database.migration.MIGRATION_19_20
+import com.zaroslikov.data.room.database.migration.MIGRATION_20_21
 import com.zaroslikov.data.room.repository.RecyclingRepositoryImpl
 import com.zaroslikov.data.room.table.project.ProjectTable
 import com.zaroslikov.domain.models.enums.Suffix
@@ -124,12 +125,13 @@ class RecyclingSummaryPersistenceTest {
                 // В схеме 19 отсутствует только новая таблица. Остальные таблицы и данные сохраняем.
                 val sqlite = db.openHelper.writableDatabase
                 sqlite.execSQL("DROP TABLE recycling_interruption_table")
+                sqlite.dropFeedTables()
                 sqlite.version = 19
                 id
             }
 
             Room.databaseBuilder(context, AppDatabase::class.java, databaseName)
-                .addMigrations(MIGRATION_19_20).build().useDatabase { db ->
+                .addMigrations(MIGRATION_19_20, MIGRATION_20_21).build().useDatabase { db ->
                     val repository = RecyclingRepositoryImpl(db.recyclingDao())
                     assertEquals(DomainRecyclingSummary(1, 1, 0, 0), repository.observeSummary(1).first())
                     val batchBeforeDisposal = repository.getRecyclingList(1).first().single()

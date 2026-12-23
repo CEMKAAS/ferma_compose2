@@ -66,6 +66,12 @@ abstract class RoomRepositoryModule {
 
     @Binds
     @Singleton
+    abstract fun bindFeedRepository(
+        repository: com.zaroslikov.data.room.repository.FeedRepositoryImpl
+    ): com.zaroslikov.domain.repository.FeedRepository
+
+    @Binds
+    @Singleton
     abstract fun bindAddRepository(addRepositoryImpl: AddRepositoryImpl): AddRepository
 
     @Binds

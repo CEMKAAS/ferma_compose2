@@ -13,6 +13,7 @@ import kotlinx.coroutines.flow.Flow
 import java.util.Currency
 
 interface ExpensesRepository {
+    suspend fun isFeedLinked(id: Long): Boolean
     fun getAllExpensesTableForExport(): Flow<List<DomainExpensesTable>>
     suspend fun clearAndInsertExpensesTableForImport(domainExpensesTable: List<DomainExpensesTable>)
     fun getAllExpensesItems(id: Long): Flow<List<DomainExpensesTable>>

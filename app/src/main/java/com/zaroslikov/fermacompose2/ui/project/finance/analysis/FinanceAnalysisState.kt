@@ -92,6 +92,7 @@ data class AnimalProducer(
     val percentFloat: Float,
     val imagePath: String?,
     val currentIcon: AppIcon,
+    val feedCharges: Map<Suffix, FeedCostTotal> = emptyMap(),
 )
 
 /** Продукция, полученная переработкой этого продукта; процент — внутри своей единицы. */

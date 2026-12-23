@@ -4,14 +4,11 @@ package com.zaroslikov.fermacompose2.ui.project.sections.expenses.list_screen
 import androidx.compose.ui.util.fastAny
 import com.zaroslikov.domain.models.dto.shared.DomainCountSuffix
 import com.zaroslikov.domain.models.enums.Suffix
-import com.zaroslikov.domain.models.list.suffixAllList
-import com.zaroslikov.domain.models.list.suffixFoodList
 import com.zaroslikov.domain.models.table.template.DomainTemplateTable
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.base.intent.QrCodeIntent
 import com.zaroslikov.fermacompose2.base.intent.TemplateIntent
 import com.zaroslikov.fermacompose2.base.reduce.SectionReducer
-import com.zaroslikov.fermacompose2.supportFun.convertWeightDay
 import com.zaroslikov.fermacompose2.supportFun.isSlash
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
 import com.zaroslikov.fermacompose2.supportFun.toResId
@@ -21,9 +18,6 @@ import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeWarningType
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.QrCodeData
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.TemplateItem
 import com.zaroslikov.fermacompose2.utils.ResourceProvider
-import java.time.LocalDate
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 import kotlin.math.roundToInt
 import kotlin.text.lowercase
 
@@ -46,12 +40,6 @@ class ExpensesListReduce(private val resourceProvider: ResourceProvider) :
                 )
                 .helperSlider()
 
-            is ExpensesListIntent.FoodClicked -> {
-                val new = state.updateIsFood(intent.value).updateFeedFoodSuffix(Suffix.KILOGRAM)
-                if (!new.currentProduct.product.isFood && new.currentProduct.pickList.animalList2.fastAny { it.ps })
-                    new.helperSlider() else new
-            }
-
             is ExpensesListIntent.TitleChanged -> state.updateTitle(intent.value)
             is ExpensesListIntent.TitleAndSuffixClicked -> state.updateTitleAndSuffix(
                 intent.title,
@@ -62,66 +50,30 @@ class ExpensesListReduce(private val resourceProvider: ResourceProvider) :
 
             is ExpensesListIntent.CountChanged -> {
                 var new = state.updateCount(intent.value)
-                if (new.currentProduct.product.isAutoWeight) new = new.updateWeightAll()
-                if (new.currentProduct.product.isFood) new = new.calculateFoodDays()
                 if (new.currentProduct.product.isAutoPrice) new = new.updatePriceAll()
-                if (!new.currentProduct.product.isFood && new.currentProduct.pickList.animalList2.fastAny { it.ps })
+                if (new.currentProduct.pickList.animalList2.fastAny { it.ps })
                     new = new.helperSlider()
 
                 new
             }
 
-            is ExpensesListIntent.SuffixClicked -> {
-                var new = state.updateCountSuffix(intent.value)
-                if (state.currentProduct.product.isFood) {
-                    new = new.updateFeedFoodSuffix(intent.value).calculateFeedFood()
-                        .calculateFoodDays()
-                }
-                new
-            }
-
-            is ExpensesListIntent.AutoWeightClicked -> state.updateAutoWeight(intent.value)
-            is ExpensesListIntent.WeightChanged ->
-                state.updateWeight(intent.value)
-                    .updateWeightAll()
-                    .calculateFeedFood()
-                    .calculateFoodDays()
-
-
-            is ExpensesListIntent.WeightSuffixChanged ->
-                state.updateWeightSuffix(intent.value)
-                    .updateFeedFoodSuffix(intent.value)
-                    .calculateFeedFood()
-                    .calculateFoodDays()
+            is ExpensesListIntent.SuffixClicked -> state.updateCountSuffix(intent.value)
 
             is ExpensesListIntent.PriceChanged -> {
                 val new = state.updatePrice(intent.value).updatePriceAll()
-                if (!state.currentProduct.product.isFood
-                    && state.currentProduct.pickList.animalList2.fastAny { it.ps }
+                if (state.currentProduct.pickList.animalList2.fastAny { it.ps }
                 ) new.helperSlider() else new
             }
 
             is ExpensesListIntent.AutoPriceClicked -> {
                 val new = state.updateAutoPrice(intent.value).updatePriceAll()
-                if (!state.currentProduct.product.isFood
-                    && state.currentProduct.pickList.animalList2.fastAny { it.ps }
+                if (state.currentProduct.pickList.animalList2.fastAny { it.ps }
                 ) new.helperSlider() else new
             }
 
             is ExpensesListIntent.CategoryChanged -> state.updateCategory(intent.value)
-            is ExpensesListIntent.DateClicked -> {
-                val new = state.updateDate(intent.value)
-                if (state.currentProduct.product.isFood) new.calculateFoodDays() else new
-            }
-
+            is ExpensesListIntent.DateClicked -> state.updateDate(intent.value)
             is ExpensesListIntent.NoteChanged -> state.updateNote(intent.value)
-            //Отвечает за еду
-            is ExpensesListIntent.AnimalChipByIdFoodClicked ->
-                state.updateAnimalChipByIdFood(intent.value)
-                    .calculateFeedFood()
-                    .calculateFoodDays()
-
-            //Отвечает за распределение продукции
             is ExpensesListIntent.AnimalChipByIdClicked -> state.updateAnimalSelectionById(intent.value)
             is ExpensesListIntent.PercentClicked -> state.updateIsPercent(intent.value)
             ExpensesListIntent.EquallyClicked -> state.updateEqually()
@@ -310,35 +262,6 @@ class ExpensesListReduce(private val resourceProvider: ResourceProvider) :
         )
     }
 
-    private fun ExpensesListState.updateIsFood(isFood: Boolean): ExpensesListState {
-        return this.copy(
-            currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    isFood = isFood,
-                    suffixList = if (isFood) suffixFoodList else suffixAllList,
-                    countSuffix = if (isFood) Suffix.KILOGRAM else Suffix.PIECES,
-                    isShowAutoWeightCheckbox = false,
-                )
-            )
-        )
-    }
-
-    private fun ExpensesListState.updateFeedFoodSuffix(suffix: Suffix): ExpensesListState {
-        val feedFoodChipSuffix = when (suffix) {
-            Suffix.GRAM -> Suffix.GRAM_DAY
-            Suffix.KILOGRAM -> Suffix.KILOGRAM_DAY
-            Suffix.TONS -> Suffix.TONS_DAY
-            else -> Suffix.KILOGRAM_DAY
-        }
-        return this.copy(
-            currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    feedFoodSuffix = feedFoodChipSuffix
-                )
-            )
-        )
-    }
-
     private fun ExpensesListState.updateTitle(title: String): ExpensesListState {
         return this.copy(
             currentProduct = currentProduct.copy(
@@ -357,25 +280,11 @@ class ExpensesListReduce(private val resourceProvider: ResourceProvider) :
         title: String,
         suffix: Suffix
     ): ExpensesListState {
-        val weightSuffix = when (suffix) {
-            Suffix.LITERS -> Suffix.KILOGRAM_TO_LITERS
-            Suffix.CUBIC_METERS -> Suffix.KILOGRAM_TO_CUBIC_METERS
-            else -> Suffix.KILOGRAM
-        }
-
-        val weightAllSuffix = when (suffix) {
-            Suffix.LITERS, Suffix.CUBIC_METERS -> Suffix.KILOGRAM
-            else -> weightSuffix
-        }
         return this.copy(
             currentProduct = currentProduct.copy(
                 product = currentProduct.product.copy(
                     title = title,
                     countSuffix = suffix,
-                    isShowAutoWeightCheckbox = currentProduct.product.isFood && suffix !in currentProduct.product.suffixSet,
-                    isAutoWeight = if (currentProduct.product.isFood && suffix !in currentProduct.product.suffixSet) currentProduct.product.isAutoWeight else false,
-                    weightSuffix = weightSuffix,
-                    weightAllSuffix = weightAllSuffix
                 ),
                 errors = currentProduct.errors.copy(
                     isErrorTitle = title.isBlank(),
@@ -408,61 +317,9 @@ class ExpensesListReduce(private val resourceProvider: ResourceProvider) :
         )
     }
 
-    private fun ExpensesListState.updateCountSuffix(suffix: Suffix): ExpensesListState {
-        val weightSuffix = when (suffix) {
-            Suffix.LITERS -> Suffix.KILOGRAM_TO_LITERS
-            Suffix.CUBIC_METERS -> Suffix.KILOGRAM_TO_CUBIC_METERS
-            else -> Suffix.KILOGRAM
-        }
-
-        val weightAllSuffix = when (suffix) {
-            Suffix.LITERS, Suffix.CUBIC_METERS -> Suffix.KILOGRAM
-            else -> weightSuffix
-        }
-
-        return this.copy(
-            currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    countSuffix = suffix,
-                    isShowAutoWeightCheckbox = currentProduct.product.isFood && suffix !in currentProduct.product.suffixSet,
-                    isAutoWeight = if (currentProduct.product.isFood && suffix !in currentProduct.product.suffixSet) currentProduct.product.isAutoWeight else false,
-                    weightSuffix = weightSuffix,
-                    weightAllSuffix = weightAllSuffix
-                )
-            )
-        )
-    }
-
-    private fun ExpensesListState.updateAutoWeight(isAutoWeight: Boolean): ExpensesListState {
-        return this.copy(
-            currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    isAutoWeight = isAutoWeight
-                )
-            )
-        )
-    }
-
-    private fun ExpensesListState.updateWeight(weight: String): ExpensesListState {
-        return this.copy(
-            currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    weight = weight
-                )
-            )
-        )
-    }
-
-    private fun ExpensesListState.updateWeightSuffix(weightSuffix: Suffix): ExpensesListState {
-        return this.copy(
-            currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    weightSuffix = weightSuffix,
-                    weightAllSuffix = weightSuffix
-                )
-            )
-        )
-    }
+    private fun ExpensesListState.updateCountSuffix(suffix: Suffix) = copy(
+        currentProduct = currentProduct.copy(product = currentProduct.product.copy(countSuffix = suffix))
+    )
 
     private fun ExpensesListState.updatePrice(price: String): ExpensesListState {
         return copy(
@@ -525,28 +382,6 @@ class ExpensesListReduce(private val resourceProvider: ResourceProvider) :
         return copy(
             currentProduct = currentProduct.copy(
                 product = currentProduct.product.copy(note = note)
-            )
-        )
-    }
-
-    private fun ExpensesListState.updateAnimalChipByIdFood(id: Long): ExpensesListState {
-        val updatedAnimals = currentProduct.pickList.animalList2.map { animal ->
-            if (animal.id == id) {
-                val convertedFood =
-                    animal.foodDay.convertWeightDay(
-                        animal.foodDaySuffix,
-                        currentProduct.product.feedFoodSuffix
-                    )
-                val dailyFood = convertedFood * animal.countAnimal
-                animal.copy(
-                    ps = !animal.ps,
-                    presentException = if (!animal.ps) (animal.foodDay / dailyFood) * 100.0 else 0.0
-                )
-            } else animal
-        }
-        return this.copy(
-            currentProduct = currentProduct.copy(
-                pickList = currentProduct.pickList.copy(animalList2 = updatedAnimals)
             )
         )
     }
@@ -778,64 +613,6 @@ class ExpensesListReduce(private val resourceProvider: ResourceProvider) :
         else currentProduct.product.price).toConvertZeroDouble()
     }
 
-    private fun ExpensesListState.updateWeightAll(): ExpensesListState {
-        val weight = currentProduct.product.weight.toConvertZeroDouble()
-        val count = currentProduct.product.count.toConvertZeroDouble()
-        return copy(
-            currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    weightAll = (weight * count).formatNumber()
-                )
-            )
-        )
-    }
-
-    private fun ExpensesListState.calculateFeedFood(): ExpensesListState {
-        val animalList = currentProduct.pickList.animalList2.filter { it.ps }
-        val updatedCountAnimal = animalList
-            .sumOf { it.countAnimal }
-
-        val updatedDailyFood = animalList
-            .sumOf {
-                it.foodDay.convertWeightDay(
-                    it.foodDaySuffix,
-                    currentProduct.product.feedFoodSuffix
-                ) * it.countAnimal.toDouble()
-            }
-
-        return copy(
-            currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    feedFood = updatedDailyFood.formatNumber(),
-                    countAnimalFood = updatedCountAnimal.formatNumber(),
-                )
-            )
-        )
-    }
-
-    private fun ExpensesListState.calculateFoodDays(): ExpensesListState {
-        val suffix = currentProduct.product.countSuffix
-        val isWeightSuffix = when (suffix) {
-            Suffix.KILOGRAM, Suffix.GRAM, Suffix.TONS -> true
-            else -> false
-        }
-
-        val weight =
-            (if (isWeightSuffix) currentProduct.product.count else currentProduct.product.weightAll).toConvertZeroDouble()
-
-        val feedFood = currentProduct.product.feedFood.toConvertZeroDouble()
-        val day = (weight / feedFood).toInt()
-        val dateEnd = endDay(currentProduct.product.date, day)
-        return copy(
-            currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    daysFood = day,
-                    dateEndFood = dateEnd
-                )
-            )
-        )
-    }
-
     private fun ExpensesListState.updateValid(): ExpensesListState {
         val product = currentProduct.product
         val template = currentProduct.template
@@ -852,10 +629,6 @@ class ExpensesListReduce(private val resourceProvider: ResourceProvider) :
                         (activeField.isCount || product.count.isNotBlank()) &&
                         (activeField.isPrice || product.price.isNotBlank())
 
-                product.isFood -> (product.countSuffix in product.suffixSet ||
-                        (product.isShowAutoWeightCheckbox && product.isAutoWeight)) &&
-                        currentProduct.pickList.animalList2.fastAny { it.ps } && baseValid
-
                 else -> baseValid
             }
 
@@ -866,17 +639,6 @@ class ExpensesListReduce(private val resourceProvider: ResourceProvider) :
                 )
             )
         )
-    }
-
-    private fun endDay(
-        startDate: String,
-        numberDays: Int
-    ): String {
-        val dateTimeFormatter = DateTimeFormatter.ofPattern("dd.MM.yyyy", Locale.getDefault())
-        val start = LocalDate.parse(startDate, dateTimeFormatter)
-        return start
-            .plusDays(numberDays.toLong())
-            .format(dateTimeFormatter)
     }
 
     private fun ExpensesListState.updateNameTemplate(nameTemplate: String): ExpensesListState {

@@ -1,5 +1,6 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen
 
+import com.zaroslikov.domain.repository.FeedSourceLocked
 import com.zaroslikov.domain.repository.RecyclingRepository
 import com.zaroslikov.fermacompose2.supportFun.nowIso
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.toCountText
@@ -7,6 +8,7 @@ import com.zaroslikov.fermacompose2.ui.project.sections.recycling.toIngredientCo
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.toRecyclingItem
 import java.time.LocalDateTime
 import android.util.Log
+import com.zaroslikov.domain.repository.FeedRepository
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.zaroslikov.domain.models.DomainAddTable
@@ -55,6 +57,7 @@ import kotlin.collections.component2
 @HiltViewModel
 class AddViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
+    feedRepository: FeedRepository,
     private val qrGenerator: QrGenerator,
     private val addRepository: AddRepository,
     private val resourceProvider: ResourceProvider,
@@ -78,6 +81,8 @@ class AddViewModel @Inject constructor(
     appSettingsRepository = appSettingsRepository
 ) {
     private val _itemIdPT: Long = checkNotNull(savedStateHandle[HomeDestination.itemIdArg])
+
+    val feed = feedRepository.observe(_itemIdPT)
 
     init {
         // Продукция из переработки, чья дата готовности наступила, поступает в список
@@ -171,29 +176,34 @@ class AddViewModel @Inject constructor(
 
     private fun deleteRecycling() {
         viewModelScope.launch {
-            val item = getState().recyclingDetail() ?: return@launch
-            // Открыт конкретный товар — удаляется только он, последний товар уводит сырьё в утиль
-            val product = item.products
-                .find { it.product.id == getState().recyclingDetailProductId }?.product
-            if (product == null) {
-                recyclingRepository.deleteRecycling(item.recycling.id)
-                showMessage(resourceProvider.getString(R.string.snackbar_recycling_delete).format(item.title))
-            } else {
-                val disposed = recyclingRepository.deleteRecyclingProduct(
-                    product.id,
-                    resourceProvider.getString(R.string.recycling_dispose_note)
-                )
-                val count = product.count.formatNumber()
-                val suffix = resourceProvider.getString(product.countSuffix.toResId())
-                showMessage(
-                    if (disposed.isEmpty())
-                        resourceProvider.getString(R.string.snackbar_recycling_product_delete)
-                            .format(product.title, count, suffix)
-                    else resourceProvider.getString(R.string.snackbar_recycled_product_delete_dispose)
-                        .format(product.title, count, suffix, disposed.toIngredientCountText(resourceProvider))
-                )
+            try {
+                val item = getState().recyclingDetail() ?: return@launch
+                // Открыт конкретный товар — удаляется только он, последний товар уводит сырьё в утиль
+                val product = item.products
+                    .find { it.product.id == getState().recyclingDetailProductId }?.product
+                if (product == null) {
+                    recyclingRepository.deleteRecycling(item.recycling.id)
+                    showMessage(resourceProvider.getString(R.string.snackbar_recycling_delete).format(item.title))
+                } else {
+                    val disposed = recyclingRepository.deleteRecyclingProduct(
+                        product.id,
+                        resourceProvider.getString(R.string.recycling_dispose_note)
+                    )
+                    val count = product.count.formatNumber()
+                    val suffix = resourceProvider.getString(product.countSuffix.toResId())
+                    showMessage(
+                        if (disposed.isEmpty())
+                            resourceProvider.getString(R.string.snackbar_recycling_product_delete)
+                                .format(product.title, count, suffix)
+                        else resourceProvider.getString(R.string.snackbar_recycled_product_delete_dispose)
+                            .format(product.title, count, suffix, disposed.toIngredientCountText(resourceProvider))
+                    )
+                }
+                sendIntent(AddListIntent.OpenRecyclingDetail(null))
+            } catch (_: FeedSourceLocked) {
+                sendIntent(AddListIntent.OpenRecyclingDetail(null))
+                showMessage(resourceProvider.getString(R.string.feed_source_locked))
             }
-            sendIntent(AddListIntent.OpenRecyclingDetail(null))
         }
     }
 
@@ -234,6 +244,10 @@ class AddViewModel @Inject constructor(
                         false, state, isSaveStateForBottomSheet, false
                     )
                 )
+                return@launch
+            }
+            if (!isTemplate && id != null && addRepository.isFeedLinked(id)) {
+                showMessage(resourceProvider.getString(R.string.feed_source_locked))
                 return@launch
             }
             val newState =
@@ -381,35 +395,45 @@ class AddViewModel @Inject constructor(
 
     override fun update() {
         viewModelScope.launch {
-            addRepository.updateAdd(getState().currentProduct.toDomainMap())
-            showSnackbar(ProductOperation.EDIT)
-            loadDataForEntryOrEdit(false, null)
+            try {
+                addRepository.updateAdd(getState().currentProduct.toDomainMap())
+                showSnackbar(ProductOperation.EDIT)
+                loadDataForEntryOrEdit(false, null)
+            } catch (_: FeedSourceLocked) {
+                loadDataForEntryOrEdit(false, null)
+                showMessage(resourceProvider.getString(R.string.feed_source_locked))
+            }
         }
     }
 
     override fun delete() {
         viewModelScope.launch {
-            getState().productDetail?.let { product ->
-                // Продукция переработки: удаляется и из партии, единственный товар — сырьё в утиль
-                val disposed = if (recyclingRepository.isRecycledProduct(product.id))
-                    recyclingRepository.deleteRecycledProduct(
-                        product.id,
-                        resourceProvider.getString(R.string.recycling_dispose_note)
+            try {
+                getState().productDetail?.let { product ->
+                    // Продукция переработки: удаляется и из партии, единственный товар — сырьё в утиль
+                    val disposed = if (recyclingRepository.isRecycledProduct(product.id))
+                        recyclingRepository.deleteRecycledProduct(
+                            product.id,
+                            resourceProvider.getString(R.string.recycling_dispose_note)
+                        )
+                    else {
+                        addRepository.deleteAddById(product.id)
+                        emptyList()
+                    }
+                    if (disposed.isEmpty()) showSnackbar(ProductOperation.DELETE)
+                    else showMessage(
+                        resourceProvider.getString(R.string.snackbar_recycled_product_delete_dispose).format(
+                            product.title,
+                            product.count.formatNumber(),
+                            resourceProvider.getString(product.countSuffix.toResId()),
+                            disposed.toIngredientCountText(resourceProvider)
+                        )
                     )
-                else {
-                    addRepository.deleteAddById(product.id)
-                    emptyList()
+                    sendIntent(AddListIntent.OpenBottomSheetDelete(null))
                 }
-                if (disposed.isEmpty()) showSnackbar(ProductOperation.DELETE)
-                else showMessage(
-                    resourceProvider.getString(R.string.snackbar_recycled_product_delete_dispose).format(
-                        product.title,
-                        product.count.formatNumber(),
-                        resourceProvider.getString(product.countSuffix.toResId()),
-                        disposed.toIngredientCountText(resourceProvider)
-                    )
-                )
+            } catch (_: FeedSourceLocked) {
                 sendIntent(AddListIntent.OpenBottomSheetDelete(null))
+                showMessage(resourceProvider.getString(R.string.feed_source_locked))
             }
         }
     }

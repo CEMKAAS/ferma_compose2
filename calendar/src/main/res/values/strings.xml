@@ -45,6 +45,7 @@
     <string name="calendar_expected_birth">Ожидаемые роды</string>
     <string name="calendar_birthday">День рождения</string>
     <string name="calendar_recycling_ready">Готовность партии</string>
+    <string name="calendar_feeding">Кормление</string>
     <string name="calendar_feed_end">Окончание корма</string>
     <string name="calendar_personal_event">Своё событие</string>
     <string name="calendar_complete">Завершить задачу</string>

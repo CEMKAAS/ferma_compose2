@@ -33,7 +33,9 @@ object BackupParser {
 
     fun parse(value: String): BackupData {
         val root = json.parseToJsonElement(value)
-        return json.decodeFromJsonElement(normalizeIcons(root))
+        return json.decodeFromJsonElement<BackupData>(normalizeIcons(root)).also {
+            it.validateFeed(json)
+        }
     }
 
     /** Заменяет идентификаторы ресурсов старых сборок на коды [AppIcon]. */

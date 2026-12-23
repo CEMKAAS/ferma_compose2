@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Transaction
+import com.zaroslikov.domain.repository.FeedSourceLocked
 import androidx.room.Update
 import androidx.room.Upsert
 import com.zaroslikov.data.room.dto.RecyclingSummaryDto
@@ -18,6 +19,23 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface RecyclingDao {
+    @Query("""
+        SELECT EXISTS(SELECT 1 FROM feed_ingredient WHERE origin=0 AND sourceId=:id)
+    """)
+    suspend fun isFeedLinked(id: Long): Boolean
+
+    @Transaction
+    suspend fun updateProduct(item: AddTable) {
+        if (isFeedLinked(item.id)) throw FeedSourceLocked()
+        updateProductRow(item)
+    }
+
+    @Transaction
+    suspend fun deleteProduct(addId: Long, idPT: Long) {
+        if (isFeedLinked(addId)) throw FeedSourceLocked()
+        deleteProductRow(addId, idPT)
+    }
+
 
     @Query("SELECT * FROM recycling_table")
     fun getAllRecyclingForExport(): Flow<List<RecyclingTable>>
@@ -155,10 +173,10 @@ interface RecyclingDao {
     suspend fun getProductOnce(addId: Long, idPT: Long): AddTable?
 
     @Update
-    suspend fun updateProduct(item: AddTable)
+    suspend fun updateProductRow(item: AddTable)
 
     @Query("DELETE FROM add_table WHERE _id = :addId AND idPT = :idPT")
-    suspend fun deleteProduct(addId: Long, idPT: Long)
+    suspend fun deleteProductRow(addId: Long, idPT: Long)
 
     @Query("DELETE FROM write_off_table WHERE recycling_id = :recyclingId")
     suspend fun deleteIngredients(recyclingId: Long)

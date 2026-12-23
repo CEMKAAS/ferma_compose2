@@ -39,7 +39,22 @@ internal fun CalendarDraft.datesIn(month: YearMonth): List<LocalDate> {
     return (first.dayOfMonth..last.dayOfMonth).map(month::atDay).filter(::occursOn)
 }
 
-fun List<CalendarEvent>.eventsInMonth(month: YearMonth): List<CalendarEvent> = mapNotNull { event ->
-    val day = if (event.annual) event.date.withYear(month.year) else event.date
-    if (day >= event.date && YearMonth.from(day) == month) event.copy(date = day) else null
+fun List<CalendarEvent>.eventsInMonth(month: YearMonth): List<CalendarEvent> = buildList {
+    for (event in this@eventsInMonth) {
+        val interval = event.intervalDays
+        if (interval != null && interval > 0) {
+            val first = maxOf(event.date, month.atDay(1))
+            val last = minOf(month.atEndOfMonth(), event.repeatUntil ?: LocalDate.MAX)
+            if (first > last) continue
+            val offset = (first.toEpochDay() - event.date.toEpochDay()) % interval
+            var day = first.plusDays((interval - offset) % interval)
+            while (day <= last) {
+                add(event.copy(id = event.id + ":" + day, date = day))
+                day = day.plusDays(interval.toLong())
+            }
+        } else {
+            val day = if (event.annual) event.date.withYear(month.year) else event.date
+            if (day >= event.date && YearMonth.from(day) == month) add(event.copy(date = day))
+        }
+    }
 }

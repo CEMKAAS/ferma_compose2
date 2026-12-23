@@ -7,7 +7,6 @@ import com.zaroslikov.domain.models.dto.shared.DomainCountSuffix
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.supportUi.TypeProduct
 import com.zaroslikov.domain.models.list.suffixAllList
-import com.zaroslikov.domain.models.list.suffixWeightList
 import com.zaroslikov.domain.models.table.DomainSettings
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.base.state.BasePickList
@@ -85,21 +84,12 @@ data class ExpensesProductState(
 
 
 data class ExpensesProduct(
-    val isFood: Boolean = false,
     override val itemId: Long = 0,
     override val title: String = "",
 
     override val count: String = "",
     override val countSuffix: Suffix = Suffix.PIECES,
     val suffixList: List<Suffix> = suffixAllList,
-
-    val weight: String = "",
-    val weightSuffix: Suffix = Suffix.KILOGRAM,
-    val weightAll: String = "",
-    val weightAllSuffix: Suffix = Suffix.KILOGRAM,
-    val isShowAutoWeightCheckbox: Boolean = false,
-    val isAutoWeight: Boolean = false,
-    val weightSuffixList: List<Suffix> = suffixWeightList,
 
     override val price: String = "",
     override val priceAll: String = "",
@@ -110,13 +100,6 @@ data class ExpensesProduct(
     override val date: String = dateToday(),
     override val note: String = "",
 
-    val isShowFood: Boolean = false,
-    val feedFood: String = "",
-    val feedFoodSuffix: Suffix = Suffix.GRAM,
-    val countAnimalFood: String = "",
-    val daysFood: Int = 0,
-    val dateEndFood: String = "",
-
     val countInWarehouse: DomainCountSuffix = DomainCountSuffix(0.0, Suffix.PIECES),
 
     val isPercent: Boolean = true,
@@ -124,7 +107,6 @@ data class ExpensesProduct(
     override val isEntry: Boolean = true,
     val hasIndicators: Boolean = false,
 
-    val suffixSet: Set<Suffix> = setOf(Suffix.GRAM, Suffix.KILOGRAM, Suffix.TONS),
     val animalId: Long? = null,
 
     val animalVaccinationId: Long? = null,

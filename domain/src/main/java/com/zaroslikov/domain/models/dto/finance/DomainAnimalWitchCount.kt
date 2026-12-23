@@ -14,5 +14,6 @@ data class DomainAnimalWitchCountAndImage(
     override val price: Double?,
     override val priceAll: Double?,
     val currentIcon: AppIcon?,
-    val imagePath: String?
+    val imagePath: String?,
+    val animalId: Long? = null
 ) : BaseProductSection

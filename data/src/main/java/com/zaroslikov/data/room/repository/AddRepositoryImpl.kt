@@ -28,6 +28,8 @@ import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
 class AddRepositoryImpl @Inject constructor(private val addDao: AddDao) : AddRepository {
+    override suspend fun isFeedLinked(id: Long) = addDao.isFeedLinked(id)
+
     override fun getAllAddTableForExport(): Flow<List<DomainAddTable>> {
         return addDao.getAllAddTableForExport().map { it -> it.map { it.toAddDomainMap() } }
     }

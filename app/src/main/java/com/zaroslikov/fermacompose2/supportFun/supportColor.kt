@@ -74,6 +74,7 @@ fun Page.toColorList(): Color {
         Page.EXPENSES -> orang_1
         Page.SALE -> blue_1
         Page.WRITE_OFF -> violet_1
+        Page.FEED -> Color(0xFFA64B00)
         Page.ANIMAL -> animal_1
     }
 }

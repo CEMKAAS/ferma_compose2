@@ -25,16 +25,6 @@ data class WarehouseState(
         get() = WarehouseCardLayout.fromCodes(pendingCardCodes ?: settings.warehouseCardCodes)
 }
 
-data class FoodListUi(
-    val id: Long,
-    val title: String,
-    val daysEnd: Int?,
-    val weightAll: Double,
-    val weightSuffix: Suffix,
-    val price: Double,
-    val percentFloat: Float,
-)
-
 internal data class LoadDataWarehouse(
     val productList: List<WarehouseItem>,
     val feed: WarehouseFeedSnapshot,

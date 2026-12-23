@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
+import com.zaroslikov.domain.repository.FeedSourceLocked
 import androidx.room.Update
 import androidx.room.Upsert
 import com.zaroslikov.data.room.dto.sale.CountSuffixPriceDateDto
@@ -19,6 +20,24 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface WriteOffDao {
+    @Query("""
+        SELECT EXISTS(SELECT 1 FROM feed_ingredient WHERE writeOffId=:id)
+            OR EXISTS(SELECT 1 FROM feed_consumption WHERE writeOffId=:id)
+    """)
+    suspend fun isFeedLinked(id: Long): Boolean
+
+    @Transaction
+    suspend fun updateWriteOff(item: WriteOffTable) {
+        if (isFeedLinked(item.id)) throw FeedSourceLocked()
+        updateWriteOffRow(item)
+    }
+
+    @Transaction
+    suspend fun deleteWriteOff(id: Long) {
+        if (isFeedLinked(id)) throw FeedSourceLocked()
+        deleteWriteOffRow(id)
+    }
+
 
     @Query("SELECT * from write_off_table")
     fun getAllWriteOffTableForExport(): Flow<List<WriteOffTable>>
@@ -96,10 +115,10 @@ interface WriteOffDao {
     suspend fun insertWriteOff(item: WriteOffTable)
 
     @Update
-    suspend fun updateWriteOff(item: WriteOffTable)
+    suspend fun updateWriteOffRow(item: WriteOffTable)
 
     @Query("DELETE FROM write_off_table WHERE _id = :id")
-    suspend fun deleteWriteOff(id: Long)
+    suspend fun deleteWriteOffRow(id: Long)
 
     @Query(
         "SELECT" +

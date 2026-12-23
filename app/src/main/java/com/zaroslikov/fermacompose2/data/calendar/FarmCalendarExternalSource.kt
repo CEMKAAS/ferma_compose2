@@ -12,7 +12,7 @@ import com.zaroslikov.crm.domain.repository.CrmTaskRepository
 import com.zaroslikov.domain.repository.AnimalPregnancyRepository
 import com.zaroslikov.domain.repository.AnimalRepository
 import com.zaroslikov.domain.repository.AnimalVaccinationRepository
-import com.zaroslikov.domain.repository.ExpensesRepository
+import com.zaroslikov.domain.repository.FeedRepository
 import com.zaroslikov.domain.repository.RecyclingRepository
 import com.zaroslikov.todo.domain.model.TodoRepeatPeriod
 import com.zaroslikov.todo.domain.repository.TodoTaskRepository
@@ -36,14 +36,14 @@ internal class FarmCalendarExternalSource @Inject constructor(
     private val vaccinations: AnimalVaccinationRepository,
     private val pregnancies: AnimalPregnancyRepository,
     private val recycling: RecyclingRepository,
-    private val expenses: ExpensesRepository
+    private val feedRepository: FeedRepository
 ) : CalendarExternalSource {
     override fun observe(projectId: Long): Flow<List<CalendarEvent>> = combine(
         tasks(projectId),
         animalEvents(projectId),
         birthdays(projectId),
         recycling.getRecyclingList(projectId).map(::recyclingEvents),
-        expenses.getProjectFeedWithEndDate(projectId).map(::feedEvents)
+        feedRepository.observe(projectId).map { feedEvents(it.batches) }
     ) { tasks, animals, birthdays, recycling, feed ->
         tasks + animals + birthdays + recycling + feed
     }.distinctUntilChanged().flowOn(Dispatchers.Default)

@@ -85,6 +85,7 @@ fun Page.toDrawRes(): Int {
         Page.ADD -> R.drawable.icon_add_product
         Page.EXPENSES -> R.drawable.icon_expenses
         Page.WRITE_OFF -> R.drawable.baseline_edit_note_24
+        Page.FEED -> R.drawable.wheat_24dp_000000_fill0_wght400_grad0_opsz24
         Page.ANIMAL -> R.drawable.baseline_pets_24
     }
 }

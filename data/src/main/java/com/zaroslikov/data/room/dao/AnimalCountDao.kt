@@ -6,6 +6,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
 import androidx.room.Upsert
+import com.zaroslikov.domain.repository.FeedSourceLocked
 import com.zaroslikov.data.room.dto.animal.AnimalCountPriceDto
 import com.zaroslikov.data.room.table.animal.AnimalCountTable
 import kotlinx.coroutines.flow.Flow
@@ -70,8 +71,21 @@ interface AnimalCountDao {
     @Query("SELECT herd_id FROM animal_count_table WHERE id = :id")
     suspend fun getCountHerdId(id: Long): Long?
 
+    @Query("""
+        SELECT EXISTS(SELECT 1 FROM add_table a
+            JOIN feed_ingredient i ON i.origin=0 AND i.sourceId=a._id
+            WHERE a.animal_count_id=:id)
+    """)
+    suspend fun hasFeedProducts(id: Long): Boolean
+
+    @Transaction
+    suspend fun deleteAnimalCountTable(id: Long) {
+        if (hasFeedProducts(id)) throw FeedSourceLocked()
+        deleteAnimalCountRow(id)
+    }
+
     @Query("DELETE FROM animal_count_table WHERE id =:id")
-    suspend fun deleteAnimalCountTable(id: Long)
+    suspend fun deleteAnimalCountRow(id: Long)
 
     @Query(
         """

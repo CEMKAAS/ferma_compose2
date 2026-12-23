@@ -2,10 +2,6 @@ package com.zaroslikov.fermacompose2.ui.project.sections.expenses.list_screen
 
 import android.util.Log
 import androidx.annotation.StringRes
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.animateDpAsState
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,8 +24,6 @@ import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,7 +31,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.util.fastAny
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
@@ -54,20 +47,15 @@ import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.ghostly_white
 import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.gray_8
-import com.zaroslikov.desing.theme.green_1
 import com.zaroslikov.desing.theme.green_11
 import com.zaroslikov.desing.theme.green_13
-import com.zaroslikov.desing.theme.green_14
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_9
-import com.zaroslikov.desing.theme.green_g_1
-import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.price_green_2
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.desing.components.BorderCard
 import com.zaroslikov.desing.components.ButtonForGroupButtons
-import com.zaroslikov.desing.components.CustomCheckbox
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedCountInputNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedNumberNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedPriceInputNew
@@ -77,7 +65,6 @@ import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextTitleAddNew
 import com.zaroslikov.desing.components.TextMiniCard
 import com.zaroslikov.fermacompose2.ui.elements.WarehouseCountCard
-import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.desing.theme.text_18
@@ -88,8 +75,6 @@ import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextTemplate
 import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.WarningCard2
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.EntryBottomSheet
-import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.GroupCard
-import com.zaroslikov.fermacompose2.ui.project.sections.sale.list_screen.SaleListIntent
 import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.white
 
@@ -142,16 +127,6 @@ fun ExpensesEntryBottomSheet(
                 onValueChange = { onIntent(ExpensesListIntent.NameTemplateChanged(it)) },
                 isError = errors.isErrorNameTemplate,
             )
-        if (state.pickList.animalList2.isNotEmpty() && !product.hasIndicators && !isTemplate)
-            GroupCard(
-                titleRes = R.string.expenses_screen_type_expenses,
-                iconOneRes = R.drawable.icon_expenses,
-                iconTwoRes = R.drawable.wheat_24dp_000000_fill0_wght400_grad0_opsz24,
-                textOneRes = R.string.expenses_screen_common_expenses,
-                textTwoRes = R.string.expenses_screen_button_food,
-                isSecondValue = product.isFood,
-                onClick = { onIntent(ExpensesListIntent.FoodClicked(it)) }
-            )
         OutlinedTextTitleAddNew(
             value = product.title,
             onValueChange = {
@@ -178,19 +153,13 @@ fun ExpensesEntryBottomSheet(
             countSuffix = product.countSuffix,
             onSuffixChange = { onIntent(ExpensesListIntent.SuffixClicked(it)) },
             enabled = !product.hasIndicators,
-            isAutoCalculate = product.isAutoWeight,
-            onAutoCalculate = { onIntent(ExpensesListIntent.AutoWeightClicked(it)) },
-            weight = product.weight,
-            onWeightChange = { onIntent(ExpensesListIntent.WeightChanged(it)) },
-            weightSuffix = product.weightSuffix,
-            onWeightSuffixChance = { onIntent(ExpensesListIntent.WeightSuffixChanged(it)) },
+            isAutoCalculate = false,
+            onAutoCalculate = {},
+            weight = "",
+            weightSuffix = Suffix.KILOGRAM,
+            weightAll = "",
+            weightAllSuffix = Suffix.KILOGRAM,
             isError = errors.isErrorCount,
-            isShowCheckbox = product.isFood && !product.hasIndicators && product.isShowAutoWeightCheckbox,
-            weightAll = product.weightAll,
-            weightAllSuffix = product.weightAllSuffix,
-            enabledWeightSuffix = !(product.weightSuffix == Suffix.KILOGRAM_TO_CUBIC_METERS ||
-                    product.weightSuffix == Suffix.KILOGRAM_TO_LITERS),
-
             isShowSwitchForValue = isTemplate,
             checkedForValue = template.isCount,
             onCheckedForValueChange = { onIntent(ExpensesListIntent.CountTemplateChanged(it)) },
@@ -255,17 +224,7 @@ fun ExpensesEntryBottomSheet(
                 labelIntRes = R.string.outlined_text_current_date,
                 supportingText = R.string.support_text_current_date,
             )
-        if (!product.hasIndicators && product.isFood && (!product.isShowAutoWeightCheckbox || product.isAutoWeight) && !isTemplate)
-            AdditionalFunctionFood(
-                animalList = state.pickList.animalList2,
-                onAnimalClick = { onIntent(ExpensesListIntent.AnimalChipByIdFoodClicked(it)) },
-                countAnimal = product.countAnimalFood,
-                feedFood = "${product.feedFood} ${stringResource(product.feedFoodSuffix.toResId())}",
-                day = "${product.daysFood.formatNumber()} ${stringResource(R.string.expenses_screen_days)}",
-                dateEnd = product.dateEndFood,
-                isEntry = product.isEntry
-            )
-        if (!product.hasIndicators && !product.isFood && state.pickList.animalList2.isNotEmpty() && !isTemplate)
+        if (!product.hasIndicators && state.pickList.animalList2.isNotEmpty() && !isTemplate)
             AdditionalFunction(
                 animalList = state.pickList.animalList2,
                 isPercent = product.isPercent,
@@ -303,42 +262,6 @@ fun ExpensesEntryBottomSheet(
                 checked = template.isMultiProjectTemplate,
                 onCheckedChange = { onIntent(ExpensesListIntent.MultiProjectTemplateChanged(it)) }
             )
-    }
-}
-
-@Composable
-private fun AdditionalFunctionFood(
-    animalList: List<AnimalExpensesUi>,
-    isEntry: Boolean,
-    onAnimalClick: (Long) -> Unit,
-    feedFood: String,
-    day: String,
-    dateEnd: String,
-    countAnimal: String
-) {
-    val animatedPadding by animateDpAsState(
-        targetValue = 2.dp,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessLow
-        )
-    )
-    AnimalList(
-        modifier = Modifier.padding(bottom = animatedPadding.coerceAtLeast(0.dp)),
-        isEntry = isEntry,
-        animalList = animalList,
-        onAnimalClick = onAnimalClick
-    )
-    AnimatedVisibility(
-        visible = animalList.fastAny { it.ps }
-    ) {
-        InfoFoodCard(
-            modifier = Modifier,
-            foodFeel = feedFood,
-            day = day,
-            dateEnd = dateEnd,
-            countAnimal = countAnimal
-        )
     }
 }
 
@@ -696,619 +619,3 @@ private fun SupportFinanceCard(
         }
     }
 }
-
-@Composable
-private fun AnimalList(
-    modifier: Modifier,
-    isEntry: Boolean,
-    animalList: List<AnimalExpensesUi>,
-    onAnimalClick: (Long) -> Unit
-) {
-    var isShowAnimalList by rememberSaveable { mutableStateOf(!isEntry) }
-    val icon =
-        if (isShowAnimalList) DesingR.drawable.icon_keyboard_arrow_up else DesingR.drawable.icon_keyboard_arrow_down
-    BorderCard(
-        modifier = modifier,
-        borderColor = green_1,
-        containerColor = green_g_1,
-        shape = RoundedCornerShape(16.dp),
-        padding = PaddingValues(18.dp),
-        onClick = { isShowAnimalList = !isShowAnimalList }
-    ) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Icon(
-                        painterResource(R.drawable.baseline_pets_24),
-                        contentDescription = null,
-                        tint = green_shamrock,
-                        modifier = Modifier.size(16.dp)
-                    )
-                    Text(
-                        stringResource(R.string.expenses_screen_choice_animals),
-                        style = text_16,
-                        color = green_14
-                    )
-                }
-                Icon(
-                    painterResource(icon),
-                    contentDescription = null,
-                    tint = green_shamrock
-                )
-            }
-            AnimatedVisibility(
-                modifier = Modifier.fillMaxWidth(),
-                visible = isShowAnimalList
-            ) {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    animalList.forEach { animal ->
-                        AnimalCard(
-                            name = animal.name,
-                            type = animal.type,
-                            feedFood = animal.foodDay,
-                            feedFoodSuffix = animal.foodDaySuffix,
-                            countAnimal = animal.countAnimal,
-                            isChoice = animal.ps
-                        ) {
-                            onAnimalClick(animal.id)
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun InfoFoodCard(
-    modifier: Modifier,
-    foodFeel: String,
-    day: String,
-    dateEnd: String,
-    countAnimal: String
-) {
-    BorderCard(
-        modifier = modifier,
-        borderColor = blue_9,
-        containerColor = blue_3,
-        padding = PaddingValues(18.dp)
-    ) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Icon(
-                    painterResource(R.drawable.baseline_analytics_24),
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp)
-                )
-                Text(stringResource(R.string.expenses_screen_sum), style = text_16, color = blue_14)
-            }
-            DoubleSupportCards(
-                titleRes = R.string.expenses_screen_count_animal,
-                value = countAnimal,
-                secondTitleRes = R.string.expenses_screen_food_feed,
-                secondValue = foodFeel
-            )
-            DoubleSupportCards(
-                titleRes = R.string.expenses_screen_have,
-                value = day,
-                secondTitleRes = R.string.expenses_screen_end_day,
-                secondValue = dateEnd
-            )
-        }
-    }
-}
-
-@Composable
-private fun DoubleSupportCards(
-    @StringRes titleRes: Int,
-    value: String,
-    @StringRes secondTitleRes: Int,
-    secondValue: String,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Min),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        SupportCard(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight(),
-            titleRes = titleRes,
-            value = value,
-        )
-        SupportCard(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxHeight(),
-            titleRes = secondTitleRes,
-            value = secondValue
-        )
-    }
-}
-
-@Composable
-private fun SupportCard(
-    modifier: Modifier,
-    @StringRes titleRes: Int,
-    value: String
-) {
-    BorderCard(
-        modifier = modifier,
-        borderColor = blue_9,
-        containerColor = white, shape = RoundedCornerShape(14.dp), padding = PaddingValues(13.dp)
-    ) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            Text(stringResource(titleRes), style = text_12, color = blue_1)
-            Text(value, style = text_14, color = blue_14)
-        }
-    }
-}
-
-
-@Composable
-private fun AnimalCard(
-    isChoice: Boolean,
-    name: String,
-    type: String,
-    feedFood: Double,
-    feedFoodSuffix: Suffix,
-    countAnimal: Int,
-    onClick: () -> Unit
-) {
-    val suffix = stringResource(feedFoodSuffix.toResId())
-    val totalFeedFood = (feedFood * countAnimal).formatNumber()
-    BorderCard(
-        modifier = Modifier.fillMaxWidth(),
-        containerColor = white.copy(alpha = 0.5f),
-        padding = PaddingValues((12.dp)),
-        onClick = onClick
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                CustomCheckbox(checked = isChoice, onCheckedChange = { onClick() })
-                Icon(
-                    painter = painterResource(R.drawable.baseline_pets_24),
-                    contentDescription = null,
-                    modifier = Modifier.size(32.dp)
-                )
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(name, style = text_16, color = black_2)
-                Text(type, style = text_14, color = marengo)
-                Text(
-                    "${feedFood.formatNumber()} $suffix × $countAnimal = $totalFeedFood $suffix",
-                    style = text_14,
-                    color = marengo
-                )
-            }
-        }
-    }
-}
-
-/*
-@Composable
-private fun AdditionalSettings2(
-    state: ExpensesEntryState2,
-    onIntent: (ExpensesListIntent) -> Unit
-) {
-    var details by rememberSaveable { mutableStateOf(true) }
-    if (!state.count.isBlank() && !state.price.isBlank() && !state.isIndicatorsValue) {
-        */
-/*  TextButtonWarehouse(
-              boolean = details,
-              onClick = { details = !details },
-              intRes = R.string.card_extra_set
-          )*//*
-
-        if (details) {
-            Food(
-                modifier = Modifier.padding(bottom = animatedErrorPadding(details)),
-                state = state,
-                onShowFoodClick = { onIntent(ExpensesListIntent.ShowFoodClicked(it)) },
-                onShowFoodHandClick = { onIntent(ExpensesListIntent.ShowFoodHandClicked(it)) },
-                onAnimalChipClick = { onIntent(ExpensesListIntent.AnimalChipClicked(it)) },
-                onFeedFoodChanged = { onIntent(ExpensesListIntent.FeedFoodChanged(it)) },
-                onFeedFoodSuffixClick = { onIntent(ExpensesListIntent.FeedFoodSuffixClicked(it)) },
-                onCountAnimalChanged = { onIntent(ExpensesListIntent.CountAnimalChanged(it)) },
-            )
-            ShowWarehouse(
-                modifier = Modifier.padding(bottom = animatedErrorPadding(details)),
-                state = state,
-                onCheckboxClick = { onIntent(ExpensesListIntent.ShowWarehouseClicked(it)) }
-            )
-            ShowAnimal(
-                modifier = Modifier.padding(bottom = animatedErrorPadding(details)),
-                state = state,
-                onShowAnimal = { onIntent(ExpensesListIntent.ShowAnimalClicked(it)) },
-                onAnimalChipClick = { onIntent(ExpensesListIntent.AnimalChipByIdClicked(it)) },
-                onAnimalSliderClick = {
-                    onIntent(
-                        ExpensesListIntent.AnimalSliderClicked(
-                            animal = it.first,
-                            newValue = it.second
-                        )
-                    )
-                }
-            )
-        }
-    }
-}
-*/
-/*
-
-// КОРМ
-@Composable
-private fun Food(
-    modifier: Modifier = Modifier,
-    state: ExpensesEntryState2,
-    onShowFoodClick: (Boolean) -> Unit,
-    onShowFoodHandClick: (Boolean) -> Unit,
-    onAnimalChipClick: (AnimalExpensesDomain) -> Unit,
-    onFeedFoodChanged: (String) -> Unit,
-    onFeedFoodSuffixClick: (Suffix) -> Unit,
-    onCountAnimalChanged: (String) -> Unit,
-) {
-    CardField(
-        modifier = modifier.padding(bottom = animatedErrorPadding(state.error.isErrorFood)),
-        row = false,
-        isError = state.error.isErrorFood,
-        isNecessarily = state.isShowFood
-    ) {
-        Checkbox(
-            expensesTable = state,
-            onShowFoodClick = onShowFoodClick,
-            onShowFoodHandClick = onShowFoodHandClick,
-        )
-        if (state.isShowFood && state.count != "") {
-            if (!state.isShowFoodHand)
-                ChoiceAnimal(
-                    animalListState = state.pickList.animalList2,
-                    onAnimalChipClick = onAnimalChipClick
-                )
-            if (state.isShowFoodHand)
-                InputText(
-                    state = state,
-                    onFeedFoodChanged = onFeedFoodChanged,
-                    onFeedFoodSuffixClick = onFeedFoodSuffixClick,
-                    onCountAnimalChanged = onCountAnimalChanged,
-                )
-            if ((!state.isShowFoodHand &&
-                        state.pickList.animalList2.isNotEmpty() &&
-                        state.pickList.animalList2.any { it.ps })
-                || (state.isShowFoodHand &&
-                        state.feedFoodInput != "" &&
-                        state.countAnimalInput != "")
-            )
-                TextFoodExpenses(state) // TODO Не обновлятет надо что-то думать
-            if (state.error.isErrorFood)
-                Text(
-                    text = stringResource(R.string.error_show_food),
-                    color = MaterialTheme.colorScheme.error
-                )
-        }
-    }
-}
-
-@Composable
-private fun ShowWarehouse(
-    modifier: Modifier = Modifier,
-    state: ExpensesEntryState2,
-    onCheckboxClick: (Boolean) -> Unit
-) {
-    var openAlertWarehouse by remember { mutableStateOf(false) }
-    if (openAlertWarehouse) {
-        AlertDialogInfo(
-            onConfirmation = { openAlertWarehouse = false },
-            intText = R.string.alert_dialog_info_text_show_warehouse,
-            intTitleText = R.string.alert_dialog_info_title_show_warehouse
-        )
-    }
-    CardField(
-        modifier = modifier
-    ) {
-        CheckboxTextIcon(
-            checked = state.isShowWarehouse,
-            onCheckedChange = {
-                onCheckboxClick(it)
-            },
-            enabled = !state.isShowFood,
-            intTitle = R.string.checkbox_show_warehouse,
-            onClick = { openAlertWarehouse = !openAlertWarehouse }
-        )
-    }
-}
-
-@Composable
-private fun ShowAnimal(
-    modifier: Modifier = Modifier,
-    state: ExpensesEntryState2,
-    onShowAnimal: (Boolean) -> Unit,
-    onAnimalChipClick: (Long) -> Unit,
-    onAnimalSliderClick: (Pair<Long, Double>) -> Unit,
-) {
-    var openAlertAnimal by remember { mutableStateOf(false) }
-    if (openAlertAnimal) {
-        AlertDialogInfo(
-            onConfirmation = { openAlertAnimal = false },
-            intText = R.string.alert_dialog_info_text_animals_expenses,
-            intTitleText = R.string.alert_dialog_info_title_animals_expenses
-        )
-    }
-    CardField(
-        modifier = modifier.padding(bottom = animatedErrorPadding(state.error.isErrorAnimal)),
-        row = false,
-        isError = state.error.isErrorAnimal,
-        isNecessarily = state.isShowAnimals
-    ) {
-        CheckboxTextIcon(
-            checked = state.isShowAnimals,
-            onCheckedChange = {
-                onShowAnimal(it)
-            },
-            enabled = !state.isShowFood,
-            intTitle = R.string.checkbox_animals_expenses,
-            onClick = { openAlertAnimal = !openAlertAnimal }
-        )
-
-//    РАСПРЕДЕЛЕНИЕ РАСХОДОВ
-        if (state.isShowAnimals) {
-            val totalFood = 100f
-            FlowRow(modifier = Modifier.fillMaxWidth()) {
-                if (state.pickList.animalList2.isNotEmpty()) {
-                    state.pickList.animalList2.forEach { animal ->
-                        FilterChip(
-                            selected = animal.ps,
-                            onClick = {
-                                onAnimalChipClick(animal.id)
-                            },
-                            label = { Text(animal.name) },
-                            leadingIcon = {
-                                Icon(
-                                    painterResource(if (animal.ps) DesingR.drawable.icon_check else DesingR.drawable.icon_add),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(FilterChipDefaults.IconSize)
-                                )
-                            },
-                            modifier = Modifier.padding(horizontal = 10.dp)
-                        )
-                    }
-                } else Text(text = stringResource(R.string.support_text_no_animal))
-            }
-
-            // Отображаем слайдеры для каждого выбранного животного
-            state.pickList.animalList2.filter { it.ps }.forEach { animal ->
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(top = 5.dp)
-                ) {
-                    val countTable =
-                        state.count.toConvertZeroDouble()
-                    val weightTable =
-                        state.weight.toConvertZeroDouble()
-                    val priceTable =
-                        state.price.toConvertZeroDouble()
-
-                    val count =
-                        if (state.isAutoWeight) weightTable * countTable
-                        else countTable
-
-                    val priceAll =
-                        if (state.isAutoPrice) priceTable * countTable
-                        else priceTable
-
-                    val suffix =
-                        if (state.isAutoWeight) state.weightSuffix
-                        else state.countSuffix
-
-                    val productExpenses =
-                        formatter(animal.presentException * count / 100.0)
-                    val price =
-                        formatter(animal.presentException * priceAll / 100.0)
-
-                    Text(
-                        text = "${animal.name}: $productExpenses $suffix / $price ₽ - " +
-                                "${formatter(animal.presentException)}%",
-                        fontSize = 18.sp,
-                        modifier = Modifier.fillMaxWidth()
-                    )
-
-                    Slider(
-                        value = animal.presentException.toFloat(),
-                        onValueChange = { newValue ->
-                            onAnimalSliderClick(
-                                animal.id to
-                                        newValue.toDouble()
-                            )
-                        },
-                        valueRange = 0f..totalFood,
-                        steps = 99,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = 5.dp, vertical = 2.5.dp)
-                    )
-                }
-            }
-        }
-        if (state.error.isErrorAnimal)
-            Text(
-                text = stringResource(R.string.error_show_food),
-                color = MaterialTheme.colorScheme.error
-            )
-    }
-}
-
-@Composable
-private fun Checkbox(
-    expensesTable: ExpensesEntryState2,
-    onShowFoodClick: (Boolean) -> Unit,
-    onShowFoodHandClick: (Boolean) -> Unit,
-) {
-    //Подсказки
-    var openAlertFood by remember { mutableStateOf(false) }
-    if (openAlertFood) {
-        AlertDialogInfo(
-            onConfirmation = { openAlertFood = false },
-            intTitleText = R.string.alert_dialog_info_title_food,
-            intText = R.string.alert_dialog_info_text_food,
-        )
-    }
-    val suffixSet =
-        setOf(
-            Suffix.GRAM,
-            Suffix.KILOGRAM,
-            Suffix.TONS
-        )
-    CheckboxTextIcon(
-        checked = expensesTable.isShowFood,
-        onCheckedChange = { onShowFoodClick(it) },
-        enabled = !(expensesTable.countSuffix !in suffixSet && !expensesTable.isAutoWeight),
-        intTitle = R.string.checkbox_food,
-        onClick = { openAlertFood = !openAlertFood }
-    )
-    if (expensesTable.isShowFood)
-        CheckboxTextIcon(
-            checked = expensesTable.isShowFoodHand,
-            onCheckedChange = { onShowFoodHandClick(it) },
-            intTitle = R.string.checkbox_set_hand
-        )
-}
-
-@Composable
-fun ChoiceAnimal(
-    animalListState: List<AnimalExpensesUi>,
-    onAnimalChipClick: (AnimalExpensesDomain) -> Unit
-) {
-    val animalList = animalListState.filter { it.foodDay != 0.0 }
-
-    if (animalList.isNotEmpty()) {
-        Text(
-            text = stringResource(R.string.expenses_entry_screen_chooise_animal_auto_food),
-            modifier = Modifier.fillMaxWidth()
-        )
-        FlowRow(
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            animalList.forEach { animal ->
-                val selected = animal.ps
-                FilterChip(
-                    selected = selected,
-                    onClick = {
-//                        onAnimalChipClick(animal)
-                    },
-                    label = { Text(animal.name) },
-                    leadingIcon = if (selected) {
-                        {
-                            Icon(
-                                painterResource(if (selected) DesingR.drawable.icon_check else DesingR.drawable.icon_add),
-                                contentDescription = "Done icon",
-                                modifier = Modifier.size(FilterChipDefaults.IconSize)
-                            )
-                        }
-                    } else null,
-                    modifier = Modifier.padding(4.dp)
-                )
-            }
-        }
-    } else Text(text = stringResource(R.string.expenses_entry_screen_no_animal_auto_food))
-}
-
-@Composable
-private fun InputText(
-    state: ExpensesEntryState2,
-    onFeedFoodChanged: (String) -> Unit,
-    onFeedFoodSuffixClick: (Suffix) -> Unit,
-    onCountAnimalChanged: (String) -> Unit,
-) {
-    var suffixCountAnimal by rememberSaveable { mutableStateOf(state.countSuffix) }
-
-    OutlinedTextCountNoCard(
-        value = state.feedFoodInput,
-        onValueChange = { onFeedFoodChanged(it) },
-        versionDropMenu = DropdownMenu.WEIGHT,
-        intRes = R.string.outlined_food_day_animals,
-        intResSup = R.string.support_text_food_day,
-        intResError = R.string.error_no_count_animals,
-        isError = state.error.isErrorDailyExpensesFood,
-        suffix = state.feedFoodInputSuffix,
-        onSuffixChance = { onFeedFoodSuffixClick(it) },
-    )
-    OutlinedTextCountNoCard(
-        value = state.countAnimalInput,
-        onValueChange = { onCountAnimalChanged },
-        versionDropMenu = DropdownMenu.COUNT,
-        intRes = R.string.outlined_text_field_quantity,
-        intResSup = R.string.support_text_count_animals,
-        intResError = DesingR.string.error_missing_quantity,
-        isError = state.error.isErrorCountAnimal,
-        suffix = suffixCountAnimal,
-        onSuffixChance = { suffixCountAnimal = it },
-        drawableRes = R.drawable.baseline_spoke_24,
-        keyboardActions = KeyboardActionFocus.CLEAN
-    )
-}
-
-
-@Composable
-fun TextFoodExpenses(
-    state: ExpensesEntryState2
-) {
-//    val foodDesignedDayUI = state.updateSettingDay()
-    Text(
-        text = stringResource(
-            R.string.expenses_entry_screen_food_day
-        ).format(
-            if (state.title == "") stringResource(R.string.support_text_food)
-            else state.title,
-            if (state.daysFood >= 1000) stringResource(R.string.support_text_more) else "",
-            state.daysFood,
-            state.dateEndFood,
-        )
-    )
-    if (!state.isShowFoodHand) {
-        Text(
-            text = stringResource(
-                R.string.expenses_entry_screen_every_day
-            ).format(
-                state.feedFood.toFormatNumber(),
-                state.feedFoodSuffix,
-            )
-        )
-        Text(
-            text = stringResource(
-                R.string.expenses_entry_screen_animal_count
-            ).format(
-                state.countAnimalFood.toFormatNumber(),
-                stringResource(R.string.suffix_pieces)
-            )
-        )
-    }
-}*/

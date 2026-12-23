@@ -72,6 +72,7 @@ internal val CalendarEvent.label: Int
         CalendarEventKind.EXPECTED_BIRTH -> R.string.calendar_expected_birth
         CalendarEventKind.BIRTHDAY -> R.string.calendar_birthday
         CalendarEventKind.RECYCLING_READY -> R.string.calendar_recycling_ready
+        CalendarEventKind.FEEDING -> R.string.calendar_feeding
         CalendarEventKind.FEED_END -> R.string.calendar_feed_end
         CalendarEventKind.PERSONAL -> R.string.calendar_personal_event
     }
@@ -110,7 +111,7 @@ internal fun CalendarEventIcon(event: CalendarEvent, modifier: Modifier = Modifi
         CalendarEventKind.EXPECTED_BIRTH -> Icons.Outlined.EventAvailable
         CalendarEventKind.BIRTHDAY -> Icons.Outlined.Cake
         CalendarEventKind.RECYCLING_READY -> Icons.Outlined.Recycling
-        CalendarEventKind.FEED_END -> Icons.Outlined.Grass
+        CalendarEventKind.FEEDING, CalendarEventKind.FEED_END -> Icons.Outlined.Grass
         CalendarEventKind.PERSONAL -> Icons.AutoMirrored.Outlined.StickyNote2
     }
     Icon(icon, contentDescription = null, modifier = modifier, tint = event.category.color)

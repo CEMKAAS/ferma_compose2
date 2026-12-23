@@ -5,6 +5,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
+import com.zaroslikov.domain.repository.FeedSourceLocked
 import androidx.room.Update
 import androidx.room.Upsert
 import com.zaroslikov.data.room.dto.add.AddItemDto
@@ -21,6 +22,23 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface AddDao {
+    @Query("""
+        SELECT EXISTS(SELECT 1 FROM feed_ingredient WHERE origin=0 AND sourceId=:id)
+    """)
+    suspend fun isFeedLinked(id: Long): Boolean
+
+    @Transaction
+    suspend fun update(item: AddTable) {
+        if (isFeedLinked(item.id)) throw FeedSourceLocked()
+        updateRow(item)
+    }
+
+    @Transaction
+    suspend fun deleteAddById(id: Long) {
+        if (isFeedLinked(id)) throw FeedSourceLocked()
+        deleteAddByIdRow(id)
+    }
+
     @Query("SELECT * from add_table")
     fun getAllAddTableForExport(): Flow<List<AddTable>>
 
@@ -135,10 +153,10 @@ interface AddDao {
     suspend fun insert(item: AddTable)
 
     @Update
-    suspend fun update(item: AddTable)
+    suspend fun updateRow(item: AddTable)
 
     @Query("DELETE FROM add_table WHERE _id = :id")
-    suspend fun deleteAddById(id: Long)
+    suspend fun deleteAddByIdRow(id: Long)
 
     @Query(
         "SELECT title," +
@@ -229,6 +247,7 @@ interface AddDao {
 
     @Query(
         "SELECT" +
+                " at.id AS animalId," +
                 " at.name AS title," +
                 " at.type AS type," +
                 " a.count," +

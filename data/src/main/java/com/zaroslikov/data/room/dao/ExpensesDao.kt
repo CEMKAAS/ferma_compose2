@@ -6,6 +6,7 @@ import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
+import com.zaroslikov.domain.repository.FeedSourceLocked
 import androidx.room.Update
 import androidx.room.Upsert
 import com.zaroslikov.data.room.dto.add.TitleAndSuffixDto
@@ -20,6 +21,31 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ExpensesDao {
+    @Query("""
+        SELECT EXISTS(SELECT 1 FROM feed_ingredient WHERE origin=1 AND sourceId=:id)
+            OR EXISTS(SELECT 1 FROM feed_batch WHERE legacyId=:id)
+            OR EXISTS(SELECT 1 FROM expenses_table WHERE _id=:id AND is_food=1)
+    """)
+    suspend fun isFeedLinked(id: Long): Boolean
+
+    @Transaction
+    suspend fun updateExpenses(item: ExpensesTable) {
+        if (isFeedLinked(item.id)) throw FeedSourceLocked()
+        updateExpensesRow(item)
+    }
+
+    @Transaction
+    suspend fun deleteExpenses(item: ExpensesTable) {
+        if (isFeedLinked(item.id)) throw FeedSourceLocked()
+        deleteExpensesRow(item)
+    }
+
+    @Transaction
+    suspend fun deleteExpensesById(id: Long) {
+        if (isFeedLinked(id)) throw FeedSourceLocked()
+        deleteExpensesByIdRow(id)
+    }
+
 
     @Query("SELECT * from expenses_table")
     fun getAllExpensesTableForExport(): Flow<List<ExpensesTable>>
@@ -120,13 +146,13 @@ interface ExpensesDao {
     suspend fun insertExpenses(item: ExpensesTable): Long
 
     @Update
-    suspend fun updateExpenses(item: ExpensesTable)
+    suspend fun updateExpensesRow(item: ExpensesTable)
 
     @Delete
-    suspend fun deleteExpenses(item: ExpensesTable)
+    suspend fun deleteExpensesRow(item: ExpensesTable)
 
     @Query("DELETE FROM expenses_table WHERE _id = :id")
-    suspend fun deleteExpensesById(id: Long)
+    suspend fun deleteExpensesByIdRow(id: Long)
 
     @Query(
         "SELECT" +

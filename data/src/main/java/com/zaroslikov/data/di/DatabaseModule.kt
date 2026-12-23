@@ -51,6 +51,7 @@ import com.zaroslikov.data.room.database.migration.MIGRATION_16_17
 import com.zaroslikov.data.room.database.migration.MIGRATION_17_18
 import com.zaroslikov.data.room.database.migration.MIGRATION_18_19
 import com.zaroslikov.data.room.database.migration.MIGRATION_19_20
+import com.zaroslikov.data.room.database.migration.MIGRATION_20_21
 import com.zaroslikov.data.room.dao.RecyclingDao
 import dagger.Module
 import dagger.Provides
@@ -91,6 +92,7 @@ object DatabaseModule {
             .addMigrations(MIGRATION_17_18)
             .addMigrations(MIGRATION_18_19)
             .addMigrations(MIGRATION_19_20)
+            .addMigrations(MIGRATION_20_21)
             .addCallback(object : RoomDatabase.Callback() {
 
                 override fun onCreate(db: SupportSQLiteDatabase) {

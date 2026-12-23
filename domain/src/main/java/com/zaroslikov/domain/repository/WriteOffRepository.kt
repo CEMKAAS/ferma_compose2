@@ -11,6 +11,7 @@ import com.zaroslikov.domain.models.table.DomainWriteOffTable
 import kotlinx.coroutines.flow.Flow
 
 interface WriteOffRepository {
+    suspend fun isFeedLinked(id: Long): Boolean
 
     fun getAllWriteOffTableForExport(): Flow<List<DomainWriteOffTable>>
 

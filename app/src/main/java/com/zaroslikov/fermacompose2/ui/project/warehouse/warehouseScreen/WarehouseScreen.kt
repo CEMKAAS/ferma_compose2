@@ -357,6 +357,8 @@ internal fun WarehouseBalanceScreen(
                                 SliderFood(
                                     title = item.title,
                                     daysEnd = item.daysEnd,
+                                    price = item.price,
+                                    currency = item.currency,
                                     weightAll = item.weightAll,
                                     weightSuffix = item.weightSuffix,
                                     percentFloat = item.percentFloat,
@@ -541,6 +543,8 @@ fun ProductCard(
 private fun SliderFood(
     title: String,
     daysEnd: Int?,
+    price: Double,
+    currency: Suffix,
     weightAll: Double,
     weightSuffix: Suffix,
     percentFloat: Float,
@@ -580,6 +584,11 @@ private fun SliderFood(
                         iconSize = 14.dp,
                         textColor = gray_7,
                         textStyle = MaterialTheme.typography.bodySmall
+                    )
+                    if (price > 0) Text(
+                        text = price.formatNumber() + " " + stringResource(currency.toResId()),
+                        color = gray_7,
+                        style = MaterialTheme.typography.bodySmall,
                     )
                     IconAndTextNew(
                         iconRes = R.drawable.baseline_access_time_24,

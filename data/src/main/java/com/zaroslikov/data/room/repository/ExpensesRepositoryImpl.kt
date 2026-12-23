@@ -25,6 +25,8 @@ import javax.inject.Inject
 
 class ExpensesRepositoryImpl @Inject constructor(private val expensesDao: ExpensesDao) :
     ExpensesRepository {
+    override suspend fun isFeedLinked(id: Long) = expensesDao.isFeedLinked(id)
+
     override fun getAllExpensesTableForExport(): Flow<List<DomainExpensesTable>> {
         return expensesDao.getAllExpensesTableForExport().map { it -> it.map { it.toDomainMap() } }
     }

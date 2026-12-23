@@ -16,7 +16,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.PrimaryTabRow
+import androidx.compose.material3.PrimaryScrollableTabRow
+import androidx.compose.foundation.layout.BoxWithConstraints
+import com.zaroslikov.fermacompose2.ui.project.sections.feed.FeedScreen
 import androidx.compose.material3.TabRowDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -88,21 +90,25 @@ fun SectionWorkspaceScreen(
 
 
     Column {
-        PrimaryTabRow(
-            selectedTabIndex = pagerState.currentPage,
-            indicator = {
-                TabRowDefaults.PrimaryIndicator(
-                    modifier = Modifier.tabIndicatorOffset(
-                        pagerState.currentPage,
-                        matchContentSize = true
-                    ),
-                    width = Dp.Unspecified,
-                    color = pages[pagerState.currentPage].toColorList()
-                )
-            }
-        ) {
-            pages.forEachIndexed { index, page ->
-                CardSection(page, index, pagerState)
+        BoxWithConstraints(Modifier.fillMaxWidth()) {
+            PrimaryScrollableTabRow(
+                minTabWidth = maxOf(66.dp, maxWidth / pages.size),
+                edgePadding = 0.dp,
+                selectedTabIndex = pagerState.currentPage,
+                indicator = {
+                    TabRowDefaults.PrimaryIndicator(
+                        modifier = Modifier.tabIndicatorOffset(
+                            pagerState.currentPage,
+                            matchContentSize = true
+                        ),
+                        width = Dp.Unspecified,
+                        color = pages[pagerState.currentPage].toColorList()
+                    )
+                }
+            ) {
+                pages.forEachIndexed { index, page ->
+                    CardSection(page, index, pagerState)
+                }
             }
         }
         HorizontalPager(
@@ -129,6 +135,8 @@ fun SectionWorkspaceScreen(
                     navigateToItemProject = { navigateToItemProject(it) },
                     navigateToFirstScreen = { navigationToFirstScreen() }
                 )
+
+                Page.FEED -> FeedScreen()
 
                 Page.ANIMAL -> AnimalListScreen(
                     navigateToItemCard = navigateToItemCard,
@@ -176,7 +184,7 @@ private fun CardSection(
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(10.dp),
+                .padding(horizontal = 4.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.Center,
             horizontalAlignment = Alignment.CenterHorizontally
         ) {

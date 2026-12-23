@@ -1,5 +1,8 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.count
 
+import androidx.room.withTransaction
+import com.zaroslikov.data.room.database.AppDatabase
+import com.zaroslikov.domain.repository.FeedSourceLocked
 import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
@@ -49,6 +52,7 @@ import kotlin.math.roundToInt
 @HiltViewModel
 class AnimalCountViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
+    private val database: AppDatabase,
     private val addRepository: AddRepository,
     private val saleRepository: SaleRepository,
     private val expensesRepository: ExpensesRepository,
@@ -235,7 +239,12 @@ class AnimalCountViewModel @Inject constructor(
             val isError = validationCalculate(transaction)
             val confirmed = awaitConfirmationIfNeeded(isError)
             if (confirmed) {
-                mainAction()
+                try {
+                    mainAction()
+                } catch (_: FeedSourceLocked) {
+                    showMessage(resourceProvider.getString(R.string.feed_source_locked))
+                    return@launch
+                }
                 showSnackbar(transaction)
                 loadDataForEntryOrEdit(false, null)
                 transferToIndividual()
@@ -249,7 +258,12 @@ class AnimalCountViewModel @Inject constructor(
             val isError = validationCalculate(Transaction.DELETE, true, id)
             val confirmed = awaitConfirmationIfNeeded(isError)
             if (confirmed) {
-                animalCountRepository.deleteAnimalCountTable(id)
+                try {
+                    animalCountRepository.deleteAnimalCountTable(id)
+                } catch (_: FeedSourceLocked) {
+                    showMessage(resourceProvider.getString(R.string.feed_source_locked))
+                    return@launch
+                }
                 transferToIndividual()
                 showSnackbar(Transaction.DELETE)
             }
@@ -393,21 +407,23 @@ class AnimalCountViewModel @Inject constructor(
         validation(
             transaction = Transaction.UPDATE,
         ) {
-            val productList = getState().currentProduct.productKillList
-            animalCountRepository.updateAnimalCountTable(domainAnimalCount())
-            writeOffRepository.updateWriteOff(domainWriteOff(note = reasonNote(productList)))
-            productList.forEach { product ->
-                when {
-                    product.idProduct == 0L && product.isVisibility ->
-                        addRepository.insertAdd(domainAdd(product))
+            database.withTransaction {
+                val productList = getState().currentProduct.productKillList
+                animalCountRepository.updateAnimalCountTable(domainAnimalCount())
+                writeOffRepository.updateWriteOff(domainWriteOff(note = reasonNote(productList)))
+                productList.forEach { product ->
+                    when {
+                        product.idProduct == 0L && product.isVisibility ->
+                            addRepository.insertAdd(domainAdd(product))
 
-                    product.idProduct != 0L && !product.isVisibility ->
-                        addRepository.deleteAddById(product.idProduct)
+                        product.idProduct != 0L && !product.isVisibility ->
+                            addRepository.deleteAddById(product.idProduct)
 
-                    product.idProduct != 0L && product.isVisibility ->
-                        addRepository.updateAdd(domainAdd(product))
+                        product.idProduct != 0L && product.isVisibility ->
+                            addRepository.updateAdd(domainAdd(product))
 
-                    else -> {}
+                        else -> {}
+                    }
                 }
             }
         }

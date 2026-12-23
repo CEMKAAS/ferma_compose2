@@ -32,7 +32,6 @@ sealed class ExpensesListIntent : BaseIntent {
     data class OpenBottomSheetDetail(val value: Long? = null) : ExpensesListIntent()
     data class OpenBottomSheetDelete(val value: Long? = null) : ExpensesListIntent()
 
-    data class FoodClicked(val value: Boolean) : ExpensesListIntent()
     data class PercentClicked(val value: Boolean) : ExpensesListIntent()
     data object EquallyClicked : ExpensesListIntent()
 
@@ -43,9 +42,6 @@ sealed class ExpensesListIntent : BaseIntent {
     data class CountChanged(val value: String) : ExpensesListIntent()
     data class SuffixClicked(val value: Suffix) : ExpensesListIntent()
 
-    data class AutoWeightClicked(val value: Boolean) : ExpensesListIntent()
-    data class WeightChanged(val value: String) : ExpensesListIntent()
-    data class WeightSuffixChanged(val value: Suffix) : ExpensesListIntent()
 
     data class AutoPriceClicked(val value: Boolean) : ExpensesListIntent()
     data class PriceChanged(val value: String) : ExpensesListIntent()
@@ -54,7 +50,6 @@ sealed class ExpensesListIntent : BaseIntent {
     data class DateClicked(val value: String) : ExpensesListIntent()
     data class NoteChanged(val value: String) : ExpensesListIntent()
 
-    data class AnimalChipByIdFoodClicked(val value: Long) : ExpensesListIntent()
     data class AnimalChipByIdClicked(val value: Long) : ExpensesListIntent()
     data class AnimalSliderClicked(val animal: Long, val newValue: Double) :
         ExpensesListIntent()

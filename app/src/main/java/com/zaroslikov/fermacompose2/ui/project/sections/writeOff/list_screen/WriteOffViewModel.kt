@@ -1,5 +1,6 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen
 
+import com.zaroslikov.domain.repository.FeedSourceLocked
 import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
@@ -246,20 +247,30 @@ class WriteOffViewModel @Inject constructor(
     override fun update() {
         if (getState().currentProduct.product.isRecycling) return updateRecycling()
         viewModelScope.launch {
-            writeOffRepository.updateWriteOff(getState().currentProduct.product.updateForSave())
-            if (getState().productDetail != null)
-                updateState { it.copy(productDetail = getState().currentProduct.product.updateForSave()) }
-            showSnackbar(ProductOperation.EDIT)
-            loadDataForEntryOrEdit(false, null)
+            try {
+                writeOffRepository.updateWriteOff(getState().currentProduct.product.updateForSave())
+                if (getState().productDetail != null)
+                    updateState { it.copy(productDetail = getState().currentProduct.product.updateForSave()) }
+                showSnackbar(ProductOperation.EDIT)
+                loadDataForEntryOrEdit(false, null)
+            } catch (_: FeedSourceLocked) {
+                loadDataForEntryOrEdit(false, null)
+                showMessage(resourceProvider.getString(R.string.feed_source_locked))
+            }
         }
     }
 
     override fun delete() {
         viewModelScope.launch {
-            getState().productDetail?.let { product ->
-                writeOffRepository.deleteWriteOff(product.id)
-                showSnackbar(ProductOperation.DELETE)
+            try {
+                getState().productDetail?.let { product ->
+                    writeOffRepository.deleteWriteOff(product.id)
+                    showSnackbar(ProductOperation.DELETE)
+                    sendIntent(WriteOffListIntent.OpenBottomSheetDelete(null))
+                }
+            } catch (_: FeedSourceLocked) {
                 sendIntent(WriteOffListIntent.OpenBottomSheetDelete(null))
+                showMessage(resourceProvider.getString(R.string.feed_source_locked))
             }
         }
     }
@@ -300,16 +311,21 @@ class WriteOffViewModel @Inject constructor(
      */
     private fun updateRecycling() {
         viewModelScope.launch {
-            val product = getState().currentProduct.product
-            val form = product.recycling
-            val start = recyclingStart(product.date, LocalTime.parse(form.startTime))
-            val (recycling, products, ingredients) = product.toRecyclingDomain(start)
-            recyclingRepository.updateRecycling(recycling, products, ingredients, nowIso())
-            showMessage(
-                resourceProvider.getString(R.string.snackbar_recycling_update)
-                    .format(products.toCountText(resourceProvider))
-            )
-            loadDataForEntryOrEdit(false, null)
+            try {
+                val product = getState().currentProduct.product
+                val form = product.recycling
+                val start = recyclingStart(product.date, LocalTime.parse(form.startTime))
+                val (recycling, products, ingredients) = product.toRecyclingDomain(start)
+                recyclingRepository.updateRecycling(recycling, products, ingredients, nowIso())
+                showMessage(
+                    resourceProvider.getString(R.string.snackbar_recycling_update)
+                        .format(products.toCountText(resourceProvider))
+                )
+                loadDataForEntryOrEdit(false, null)
+            } catch (_: FeedSourceLocked) {
+                loadDataForEntryOrEdit(false, null)
+                showMessage(resourceProvider.getString(R.string.feed_source_locked))
+            }
         }
     }
 
@@ -440,10 +456,15 @@ class WriteOffViewModel @Inject constructor(
 
     private fun deleteRecycling() {
         viewModelScope.launch {
-            val item = getState().recyclingDetail() ?: return@launch
-            recyclingRepository.deleteRecycling(item.recycling.id)
-            showMessage(resourceProvider.getString(R.string.snackbar_recycling_delete).format(item.title))
-            sendIntent(WriteOffListIntent.OpenRecyclingDetail(null))
+            try {
+                val item = getState().recyclingDetail() ?: return@launch
+                recyclingRepository.deleteRecycling(item.recycling.id)
+                showMessage(resourceProvider.getString(R.string.snackbar_recycling_delete).format(item.title))
+                sendIntent(WriteOffListIntent.OpenRecyclingDetail(null))
+            } catch (_: FeedSourceLocked) {
+                sendIntent(WriteOffListIntent.OpenRecyclingDetail(null))
+                showMessage(resourceProvider.getString(R.string.feed_source_locked))
+            }
         }
     }
 
@@ -547,6 +568,10 @@ class WriteOffViewModel @Inject constructor(
                         false, state, isSaveStateForBottomSheet, false
                     )
                 )
+                return@launch
+            }
+            if (!isTemplate && id != null && writeOffRepository.isFeedLinked(id)) {
+                showMessage(resourceProvider.getString(R.string.feed_source_locked))
                 return@launch
             }
             val newState =

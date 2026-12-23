@@ -24,6 +24,7 @@ import com.zaroslikov.domain.models.table.DomainSettings
 import com.zaroslikov.domain.models.table.DomainWriteOffTable
 import com.zaroslikov.domain.models.table.DomainRecycling
 import com.zaroslikov.domain.models.table.DomainRecyclingInterruption
+import com.zaroslikov.domain.models.table.FeedBackup
 import com.zaroslikov.domain.models.table.DomainRecyclingProduct
 import com.zaroslikov.domain.models.table.app.DomainAppSettings
 import com.zaroslikov.domain.models.table.incubator.DomainTimeNotificationIncubator
@@ -60,6 +61,7 @@ data class BackupData(
     val recyclingProductTable: List<DomainRecyclingProduct> = emptyList(),
     /** История прерываний переработки (с версии схемы 20). */
     val recyclingInterruptionTable: List<DomainRecyclingInterruption> = emptyList(),
+    val feed: FeedBackup = FeedBackup(),
     val expensesTable: List<DomainExpensesTable> = emptyList(),
     val noteTable: List<DomainNoteTable> = emptyList(),
 
