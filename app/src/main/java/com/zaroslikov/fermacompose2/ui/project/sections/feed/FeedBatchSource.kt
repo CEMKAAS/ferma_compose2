@@ -29,6 +29,8 @@ import com.zaroslikov.domain.repository.FeedIngredient
 import com.zaroslikov.domain.repository.FeedKey
 import com.zaroslikov.fermacompose2.supportFun.toDrawRes
 
+internal fun FeedKey.receiptTitle() = sourceId?.let { "$title №$it" } ?: title
+
 @Composable
 internal fun FeedBatchSource(batch: FeedBatch, ingredients: Map<FeedKey, List<FeedIngredient>>) {
     var expanded by remember(batch.id) { mutableStateOf(false) }
@@ -49,7 +51,7 @@ internal fun FeedBatchSource(batch: FeedBatch, ingredients: Map<FeedKey, List<Fe
                     if (single == null) FeedCompositionBar(amounts.values.toList())
                     else {
                         val amount = single.sourceAmount(ingredients.getValue(single), batch.suffix)
-                        FeedAmountText("${single.title}  $amount")
+                        FeedAmountText("${single.receiptTitle()}  $amount")
                     }
                 }
                 Icon(if (expanded) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
@@ -107,6 +109,7 @@ internal fun FeedIngredientRow(index: Int, key: FeedKey, detail: String?, value:
             Text(key.title, style = MaterialTheme.typography.bodyMedium)
             if (!detail.isNullOrBlank()) FeedAmountText(detail)
         }
+        key.sourceId?.let { Text("№$it", style = MaterialTheme.typography.labelSmall, color = FeedMuted) }
         Text(value, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
     }
 }

@@ -133,10 +133,11 @@ internal fun portionPage(
     }
 
     @Composable
-    fun recipients() {
+    fun recipients(showHeadCount: Boolean = false) {
         selected.forEach { a ->
             ServingRecipient(a, amounts.getValue(a.id), sum, unit,
-                charges[a.id]?.takeIf { showCost }?.let { "${it.cash()} $currency" }, single != null)
+                charges[a.id]?.takeIf { showCost }?.let { "${it.cash()} $currency" }, single != null,
+                showHeadCount = showHeadCount)
         }
     }
 
@@ -405,7 +406,7 @@ internal fun portionPage(
             }
             Step.Give -> FeedFormPage(order,
                 if (event != null) "Редактирование выдачи" else "Выдача корма",
-                if (event != null) "${(event.planned ?: event.actual).displayDate()}  ·  ${batch.name}" else "${batch.name}  ·  Вручную",
+                if (event != null) "${(event.planned ?: event.actual).displayDate()}  ·  ${batch.name}" else "",
                 if (directGive) "Отмена" else "Назад", if (event != null) "Сохранить" else "Покормить ${sum.pretty()} $unit",
                 ready && valid && (event == null || amounts != event.shares.associate { it.animalId to it.quantity }),
                 { if (directGive) onBack() else step = if (single != null) Step.Choose else Step.Split },
@@ -432,18 +433,16 @@ internal fun portionPage(
                 else FeedPair(if (event != null) "Остаток после правки" else "После выдачи",
                     "${(available - sum).coerceAtLeast(0.0).pretty()} $unit", FeedGreen)
                 HorizontalDivider(color = FeedLine)
-                EditableHeading("Получатели") {
+                val heading = if (event == null) "Получатели - ${headLabel(selected.sumOf { it.heads.toLong() })}"
+                    else "Получатели"
+                EditableHeading(heading) {
                     beforeRecipients = ServingSnapshot(split, dailyNorm)
                     query = ""
                     step = Step.Choose
                 }
-                recipients()
+                recipients(showHeadCount = event == null)
                 if (event != null) {
                     FeedNote("Изменится только эта выдача. Нового списания со склада не будет.")
-                } else {
-                    if (selected.size > 1) FeedLink("Изменить распределение") { step = Step.Split }
-                    FeedNote("Со склада уже списано сырьё. Уменьшится только остаток готового корма." +
-                        if (plan?.automatic == true) " Разовая выдача не отменяет расписание." else "")
                 }
             }
         }

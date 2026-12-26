@@ -18,6 +18,7 @@ import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeWarningType
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.QrCodeData
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.TemplateItem
 import com.zaroslikov.fermacompose2.utils.ResourceProvider
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.mapperToBrieflyItem
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.RecyclingForm
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.RecyclingIngredientForm
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.RecyclingProductForm
@@ -37,6 +38,18 @@ class WriteOffListReduce(
         intent: WriteOffListIntent
     ): WriteOffListState {
         return when (intent) {
+            is WriteOffListIntent.JournalLoaded -> state.copy(
+                idPT = intent.projectId,
+                journal = intent.journal,
+                settings = intent.settings,
+                recyclingItems = intent.recyclingItems,
+                isNotProduction = intent.hasProducts,
+                isLoading = false,
+                isArchive = intent.isArchive
+            ).refreshJournal()
+            is WriteOffListIntent.FeedOnly -> state.copy(feedOnly = intent.enabled).refreshJournal()
+            is WriteOffListIntent.LoadDataForDetailNomenclatura -> state.showGroup(intent.value)
+
             is WriteOffListIntent.RefreshEntryBottomSheetState -> state.updateEntryBottomSheet(
                 intent.isOpen,
                 intent.state,
@@ -277,6 +290,7 @@ class WriteOffListReduce(
             )
         else {
             val domain = mainList.items.find { it.id == id }
+            if (journal.isFeedLinked(id)) return this
             // Строку сырья нельзя удалить отдельно — сразу подтверждение удаления всей переработки
             domain?.recyclingId?.let {
                 return copy(
@@ -528,10 +542,35 @@ class WriteOffListReduce(
         )
     }
 
+    private fun WriteOffListState.showGroup(title: String?): WriteOffListState {
+        val group = title?.let { mainList.brieflyItems.find { it.title == title } }
+        return copy(
+            bottomSheetState = bottomSheetState.copy(isOpenGroup = group != null),
+            detailNomenclatura = if (group == null) WriteOffDetailNomenclaturaState()
+                else WriteOffDetailNomenclaturaState(group, mainList.items.filter { it.title == title })
+        )
+    }
+
+    private fun WriteOffListState.refreshJournal(): WriteOffListState {
+        val items = if (feedOnly) journal.items.filter { it.id in journal.feedIds } else journal.items
+        val groups = items.groupBy { it.title }.map { (title, rows) ->
+            mapperToBrieflyItem(title, rows, settings)
+        }
+        val detail = productDetail?.let { previous -> items.find { it.id == previous.id } }
+        return copy(
+            mainList = mainList.copy(items = items, brieflyItems = groups),
+            productDetail = detail,
+            bottomSheetState = bottomSheetState.copy(
+                isOpenDetail = bottomSheetState.isOpenDetail && detail != null,
+                isOpenProductDelete = bottomSheetState.isOpenProductDelete && detail != null
+            )
+        ).showGroup(detailNomenclatura.detail?.title).updateSearch(searchState.searchQuery)
+    }
+
     private fun WriteOffListState.updateSearch(search: String): WriteOffListState {
         val query = search.trim().lowercase()
 
-        val searchList = if (query.isBlank() && !mainList.isGroupMode) mainList.items
+        val searchList = if (query.isBlank()) mainList.items
         else
             mainList.items.filter { item ->
                 val category = item.category ?: ""
@@ -540,13 +579,13 @@ class WriteOffListReduce(
                         category.lowercase().contains(query) ||
                         item.count.toString().lowercase().contains(query) ||
                         resourceProvider.getString(item.countSuffix.toResId()).lowercase()
-                            .contains(query)
-                "${item.day} ${resourceProvider.getString(monthToResString(item.month))} ${item.year}".lowercase()
-                    .contains(query) ||
+                            .contains(query) ||
+                        "${item.day} ${resourceProvider.getString(monthToResString(item.month))} ${item.year}".lowercase()
+                            .contains(query) ||
                         (item.priceAll ?: item.price).toString().lowercase().contains(query)
             }
 
-        val searchBrieflyList = if (query.isBlank() && mainList.isGroupMode) mainList.brieflyItems
+        val searchBrieflyList = if (query.isBlank()) mainList.brieflyItems
         else
             mainList.brieflyItems.filter { item ->
                 item.title.lowercase().contains(query) ||

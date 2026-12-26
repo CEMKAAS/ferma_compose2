@@ -6,101 +6,49 @@ import com.zaroslikov.data.room.dto.shared.CountSuffixDto
 import com.zaroslikov.data.room.dto.shared.TitleCountSuffixDto
 import kotlinx.coroutines.flow.Flow
 
+// Feed ingredients remove availability immediately. Their final write-offs only
+// document the outcome, so they must not be subtracted from the stock again.
+private const val STOCK_USAGE = """
+    SELECT title, -count AS count, count_suffix AS suffix, product_origin AS origin
+    FROM sale_table
+    WHERE idPT=:id AND animal_count_id IS NULL AND animal_id IS NULL
+    UNION ALL
+    SELECT w.title, -w.count, w.count_suffix, w.product_origin
+    FROM write_off_table w
+    WHERE w.idPT=:id AND w.animal_count_id IS NULL
+        AND NOT EXISTS (SELECT 1 FROM feed_ingredient i WHERE i.writeOffId=w._id)
+    UNION ALL
+    SELECT i.title, -i.amount, i.suffix, i.origin
+    FROM feed_ingredient i JOIN feed_batch b ON b.id=i.batchId
+    WHERE b.projectId=:id AND b.legacyId IS NULL
+"""
+
+internal const val PRODUCTION_STOCK = """
+    SELECT title, count, count_suffix AS suffix FROM add_table WHERE idPT=:id
+    UNION ALL
+    SELECT title, count, suffix FROM ($STOCK_USAGE) WHERE origin=0
+"""
+
+internal const val PURCHASE_STOCK = """
+    SELECT title, count, count_suffix AS suffix FROM expenses_table
+    WHERE idPT=:id AND is_food=0 AND animalId IS NULL
+        AND animal_vaccination_id IS NULL AND animal_count_id IS NULL
+    UNION ALL
+    SELECT title, count, suffix FROM ($STOCK_USAGE) WHERE origin=1
+"""
+
 @Dao
 interface WarehouseDao {
-    @Query(
-        "SELECT title, count, suffix " +
-                " FROM (  " +
-                "      SELECT title, count , suffix" +
-                " FROM ( " +
-                " SELECT title, count as count, count_suffix AS suffix" +
-                " FROM add_table" +
-                " WHERE idPT=:id" +
-
-                " UNION All " +
-                " SELECT title, -count as count, count_suffix AS suffix " +
-                " FROM sale_table" +
-                " WHERE idPT=:id  and animal_count_id IS NULL and animal_id IS NULL AND product_origin = 0" +
-
-                " UNION All" +
-                " SELECT title, -count as count, count_suffix AS suffix" +
-                " FROM write_off_table" +
-                " WHERE idPT=:id and animal_count_id IS NULL AND product_origin = 0" +
-                ") " +
-                ")"
-    )
+    @Query(PRODUCTION_STOCK)
     fun getCurrentBalanceWarehouse(id: Long): Flow<List<TitleCountSuffixDto>>
 
-
-    @Query(
-        "SELECT title, count, suffix " +
-                " FROM (  " +
-                "      SELECT title, count , suffix" +
-                " FROM ( " +
-                " SELECT title, count as count, count_suffix AS suffix" +
-                " FROM expenses_table" +
-                " WHERE idPT=:id and is_food = 0 and animalId IS NULL and animal_vaccination_id IS NULL and animal_count_id IS NULL" +
-
-                " UNION All " +
-                " SELECT title, -count as count, count_suffix AS suffix " +
-                " FROM sale_table" +
-                " WHERE idPT=:id and animal_count_id IS NULL and animal_id IS NULL AND product_origin = 1" +
-
-                " UNION All" +
-                " SELECT title, -count as count, count_suffix AS suffix" +
-                " FROM write_off_table" +
-                " WHERE idPT=:id and animal_count_id IS NULL AND product_origin = 1" +
-                ") " +
-                ")"
-    )
+    @Query(PURCHASE_STOCK)
     fun getCurrentExpensesWarehouse(id: Long): Flow<List<TitleCountSuffixDto>>
 
-    @Query(
-        "SELECT " +
-                " base.count AS count," +
-                " base.suffix AS suffix " +
-                "FROM (" +
-                "    SELECT count AS count, count_suffix AS suffix " +
-                "    FROM add_table " +
-                "    WHERE idPT = :id AND title = :name " +
-
-                "    UNION ALL " +
-
-                "    SELECT -count AS count, count_suffix as suffix " +
-                "    FROM sale_table " +
-                "    WHERE idPT = :id AND title = :name and animal_count_id IS NULL and animal_id IS NULL AND product_origin = 0 " +
-
-                "    UNION ALL " +
-
-                "    SELECT -count AS count, count_suffix as suffix " +
-                "    FROM write_off_table " +
-                "    WHERE idPT = :id AND title = :name  and animal_count_id IS NULL AND product_origin = 0" +
-                ") AS base "
-    )
+    @Query("SELECT count, suffix FROM ($PRODUCTION_STOCK) WHERE title=:name")
     fun getCurrentBalanceProductList(name: String, id: Long): Flow<List<CountSuffixDto>>
 
-    @Query(
-        "SELECT " +
-                " base.count AS count," +
-                " base.suffix AS suffix " +
-                "FROM (" +
-                "    SELECT count AS count, count_suffix AS suffix " +
-                "    FROM expenses_table " +
-                "    WHERE idPT = :id AND title = :name AND is_food = 0 AND animalId IS NULL and animal_vaccination_id IS NULL AND animal_count_id IS NULL" +
-
-                "    UNION ALL " +
-
-                "    SELECT -count AS count, count_suffix AS suffix " +
-                "    FROM sale_table " +
-                "    WHERE idPT = :id AND title = :name AND animal_count_id IS NULL AND animal_id IS NULL AND product_origin = 1" +
-
-                "    UNION ALL " +
-
-                "    SELECT  -count AS count, count_suffix AS suffix " +
-                "    FROM write_off_table " +
-                "    WHERE idPT = :id AND title = :name AND animal_count_id IS NULL AND product_origin= 1" +
-                ") AS base "
-    )
+    @Query("SELECT count, suffix FROM ($PURCHASE_STOCK) WHERE title=:name")
     fun getCurrentExpensesProductList(name: String, id: Long): Flow<List<CountSuffixDto>>
 
     /*

@@ -78,13 +78,13 @@ internal fun FeedProductionBoard(batches: List<FeedBatch>, onBack: () -> Unit) {
                 }
                 batch != null -> {
                     item { ProductionSummary(batch) }
-                    item { Heading("Списано при создании") }
+                    item { Heading(if (batch.legacyId == null) "Зарезервировано при создании" else "Состав партии") }
                     if (batch.ingredients.isEmpty()) item { FeedNote("Состав партии не сохранён.") }
                     batch.ingredients.groupBy { it.input.key }.forEach { (key, rows) ->
                         item {
                             val cost = rows.sumOf { it.cost }
                             FeedRow(if (key.origin == ProductOrigin.ADD) FeedKind.Own else FeedKind.Buy,
-                                key.title, key.source(), "−${rows.sumOf { it.input.amount }.pretty()} ${key.suffix.unitText()}",
+                                key.receiptTitle(), key.source(), "${rows.sumOf { it.input.amount }.pretty()} ${key.suffix.unitText()}",
                                 if (cost > 0) "${cost.cash()} ${batch.currency.unitText()}" else "")
                         }
                     }
@@ -123,7 +123,7 @@ private fun BoardBatch(batch: FeedBatch, open: () -> Unit, showEvent: (FeedEvent
                         Column(Modifier.weight(1f).fillMaxHeight().background(kind.surface, FeedShape).padding(12.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 androidx.compose.material3.Icon(kind.icon, null, Modifier.size(18.dp), tint = kind.tint)
-                                Text(key.title, color = kind.tint, fontWeight = FontWeight.Bold)
+                                Text(key.receiptTitle(), color = kind.tint, fontWeight = FontWeight.Bold)
                             }
                             Text(key.source(), style = MaterialTheme.typography.bodySmall, color = kind.tint)
                             val cost = rows.sumOf { it.cost }

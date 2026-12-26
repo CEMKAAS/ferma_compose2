@@ -58,7 +58,9 @@ internal fun FeedConfirmation(
             "Партия, её выдачи и расписание будут удалены.$previous " +
                 if (batch.legacyId != null) "Исходная покупка вернётся на склад."
                 else "Остатки продукции и покупок вернутся к значениям до приготовления."
-        } else "Выдача остановится. Запись об утилизации появится в списаниях. Сырьё на склад не вернётся."
+        } else if (servings.isNotEmpty()) {
+            "Партия закроется. Выданное количество попадёт в «На корм», остаток — в утиль."
+        } else "Весь остаток спишется в утиль. Сырьё на склад не вернётся."
         Text(explanation, color = FeedMuted, style = MaterialTheme.typography.bodyMedium, lineHeight = 21.sp)
     }
 }

@@ -9,6 +9,7 @@ import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.list.suffixPiecesList
 import com.zaroslikov.domain.models.table.DomainSettings
 import com.zaroslikov.domain.models.table.DomainWriteOffTable
+import com.zaroslikov.domain.repository.WriteOffJournal
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.base.state.BasePickList
 import com.zaroslikov.fermacompose2.base.state.BaseProductState
@@ -35,6 +36,8 @@ import com.zaroslikov.fermacompose2.ui.project.sections.recycling.findRecycling
 
 data class WriteOffListState(
     val idPT: Long = 0,
+    val journal: WriteOffJournal = WriteOffJournal(emptyList(), emptySet(), emptySet()),
+    val feedOnly: Boolean = false,
     val productDetail: DomainWriteOffTable? = null,
     val isNotProduction: Boolean = false,
     /** Партии переработки проекта с продукцией и сырьём; незавершённая продукция — блок «В переработке». */
@@ -134,10 +137,3 @@ data class WriteOffError(
     override val isErrorCount: Boolean = false,
     override val hasAnyError: Boolean = false
 ) : ProductError
-
-data class LoadDataWriteOffList(
-    val addList: List<DomainWriteOffTable>,
-    val briefly: List<BrieflyItem>,
-    val titleList: List<TitleAndSuffixDomain>,
-    val settings: DomainSettings
-)

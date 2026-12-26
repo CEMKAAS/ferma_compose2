@@ -5,6 +5,12 @@
     <string name="warehouse_cards_save_error">Не удалось сохранить расположение карточек</string>
     <string name="warehouse_project_settings">Настройки проекта</string>
     <string name="warehouse_balance_visible_count">Позиций: %1$s</string>
+    <string name="purchase_reserved_for_feed">В резерве на корм</string>
+    <string name="purchase_feed_link">Связь с кормом</string>
+    <string name="purchase_feed_closed">Партия корма закрыта</string>
+    <string name="warehouse_feed_reserved">В резерве на корм · %1$s %2$s</string>
+    <string name="warehouse_balance_free">Свободно</string>
+    <string name="warehouse_purchase_receipt">№%1$d · %2$s · %3$s %4$s</string>
     <string name="warehouse_balance_show_nonpositive">Показать нулевые и отрицательные остатки</string>
     <string name="warehouse_balance_hide_nonpositive">Скрыть нулевые и отрицательные остатки</string>
     <string name="warehouse_balance_no_positive">Нет позиций с положительным остатком</string>

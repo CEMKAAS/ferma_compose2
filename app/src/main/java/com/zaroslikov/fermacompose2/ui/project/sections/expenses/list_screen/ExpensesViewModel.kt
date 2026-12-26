@@ -19,6 +19,7 @@ import com.zaroslikov.domain.models.table.template.DomainTemplateTable
 import com.zaroslikov.domain.repository.AppSettingsRepository
 import com.zaroslikov.domain.repository.ExpensesAnimalRepository
 import com.zaroslikov.domain.repository.ExpensesRepository
+import com.zaroslikov.domain.repository.FeedRepository
 import com.zaroslikov.domain.repository.ProjectRepository
 import com.zaroslikov.domain.repository.SettingsRepository
 import com.zaroslikov.domain.repository.WarehouseRepository
@@ -40,6 +41,8 @@ import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.QrPayloa
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.TemplateFieldsState
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.TemplateItem
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.mapperToBrieflyItem
+import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.PurchaseFeedLink
+import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.purchaseFeedLinks
 import com.zaroslikov.fermacompose2.utils.QrGenerator
 import com.zaroslikov.fermacompose2.utils.QrNavigationManager
 import com.zaroslikov.fermacompose2.utils.ResourceProvider
@@ -48,7 +51,9 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.text.contains
@@ -64,6 +69,7 @@ class ExpensesViewModel @Inject constructor(
     private val expensesAnimalRepository: ExpensesAnimalRepository,
     private val warehouseRepository: WarehouseRepository,
     private val expensesRepository: ExpensesRepository,
+    private val feedRepository: FeedRepository,
     private val settingsRepository: SettingsRepository,
     private val resourceProvider: ResourceProvider,
     private val projectRepository: ProjectRepository,
@@ -200,10 +206,11 @@ class ExpensesViewModel @Inject constructor(
             val isArchive = projectRepository.getIsArchiveProject(_itemIdPT).first()
             combine(
                 expensesRepository.getAllExpensesItems(_itemIdPT),
+                feedRepository.observe(_itemIdPT).map { it.batches.purchaseFeedLinks() }.distinctUntilChanged(),
                 settingsRepository.getSettings(_itemIdPT)
-            ) { addList, settings ->
+            ) { addList, links, settings ->
                 val brieflyList = brieflyList(addList, settings)
-                val expensesList = addList.map { it.toUi() }
+                val expensesList = addList.map { it.toUi(links[it.id]) }
                 Triple(expensesList, brieflyList, settings)
             }.collectLatest { (expensesItems, brieflyBrieflyItems, settings) ->
                 val currentDetail = getState().productDetail
@@ -219,6 +226,12 @@ class ExpensesViewModel @Inject constructor(
                             searchBrieflyResults = brieflyBrieflyItems
                         ),
                         settings = settings,
+                        detailNomenclatura = state.detailNomenclatura.detail?.let { group ->
+                            ExpensesDetailNomenclaturaState(
+                                detail = brieflyBrieflyItems.find { it.title == group.title },
+                                productItems = expensesItems.filter { it.title == group.title }
+                            )
+                        } ?: state.detailNomenclatura,
                         productDetail = currentDetail?.let { detail ->
                             expensesItems.find { it.id == detail.id }
                         },
@@ -228,10 +241,6 @@ class ExpensesViewModel @Inject constructor(
                 }
             }
         }
-    }
-
-    private suspend fun getDetailsName(name: String): List<DomainExpensesTable> {
-        return expensesRepository.getBrieflyDetailsItemExpenses(_itemIdPT, name).first()
     }
 
     private fun brieflyList(
@@ -257,18 +266,14 @@ class ExpensesViewModel @Inject constructor(
                 }
                 return@launch
             }
-            val listBriefly = getDetailsName(name = title)
-            val listBrieflyMap = listBriefly.map { it.toUi() }
-            val currentBriefly =
-                mapperToBrieflyItem(title, listBriefly, settings = getState().settings)
             updateState {
                 it.copy(
                     bottomSheetState = it.bottomSheetState.copy(
                         isOpenGroup = true
                     ),
                     detailNomenclatura = it.detailNomenclatura.copy(
-                        detail = currentBriefly,
-                        productItems = listBrieflyMap
+                        detail = it.mainList.brieflyItems.find { group -> group.title == title },
+                        productItems = it.mainList.items.filter { item -> item.title == title }
                     )
                 )
             }
@@ -614,7 +619,7 @@ class ExpensesViewModel @Inject constructor(
         )
     }
 
-    private suspend fun DomainExpensesTable.toUi(): ExpensesTableUi {
+    private fun DomainExpensesTable.toUi(link: PurchaseFeedLink?): ExpensesTableUi {
         val typeProduct = when {
             isFood -> TypeProduct.FOOD
             animalVaccinationId != null -> TypeProduct.VACCINATION
@@ -648,6 +653,7 @@ class ExpensesViewModel @Inject constructor(
             weight = weight,
             weightSuffix = weightSuffix,
             typeProduct = typeProduct,
+            feedLink = link ?: if (isFood) PurchaseFeedLink.CLOSED else null,
         )
     }
 

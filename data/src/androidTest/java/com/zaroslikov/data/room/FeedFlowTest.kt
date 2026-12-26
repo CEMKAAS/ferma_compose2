@@ -7,17 +7,24 @@ import com.zaroslikov.data.room.database.AppDatabase
 import com.zaroslikov.data.room.repository.ExpensesRepositoryImpl
 import com.zaroslikov.data.room.repository.FeedRepositoryImpl
 import com.zaroslikov.data.room.table.animal.AnimalCountTable
+import com.zaroslikov.data.room.table.animal.AnimalPregnancyTable
 import com.zaroslikov.data.room.table.animal.AnimalTable
 import com.zaroslikov.data.room.table.ferma.AddTable
 import com.zaroslikov.data.room.table.ferma.ExpensesAnimalTable
+import com.zaroslikov.data.room.table.ferma.FeedBatchTable
+import com.zaroslikov.data.room.table.ferma.FeedIngredientTable
+import com.zaroslikov.data.room.table.ferma.WriteOffTable
 import com.zaroslikov.data.room.table.project.ProjectTable
 import com.zaroslikov.domain.models.DomainExpensesTable
 import com.zaroslikov.domain.models.enums.AnimalCountVersion
+import com.zaroslikov.domain.models.enums.AnimalSpecies
 import com.zaroslikov.domain.models.enums.AppIcon
+import com.zaroslikov.domain.models.enums.PregnancyStatus
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.repository.*
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
@@ -91,7 +98,110 @@ class FeedFlowTest {
 
     private suspend fun state(): FeedState = withTimeout(5_000) { feed.observe(1).first() }
 
-    private suspend fun remainingStock() = state().stock.associate { it.key to it.available }
+    private suspend fun remainingStock() = state().stock.groupBy { it.key.copy(sourceId = null) }
+        .mapValues { (_, rows) -> rows.sumOf { it.available } }
+
+    @Test
+    fun recipientsTrackActivePregnancyWithoutReopeningFeed() = runBlocking {
+        val goat = animal("Белка")
+        animal("Марта")
+        val pregnancies = db.animalPregnancyDao()
+        var pregnancyId = 0L
+        val updates = mutableListOf<List<Long>>()
+        withTimeout(5_000) {
+            feed.observe(1).take(3).collect { state ->
+                updates.add(state.animals.filter { it.pregnant }.map { it.id })
+                when (updates.size) {
+                    1 -> pregnancyId = pregnancies.insertPregnancy(AnimalPregnancyTable(
+                        animalId = goat, species = AnimalSpecies.GOAT, matingDate = "01.01.2025",
+                        status = PregnancyStatus.ACTIVE, idPT = 1))
+                    2 -> pregnancies.closeAsBirth(pregnancyId, "01.06.2025", 1, 0, 0, "")
+                }
+            }
+        }
+        assertEquals(listOf(emptyList(), listOf(goat), emptyList()), updates)
+    }
+
+    @Test
+    fun convertsEarlyWriteOffsAndUnlocksOnlyTheCancelledShareOfAnOldReceipt() = runBlocking {
+        val source = purchase()
+        suspend fun oldBatch(name: String): Long {
+            val id = db.feedDao().insert(FeedBatchTable(projectId = 1, name = name, quantity = 3.0,
+                suffix = kg, cost = 60.0, currency = rub, created = day.atStartOfDay().toString()))
+            val movement = db.feedDao().writeOff(WriteOffTable(
+                title = bought.title, count = 3.0, countSuffix = kg, price = null, priceAll = null,
+                priceSuffix = rub, productOrigin = bought.origin, category = "На корм",
+                day = day.dayOfMonth, month = day.monthValue, year = day.year,
+                status = false, note = "Приготовлено — $name", idPT = 1))
+            db.feedDao().insert(FeedIngredientTable(batchId = id, writeOffId = movement, sourceId = source,
+                title = bought.title, origin = bought.origin, suffix = kg, amount = 3.0, quantity = 3.0,
+                cost = 60.0, allocated = 0.0))
+            return id
+        }
+        val first = oldBatch("Ранний")
+        val second = oldBatch("Поздний")
+        repeat(2) { feed.refresh() }
+        assertTrue(db.writeOffDao().getAllWriteOffItems(1).first().isEmpty())
+        assertEquals(4.0, remainingStock().getValue(bought), 0.0)
+        feed.cancel(1, first)
+        val locked = db.feedDao().linkedPurchases(1).single()
+        assertEquals(3.0, locked.count, 0.0)
+        assertEquals(60.0, locked.priceAll!!, 0.0)
+        assertEquals(locked.id, db.feedDao().components(second).single().sourceId)
+        assertEquals(7.0, remainingStock().getValue(bought), 0.0)
+        for (row in state().stock) assertFalse(db.expensesDao().isFeedLinked(checkNotNull(row.key.sourceId)))
+        feed.give(1, second, listOf(FeedPortion(animal("Марта"), 3.0)), "finish")
+        assertEquals(3.0, db.writeOffDao().getAllWriteOffItems(1).first().single().count, 0.0)
+        assertEquals(7.0, db.warehouseDao().getCurrentExpensesWarehouse(1).first().sumOf { it.count }, 0.0)
+    }
+
+    @Test
+    fun splitsOnlyTheChosenPurchaseAndProtectsItsExactCost() = runBlocking {
+        val first = purchase()
+        val other = ExpensesRepositoryImpl(db.expensesDao()).insertExpenses(DomainExpensesTable(
+            title = bought.title, count = 10.0, countSuffix = kg, price = 301.01, priceAll = null,
+            day = day.dayOfMonth, month = day.monthValue, year = day.year, category = null, idPT = 1))
+        val stock = state().stock
+        assertEquals(setOf(first, other), stock.map { it.key.sourceId }.toSet())
+        val selected = stock.single { it.key.sourceId == other }
+        val goat = animal("Белка")
+        db.expensesAnimalDao().insertExpensesAnimal(ExpensesAnimalTable(
+            idExpenses = other, idAnimal = goat, percentExpenses = 25.0, idPT = 1))
+        val id = feed.prepare(1, "Дорогое зерно", listOf(FeedInput(selected.key, 3.0)), rub)
+        val locked = checkNotNull(db.feedDao().components(id).single().sourceId)
+        val purchases = db.expensesDao().getAllExpensesItems(1).first().associateBy { it.id }
+        assertEquals(3, purchases.size)
+        assertEquals(90.30, purchases.getValue(locked).price, 1e-10)
+        assertEquals(210.71, purchases.getValue(other).price, 1e-10)
+        assertEquals(200.0, purchases.getValue(first).priceAll!!, 1e-10)
+        assertEquals(3.0, purchases.getValue(locked).count, 0.0)
+        assertEquals(7.0, purchases.getValue(other).count, 0.0)
+        assertEquals(25.0, db.feedDao().legacyShares(locked, 1).single().percentExpenses, 0.0)
+        assertEquals(90.30, state().batches.single().cost, 1e-10)
+        assertTrue(runCatching { db.expensesDao().deleteExpensesById(locked) }.exceptionOrNull() is FeedSourceLocked)
+        assertFalse(db.expensesDao().isFeedLinked(other))
+        db.expensesDao().deleteExpensesById(other)
+        assertEquals(10.0, state().stock.single().available, 0.0)
+        feed.give(1, id, listOf(FeedPortion(goat, 3.0)), "finish")
+        assertEquals(67.72, db.feedDao().exportShares().single().charged, 1e-10)
+        assertTrue(db.expensesDao().isFeedLinked(locked))
+        assertEquals(10.0, db.warehouseDao().getCurrentExpensesWarehouse(1).first().sumOf { it.count }, 0.0)
+    }
+
+    @Test
+    fun entirelyDiscardedBatchHasOnlyScrapAndDoesNotChargeRecipients() = runBlocking {
+        val id = mix()
+        val stock = remainingStock()
+        feed.dispose(1, id, 10.0)
+        val row = db.writeOffDao().getAllWriteOffItems(1).first().single()
+        assertFalse(row.status)
+        assertEquals("Утилизация корма", row.category)
+        assertEquals(10.0, row.count, 0.0)
+        assertTrue(db.feedDao().exportShares().isEmpty())
+        assertEquals(stock, remainingStock())
+        assertEquals(2.0, db.warehouseDao().getCurrentBalanceWarehouse(1).first().sumOf { it.count }, 0.0)
+        assertEquals(6.0, db.warehouseDao().getCurrentExpensesWarehouse(1).first().sumOf { it.count }, 0.0)
+    }
 
     @Test
     fun recipientsKeepAppearanceAndPerHeadUnitsAlongsideTotalDailyKg() = runBlocking {
@@ -124,6 +234,33 @@ class FeedFlowTest {
     }
 
     @Test
+    fun reservesUntilClosedThenWritesOffOnlyServedShare() = runBlocking {
+        val id = mix()
+        val goat = animal("Белка")
+        val movements = db.writeOffDao().getAllWriteOffItems(1)
+        assertTrue("При создании нужен только резерв", movements.first().isEmpty())
+        feed.give(1, id, listOf(FeedPortion(goat, 6.0)), "one")
+        assertTrue(movements.first().isEmpty())
+        feed.dispose(1, id, 4.0)
+        val rows = movements.first()
+        val served = rows.filter { it.category == "На корм" }
+        assertEquals(2, served.size)
+        assertEquals(3.6, served.single { it.productOrigin == own.origin }.count, 1e-10)
+        assertEquals(2.4, served.single { it.productOrigin == bought.origin }.count, 1e-10)
+        val scrap = rows.single { it.category == "Утилизация корма" }
+        assertFalse(scrap.status)
+        assertEquals(4.0, scrap.count, 0.0)
+        assertEquals(0.0, state().batches.single().remaining, 0.0)
+        assertEquals(48.0, db.feedDao().exportShares().sumOf { it.charged }, 0.0)
+        for (row in rows) {
+            assertTrue(db.writeOffDao().isFeedLinked(row.id))
+            assertTrue(runCatching { db.writeOffDao().deleteWriteOff(row.id) }.exceptionOrNull() is FeedSourceLocked)
+        }
+        feed.refresh()
+        assertEquals(rows, movements.first())
+    }
+
+    @Test
     fun preparationWithScheduleReservesStockOnceBeforeFirstDelivery() = runBlocking {
         purchase()
         val tomorrow = day.plusDays(1)
@@ -142,7 +279,15 @@ class FeedFlowTest {
         feed.refreshAt(tomorrow.atTime(8, 0))
         assertEquals(4.0, state().batches.single().remaining, 0.0)
         assertEquals(mapOf(bought to 4.0), remainingStock())
-        assertEquals(1, db.writeOffDao().getAllWriteOffItems(1).first().size)
+        assertTrue(db.writeOffDao().getAllWriteOffItems(1).first().isEmpty())
+        feed.refreshAt(tomorrow.plusDays(2).atTime(9, 0))
+        val closed = db.writeOffDao().getAllWriteOffItems(1).first().single()
+        assertEquals(6.0, closed.count, 0.0)
+        assertEquals("На корм", closed.category)
+        assertEquals(tomorrow.plusDays(2), LocalDate.of(closed.year, closed.month, closed.day))
+        assertEquals(4.0, db.warehouseDao().getCurrentExpensesWarehouse(1).first().sumOf { it.count }, 0.0)
+        feed.refreshAt(tomorrow.plusDays(3).atTime(9, 0))
+        assertEquals(listOf(closed), db.writeOffDao().getAllWriteOffItems(1).first())
     }
 
     @Test
@@ -238,14 +383,15 @@ class FeedFlowTest {
         assertEquals(0.0, batch.remaining, 0.0)
         assertEquals(3, batch.events.size)
         assertEquals(32.0, db.feedDao().exportShares().sumOf { it.charged }, 0.0)
-        assertEquals(4, db.writeOffDao().getAllWriteOffItems(1).first().size)
+        assertEquals(3, db.writeOffDao().getAllWriteOffItems(1).first().size)
 
         feed.cancel(1, id)
         feed.refreshAt(tomorrow.plusDays(1).atTime(9, 0))
         assertEquals(listOf(keep), state().batches)
         assertEquals(mapOf(own to 8.0, bought to 8.0), remainingStock())
         assertEquals(otherIngredients, db.feedDao().exportIngredients())
-        assertEquals(otherIngredients.single().writeOffId, db.writeOffDao().getAllWriteOffItems(1).first().single().id)
+        assertNull(otherIngredients.single().writeOffId)
+        assertTrue(db.writeOffDao().getAllWriteOffItems(1).first().isEmpty())
         assertTrue(db.feedDao().exportPlans().isEmpty())
         assertTrue(db.feedDao().exportConsumptions().isEmpty())
         assertTrue(db.feedDao().exportShares().isEmpty())
@@ -270,7 +416,7 @@ class FeedFlowTest {
     @Test
     fun editingFeedKeepsOriginalLotAfterLaterUsage() = runBlocking {
         val source = purchase()
-        val inputs = listOf(FeedInput(bought, 10.0))
+        val inputs = listOf(FeedInput(bought.copy(sourceId = source), 10.0))
         val id = feed.prepare(1, "Корм", inputs, rub)
         feed.give(1, id, listOf(FeedPortion(animal("Марта"), 2.0)), "first")
         val original = db.feedDao().components(id)
@@ -286,10 +432,13 @@ class FeedFlowTest {
         feed.editRecipe(1, id, "Новый корм", inputs)
         assertEquals(before.copy(name = "Новый корм"), state().batches.single())
         assertEquals(original, db.feedDao().components(id))
-        val linked = db.writeOffDao().getAllWriteOffItems(1).first().single { it.id == original.single().writeOffId }
-        assertEquals("Приготовлено — Новый корм", linked.note)
+        assertNull(original.single().writeOffId)
+        assertNull(db.writeOffDao().getAllWriteOffItems(1).first().single().category)
         feed.editRecipe(1, id, "Новый корм", listOf(FeedInput(bought, 8.0)))
-        assertEquals(source, db.feedDao().components(id).single().sourceId)
+        val reserved = checkNotNull(db.feedDao().components(id).single().sourceId)
+        assertEquals(8.0, db.expensesDao().getItemExpenses(reserved).first().count, 0.0)
+        assertTrue(db.expensesDao().isFeedLinked(reserved))
+        assertEquals(2.0, db.expensesDao().getItemExpenses(source).first().count, 0.0)
         assertEquals(160.0, state().batches.single().cost, 0.0)
         assertEquals(before.events, state().batches.single().events)
     }
@@ -299,12 +448,15 @@ class FeedFlowTest {
         purchase(unit = Suffix.GRAM)
         val grams = bought.copy(suffix = Suffix.GRAM)
         val id = feed.prepare(1, "Зерно", listOf(FeedInput(grams, 5.0)), rub)
-        purchase()
-        val stock = feed.recipeStock(1, id).single()
-        assertEquals(grams, stock.key)
-        assertEquals(10010.0, stock.available, 1e-8)
-        feed.editRecipe(1, id, "Зерно", listOf(FeedInput(grams, 20.0)))
-        assertEquals(2, db.feedDao().components(id).size)
+        val kilos = purchase()
+        val stock = feed.recipeStock(1, id)
+        assertEquals(3, stock.size)
+        val gramRows = stock.filter { it.key.suffix == Suffix.GRAM }
+        assertEquals(10.0, gramRows.sumOf { it.available }, 1e-8)
+        val inputs = gramRows.map { FeedInput(it.key, it.available) } +
+            FeedInput(bought.copy(sourceId = kilos), 0.01)
+        feed.editRecipe(1, id, "Зерно", inputs)
+        assertEquals(3, db.feedDao().components(id).size)
         assertEquals(0.02, state().batches.single().quantity, 1e-9)
         assertEquals(9.99, remainingStock().getValue(bought), 1e-9)
     }
@@ -352,7 +504,7 @@ class FeedFlowTest {
         assertEquals(40.0, after.remainingCost, 0.0)
         assertEquals(before.batches.single().events, after.events)
         assertEquals(mapOf(bought to 4.0), remainingStock())
-        assertEquals(2, db.writeOffDao().getAllWriteOffItems(1).first().size)
+        assertTrue(db.writeOffDao().getAllWriteOffItems(1).first().single().category == "Утилизация корма")
         feed.cancel(1, id)
         assertEquals(mapOf(bought to 10.0), remainingStock())
         assertTrue(db.writeOffDao().getAllWriteOffItems(1).first().isEmpty())
@@ -368,7 +520,9 @@ class FeedFlowTest {
         feed.refreshAt(tomorrow.atTime(8, 30))
         feed.dispose(1, id, 1.0)
         val before = state().batches.single()
-        val inputs = listOf(FeedInput(own, 6.0), FeedInput(bought, 6.0))
+        val reservedKey = before.ingredients.single { it.input.key.origin == bought.origin }.input.key
+        val freeKey = state().stock.single { it.key.origin == bought.origin }.key
+        val inputs = listOf(FeedInput(own, 6.0), FeedInput(reservedKey, 4.0), FeedInput(freeKey, 2.0))
         feed.editRecipe(1, id, "Новая смесь", inputs)
         feed.refreshAt(tomorrow.atTime(8, 30))
         val after = state().batches.single()
@@ -376,7 +530,8 @@ class FeedFlowTest {
         assertEquals(before.created, after.created)
         assertEquals(before.next, after.next)
         assertEquals(plan, after.plan)
-        assertEquals(inputs.toSet(), after.ingredients.map { it.input }.toSet())
+        assertEquals(2, after.ingredients.count { it.input.key.origin == bought.origin })
+        assertEquals(6.0, after.ingredients.single { it.input.key == own }.input.amount, 0.0)
         assertEquals(12.0, after.quantity, 0.0)
         assertEquals(9.0, after.remaining, 0.0)
         assertEquals(90.0, after.remainingCost, 0.0)
@@ -384,7 +539,7 @@ class FeedFlowTest {
             event.copy(cost = event.quantity * 10.0, shares = event.shares.map { it.copy(cost = 20.0, charged = 20.0) })
         }, after.events)
         assertEquals(mapOf(own to 2.0, bought to 4.0), remainingStock())
-        assertEquals(3, db.writeOffDao().getAllWriteOffItems(1).first().size)
+        assertEquals("Утилизация корма", db.writeOffDao().getAllWriteOffItems(1).first().single().category)
         feed.cancel(1, id)
         assertEquals(mapOf(own to 8.0, bought to 10.0), remainingStock())
     }
@@ -494,7 +649,9 @@ class FeedFlowTest {
         val event = before.events.single()
         feed.editServing(1, id, event.id, listOf(FeedPortion(second, 10.0)))
         assertNull(state().batches.single().next)
+        assertEquals(2, db.writeOffDao().getAllWriteOffItems(1).first().size)
         feed.editServing(1, id, event.id, listOf(FeedPortion(second, 2.0)))
+        assertTrue(db.writeOffDao().getAllWriteOffItems(1).first().isEmpty())
         feed.refreshAt(late)
         val after = state().batches.single()
         assertEquals(before.next, after.next)

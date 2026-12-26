@@ -161,8 +161,12 @@ private fun ReviewIngredients(batch: FeedBatch, supply: String?, creating: Boole
             FeedPair(product.title, product.debitLabel(batch.ingredients, batch.suffix))
         }
     }
-    if (!creating || product != null) return
-    EditableHeading("Спишется со склада сразу", edit)
+    if (!creating) return
+    if (product != null) {
+        FeedNote("Продукт останется в резерве до закрытия партии.")
+        return
+    }
+    EditableHeading("В резерв на складе", edit)
     parts.entries.forEachIndexed { index, (key, rows) ->
         val price = rows.sumOf { it.cost }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
@@ -170,7 +174,7 @@ private fun ReviewIngredients(batch: FeedBatch, supply: String?, creating: Boole
             Box(Modifier.size(26.dp).background(ingredientColor(index), CircleShape), contentAlignment = Alignment.Center) {
                 Icon(painterResource(key.origin.toDrawRes()), key.source(), Modifier.size(17.dp), tint = Color.White)
             }
-            Text(key.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+            Text(key.receiptTitle(), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             val debit = key.debitLabel(rows, batch.suffix)
             val cost = if (price > 0) "${price.cash()} $currency" else ""
             val separateCost = cost.isNotEmpty() && key.suffix != batch.suffix

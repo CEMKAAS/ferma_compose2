@@ -75,13 +75,43 @@ internal suspend fun FeedDao.consume(
         title = batch.name, count = quantity, countSuffix = batch.suffix,
         price = null, priceAll = null, priceSuffix = batch.currency, category = "Утилизация корма",
         productOrigin = null, day = actual.dayOfMonth, month = actual.monthValue,
-        year = actual.year, status = true, note = "Утилизация корма", idPT = batch.projectId
+        year = actual.year, status = false, note = "Утилизация корма", idPT = batch.projectId
     ))
     val eventId = insert(FeedConsumptionTable(batchId = batch.id, token = token, planned = planned,
         actual = actual.toString(), quantity = quantity, cost = cost, disposal = disposal, writeOffId = writeOffId))
     shares.forEach { insert(it.copy(consumptionId = eventId)) }
+    if (exhausted) syncFeedWriteOffs(batch)
     if (exhausted && planned == null) plan(batch.id)?.let { savePlan(it.copy(next = null, warning = null)) }
     return exhausted
+}
+
+// Keep the receipt links after closure. Warehouse availability always uses these
+// links, while the journal records only the part that was actually fed.
+internal suspend fun FeedDao.syncFeedWriteOffs(batch: FeedBatchTable) {
+    val events = batchEvents(batch.id)
+    val closed = batch.quantity - events.sumOf { it.quantity } <= 1e-10
+    val served = events.filterNot { it.disposal }.sumOf { it.quantity.toBigDecimal() }
+    val hasDisposal = events.any { it.disposal }
+    val date = events.lastOrNull()?.let { LocalDateTime.parse(it.planned ?: it.actual) }
+    for (part in components(batch.id)) {
+        val old = part.writeOffId
+        if (!closed || served.signum() == 0 || date == null) {
+            if (old != null) {
+                linkWriteOff(part.id, null)
+                check(deleteDetachedWriteOff(batch.projectId, old) == 1) { "Не удалось снять списание корма" }
+            }
+            continue
+        }
+        val amount = FeedMath.servedAmount(part.amount, batch.quantity, served, hasDisposal)
+        val movement = WriteOffTable(
+            id = old ?: 0, title = part.title, count = amount, countSuffix = part.suffix,
+            price = null, priceAll = null, priceSuffix = batch.currency, category = "На корм",
+            productOrigin = part.origin, day = date.dayOfMonth, month = date.monthValue,
+            year = date.year, status = false, note = "На корм — ${batch.name}", idPT = batch.projectId
+        )
+        if (old == null) linkWriteOff(part.id, writeOff(movement))
+        else check(updateFeedWriteOff(movement) == 1) { "Не удалось обновить списание корма" }
+    }
 }
 
 // Called in the same transaction as the project check. Keep receipts and schedule tokens in place.

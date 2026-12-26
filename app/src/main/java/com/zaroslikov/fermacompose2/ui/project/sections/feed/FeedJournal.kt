@@ -4,6 +4,7 @@ import com.zaroslikov.domain.repository.FeedAnimal
 import com.zaroslikov.domain.repository.FeedBatch
 import com.zaroslikov.domain.repository.FeedEvent
 import com.zaroslikov.domain.repository.FeedKey
+import com.zaroslikov.domain.repository.FeedStock
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
@@ -60,8 +61,11 @@ internal fun FeedBatch.matchesFeed(query: String, animals: Map<Long, FeedAnimal>
         recipients(animals).any { it.name.contains(text, true) || it.herdName.orEmpty().contains(text, true) }
 }
 
+// A repeat recipe can use a different receipt, but the user must choose it in the editor.
+internal fun List<FeedStock>.availableIngredients() = mapTo(mutableSetOf()) { it.key.copy(sourceId = null) }
+
 internal fun FeedBatch.missingIngredient(available: Set<FeedKey>) =
-    ingredients.any { it.input.key !in available }
+    ingredients.any { it.input.key.copy(sourceId = null) !in available }
 
 // Start at the actual next slot. Older plans store daily amounts as recipient weights.
 private fun FeedBatch.servings(): List<Double> {

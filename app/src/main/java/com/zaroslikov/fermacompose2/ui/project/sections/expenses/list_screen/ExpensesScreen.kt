@@ -34,6 +34,14 @@ import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.DetailSec
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.EmptyState
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.InventoryBody
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BaseSectionScreen
+import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.PurchaseFeedLink
+
+@Composable
+private fun PurchaseFeedLink?.label() = when (this) {
+    PurchaseFeedLink.RESERVED -> stringResource(R.string.purchase_reserved_for_feed)
+    PurchaseFeedLink.CLOSED -> stringResource(R.string.purchase_feed_closed)
+    null -> null
+}
 
 object ExpensesDestination : NavigationDestination {
     override val route = "expenses"
@@ -180,6 +188,7 @@ private fun ExpensesDetailBottomSheet(
             date = date,
             note = state.note,
             food = state.food,
+            purchaseFeedLabel = state.feedLink.label(),
             animalVaccinationId = state.animalVaccinationId,
             animalCountId = state.animalCountId,
             iconColor = orang_1,
@@ -193,7 +202,7 @@ private fun ExpensesDetailBottomSheet(
                     )
                 )
             },
-            isArchive = isArchive,
+            isArchive = isArchive || state.feedLink != null,
             onDeleteClick = { onIntent(ExpensesListIntent.OpenBottomSheetDelete(state.id)) },
             onDismissRequest = { onIntent(ExpensesListIntent.OpenBottomSheetDetail(null)) },
         )
@@ -277,11 +286,12 @@ fun ExpensesContainer(
                 month = item.month,
                 year = item.year,
                 food = item.food,
+                purchaseFeedLabel = item.feedLink.label(),
                 typeProduct = item.typeProduct,
                 animalId = item.animalId,
                 animalCountId = item.animalCountId,
                 animalVaccinationId = item.animalVaccinationId,
-                isArchive = isArchive,
+                isArchive = isArchive || item.feedLink != null,
                 onClick = { onDetailsCardClick(item.id) },
                 onEditClick = { onEditClick(item.id) },
                 onDeleteClick = { onDeleteClick(item.id) },
@@ -352,8 +362,9 @@ fun BrieflyBottomSheetExpenses(
                     month = product.month,
                     year = product.year,
                     food = product.food,
+                    purchaseFeedLabel = product.feedLink.label(),
                     typeProduct = product.typeProduct,
-                    isArchive = isArchive,
+                    isArchive = isArchive || product.feedLink != null,
                     animalCountId = product.animalCountId,
                     animalVaccinationId = product.animalVaccinationId,
                     onDeleteClick = { onDeleteClick(product.id) },

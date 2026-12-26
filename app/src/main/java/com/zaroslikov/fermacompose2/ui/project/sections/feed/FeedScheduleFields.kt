@@ -26,7 +26,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlinx.coroutines.delay
 
-private val weekdaysRu = listOf("Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс")
+internal val weekdaysRu = listOf("Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс")
 
 internal val FeedScheduleDraft.summary: String
     get() {

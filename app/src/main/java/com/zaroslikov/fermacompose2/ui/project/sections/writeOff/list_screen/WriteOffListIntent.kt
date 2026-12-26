@@ -3,7 +3,9 @@ package com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen
 import com.zaroslikov.domain.models.dto.shared.DomainCountSuffix
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
-import com.zaroslikov.domain.models.table.DomainWriteOffTable
+import com.zaroslikov.domain.models.table.DomainSettings
+import com.zaroslikov.domain.repository.WriteOffJournal
+import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingItem
 import com.zaroslikov.domain.models.table.template.DomainTemplateTable
 import com.zaroslikov.fermacompose2.base.intent.BaseIntent
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeWarningType
@@ -16,6 +18,15 @@ import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.rec
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.WriteOffType
 
 sealed class WriteOffListIntent : BaseIntent {
+    data class JournalLoaded(
+        val projectId: Long,
+        val journal: WriteOffJournal,
+        val settings: DomainSettings,
+        val recyclingItems: List<RecyclingItem>,
+        val hasProducts: Boolean,
+        val isArchive: Boolean
+    ) : WriteOffListIntent()
+    data class FeedOnly(val enabled: Boolean) : WriteOffListIntent()
     data class LoadDataForDetailNomenclatura(val value: String?) : WriteOffListIntent()
 
     data class OpenBottomSheetEntry(

@@ -1836,6 +1836,10 @@
 
     <!-- Переработка (раздел списания) -->
     <string name="write_off_type_recycling">В переработку</string>
+    <string name="write_off_filter_all">Все списания</string>
+    <string name="write_off_type_feed">На корм</string>
+    <string name="write_off_feed_empty">Списаний на корм пока нет</string>
+    <string name="write_off_feed_empty_message">Когда партия закончится, здесь появится сырьё, которое ушло на кормление. Утилизированный остаток попадёт в общие списания.</string>
     <string name="support_text_write_off_type">Собственные нужды, утилизация или переработка в продукцию</string>
     <string name="recycling_raw_item">Сырьё %1$d</string>
     <string name="recycling_add_raw">Добавить сырьё</string>

@@ -4,13 +4,13 @@ import com.zaroslikov.domain.repository.FeedSourceLocked
 import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.StockEntryGuard
 import com.zaroslikov.domain.models.dto.add.DomainAddItemDto
 import com.zaroslikov.domain.models.dto.template.DomainWriteOffTemplateDto
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.TemplateType
 import com.zaroslikov.domain.models.enums.supportUi.ProductOperation
-import com.zaroslikov.domain.models.table.DomainSettings
 import com.zaroslikov.domain.models.table.DomainWriteOffTable
 import com.zaroslikov.domain.models.table.template.DomainTemplateTable
 import com.zaroslikov.domain.repository.AddRepository
@@ -55,11 +55,9 @@ import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
 import com.zaroslikov.fermacompose2.supportFun.toSuffixList
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeWarningType
-import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BrieflyItem
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.QrPayload
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.TemplateFieldsState
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.TemplateItem
-import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.mapperToBrieflyItem
 import com.zaroslikov.fermacompose2.utils.QrGenerator
 import com.zaroslikov.fermacompose2.utils.QrNavigationManager
 import com.zaroslikov.fermacompose2.utils.ResourceProvider
@@ -108,6 +106,7 @@ class WriteOffViewModel @Inject constructor(
 ) {
 
     private val _itemIdPT: Long = checkNotNull(savedStateHandle[WriteOffDestination.itemIdArg])
+    internal val stockEntry = StockEntryGuard(viewModelScope)
     private val recyclingRefreshes = MutableStateFlow(0)
     internal val recyclingSummary = recyclingRepository.observeSummary(_itemIdPT)
 
@@ -119,9 +118,6 @@ class WriteOffViewModel @Inject constructor(
     override fun onIntent(intent: WriteOffListIntent) {
         sendIntent(intent)
         when (intent) {
-            is WriteOffListIntent.LoadDataForDetailNomenclatura ->
-                loadDataForDetailNomenclatura(intent.value)
-
             is WriteOffListIntent.OpenBottomSheetEntry ->
                 loadDataForEntryOrEdit(
                     intent.isOpen,
@@ -167,37 +163,18 @@ class WriteOffViewModel @Inject constructor(
             // Продукция, чья дата готовности наступила, поступает на склад
             refreshRecycling()
             combine(
-                writeOffRepository.getAllWriteOffItems(_itemIdPT),
+                writeOffRepository.observeJournal(_itemIdPT),
                 addRepository.getItemsTitleAddList(_itemIdPT, false),
                 settingsRepository.getSettings(_itemIdPT),
                 recyclingRepository.getRecyclingList(_itemIdPT),
                 recyclingRefreshes
-            ) { addList, titleList, settings, recyclingList, _ ->
-                val brieflyList = brieflyList(addList, settings)
+            ) { journal, titleList, settings, recyclingList, _ ->
                 val now = LocalDateTime.now()
-                val recyclingItems = recyclingList.map { it.toRecyclingItem(now) }
-                LoadDataWriteOffList(addList, brieflyList, titleList, settings) to recyclingItems
-            }.collectLatest { (data, recyclingItems) ->
-                val (writeOffItems, writeOffBrieflyItems, titleList, setting) = data
-                updateState {
-                    it.copy(
-                        idPT = _itemIdPT,
-                        recyclingItems = recyclingItems,
-                        mainList = it.mainList.copy(
-                            items = writeOffItems,
-                            brieflyItems = writeOffBrieflyItems
-                        ),
-                        searchState = it.searchState.copy(
-                            searchResults = writeOffItems,
-                            searchBrieflyResults = writeOffBrieflyItems
-                        ),
-                        isNotProduction = titleList.isNotEmpty(),
-                        settings = setting,
-                        isLoading = false,
-                        isArchive = isArchive
-                    )
-                }
-            }
+                WriteOffListIntent.JournalLoaded(
+                    _itemIdPT, journal, settings, recyclingList.map { it.toRecyclingItem(now) },
+                    hasProducts = titleList.isNotEmpty(), isArchive = isArchive
+                )
+            }.collectLatest { sendIntent(it) }
         }
     }
 
@@ -213,31 +190,18 @@ class WriteOffViewModel @Inject constructor(
         recyclingRefreshes.update { it + 1 }
     }
 
-    private fun brieflyList(
-        list: List<DomainWriteOffTable>,
-        settings: DomainSettings
-    ): List<BrieflyItem> {
-        return list
-            .groupBy { it.title }
-            .map { (title, items) ->
-                mapperToBrieflyItem(title, items, settings = settings)
-            }
-    }
+    override fun insert() = insertWriteOff(scanAgain = false)
 
-
-    private suspend fun getDetailsName(name: String): List<DomainWriteOffTable> {
-        return writeOffRepository.getBrieflyDetailsItemWriteOff(_itemIdPT, name).first()
-    }
-
-    override fun insert() {
+    internal fun insertWriteOff(scanAgain: Boolean) {
         if (getState().currentProduct.product.isRecycling) return insertRecycling()
-        viewModelScope.launch {
+        stockEntry.save {
             val currentProduct = getState().currentProduct
             writeOffRepository.insertWriteOff(currentProduct.product.updateForSave())
             yandexMetricRepository.metricalWriteOff(currentProduct)
-            if (currentProduct.template.isTemplateEntry)
+            if (currentProduct.template.isTemplateEntry) {
                 sendIntent(WriteOffListIntent.OpenTemplateBottomSheetClick(false))
-            else {
+                if (scanAgain) onQrCodeIntent(QrCodeIntent.OpenScannerQrCodeBottomSheetClick(true))
+            } else {
                 showSnackbar(ProductOperation.ADD)
                 loadDataForEntryOrEdit(false, null)
             }
@@ -246,7 +210,7 @@ class WriteOffViewModel @Inject constructor(
 
     override fun update() {
         if (getState().currentProduct.product.isRecycling) return updateRecycling()
-        viewModelScope.launch {
+        stockEntry.save {
             try {
                 writeOffRepository.updateWriteOff(getState().currentProduct.product.updateForSave())
                 if (getState().productDetail != null)
@@ -277,7 +241,7 @@ class WriteOffViewModel @Inject constructor(
 
     /** Сырьё списывается сразу; каждая позиция продукции — в учёт сразу или в свою дату готовности. */
     private fun insertRecycling() {
-        viewModelScope.launch {
+        stockEntry.save {
             val product = getState().currentProduct.product
             val form = product.recycling
             // «Через N часов» отсчитываются от даты и времени постановки на переработку
@@ -310,7 +274,7 @@ class WriteOffViewModel @Inject constructor(
      * чтобы правка не сдвигала его на момент сохранения.
      */
     private fun updateRecycling() {
-        viewModelScope.launch {
+        stockEntry.save {
             try {
                 val product = getState().currentProduct.product
                 val form = product.recycling
@@ -521,36 +485,6 @@ class WriteOffViewModel @Inject constructor(
         }
     }
 
-
-    private fun loadDataForDetailNomenclatura(title: String?) {
-        viewModelScope.launch {
-            if (title == null) {
-                updateState { state ->
-                    state.copy(
-                        bottomSheetState = state.bottomSheetState.copy(
-                            isOpenGroup = false
-                        )
-                    )
-                }
-                return@launch
-            }
-            val listBriefly = getDetailsName(name = title)
-            val currentBriefly =
-                mapperToBrieflyItem(title, listBriefly, settings = getState().settings)
-
-            updateState {
-                it.copy(
-                    bottomSheetState = it.bottomSheetState.copy(
-                        isOpenGroup = true,
-                    ),
-                    detailNomenclatura = it.detailNomenclatura.copy(
-                        detail = currentBriefly,
-                        productItems = listBriefly
-                    )
-                )
-            }
-        }
-    }
 
     override fun loadDataForEntryOrEdit(
         isOpen: Boolean,

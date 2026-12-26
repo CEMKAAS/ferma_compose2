@@ -69,19 +69,18 @@ private fun FeedAnimal.recipientSubtitle(grouped: Boolean = false, showHeads: Bo
 @Composable
 internal fun ServingRecipient(
     animal: FeedAnimal?, amount: Double, sum: Double, unit: String, cost: String?, single: Boolean,
-    showGroupSize: Boolean = false
+    showGroupSize: Boolean = false, showHeadCount: Boolean = false
 ) {
-    val group = animal?.takeIf { showGroupSize && (it.isGroup || it.heads > 1) }
-    val forGroup = group?.let {
+    val headCount = animal?.takeIf { showHeadCount || showGroupSize && (it.isGroup || it.heads > 1) }?.let {
         "На ${it.heads} " + it.heads.toLong().plural("голову", "головы", "голов")
     }
     val subtitle = listOfNotNull(
-        if (single) animal?.recipientSubtitle(showHeads = group == null)?.takeIf { it.isNotBlank() } else null,
+        if (single) animal?.recipientSubtitle(showHeads = headCount == null)?.takeIf { it.isNotBlank() } else null,
         if (!single) "${(portionRatio(amount, sum) * 100).percentText()} % порции" else null,
         if (animal != null && animal.heads > 1) "${(amount / animal.heads).pretty()} $unit на голову" else null
-    ).joinToString(if (group != null) "\n" else "  ·  ")
+    ).joinToString(if (headCount != null) "\n" else "  ·  ")
     FeedRow(FeedKind.Animal, animal?.name ?: "Недоступное животное", subtitle,
-        "${amount.pretty()} $unit", listOfNotNull(forGroup, cost).joinToString("\n"),
+        "${amount.pretty()} $unit", listOfNotNull(headCount, cost).joinToString("\n"),
         tile = { if (animal != null) RecipientTile(animal) else FeedTile(FeedKind.Animal) })
 }
 

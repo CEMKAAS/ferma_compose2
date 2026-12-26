@@ -24,6 +24,26 @@ class FeedMathTest {
         assertEquals(listOf(2.0, 2.0, 500.0), batch.parts.map { it.amount })
     }
 
+    @Test fun receiptSelectionUsesOnlyThatPurchasesPriceAndBalance() {
+        val receipts = stock.first().lots.map {
+            FeedStock(grain.copy(sourceId = it.id), it.amount, listOf(it))
+        }
+        val first = receipts.first().key
+        val second = receipts.last().key
+        val selected = FeedMath.recipe(receipts, listOf(FeedInput(second, 2.0)), rub)
+        assertEquals(60.0, selected.cost, 0.0)
+        assertEquals(2L, selected.parts.single().sourceId)
+        val mixed = FeedMath.recipe(receipts, listOf(FeedInput(first, 1.0), FeedInput(second, 2.0)), rub)
+        assertEquals(80.0, mixed.cost, 0.0)
+        assertEquals(10.0, mixed.parts.sumOf { it.allocated }, 0.0)
+        for (invalid in listOf(FeedInput(grain, 1.0), FeedInput(first, 3.0), FeedInput(grain.copy(sourceId = 3), 1.0))) {
+            assertThrows(IllegalArgumentException::class.java) { FeedMath.recipe(receipts, listOf(invalid), rub) }
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            FeedMath.recipe(receipts.take(1), listOf(FeedInput(grain, 1.0), FeedInput(first, 1.0)), rub)
+        }
+    }
+
     @Test fun rejectsOverdraftAndDuplicateInput() {
         for (request in listOf(listOf(FeedInput(grain, 7.1)), List(2) { FeedInput(grain, 5.0) },
             listOf(FeedInput(grain, Double.NaN)), listOf(FeedInput(grain, 0.0)), emptyList())) {

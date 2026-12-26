@@ -36,7 +36,19 @@ data class WarehouseItem(
     val title: String,
     val count: Double,
     val suffix: Suffix,
-    val countOfWarehouse: CountOfWarehouse
+    val countOfWarehouse: CountOfWarehouse,
+    val receipt: WarehouseReceipt? = null,
+    val reserved: Double = 0.0
+) {
+    val visibleByDefault get() = countOfWarehouse == CountOfWarehouse.Have || reserved > 0
+}
+
+data class WarehouseReceipt(
+    val id: Long,
+    val date: String,
+    val cost: Double,
+    val currency: Suffix,
+    val feedLink: PurchaseFeedLink?
 )
 
 enum class CountOfWarehouse {

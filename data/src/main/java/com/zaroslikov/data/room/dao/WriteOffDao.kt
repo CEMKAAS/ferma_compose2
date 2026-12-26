@@ -1,6 +1,7 @@
 package com.zaroslikov.data.room.dao
 
 import androidx.room.Dao
+import androidx.room.Embedded
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
@@ -18,18 +19,36 @@ import com.zaroslikov.data.room.table.ferma.WriteOffTable
 import com.zaroslikov.domain.models.enums.Suffix
 import kotlinx.coroutines.flow.Flow
 
+data class WriteOffJournalRow(
+    @Embedded val item: WriteOffTable,
+    val forFeed: Boolean,
+    val feedDisposal: Boolean
+)
+
 @Dao
-interface WriteOffDao {
+interface WriteOffDao : FeedReservationDao {
     @Query("""
         SELECT EXISTS(SELECT 1 FROM feed_ingredient WHERE writeOffId=:id)
             OR EXISTS(SELECT 1 FROM feed_consumption WHERE writeOffId=:id)
     """)
     suspend fun isFeedLinked(id: Long): Boolean
 
+    // Read movements and their links together so closing a batch never briefly exposes editable rows.
+    @Query("""
+        SELECT w.*,
+               EXISTS(SELECT 1 FROM feed_ingredient i WHERE i.writeOffId = w._id) AS forFeed,
+               EXISTS(SELECT 1 FROM feed_consumption c WHERE c.writeOffId = w._id) AS feedDisposal
+        FROM write_off_table w
+        WHERE w.idPT = :projectId
+        ORDER BY w.year DESC, w.month DESC, w.day DESC, w._id DESC
+    """)
+    fun observeJournal(projectId: Long): Flow<List<WriteOffJournalRow>>
+
     @Transaction
     suspend fun updateWriteOff(item: WriteOffTable) {
         if (isFeedLinked(item.id)) throw FeedSourceLocked()
         updateWriteOffRow(item)
+        checkFeedReservation(item)
     }
 
     @Transaction
@@ -111,8 +130,14 @@ interface WriteOffDao {
     @Query("SELECT category from write_off_table Where idPT=:id and category IS NOT NULL GROUP BY category")
     fun getItemsCategoryWriteOffList(id: Long): Flow<List<String>>
 
+    @Transaction
+    suspend fun insertWriteOff(item: WriteOffTable) {
+        insertWriteOffRow(item)
+        checkFeedReservation(item)
+    }
+
     @Insert(onConflict = OnConflictStrategy.Companion.IGNORE)
-    suspend fun insertWriteOff(item: WriteOffTable)
+    suspend fun insertWriteOffRow(item: WriteOffTable)
 
     @Update
     suspend fun updateWriteOffRow(item: WriteOffTable)
@@ -289,7 +314,8 @@ interface WriteOffDao {
         "SELECT COALESCE(SUM(count), 0) AS count," +
                 " count_suffix AS suffix" +
                 " FROM write_off_table" +
-                " WHERE idPT=:id and title=:name and status=0 AND recycling_id IS NULL"
+                " WHERE idPT=:id and title=:name and status=0 AND recycling_id IS NULL" +
+                " AND NOT EXISTS (SELECT 1 FROM feed_ingredient i WHERE i.writeOffId = write_off_table._id)"
     )
     fun getAnalysisWriteOffOwnNeedsAllTime(id: Long, name: String): Flow<CountSuffixDto>
 
@@ -337,6 +363,7 @@ interface WriteOffDao {
                 " printf('%04d-%02d-%02d', year, month, day) AS date" +
                 " FROM write_off_table" +
                 " WHERE idPT=:id and title=:name AND status=:status AND recycling_id IS NULL AND product_origin = 0" +
+                " AND NOT EXISTS (SELECT 1 FROM feed_ingredient i WHERE i.writeOffId = write_off_table._id)" +
                 " AND DATE(printf('%04d-%02d-%02d', year, month, day))" +
                 " BETWEEN DATE(:dateBegin) AND DATE(:dateEnd)"
     )

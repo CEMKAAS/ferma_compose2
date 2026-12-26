@@ -26,26 +26,24 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.repository.*
+import java.time.format.DateTimeFormatter
 
 internal fun FeedKey.source() = if (origin == ProductOrigin.ADD) "Своя продукция" else "Покупка"
 
 internal fun FeedKey.kind() = if (origin == ProductOrigin.ADD) FeedKind.Own else FeedKind.Buy
 
+private val receiptDate = DateTimeFormatter.ofPattern("dd.MM.yyyy")
+
 @Composable
 private fun FeedStock.stockSubtitle(ui: FeedUi): String {
     val unit = key.suffix.unitText()
-    val receiptCount = lots.distinctBy { it.id }.size
-    val price = when {
-        key.origin == ProductOrigin.ADD -> ""
-        receiptCount > 1 -> "  ·  Партий: $receiptCount"
-        receiptCount == 0 || available <= 0 -> ""
-        else -> {
-            val currency = lots.last().currency ?: ui.currency
-            val unitPrice = lots.sumOf { it.cost } / available
-            "  ·  ${unitPrice.cash()} ${currency.unitText()}/$unit"
-        }
-    }
-    return "${available.pretty()} $unit$price"
+    val amount = "${available.pretty()} $unit"
+    if (key.origin == ProductOrigin.ADD || lots.isEmpty() || available <= 0) return amount
+    val lot = lots.first()
+    val currency = lot.currency ?: ui.currency
+    val unitPrice = lots.sumOf { it.cost } / available
+    val date = lot.date?.let { "  ·  ${it.format(receiptDate)}" }.orEmpty()
+    return "$amount  ·  ${unitPrice.cash()} ${currency.unitText()}/$unit\nПокупка №${lot.id}$date"
 }
 
 @Composable
@@ -94,7 +92,7 @@ private fun recipePage(
     var rename by remember { mutableStateOf(false) }
     var search by remember { mutableStateOf("") }
     var mix by remember { mutableStateOf(previous.size > 1) }
-    var selecting by remember { mutableStateOf(previous.isEmpty()) }
+    var selecting by remember { mutableStateOf(previous.isEmpty() || previous.keys.any { it !in byKey }) }
     var review by remember { mutableStateOf<FeedBatch?>(null) }
     val feeding = remember { PortionDraft() }
     var changed by remember { mutableStateOf(false) }
@@ -129,8 +127,9 @@ private fun recipePage(
                 }
             }
             FeedSearch(search, "Поиск по остаткам") { search = it }
+            if (missing.isNotEmpty()) FeedNote("Выберите замену для недоступных ингредиентов или снимите их с выбора.")
             missing.forEach { key ->
-                FeedRow(key.kind(), key.title, "Нет на складе", checked = true) { select(split.edit(key, null)) }
+                FeedRow(key.kind(), key.receiptTitle(), "Нет на складе", checked = true) { select(split.edit(key, null)) }
             }
             val visible = stock.filter { it.key.title.contains(search.trim(), ignoreCase = true) }
             if (stock.isEmpty()) {
@@ -151,8 +150,14 @@ private fun recipePage(
                         val key = row.key
                         FeedRow(key.kind(), key.title, "Остаток ${row.stockSubtitle(ui)}", checked = key in keys,
                             tile = { ProductTile(key.kind()) }) {
+                            val replace = missing.singleOrNull { it.copy(sourceId = key.sourceId) == key }
                             select(when {
                                 key in keys -> split.edit(key, null)
+                                replace != null -> {
+                                    weights = weights + (key to weights[replace].orEmpty())
+                                    FeedSplit(split.fields.mapKeys { if (it.key == replace) key else it.key },
+                                        split.percent, split.total)
+                                }
                                 mix -> split.edit(key, "")
                                 else -> FeedSplit(mapOf(key to ""))
                             })
@@ -399,7 +404,7 @@ private fun MixSummary(recipe: FeedRecipe, currency: String, price: String, shar
                             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Spacer(Modifier.size(8.dp).background(color, RoundedCornerShape(8.dp)))
                             val percent = shares?.get(key)?.number() ?: (value / recipe.quantity * 100)
-                            Text("${key.title}  ${percent.percentText()}% - ${value.pretty()} $unit",
+                            Text("${key.receiptTitle()}  ${percent.percentText()}% - ${value.pretty()} $unit",
                                 style = MaterialTheme.typography.labelMedium)
                         }
                     }

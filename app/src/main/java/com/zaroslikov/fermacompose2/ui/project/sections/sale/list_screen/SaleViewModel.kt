@@ -2,6 +2,7 @@ package com.zaroslikov.fermacompose2.ui.project.sections.sale.list_screen
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.StockEntryGuard
 import com.zaroslikov.domain.models.DomainSaleTable
 import com.zaroslikov.domain.models.dto.add.DomainAddItemDto
 import com.zaroslikov.domain.models.dto.template.DomainSaleTemplateDto
@@ -77,6 +78,7 @@ class SaleViewModel @Inject constructor(
 ) {
 
     private val _itemIdPT: Long = checkNotNull(savedStateHandle[SaleDestination.itemIdArg])
+    internal val stockEntry = StockEntryGuard(viewModelScope)
 
     init {
         loadData()
@@ -345,14 +347,17 @@ class SaleViewModel @Inject constructor(
     }
 
 
-    override fun insert() {
-        viewModelScope.launch {
+    override fun insert() = insertSale(scanAgain = false)
+
+    internal fun insertSale(scanAgain: Boolean) {
+        stockEntry.save {
             val currentProduct = getState().currentProduct
             saleRepository.insertSale(currentProduct.toDomainMap())
             yandexMetricRepository.metricSale(currentProduct)
-            if (currentProduct.template.isTemplateEntry)
+            if (currentProduct.template.isTemplateEntry) {
                 sendIntent(SaleListIntent.OpenTemplateBottomSheetClick(false))
-            else {
+                if (scanAgain) onQrCodeIntent(QrCodeIntent.OpenScannerQrCodeBottomSheetClick(true))
+            } else {
                 showSnackbar(ProductOperation.ADD)
                 loadDataForEntryOrEdit(false, null)
             }
@@ -360,7 +365,7 @@ class SaleViewModel @Inject constructor(
     }
 
     override fun update() {
-        viewModelScope.launch {
+        stockEntry.save {
             saleRepository.updateSale(getState().currentProduct.toDomainMap())
             if (getState().productDetail != null)
                 updateState { it.copy(productDetail = getState().currentProduct.toDomainMap()) }

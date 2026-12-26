@@ -10,8 +10,17 @@ import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.DomainWriteOffTable
 import kotlinx.coroutines.flow.Flow
 
+data class WriteOffJournal(
+    val items: List<DomainWriteOffTable>,
+    val feedIds: Set<Long>,
+    val feedDisposalIds: Set<Long>
+) {
+    fun isFeedLinked(id: Long) = id in feedIds || id in feedDisposalIds
+}
+
 interface WriteOffRepository {
     suspend fun isFeedLinked(id: Long): Boolean
+    fun observeJournal(projectId: Long): Flow<WriteOffJournal>
 
     fun getAllWriteOffTableForExport(): Flow<List<DomainWriteOffTable>>
 

@@ -5,11 +5,13 @@ import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.Serializable
+import java.time.LocalDate
 import java.time.LocalDateTime
 
-data class FeedKey(val title: String, val origin: ProductOrigin, val suffix: Suffix)
+data class FeedKey(val title: String, val origin: ProductOrigin, val suffix: Suffix, val sourceId: Long? = null)
 data class FeedStock(val key: FeedKey, val available: Double, val lots: List<FeedLot>)
-data class FeedLot(val id: Long, val amount: Double, val cost: Double, val allocated: Double, val currency: Suffix?)
+data class FeedLot(val id: Long, val amount: Double, val cost: Double, val allocated: Double, val currency: Suffix?,
+                   val date: LocalDate? = null)
 data class FeedInput(val key: FeedKey, val amount: Double, val kgPerUnit: Double? = null)
 data class FeedAnimal(val id: Long, val name: String, val heads: Int, val dailyKg: Double,
                       val herdId: Long?, val herdName: String?,
@@ -17,7 +19,8 @@ data class FeedAnimal(val id: Long, val name: String, val heads: Int, val dailyK
                       val breed: String? = null, val sex: Boolean? = null,
                       val imagePath: String? = null, val currentIcon: AppIcon? = null,
                       val foodDay: Double = dailyKg / heads.coerceAtLeast(1),
-                      val foodDaySuffix: Suffix = Suffix.KILOGRAM_DAY)
+                      val foodDaySuffix: Suffix = Suffix.KILOGRAM_DAY,
+                      val pregnant: Boolean = false)
 data class FeedIngredient(val input: FeedInput, val quantity: Double, val cost: Double)
 data class FeedShare(val animalId: Long, val name: String, val heads: Int, val quantity: Double,
                      val cost: Double, val charged: Double)

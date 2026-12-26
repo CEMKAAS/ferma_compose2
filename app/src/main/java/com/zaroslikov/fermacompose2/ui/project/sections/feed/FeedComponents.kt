@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -199,13 +200,13 @@ internal fun FeedRow(
 
 @Composable
 internal fun FeedBar(progress: Float, color: Color = Color(0xFF0BA878), modifier: Modifier = Modifier,
-                     track: Color = Color(0xFFECECEC)) {
+                     track: Color = Color(0xFFECECEC), brush: Brush = SolidColor(color)) {
     val ratio = progress.coerceIn(0f, 1f)
     val rail = RoundedCornerShape(50)
     Box(modifier.fillMaxWidth().height(6.dp).background(track, rail).semantics {
         progressBarRangeInfo = ProgressBarRangeInfo(ratio, 0f..1f)
     }) {
-        Box(Modifier.fillMaxHeight().fillMaxWidth(ratio).background(color, rail))
+        Box(Modifier.fillMaxHeight().fillMaxWidth(ratio).background(brush, rail))
     }
 }
 

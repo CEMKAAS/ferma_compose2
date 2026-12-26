@@ -30,6 +30,21 @@ class FeedRecipeDraftTest {
     }
 
     @Test
+    fun previewKeepsSeparatePurchaseWeightsForSameTitle() {
+        val first = bags.copy(sourceId = 8)
+        val second = bags.copy(sourceId = 9)
+        val inputs = listOf(FeedInput(second, 2.0, 5.0), FeedInput(first, 1.0, 20.0))
+        val stock = listOf(
+            FeedStock(first, 4.0, listOf(FeedLot(8, 4.0, 400.0, 0.0, rub))),
+            FeedStock(second, 3.0, listOf(FeedLot(9, 3.0, 150.0, 0.0, rub)))
+        )
+        val preview = FeedMath.recipe(stock, inputs, rub).previewBatch("Комбикорм", inputs, rub)
+        assertEquals(inputs, preview.ingredients.map { it.input })
+        assertEquals(listOf(10.0, 20.0), preview.ingredients.map { it.quantity })
+        assertEquals(listOf(100.0, 100.0), preview.ingredients.map { it.cost })
+    }
+
+    @Test
     fun previewKeepsLotCostsAndNativeUnitsWhenSplittingAcrossBags() {
         val inputs = listOf(FeedInput(grain, 2000.0), FeedInput(bags, 1.5, 40.0))
         val stock = listOf(

@@ -18,7 +18,7 @@ import com.zaroslikov.domain.models.enums.Suffix
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface RecyclingDao {
+interface RecyclingDao : FeedReservationDao {
     @Query("""
         SELECT EXISTS(SELECT 1 FROM feed_ingredient WHERE origin=0 AND sourceId=:id)
     """)
@@ -158,7 +158,13 @@ interface RecyclingDao {
     suspend fun updateRecyclingProductRow(item: RecyclingProductTable)
 
     @Insert
-    suspend fun insertIngredients(items: List<WriteOffTable>)
+    suspend fun insertIngredientRows(items: List<WriteOffTable>)
+
+    @Transaction
+    suspend fun insertIngredients(items: List<WriteOffTable>) {
+        insertIngredientRows(items)
+        items.forEach { checkFeedReservation(it) }
+    }
 
     @Update
     suspend fun updateRecyclingRow(item: RecyclingTable)
@@ -238,7 +244,8 @@ interface RecyclingDao {
         if (products.any { !it.second }) reopenRecycling(old.id)
         updateRecyclingRow(recycling.copy(idPT = idPT))
         deleteIngredients(old.id)
-        insertIngredients(ingredients.map { it.copy(id = 0, recyclingId = old.id, idPT = idPT) })
+        val replacement = ingredients.map { it.copy(id = 0, recyclingId = old.id, idPT = idPT) }
+        insertIngredients(replacement)
 
         val existing = getRecyclingProducts(old.id).associateBy { it.id }
         val keptIds = products.map { it.first.id }.toSet()
@@ -298,6 +305,8 @@ interface RecyclingDao {
                     productId, readyDay, readyMonth, readyYear, product.readyHour, product.readyMinute
                 )
         }
+        // A previous output with the same title might have been removed or reduced.
+        if (existing.values.any { it.addId != null }) replacement.forEach { checkFeedReservation(it) }
     }
 
     /**

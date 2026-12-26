@@ -79,7 +79,7 @@ internal fun FeedDetails(
                 last?.disposal == true -> "Утилизировано ${last.quantity.pretty()} $unit."
                 last != null -> null
                 batch.legacyId != null -> "Корм перенесён из покупок."
-                else -> "Партия создана. Сырьё списано со склада. " +
+                else -> "Сырьё в резерве до окончания партии. " +
                     if (batch.next != null) "Выдача начнётся по расписанию." else "Корм пока не выдавался."
             }
             if (note != null) FeedNote(note, icon = Icons.Outlined.Check)
