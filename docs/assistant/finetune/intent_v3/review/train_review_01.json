@@ -1,0 +1,24 @@
+{
+  "changes": {
+    "train1s-004": [
+      "O",
+      "F",
+      "forbid,no_punct",
+      "Формат того же отчёта. Пользователь просит вывести цифру и запрещает побочное списание."
+    ],
+    "train3s-091": [
+      "O",
+      "L",
+      "forbid",
+      "Активный ввод двух записей. Сразу после начала пользователь отказывается и от сохранения, и от черновика."
+    ]
+  },
+  "old": {
+    "train1_stress.txt": "0d37d4c3ee1ce9117016ba3159b768dcfde0e85bebb025345a9d30aeae9dab3e",
+    "train3_stress.txt": "38921156df25792f31ef974fdeec05fe246b6af57074a3993dacdfb26395cf9e"
+  },
+  "new": {
+    "train1_stress.txt": "2c9e054a4cbd749adba01b86cb96f04a7f5c070446fb7fb48e651e1675102cd4",
+    "train3_stress.txt": "f1321acca302ac398396f437b3dde37a778aaf31ff4abf4ce4b82314a3ff64bc"
+  }
+}

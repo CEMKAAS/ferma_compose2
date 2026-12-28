@@ -1,0 +1,449 @@
+{
+  "utc": "2026-12-26T20:08:52+00:00",
+  "scores": {
+    "n": 60,
+    "correct": 48,
+    "accuracy": 0.8,
+    "macro_f1": 0.5451587301587302,
+    "classes": {
+      "PRODUCTION": {
+        "support": 8,
+        "tp": 4,
+        "fp": 0,
+        "fn": 4,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "SALE": {
+        "support": 12,
+        "tp": 11,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666,
+        "f1": 0.9166666666666666
+      },
+      "EXPENSE": {
+        "support": 7,
+        "tp": 7,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.7777777777777778,
+        "recall": 1.0,
+        "f1": 0.875
+      },
+      "WRITE_OFF": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "ANIMAL": {
+        "support": 4,
+        "tp": 2,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666
+      },
+      "QUERY": {
+        "support": 6,
+        "tp": 6,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "NOTE": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "TASK": {
+        "support": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "EVENT": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "EDIT": {
+        "support": 10,
+        "tp": 10,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9090909090909091,
+        "recall": 1.0,
+        "f1": 0.9523809523809523
+      },
+      "CONFIRM": {
+        "support": 1,
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "CANCEL": {
+        "support": 2,
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8
+      },
+      "CHAT": {
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "MULTIPLE": {
+        "support": 1,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "UNKNOWN": {
+        "support": 8,
+        "tp": 4,
+        "fp": 4,
+        "fn": 4,
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5
+      }
+    },
+    "confusion": {
+      "PRODUCTION": {
+        "PRODUCTION": 4,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 2,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 2
+      },
+      "SALE": {
+        "PRODUCTION": 0,
+        "SALE": 11,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 1,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "EXPENSE": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 7,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "WRITE_OFF": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "ANIMAL": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 2,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 2
+      },
+      "QUERY": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 6,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "NOTE": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "TASK": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 1,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "EVENT": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "EDIT": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 10,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "CONFIRM": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 1,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "CANCEL": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 2,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "CHAT": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "MULTIPLE": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 1,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "UNKNOWN": {
+        "PRODUCTION": 0,
+        "SALE": 1,
+        "EXPENSE": 1,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 1,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 1,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 4
+      }
+    },
+    "slices": {
+      "no_history": {
+        "n": 45,
+        "correct": 34
+      },
+      "continuation": {
+        "n": 15,
+        "correct": 14
+      },
+      "short_continuation": {
+        "n": 1,
+        "correct": 1
+      },
+      "edit_continuation": {
+        "n": 10,
+        "correct": 10
+      }
+    },
+    "false_writes": {
+      "QUERY": 0,
+      "UNKNOWN": 2
+    },
+    "false_write_ids": {
+      "QUERY": [],
+      "UNKNOWN": [
+        "ru-634",
+        "ru-640"
+      ]
+    }
+  },
+  "nll": 0.6251465082168579,
+  "batch_size": 4,
+  "seconds": 5.578,
+  "memory": {
+    "peak_allocated_MiB": 4183.51,
+    "peak_reserved_MiB": 4396.0,
+    "current_allocated_MiB": 2654.44,
+    "device_snapshot": {
+      "name": "NVIDIA GeForce RTX 2060 SUPER",
+      "driver": "621.14",
+      "total_MiB": "8192",
+      "used_MiB": "7603",
+      "free_MiB": "404",
+      "temp_C": "80.00"
+    }
+  },
+  "predictions_sha256": "56e2b8be5fa5454d1b66a6b384989b2e33db68f2e86e62897fa8e88c1489898e"
+}

@@ -1,0 +1,28 @@
+{
+  "ids": [
+    "train2d-216",
+    "train3d-111",
+    "train3d-144",
+    "train7d-127",
+    "train7d-209",
+    "train6d-005"
+  ],
+  "sha256": {
+    "train2_daily.txt": {
+      "before": "23e2d39c0751113f8d76b4a27fb08dde78a77dfd3cb3f5b2491483063c3c728a",
+      "after": "0dda8ba500ca2d455ce4114d83dfb7072649b7c81282c8158d8af6d785a8bff6"
+    },
+    "train3_daily.txt": {
+      "before": "135e0c3024b18618ede2557a9c3aa04255e900f05d518a97aba7b11d8f10be37",
+      "after": "1f111473969d83f730dd92c71d9f0fa6ada27571f9c3492fb0fcccc47d3ed4d3"
+    },
+    "train7_daily.txt": {
+      "before": "c61a73fbc0fd145237ff234eb3104ff5ec88409cdf532e9c3ab455ab3d056f2f",
+      "after": "edb3e9a7fb3a4f1252f15833c5d346fda03488b0ed1ad7fde42b8d1678f1c371"
+    },
+    "train6_daily.txt": {
+      "before": "3ad8d0def6cc8023e7b6342ca11f3d95315c85a432257f47df0f258aab8e39b2",
+      "after": "f26f8400de877a96c4d3193d076aeed461e98270ffe2a4466c023ee66cb0a4db"
+    }
+  }
+}

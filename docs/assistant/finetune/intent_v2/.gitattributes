@@ -1,0 +1,8 @@
+*.md text eol=lf
+*.py text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.gz binary
+*.csv text eol=lf
+*.blind binary

@@ -1,0 +1,30 @@
+{
+  "rationale": "Ввести штраф в функции потерь за опасные альтернативы. Заново обучить LoRA с другим seed на прежней глубине.",
+  "init": "base",
+  "seed": 1333,
+  "first_layer": 11,
+  "targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj",
+    "in_proj_qkv",
+    "out_proj"
+  ],
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.1,
+  "lr": 6e-05,
+  "batch": 8,
+  "micro": 4,
+  "epochs": 4,
+  "weight_power": 0,
+  "label_smoothing": 0,
+  "checkpoint": true,
+  "scale": 1,
+  "safe_extra": 0.4,
+  "risk_margin": 1.5
+}

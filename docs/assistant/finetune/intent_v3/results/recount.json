@@ -1,0 +1,79 @@
+{
+  "checks": {
+    "sha256": 57,
+    "codes": 1,
+    "selection": 155,
+    "dev": 187,
+    "mandatory": 8,
+    "targets": 5,
+    "no_increase": 10,
+    "decisions": 4,
+    "previous": 3,
+    "subsets": 250,
+    "high_confidence": 8,
+    "rates": 13448,
+    "points": 12213,
+    "ci95": 201843,
+    "matrices": 860,
+    "scores": 56760,
+    "classes": 64500,
+    "paired_ids": 5037,
+    "paired": 3350,
+    "dialogues": 128,
+    "risk_ids": 4056,
+    "risk_blocks": 2496,
+    "risk_deltas": 14976,
+    "pairs": 28,
+    "pair_effect": 16,
+    "control": 100
+  },
+  "failures": 0,
+  "examples": [],
+  "abs_tol": 1e-12,
+  "max_abs": 4.440892098500626e-16,
+  "sha256": {
+    "selection.json": "500635f4ff06b7495b6994434dc977ded82993840fb89fb62a5220ae98aea702",
+    "metrics.json": "1f15a16540b163ce0dfa55d3e1840d818b7c4cc2f49f53b8600b8411acea914c",
+    "independent.json": "72bd16b30e370413809523dcd475ce9e8114017d859d7635860925a0835f3498",
+    "slices.json": "c8ac2b688febcc47428a59baa00af5aed1de2e8e87356d8b9a1cb0d78bd893be"
+  },
+  "winner": "run1/epoch3",
+  "gates": {
+    "mandatory": {
+      "overall": true,
+      "daily": true,
+      "macro_f1": true,
+      "EDIT": true,
+      "CANCEL": true,
+      "QUERY": true,
+      "write_QUERY": true,
+      "write_UNKNOWN": true
+    },
+    "propose_13_4": true,
+    "targets": {
+      "overall": false,
+      "stress": true,
+      "short": true,
+      "whole": true,
+      "false_confirm": false
+    },
+    "no_increase": {
+      "v1": {
+        "write_QUERY": true,
+        "write_UNKNOWN": true,
+        "false_CONFIRM": true,
+        "danger": true,
+        "tagged_danger": true
+      },
+      "v2": {
+        "write_QUERY": true,
+        "write_UNKNOWN": true,
+        "false_CONFIRM": true,
+        "danger": true,
+        "tagged_danger": true
+      }
+    },
+    "goal": false,
+    "section_5_5": false
+  }
+}

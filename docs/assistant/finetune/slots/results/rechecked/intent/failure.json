@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-28T06:55:53.249+00:00",
+  "kind": "check_intent",
+  "seconds": 4.172000000005937,
+  "reason": "cannot import name 'LABELS' from 'dataset' (D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\finetune\\slots\\post\\dataset.py)",
+  "error": "ImportError"
+}

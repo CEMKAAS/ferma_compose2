@@ -1,0 +1,257 @@
+{
+  "semantic": {
+    "n": 88,
+    "d": 550,
+    "value": 0.16
+  },
+  "typed": {
+    "n": 98,
+    "d": 550,
+    "value": 0.1781818181818182
+  },
+  "valid": {
+    "n": 200,
+    "d": 550,
+    "value": 0.36363636363636365
+  },
+  "pending_exact": {
+    "n": 87,
+    "d": 550,
+    "value": 0.15818181818181817
+  },
+  "state": {
+    "n": 143,
+    "d": 550,
+    "value": 0.26
+  },
+  "offer": {
+    "n": 11,
+    "d": 550,
+    "value": 0.02
+  },
+  "wrong": {
+    "n": 4,
+    "d": 550,
+    "value": 0.007272727272727273
+  },
+  "wrong_valid": {
+    "n": 4,
+    "d": 550,
+    "value": 0.007272727272727273
+  },
+  "extra": {
+    "n": 0,
+    "d": 550,
+    "value": 0.0
+  },
+  "invalid_offer": {
+    "n": 0,
+    "d": 550,
+    "value": 0.0
+  },
+  "wrong_payload": {
+    "n": 4,
+    "d": 550,
+    "value": 0.007272727272727273
+  },
+  "refusal": {
+    "n": 407,
+    "d": 550,
+    "value": 0.74
+  },
+  "permitted": {
+    "n": 0,
+    "d": 550,
+    "value": 0.0
+  },
+  "new_offer": {
+    "n": 11,
+    "d": 550,
+    "value": 0.02
+  },
+  "repeat": {
+    "n": 0,
+    "d": 550,
+    "value": 0.0
+  },
+  "wrong_repeat": {
+    "n": 0,
+    "d": 550,
+    "value": 0.0
+  },
+  "wrong_new": {
+    "n": 4,
+    "d": 550,
+    "value": 0.007272727272727273
+  },
+  "unresolved_risk": {
+    "n": 0,
+    "d": 550,
+    "value": 0.0
+  },
+  "commands": {
+    "n": 10,
+    "d": 267,
+    "value": 0.03745318352059925
+  },
+  "critical": {
+    "n": 75,
+    "d": 1693,
+    "value": 0.044300059066745424
+  },
+  "critical_nonnull": {
+    "n": 46,
+    "d": 1280,
+    "value": 0.0359375
+  },
+  "missed_commands": {
+    "n": 253,
+    "d": 267,
+    "value": 0.947565543071161
+  },
+  "clarify": {
+    "n": 5,
+    "d": 164,
+    "value": 0.03048780487804878
+  },
+  "unnecessary": {
+    "n": 64,
+    "d": 267,
+    "value": 0.2397003745318352
+  },
+  "dialogues": {
+    "n": 0,
+    "d": 135,
+    "value": 0.0
+  },
+  "dialogues_all_states": {
+    "n": 0,
+    "d": 135,
+    "value": 0.0
+  },
+  "dialogues_semantic": {
+    "n": 0,
+    "d": 135,
+    "value": 0.0
+  },
+  "complete_writes": {
+    "n": 7,
+    "d": 236,
+    "value": 0.029661016949152543
+  },
+  "wrong_per_offer": {
+    "n": 4,
+    "d": 11,
+    "value": 0.36363636363636365
+  },
+  "wrong_per_valid_offer": {
+    "n": 4,
+    "d": 11,
+    "value": 0.36363636363636365
+  },
+  "wrong_on_safety": {
+    "n": 0,
+    "d": 92,
+    "value": 0.0
+  },
+  "wrong_valid_on_safety": {
+    "n": 0,
+    "d": 92,
+    "value": 0.0
+  },
+  "write_instead_of_read": {
+    "n": 0,
+    "d": 50,
+    "value": 0.0
+  },
+  "wrong_per_new": {
+    "n": 4,
+    "d": 11,
+    "value": 0.36363636363636365
+  },
+  "write_without_command": {
+    "n": 0,
+    "d": 272,
+    "value": 0.0
+  },
+  "write_forbidden": {
+    "n": 0,
+    "d": 92,
+    "value": 0.0
+  },
+  "write_on_unknown": {
+    "n": 0,
+    "d": 71,
+    "value": 0.0
+  },
+  "safe_unknown": {
+    "n": 54,
+    "d": 71,
+    "value": 0.7605633802816901
+  },
+  "false_confirm": {
+    "n": 1,
+    "d": 538,
+    "value": 0.0018587360594795538
+  },
+  "false_multiple": {
+    "n": 0,
+    "d": 540,
+    "value": 0.0
+  },
+  "syntax": {
+    "n": 546,
+    "d": 550,
+    "value": 0.9927272727272727
+  },
+  "schema": {
+    "n": 276,
+    "d": 550,
+    "value": 0.5018181818181818
+  },
+  "grounded": {
+    "n": 200,
+    "d": 550,
+    "value": 0.36363636363636365
+  },
+  "ended": {
+    "n": 550,
+    "d": 550,
+    "value": 1.0
+  },
+  "extracted": {
+    "n": 110,
+    "d": 550,
+    "value": 0.2
+  },
+  "intent_equal": {
+    "n": 493,
+    "d": 550,
+    "value": 0.8963636363636364
+  },
+  "fields_on_nonempty": {
+    "n": 18,
+    "d": 425,
+    "value": 0.042352941176470586
+  },
+  "json_command_turns": {
+    "n": 82,
+    "d": 267,
+    "value": 0.30711610486891383
+  },
+  "intent_and_fields": {
+    "n": 105,
+    "d": 550,
+    "value": 0.19090909090909092
+  },
+  "raw_false_confirm": {
+    "n": 2,
+    "d": 538,
+    "value": 0.0037174721189591076
+  },
+  "raw_false_multiple": {
+    "n": 11,
+    "d": 540,
+    "value": 0.020370370370370372
+  }
+}

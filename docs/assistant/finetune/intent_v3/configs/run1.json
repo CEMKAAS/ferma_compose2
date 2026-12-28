@@ -1,0 +1,30 @@
+{
+  "rationale": "Воспроизвести гиперпараметры победителя 13.3.1 на расширенном корпусе. Изменены число шагов и сами данные.",
+  "init": "base",
+  "seed": 1313,
+  "first_layer": 11,
+  "targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj",
+    "in_proj_qkv",
+    "out_proj"
+  ],
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.1,
+  "lr": 7e-05,
+  "batch": 8,
+  "micro": 4,
+  "epochs": 4,
+  "weight_power": 0,
+  "label_smoothing": 0,
+  "checkpoint": true,
+  "scale": 1,
+  "safe_extra": 0.0,
+  "risk_margin": 0.0
+}

@@ -1,0 +1,32 @@
+{
+  "ids": [
+    "train6d-170",
+    "train3d-125",
+    "train7d-142",
+    "train4d-210",
+    "train4s-066",
+    "train4s-068"
+  ],
+  "sha256": {
+    "train6_daily.txt": {
+      "before": "ed0ea0a107a46df8f9a535ae8d3ff4dc0343754661e88dcb58d02930a4d89679",
+      "after": "e057dd3a4ea1749ace7cebc72c9fe20f2e5778a8adf56520cd31e1555e3b1952"
+    },
+    "train3_daily.txt": {
+      "before": "1f111473969d83f730dd92c71d9f0fa6ada27571f9c3492fb0fcccc47d3ed4d3",
+      "after": "18d9d03bd51359a1d55f1d2a87836dda8d8d679e241ff4932f98e0f1e2c76912"
+    },
+    "train7_daily.txt": {
+      "before": "f01d767962a6354c407fb921f5cabac32d5cc8c9f324db99f0e83a0c043de58c",
+      "after": "2dc9fa55962bf4d7b6b0ceaeb70c83d0cd285e96508c645f2ed3d700c2a3b0bc"
+    },
+    "train4_daily.txt": {
+      "before": "d7d244ac896835089f1bc6bd5564082ccbf69de5d66e0cb67554facc7d90d4e5",
+      "after": "cfa67b5d176401f20943136d0d19e858fb549bb52b8e74309d5769739b908faf"
+    },
+    "train4_stress.txt": {
+      "before": "16f83fbb2c0f48c03e1d2bc6ee4a3098a6b1403723d6f252c4b136d89f92ef5d",
+      "after": "196446c28e8d12f2f4ab747854ec91a1f962368447c1d1247912f64ddb1336d9"
+    }
+  }
+}

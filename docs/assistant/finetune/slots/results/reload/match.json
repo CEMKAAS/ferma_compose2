@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-28T06:55:41.085+00:00",
+  "winner": "run1/epoch4",
+  "selection_sha256": "9a05fc714a79510c792da7d591253ac87c647bca1b4051b96d5df5c1b1e95eb1",
+  "end_sha256": "a0402583022362a5127d89a4c1aeb454fd7a168d9171162cd6555b51fc7af3b8",
+  "start_sha256": "a58381cb2d4d8cffff79bcd9defb8d5254931b5edb15ab5662b173e3bb5120d0",
+  "telemetry_sha256": "c6590ede6e02551bece1e01b152e1dc56be0f7265304f4a29b85ad4ded040811",
+  "original_sha256": "16b06e86806f1dad55052d5f925252306a0a72647388b6f06fea44aa1be8325d",
+  "reloaded_sha256": "0b67af32aba13c6524dbc82df7dd58be7051afb1a17b9f3502187c55198b77ad",
+  "n": 550,
+  "identical": 550,
+  "inputs": 550,
+  "tokenwise": 550,
+  "logitwise": 550
+}

@@ -1,0 +1,1267 @@
+{
+  "previous": 3367,
+  "new": 1000,
+  "norm_full": [],
+  "norm_last": [
+    {
+      "key": [
+        "380"
+      ],
+      "new": [
+        "grain-003",
+        "ridge-045"
+      ],
+      "old": [],
+      "parts": [
+        "daily",
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "в пятницу"
+      ],
+      "new": [
+        "grain-021",
+        "grain-024"
+      ],
+      "old": [],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "по месяцам"
+      ],
+      "new": [
+        "grain-041",
+        "grain-083"
+      ],
+      "old": [],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "подтверждаю"
+      ],
+      "new": [
+        "grain-057"
+      ],
+      "old": [
+        "reply-0063",
+        "end-0206"
+      ],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "46"
+      ],
+      "new": [
+        "grain-062"
+      ],
+      "old": [
+        "reply-0028"
+      ],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "60"
+      ],
+      "new": [
+        "grain-074"
+      ],
+      "old": [
+        "end-0175"
+      ],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "ага годится"
+      ],
+      "new": [
+        "grain-095",
+        "pond-034"
+      ],
+      "old": [],
+      "parts": [
+        "daily",
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "ага сохраняй"
+      ],
+      "new": [
+        "hay-005",
+        "ridge-050"
+      ],
+      "old": [],
+      "parts": [
+        "daily",
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "за май"
+      ],
+      "new": [
+        "hay-009",
+        "hay-045"
+      ],
+      "old": [],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "все верно"
+      ],
+      "new": [
+        "hay-022"
+      ],
+      "old": [
+        "reply-0046"
+      ],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "900"
+      ],
+      "new": [
+        "hay-026",
+        "pond-059"
+      ],
+      "old": [],
+      "parts": [
+        "daily",
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "18"
+      ],
+      "new": [
+        "hay-032"
+      ],
+      "old": [
+        "reply-0061"
+      ],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "верно"
+      ],
+      "new": [
+        "hay-060"
+      ],
+      "old": [
+        "reply-0012",
+        "reply-0167",
+        "end-0229"
+      ],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "12"
+      ],
+      "new": [
+        "hay-067",
+        "hive-064",
+        "ridge-012",
+        "ridge-018"
+      ],
+      "old": [],
+      "parts": [
+        "daily",
+        "stress"
+      ],
+      "histories": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "да"
+      ],
+      "new": [
+        "hay-102",
+        "hive-041",
+        "hive-095",
+        "grain-019",
+        "grain-031",
+        "pond-066",
+        "pond-082"
+      ],
+      "old": [
+        "ru-038",
+        "ru-156",
+        "reply-0174",
+        "reply-0051",
+        "reply-0120",
+        "reply-0144",
+        "reply-0003",
+        "dev-0085",
+        "end-0212"
+      ],
+      "parts": [
+        "daily",
+        "stress"
+      ],
+      "histories": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "за июль"
+      ],
+      "new": [
+        "hive-007",
+        "hive-021"
+      ],
+      "old": [],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "только яблочный"
+      ],
+      "new": [
+        "hive-029",
+        "hive-063"
+      ],
+      "old": [],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "а за второй"
+      ],
+      "new": [
+        "hive-085",
+        "hive-101"
+      ],
+      "old": [],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "6"
+      ],
+      "new": [
+        "hive-098"
+      ],
+      "old": [
+        "reply-0041"
+      ],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "за вчера"
+      ],
+      "new": [
+        "pond-003",
+        "pond-007"
+      ],
+      "old": [
+        "end-0235"
+      ],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "за минувшую осень"
+      ],
+      "new": [
+        "pond-023",
+        "pond-025"
+      ],
+      "old": [],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "в субботу"
+      ],
+      "new": [
+        "pond-036",
+        "pond-076"
+      ],
+      "old": [],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "только лещ"
+      ],
+      "new": [
+        "pond-068",
+        "pond-084"
+      ],
+      "old": [],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "только белую"
+      ],
+      "new": [
+        "ridge-002",
+        "ridge-007"
+      ],
+      "old": [],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "42 8"
+      ],
+      "new": [
+        "ridge-006"
+      ],
+      "old": [
+        "reply-0152"
+      ],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "за среду"
+      ],
+      "new": [
+        "ridge-021",
+        "ridge-024"
+      ],
+      "old": [],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "на пятницу"
+      ],
+      "new": [
+        "ridge-037",
+        "ridge-042"
+      ],
+      "old": [],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "в килограммах"
+      ],
+      "new": [
+        "ridge-071",
+        "ridge-078"
+      ],
+      "old": [],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    }
+  ],
+  "mask_full": [],
+  "mask_last": [
+    {
+      "key": [
+        "в пятницу"
+      ],
+      "new": [
+        "grain-021",
+        "grain-024"
+      ],
+      "old": [],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "по месяцам"
+      ],
+      "new": [
+        "grain-041",
+        "grain-083"
+      ],
+      "old": [],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "подтверждаю"
+      ],
+      "new": [
+        "grain-057"
+      ],
+      "old": [
+        "reply-0063",
+        "end-0206"
+      ],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "ага годится"
+      ],
+      "new": [
+        "grain-095",
+        "pond-034"
+      ],
+      "old": [],
+      "parts": [
+        "daily",
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "# #"
+      ],
+      "new": [
+        "hay-003",
+        "hay-020",
+        "hay-074",
+        "hay-092",
+        "hive-002",
+        "hive-011",
+        "hive-057",
+        "hive-089",
+        "grain-029",
+        "grain-053",
+        "pond-002",
+        "pond-039",
+        "pond-049",
+        "pond-073",
+        "pond-097",
+        "ridge-006",
+        "ridge-077",
+        "ridge-098"
+      ],
+      "old": [
+        "dlg-0004",
+        "reply-0083",
+        "reply-0137",
+        "reply-0114",
+        "reply-0173",
+        "reply-0071",
+        "reply-0152",
+        "reply-0002",
+        "reply-0018",
+        "reply-0020",
+        "dev-0005",
+        "end-0234"
+      ],
+      "parts": [
+        "daily",
+        "stress"
+      ],
+      "histories": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "ага сохраняй"
+      ],
+      "new": [
+        "hay-005",
+        "ridge-050"
+      ],
+      "old": [],
+      "parts": [
+        "daily",
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "за май"
+      ],
+      "new": [
+        "hay-009",
+        "hay-045"
+      ],
+      "old": [],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "#"
+      ],
+      "new": [
+        "hay-011",
+        "hay-026",
+        "hay-032",
+        "hay-046",
+        "hay-067",
+        "hay-096",
+        "hive-020",
+        "hive-039",
+        "hive-048",
+        "hive-064",
+        "hive-081",
+        "hive-098",
+        "grain-003",
+        "grain-049",
+        "grain-062",
+        "grain-074",
+        "grain-088",
+        "grain-100",
+        "grain-103",
+        "pond-011",
+        "pond-026",
+        "pond-059",
+        "pond-065",
+        "ridge-012",
+        "ridge-018",
+        "ridge-045",
+        "ridge-063",
+        "ridge-092"
+      ],
+      "old": [
+        "ru-150",
+        "reply-0092",
+        "reply-0094",
+        "reply-0045",
+        "reply-0061",
+        "reply-0014",
+        "reply-0041",
+        "reply-0054",
+        "reply-0127",
+        "dlg-0062",
+        "reply-0156",
+        "reply-0011",
+        "reply-0101",
+        "reply-0049",
+        "reply-0131",
+        "reply-0036",
+        "reply-0006",
+        "reply-0028",
+        "reply-0165",
+        "reply-0118",
+        "reply-0143",
+        "reply-0078",
+        "reply-0097",
+        "reply-0065",
+        "reply-0107",
+        "dev-0078",
+        "dev-0037",
+        "dev-0012",
+        "end-0182",
+        "end-0208",
+        "end-0198",
+        "end-0245",
+        "end-0175",
+        "end-0293",
+        "end-0201"
+      ],
+      "parts": [
+        "daily",
+        "stress"
+      ],
+      "histories": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "все верно"
+      ],
+      "new": [
+        "hay-022"
+      ],
+      "old": [
+        "reply-0046"
+      ],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "верно"
+      ],
+      "new": [
+        "hay-060"
+      ],
+      "old": [
+        "reply-0012",
+        "reply-0167",
+        "end-0229"
+      ],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "по #"
+      ],
+      "new": [
+        "hay-068",
+        "grain-015",
+        "pond-085"
+      ],
+      "old": [],
+      "parts": [
+        "daily",
+        "stress"
+      ],
+      "histories": [
+        true,
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "да"
+      ],
+      "new": [
+        "hay-102",
+        "hive-041",
+        "hive-095",
+        "grain-019",
+        "grain-031",
+        "pond-066",
+        "pond-082"
+      ],
+      "old": [
+        "ru-038",
+        "ru-156",
+        "reply-0174",
+        "reply-0051",
+        "reply-0120",
+        "reply-0144",
+        "reply-0003",
+        "dev-0085",
+        "end-0212"
+      ],
+      "parts": [
+        "daily",
+        "stress"
+      ],
+      "histories": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "за июль"
+      ],
+      "new": [
+        "hive-007",
+        "hive-021"
+      ],
+      "old": [],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "только яблочный"
+      ],
+      "new": [
+        "hive-029",
+        "hive-063"
+      ],
+      "old": [],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "а за второй"
+      ],
+      "new": [
+        "hive-085",
+        "hive-101"
+      ],
+      "old": [],
+      "parts": [
+        "daily"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "за вчера"
+      ],
+      "new": [
+        "pond-003",
+        "pond-007"
+      ],
+      "old": [
+        "end-0235"
+      ],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "за минувшую осень"
+      ],
+      "new": [
+        "pond-023",
+        "pond-025"
+      ],
+      "old": [],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "в субботу"
+      ],
+      "new": [
+        "pond-036",
+        "pond-076"
+      ],
+      "old": [],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "кило по #"
+      ],
+      "new": [
+        "pond-050"
+      ],
+      "old": [
+        "end-0294"
+      ],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "только лещ"
+      ],
+      "new": [
+        "pond-068",
+        "pond-084"
+      ],
+      "old": [],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "только белую"
+      ],
+      "new": [
+        "ridge-002",
+        "ridge-007"
+      ],
+      "old": [],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "за среду"
+      ],
+      "new": [
+        "ridge-021",
+        "ridge-024"
+      ],
+      "old": [],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "на пятницу"
+      ],
+      "new": [
+        "ridge-037",
+        "ridge-042"
+      ],
+      "old": [],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    },
+    {
+      "key": [
+        "в килограммах"
+      ],
+      "new": [
+        "ridge-071",
+        "ridge-078"
+      ],
+      "old": [],
+      "parts": [
+        "stress"
+      ],
+      "histories": [
+        true,
+        true
+      ],
+      "short": true
+    }
+  ],
+  "similar": [
+    {
+      "a": "ru-337",
+      "b": "hay-002",
+      "jaccard": 0.6,
+      "dice": 0.27778,
+      "strict": false
+    },
+    {
+      "a": "ru-412",
+      "b": "hay-047",
+      "jaccard": 0,
+      "dice": 0.64,
+      "strict": false
+    },
+    {
+      "a": "dlg-0401",
+      "b": "hay-059",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "dlg-0257",
+      "b": "hive-033",
+      "jaccard": 0,
+      "dice": 0.64706,
+      "strict": false
+    },
+    {
+      "a": "dlg-0146",
+      "b": "hive-107",
+      "jaccard": 0,
+      "dice": 0.64516,
+      "strict": false
+    },
+    {
+      "a": "ru-142",
+      "b": "ridge-071",
+      "jaccard": 0,
+      "dice": 0.7619,
+      "strict": false
+    },
+    {
+      "a": "dlg-0791",
+      "b": "ridge-071",
+      "jaccard": 0,
+      "dice": 0.71429,
+      "strict": false
+    },
+    {
+      "a": "end-0183",
+      "b": "ridge-071",
+      "jaccard": 0,
+      "dice": 0.71429,
+      "strict": false
+    },
+    {
+      "a": "end-0195",
+      "b": "ridge-071",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "ru-142",
+      "b": "ridge-078",
+      "jaccard": 0,
+      "dice": 0.7619,
+      "strict": false
+    },
+    {
+      "a": "dlg-0791",
+      "b": "ridge-078",
+      "jaccard": 0,
+      "dice": 0.71429,
+      "strict": false
+    },
+    {
+      "a": "end-0183",
+      "b": "ridge-078",
+      "jaccard": 0,
+      "dice": 0.71429,
+      "strict": false
+    },
+    {
+      "a": "end-0195",
+      "b": "ridge-078",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    }
+  ],
+  "starts": {
+    "в календарь на": [
+      "hay-119",
+      "hive-117",
+      "ridge-010"
+    ],
+    "поставь мне на": [
+      "hay-017",
+      "hay-199",
+      "hive-009",
+      "ridge-009"
+    ]
+  },
+  "phrases": {},
+  "structures": {
+    "EVENT EDIT EDIT CONFIRM": [
+      "hay-d024",
+      "hive-d006",
+      "ridge-d003"
+    ],
+    "PRODUCTION EDIT EDIT EDIT CONFIRM": [
+      "hay-d001",
+      "hive-d001",
+      "hive-d011",
+      "grain-d001"
+    ]
+  }
+}

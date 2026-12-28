@@ -1,0 +1,43 @@
+{
+  "utc": "2026-12-27T07:22:25.916+00:00",
+  "pid": 21904,
+  "freeze_sha256": "5ac9fe7cb83e35ad79748be8cdfd8071db7261dd2e9df43a8ba768fdc09901ae",
+  "sequence": [
+    [
+      "open",
+      "base"
+    ],
+    [
+      "open",
+      "previous"
+    ],
+    [
+      "open",
+      "new"
+    ],
+    [
+      "main",
+      "base"
+    ],
+    [
+      "main",
+      "previous"
+    ],
+    [
+      "main",
+      "new"
+    ],
+    [
+      "no_history",
+      "base"
+    ],
+    [
+      "no_history",
+      "previous"
+    ],
+    [
+      "no_history",
+      "new"
+    ]
+  ]
+}

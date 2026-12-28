@@ -1,0 +1,16 @@
+{
+  "rationale": "Исходная модель верно определила 32/60, включая 4/10 EDIT. Для начала проверяем, достаточно ли настроить внимание и MLP в последних пяти блоках на исходной частоте классов.",
+  "seed": 1313,
+  "first_layer": 19,
+  "targets": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "lr": 0.0002,
+  "batch": 8,
+  "micro": 4,
+  "epochs": 3,
+  "weight_power": 0.0,
+  "label_smoothing": 0.0,
+  "checkpoint": false
+}

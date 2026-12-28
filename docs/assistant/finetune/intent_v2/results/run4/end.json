@@ -1,0 +1,396 @@
+{
+  "utc": "2026-12-26T23:45:10+00:00",
+  "epochs": 4,
+  "train_seconds": 1932.3860000004643,
+  "cache_seconds": 93.5,
+  "cache_bytes": 2646503424,
+  "cache_thermal": [
+    {
+      "step": 0,
+      "before_C": 59.7,
+      "after_C": 59.7,
+      "seconds": 0.09399999998277053
+    },
+    {
+      "step": 40,
+      "before_C": 66.6,
+      "after_C": 66.6,
+      "seconds": 0.06299999996554106
+    },
+    {
+      "step": 80,
+      "before_C": 67.1,
+      "after_C": 67.1,
+      "seconds": 0.0779999999795109
+    },
+    {
+      "step": 120,
+      "before_C": 67.4,
+      "after_C": 67.4,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 160,
+      "before_C": 67.1,
+      "after_C": 67.1,
+      "seconds": 0.07900000002700835
+    },
+    {
+      "step": 200,
+      "before_C": 68.8,
+      "after_C": 68.8,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 240,
+      "before_C": 68.0,
+      "after_C": 68.0,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 280,
+      "before_C": 68.6,
+      "after_C": 68.6,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 320,
+      "before_C": 70.1,
+      "after_C": 70.1,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 360,
+      "before_C": 70.0,
+      "after_C": 70.0,
+      "seconds": 0.0940000000409782
+    },
+    {
+      "step": 400,
+      "before_C": 70.4,
+      "after_C": 70.4,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 440,
+      "before_C": 70.7,
+      "after_C": 70.7,
+      "seconds": 0.07900000002700835
+    },
+    {
+      "step": 480,
+      "before_C": 71.5,
+      "after_C": 71.5,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 520,
+      "before_C": 73.1,
+      "after_C": 73.1,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 560,
+      "before_C": 71.2,
+      "after_C": 71.2,
+      "seconds": 0.0470000000204891
+    },
+    {
+      "step": 600,
+      "before_C": 72.4,
+      "after_C": 72.4,
+      "seconds": 0.045999999972991645
+    },
+    {
+      "step": 640,
+      "before_C": 72.1,
+      "after_C": 72.1,
+      "seconds": 0.0779999999795109
+    },
+    {
+      "step": 680,
+      "before_C": 75.9,
+      "after_C": 75.9,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 720,
+      "before_C": 72.9,
+      "after_C": 72.9,
+      "seconds": 0.0470000000204891
+    },
+    {
+      "step": 760,
+      "before_C": 72.7,
+      "after_C": 72.7,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 800,
+      "before_C": 76.4,
+      "after_C": 76.4,
+      "seconds": 0.0470000000204891
+    },
+    {
+      "step": 840,
+      "before_C": 73.7,
+      "after_C": 73.7,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 880,
+      "before_C": 73.8,
+      "after_C": 73.8,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 920,
+      "before_C": 76.8,
+      "after_C": 76.8,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 960,
+      "before_C": 74.3,
+      "after_C": 74.3,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 1000,
+      "before_C": 74.3,
+      "after_C": 74.3,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 1040,
+      "before_C": 77.7,
+      "after_C": 77.7,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 1080,
+      "before_C": 74.9,
+      "after_C": 74.9,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 1120,
+      "before_C": 74.5,
+      "after_C": 74.5,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 1160,
+      "before_C": 78.0,
+      "after_C": 78.0,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 1200,
+      "before_C": 75.5,
+      "after_C": 75.5,
+      "seconds": 0.0779999999795109
+    },
+    {
+      "step": 1240,
+      "before_C": 75.6,
+      "after_C": 75.6,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 1280,
+      "before_C": 77.9,
+      "after_C": 77.9,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 1320,
+      "before_C": 75.8,
+      "after_C": 75.8,
+      "seconds": 0.0470000000204891
+    },
+    {
+      "step": 1360,
+      "before_C": 75.7,
+      "after_C": 75.7,
+      "seconds": 0.07800000003771856
+    },
+    {
+      "step": 1400,
+      "before_C": 76.0,
+      "after_C": 76.0,
+      "seconds": 0.0779999999795109
+    },
+    {
+      "step": 1440,
+      "before_C": 76.3,
+      "after_C": 76.3,
+      "seconds": 0.0779999999795109
+    },
+    {
+      "step": 1480,
+      "before_C": 76.5,
+      "after_C": 76.5,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 1520,
+      "before_C": 79.7,
+      "after_C": 79.7,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 1560,
+      "before_C": 76.5,
+      "after_C": 76.5,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 1600,
+      "before_C": 77.5,
+      "after_C": 77.5,
+      "seconds": 0.045999999972991645
+    },
+    {
+      "step": 1640,
+      "before_C": 80.0,
+      "after_C": 80.0,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 1680,
+      "before_C": 77.3,
+      "after_C": 77.3,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 1720,
+      "before_C": 77.5,
+      "after_C": 77.5,
+      "seconds": 0.06299999996554106
+    },
+    {
+      "step": 1760,
+      "before_C": 78.0,
+      "after_C": 78.0,
+      "seconds": 0.0470000000204891
+    },
+    {
+      "step": 1800,
+      "before_C": 77.7,
+      "after_C": 77.7,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 1840,
+      "before_C": 80.5,
+      "after_C": 80.5,
+      "seconds": 0.062000000034458935
+    },
+    {
+      "step": 1880,
+      "before_C": 78.8,
+      "after_C": 78.8,
+      "seconds": 0.046999999962281436
+    },
+    {
+      "step": 1920,
+      "before_C": 78.0,
+      "after_C": 78.0,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 1960,
+      "before_C": 81.2,
+      "after_C": 81.2,
+      "seconds": 0.046999999962281436
+    },
+    {
+      "step": 2000,
+      "before_C": 78.8,
+      "after_C": 78.8,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 2040,
+      "before_C": 78.8,
+      "after_C": 78.8,
+      "seconds": 0.062000000034458935
+    },
+    {
+      "step": 2080,
+      "before_C": 78.9,
+      "after_C": 78.9,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 2120,
+      "before_C": 78.0,
+      "after_C": 78.0,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 2160,
+      "before_C": 78.9,
+      "after_C": 78.9,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 2200,
+      "before_C": 82.1,
+      "after_C": 82.1,
+      "seconds": 0.046999999962281436
+    },
+    {
+      "step": 2240,
+      "before_C": 79.3,
+      "after_C": 79.3,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 2280,
+      "before_C": 79.2,
+      "after_C": 79.2,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 2320,
+      "before_C": 79.4,
+      "after_C": 79.4,
+      "seconds": 0.061999999976251274
+    },
+    {
+      "step": 2360,
+      "before_C": 79.5,
+      "after_C": 79.5,
+      "seconds": 0.06300000002374873
+    },
+    {
+      "step": 2400,
+      "before_C": 79.7,
+      "after_C": 79.7,
+      "seconds": 0.046999999962281436
+    },
+    {
+      "step": 2416,
+      "before_C": 79.3,
+      "after_C": 79.3,
+      "seconds": 0.062000000034458935
+    }
+  ],
+  "cache_logit_delta": 0.0,
+  "wall_seconds": 2128.4689999999828,
+  "memory": {
+    "peak_allocated_MiB": 3307.43,
+    "peak_reserved_MiB": 3490.0,
+    "current_allocated_MiB": 2755.7,
+    "device_snapshot": {
+      "name": "NVIDIA GeForce RTX 2060 SUPER",
+      "driver": "621.14",
+      "total_MiB": "8192",
+      "used_MiB": "6467",
+      "free_MiB": "1540",
+      "temp_C": "80.40"
+    }
+  }
+}

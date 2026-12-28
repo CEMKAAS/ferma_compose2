@@ -1,0 +1,30 @@
+{
+  "rationale": "Начать с копии 13.3.1 и нового AdamW. Меньший пик и три эпохи уменьшают сдвиг уже обученных проекций.",
+  "init": "v2",
+  "seed": 1313,
+  "first_layer": 11,
+  "targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj",
+    "in_proj_qkv",
+    "out_proj"
+  ],
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.1,
+  "lr": 3e-05,
+  "batch": 8,
+  "micro": 4,
+  "epochs": 3,
+  "weight_power": 0,
+  "label_smoothing": 0,
+  "checkpoint": true,
+  "scale": 1,
+  "safe_extra": 0.0,
+  "risk_margin": 0.0
+}

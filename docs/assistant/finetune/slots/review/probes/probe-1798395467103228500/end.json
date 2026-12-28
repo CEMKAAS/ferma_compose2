@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-27T18:18:02.139+00:00",
+  "seconds": 15.032000000002881,
+  "kind": "probe",
+  "pauses": [],
+  "resources": {
+    "phases": {
+      "init": 1,
+      "load": 25,
+      "technical": 11
+    },
+    "samples": 37,
+    "peak_C": 51.5,
+    "max_gap_s": 0.547,
+    "max_used_MiB": 6226.0,
+    "free_min_MiB": 1781.0,
+    "available_min_MiB": 780.4,
+    "peak_process_MiB": 5488.93
+  },
+  "base": 1881825088,
+  "trainable": 0,
+  "lora": 0,
+  "base_load_s": 10.391,
+  "batch_time": 2.934302,
+  "tokens_out": 87,
+  "peak_allocated_MiB": 3916.1,
+  "peak_reserved_MiB": 4010.0
+}

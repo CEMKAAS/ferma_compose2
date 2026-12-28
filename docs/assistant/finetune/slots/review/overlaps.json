@@ -1,0 +1,7747 @@
+{
+  "previous": 8767,
+  "by_previous": {
+    "train": 2416,
+    "dev": 200,
+    "closed": 300,
+    "reg60": 60,
+    "reg200": 200,
+    "nlu/blind/input.jsonl": 52,
+    "hybrid/blind/input.jsonl": 52,
+    "expanded/blind/input.jsonl": 52,
+    "hybrid/focus/input.jsonl": 30,
+    "hybrid/open/demo/input.jsonl": 5,
+    "stress1000": 1000,
+    "v3/test": 1000,
+    "v3/dev": 600,
+    "v3/train": 2800
+  },
+  "n": 4830,
+  "previous_sha256": "b39958b3663b27f092552841b4acefb227299a6c234d1b4b03121afffeb688a5",
+  "full_norm": [],
+  "full_mask": [],
+  "full_near": [
+    {
+      "a": "prior/v3/train7d-037",
+      "b": "test1-101",
+      "jaccard": 0.55556,
+      "dice": 0.53521,
+      "strict": false
+    },
+    {
+      "a": "prior/rec-0266",
+      "b": "test2-189",
+      "jaccard": 0,
+      "dice": 0.72727,
+      "strict": false
+    },
+    {
+      "a": "test2-187",
+      "b": "test1-c007",
+      "jaccard": 0.625,
+      "dice": 0.71875,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-533",
+      "b": "test2-c007",
+      "jaccard": 0.66667,
+      "dice": 0.62069,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-645",
+      "b": "dev1-060",
+      "jaccard": 0.7,
+      "dice": 0.5,
+      "strict": false
+    },
+    {
+      "a": "prior/end-0010",
+      "b": "dev1-108",
+      "jaccard": 0,
+      "dice": 0.72,
+      "strict": false
+    },
+    {
+      "a": "prior/end-0067",
+      "b": "dev1-130",
+      "jaccard": 0,
+      "dice": 0.72727,
+      "strict": false
+    },
+    {
+      "a": "dev1-075",
+      "b": "dev1-207",
+      "jaccard": 0.5,
+      "dice": 0.64516,
+      "strict": false
+    },
+    {
+      "a": "dev1-076",
+      "b": "dev1-207",
+      "jaccard": 0.5,
+      "dice": 0.65625,
+      "strict": false
+    },
+    {
+      "a": "test1-087",
+      "b": "dev1-228",
+      "jaccard": 0.57143,
+      "dice": 0.57143,
+      "strict": false
+    },
+    {
+      "a": "test2-019",
+      "b": "dev2-020",
+      "jaccard": 0.66667,
+      "dice": 0.48649,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test5s-068",
+      "b": "dev2-114",
+      "jaccard": 0.55556,
+      "dice": 0.48718,
+      "strict": false
+    },
+    {
+      "a": "dev1-137",
+      "b": "dev2-127",
+      "jaccard": 0.6,
+      "dice": 0.73684,
+      "strict": false
+    },
+    {
+      "a": "test2-021",
+      "b": "train1-009",
+      "jaccard": 0.6,
+      "dice": 0.76289,
+      "strict": false
+    },
+    {
+      "a": "prior/end-0292",
+      "b": "train1-020",
+      "jaccard": 0,
+      "dice": 0.68571,
+      "strict": false
+    },
+    {
+      "a": "prior/end-0293",
+      "b": "train1-020",
+      "jaccard": 0,
+      "dice": 0.64865,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-529",
+      "b": "train1-035",
+      "jaccard": 0.66667,
+      "dice": 0.71186,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-584",
+      "b": "train1-035",
+      "jaccard": 0.57143,
+      "dice": 0.59375,
+      "strict": false
+    },
+    {
+      "a": "prior/hay-099",
+      "b": "train1-038",
+      "jaccard": 0.57143,
+      "dice": 0.51515,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-012",
+      "b": "train1-091",
+      "jaccard": 0.6,
+      "dice": 0.7619,
+      "strict": false
+    },
+    {
+      "a": "dev1-055",
+      "b": "train1-128",
+      "jaccard": 0.55556,
+      "dice": 0.55,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1d-107",
+      "b": "train1-131",
+      "jaccard": 0.625,
+      "dice": 0.67442,
+      "strict": false
+    },
+    {
+      "a": "test4-207",
+      "b": "train1-136",
+      "jaccard": 0.4,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "dev1-228",
+      "b": "train1-154",
+      "jaccard": 0.57143,
+      "dice": 0.55556,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test3d-016",
+      "b": "train1-183",
+      "jaccard": 0.625,
+      "dice": 0.51429,
+      "strict": false
+    },
+    {
+      "a": "test1-062",
+      "b": "train1-183",
+      "jaccard": 0.5,
+      "dice": 0.68571,
+      "strict": false
+    },
+    {
+      "a": "test3-018",
+      "b": "train1-229",
+      "jaccard": 0.625,
+      "dice": 0.50909,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4s-160",
+      "b": "train1-295",
+      "jaccard": 0.6,
+      "dice": 0.49351,
+      "strict": false
+    },
+    {
+      "a": "train1-009",
+      "b": "train2-004",
+      "jaccard": 0.66667,
+      "dice": 0.67368,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-041",
+      "b": "train2-042",
+      "jaccard": 0.55556,
+      "dice": 0.46667,
+      "strict": false
+    },
+    {
+      "a": "train2-009",
+      "b": "train3-006",
+      "jaccard": 0.71429,
+      "dice": 0.75676,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-533",
+      "b": "train3-020",
+      "jaccard": 0.57143,
+      "dice": 0.57576,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev3d-091",
+      "b": "train3-020",
+      "jaccard": 0.55556,
+      "dice": 0.67347,
+      "strict": false
+    },
+    {
+      "a": "test2-c007",
+      "b": "train3-020",
+      "jaccard": 0.57143,
+      "dice": 0.6,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test4d-107",
+      "b": "train3-049",
+      "jaccard": 0.44444,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train1-074",
+      "b": "train3-072",
+      "jaccard": 0.5,
+      "dice": 0.65909,
+      "strict": false
+    },
+    {
+      "a": "prior/grain-010",
+      "b": "train3-083",
+      "jaccard": 0.55556,
+      "dice": 0.36066,
+      "strict": false
+    },
+    {
+      "a": "train1-136",
+      "b": "train3-121",
+      "jaccard": 0.36364,
+      "dice": 0.67442,
+      "strict": false
+    },
+    {
+      "a": "test3-098",
+      "b": "train3-123",
+      "jaccard": 0.63636,
+      "dice": 0.53165,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train3d-186",
+      "b": "train3-129",
+      "jaccard": 0.58333,
+      "dice": 0.64078,
+      "strict": false
+    },
+    {
+      "a": "train1-219",
+      "b": "train3-158",
+      "jaccard": 0.42857,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "prior/rec-0205",
+      "b": "train3-161",
+      "jaccard": 0.55556,
+      "dice": 0.59155,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train7d-036",
+      "b": "train3-164",
+      "jaccard": 0.55556,
+      "dice": 0.53846,
+      "strict": false
+    },
+    {
+      "a": "train1-197",
+      "b": "train3-164",
+      "jaccard": 0.55556,
+      "dice": 0.50704,
+      "strict": false
+    },
+    {
+      "a": "train2-057",
+      "b": "train3-223",
+      "jaccard": 0,
+      "dice": 0.75556,
+      "strict": false
+    },
+    {
+      "a": "test1-008",
+      "b": "train3-251",
+      "jaccard": 0.5,
+      "dice": 0.69333,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-058",
+      "b": "train3-253",
+      "jaccard": 0.55556,
+      "dice": 0.67606,
+      "strict": false
+    },
+    {
+      "a": "test4-055",
+      "b": "train3-277",
+      "jaccard": 0.58333,
+      "dice": 0.57143,
+      "strict": false
+    },
+    {
+      "a": "dev2-209",
+      "b": "train3-282",
+      "jaccard": 0.55556,
+      "dice": 0.58667,
+      "strict": false
+    },
+    {
+      "a": "train1-128",
+      "b": "train3-284",
+      "jaccard": 0.625,
+      "dice": 0.57971,
+      "strict": false
+    },
+    {
+      "a": "test4-144",
+      "b": "train3-302",
+      "jaccard": 0.58333,
+      "dice": 0.63043,
+      "strict": false
+    },
+    {
+      "a": "train1-194",
+      "b": "train3-308",
+      "jaccard": 0.57143,
+      "dice": 0.72464,
+      "strict": false
+    },
+    {
+      "a": "train1-197",
+      "b": "train3-356",
+      "jaccard": 0.625,
+      "dice": 0.67797,
+      "strict": false
+    },
+    {
+      "a": "train1-001",
+      "b": "train3-377",
+      "jaccard": 0.6,
+      "dice": 0.46377,
+      "strict": false
+    },
+    {
+      "a": "train2-009",
+      "b": "train4-009",
+      "jaccard": 0.625,
+      "dice": 0.5974,
+      "strict": false
+    },
+    {
+      "a": "train2-032",
+      "b": "train4-033",
+      "jaccard": 0.57143,
+      "dice": 0.51852,
+      "strict": false
+    },
+    {
+      "a": "dev1-050",
+      "b": "train4-044",
+      "jaccard": 0.5,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "dev1-159",
+      "b": "train4-084",
+      "jaccard": 0.57143,
+      "dice": 0.4918,
+      "strict": false
+    },
+    {
+      "a": "dev2-080",
+      "b": "train4-095",
+      "jaccard": 0.5,
+      "dice": 0.67568,
+      "strict": false
+    },
+    {
+      "a": "train1-205",
+      "b": "train4-114",
+      "jaccard": 0.6,
+      "dice": 0.6,
+      "strict": false
+    },
+    {
+      "a": "test1-078",
+      "b": "train4-121",
+      "jaccard": 0.55556,
+      "dice": 0.44118,
+      "strict": false
+    },
+    {
+      "a": "test1-044",
+      "b": "train4-210",
+      "jaccard": 0.6,
+      "dice": 0.54348,
+      "strict": false
+    },
+    {
+      "a": "train1-128",
+      "b": "train4-327",
+      "jaccard": 0.625,
+      "dice": 0.6875,
+      "strict": false
+    },
+    {
+      "a": "train3-284",
+      "b": "train4-327",
+      "jaccard": 0.55556,
+      "dice": 0.59155,
+      "strict": false
+    },
+    {
+      "a": "train3-271",
+      "b": "train4-393",
+      "jaccard": 0.64286,
+      "dice": 0.7027,
+      "strict": false
+    },
+    {
+      "a": "train1-001",
+      "b": "train5-001",
+      "jaccard": 0.55556,
+      "dice": 0.34615,
+      "strict": false
+    },
+    {
+      "a": "train3-262",
+      "b": "train5-009",
+      "jaccard": 0.6,
+      "dice": 0.72917,
+      "strict": false
+    },
+    {
+      "a": "train1-264",
+      "b": "train5-030",
+      "jaccard": 0.69231,
+      "dice": 0.65041,
+      "strict": false
+    },
+    {
+      "a": "train1-265",
+      "b": "train5-030",
+      "jaccard": 0.5625,
+      "dice": 0.60741,
+      "strict": false
+    },
+    {
+      "a": "prior/rec-0237",
+      "b": "train5-041",
+      "jaccard": 0.55556,
+      "dice": 0.48718,
+      "strict": false
+    },
+    {
+      "a": "dev1-072",
+      "b": "train5-069",
+      "jaccard": 0.71429,
+      "dice": 0.62162,
+      "strict": false
+    },
+    {
+      "a": "dev1-072",
+      "b": "train5-070",
+      "jaccard": 0.55556,
+      "dice": 0.53488,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0029",
+      "b": "train5-092",
+      "jaccard": 0.6,
+      "dice": 0.46667,
+      "strict": false
+    },
+    {
+      "a": "train4-152",
+      "b": "train5-129",
+      "jaccard": 0.57143,
+      "dice": 0.4375,
+      "strict": false
+    },
+    {
+      "a": "test1-104",
+      "b": "train5-176",
+      "jaccard": 0.57143,
+      "dice": 0.70588,
+      "strict": false
+    },
+    {
+      "a": "test2-010",
+      "b": "train5-179",
+      "jaccard": 0.625,
+      "dice": 0.69841,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-004",
+      "b": "train5-203",
+      "jaccard": 0.55556,
+      "dice": 0.625,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-109",
+      "b": "train5-203",
+      "jaccard": 0.55556,
+      "dice": 0.53125,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0214",
+      "b": "train5-359",
+      "jaccard": 0.5,
+      "dice": 0.64444,
+      "strict": false
+    },
+    {
+      "a": "train2-035",
+      "b": "train6-001",
+      "jaccard": 0.625,
+      "dice": 0.53061,
+      "strict": false
+    },
+    {
+      "a": "train5-189",
+      "b": "train6-017",
+      "jaccard": 0.28571,
+      "dice": 0.70833,
+      "strict": false
+    },
+    {
+      "a": "dev2-004",
+      "b": "train6-032",
+      "jaccard": 0.57143,
+      "dice": 0.63158,
+      "strict": false
+    },
+    {
+      "a": "train1-388",
+      "b": "train6-056",
+      "jaccard": 0.57143,
+      "dice": 0.55556,
+      "strict": false
+    },
+    {
+      "a": "train4-121",
+      "b": "train6-056",
+      "jaccard": 0.5,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "train5-229",
+      "b": "train6-059",
+      "jaccard": 0.5,
+      "dice": 0.72464,
+      "strict": false
+    },
+    {
+      "a": "test4-207",
+      "b": "train6-136",
+      "jaccard": 0.5,
+      "dice": 0.65789,
+      "strict": false
+    },
+    {
+      "a": "train1-136",
+      "b": "train6-136",
+      "jaccard": 0.44444,
+      "dice": 0.79452,
+      "strict": false
+    },
+    {
+      "a": "train3-121",
+      "b": "train6-136",
+      "jaccard": 0.45455,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train1-139",
+      "b": "train6-141",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train4-164",
+      "b": "train6-161",
+      "jaccard": 0.66667,
+      "dice": 0.79245,
+      "strict": false
+    },
+    {
+      "a": "train3-109",
+      "b": "train6-168",
+      "jaccard": 0.6,
+      "dice": 0.51163,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0333",
+      "b": "train6-201",
+      "jaccard": 0.6,
+      "dice": 0.50704,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1d-107",
+      "b": "train6-267",
+      "jaccard": 0.55556,
+      "dice": 0.59259,
+      "strict": false
+    },
+    {
+      "a": "train2-244",
+      "b": "train6-267",
+      "jaccard": 0.55556,
+      "dice": 0.55556,
+      "strict": false
+    },
+    {
+      "a": "train3-048",
+      "b": "train6-270",
+      "jaccard": 0.6,
+      "dice": 0.52632,
+      "strict": false
+    },
+    {
+      "a": "train4-022",
+      "b": "train6-307",
+      "jaccard": 0.55556,
+      "dice": 0.61364,
+      "strict": false
+    },
+    {
+      "a": "dev1-060",
+      "b": "train6-310",
+      "jaccard": 0.5,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0787",
+      "b": "train6-356",
+      "jaccard": 0.57143,
+      "dice": 0.45455,
+      "strict": false
+    },
+    {
+      "a": "train4-139",
+      "b": "train6-358",
+      "jaccard": 0.58333,
+      "dice": 0.65385,
+      "strict": false
+    },
+    {
+      "a": "train2-029",
+      "b": "train7-008",
+      "jaccard": 0.44444,
+      "dice": 0.71053,
+      "strict": false
+    },
+    {
+      "a": "train3-038",
+      "b": "train7-010",
+      "jaccard": 0.66667,
+      "dice": 0.76364,
+      "strict": false
+    },
+    {
+      "a": "test1-066",
+      "b": "train7-034",
+      "jaccard": 0.55556,
+      "dice": 0.64198,
+      "strict": false
+    },
+    {
+      "a": "dev1-035",
+      "b": "train7-046",
+      "jaccard": 0.6,
+      "dice": 0.53333,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-094",
+      "b": "train7-069",
+      "jaccard": 0,
+      "dice": 0.64706,
+      "strict": false
+    },
+    {
+      "a": "train3-087",
+      "b": "train7-088",
+      "jaccard": 0.6,
+      "dice": 0.57143,
+      "strict": false
+    },
+    {
+      "a": "prior/rec-0266",
+      "b": "train7-102",
+      "jaccard": 0,
+      "dice": 0.75862,
+      "strict": false
+    },
+    {
+      "a": "train6-146",
+      "b": "train7-102",
+      "jaccard": 0.6,
+      "dice": 0.35294,
+      "strict": false
+    },
+    {
+      "a": "prior/rec-0266",
+      "b": "train7-103",
+      "jaccard": 0,
+      "dice": 0.70968,
+      "strict": false
+    },
+    {
+      "a": "train6-146",
+      "b": "train7-103",
+      "jaccard": 0.6,
+      "dice": 0.33333,
+      "strict": false
+    },
+    {
+      "a": "train3-140",
+      "b": "train7-146",
+      "jaccard": 0.57143,
+      "dice": 0.71233,
+      "strict": false
+    },
+    {
+      "a": "train3-141",
+      "b": "train7-146",
+      "jaccard": 0.5,
+      "dice": 0.68354,
+      "strict": false
+    },
+    {
+      "a": "train6-208",
+      "b": "train7-146",
+      "jaccard": 0.57143,
+      "dice": 0.44118,
+      "strict": false
+    },
+    {
+      "a": "train6-153",
+      "b": "train7-149",
+      "jaccard": 0.6,
+      "dice": 0.51852,
+      "strict": false
+    },
+    {
+      "a": "prior/grain-044",
+      "b": "train7-159",
+      "jaccard": 0.6,
+      "dice": 0.60465,
+      "strict": false
+    },
+    {
+      "a": "test4-118",
+      "b": "train7-163",
+      "jaccard": 0.55556,
+      "dice": 0.52273,
+      "strict": false
+    },
+    {
+      "a": "test2-010",
+      "b": "train7-168",
+      "jaccard": 0.625,
+      "dice": 0.51613,
+      "strict": false
+    },
+    {
+      "a": "train5-179",
+      "b": "train7-168",
+      "jaccard": 0.71429,
+      "dice": 0.5614,
+      "strict": false
+    },
+    {
+      "a": "train2-184",
+      "b": "train7-188",
+      "jaccard": 0.6,
+      "dice": 0.62069,
+      "strict": false
+    },
+    {
+      "a": "train2-184",
+      "b": "train7-189",
+      "jaccard": 0.58333,
+      "dice": 0.57143,
+      "strict": false
+    },
+    {
+      "a": "train4-029",
+      "b": "train7-250",
+      "jaccard": 0.71429,
+      "dice": 0.73684,
+      "strict": false
+    },
+    {
+      "a": "prior/hive-087",
+      "b": "train7-289",
+      "jaccard": 0.625,
+      "dice": 0.61972,
+      "strict": false
+    },
+    {
+      "a": "test4-037",
+      "b": "train7-291",
+      "jaccard": 0.66667,
+      "dice": 0.55172,
+      "strict": false
+    },
+    {
+      "a": "prior/grain-044",
+      "b": "train7-299",
+      "jaccard": 0.6,
+      "dice": 0.42105,
+      "strict": false
+    },
+    {
+      "a": "train7-159",
+      "b": "train7-299",
+      "jaccard": 0.6,
+      "dice": 0.43243,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train3d-070",
+      "b": "train7-322",
+      "jaccard": 0.6,
+      "dice": 0.39474,
+      "strict": false
+    },
+    {
+      "a": "test2-241",
+      "b": "train7-322",
+      "jaccard": 0.7,
+      "dice": 0.49438,
+      "strict": false
+    },
+    {
+      "a": "dev2-211",
+      "b": "train7-322",
+      "jaccard": 0.58333,
+      "dice": 0.5567,
+      "strict": false
+    },
+    {
+      "a": "test2-241",
+      "b": "train7-323",
+      "jaccard": 0.63636,
+      "dice": 0.47917,
+      "strict": false
+    },
+    {
+      "a": "prior/rec-0542",
+      "b": "train7-331",
+      "jaccard": 0.55556,
+      "dice": 0.61905,
+      "strict": false
+    },
+    {
+      "a": "train7-167",
+      "b": "train8-003",
+      "jaccard": 0.625,
+      "dice": 0.54321,
+      "strict": false
+    },
+    {
+      "a": "train3-008",
+      "b": "train8-006",
+      "jaccard": 0.71429,
+      "dice": 0.78261,
+      "strict": false
+    },
+    {
+      "a": "train7-007",
+      "b": "train8-006",
+      "jaccard": 0.71429,
+      "dice": 0.77778,
+      "strict": false
+    },
+    {
+      "a": "train1-072",
+      "b": "train8-058",
+      "jaccard": 0.5,
+      "dice": 0.79245,
+      "strict": false
+    },
+    {
+      "a": "train1-073",
+      "b": "train8-058",
+      "jaccard": 0.4,
+      "dice": 0.67742,
+      "strict": false
+    },
+    {
+      "a": "train7-095",
+      "b": "train8-082",
+      "jaccard": 0.45455,
+      "dice": 0.65306,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-590",
+      "b": "train8-084",
+      "jaccard": 0.66667,
+      "dice": 0.41667,
+      "strict": false
+    },
+    {
+      "a": "train2-085",
+      "b": "train8-088",
+      "jaccard": 0.66667,
+      "dice": 0.59375,
+      "strict": false
+    },
+    {
+      "a": "train1-087",
+      "b": "train8-096",
+      "jaccard": 0.55556,
+      "dice": 0.34921,
+      "strict": false
+    },
+    {
+      "a": "train3-203",
+      "b": "train8-096",
+      "jaccard": 0.55556,
+      "dice": 0.52632,
+      "strict": false
+    },
+    {
+      "a": "train1-087",
+      "b": "train8-097",
+      "jaccard": 0.66667,
+      "dice": 0.41176,
+      "strict": false
+    },
+    {
+      "a": "train5-082",
+      "b": "train8-103",
+      "jaccard": 0.66667,
+      "dice": 0.45833,
+      "strict": false
+    },
+    {
+      "a": "train3-130",
+      "b": "train8-126",
+      "jaccard": 0.57143,
+      "dice": 0.60714,
+      "strict": false
+    },
+    {
+      "a": "train2-049",
+      "b": "train8-132",
+      "jaccard": 0.6,
+      "dice": 0.56716,
+      "strict": false
+    },
+    {
+      "a": "dev1-137",
+      "b": "train8-136",
+      "jaccard": 0.6,
+      "dice": 0.75676,
+      "strict": false
+    },
+    {
+      "a": "dev2-127",
+      "b": "train8-136",
+      "jaccard": 0.6,
+      "dice": 0.75676,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-029",
+      "b": "train8-145",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train2-097",
+      "b": "train8-203",
+      "jaccard": 0.7,
+      "dice": 0.64407,
+      "strict": false
+    },
+    {
+      "a": "dev1-171",
+      "b": "train8-204",
+      "jaccard": 0.45455,
+      "dice": 0.65909,
+      "strict": false
+    },
+    {
+      "a": "train7-250",
+      "b": "train8-250",
+      "jaccard": 0.625,
+      "dice": 0.51724,
+      "strict": false
+    },
+    {
+      "a": "train4-390",
+      "b": "train8-378",
+      "jaccard": 0.58333,
+      "dice": 0.55422,
+      "strict": false
+    },
+    {
+      "a": "train2-208",
+      "b": "train8-393",
+      "jaccard": 0.58333,
+      "dice": 0.46847,
+      "strict": false
+    }
+  ],
+  "last_norm": [
+    [
+      "prior/ru-038",
+      "prior/ru-156",
+      "prior/reply-0174",
+      "prior/reply-0051",
+      "prior/reply-0120",
+      "prior/reply-0144",
+      "prior/reply-0003",
+      "prior/dev-0085",
+      "prior/end-0212",
+      "prior/hive-041",
+      "prior/grain-019",
+      "prior/pond-066",
+      "prior/pond-082",
+      "prior/hive-095",
+      "prior/hay-102",
+      "prior/grain-031",
+      "test1-138"
+    ],
+    [
+      "prior/ru-330",
+      "test1-169",
+      "test1-186"
+    ],
+    [
+      "prior/ru-378",
+      "prior/v3/test3d-014",
+      "prior/v3/train3d-054",
+      "test2-009",
+      "dev1-040",
+      "train1-080"
+    ],
+    [
+      "prior/ru-452",
+      "test2-040"
+    ],
+    [
+      "prior/reply-0046",
+      "prior/hay-022",
+      "dev1-012"
+    ],
+    [
+      "prior/reply-0014",
+      "prior/v3/train5d-072",
+      "dev2-273"
+    ],
+    [
+      "prior/org-0335",
+      "dev2-257"
+    ],
+    [
+      "prior/reply-0157",
+      "prior/reply-0037",
+      "test2-065"
+    ],
+    [
+      "prior/reply-0079",
+      "train6-204"
+    ],
+    [
+      "prior/reply-0023",
+      "test3-034",
+      "test3-204"
+    ],
+    [
+      "prior/dev-0038",
+      "prior/v3/dev3d-073",
+      "train2-142"
+    ],
+    [
+      "prior/end-0287",
+      "train1-224"
+    ],
+    [
+      "prior/end-0235",
+      "prior/pond-007",
+      "prior/pond-003",
+      "prior/v3/test4d-009",
+      "prior/v3/test4d-015",
+      "prior/v3/dev1d-002",
+      "prior/v3/dev1d-007",
+      "prior/v3/train1s-018",
+      "prior/v3/train1s-023",
+      "train1-018",
+      "train1-254",
+      "train8-341",
+      "train8-365"
+    ],
+    [
+      "prior/end-0218",
+      "train8-183"
+    ],
+    [
+      "prior/end-0264",
+      "dev1-098"
+    ],
+    [
+      "prior/end-0192",
+      "test4-007"
+    ],
+    [
+      "prior/end-0180",
+      "train6-027"
+    ],
+    [
+      "prior/hive-064",
+      "prior/ridge-012",
+      "prior/ridge-018",
+      "prior/hay-067",
+      "prior/v3/train1d-151",
+      "train5-217",
+      "train8-039"
+    ],
+    [
+      "prior/ridge-031",
+      "prior/v3/train1d-022",
+      "prior/v3/train4d-006",
+      "prior/v3/train7d-009",
+      "train3-019"
+    ],
+    [
+      "prior/v3/test1d-052",
+      "train1-267"
+    ],
+    [
+      "prior/v3/test3d-043",
+      "prior/v3/train3d-071",
+      "prior/v3/train3d-073",
+      "test2-014"
+    ],
+    [
+      "prior/v3/test5d-002",
+      "prior/v3/test5d-008",
+      "train6-273",
+      "train6-275"
+    ],
+    [
+      "prior/v3/test5d-014",
+      "train3-145",
+      "train5-144"
+    ],
+    [
+      "prior/v3/dev2d-009",
+      "prior/v3/dev2d-014",
+      "test1-002",
+      "test1-006"
+    ],
+    [
+      "prior/v3/train2d-092",
+      "dev2-039"
+    ],
+    [
+      "prior/v3/train4d-130",
+      "prior/v3/train4d-133",
+      "dev2-218",
+      "dev2-220"
+    ],
+    [
+      "prior/v3/train6d-125",
+      "dev2-018"
+    ],
+    [
+      "prior/v3/train7d-167",
+      "train3-139",
+      "train7-041"
+    ],
+    [
+      "test1-009",
+      "test1-012"
+    ],
+    [
+      "test1-027",
+      "test1-029"
+    ],
+    [
+      "test1-032",
+      "test1-036"
+    ],
+    [
+      "test1-033",
+      "test1-035"
+    ],
+    [
+      "test1-056",
+      "test1-058"
+    ],
+    [
+      "test1-061",
+      "test1-063"
+    ],
+    [
+      "test1-077",
+      "test1-079"
+    ],
+    [
+      "test1-083",
+      "test1-086"
+    ],
+    [
+      "test1-088",
+      "train2-132"
+    ],
+    [
+      "test1-102",
+      "test1-105"
+    ],
+    [
+      "test1-103",
+      "test1-106"
+    ],
+    [
+      "test1-108",
+      "test1-111"
+    ],
+    [
+      "test1-109",
+      "train6-210"
+    ],
+    [
+      "test1-127",
+      "test1-131"
+    ],
+    [
+      "test1-128",
+      "test1-130"
+    ],
+    [
+      "test1-203",
+      "dev1-051"
+    ],
+    [
+      "test1-205",
+      "test1-207"
+    ],
+    [
+      "test2-002",
+      "test2-006"
+    ],
+    [
+      "test2-008",
+      "test2-011"
+    ],
+    [
+      "test2-027",
+      "test2-030"
+    ],
+    [
+      "test2-033",
+      "test2-036"
+    ],
+    [
+      "test2-052",
+      "test2-055"
+    ],
+    [
+      "test2-058",
+      "test2-061"
+    ],
+    [
+      "test2-077",
+      "test2-080"
+    ],
+    [
+      "test2-083",
+      "test2-086"
+    ],
+    [
+      "test2-102",
+      "test2-105"
+    ],
+    [
+      "test2-108",
+      "test2-111"
+    ],
+    [
+      "test2-127",
+      "test2-130"
+    ],
+    [
+      "test2-133",
+      "test2-137"
+    ],
+    [
+      "test2-152",
+      "test2-154"
+    ],
+    [
+      "test2-169",
+      "test2-171"
+    ],
+    [
+      "test2-186",
+      "test2-188"
+    ],
+    [
+      "test2-203",
+      "test2-205"
+    ],
+    [
+      "test3-006",
+      "test3-152"
+    ],
+    [
+      "test3-009",
+      "test3-155"
+    ],
+    [
+      "test3-012",
+      "train5-018"
+    ],
+    [
+      "test3-013",
+      "test3-170"
+    ],
+    [
+      "test3-027",
+      "test3-169"
+    ],
+    [
+      "test3-029",
+      "train1-059"
+    ],
+    [
+      "test3-031",
+      "test3-172"
+    ],
+    [
+      "test3-059",
+      "test3-189"
+    ],
+    [
+      "test3-062",
+      "test3-220"
+    ],
+    [
+      "test3-064",
+      "test3-186"
+    ],
+    [
+      "test3-078",
+      "test3-203"
+    ],
+    [
+      "test3-081",
+      "test3-206"
+    ],
+    [
+      "test3-085",
+      "test3-236"
+    ],
+    [
+      "test3-102",
+      "test3-225"
+    ],
+    [
+      "test3-116",
+      "test3-222"
+    ],
+    [
+      "test3-127",
+      "test3-240"
+    ],
+    [
+      "test3-130",
+      "test3-238"
+    ],
+    [
+      "test4-002",
+      "test4-152"
+    ],
+    [
+      "test4-006",
+      "test4-158"
+    ],
+    [
+      "test4-011",
+      "test4-156"
+    ],
+    [
+      "test4-017",
+      "train3-185"
+    ],
+    [
+      "test4-018",
+      "test4-127"
+    ],
+    [
+      "test4-027",
+      "test4-169"
+    ],
+    [
+      "test4-031",
+      "test4-176"
+    ],
+    [
+      "test4-036",
+      "test4-172"
+    ],
+    [
+      "test4-049",
+      "test4-131"
+    ],
+    [
+      "test4-052",
+      "test4-186"
+    ],
+    [
+      "test4-056",
+      "test4-191"
+    ],
+    [
+      "test4-061",
+      "test4-189"
+    ],
+    [
+      "test4-077",
+      "test4-203"
+    ],
+    [
+      "test4-081",
+      "test4-210"
+    ],
+    [
+      "test4-086",
+      "test4-206"
+    ],
+    [
+      "test4-102",
+      "test4-220"
+    ],
+    [
+      "test4-106",
+      "test4-222"
+    ],
+    [
+      "test1-c002",
+      "test1-c004"
+    ],
+    [
+      "test1-c006",
+      "test1-c008"
+    ],
+    [
+      "test1-c010",
+      "test1-c012"
+    ],
+    [
+      "test1-c014",
+      "test1-c016"
+    ],
+    [
+      "test1-c018",
+      "test1-c020"
+    ],
+    [
+      "test2-c002",
+      "test2-c004"
+    ],
+    [
+      "test2-c006",
+      "test2-c008"
+    ],
+    [
+      "test2-c010",
+      "test2-c012"
+    ],
+    [
+      "test2-c014",
+      "test2-c016"
+    ],
+    [
+      "test2-c018",
+      "test2-c020"
+    ],
+    [
+      "test3-c002",
+      "test3-c004"
+    ],
+    [
+      "test3-c006",
+      "test3-c008"
+    ],
+    [
+      "test3-c010",
+      "test3-c012"
+    ],
+    [
+      "test3-c014",
+      "test3-c016"
+    ],
+    [
+      "test3-c018",
+      "test3-c020"
+    ],
+    [
+      "test4-c002",
+      "test4-c004"
+    ],
+    [
+      "test4-c006",
+      "test4-c008"
+    ],
+    [
+      "test4-c010",
+      "test4-c012"
+    ],
+    [
+      "test4-c014",
+      "test4-c016"
+    ],
+    [
+      "test4-c018",
+      "test4-c020"
+    ],
+    [
+      "dev1-007",
+      "dev1-212"
+    ],
+    [
+      "dev1-017",
+      "dev1-173"
+    ],
+    [
+      "dev1-037",
+      "dev1-145"
+    ],
+    [
+      "dev1-045",
+      "dev1-195"
+    ],
+    [
+      "dev1-064",
+      "dev1-209"
+    ],
+    [
+      "dev1-074",
+      "dev1-178"
+    ],
+    [
+      "dev1-082",
+      "dev1-270"
+    ],
+    [
+      "dev1-091",
+      "dev1-094"
+    ],
+    [
+      "dev1-121",
+      "dev1-254"
+    ],
+    [
+      "dev1-133",
+      "dev1-192"
+    ],
+    [
+      "dev1-157",
+      "dev1-230"
+    ],
+    [
+      "dev1-197",
+      "dev1-273"
+    ],
+    [
+      "dev1-219",
+      "dev1-267"
+    ],
+    [
+      "dev1-248",
+      "dev1-251"
+    ],
+    [
+      "dev2-106",
+      "train5-155"
+    ],
+    [
+      "dev2-174",
+      "dev2-176"
+    ],
+    [
+      "dev2-178",
+      "dev2-180"
+    ],
+    [
+      "dev2-182",
+      "dev2-184"
+    ],
+    [
+      "dev2-192",
+      "dev2-194"
+    ],
+    [
+      "dev2-196",
+      "dev2-198"
+    ],
+    [
+      "dev2-210",
+      "dev2-212"
+    ],
+    [
+      "dev2-214",
+      "dev2-216"
+    ],
+    [
+      "dev2-228",
+      "dev2-230"
+    ],
+    [
+      "dev2-232",
+      "dev2-234"
+    ],
+    [
+      "dev2-247",
+      "dev2-249"
+    ],
+    [
+      "dev2-251",
+      "dev2-253"
+    ],
+    [
+      "dev2-265",
+      "dev2-267"
+    ],
+    [
+      "dev2-269",
+      "dev2-271"
+    ],
+    [
+      "train1-064",
+      "train2-067",
+      "train3-070"
+    ],
+    [
+      "train1-109",
+      "train6-022"
+    ],
+    [
+      "train1-178",
+      "train2-191"
+    ],
+    [
+      "train1-181",
+      "train4-162"
+    ],
+    [
+      "train1-187",
+      "train1-262"
+    ],
+    [
+      "train1-193",
+      "train1-214"
+    ],
+    [
+      "train1-195",
+      "train1-221"
+    ],
+    [
+      "train1-236",
+      "train1-292"
+    ],
+    [
+      "train1-256",
+      "train1-333"
+    ],
+    [
+      "train1-265",
+      "train1-289"
+    ],
+    [
+      "train1-308",
+      "train1-335"
+    ],
+    [
+      "train1-318",
+      "train1-384"
+    ],
+    [
+      "train1-358",
+      "train1-387"
+    ],
+    [
+      "train1-367",
+      "train1-389"
+    ],
+    [
+      "train2-058",
+      "train2-080"
+    ],
+    [
+      "train2-101",
+      "train2-147"
+    ],
+    [
+      "train2-138",
+      "train2-159"
+    ],
+    [
+      "train2-176",
+      "train2-196"
+    ],
+    [
+      "train2-227",
+      "train4-127"
+    ],
+    [
+      "train2-253",
+      "train2-307"
+    ],
+    [
+      "train2-277",
+      "train2-311"
+    ],
+    [
+      "train2-280",
+      "train2-331"
+    ],
+    [
+      "train2-286",
+      "train2-338"
+    ],
+    [
+      "train2-310",
+      "train2-357",
+      "train7-298",
+      "train7-300"
+    ],
+    [
+      "train2-316",
+      "train2-337"
+    ],
+    [
+      "train3-252",
+      "train3-254"
+    ],
+    [
+      "train3-261",
+      "train3-264"
+    ],
+    [
+      "train3-278",
+      "train3-280"
+    ],
+    [
+      "train3-283",
+      "train3-285"
+    ],
+    [
+      "train3-304",
+      "train3-306"
+    ],
+    [
+      "train3-309",
+      "train3-311"
+    ],
+    [
+      "train3-330",
+      "train3-332"
+    ],
+    [
+      "train3-334",
+      "train3-337"
+    ],
+    [
+      "train3-357",
+      "train3-359"
+    ],
+    [
+      "train3-361",
+      "train3-363"
+    ],
+    [
+      "train4-028",
+      "train4-328",
+      "train4-330"
+    ],
+    [
+      "train4-059",
+      "train6-162",
+      "train7-035",
+      "train8-073"
+    ],
+    [
+      "train4-181",
+      "train8-016"
+    ],
+    [
+      "train4-242",
+      "train4-244"
+    ],
+    [
+      "train4-248",
+      "train8-141"
+    ],
+    [
+      "train4-252",
+      "train4-254",
+      "train6-045"
+    ],
+    [
+      "train4-269",
+      "train4-271"
+    ],
+    [
+      "train4-274",
+      "train4-276"
+    ],
+    [
+      "train4-296",
+      "train4-298"
+    ],
+    [
+      "train4-323",
+      "train4-325"
+    ],
+    [
+      "train4-350",
+      "train4-352"
+    ],
+    [
+      "train4-354",
+      "train4-356"
+    ],
+    [
+      "train4-358",
+      "train4-360"
+    ],
+    [
+      "train4-379",
+      "train4-381"
+    ],
+    [
+      "train5-028",
+      "train5-256"
+    ],
+    [
+      "train5-040",
+      "train5-263"
+    ],
+    [
+      "train5-067",
+      "train6-130"
+    ],
+    [
+      "train5-068",
+      "train5-341"
+    ],
+    [
+      "train5-076",
+      "train5-287"
+    ],
+    [
+      "train5-104",
+      "train5-294"
+    ],
+    [
+      "train5-120",
+      "train5-319"
+    ],
+    [
+      "train5-156",
+      "train5-344"
+    ],
+    [
+      "train5-160",
+      "train5-360"
+    ],
+    [
+      "train5-181",
+      "train5-368"
+    ],
+    [
+      "train5-200",
+      "train5-364"
+    ],
+    [
+      "train6-004",
+      "train8-185"
+    ],
+    [
+      "train6-061",
+      "train8-057"
+    ],
+    [
+      "train6-242",
+      "train6-244"
+    ],
+    [
+      "train6-249",
+      "train6-251"
+    ],
+    [
+      "train6-269",
+      "train6-271"
+    ],
+    [
+      "train6-296",
+      "train6-298"
+    ],
+    [
+      "train6-301",
+      "train6-303"
+    ],
+    [
+      "train6-323",
+      "train6-325"
+    ],
+    [
+      "train6-328",
+      "train6-331"
+    ],
+    [
+      "train6-350",
+      "train6-352"
+    ],
+    [
+      "train6-355",
+      "train6-357"
+    ],
+    [
+      "train6-383",
+      "train6-385"
+    ],
+    [
+      "train7-101",
+      "train8-036"
+    ],
+    [
+      "train7-220",
+      "train8-119"
+    ],
+    [
+      "train7-242",
+      "train7-244"
+    ],
+    [
+      "train7-246",
+      "train7-248"
+    ],
+    [
+      "train7-268",
+      "train7-270"
+    ],
+    [
+      "train7-272",
+      "train7-274"
+    ],
+    [
+      "train7-294",
+      "train7-296"
+    ],
+    [
+      "train7-321",
+      "train7-323"
+    ],
+    [
+      "train7-325",
+      "train7-327"
+    ],
+    [
+      "train7-348",
+      "train7-350"
+    ],
+    [
+      "train7-353",
+      "train7-355"
+    ],
+    [
+      "train8-144",
+      "train8-174"
+    ],
+    [
+      "train8-152",
+      "train8-177"
+    ],
+    [
+      "train8-194",
+      "train8-227"
+    ],
+    [
+      "train8-215",
+      "train8-304"
+    ],
+    [
+      "train8-222",
+      "train8-254"
+    ],
+    [
+      "train8-230",
+      "train8-288"
+    ],
+    [
+      "train8-257",
+      "train8-336"
+    ],
+    [
+      "train8-266",
+      "train8-312"
+    ],
+    [
+      "train8-319",
+      "train8-370"
+    ],
+    [
+      "train8-358",
+      "train8-384"
+    ]
+  ],
+  "last_mask": [
+    [
+      "prior/ru-038",
+      "prior/ru-156",
+      "prior/reply-0174",
+      "prior/reply-0051",
+      "prior/reply-0120",
+      "prior/reply-0144",
+      "prior/reply-0003",
+      "prior/dev-0085",
+      "prior/end-0212",
+      "prior/hive-041",
+      "prior/grain-019",
+      "prior/pond-066",
+      "prior/pond-082",
+      "prior/hive-095",
+      "prior/hay-102",
+      "prior/grain-031",
+      "test1-138"
+    ],
+    [
+      "prior/ru-150",
+      "prior/dlg-0004",
+      "prior/reply-0092",
+      "prior/reply-0094",
+      "prior/reply-0045",
+      "prior/reply-0061",
+      "prior/reply-0014",
+      "prior/reply-0041",
+      "prior/reply-0083",
+      "prior/reply-0054",
+      "prior/reply-0127",
+      "prior/dlg-0062",
+      "prior/reply-0137",
+      "prior/reply-0114",
+      "prior/reply-0156",
+      "prior/reply-0011",
+      "prior/reply-0173",
+      "prior/reply-0101",
+      "prior/reply-0071",
+      "prior/reply-0049",
+      "prior/reply-0131",
+      "prior/reply-0036",
+      "prior/reply-0006",
+      "prior/reply-0028",
+      "prior/reply-0165",
+      "prior/reply-0118",
+      "prior/reply-0143",
+      "prior/reply-0152",
+      "prior/reply-0078",
+      "prior/reply-0097",
+      "prior/reply-0002",
+      "prior/reply-0065",
+      "prior/reply-0018",
+      "prior/reply-0020",
+      "prior/reply-0107",
+      "prior/dev-0005",
+      "prior/dev-0078",
+      "prior/dev-0037",
+      "prior/dev-0012",
+      "prior/end-0182",
+      "prior/end-0208",
+      "prior/end-0198",
+      "prior/end-0245",
+      "prior/end-0234",
+      "prior/end-0175",
+      "prior/end-0293",
+      "prior/end-0201",
+      "prior/grain-049",
+      "prior/grain-100",
+      "prior/grain-103",
+      "prior/hive-002",
+      "prior/pond-011",
+      "prior/hive-064",
+      "prior/hay-074",
+      "prior/hive-039",
+      "prior/hay-032",
+      "prior/hay-003",
+      "prior/grain-003",
+      "prior/hay-026",
+      "prior/hay-046",
+      "prior/hive-057",
+      "prior/ridge-012",
+      "prior/ridge-018",
+      "prior/ridge-092",
+      "prior/ridge-006",
+      "prior/pond-073",
+      "prior/hay-067",
+      "prior/grain-062",
+      "prior/pond-026",
+      "prior/pond-039",
+      "prior/hay-092",
+      "prior/ridge-077",
+      "prior/hive-020",
+      "prior/ridge-063",
+      "prior/pond-065",
+      "prior/pond-059",
+      "prior/grain-088",
+      "prior/hive-011",
+      "prior/pond-002",
+      "prior/pond-097",
+      "prior/hive-081",
+      "prior/grain-053",
+      "prior/ridge-098",
+      "prior/hive-089",
+      "prior/hay-096",
+      "prior/hay-020",
+      "prior/ridge-045",
+      "prior/grain-074",
+      "prior/hive-098",
+      "prior/pond-049",
+      "prior/hive-048",
+      "prior/grain-029",
+      "prior/hay-011",
+      "prior/v3/test1d-012",
+      "prior/v3/test1d-051",
+      "prior/v3/test1d-054",
+      "prior/v3/test1d-074",
+      "prior/v3/test1s-021",
+      "prior/v3/test1s-028",
+      "prior/v3/test1s-042",
+      "prior/v3/test1s-053",
+      "prior/v3/test2d-008",
+      "prior/v3/test2d-016",
+      "prior/v3/test2d-029",
+      "prior/v3/test2d-039",
+      "prior/v3/test2d-042",
+      "prior/v3/test2d-068",
+      "prior/v3/test2s-010",
+      "prior/v3/test2s-025",
+      "prior/v3/test2s-030",
+      "prior/v3/test2s-045",
+      "prior/v3/test3d-005",
+      "prior/v3/test3d-008",
+      "prior/v3/test3d-029",
+      "prior/v3/test3d-040",
+      "prior/v3/test3d-053",
+      "prior/v3/test3d-060",
+      "prior/v3/test3s-002",
+      "prior/v3/test3s-012",
+      "prior/v3/test3s-019",
+      "prior/v3/test3s-021",
+      "prior/v3/test3s-032",
+      "prior/v3/test4d-006",
+      "prior/v3/test4d-010",
+      "prior/v3/test4d-035",
+      "prior/v3/test4d-040",
+      "prior/v3/test4d-048",
+      "prior/v3/test4s-020",
+      "prior/v3/test4s-025",
+      "prior/v3/test4s-027",
+      "prior/v3/test4s-033",
+      "prior/v3/test5d-012",
+      "prior/v3/test5d-029",
+      "prior/v3/test5d-033",
+      "prior/v3/test5d-063",
+      "prior/v3/test5s-011",
+      "prior/v3/test5s-013",
+      "prior/v3/test5s-017",
+      "prior/v3/test5s-023",
+      "prior/v3/test5s-034",
+      "prior/v3/test5s-041",
+      "prior/v3/dev1d-003",
+      "prior/v3/dev1d-022",
+      "prior/v3/dev1d-029",
+      "prior/v3/dev1d-034",
+      "prior/v3/dev1d-071",
+      "prior/v3/dev1s-002",
+      "prior/v3/dev1s-007",
+      "prior/v3/dev1s-034",
+      "prior/v3/dev1s-049",
+      "prior/v3/dev2d-003",
+      "prior/v3/dev2d-010",
+      "prior/v3/dev2d-024",
+      "prior/v3/dev2d-027",
+      "prior/v3/dev2d-040",
+      "prior/v3/dev2d-046",
+      "prior/v3/dev2s-011",
+      "prior/v3/dev2s-019",
+      "prior/v3/dev2s-022",
+      "prior/v3/dev2s-027",
+      "prior/v3/dev2s-036",
+      "prior/v3/dev3d-004",
+      "prior/v3/dev3d-018",
+      "prior/v3/dev3d-036",
+      "prior/v3/dev3d-060",
+      "prior/v3/dev3d-072",
+      "prior/v3/dev3s-005",
+      "prior/v3/dev3s-015",
+      "prior/v3/dev3s-018",
+      "prior/v3/dev3s-024",
+      "prior/v3/train1d-013",
+      "prior/v3/train1d-050",
+      "prior/v3/train1d-117",
+      "prior/v3/train1d-120",
+      "prior/v3/train1d-125",
+      "prior/v3/train1d-137",
+      "prior/v3/train1d-151",
+      "prior/v3/train1s-007",
+      "prior/v3/train1s-043",
+      "prior/v3/train1s-051",
+      "prior/v3/train1s-064",
+      "prior/v3/train1s-067",
+      "prior/v3/train1s-069",
+      "prior/v3/train1s-095",
+      "prior/v3/train2d-007",
+      "prior/v3/train2d-011",
+      "prior/v3/train2d-016",
+      "prior/v3/train2d-045",
+      "prior/v3/train2d-049",
+      "prior/v3/train2d-085",
+      "prior/v3/train2d-089",
+      "prior/v3/train2d-103",
+      "prior/v3/train2d-118",
+      "prior/v3/train2d-142",
+      "prior/v3/train2d-164",
+      "prior/v3/train2s-018",
+      "prior/v3/train2s-024",
+      "prior/v3/train2s-036",
+      "prior/v3/train2s-043",
+      "prior/v3/train2s-066",
+      "prior/v3/train2s-071",
+      "prior/v3/train3d-009",
+      "prior/v3/train3d-038",
+      "prior/v3/train3d-046",
+      "prior/v3/train3d-049",
+      "prior/v3/train3d-087",
+      "prior/v3/train3d-152",
+      "prior/v3/train3s-002",
+      "prior/v3/train3s-005",
+      "prior/v3/train3s-041",
+      "prior/v3/train3s-046",
+      "prior/v3/train3s-050",
+      "prior/v3/train3s-064",
+      "prior/v3/train3s-067",
+      "prior/v3/train3s-074",
+      "prior/v3/train4d-005",
+      "prior/v3/train4d-015",
+      "prior/v3/train4d-049",
+      "prior/v3/train4d-055",
+      "prior/v3/train4d-070",
+      "prior/v3/train4d-080",
+      "prior/v3/train4d-103",
+      "prior/v3/train4d-123",
+      "prior/v3/train4d-155",
+      "prior/v3/train4s-003",
+      "prior/v3/train4s-007",
+      "prior/v3/train4s-023",
+      "prior/v3/train4s-067",
+      "prior/v3/train4s-070",
+      "prior/v3/train4s-098",
+      "prior/v3/train5d-008",
+      "prior/v3/train5d-015",
+      "prior/v3/train5d-029",
+      "prior/v3/train5d-046",
+      "prior/v3/train5d-072",
+      "prior/v3/train5d-106",
+      "prior/v3/train5d-138",
+      "prior/v3/train5d-145",
+      "prior/v3/train5s-002",
+      "prior/v3/train5s-006",
+      "prior/v3/train5s-012",
+      "prior/v3/train5s-017",
+      "prior/v3/train5s-045",
+      "prior/v3/train5s-078",
+      "prior/v3/train5s-101",
+      "prior/v3/train6d-015",
+      "prior/v3/train6d-055",
+      "prior/v3/train6d-075",
+      "prior/v3/train6d-108",
+      "prior/v3/train6d-112",
+      "prior/v3/train6d-122",
+      "prior/v3/train6d-137",
+      "prior/v3/train6s-016",
+      "prior/v3/train6s-018",
+      "prior/v3/train6s-025",
+      "prior/v3/train6s-044",
+      "prior/v3/train6s-046",
+      "prior/v3/train6s-085",
+      "prior/v3/train6s-102",
+      "prior/v3/train7d-007",
+      "prior/v3/train7d-011",
+      "prior/v3/train7d-016",
+      "prior/v3/train7d-042",
+      "prior/v3/train7d-067",
+      "prior/v3/train7d-082",
+      "prior/v3/train7s-007",
+      "prior/v3/train7s-019",
+      "prior/v3/train7s-023",
+      "prior/v3/train7s-038",
+      "prior/v3/train7s-053",
+      "prior/v3/train7s-058",
+      "prior/v3/train7s-061",
+      "prior/v3/train7s-081",
+      "prior/v3/train7s-084",
+      "prior/v3/train7s-091",
+      "dev1-076",
+      "dev2-273",
+      "train5-217",
+      "train7-103",
+      "train8-039"
+    ],
+    [
+      "prior/ru-330",
+      "test1-169",
+      "test1-186"
+    ],
+    [
+      "prior/ru-378",
+      "prior/v3/test3d-014",
+      "prior/v3/train3d-054",
+      "test2-009",
+      "dev1-040",
+      "train1-080"
+    ],
+    [
+      "prior/ru-452",
+      "test2-040"
+    ],
+    [
+      "prior/dlg-0360",
+      "prior/v3/train7d-140",
+      "dev2-053",
+      "train4-025",
+      "train6-063"
+    ],
+    [
+      "prior/reply-0046",
+      "prior/hay-022",
+      "dev1-012"
+    ],
+    [
+      "prior/org-0335",
+      "dev2-257"
+    ],
+    [
+      "prior/reply-0157",
+      "prior/reply-0037",
+      "test2-065"
+    ],
+    [
+      "prior/reply-0079",
+      "train6-204"
+    ],
+    [
+      "prior/reply-0023",
+      "test3-034",
+      "test3-204"
+    ],
+    [
+      "prior/dev-0038",
+      "prior/v3/dev3d-073",
+      "train2-142"
+    ],
+    [
+      "prior/dev-0091",
+      "train1-055",
+      "train1-134",
+      "train7-188",
+      "train8-134"
+    ],
+    [
+      "prior/end-0287",
+      "train1-224"
+    ],
+    [
+      "prior/end-0235",
+      "prior/pond-007",
+      "prior/pond-003",
+      "prior/v3/test4d-009",
+      "prior/v3/test4d-015",
+      "prior/v3/dev1d-002",
+      "prior/v3/dev1d-007",
+      "prior/v3/train1s-018",
+      "prior/v3/train1s-023",
+      "train1-018",
+      "train1-254",
+      "train8-341",
+      "train8-365"
+    ],
+    [
+      "prior/end-0218",
+      "train8-183"
+    ],
+    [
+      "prior/end-0264",
+      "dev1-098"
+    ],
+    [
+      "prior/end-0192",
+      "test4-007"
+    ],
+    [
+      "prior/end-0180",
+      "train6-027"
+    ],
+    [
+      "prior/hay-068",
+      "prior/grain-015",
+      "prior/pond-085",
+      "prior/v3/test3d-033",
+      "prior/v3/test3d-037",
+      "prior/v3/train5d-030",
+      "prior/v3/train5d-034",
+      "dev1-020",
+      "train8-097"
+    ],
+    [
+      "prior/ridge-031",
+      "prior/v3/train1d-022",
+      "prior/v3/train4d-006",
+      "prior/v3/train7d-009",
+      "train3-019"
+    ],
+    [
+      "prior/v3/test1d-052",
+      "train1-267"
+    ],
+    [
+      "prior/v3/test3d-043",
+      "prior/v3/train3d-071",
+      "prior/v3/train3d-073",
+      "test2-014"
+    ],
+    [
+      "prior/v3/test5d-002",
+      "prior/v3/test5d-008",
+      "train6-273",
+      "train6-275"
+    ],
+    [
+      "prior/v3/test5d-014",
+      "train3-145",
+      "train5-144"
+    ],
+    [
+      "prior/v3/dev1d-043",
+      "dev1-103"
+    ],
+    [
+      "prior/v3/dev2d-009",
+      "prior/v3/dev2d-014",
+      "test1-002",
+      "test1-006"
+    ],
+    [
+      "prior/v3/train2d-092",
+      "dev2-039"
+    ],
+    [
+      "prior/v3/train4d-130",
+      "prior/v3/train4d-133",
+      "dev2-218",
+      "dev2-220"
+    ],
+    [
+      "prior/v3/train5d-061",
+      "train6-122"
+    ],
+    [
+      "prior/v3/train6d-125",
+      "dev2-018"
+    ],
+    [
+      "prior/v3/train7d-167",
+      "train3-139",
+      "train7-041"
+    ],
+    [
+      "test1-009",
+      "test1-012"
+    ],
+    [
+      "test1-027",
+      "test1-029"
+    ],
+    [
+      "test1-032",
+      "test1-036"
+    ],
+    [
+      "test1-033",
+      "test1-035"
+    ],
+    [
+      "test1-056",
+      "test1-058"
+    ],
+    [
+      "test1-061",
+      "test1-063"
+    ],
+    [
+      "test1-077",
+      "test1-079"
+    ],
+    [
+      "test1-083",
+      "test1-086"
+    ],
+    [
+      "test1-088",
+      "train2-132"
+    ],
+    [
+      "test1-102",
+      "test1-105"
+    ],
+    [
+      "test1-103",
+      "test1-106"
+    ],
+    [
+      "test1-108",
+      "test1-111"
+    ],
+    [
+      "test1-109",
+      "train6-210"
+    ],
+    [
+      "test1-127",
+      "test1-131"
+    ],
+    [
+      "test1-128",
+      "test1-130"
+    ],
+    [
+      "test1-203",
+      "dev1-051"
+    ],
+    [
+      "test1-205",
+      "test1-207"
+    ],
+    [
+      "test2-002",
+      "test2-006"
+    ],
+    [
+      "test2-008",
+      "test2-011"
+    ],
+    [
+      "test2-027",
+      "test2-030"
+    ],
+    [
+      "test2-033",
+      "test2-036"
+    ],
+    [
+      "test2-052",
+      "test2-055"
+    ],
+    [
+      "test2-058",
+      "test2-061"
+    ],
+    [
+      "test2-077",
+      "test2-080"
+    ],
+    [
+      "test2-083",
+      "test2-086"
+    ],
+    [
+      "test2-102",
+      "test2-105"
+    ],
+    [
+      "test2-108",
+      "test2-111"
+    ],
+    [
+      "test2-127",
+      "test2-130"
+    ],
+    [
+      "test2-133",
+      "test2-137"
+    ],
+    [
+      "test2-152",
+      "test2-154"
+    ],
+    [
+      "test2-169",
+      "test2-171"
+    ],
+    [
+      "test2-186",
+      "test2-188"
+    ],
+    [
+      "test2-203",
+      "test2-205"
+    ],
+    [
+      "test3-006",
+      "test3-152"
+    ],
+    [
+      "test3-009",
+      "test3-155"
+    ],
+    [
+      "test3-012",
+      "train5-018"
+    ],
+    [
+      "test3-013",
+      "test3-170"
+    ],
+    [
+      "test3-027",
+      "test3-169"
+    ],
+    [
+      "test3-029",
+      "train1-059"
+    ],
+    [
+      "test3-031",
+      "test3-172"
+    ],
+    [
+      "test3-059",
+      "test3-189"
+    ],
+    [
+      "test3-062",
+      "test3-220"
+    ],
+    [
+      "test3-064",
+      "test3-186"
+    ],
+    [
+      "test3-078",
+      "test3-203"
+    ],
+    [
+      "test3-081",
+      "test3-206"
+    ],
+    [
+      "test3-085",
+      "test3-236"
+    ],
+    [
+      "test3-102",
+      "test3-225"
+    ],
+    [
+      "test3-116",
+      "test3-222"
+    ],
+    [
+      "test3-127",
+      "test3-240"
+    ],
+    [
+      "test3-130",
+      "test3-238"
+    ],
+    [
+      "test4-002",
+      "test4-152"
+    ],
+    [
+      "test4-006",
+      "test4-158"
+    ],
+    [
+      "test4-011",
+      "test4-156"
+    ],
+    [
+      "test4-017",
+      "train3-185"
+    ],
+    [
+      "test4-018",
+      "test4-127"
+    ],
+    [
+      "test4-027",
+      "test4-169"
+    ],
+    [
+      "test4-031",
+      "test4-176"
+    ],
+    [
+      "test4-036",
+      "test4-172"
+    ],
+    [
+      "test4-049",
+      "test4-131"
+    ],
+    [
+      "test4-052",
+      "test4-186"
+    ],
+    [
+      "test4-056",
+      "test4-191"
+    ],
+    [
+      "test4-061",
+      "test4-189"
+    ],
+    [
+      "test4-077",
+      "test4-203"
+    ],
+    [
+      "test4-081",
+      "test4-210"
+    ],
+    [
+      "test4-086",
+      "test4-206"
+    ],
+    [
+      "test4-102",
+      "test4-220"
+    ],
+    [
+      "test4-106",
+      "test4-222"
+    ],
+    [
+      "test1-c002",
+      "test1-c004"
+    ],
+    [
+      "test1-c006",
+      "test1-c008"
+    ],
+    [
+      "test1-c010",
+      "test1-c012"
+    ],
+    [
+      "test1-c014",
+      "test1-c016"
+    ],
+    [
+      "test1-c018",
+      "test1-c020"
+    ],
+    [
+      "test2-c002",
+      "test2-c004"
+    ],
+    [
+      "test2-c006",
+      "test2-c008"
+    ],
+    [
+      "test2-c010",
+      "test2-c012"
+    ],
+    [
+      "test2-c014",
+      "test2-c016"
+    ],
+    [
+      "test2-c018",
+      "test2-c020"
+    ],
+    [
+      "test3-c002",
+      "test3-c004"
+    ],
+    [
+      "test3-c006",
+      "test3-c008"
+    ],
+    [
+      "test3-c010",
+      "test3-c012"
+    ],
+    [
+      "test3-c014",
+      "test3-c016"
+    ],
+    [
+      "test3-c018",
+      "test3-c020"
+    ],
+    [
+      "test4-c002",
+      "test4-c004"
+    ],
+    [
+      "test4-c006",
+      "test4-c008"
+    ],
+    [
+      "test4-c010",
+      "test4-c012"
+    ],
+    [
+      "test4-c014",
+      "test4-c016"
+    ],
+    [
+      "test4-c018",
+      "test4-c020"
+    ],
+    [
+      "dev1-007",
+      "dev1-212"
+    ],
+    [
+      "dev1-017",
+      "dev1-173"
+    ],
+    [
+      "dev1-037",
+      "dev1-145"
+    ],
+    [
+      "dev1-045",
+      "dev1-195"
+    ],
+    [
+      "dev1-064",
+      "dev1-209"
+    ],
+    [
+      "dev1-074",
+      "dev1-178"
+    ],
+    [
+      "dev1-082",
+      "dev1-270"
+    ],
+    [
+      "dev1-091",
+      "dev1-094"
+    ],
+    [
+      "dev1-121",
+      "dev1-254"
+    ],
+    [
+      "dev1-133",
+      "dev1-192"
+    ],
+    [
+      "dev1-157",
+      "dev1-230"
+    ],
+    [
+      "dev1-197",
+      "dev1-273"
+    ],
+    [
+      "dev1-198",
+      "train8-175"
+    ],
+    [
+      "dev1-219",
+      "dev1-267"
+    ],
+    [
+      "dev1-248",
+      "dev1-251"
+    ],
+    [
+      "dev2-020",
+      "train1-025",
+      "train5-014",
+      "train8-030"
+    ],
+    [
+      "dev2-106",
+      "train5-155"
+    ],
+    [
+      "dev2-174",
+      "dev2-176"
+    ],
+    [
+      "dev2-178",
+      "dev2-180"
+    ],
+    [
+      "dev2-182",
+      "dev2-184"
+    ],
+    [
+      "dev2-192",
+      "dev2-194"
+    ],
+    [
+      "dev2-196",
+      "dev2-198"
+    ],
+    [
+      "dev2-210",
+      "dev2-212"
+    ],
+    [
+      "dev2-214",
+      "dev2-216"
+    ],
+    [
+      "dev2-228",
+      "dev2-230"
+    ],
+    [
+      "dev2-232",
+      "dev2-234"
+    ],
+    [
+      "dev2-247",
+      "dev2-249"
+    ],
+    [
+      "dev2-251",
+      "dev2-253"
+    ],
+    [
+      "dev2-265",
+      "dev2-267"
+    ],
+    [
+      "dev2-269",
+      "dev2-271"
+    ],
+    [
+      "train1-064",
+      "train2-067",
+      "train3-070"
+    ],
+    [
+      "train1-109",
+      "train6-022"
+    ],
+    [
+      "train1-144",
+      "train7-021"
+    ],
+    [
+      "train1-178",
+      "train2-191"
+    ],
+    [
+      "train1-181",
+      "train4-162"
+    ],
+    [
+      "train1-187",
+      "train1-262"
+    ],
+    [
+      "train1-193",
+      "train1-214"
+    ],
+    [
+      "train1-195",
+      "train1-221"
+    ],
+    [
+      "train1-236",
+      "train1-292"
+    ],
+    [
+      "train1-256",
+      "train1-333"
+    ],
+    [
+      "train1-265",
+      "train1-289"
+    ],
+    [
+      "train1-308",
+      "train1-335"
+    ],
+    [
+      "train1-318",
+      "train1-384"
+    ],
+    [
+      "train1-358",
+      "train1-387"
+    ],
+    [
+      "train1-367",
+      "train1-389"
+    ],
+    [
+      "train2-058",
+      "train2-080"
+    ],
+    [
+      "train2-101",
+      "train2-147"
+    ],
+    [
+      "train2-138",
+      "train2-159"
+    ],
+    [
+      "train2-176",
+      "train2-196"
+    ],
+    [
+      "train2-227",
+      "train4-127"
+    ],
+    [
+      "train2-253",
+      "train2-307"
+    ],
+    [
+      "train2-277",
+      "train2-311"
+    ],
+    [
+      "train2-280",
+      "train2-331"
+    ],
+    [
+      "train2-286",
+      "train2-338"
+    ],
+    [
+      "train2-310",
+      "train2-357",
+      "train7-298",
+      "train7-300"
+    ],
+    [
+      "train2-316",
+      "train2-337"
+    ],
+    [
+      "train3-252",
+      "train3-254"
+    ],
+    [
+      "train3-261",
+      "train3-264"
+    ],
+    [
+      "train3-278",
+      "train3-280"
+    ],
+    [
+      "train3-283",
+      "train3-285"
+    ],
+    [
+      "train3-304",
+      "train3-306"
+    ],
+    [
+      "train3-309",
+      "train3-311"
+    ],
+    [
+      "train3-330",
+      "train3-332"
+    ],
+    [
+      "train3-334",
+      "train3-337"
+    ],
+    [
+      "train3-357",
+      "train3-359"
+    ],
+    [
+      "train3-361",
+      "train3-363"
+    ],
+    [
+      "train4-028",
+      "train4-328",
+      "train4-330"
+    ],
+    [
+      "train4-059",
+      "train6-162",
+      "train7-035",
+      "train8-073"
+    ],
+    [
+      "train4-181",
+      "train8-016"
+    ],
+    [
+      "train4-242",
+      "train4-244"
+    ],
+    [
+      "train4-248",
+      "train8-141"
+    ],
+    [
+      "train4-252",
+      "train4-254",
+      "train6-045"
+    ],
+    [
+      "train4-269",
+      "train4-271"
+    ],
+    [
+      "train4-274",
+      "train4-276"
+    ],
+    [
+      "train4-296",
+      "train4-298"
+    ],
+    [
+      "train4-323",
+      "train4-325"
+    ],
+    [
+      "train4-350",
+      "train4-352"
+    ],
+    [
+      "train4-354",
+      "train4-356"
+    ],
+    [
+      "train4-358",
+      "train4-360"
+    ],
+    [
+      "train4-379",
+      "train4-381"
+    ],
+    [
+      "train5-028",
+      "train5-256"
+    ],
+    [
+      "train5-040",
+      "train5-263"
+    ],
+    [
+      "train5-067",
+      "train6-130"
+    ],
+    [
+      "train5-068",
+      "train5-341"
+    ],
+    [
+      "train5-076",
+      "train5-287"
+    ],
+    [
+      "train5-104",
+      "train5-294"
+    ],
+    [
+      "train5-120",
+      "train5-319"
+    ],
+    [
+      "train5-156",
+      "train5-344"
+    ],
+    [
+      "train5-160",
+      "train5-360"
+    ],
+    [
+      "train5-181",
+      "train5-368"
+    ],
+    [
+      "train5-200",
+      "train5-364"
+    ],
+    [
+      "train5-234",
+      "train6-128"
+    ],
+    [
+      "train5-337",
+      "train7-137"
+    ],
+    [
+      "train6-004",
+      "train8-185"
+    ],
+    [
+      "train6-061",
+      "train8-057"
+    ],
+    [
+      "train6-242",
+      "train6-244"
+    ],
+    [
+      "train6-249",
+      "train6-251"
+    ],
+    [
+      "train6-269",
+      "train6-271"
+    ],
+    [
+      "train6-296",
+      "train6-298"
+    ],
+    [
+      "train6-301",
+      "train6-303"
+    ],
+    [
+      "train6-323",
+      "train6-325"
+    ],
+    [
+      "train6-328",
+      "train6-331"
+    ],
+    [
+      "train6-350",
+      "train6-352"
+    ],
+    [
+      "train6-355",
+      "train6-357"
+    ],
+    [
+      "train6-383",
+      "train6-385"
+    ],
+    [
+      "train7-101",
+      "train8-036"
+    ],
+    [
+      "train7-220",
+      "train8-119"
+    ],
+    [
+      "train7-242",
+      "train7-244"
+    ],
+    [
+      "train7-246",
+      "train7-248"
+    ],
+    [
+      "train7-268",
+      "train7-270"
+    ],
+    [
+      "train7-272",
+      "train7-274"
+    ],
+    [
+      "train7-294",
+      "train7-296"
+    ],
+    [
+      "train7-321",
+      "train7-323"
+    ],
+    [
+      "train7-325",
+      "train7-327"
+    ],
+    [
+      "train7-348",
+      "train7-350"
+    ],
+    [
+      "train7-353",
+      "train7-355"
+    ],
+    [
+      "train8-144",
+      "train8-174"
+    ],
+    [
+      "train8-152",
+      "train8-177"
+    ],
+    [
+      "train8-194",
+      "train8-227"
+    ],
+    [
+      "train8-215",
+      "train8-304"
+    ],
+    [
+      "train8-222",
+      "train8-254"
+    ],
+    [
+      "train8-230",
+      "train8-288"
+    ],
+    [
+      "train8-257",
+      "train8-336"
+    ],
+    [
+      "train8-266",
+      "train8-312"
+    ],
+    [
+      "train8-319",
+      "train8-370"
+    ],
+    [
+      "train8-358",
+      "train8-384"
+    ]
+  ],
+  "last_near": [
+    {
+      "a": "prior/ru-387",
+      "b": "test1-003",
+      "jaccard": 0,
+      "dice": 0.65306,
+      "strict": false
+    },
+    {
+      "a": "prior/hive-005",
+      "b": "test1-039",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4d-101",
+      "b": "test1-041",
+      "jaccard": 0.6,
+      "dice": 0.74286,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train5d-150",
+      "b": "test1-056",
+      "jaccard": 0.57143,
+      "dice": 0.45283,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train5d-150",
+      "b": "test1-058",
+      "jaccard": 0.57143,
+      "dice": 0.45283,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-125",
+      "b": "test1-061",
+      "jaccard": 0,
+      "dice": 0.74074,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-125",
+      "b": "test1-063",
+      "jaccard": 0,
+      "dice": 0.74074,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0540",
+      "b": "test1-081",
+      "jaccard": 0.33333,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "prior/org-0319",
+      "b": "test1-109",
+      "jaccard": 0,
+      "dice": 0.71429,
+      "strict": false
+    },
+    {
+      "a": "prior/ridge-069",
+      "b": "test1-109",
+      "jaccard": 0,
+      "dice": 0.64706,
+      "strict": false
+    },
+    {
+      "a": "prior/dev-0164",
+      "b": "test1-127",
+      "jaccard": 0.55556,
+      "dice": 0.4375,
+      "strict": false
+    },
+    {
+      "a": "prior/dev-0164",
+      "b": "test1-131",
+      "jaccard": 0.55556,
+      "dice": 0.4375,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6d-104",
+      "b": "test1-169",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6d-104",
+      "b": "test1-186",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-144",
+      "b": "test2-040",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/reply-0132",
+      "b": "test2-040",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test4d-007",
+      "b": "test2-040",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test4d-016",
+      "b": "test2-040",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1d-046",
+      "b": "test2-040",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1d-050",
+      "b": "test2-040",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0162",
+      "b": "test2-062",
+      "jaccard": 0.66667,
+      "dice": 0.55,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-151",
+      "b": "test2-087",
+      "jaccard": 0.57143,
+      "dice": 0.5,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-231",
+      "b": "test2-087",
+      "jaccard": 0.57143,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test4d-031",
+      "b": "test2-106",
+      "jaccard": 0,
+      "dice": 0.68571,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train7s-113",
+      "b": "test2-117",
+      "jaccard": 0.57143,
+      "dice": 0.69565,
+      "strict": false
+    },
+    {
+      "a": "prior/hay-054",
+      "b": "test2-123",
+      "jaccard": 0,
+      "dice": 0.64865,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-183",
+      "b": "test2-123",
+      "jaccard": 0.6,
+      "dice": 0.68182,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test4s-036",
+      "b": "test2-136",
+      "jaccard": 0.5,
+      "dice": 0.74419,
+      "strict": false
+    },
+    {
+      "a": "test1-128",
+      "b": "test2-152",
+      "jaccard": 0.6,
+      "dice": 0.74286,
+      "strict": false
+    },
+    {
+      "a": "test1-130",
+      "b": "test2-152",
+      "jaccard": 0.6,
+      "dice": 0.74286,
+      "strict": false
+    },
+    {
+      "a": "test1-128",
+      "b": "test2-154",
+      "jaccard": 0.6,
+      "dice": 0.74286,
+      "strict": false
+    },
+    {
+      "a": "test1-130",
+      "b": "test2-154",
+      "jaccard": 0.6,
+      "dice": 0.74286,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6s-028",
+      "b": "test2-186",
+      "jaccard": 0.57143,
+      "dice": 0.41026,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6s-028",
+      "b": "test2-188",
+      "jaccard": 0.57143,
+      "dice": 0.41026,
+      "strict": false
+    },
+    {
+      "a": "prior/rec-0266",
+      "b": "test2-189",
+      "jaccard": 0,
+      "dice": 0.72727,
+      "strict": false
+    },
+    {
+      "a": "prior/reply-0079",
+      "b": "test3-006",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-412",
+      "b": "test3-029",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/dev-0038",
+      "b": "test3-029",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "prior/hay-047",
+      "b": "test3-029",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1d-039",
+      "b": "test3-029",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev3d-073",
+      "b": "test3-029",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-138",
+      "b": "test3-029",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test1-109",
+      "b": "test3-029",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev2d-057",
+      "b": "test3-052",
+      "jaccard": 0.6,
+      "dice": 0.17391,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev3d-007",
+      "b": "test3-052",
+      "jaccard": 0.6,
+      "dice": 0.2,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-014",
+      "b": "test3-052",
+      "jaccard": 0.6,
+      "dice": 0.2,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-169",
+      "b": "test3-052",
+      "jaccard": 0.6,
+      "dice": 0.09524,
+      "strict": false
+    },
+    {
+      "a": "prior/reply-0079",
+      "b": "test3-152",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test3-032",
+      "b": "test3-172",
+      "jaccard": 0.54545,
+      "dice": 0.69767,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0292",
+      "b": "test4-007",
+      "jaccard": 0,
+      "dice": 0.64516,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-095",
+      "b": "test4-013",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-338",
+      "b": "test4-028",
+      "jaccard": 0.57143,
+      "dice": 0.5098,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-533",
+      "b": "test4-028",
+      "jaccard": 0.57143,
+      "dice": 0.65517,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1d-004",
+      "b": "test4-029",
+      "jaccard": 0,
+      "dice": 0.65,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train7d-075",
+      "b": "test4-036",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev2d-057",
+      "b": "test4-041",
+      "jaccard": 0.6,
+      "dice": 0.45455,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev3d-007",
+      "b": "test4-041",
+      "jaccard": 0.6,
+      "dice": 0.52632,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-014",
+      "b": "test4-041",
+      "jaccard": 0.6,
+      "dice": 0.52632,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-169",
+      "b": "test4-041",
+      "jaccard": 0.6,
+      "dice": 0.5,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6d-004",
+      "b": "test4-041",
+      "jaccard": 0.6,
+      "dice": 0.45455,
+      "strict": false
+    },
+    {
+      "a": "test1-205",
+      "b": "test4-041",
+      "jaccard": 0.6,
+      "dice": 0.48,
+      "strict": false
+    },
+    {
+      "a": "test1-207",
+      "b": "test4-041",
+      "jaccard": 0.6,
+      "dice": 0.48,
+      "strict": false
+    },
+    {
+      "a": "test3-052",
+      "b": "test4-041",
+      "jaccard": 0.6,
+      "dice": 0.09524,
+      "strict": false
+    },
+    {
+      "a": "test1-077",
+      "b": "test4-042",
+      "jaccard": 0,
+      "dice": 0.78788,
+      "strict": false
+    },
+    {
+      "a": "test1-079",
+      "b": "test4-042",
+      "jaccard": 0,
+      "dice": 0.78788,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test3d-054",
+      "b": "test4-057",
+      "jaccard": 0.6,
+      "dice": 0.48649,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-303",
+      "b": "test4-088",
+      "jaccard": 0.57143,
+      "dice": 0.43902,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-322",
+      "b": "test4-088",
+      "jaccard": 0,
+      "dice": 0.68966,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-349",
+      "b": "test4-088",
+      "jaccard": 0.66667,
+      "dice": 0.42857,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test3s-044",
+      "b": "test4-091",
+      "jaccard": 0.6,
+      "dice": 0.70588,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-088",
+      "b": "test4-106",
+      "jaccard": 0.42857,
+      "dice": 0.65625,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-412",
+      "b": "test4-154",
+      "jaccard": 0,
+      "dice": 0.72727,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4d-040",
+      "b": "test4-154",
+      "jaccard": 0,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train7d-075",
+      "b": "test4-172",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test2-089",
+      "b": "test4-209",
+      "jaccard": 0.66667,
+      "dice": 0.65116,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-088",
+      "b": "test4-222",
+      "jaccard": 0.42857,
+      "dice": 0.65625,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1s-032",
+      "b": "test1-c006",
+      "jaccard": 0.57143,
+      "dice": 0.5,
+      "strict": false
+    },
+    {
+      "a": "test2-187",
+      "b": "test1-c007",
+      "jaccard": 0.625,
+      "dice": 0.71875,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1s-032",
+      "b": "test1-c008",
+      "jaccard": 0.57143,
+      "dice": 0.5,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-533",
+      "b": "test2-c007",
+      "jaccard": 0.66667,
+      "dice": 0.62069,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0096",
+      "b": "test2-c007",
+      "jaccard": 0.57143,
+      "dice": 0.47887,
+      "strict": false
+    },
+    {
+      "a": "test4-028",
+      "b": "test2-c007",
+      "jaccard": 0.57143,
+      "dice": 0.67742,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4d-177",
+      "b": "test2-c018",
+      "jaccard": 0.55556,
+      "dice": 0.59259,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6d-230",
+      "b": "test2-c018",
+      "jaccard": 0.6,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4d-177",
+      "b": "test2-c020",
+      "jaccard": 0.55556,
+      "dice": 0.59259,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6d-230",
+      "b": "test2-c020",
+      "jaccard": 0.6,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test1-013",
+      "b": "test3-c010",
+      "jaccard": 0.66667,
+      "dice": 0.69048,
+      "strict": false
+    },
+    {
+      "a": "test1-013",
+      "b": "test3-c012",
+      "jaccard": 0.66667,
+      "dice": 0.69048,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-232",
+      "b": "dev1-014",
+      "jaccard": 0.55556,
+      "dice": 0.43636,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-315",
+      "b": "dev1-014",
+      "jaccard": 0.55556,
+      "dice": 0.43636,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-032",
+      "b": "dev1-015",
+      "jaccard": 0,
+      "dice": 0.68293,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test3d-096",
+      "b": "dev1-015",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test4-009",
+      "b": "dev1-027",
+      "jaccard": 0.33333,
+      "dice": 0.72727,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-645",
+      "b": "dev1-060",
+      "jaccard": 0.7,
+      "dice": 0.5,
+      "strict": false
+    },
+    {
+      "a": "prior/end-0010",
+      "b": "dev1-108",
+      "jaccard": 0,
+      "dice": 0.72,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test2d-071",
+      "b": "dev1-125",
+      "jaccard": 0.6,
+      "dice": 0.52941,
+      "strict": false
+    },
+    {
+      "a": "test1-109",
+      "b": "dev1-126",
+      "jaccard": 0,
+      "dice": 0.73333,
+      "strict": false
+    },
+    {
+      "a": "test2-174",
+      "b": "dev1-126",
+      "jaccard": 0,
+      "dice": 0.76923,
+      "strict": false
+    },
+    {
+      "a": "test3-029",
+      "b": "dev1-126",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "prior/end-0067",
+      "b": "dev1-130",
+      "jaccard": 0,
+      "dice": 0.72727,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-079",
+      "b": "dev1-170",
+      "jaccard": 0.58333,
+      "dice": 0.38636,
+      "strict": false
+    },
+    {
+      "a": "dev1-075",
+      "b": "dev1-207",
+      "jaccard": 0.5,
+      "dice": 0.64516,
+      "strict": false
+    },
+    {
+      "a": "test1-087",
+      "b": "dev1-228",
+      "jaccard": 0.57143,
+      "dice": 0.57143,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test2d-014",
+      "b": "dev1-249",
+      "jaccard": 0,
+      "dice": 0.77419,
+      "strict": false
+    },
+    {
+      "a": "prior/hay-054",
+      "b": "dev2-018",
+      "jaccard": 0,
+      "dice": 0.68966,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train3d-215",
+      "b": "dev2-018",
+      "jaccard": 0,
+      "dice": 0.77778,
+      "strict": false
+    },
+    {
+      "a": "prior/hay-083",
+      "b": "dev2-067",
+      "jaccard": 0,
+      "dice": 0.72,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1d-023",
+      "b": "dev2-067",
+      "jaccard": 0.57143,
+      "dice": 0.68085,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-426",
+      "b": "dev2-073",
+      "jaccard": 0.6,
+      "dice": 0.45714,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test5s-068",
+      "b": "dev2-114",
+      "jaccard": 0.55556,
+      "dice": 0.48718,
+      "strict": false
+    },
+    {
+      "a": "dev1-137",
+      "b": "dev2-127",
+      "jaccard": 0.6,
+      "dice": 0.73684,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0411",
+      "b": "dev2-134",
+      "jaccard": 0.6,
+      "dice": 0.53333,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2s-077",
+      "b": "dev2-135",
+      "jaccard": 0.55556,
+      "dice": 0.53968,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0726",
+      "b": "dev2-148",
+      "jaccard": 0,
+      "dice": 0.64706,
+      "strict": false
+    },
+    {
+      "a": "dev1-165",
+      "b": "dev2-148",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/pond-023",
+      "b": "dev2-178",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "prior/pond-025",
+      "b": "dev2-178",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "prior/pond-023",
+      "b": "dev2-180",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "prior/pond-025",
+      "b": "dev2-180",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "prior/reply-0075",
+      "b": "dev2-232",
+      "jaccard": 0,
+      "dice": 0.64,
+      "strict": false
+    },
+    {
+      "a": "prior/end-0215",
+      "b": "dev2-232",
+      "jaccard": 0,
+      "dice": 0.64,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1s-041",
+      "b": "dev2-232",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test1-077",
+      "b": "dev2-232",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test1-079",
+      "b": "dev2-232",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/reply-0075",
+      "b": "dev2-234",
+      "jaccard": 0,
+      "dice": 0.64,
+      "strict": false
+    },
+    {
+      "a": "prior/end-0215",
+      "b": "dev2-234",
+      "jaccard": 0,
+      "dice": 0.64,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1s-041",
+      "b": "dev2-234",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test1-077",
+      "b": "dev2-234",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test1-079",
+      "b": "dev2-234",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "dev1-022",
+      "b": "dev2-251",
+      "jaccard": 0.6,
+      "dice": 0.61702,
+      "strict": false
+    },
+    {
+      "a": "dev1-022",
+      "b": "dev2-253",
+      "jaccard": 0.6,
+      "dice": 0.61702,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train3d-089",
+      "b": "dev2-275",
+      "jaccard": 0.5,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test2-021",
+      "b": "train1-009",
+      "jaccard": 0.6,
+      "dice": 0.76289,
+      "strict": false
+    },
+    {
+      "a": "prior/end-0292",
+      "b": "train1-020",
+      "jaccard": 0,
+      "dice": 0.68571,
+      "strict": false
+    },
+    {
+      "a": "test2-042",
+      "b": "train1-023",
+      "jaccard": 0.57143,
+      "dice": 0.62222,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-529",
+      "b": "train1-035",
+      "jaccard": 0.66667,
+      "dice": 0.71186,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-584",
+      "b": "train1-035",
+      "jaccard": 0.57143,
+      "dice": 0.59375,
+      "strict": false
+    },
+    {
+      "a": "prior/hay-099",
+      "b": "train1-038",
+      "jaccard": 0.57143,
+      "dice": 0.51515,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-412",
+      "b": "train1-059",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/dev-0038",
+      "b": "train1-059",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "prior/hay-047",
+      "b": "train1-059",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1d-039",
+      "b": "train1-059",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev3d-073",
+      "b": "train1-059",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-138",
+      "b": "train1-059",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test1-109",
+      "b": "train1-059",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "dev1-126",
+      "b": "train1-059",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "test4-091",
+      "b": "train1-075",
+      "jaccard": 0.6,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "dev1-011",
+      "b": "train1-079",
+      "jaccard": 0.5,
+      "dice": 0.65455,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-012",
+      "b": "train1-091",
+      "jaccard": 0.6,
+      "dice": 0.7619,
+      "strict": false
+    },
+    {
+      "a": "dev1-055",
+      "b": "train1-128",
+      "jaccard": 0.55556,
+      "dice": 0.55,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1d-107",
+      "b": "train1-131",
+      "jaccard": 0.625,
+      "dice": 0.67442,
+      "strict": false
+    },
+    {
+      "a": "dev2-238",
+      "b": "train1-135",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test4-207",
+      "b": "train1-136",
+      "jaccard": 0.4,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-386",
+      "b": "train1-138",
+      "jaccard": 0.66667,
+      "dice": 0.72727,
+      "strict": false
+    },
+    {
+      "a": "test4-032",
+      "b": "train1-149",
+      "jaccard": 0.57143,
+      "dice": 0.54902,
+      "strict": false
+    },
+    {
+      "a": "prior/reply-0075",
+      "b": "train1-152",
+      "jaccard": 0,
+      "dice": 0.74074,
+      "strict": false
+    },
+    {
+      "a": "dev2-232",
+      "b": "train1-152",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "dev2-234",
+      "b": "train1-152",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-334",
+      "b": "train1-153",
+      "jaccard": 0,
+      "dice": 0.70588,
+      "strict": false
+    },
+    {
+      "a": "dev1-228",
+      "b": "train1-154",
+      "jaccard": 0.57143,
+      "dice": 0.55556,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-032",
+      "b": "train1-160",
+      "jaccard": 0.66667,
+      "dice": 0.65385,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test3d-096",
+      "b": "train1-160",
+      "jaccard": 0.57143,
+      "dice": 0.64151,
+      "strict": false
+    },
+    {
+      "a": "dev1-015",
+      "b": "train1-160",
+      "jaccard": 0,
+      "dice": 0.71795,
+      "strict": false
+    },
+    {
+      "a": "test2-221",
+      "b": "train1-177",
+      "jaccard": 0.6,
+      "dice": 0.76923,
+      "strict": false
+    },
+    {
+      "a": "test1-062",
+      "b": "train1-183",
+      "jaccard": 0.5,
+      "dice": 0.68571,
+      "strict": false
+    },
+    {
+      "a": "dev2-082",
+      "b": "train1-183",
+      "jaccard": 0.55556,
+      "dice": 0.50794,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0121",
+      "b": "train1-224",
+      "jaccard": 0,
+      "dice": 0.72727,
+      "strict": false
+    },
+    {
+      "a": "test2-138",
+      "b": "train1-226",
+      "jaccard": 0.55556,
+      "dice": 0.65753,
+      "strict": false
+    },
+    {
+      "a": "dev1-159",
+      "b": "train1-226",
+      "jaccard": 0.5,
+      "dice": 0.70769,
+      "strict": false
+    },
+    {
+      "a": "test3-018",
+      "b": "train1-229",
+      "jaccard": 0.625,
+      "dice": 0.50909,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1d-039",
+      "b": "train1-267",
+      "jaccard": 0,
+      "dice": 0.75676,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-138",
+      "b": "train1-267",
+      "jaccard": 0,
+      "dice": 0.75676,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6d-124",
+      "b": "train1-267",
+      "jaccard": 0,
+      "dice": 0.7619,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4s-160",
+      "b": "train1-295",
+      "jaccard": 0.6,
+      "dice": 0.49351,
+      "strict": false
+    },
+    {
+      "a": "dev2-097",
+      "b": "train1-332",
+      "jaccard": 0,
+      "dice": 0.68966,
+      "strict": false
+    },
+    {
+      "a": "prior/end-0194",
+      "b": "train1-388",
+      "jaccard": 0.57143,
+      "dice": 0.65455,
+      "strict": false
+    },
+    {
+      "a": "train1-009",
+      "b": "train2-004",
+      "jaccard": 0.66667,
+      "dice": 0.67368,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-041",
+      "b": "train2-042",
+      "jaccard": 0.55556,
+      "dice": 0.46667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train1d-168",
+      "b": "train2-056",
+      "jaccard": 0,
+      "dice": 0.7234,
+      "strict": false
+    },
+    {
+      "a": "train1-236",
+      "b": "train2-058",
+      "jaccard": 0.6,
+      "dice": 0.62069,
+      "strict": false
+    },
+    {
+      "a": "train1-292",
+      "b": "train2-058",
+      "jaccard": 0.6,
+      "dice": 0.62069,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train1d-143",
+      "b": "train2-059",
+      "jaccard": 0.6,
+      "dice": 0.4,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train3s-122",
+      "b": "train2-068",
+      "jaccard": 0.6,
+      "dice": 0.70968,
+      "strict": false
+    },
+    {
+      "a": "train1-236",
+      "b": "train2-080",
+      "jaccard": 0.6,
+      "dice": 0.62069,
+      "strict": false
+    },
+    {
+      "a": "train1-292",
+      "b": "train2-080",
+      "jaccard": 0.6,
+      "dice": 0.62069,
+      "strict": false
+    },
+    {
+      "a": "prior/org-0328",
+      "b": "train2-108",
+      "jaccard": 0,
+      "dice": 0.75862,
+      "strict": false
+    },
+    {
+      "a": "test4-064",
+      "b": "train2-120",
+      "jaccard": 0.5,
+      "dice": 0.65217,
+      "strict": false
+    },
+    {
+      "a": "dev2-232",
+      "b": "train2-133",
+      "jaccard": 0,
+      "dice": 0.64,
+      "strict": false
+    },
+    {
+      "a": "dev2-234",
+      "b": "train2-133",
+      "jaccard": 0,
+      "dice": 0.64,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4d-071",
+      "b": "train2-142",
+      "jaccard": 0,
+      "dice": 0.72727,
+      "strict": false
+    },
+    {
+      "a": "test3-029",
+      "b": "train2-142",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "train1-059",
+      "b": "train2-142",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-058",
+      "b": "train2-144",
+      "jaccard": 0.57143,
+      "dice": 0,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-498",
+      "b": "train2-144",
+      "jaccard": 0.57143,
+      "dice": 0,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev2d-057",
+      "b": "train2-144",
+      "jaccard": 0.6,
+      "dice": 0,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev3d-007",
+      "b": "train2-144",
+      "jaccard": 0.6,
+      "dice": 0,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-014",
+      "b": "train2-144",
+      "jaccard": 0.6,
+      "dice": 0,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-169",
+      "b": "train2-144",
+      "jaccard": 0.6,
+      "dice": 0,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4d-122",
+      "b": "train2-144",
+      "jaccard": 0.57143,
+      "dice": 0,
+      "strict": false
+    },
+    {
+      "a": "test3-052",
+      "b": "train2-144",
+      "jaccard": 0.6,
+      "dice": 0,
+      "strict": false
+    },
+    {
+      "a": "test4-041",
+      "b": "train2-144",
+      "jaccard": 0.6,
+      "dice": 0,
+      "strict": false
+    },
+    {
+      "a": "train1-022",
+      "b": "train2-144",
+      "jaccard": 0.6,
+      "dice": 0,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train5d-004",
+      "b": "train2-156",
+      "jaccard": 0.57143,
+      "dice": 0.70588,
+      "strict": false
+    },
+    {
+      "a": "test4-141",
+      "b": "train2-157",
+      "jaccard": 0,
+      "dice": 0.78049,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test2s-033",
+      "b": "train2-176",
+      "jaccard": 0,
+      "dice": 0.68421,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test2s-048",
+      "b": "train2-176",
+      "jaccard": 0,
+      "dice": 0.68421,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test5d-107",
+      "b": "train2-176",
+      "jaccard": 0.71429,
+      "dice": 0.56716,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4d-177",
+      "b": "train2-176",
+      "jaccard": 0.57143,
+      "dice": 0.48387,
+      "strict": false
+    },
+    {
+      "a": "test4-081",
+      "b": "train2-176",
+      "jaccard": 0.57143,
+      "dice": 0.58621,
+      "strict": false
+    },
+    {
+      "a": "test4-210",
+      "b": "train2-176",
+      "jaccard": 0.57143,
+      "dice": 0.58621,
+      "strict": false
+    },
+    {
+      "a": "test2-222",
+      "b": "train2-182",
+      "jaccard": 0.28571,
+      "dice": 0.65385,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-151",
+      "b": "train2-184",
+      "jaccard": 0.6,
+      "dice": 0.46154,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-170",
+      "b": "train2-184",
+      "jaccard": 0.6,
+      "dice": 0.375,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-231",
+      "b": "train2-184",
+      "jaccard": 0.6,
+      "dice": 0.46154,
+      "strict": false
+    },
+    {
+      "a": "test3-092",
+      "b": "train2-188",
+      "jaccard": 0.625,
+      "dice": 0.74576,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-032",
+      "b": "train2-189",
+      "jaccard": 0.66667,
+      "dice": 0.61818,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test3d-096",
+      "b": "train2-189",
+      "jaccard": 0.57143,
+      "dice": 0.60714,
+      "strict": false
+    },
+    {
+      "a": "dev1-015",
+      "b": "train2-189",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train1-160",
+      "b": "train2-189",
+      "jaccard": 0.66667,
+      "dice": 0.64151,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test2s-033",
+      "b": "train2-196",
+      "jaccard": 0,
+      "dice": 0.68421,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test2s-048",
+      "b": "train2-196",
+      "jaccard": 0,
+      "dice": 0.68421,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test5d-107",
+      "b": "train2-196",
+      "jaccard": 0.71429,
+      "dice": 0.56716,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4d-177",
+      "b": "train2-196",
+      "jaccard": 0.57143,
+      "dice": 0.48387,
+      "strict": false
+    },
+    {
+      "a": "test4-081",
+      "b": "train2-196",
+      "jaccard": 0.57143,
+      "dice": 0.58621,
+      "strict": false
+    },
+    {
+      "a": "test4-210",
+      "b": "train2-196",
+      "jaccard": 0.57143,
+      "dice": 0.58621,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2s-115",
+      "b": "train2-225",
+      "jaccard": 0,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "test4-002",
+      "b": "train2-229",
+      "jaccard": 0,
+      "dice": 0.64,
+      "strict": false
+    },
+    {
+      "a": "test4-152",
+      "b": "train2-229",
+      "jaccard": 0,
+      "dice": 0.64,
+      "strict": false
+    },
+    {
+      "a": "test1-112",
+      "b": "train2-234",
+      "jaccard": 0.6,
+      "dice": 0.57143,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test2d-052",
+      "b": "train2-243",
+      "jaccard": 0.57143,
+      "dice": 0.69136,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1s-016",
+      "b": "train2-251",
+      "jaccard": 0,
+      "dice": 0.64865,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1d-004",
+      "b": "train2-251",
+      "jaccard": 0,
+      "dice": 0.70588,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test4s-052",
+      "b": "train2-310",
+      "jaccard": 0,
+      "dice": 0.65217,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test4s-052",
+      "b": "train2-357",
+      "jaccard": 0,
+      "dice": 0.65217,
+      "strict": false
+    },
+    {
+      "a": "train2-009",
+      "b": "train3-006",
+      "jaccard": 0.71429,
+      "dice": 0.75676,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev3d-012",
+      "b": "train3-011",
+      "jaccard": 0,
+      "dice": 0.72727,
+      "strict": false
+    },
+    {
+      "a": "prior/reply-0007",
+      "b": "train3-016",
+      "jaccard": 0.5,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/end-0246",
+      "b": "train3-016",
+      "jaccard": 0.66667,
+      "dice": 0.60606,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test4d-068",
+      "b": "train3-019",
+      "jaccard": 0,
+      "dice": 0.64,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-533",
+      "b": "train3-020",
+      "jaccard": 0.57143,
+      "dice": 0.57576,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev3d-091",
+      "b": "train3-020",
+      "jaccard": 0.55556,
+      "dice": 0.67347,
+      "strict": false
+    },
+    {
+      "a": "test2-c007",
+      "b": "train3-020",
+      "jaccard": 0.57143,
+      "dice": 0.6,
+      "strict": false
+    },
+    {
+      "a": "train2-015",
+      "b": "train3-021",
+      "jaccard": 0.66667,
+      "dice": 0.62222,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev2d-057",
+      "b": "train3-036",
+      "jaccard": 0.6,
+      "dice": 0.45455,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev3d-007",
+      "b": "train3-036",
+      "jaccard": 0.6,
+      "dice": 0.52632,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-014",
+      "b": "train3-036",
+      "jaccard": 0.6,
+      "dice": 0.52632,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-169",
+      "b": "train3-036",
+      "jaccard": 0.6,
+      "dice": 0.5,
+      "strict": false
+    },
+    {
+      "a": "test3-052",
+      "b": "train3-036",
+      "jaccard": 0.6,
+      "dice": 0.09524,
+      "strict": false
+    },
+    {
+      "a": "test4-041",
+      "b": "train3-036",
+      "jaccard": 0.6,
+      "dice": 0.5,
+      "strict": false
+    },
+    {
+      "a": "train2-144",
+      "b": "train3-036",
+      "jaccard": 0.6,
+      "dice": 0,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test4d-107",
+      "b": "train3-049",
+      "jaccard": 0.44444,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train1-074",
+      "b": "train3-072",
+      "jaccard": 0.5,
+      "dice": 0.65909,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2s-077",
+      "b": "train3-073",
+      "jaccard": 0.5,
+      "dice": 0.68852,
+      "strict": false
+    },
+    {
+      "a": "prior/grain-010",
+      "b": "train3-083",
+      "jaccard": 0.55556,
+      "dice": 0.36066,
+      "strict": false
+    },
+    {
+      "a": "prior/reply-0039",
+      "b": "train3-087",
+      "jaccard": 0.5,
+      "dice": 0.72727,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train3d-034",
+      "b": "train3-087",
+      "jaccard": 0.6,
+      "dice": 0.56604,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-532",
+      "b": "train3-102",
+      "jaccard": 0.5,
+      "dice": 0.72222,
+      "strict": false
+    },
+    {
+      "a": "test2-112",
+      "b": "train3-117",
+      "jaccard": 0.57143,
+      "dice": 0.67925,
+      "strict": false
+    },
+    {
+      "a": "test4-089",
+      "b": "train3-119",
+      "jaccard": 0.5,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train1-136",
+      "b": "train3-121",
+      "jaccard": 0.36364,
+      "dice": 0.67442,
+      "strict": false
+    },
+    {
+      "a": "test3-098",
+      "b": "train3-123",
+      "jaccard": 0.63636,
+      "dice": 0.53165,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train3d-186",
+      "b": "train3-129",
+      "jaccard": 0.58333,
+      "dice": 0.64078,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test2d-069",
+      "b": "train3-145",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test3d-034",
+      "b": "train3-145",
+      "jaccard": 0,
+      "dice": 0.77778,
+      "strict": false
+    },
+    {
+      "a": "prior/hay-021",
+      "b": "train3-147",
+      "jaccard": 0.6,
+      "dice": 0.41667,
+      "strict": false
+    },
+    {
+      "a": "train1-219",
+      "b": "train3-158",
+      "jaccard": 0.42857,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train3s-122",
+      "b": "train3-159",
+      "jaccard": 0.6,
+      "dice": 0.70968,
+      "strict": false
+    },
+    {
+      "a": "train2-068",
+      "b": "train3-159",
+      "jaccard": 0.6,
+      "dice": 0.64706,
+      "strict": false
+    },
+    {
+      "a": "prior/rec-0205",
+      "b": "train3-161",
+      "jaccard": 0.55556,
+      "dice": 0.59155,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train7d-036",
+      "b": "train3-164",
+      "jaccard": 0.55556,
+      "dice": 0.53846,
+      "strict": false
+    },
+    {
+      "a": "train1-197",
+      "b": "train3-164",
+      "jaccard": 0.55556,
+      "dice": 0.50704,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1s-004",
+      "b": "train3-181",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2s-010",
+      "b": "train3-181",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0608",
+      "b": "train3-191",
+      "jaccard": 0.6,
+      "dice": 0.64516,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4d-140",
+      "b": "train3-209",
+      "jaccard": 0.625,
+      "dice": 0.54545,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0716",
+      "b": "train3-212",
+      "jaccard": 0,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-338",
+      "b": "train3-222",
+      "jaccard": 0.66667,
+      "dice": 0.65,
+      "strict": false
+    },
+    {
+      "a": "test4-028",
+      "b": "train3-222",
+      "jaccard": 0.57143,
+      "dice": 0.47059,
+      "strict": false
+    },
+    {
+      "a": "train2-057",
+      "b": "train3-223",
+      "jaccard": 0,
+      "dice": 0.75556,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6d-125",
+      "b": "train3-225",
+      "jaccard": 0,
+      "dice": 0.71795,
+      "strict": false
+    },
+    {
+      "a": "dev2-018",
+      "b": "train3-225",
+      "jaccard": 0,
+      "dice": 0.71795,
+      "strict": false
+    },
+    {
+      "a": "train1-184",
+      "b": "train3-226",
+      "jaccard": 0.57143,
+      "dice": 0.57143,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-142",
+      "b": "train3-236",
+      "jaccard": 0,
+      "dice": 0.64706,
+      "strict": false
+    },
+    {
+      "a": "test1-008",
+      "b": "train3-251",
+      "jaccard": 0.5,
+      "dice": 0.69333,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-058",
+      "b": "train3-253",
+      "jaccard": 0.55556,
+      "dice": 0.67606,
+      "strict": false
+    },
+    {
+      "a": "test4-055",
+      "b": "train3-277",
+      "jaccard": 0.58333,
+      "dice": 0.57143,
+      "strict": false
+    },
+    {
+      "a": "dev2-209",
+      "b": "train3-282",
+      "jaccard": 0.55556,
+      "dice": 0.58667,
+      "strict": false
+    },
+    {
+      "a": "train1-128",
+      "b": "train3-284",
+      "jaccard": 0.625,
+      "dice": 0.57971,
+      "strict": false
+    },
+    {
+      "a": "test4-144",
+      "b": "train3-302",
+      "jaccard": 0.58333,
+      "dice": 0.63043,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1s-032",
+      "b": "train3-304",
+      "jaccard": 0.57143,
+      "dice": 0.49123,
+      "strict": false
+    },
+    {
+      "a": "test1-c006",
+      "b": "train3-304",
+      "jaccard": 0.66667,
+      "dice": 0.53333,
+      "strict": false
+    },
+    {
+      "a": "test1-c008",
+      "b": "train3-304",
+      "jaccard": 0.66667,
+      "dice": 0.53333,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1s-032",
+      "b": "train3-306",
+      "jaccard": 0.57143,
+      "dice": 0.49123,
+      "strict": false
+    },
+    {
+      "a": "test1-c006",
+      "b": "train3-306",
+      "jaccard": 0.66667,
+      "dice": 0.53333,
+      "strict": false
+    },
+    {
+      "a": "test1-c008",
+      "b": "train3-306",
+      "jaccard": 0.66667,
+      "dice": 0.53333,
+      "strict": false
+    },
+    {
+      "a": "train1-194",
+      "b": "train3-308",
+      "jaccard": 0.57143,
+      "dice": 0.72464,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0231",
+      "b": "train3-315",
+      "jaccard": 0,
+      "dice": 0.72727,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-014",
+      "b": "train3-317",
+      "jaccard": 0.57143,
+      "dice": 0.41176,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev2d-036",
+      "b": "train3-334",
+      "jaccard": 0.6,
+      "dice": 0.53333,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev2d-036",
+      "b": "train3-337",
+      "jaccard": 0.6,
+      "dice": 0.53333,
+      "strict": false
+    },
+    {
+      "a": "train1-197",
+      "b": "train3-356",
+      "jaccard": 0.625,
+      "dice": 0.67797,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1s-014",
+      "b": "train3-357",
+      "jaccard": 0.625,
+      "dice": 0.64516,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train5s-084",
+      "b": "train3-357",
+      "jaccard": 0.57143,
+      "dice": 0.58182,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1s-014",
+      "b": "train3-359",
+      "jaccard": 0.625,
+      "dice": 0.64516,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train5s-084",
+      "b": "train3-359",
+      "jaccard": 0.57143,
+      "dice": 0.58182,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-088",
+      "b": "train3-361",
+      "jaccard": 0.42857,
+      "dice": 0.67742,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-088",
+      "b": "train3-363",
+      "jaccard": 0.42857,
+      "dice": 0.67742,
+      "strict": false
+    },
+    {
+      "a": "train1-001",
+      "b": "train3-377",
+      "jaccard": 0.6,
+      "dice": 0.46377,
+      "strict": false
+    },
+    {
+      "a": "prior/dev-0041",
+      "b": "train4-002",
+      "jaccard": 0,
+      "dice": 0.70588,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-019",
+      "b": "train4-007",
+      "jaccard": 0.57143,
+      "dice": 0.5283,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-114",
+      "b": "train4-007",
+      "jaccard": 0.625,
+      "dice": 0.57143,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-217",
+      "b": "train4-007",
+      "jaccard": 0.57143,
+      "dice": 0.57692,
+      "strict": false
+    },
+    {
+      "a": "train2-009",
+      "b": "train4-009",
+      "jaccard": 0.625,
+      "dice": 0.5974,
+      "strict": false
+    },
+    {
+      "a": "test2-085",
+      "b": "train4-010",
+      "jaccard": 0.5,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "dev2-023",
+      "b": "train4-018",
+      "jaccard": 0,
+      "dice": 0.68421,
+      "strict": false
+    },
+    {
+      "a": "train2-032",
+      "b": "train4-033",
+      "jaccard": 0.57143,
+      "dice": 0.51852,
+      "strict": false
+    },
+    {
+      "a": "train1-217",
+      "b": "train4-043",
+      "jaccard": 0.55556,
+      "dice": 0.3,
+      "strict": false
+    },
+    {
+      "a": "dev1-050",
+      "b": "train4-044",
+      "jaccard": 0.5,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-444",
+      "b": "train4-045",
+      "jaccard": 0,
+      "dice": 0.77419,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-307",
+      "b": "train4-050",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test5d-048",
+      "b": "train4-053",
+      "jaccard": 0.6,
+      "dice": 0.3871,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0229",
+      "b": "train4-056",
+      "jaccard": 0,
+      "dice": 0.68966,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1s-004",
+      "b": "train4-059",
+      "jaccard": 0,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2s-010",
+      "b": "train4-059",
+      "jaccard": 0,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "prior/dev-0074",
+      "b": "train4-073",
+      "jaccard": 0.55556,
+      "dice": 0.43333,
+      "strict": false
+    },
+    {
+      "a": "dev1-159",
+      "b": "train4-084",
+      "jaccard": 0.57143,
+      "dice": 0.4918,
+      "strict": false
+    },
+    {
+      "a": "train1-226",
+      "b": "train4-084",
+      "jaccard": 0.57143,
+      "dice": 0.48387,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test5d-002",
+      "b": "train4-088",
+      "jaccard": 0,
+      "dice": 0.77778,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test5d-008",
+      "b": "train4-088",
+      "jaccard": 0,
+      "dice": 0.77778,
+      "strict": false
+    },
+    {
+      "a": "dev2-080",
+      "b": "train4-095",
+      "jaccard": 0.5,
+      "dice": 0.67568,
+      "strict": false
+    },
+    {
+      "a": "train3-093",
+      "b": "train4-099",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train1-205",
+      "b": "train4-114",
+      "jaccard": 0.6,
+      "dice": 0.6,
+      "strict": false
+    },
+    {
+      "a": "test1-078",
+      "b": "train4-121",
+      "jaccard": 0.55556,
+      "dice": 0.44118,
+      "strict": false
+    },
+    {
+      "a": "train1-034",
+      "b": "train4-138",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test2-110",
+      "b": "train4-169",
+      "jaccard": 0.55556,
+      "dice": 0.52174,
+      "strict": false
+    },
+    {
+      "a": "train1-064",
+      "b": "train4-178",
+      "jaccard": 0,
+      "dice": 0.74074,
+      "strict": false
+    },
+    {
+      "a": "train2-067",
+      "b": "train4-178",
+      "jaccard": 0,
+      "dice": 0.74074,
+      "strict": false
+    },
+    {
+      "a": "train3-070",
+      "b": "train4-178",
+      "jaccard": 0,
+      "dice": 0.74074,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-330",
+      "b": "train4-181",
+      "jaccard": 0,
+      "dice": 0.73684,
+      "strict": false
+    },
+    {
+      "a": "test1-169",
+      "b": "train4-181",
+      "jaccard": 0,
+      "dice": 0.73684,
+      "strict": false
+    },
+    {
+      "a": "test1-186",
+      "b": "train4-181",
+      "jaccard": 0,
+      "dice": 0.73684,
+      "strict": false
+    },
+    {
+      "a": "train2-039",
+      "b": "train4-201",
+      "jaccard": 0,
+      "dice": 0.64516,
+      "strict": false
+    },
+    {
+      "a": "train3-148",
+      "b": "train4-203",
+      "jaccard": 0.57143,
+      "dice": 0.75862,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train5s-104",
+      "b": "train4-209",
+      "jaccard": 0,
+      "dice": 0.72222,
+      "strict": false
+    },
+    {
+      "a": "test1-044",
+      "b": "train4-210",
+      "jaccard": 0.6,
+      "dice": 0.54348,
+      "strict": false
+    },
+    {
+      "a": "train2-061",
+      "b": "train4-252",
+      "jaccard": 0,
+      "dice": 0.73684,
+      "strict": false
+    },
+    {
+      "a": "train2-061",
+      "b": "train4-254",
+      "jaccard": 0,
+      "dice": 0.73684,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1d-062",
+      "b": "train4-267",
+      "jaccard": 0.58824,
+      "dice": 0.64615,
+      "strict": false
+    },
+    {
+      "a": "train1-128",
+      "b": "train4-327",
+      "jaccard": 0.625,
+      "dice": 0.6875,
+      "strict": false
+    },
+    {
+      "a": "train3-284",
+      "b": "train4-327",
+      "jaccard": 0.55556,
+      "dice": 0.59155,
+      "strict": false
+    },
+    {
+      "a": "train4-012",
+      "b": "train4-392",
+      "jaccard": 0.57143,
+      "dice": 0.37931,
+      "strict": false
+    },
+    {
+      "a": "train3-271",
+      "b": "train4-393",
+      "jaccard": 0.64286,
+      "dice": 0.7027,
+      "strict": false
+    },
+    {
+      "a": "train1-001",
+      "b": "train5-001",
+      "jaccard": 0.55556,
+      "dice": 0.34615,
+      "strict": false
+    },
+    {
+      "a": "train3-197",
+      "b": "train5-009",
+      "jaccard": 0.6,
+      "dice": 0.61856,
+      "strict": false
+    },
+    {
+      "a": "train3-262",
+      "b": "train5-009",
+      "jaccard": 0.6,
+      "dice": 0.72917,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-153",
+      "b": "train5-017",
+      "jaccard": 0.66667,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1d-039",
+      "b": "train5-024",
+      "jaccard": 0,
+      "dice": 0.73913,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-138",
+      "b": "train5-024",
+      "jaccard": 0,
+      "dice": 0.73913,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0760",
+      "b": "train5-029",
+      "jaccard": 0.57143,
+      "dice": 0.48485,
+      "strict": false
+    },
+    {
+      "a": "prior/rec-0237",
+      "b": "train5-041",
+      "jaccard": 0.55556,
+      "dice": 0.48718,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-475",
+      "b": "train5-060",
+      "jaccard": 0,
+      "dice": 0.77419,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0015",
+      "b": "train5-067",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/hive-005",
+      "b": "train5-067",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "dev1-072",
+      "b": "train5-069",
+      "jaccard": 0.71429,
+      "dice": 0.62162,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-442",
+      "b": "train5-079",
+      "jaccard": 0.6,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/reply-0039",
+      "b": "train5-087",
+      "jaccard": 0.57143,
+      "dice": 0.74194,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0531",
+      "b": "train5-087",
+      "jaccard": 0.71429,
+      "dice": 0.62687,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0029",
+      "b": "train5-092",
+      "jaccard": 0.6,
+      "dice": 0.46667,
+      "strict": false
+    },
+    {
+      "a": "train1-022",
+      "b": "train5-114",
+      "jaccard": 0.6,
+      "dice": 0.6087,
+      "strict": false
+    },
+    {
+      "a": "train2-144",
+      "b": "train5-114",
+      "jaccard": 0.6,
+      "dice": 0,
+      "strict": false
+    },
+    {
+      "a": "train4-152",
+      "b": "train5-129",
+      "jaccard": 0.57143,
+      "dice": 0.4375,
+      "strict": false
+    },
+    {
+      "a": "dev1-133",
+      "b": "train5-134",
+      "jaccard": 0.6,
+      "dice": 0.32,
+      "strict": false
+    },
+    {
+      "a": "dev1-192",
+      "b": "train5-134",
+      "jaccard": 0.6,
+      "dice": 0.32,
+      "strict": false
+    },
+    {
+      "a": "test4-116",
+      "b": "train5-137",
+      "jaccard": 0.6,
+      "dice": 0.6,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test2d-069",
+      "b": "train5-144",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test3d-034",
+      "b": "train5-144",
+      "jaccard": 0,
+      "dice": 0.77778,
+      "strict": false
+    },
+    {
+      "a": "test1-104",
+      "b": "train5-176",
+      "jaccard": 0.57143,
+      "dice": 0.70588,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2s-077",
+      "b": "train5-179",
+      "jaccard": 0.625,
+      "dice": 0.64516,
+      "strict": false
+    },
+    {
+      "a": "test2-010",
+      "b": "train5-179",
+      "jaccard": 0.625,
+      "dice": 0.69841,
+      "strict": false
+    },
+    {
+      "a": "train3-073",
+      "b": "train5-179",
+      "jaccard": 0.57143,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test3-103",
+      "b": "train5-194",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-004",
+      "b": "train5-203",
+      "jaccard": 0.55556,
+      "dice": 0.625,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-109",
+      "b": "train5-203",
+      "jaccard": 0.55556,
+      "dice": 0.53125,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0116",
+      "b": "train5-220",
+      "jaccard": 0.57143,
+      "dice": 0.54054,
+      "strict": false
+    },
+    {
+      "a": "prior/end-0108",
+      "b": "train5-231",
+      "jaccard": 0,
+      "dice": 0.71429,
+      "strict": false
+    },
+    {
+      "a": "dev1-126",
+      "b": "train5-267",
+      "jaccard": 0,
+      "dice": 0.7027,
+      "strict": false
+    },
+    {
+      "a": "train1-400",
+      "b": "train5-267",
+      "jaccard": 0,
+      "dice": 0.65306,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0214",
+      "b": "train5-359",
+      "jaccard": 0.5,
+      "dice": 0.64444,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test4d-075",
+      "b": "train5-366",
+      "jaccard": 0.57143,
+      "dice": 0.54545,
+      "strict": false
+    },
+    {
+      "a": "test4-144",
+      "b": "train5-388",
+      "jaccard": 0.63636,
+      "dice": 0.63529,
+      "strict": false
+    },
+    {
+      "a": "test3-137",
+      "b": "train5-392",
+      "jaccard": 0.6,
+      "dice": 0.4,
+      "strict": false
+    },
+    {
+      "a": "train2-035",
+      "b": "train6-001",
+      "jaccard": 0.625,
+      "dice": 0.53061,
+      "strict": false
+    },
+    {
+      "a": "train3-034",
+      "b": "train6-003",
+      "jaccard": 0,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "train2-028",
+      "b": "train6-005",
+      "jaccard": 0.57143,
+      "dice": 0.53125,
+      "strict": false
+    },
+    {
+      "a": "train5-189",
+      "b": "train6-017",
+      "jaccard": 0.28571,
+      "dice": 0.70833,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0531",
+      "b": "train6-025",
+      "jaccard": 0.57143,
+      "dice": 0.47273,
+      "strict": false
+    },
+    {
+      "a": "test2-051",
+      "b": "train6-025",
+      "jaccard": 0.57143,
+      "dice": 0.56,
+      "strict": false
+    },
+    {
+      "a": "train2-260",
+      "b": "train6-025",
+      "jaccard": 0.57143,
+      "dice": 0.6087,
+      "strict": false
+    },
+    {
+      "a": "train5-087",
+      "b": "train6-025",
+      "jaccard": 0.57143,
+      "dice": 0.48148,
+      "strict": false
+    },
+    {
+      "a": "train2-385",
+      "b": "train6-029",
+      "jaccard": 0.7,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test2-008",
+      "b": "train6-031",
+      "jaccard": 0.6,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test2-011",
+      "b": "train6-031",
+      "jaccard": 0.6,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "dev2-004",
+      "b": "train6-032",
+      "jaccard": 0.57143,
+      "dice": 0.63158,
+      "strict": false
+    },
+    {
+      "a": "train4-057",
+      "b": "train6-042",
+      "jaccard": 0.375,
+      "dice": 0.68571,
+      "strict": false
+    },
+    {
+      "a": "train2-061",
+      "b": "train6-045",
+      "jaccard": 0,
+      "dice": 0.73684,
+      "strict": false
+    },
+    {
+      "a": "test4-091",
+      "b": "train6-051",
+      "jaccard": 0,
+      "dice": 0.76923,
+      "strict": false
+    },
+    {
+      "a": "train1-388",
+      "b": "train6-056",
+      "jaccard": 0.57143,
+      "dice": 0.55556,
+      "strict": false
+    },
+    {
+      "a": "train4-121",
+      "b": "train6-056",
+      "jaccard": 0.5,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "train5-229",
+      "b": "train6-059",
+      "jaccard": 0.5,
+      "dice": 0.72464,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train5d-211",
+      "b": "train6-098",
+      "jaccard": 0.5,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-013",
+      "b": "train6-110",
+      "jaccard": 0.57143,
+      "dice": 0.32143,
+      "strict": false
+    },
+    {
+      "a": "test2-093",
+      "b": "train6-123",
+      "jaccard": 0.6,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0015",
+      "b": "train6-130",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/hive-005",
+      "b": "train6-130",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test4-207",
+      "b": "train6-136",
+      "jaccard": 0.5,
+      "dice": 0.65789,
+      "strict": false
+    },
+    {
+      "a": "train1-136",
+      "b": "train6-136",
+      "jaccard": 0.44444,
+      "dice": 0.79452,
+      "strict": false
+    },
+    {
+      "a": "train3-121",
+      "b": "train6-136",
+      "jaccard": 0.45455,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train1-139",
+      "b": "train6-141",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/hay-054",
+      "b": "train6-143",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train4-164",
+      "b": "train6-161",
+      "jaccard": 0.66667,
+      "dice": 0.79245,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1s-004",
+      "b": "train6-162",
+      "jaccard": 0,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2s-010",
+      "b": "train6-162",
+      "jaccard": 0,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0540",
+      "b": "train6-164",
+      "jaccard": 0.6,
+      "dice": 0.54545,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train7s-036",
+      "b": "train6-164",
+      "jaccard": 0.6,
+      "dice": 0.52174,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train7s-109",
+      "b": "train6-164",
+      "jaccard": 0.6,
+      "dice": 0.09091,
+      "strict": false
+    },
+    {
+      "a": "train3-109",
+      "b": "train6-168",
+      "jaccard": 0.6,
+      "dice": 0.51163,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0333",
+      "b": "train6-201",
+      "jaccard": 0.6,
+      "dice": 0.50704,
+      "strict": false
+    },
+    {
+      "a": "test3-006",
+      "b": "train6-204",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test3-152",
+      "b": "train6-204",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/org-0319",
+      "b": "train6-210",
+      "jaccard": 0,
+      "dice": 0.71429,
+      "strict": false
+    },
+    {
+      "a": "prior/ridge-069",
+      "b": "train6-210",
+      "jaccard": 0,
+      "dice": 0.64706,
+      "strict": false
+    },
+    {
+      "a": "test3-029",
+      "b": "train6-210",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "dev1-126",
+      "b": "train6-210",
+      "jaccard": 0,
+      "dice": 0.73333,
+      "strict": false
+    },
+    {
+      "a": "train1-059",
+      "b": "train6-210",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "prior/reply-0169",
+      "b": "train6-218",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/hay-033",
+      "b": "train6-224",
+      "jaccard": 0.6,
+      "dice": 0.08,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2s-130",
+      "b": "train6-224",
+      "jaccard": 0.6,
+      "dice": 0.43478,
+      "strict": false
+    },
+    {
+      "a": "prior/pond-030",
+      "b": "train6-249",
+      "jaccard": 0.33333,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "prior/pond-030",
+      "b": "train6-251",
+      "jaccard": 0.33333,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1d-107",
+      "b": "train6-267",
+      "jaccard": 0.55556,
+      "dice": 0.59259,
+      "strict": false
+    },
+    {
+      "a": "train2-244",
+      "b": "train6-267",
+      "jaccard": 0.55556,
+      "dice": 0.55556,
+      "strict": false
+    },
+    {
+      "a": "train3-048",
+      "b": "train6-270",
+      "jaccard": 0.6,
+      "dice": 0.52632,
+      "strict": false
+    },
+    {
+      "a": "train4-088",
+      "b": "train6-273",
+      "jaccard": 0,
+      "dice": 0.77778,
+      "strict": false
+    },
+    {
+      "a": "train4-088",
+      "b": "train6-275",
+      "jaccard": 0,
+      "dice": 0.77778,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6d-004",
+      "b": "train6-283",
+      "jaccard": 0.6,
+      "dice": 0.4,
+      "strict": false
+    },
+    {
+      "a": "test4-041",
+      "b": "train6-283",
+      "jaccard": 0.6,
+      "dice": 0.69565,
+      "strict": false
+    },
+    {
+      "a": "train4-022",
+      "b": "train6-307",
+      "jaccard": 0.55556,
+      "dice": 0.61364,
+      "strict": false
+    },
+    {
+      "a": "train2-221",
+      "b": "train6-308",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "dev1-060",
+      "b": "train6-310",
+      "jaccard": 0.5,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "train3-016",
+      "b": "train6-336",
+      "jaccard": 0.6,
+      "dice": 0.57143,
+      "strict": false
+    },
+    {
+      "a": "train4-017",
+      "b": "train6-336",
+      "jaccard": 0.6,
+      "dice": 0.4375,
+      "strict": false
+    },
+    {
+      "a": "test1-243",
+      "b": "train6-339",
+      "jaccard": 0.5,
+      "dice": 0.64865,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0787",
+      "b": "train6-356",
+      "jaccard": 0.57143,
+      "dice": 0.45455,
+      "strict": false
+    },
+    {
+      "a": "train4-139",
+      "b": "train6-358",
+      "jaccard": 0.58333,
+      "dice": 0.65385,
+      "strict": false
+    },
+    {
+      "a": "dev1-014",
+      "b": "train6-387",
+      "jaccard": 0.55556,
+      "dice": 0.30189,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train3d-175",
+      "b": "train7-007",
+      "jaccard": 0.55556,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "train1-228",
+      "b": "train7-008",
+      "jaccard": 0.6,
+      "dice": 0.61538,
+      "strict": false
+    },
+    {
+      "a": "train2-029",
+      "b": "train7-008",
+      "jaccard": 0.44444,
+      "dice": 0.71053,
+      "strict": false
+    },
+    {
+      "a": "train2-286",
+      "b": "train7-008",
+      "jaccard": 0.6,
+      "dice": 0.53659,
+      "strict": false
+    },
+    {
+      "a": "train2-338",
+      "b": "train7-008",
+      "jaccard": 0.6,
+      "dice": 0.53659,
+      "strict": false
+    },
+    {
+      "a": "train3-038",
+      "b": "train7-010",
+      "jaccard": 0.66667,
+      "dice": 0.76364,
+      "strict": false
+    },
+    {
+      "a": "test1-066",
+      "b": "train7-034",
+      "jaccard": 0.55556,
+      "dice": 0.64198,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1s-004",
+      "b": "train7-035",
+      "jaccard": 0,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2s-010",
+      "b": "train7-035",
+      "jaccard": 0,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "train5-150",
+      "b": "train7-037",
+      "jaccard": 0,
+      "dice": 0.68571,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0382",
+      "b": "train7-040",
+      "jaccard": 0.6,
+      "dice": 0.41379,
+      "strict": false
+    },
+    {
+      "a": "dev2-269",
+      "b": "train7-045",
+      "jaccard": 0.55556,
+      "dice": 0.5,
+      "strict": false
+    },
+    {
+      "a": "dev2-271",
+      "b": "train7-045",
+      "jaccard": 0.55556,
+      "dice": 0.5,
+      "strict": false
+    },
+    {
+      "a": "dev1-035",
+      "b": "train7-046",
+      "jaccard": 0.6,
+      "dice": 0.53333,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev3s-002",
+      "b": "train7-058",
+      "jaccard": 0,
+      "dice": 0.77419,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev3s-007",
+      "b": "train7-058",
+      "jaccard": 0,
+      "dice": 0.77419,
+      "strict": false
+    },
+    {
+      "a": "prior/end-0287",
+      "b": "train7-060",
+      "jaccard": 0,
+      "dice": 0.64,
+      "strict": false
+    },
+    {
+      "a": "prior/hive-107",
+      "b": "train7-060",
+      "jaccard": 0,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "train1-224",
+      "b": "train7-060",
+      "jaccard": 0,
+      "dice": 0.64,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test5d-036",
+      "b": "train7-062",
+      "jaccard": 0,
+      "dice": 0.64516,
+      "strict": false
+    },
+    {
+      "a": "train6-086",
+      "b": "train7-062",
+      "jaccard": 0.57143,
+      "dice": 0.61538,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-094",
+      "b": "train7-069",
+      "jaccard": 0,
+      "dice": 0.64706,
+      "strict": false
+    },
+    {
+      "a": "prior/ridge-078",
+      "b": "train7-070",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/ridge-071",
+      "b": "train7-070",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-104",
+      "b": "train7-070",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-107",
+      "b": "train7-070",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4d-012",
+      "b": "train7-070",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4d-014",
+      "b": "train7-070",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6d-118",
+      "b": "train7-070",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6d-121",
+      "b": "train7-070",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train7d-043",
+      "b": "train7-070",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train7d-047",
+      "b": "train7-070",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train3d-034",
+      "b": "train7-088",
+      "jaccard": 0.6,
+      "dice": 0.52632,
+      "strict": false
+    },
+    {
+      "a": "train3-087",
+      "b": "train7-088",
+      "jaccard": 0.6,
+      "dice": 0.57143,
+      "strict": false
+    },
+    {
+      "a": "prior/rec-0266",
+      "b": "train7-102",
+      "jaccard": 0,
+      "dice": 0.75862,
+      "strict": false
+    },
+    {
+      "a": "train6-146",
+      "b": "train7-102",
+      "jaccard": 0.6,
+      "dice": 0.35294,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0676",
+      "b": "train7-104",
+      "jaccard": 0.6,
+      "dice": 0.46667,
+      "strict": false
+    },
+    {
+      "a": "test3-006",
+      "b": "train7-116",
+      "jaccard": 0,
+      "dice": 0.64,
+      "strict": false
+    },
+    {
+      "a": "test3-152",
+      "b": "train7-116",
+      "jaccard": 0,
+      "dice": 0.64,
+      "strict": false
+    },
+    {
+      "a": "test2-102",
+      "b": "train7-121",
+      "jaccard": 0.57143,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "test2-105",
+      "b": "train7-121",
+      "jaccard": 0.57143,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "train5-175",
+      "b": "train7-126",
+      "jaccard": 0.55556,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train2-144",
+      "b": "train7-131",
+      "jaccard": 0.57143,
+      "dice": 0,
+      "strict": false
+    },
+    {
+      "a": "train3-140",
+      "b": "train7-146",
+      "jaccard": 0.57143,
+      "dice": 0.71233,
+      "strict": false
+    },
+    {
+      "a": "train6-208",
+      "b": "train7-146",
+      "jaccard": 0.57143,
+      "dice": 0.44118,
+      "strict": false
+    },
+    {
+      "a": "train6-153",
+      "b": "train7-149",
+      "jaccard": 0.6,
+      "dice": 0.51852,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6s-081",
+      "b": "train7-150",
+      "jaccard": 0,
+      "dice": 0.72,
+      "strict": false
+    },
+    {
+      "a": "prior/grain-044",
+      "b": "train7-159",
+      "jaccard": 0.6,
+      "dice": 0.60465,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test2d-071",
+      "b": "train7-161",
+      "jaccard": 0.6,
+      "dice": 0.5625,
+      "strict": false
+    },
+    {
+      "a": "test4-118",
+      "b": "train7-163",
+      "jaccard": 0.55556,
+      "dice": 0.52273,
+      "strict": false
+    },
+    {
+      "a": "test2-010",
+      "b": "train7-168",
+      "jaccard": 0.625,
+      "dice": 0.51613,
+      "strict": false
+    },
+    {
+      "a": "train4-169",
+      "b": "train7-168",
+      "jaccard": 0.625,
+      "dice": 0.70175,
+      "strict": false
+    },
+    {
+      "a": "train5-179",
+      "b": "train7-168",
+      "jaccard": 0.71429,
+      "dice": 0.5614,
+      "strict": false
+    },
+    {
+      "a": "train3-068",
+      "b": "train7-178",
+      "jaccard": 0,
+      "dice": 0.72222,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test5d-048",
+      "b": "train7-180",
+      "jaccard": 0.6,
+      "dice": 0.63636,
+      "strict": false
+    },
+    {
+      "a": "train4-053",
+      "b": "train7-180",
+      "jaccard": 0.6,
+      "dice": 0.41379,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev3d-062",
+      "b": "train7-213",
+      "jaccard": 0.57143,
+      "dice": 0.63333,
+      "strict": false
+    },
+    {
+      "a": "train2-198",
+      "b": "train7-215",
+      "jaccard": 0.55556,
+      "dice": 0.70968,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev2d-019",
+      "b": "train7-217",
+      "jaccard": 0,
+      "dice": 0.71429,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2s-027",
+      "b": "train7-217",
+      "jaccard": 0,
+      "dice": 0.71429,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2s-032",
+      "b": "train7-217",
+      "jaccard": 0,
+      "dice": 0.71429,
+      "strict": false
+    },
+    {
+      "a": "test3-110",
+      "b": "train7-226",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train1-396",
+      "b": "train7-237",
+      "jaccard": 0.46154,
+      "dice": 0.68889,
+      "strict": false
+    },
+    {
+      "a": "train2-120",
+      "b": "train7-240",
+      "jaccard": 0.6,
+      "dice": 0.70588,
+      "strict": false
+    },
+    {
+      "a": "train4-029",
+      "b": "train7-250",
+      "jaccard": 0.71429,
+      "dice": 0.73684,
+      "strict": false
+    },
+    {
+      "a": "train5-120",
+      "b": "train7-273",
+      "jaccard": 0.71429,
+      "dice": 0.65672,
+      "strict": false
+    },
+    {
+      "a": "train5-319",
+      "b": "train7-273",
+      "jaccard": 0.71429,
+      "dice": 0.65672,
+      "strict": false
+    },
+    {
+      "a": "prior/hive-087",
+      "b": "train7-289",
+      "jaccard": 0.625,
+      "dice": 0.61972,
+      "strict": false
+    },
+    {
+      "a": "test4-037",
+      "b": "train7-291",
+      "jaccard": 0.66667,
+      "dice": 0.55172,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test4s-052",
+      "b": "train7-298",
+      "jaccard": 0,
+      "dice": 0.65217,
+      "strict": false
+    },
+    {
+      "a": "prior/grain-044",
+      "b": "train7-299",
+      "jaccard": 0.6,
+      "dice": 0.42105,
+      "strict": false
+    },
+    {
+      "a": "train7-159",
+      "b": "train7-299",
+      "jaccard": 0.6,
+      "dice": 0.43243,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test4s-052",
+      "b": "train7-300",
+      "jaccard": 0,
+      "dice": 0.65217,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train3d-070",
+      "b": "train7-322",
+      "jaccard": 0.6,
+      "dice": 0.39474,
+      "strict": false
+    },
+    {
+      "a": "test2-241",
+      "b": "train7-322",
+      "jaccard": 0.7,
+      "dice": 0.49438,
+      "strict": false
+    },
+    {
+      "a": "dev2-211",
+      "b": "train7-322",
+      "jaccard": 0.58333,
+      "dice": 0.5567,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test4d-060",
+      "b": "train7-329",
+      "jaccard": 0.44444,
+      "dice": 0.64444,
+      "strict": false
+    },
+    {
+      "a": "prior/rec-0542",
+      "b": "train7-331",
+      "jaccard": 0.55556,
+      "dice": 0.61905,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/dev1d-067",
+      "b": "train7-361",
+      "jaccard": 0.6,
+      "dice": 0.52174,
+      "strict": false
+    },
+    {
+      "a": "prior/ridge-031",
+      "b": "train7-362",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train1d-022",
+      "b": "train7-362",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4d-006",
+      "b": "train7-362",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train7d-009",
+      "b": "train7-362",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test1-039",
+      "b": "train7-362",
+      "jaccard": 0,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "train3-019",
+      "b": "train7-362",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "test4-002",
+      "b": "train7-371",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "test4-152",
+      "b": "train7-371",
+      "jaccard": 0,
+      "dice": 0.64286,
+      "strict": false
+    },
+    {
+      "a": "train2-120",
+      "b": "train7-371",
+      "jaccard": 0.6,
+      "dice": 0.52632,
+      "strict": false
+    },
+    {
+      "a": "train7-167",
+      "b": "train8-003",
+      "jaccard": 0.625,
+      "dice": 0.54321,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train3d-175",
+      "b": "train8-006",
+      "jaccard": 0.55556,
+      "dice": 0.73684,
+      "strict": false
+    },
+    {
+      "a": "train3-008",
+      "b": "train8-006",
+      "jaccard": 0.71429,
+      "dice": 0.78261,
+      "strict": false
+    },
+    {
+      "a": "train7-007",
+      "b": "train8-006",
+      "jaccard": 0.71429,
+      "dice": 0.77778,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-330",
+      "b": "train8-016",
+      "jaccard": 0,
+      "dice": 0.73684,
+      "strict": false
+    },
+    {
+      "a": "test1-169",
+      "b": "train8-016",
+      "jaccard": 0,
+      "dice": 0.73684,
+      "strict": false
+    },
+    {
+      "a": "test1-186",
+      "b": "train8-016",
+      "jaccard": 0,
+      "dice": 0.73684,
+      "strict": false
+    },
+    {
+      "a": "prior/rec-0183",
+      "b": "train8-032",
+      "jaccard": 0.625,
+      "dice": 0.64789,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0509",
+      "b": "train8-032",
+      "jaccard": 0.71429,
+      "dice": 0.6875,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test5d-039",
+      "b": "train8-054",
+      "jaccard": 0.6,
+      "dice": 0.55556,
+      "strict": false
+    },
+    {
+      "a": "test2-117",
+      "b": "train8-056",
+      "jaccard": 0.57143,
+      "dice": 0.70833,
+      "strict": false
+    },
+    {
+      "a": "train1-072",
+      "b": "train8-058",
+      "jaccard": 0.5,
+      "dice": 0.79245,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6d-091",
+      "b": "train8-066",
+      "jaccard": 0.6,
+      "dice": 0.48649,
+      "strict": false
+    },
+    {
+      "a": "train7-261",
+      "b": "train8-071",
+      "jaccard": 0,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1s-004",
+      "b": "train8-073",
+      "jaccard": 0,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2s-010",
+      "b": "train8-073",
+      "jaccard": 0,
+      "dice": 0.75,
+      "strict": false
+    },
+    {
+      "a": "prior/pond-021",
+      "b": "train8-074",
+      "jaccard": 0,
+      "dice": 0.78571,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test2s-013",
+      "b": "train8-074",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-142",
+      "b": "train8-080",
+      "jaccard": 0,
+      "dice": 0.78571,
+      "strict": false
+    },
+    {
+      "a": "train7-095",
+      "b": "train8-082",
+      "jaccard": 0.45455,
+      "dice": 0.65306,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-590",
+      "b": "train8-084",
+      "jaccard": 0.66667,
+      "dice": 0.41667,
+      "strict": false
+    },
+    {
+      "a": "train2-085",
+      "b": "train8-088",
+      "jaccard": 0.66667,
+      "dice": 0.59375,
+      "strict": false
+    },
+    {
+      "a": "train1-087",
+      "b": "train8-096",
+      "jaccard": 0.55556,
+      "dice": 0.34921,
+      "strict": false
+    },
+    {
+      "a": "train3-203",
+      "b": "train8-096",
+      "jaccard": 0.55556,
+      "dice": 0.52632,
+      "strict": false
+    },
+    {
+      "a": "train5-082",
+      "b": "train8-103",
+      "jaccard": 0.66667,
+      "dice": 0.45833,
+      "strict": false
+    },
+    {
+      "a": "prior/dlg-0121",
+      "b": "train8-106",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train3-130",
+      "b": "train8-126",
+      "jaccard": 0.57143,
+      "dice": 0.60714,
+      "strict": false
+    },
+    {
+      "a": "train5-181",
+      "b": "train8-128",
+      "jaccard": 0.57143,
+      "dice": 0.5625,
+      "strict": false
+    },
+    {
+      "a": "train5-368",
+      "b": "train8-128",
+      "jaccard": 0.57143,
+      "dice": 0.5625,
+      "strict": false
+    },
+    {
+      "a": "train2-049",
+      "b": "train8-132",
+      "jaccard": 0.6,
+      "dice": 0.56716,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-142",
+      "b": "train8-135",
+      "jaccard": 0,
+      "dice": 0.69565,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-352",
+      "b": "train8-135",
+      "jaccard": 0,
+      "dice": 0.68966,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train6d-042",
+      "b": "train8-135",
+      "jaccard": 0,
+      "dice": 0.69231,
+      "strict": false
+    },
+    {
+      "a": "dev1-137",
+      "b": "train8-136",
+      "jaccard": 0.6,
+      "dice": 0.75676,
+      "strict": false
+    },
+    {
+      "a": "dev2-127",
+      "b": "train8-136",
+      "jaccard": 0.6,
+      "dice": 0.75676,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-029",
+      "b": "train8-145",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train5-143",
+      "b": "train8-148",
+      "jaccard": 0.44444,
+      "dice": 0.7,
+      "strict": false
+    },
+    {
+      "a": "test1-033",
+      "b": "train8-151",
+      "jaccard": 0,
+      "dice": 0.71429,
+      "strict": false
+    },
+    {
+      "a": "test1-035",
+      "b": "train8-151",
+      "jaccard": 0,
+      "dice": 0.71429,
+      "strict": false
+    },
+    {
+      "a": "dev1-088",
+      "b": "train8-152",
+      "jaccard": 0.55556,
+      "dice": 0.625,
+      "strict": false
+    },
+    {
+      "a": "dev1-088",
+      "b": "train8-177",
+      "jaccard": 0.55556,
+      "dice": 0.625,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test5d-048",
+      "b": "train8-184",
+      "jaccard": 0.6,
+      "dice": 0.38095,
+      "strict": false
+    },
+    {
+      "a": "train4-053",
+      "b": "train8-184",
+      "jaccard": 0.6,
+      "dice": 0.28571,
+      "strict": false
+    },
+    {
+      "a": "train7-180",
+      "b": "train8-184",
+      "jaccard": 0.6,
+      "dice": 0.42105,
+      "strict": false
+    },
+    {
+      "a": "train2-097",
+      "b": "train8-203",
+      "jaccard": 0.7,
+      "dice": 0.64407,
+      "strict": false
+    },
+    {
+      "a": "dev1-171",
+      "b": "train8-204",
+      "jaccard": 0.45455,
+      "dice": 0.65909,
+      "strict": false
+    },
+    {
+      "a": "prior/rec-0495",
+      "b": "train8-215",
+      "jaccard": 0.57143,
+      "dice": 0.625,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-151",
+      "b": "train8-218",
+      "jaccard": 0.6,
+      "dice": 0.33333,
+      "strict": false
+    },
+    {
+      "a": "prior/ru-231",
+      "b": "train8-218",
+      "jaccard": 0.6,
+      "dice": 0.25,
+      "strict": false
+    },
+    {
+      "a": "prior/hay-021",
+      "b": "train8-218",
+      "jaccard": 0.6,
+      "dice": 0.43478,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train2d-014",
+      "b": "train8-218",
+      "jaccard": 0.6,
+      "dice": 0.57143,
+      "strict": false
+    },
+    {
+      "a": "test4-060",
+      "b": "train8-218",
+      "jaccard": 0.33333,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train4-050",
+      "b": "train8-224",
+      "jaccard": 0,
+      "dice": 0.70968,
+      "strict": false
+    },
+    {
+      "a": "prior/dev-0181",
+      "b": "train8-230",
+      "jaccard": 0.375,
+      "dice": 0.64789,
+      "strict": false
+    },
+    {
+      "a": "train1-219",
+      "b": "train8-230",
+      "jaccard": 0.66667,
+      "dice": 0.7619,
+      "strict": false
+    },
+    {
+      "a": "train3-158",
+      "b": "train8-230",
+      "jaccard": 0.42857,
+      "dice": 0.71186,
+      "strict": false
+    },
+    {
+      "a": "prior/end-0195",
+      "b": "train8-232",
+      "jaccard": 0,
+      "dice": 0.74074,
+      "strict": false
+    },
+    {
+      "a": "train7-250",
+      "b": "train8-250",
+      "jaccard": 0.625,
+      "dice": 0.51724,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1d-017",
+      "b": "train8-257",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1d-021",
+      "b": "train8-257",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "train5-130",
+      "b": "train8-286",
+      "jaccard": 0.66667,
+      "dice": 0.62687,
+      "strict": false
+    },
+    {
+      "a": "prior/dev-0181",
+      "b": "train8-288",
+      "jaccard": 0.375,
+      "dice": 0.64789,
+      "strict": false
+    },
+    {
+      "a": "train1-219",
+      "b": "train8-288",
+      "jaccard": 0.66667,
+      "dice": 0.7619,
+      "strict": false
+    },
+    {
+      "a": "train3-158",
+      "b": "train8-288",
+      "jaccard": 0.42857,
+      "dice": 0.71186,
+      "strict": false
+    },
+    {
+      "a": "prior/rec-0495",
+      "b": "train8-304",
+      "jaccard": 0.57143,
+      "dice": 0.625,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1d-017",
+      "b": "train8-336",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test1d-021",
+      "b": "train8-336",
+      "jaccard": 0,
+      "dice": 0.66667,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/test4s-037",
+      "b": "train8-340",
+      "jaccard": 0.55556,
+      "dice": 0.35294,
+      "strict": false
+    },
+    {
+      "a": "prior/v3/train4d-140",
+      "b": "train8-367",
+      "jaccard": 0.55556,
+      "dice": 0.65823,
+      "strict": false
+    },
+    {
+      "a": "train4-390",
+      "b": "train8-378",
+      "jaccard": 0.58333,
+      "dice": 0.55422,
+      "strict": false
+    },
+    {
+      "a": "train5-065",
+      "b": "train8-389",
+      "jaccard": 0.55556,
+      "dice": 0.55072,
+      "strict": false
+    },
+    {
+      "a": "train2-208",
+      "b": "train8-393",
+      "jaccard": 0.58333,
+      "dice": 0.46847,
+      "strict": false
+    }
+  ],
+  "review_ids": {},
+  "sha256": {
+    "review/contrast/source/test1.txt": "00cc6835ecb3710aa2d8f5bc73aa3a670b52d19ed68b4d0baa52b1c38f2fbdb5",
+    "review/contrast/source/test2.txt": "0ce834e3920eaed0f30254332d076e37188337b8c0f16e3baef315b17cabc862",
+    "review/contrast/source/test3.txt": "d38212f0ab0cb7139ec1e8e92fe8efcae859c35a82948e69f13abaa39934264b",
+    "review/contrast/source/test4.txt": "7de226e1302724cca5778d07a275d54c1d16fed730f1008a87c0caa746cbc18e",
+    "source/dev1.txt": "ee8ed4700b9ccbac456e1ad4a3417d44f224595c1a3632dfaf201be8b4477e57",
+    "source/dev2.txt": "4cc31e58b1695aeb322db7cca7f9c55b198d5bae7cd159b4f69802581881f0a1",
+    "source/test1.txt": "7270935ef0c306e3d2963c4ba0ccc42e02c6e58d06c82e3372deffcdc3722f32",
+    "source/test2.txt": "efde96495ffb4b9f8e3c1940bb55de5427de82e978d54bbade1fe68b828a22fc",
+    "source/test3.txt": "2130782323e14adb3fdc42e418eea6c6139b290ed90d3b233e587ffd9ed090e8",
+    "source/test4.txt": "7af6d4dc15e21e90960a3e890999260aad923ecf2a451afa9e14a17041c7a88c",
+    "source/train1.txt": "cc23b7812ad70c3b3e46c92daf129b6d52a0a60bfa720240774fe7681c526406",
+    "source/train2.txt": "6ccf76a362aa1297bb04f1c38ae09930ca865e9dc09e47d3e1616af17a297fdc",
+    "source/train3.txt": "2eead0537170d4cf6cb810aa167f61ec8ab544dce6b1595cb25c7dda57380ea0",
+    "source/train4.txt": "a350bad8ad2be507acad047d003d06c92542fd21720f33dcf1d40b2c4a55255c",
+    "source/train5.txt": "6c35171fff1a44807b27d500fd17f7d1030548b198f83a0d26ea8a4ccc5ed79f",
+    "source/train6.txt": "f1d5a4317b3a8355855bc43c088bd1d71a8543742e491348a1fb0e74fb1be0e8",
+    "source/train7.txt": "d4f2834c24b6d2148e870499349710e0db5220b15c5b7037a3ad020ed7bfe46a",
+    "source/train8.txt": "7ebbbee551794165cc3d32108f6d1ad46ba03044a5453ab51946d65623e0b9d8"
+  }
+}

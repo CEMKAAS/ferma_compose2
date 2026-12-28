@@ -1,0 +1,122 @@
+{
+  "splits": {
+    "train": {
+      "rows": 520,
+      "dialogues": 51,
+      "turns": 238,
+      "standalone": 282,
+      "with_history": 187,
+      "classes": {
+        "PRODUCTION": 54,
+        "SALE": 79,
+        "EXPENSE": 54,
+        "WRITE_OFF": 5,
+        "ANIMAL": 21,
+        "QUERY": 35,
+        "NOTE": 3,
+        "TASK": 6,
+        "EVENT": 5,
+        "EDIT": 136,
+        "CONFIRM": 15,
+        "CANCEL": 22,
+        "CHAT": 11,
+        "MULTIPLE": 12,
+        "UNKNOWN": 62
+      }
+    },
+    "dev": {
+      "rows": 60,
+      "dialogues": 5,
+      "turns": 20,
+      "standalone": 40,
+      "with_history": 15,
+      "classes": {
+        "PRODUCTION": 8,
+        "SALE": 12,
+        "EXPENSE": 7,
+        "WRITE_OFF": 0,
+        "ANIMAL": 4,
+        "QUERY": 6,
+        "NOTE": 0,
+        "TASK": 1,
+        "EVENT": 0,
+        "EDIT": 10,
+        "CONFIRM": 1,
+        "CANCEL": 2,
+        "CHAT": 0,
+        "MULTIPLE": 1,
+        "UNKNOWN": 8
+      }
+    },
+    "test": {
+      "rows": 200,
+      "dialogues": 10,
+      "turns": 40,
+      "standalone": 160,
+      "with_history": 30,
+      "classes": {
+        "PRODUCTION": 26,
+        "SALE": 38,
+        "EXPENSE": 33,
+        "WRITE_OFF": 1,
+        "ANIMAL": 20,
+        "QUERY": 15,
+        "NOTE": 1,
+        "TASK": 3,
+        "EVENT": 2,
+        "EDIT": 21,
+        "CONFIRM": 4,
+        "CANCEL": 4,
+        "CHAT": 3,
+        "MULTIPLE": 5,
+        "UNKNOWN": 24
+      }
+    }
+  },
+  "matched_a": 780,
+  "duplicates": {
+    "raw_full": {
+      "groups": 0,
+      "rows": 0,
+      "cross_split": [],
+      "conflicting_labels": []
+    },
+    "raw_last": {
+      "groups": 1,
+      "rows": 2,
+      "cross_split": [],
+      "conflicting_labels": []
+    },
+    "norm_full": {
+      "groups": 0,
+      "rows": 0,
+      "cross_split": [],
+      "conflicting_labels": []
+    },
+    "norm_last": {
+      "groups": 1,
+      "rows": 2,
+      "cross_split": [],
+      "conflicting_labels": []
+    },
+    "numbers_full": {
+      "groups": 0,
+      "rows": 0,
+      "cross_split": [],
+      "conflicting_labels": []
+    },
+    "numbers_last": {
+      "groups": 2,
+      "rows": 4,
+      "cross_split": [],
+      "conflicting_labels": []
+    }
+  },
+  "similar_last_cross_split": [
+    [
+      "ru-432",
+      "ru-642",
+      0.8333
+    ]
+  ]
+}

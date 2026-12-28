@@ -1,0 +1,120 @@
+--- selection_v3.py
++++ selection_after.py
+@@ -71,6 +71,8 @@
+     prior = {m: checked(RESULTS / "baseline" / m) for m in ("base", "v1", "v2")}
+     ranking = []
+     for r, name in enumerate(RUNS, 1):
++        if name == "run3":
++            continue  # Прерван датчиком. Все его эпохи вне конкурса.
+         root = RESULTS / name
+         cfg = read(CONFIG / f"{name}.json")
+         end = read(root / "end.json")
+@@ -87,9 +89,10 @@
+             ranking.append(dict(run=r, epoch=e, path=path, dev=item,
+                                 key=key(item, prior["v1"], prior["v2"], r, e),
+                                 dev_sha256=sha(folder / "dev.json"), files=files))
++    require(len(ranking) == 14 and {t["run"] for t in ranking} == {1,2,4,5}, "Состав отбора")
+     ranking.sort(key=lambda t: t["key"])
+     return dict(keys=KEYS, baselines=prior, ranking=ranking, winner=ranking[0]["path"],
+-                files=ranking[0]["files"], freeze_sha256=sha(FREEZE))
++                files=ranking[0]["files"], freeze_sha256=sha(FREEZE), recovery_sha256=sha(HERE/"recovery.json"))
+ 
+ 
+ def choose():
+@@ -106,6 +109,8 @@
+ 
+ def verify_winner():
+     choice = read(SELECTION)
++    require(choice["recovery_sha256"] == sha(HERE/"recovery.json") and
++            choice["ranking"][0]["run"] in (1,2,4,5), "Не тот состав отбора")
+     require(choice["freeze_sha256"] == sha(FREEZE) and choice["ranking"][0]["files"] == choice["files"]
+             and choice["winner"] == choice["ranking"][0]["path"], "Не тот победитель")
+     verify(MODELS["v3"], choice["files"])
+--- experiment_v3.py
++++ experiment_after.py
+@@ -10,7 +10,8 @@
+                       RESULTS, RUN, SELECTION, files_in, hashes, lines, load_inputs, now,
+                       read, require, save, sha, verify)
+ from lock_v3 import guard
+-from selection_v3 import (RUNS, choose, compare_reload, record_dev, verify_reload, verify_winner)
++from recovery_v3 import AFTER, RECOVERY, awake, verify_recovery
++from selection_after import (RUNS, choose, compare_reload, record_dev, verify_reload, verify_winner)
+ from sensor import Monitor
+ from run_once import series, validate_net
+ 
+@@ -20,6 +21,10 @@
+           "regressions": [(mode, "v3") for mode in REGRESSIONS]}
+ FOLDERS = {"development": RESULTS / "development", "reload": RESULTS / "reload_phase",
+            "closed": RUN, "regressions": RESULTS / "regressions"}
++
++
++PHASES["development"] = [("train","run4"),("train","run5")]
++FOLDERS["development"] = AFTER
+ 
+ 
+ def target(phase, mode, name):
+@@ -105,6 +110,7 @@
+     mode, name = seq[index]
+     parent = FOLDERS[phase] / "start.json"
+     first = read(parent)
++    require(first["recovery_sha256"] == sha(RECOVERY), "Нет регистрации продолжения")
+     ancestors = {p.pid for p in psutil.Process().parents()[:2]}
+     require(first["pid"] in ancestors and first["freeze_sha256"] == sha(FREEZE)
+             and first["queue"] == [list(s) for s in seq], "Нет родительской регистрации")
+@@ -168,6 +174,10 @@
+     parent = FOLDERS[phase]
+     require(not (parent / "failure.json").exists(), "Был сбой")
+     a, b = read(parent / "start.json"), read(parent / "end.json")
++    require(a["recovery_sha256"] == sha(RECOVERY) and read(RECOVERY)["utc"] <= a["utc"],
++            "Порядок продолжения")
++    if phase == "development":
++        verify_recovery()
+     require(a["freeze_sha256"] == b["freeze_sha256"] == sha(FREEZE)
+             and a["queue"] == [list(k) for k in PHASES[phase]] and
+             read(FREEZE)["utc"] <= a["utc"] <= b["utc"], "Очередь")
+@@ -205,12 +215,12 @@
+     folder.mkdir(parents=True, exist_ok=False)
+     queue = PHASES[phase]
+     save(folder / "start.json", dict(utc=now(), pid=os.getpid(), queue=queue,
+-                                     selection_sha256=selection, freeze_sha256=sha(FREEZE)))
++                                     selection_sha256=selection, freeze_sha256=sha(FREEZE), recovery_sha256=sha(RECOVERY)))
+     tick = read(folder / "start.json")["utc"]
+     files = [folder / "start.json"]
+     try:
+         for i, (mode, name) in enumerate(queue):
+-            subprocess.run([sys.executable, "-X", "utf8", "-B", "-u", str(HERE / "experiment_v3.py"),
++            subprocess.run([sys.executable, "-X", "utf8", "-B", "-u", str(HERE / "experiment_after.py"),
+                             phase, "--worker", str(i)], check=True)
+             tick = check_worker(phase, mode, name, tick)
+             files.extend(files_in(target(phase, mode, name)))
+@@ -227,6 +237,7 @@
+     cli.add_argument("phase", choices=[*PHASES, "choose", "verify"])
+     cli.add_argument("--worker", type=int)
+     args = cli.parse_args()
++    verify_recovery()
+     if args.worker is not None:
+         worker(args.phase, args.worker)
+     elif args.phase == "verify":
+@@ -234,7 +245,7 @@
+             print(name, check_phase(name)["utc"])
+         print(verify_reload())
+     else:
+-        with exclusive():
++        with exclusive(), awake():
+             if args.phase == "choose":
+                 guard("development")
+                 check_phase("development")
+--- analysis_v3.py
++++ analysis_after.py
+@@ -12,9 +12,9 @@
+ from stats_core import Bootstrap, _divide, _measure
+ from analysis_stress import confidence, history_comparison, risk_stats
+ from dataset_v3 import historical_output
+-from experiment_v3 import check_phase
++from experiment_after import check_phase
+ from lock_v3 import guard
+-from selection_v3 import rank, verify_reload
++from selection_after import rank, verify_reload
+ 
+ VERSIONS = tuple(MODELS)
+ VERSES = ("main", "no_history")

@@ -1,0 +1,198 @@
+{
+  "utc": "2026-12-27T00:32:55+00:00",
+  "stats": {
+    "base": {
+      "seconds": 16.908000000054017,
+      "wall_seconds": 17.28100000001723,
+      "thermal": [
+        {
+          "step": 0,
+          "before_C": 61.5,
+          "after_C": 61.5,
+          "seconds": 0.061999999976251274
+        },
+        {
+          "step": 32,
+          "before_C": 69.9,
+          "after_C": 69.9,
+          "seconds": 0.045999999972991645
+        },
+        {
+          "step": 64,
+          "before_C": 70.5,
+          "after_C": 70.5,
+          "seconds": 0.046999999962281436
+        },
+        {
+          "step": 96,
+          "before_C": 71.7,
+          "after_C": 71.7,
+          "seconds": 0.062000000034458935
+        },
+        {
+          "step": 128,
+          "before_C": 72.3,
+          "after_C": 72.3,
+          "seconds": 0.0470000000204891
+        },
+        {
+          "step": 160,
+          "before_C": 72.5,
+          "after_C": 72.5,
+          "seconds": 0.0470000000204891
+        },
+        {
+          "step": 192,
+          "before_C": 72.5,
+          "after_C": 72.5,
+          "seconds": 0.061999999976251274
+        }
+      ],
+      "memory": {
+        "peak_allocated_MiB": 2809.69,
+        "peak_reserved_MiB": 2942.0,
+        "current_allocated_MiB": 2627.56,
+        "device_snapshot": {
+          "name": "NVIDIA GeForce RTX 2060 SUPER",
+          "driver": "621.14",
+          "total_MiB": "8192",
+          "used_MiB": "5893",
+          "free_MiB": "2114",
+          "temp_C": "72.50"
+        }
+      },
+      "load_seconds": 9.688,
+      "total_seconds": 27.20299999997951,
+      "sha256": "b3b7db82aef72666a50430b70d8f936425d888b8c0e28d483c8043612c752efc"
+    },
+    "previous": {
+      "seconds": 13.85899999999674,
+      "wall_seconds": 14.21899999998277,
+      "thermal": [
+        {
+          "step": 0,
+          "before_C": 60.4,
+          "after_C": 60.4,
+          "seconds": 0.06300000002374873
+        },
+        {
+          "step": 32,
+          "before_C": 71.0,
+          "after_C": 71.0,
+          "seconds": 0.0470000000204891
+        },
+        {
+          "step": 64,
+          "before_C": 72.9,
+          "after_C": 72.9,
+          "seconds": 0.031000000017229468
+        },
+        {
+          "step": 96,
+          "before_C": 73.2,
+          "after_C": 73.2,
+          "seconds": 0.046999999962281436
+        },
+        {
+          "step": 128,
+          "before_C": 73.8,
+          "after_C": 73.8,
+          "seconds": 0.06300000002374873
+        },
+        {
+          "step": 160,
+          "before_C": 75.0,
+          "after_C": 75.0,
+          "seconds": 0.045999999972991645
+        },
+        {
+          "step": 192,
+          "before_C": 74.9,
+          "after_C": 74.9,
+          "seconds": 0.06299999996554106
+        }
+      ],
+      "memory": {
+        "peak_allocated_MiB": 2824.69,
+        "peak_reserved_MiB": 3120.0,
+        "current_allocated_MiB": 2642.56,
+        "device_snapshot": {
+          "name": "NVIDIA GeForce RTX 2060 SUPER",
+          "driver": "621.14",
+          "total_MiB": "8192",
+          "used_MiB": "6070",
+          "free_MiB": "1937",
+          "temp_C": "75.80"
+        }
+      },
+      "load_seconds": 11.078,
+      "total_seconds": 25.85999999998603,
+      "sha256": "1a4f51febb48743ce5e44a85817ec14df5faff60100ed8059efe4470ea683884"
+    },
+    "new": {
+      "seconds": 13.90600000001723,
+      "wall_seconds": 14.312999999965541,
+      "thermal": [
+        {
+          "step": 0,
+          "before_C": 61.7,
+          "after_C": 61.7,
+          "seconds": 0.06299999996554106
+        },
+        {
+          "step": 32,
+          "before_C": 72.1,
+          "after_C": 72.1,
+          "seconds": 0.061999999976251274
+        },
+        {
+          "step": 64,
+          "before_C": 73.5,
+          "after_C": 73.5,
+          "seconds": 0.06300000002374873
+        },
+        {
+          "step": 96,
+          "before_C": 74.2,
+          "after_C": 74.2,
+          "seconds": 0.06299999996554106
+        },
+        {
+          "step": 128,
+          "before_C": 75.0,
+          "after_C": 75.0,
+          "seconds": 0.0470000000204891
+        },
+        {
+          "step": 160,
+          "before_C": 75.8,
+          "after_C": 75.8,
+          "seconds": 0.061999999976251274
+        },
+        {
+          "step": 192,
+          "before_C": 76.4,
+          "after_C": 76.4,
+          "seconds": 0.0470000000204891
+        }
+      ],
+      "memory": {
+        "peak_allocated_MiB": 2839.69,
+        "peak_reserved_MiB": 3150.0,
+        "current_allocated_MiB": 2657.56,
+        "device_snapshot": {
+          "name": "NVIDIA GeForce RTX 2060 SUPER",
+          "driver": "621.14",
+          "total_MiB": "8192",
+          "used_MiB": "6100",
+          "free_MiB": "1907",
+          "temp_C": "76.60"
+        }
+      },
+      "load_seconds": 10.219,
+      "total_seconds": 25.094000000040978,
+      "sha256": "94e47c36becda32144d54c60c78ad1e401875f54c50b0ec0719fb1520ef3f308"
+    }
+  },
+  "wall_seconds": 78.75
+}

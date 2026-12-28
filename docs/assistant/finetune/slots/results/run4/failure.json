@@ -1,0 +1,55 @@
+{
+  "observed_utc": "2026-12-28T06:51:34.187+00:00",
+  "absent_pids": [
+    25940,
+    25444,
+    26628,
+    32120
+  ],
+  "observed_only": true,
+  "kind": "train_run4",
+  "error": "ExternalInterruptionAfterRequestedPause",
+  "reason": "В момент возобновления процессов очереди, обучения и датчика уже нет. Причина завершения процессов и точная секунда завершения неизвестны. Веса первой эпохи не сохранены.",
+  "worker_pid": 25940,
+  "last_sample": {
+    "utc": "2026-12-27T23:36:04.341+00:00",
+    "clock": "37534.609",
+    "phase": "train_1",
+    "temp_C": "75.7",
+    "used_MiB": "7210.0",
+    "free_MiB": "797.0",
+    "util_pct": "70.0",
+    "power_W": "69.62",
+    "ram_available_MiB": "1374.73",
+    "rss_MiB": "490.38",
+    "peak_wset_MiB": "1897.61"
+  },
+  "resources": {
+    "phases": {
+      "init": 1,
+      "imports": 11,
+      "load": 88,
+      "prefix": 502,
+      "train_1": 1118
+    },
+    "samples": 1720,
+    "peak_C": 83.1,
+    "max_gap_s": 3.062,
+    "max_used_MiB": 7336.0,
+    "free_min_MiB": 671.0,
+    "available_min_MiB": 188.59,
+    "peak_process_MiB": 1897.61
+  },
+  "observed_seconds": 705.844,
+  "last_console_step": 160,
+  "eligible": false,
+  "attempt_consumed": true,
+  "pause_note_sha256": "8d0c22efaea148fac5360f9b20ddcb252bb88cfbb5bcfc45372bcddf817cadb5",
+  "recorder_sha256": "fffcca689d648f92e7c1d2f7ced27c8a766f4cd831419b40ccc675ff553de72d",
+  "source_sha256": {
+    "cache.json": "0d3ce6fe71e34014c1587ee77a52ee23e99ce5cc45af7fec0af3872535055b78",
+    "resources.csv": "e96d8f0f7082fca04865cfedc39f46e87bfa604a9cb91a78149413b94751720b",
+    "setup.json": "88868d3b956d2759a97109854f02bb57eb7d323eb37ff4a68a6e9b8a9a472991",
+    "start.json": "cd462ad052d0f35dfbcab36d3954b561814a5966cbdccaca86ba3d2bdff7814f"
+  }
+}

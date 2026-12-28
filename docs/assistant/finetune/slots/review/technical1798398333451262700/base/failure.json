@@ -1,0 +1,7 @@
+{
+  "utc": "2026-12-27T19:07:14.716+00:00",
+  "kind": "technical_base",
+  "seconds": 57.85900000000038,
+  "reason": "Error during slicing [245760:253952] with shape [248320, 2048]: index 253951 out of bounds for tensor dimension #0 of size 248320",
+  "error": "SafetensorError"
+}

@@ -1,0 +1,30 @@
+{
+  "rationale": "Дополнительный блок внимания и три линейных блока ниже. Повысить вклад QUERY, UNKNOWN и CANCEL в кросс-энтропию.",
+  "init": "base",
+  "seed": 1313,
+  "first_layer": 7,
+  "targets": [
+    "q_proj",
+    "k_proj",
+    "v_proj",
+    "o_proj",
+    "gate_proj",
+    "up_proj",
+    "down_proj",
+    "in_proj_qkv",
+    "out_proj"
+  ],
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.1,
+  "lr": 5e-05,
+  "batch": 8,
+  "micro": 4,
+  "epochs": 4,
+  "weight_power": 0,
+  "label_smoothing": 0,
+  "checkpoint": true,
+  "scale": 1,
+  "safe_extra": 0.6,
+  "risk_margin": 0.0
+}

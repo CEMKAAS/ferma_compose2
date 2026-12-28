@@ -1,0 +1,55 @@
+{
+  "ids": [
+    "train1d-082",
+    "train1d-154",
+    "train1d-197",
+    "train2d-029",
+    "train2s-107",
+    "train3d-002",
+    "train3d-008",
+    "train3d-020",
+    "train3d-166",
+    "train3d-176",
+    "train3d-188",
+    "train4d-019",
+    "train4d-026",
+    "train4d-036",
+    "train4s-020",
+    "train5d-062",
+    "train5d-099",
+    "train5d-103",
+    "train5d-120",
+    "train5d-164",
+    "train5d-212"
+  ],
+  "sha256": {
+    "train1_daily.txt": {
+      "before": "e487923333b897a241df2541a21c2233da06aa8a4b1990dec70cd15b158d0c11",
+      "after": "808e75fa377b561803d6ab7dab1a9396371bca4a627a63222afb3dc7dd71345a"
+    },
+    "train2_daily.txt": {
+      "before": "e1b642893fc339d6c2f8317572b643b0cf9612a929c865303aecceff23dd17b8",
+      "after": "99362ba804df6a14ee24793f1fd31b3a49f236dcf6a9e28c6abcd827ee1d0dd9"
+    },
+    "train2_stress.txt": {
+      "before": "f3d09d2cf1c209fc043865a8150e567ff2ed115049c688ec5b01b5335d193ed2",
+      "after": "2292bc5230398dff46a567bf01e08a359108d1dc04f0600cf121649dedfb9541"
+    },
+    "train3_daily.txt": {
+      "before": "d716b68c99eb264168a946017bdb88b16ff85a539d26542a97ee832bc393c29c",
+      "after": "6ea8c50e008d14cae63061ec58a6af6c8d9bc6f63bedf5d857a4e5ab3814e584"
+    },
+    "train4_daily.txt": {
+      "before": "811a0ae98871da7afde0119aefad83e856adf49bfbe3e2dd3589c7337ce02582",
+      "after": "84af29226faf9e4518b8182a336acd531d5bfba6491069ee242241826873218b"
+    },
+    "train4_stress.txt": {
+      "before": "18ffec0951e7ec014f050061e47f36cbc95821be12590998f4b22af8d0b49c2f",
+      "after": "e99089f0c7f6f1facd4e4adb56dd0a798769be72ac42a4f5d0734e892963b9dc"
+    },
+    "train5_daily.txt": {
+      "before": "82635d0e60e608529ab56556c707c18b6d7e27d8026e9c17bef2ef06a215cf84",
+      "after": "b32097ef90ef6d349561563c3a2c0bc5dedbd8419b1c8d723bcf4f505e72adc5"
+    }
+  }
+}

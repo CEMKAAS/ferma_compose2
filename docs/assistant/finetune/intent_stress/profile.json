@@ -1,0 +1,114 @@
+{
+  "stage": "13.3.2",
+  "seed": 1313,
+  "order_seed": 1332,
+  "bootstrap": {
+    "seed": 1332,
+    "repeats": 10000,
+    "stratum": "author",
+    "cluster": "dialogue_or_single",
+    "quantile": "linear",
+    "previous_300_seed": 133203
+  },
+  "historical": {
+    "correct": 286,
+    "n": 300
+  },
+  "models": [
+    "base",
+    "previous",
+    "new"
+  ],
+  "modes": [
+    "open",
+    "main",
+    "no_history"
+  ],
+  "batch_size": 4,
+  "dtype": "float16",
+  "lora_dtype": "float32",
+  "implementation": "sdpa",
+  "cpu_threads": 4,
+  "embedding": "cpu",
+  "use_cache": false,
+  "thinking": false,
+  "tokens": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "classes": [
+    "PRODUCTION",
+    "SALE",
+    "EXPENSE",
+    "WRITE_OFF",
+    "ANIMAL",
+    "QUERY",
+    "NOTE",
+    "TASK",
+    "EVENT",
+    "EDIT",
+    "CONFIRM",
+    "CANCEL",
+    "CHAT",
+    "MULTIPLE",
+    "UNKNOWN"
+  ],
+  "letters": "ABCDEFGHIJKLMNO",
+  "decision": "argmax_first",
+  "open": {
+    "source": "intent_v2/data/dev.jsonl",
+    "n": 200,
+    "warmup": 8,
+    "batch_sizes": [
+      1,
+      4
+    ],
+    "timing": "encode_to_argmax_sync",
+    "percentile": "linear"
+  },
+  "thermal": {
+    "interval_ms": 400,
+    "pause_C": 80,
+    "resume_C": 76,
+    "loading_free_MiB": [
+      3650,
+      1152
+    ],
+    "min_free_MiB": [
+      256,
+      128
+    ],
+    "max_wait_s": 180
+  },
+  "mandatory": {
+    "overall": 90,
+    "daily": 90,
+    "macro_f1": 85,
+    "EDIT": 90,
+    "CANCEL": 90,
+    "QUERY": 95,
+    "false_write_QUERY": "<=previous",
+    "false_write_UNKNOWN": "<=previous"
+  },
+  "targets": {
+    "overall": 95,
+    "stress": 85,
+    "short": 90,
+    "whole": 80,
+    "false_confirm": 0
+  },
+  "confidence": 0.9
+}

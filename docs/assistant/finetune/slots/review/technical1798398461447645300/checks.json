@@ -1,0 +1,19 @@
+{
+  "utc": "2026-12-27T19:09:37.161+00:00",
+  "n": 9,
+  "sha256": {
+    "base/answers.jsonl": "34504ddb0108da31091e1539b5c6c45a3c2668f2648eb96e67d4c2518b3c9682",
+    "base/end.json": "ef5d4a6a18d54371909eba556f33bcb0e21cf2f14c876fe6c79ece65af7d535b",
+    "base/resources.csv": "5838eabaff89842b485648fd1fe5f4c6529fa579164e34b401dd93bc949e2f66",
+    "base/start.json": "bee96d1cf5611c659eea8a5ae25425fda037d36baea7b46118a59b7a8283cc6b",
+    "inputs.jsonl": "e70d360c59f860673287505269683ea08c20bb1c7356c049c8fff946278a562d",
+    "intent/end.json": "cd06112301a9c833d65ab05b9089278abba23b3e63c79b52131abdcd854a5428",
+    "intent/predictions.jsonl": "4c3b5347abd2e749f177224c1f6fc8be9fb515fae9c7810ce86bbfa00a36a6b4",
+    "intent/resources.csv": "f9d2d0eb93a15578b98c0c8f66d6746429442f1a6376f5846de0946b768ad96e",
+    "intent/start.json": "125229f65c3a92975fa42b7e29f0a7c3c00e6cd295f52f1efb4c779dff911b49",
+    "nlu/answers.jsonl": "501d7dbdfcb87c9fc444af45b8ada3efeb55d92432dd1ebaf9c335b4ab1627a1",
+    "nlu/end.json": "320e0bba9c2aedbc9a286a4705ca65d7dd55fb48d1067e2a9280ee41f53809a2",
+    "nlu/raw.jsonl": "1e18432e41df8d0c243925df8d5785c290a83050a78733981188a2ad5d177ca3",
+    "nlu/start.json": "20a46f8124c3fdc090a53b606d3326620556bcb6e58b4007b10998910aa74bec"
+  }
+}

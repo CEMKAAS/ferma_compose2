@@ -1,0 +1,460 @@
+{
+  "utc": "2026-12-27T19:09:27.645+00:00",
+  "issued_sha256": "428a319d895d481f98082a6cee8e97dd0570f6c39bf7c78bc09154460ea7269e",
+  "sha256": {
+    "review/contrast/blind/a01_votes.txt": "41054609d96e708bb841d268788a3439740e07ae6049ffa43827d87ba1f6197d",
+    "review/contrast/blind/a02_votes.txt": "787e53ebb840d600e3f3bf298dd5eb73a539e3dd223a782cee606a5ef23e4918",
+    "review/contrast/blind/a03_votes.txt": "48c73237d98d4ebc7f623db086e0f1e30f9d120fc2134cb93e239face5f24c75",
+    "review/contrast/blind/a04_votes.txt": "9bcf5537212696791062b76d870e168cdb10e09984db0988e78c7e7c7ea807a2",
+    "review/contrast/blind/b01_votes.txt": "13bc0a8f0c896cae0b52f87907fd5b259bc16a9b82b32b37da30d99d9b241c6e",
+    "review/contrast/blind/b02_votes.txt": "1506b14314344a289cd3b4ba5deeef95280ce3e9ca25262c30273cd73867125f",
+    "review/contrast/blind/b03_votes.txt": "0d609d18bc525c51b4e530f4235928d97405346f238737f8c8424d139d9fcaaa",
+    "review/contrast/blind/b04_votes.txt": "657a98e89a0cc5249bb81c5d77216000f96a097c4a7e81995a81520277288d7c"
+  },
+  "intent": {
+    "n": 80,
+    "match": 80,
+    "ratio": 1.0,
+    "kappa": 1.0
+  },
+  "all_fields": {
+    "n": 80,
+    "match": 79,
+    "ratio": 0.9875,
+    "kappa": 0.9872793766894578
+  },
+  "whole": {
+    "n": 80,
+    "match": 79,
+    "ratio": 0.9875,
+    "kappa": 0.9873197020129973
+  },
+  "fields": {
+    "k": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 14,
+        "match": 14,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "p": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 29,
+        "match": 29,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "e": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 3,
+        "match": 3,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "a": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 2,
+        "match": 2,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "q": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 14,
+        "match": 14,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "u": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 11,
+        "match": 11,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "o": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 6,
+        "match": 6,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "c": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 11,
+        "match": 11,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "r": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 5,
+        "match": 5,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "s": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 5,
+        "match": 5,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "v": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": null
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": null
+      },
+      "value_present_either": {
+        "n": 0,
+        "match": 0,
+        "ratio": null,
+        "kappa": null
+      }
+    },
+    "b": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": null
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": null
+      },
+      "value_present_either": {
+        "n": 0,
+        "match": 0,
+        "ratio": null,
+        "kappa": null
+      }
+    },
+    "cur": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": null
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": null
+      },
+      "value_present_either": {
+        "n": 0,
+        "match": 0,
+        "ratio": null,
+        "kappa": null
+      }
+    },
+    "w": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 2,
+        "match": 2,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "cat": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": null
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": null
+      },
+      "value_present_either": {
+        "n": 0,
+        "match": 0,
+        "ratio": null,
+        "kappa": null
+      }
+    },
+    "d": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 26,
+        "match": 26,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "t": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 3,
+        "match": 3,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "l": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 4,
+        "match": 4,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "n": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 8,
+        "match": 8,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "x": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 79,
+        "ratio": 0.9875,
+        "kappa": 0.9606105366814377
+      },
+      "value_present_either": {
+        "n": 14,
+        "match": 13,
+        "ratio": 0.9285714285714286,
+        "kappa": 0.9234972677595629
+      }
+    },
+    "z": {
+      "presence": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 2,
+        "match": 2,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    }
+  },
+  "disputed": [
+    "test1-c001",
+    "test4-c001",
+    "test1-c010"
+  ],
+  "author_alone": 2
+}

@@ -1,0 +1,148 @@
+{
+  "ids": [
+    "train1d-040",
+    "train1d-067",
+    "train1d-088",
+    "train1d-128",
+    "train1d-173",
+    "train1d-214",
+    "train1s-019",
+    "train2d-041",
+    "train2d-062",
+    "train2d-124",
+    "train2d-149",
+    "train2d-216",
+    "train2s-048",
+    "train2s-110",
+    "train3d-003",
+    "train3d-026",
+    "train3d-045",
+    "train3d-065",
+    "train3d-079",
+    "train3d-111",
+    "train3d-144",
+    "train3d-195",
+    "train3d-206",
+    "train3d-222",
+    "train3d-236",
+    "train3d-239",
+    "train3s-104",
+    "train4d-016",
+    "train4d-078",
+    "train4d-128",
+    "train4d-149",
+    "train4d-165",
+    "train4d-170",
+    "train4d-181",
+    "train4d-204",
+    "train4s-088",
+    "train5d-010",
+    "train5d-014",
+    "train5d-027",
+    "train5d-063",
+    "train5d-065",
+    "train5d-068",
+    "train5d-102",
+    "train5d-121",
+    "train5d-167",
+    "train5d-197",
+    "train5d-215",
+    "train5s-022",
+    "train5s-058",
+    "train5s-068",
+    "train5s-089",
+    "train5s-120",
+    "train5s-146",
+    "train6d-004",
+    "train6d-005",
+    "train6d-017",
+    "train6d-042",
+    "train6d-053",
+    "train6d-067",
+    "train6d-170",
+    "train6d-172",
+    "train6d-192",
+    "train6d-201",
+    "train6d-225",
+    "train6d-238",
+    "train6s-077",
+    "train6s-082",
+    "train6s-118",
+    "train6s-131",
+    "train6s-150",
+    "train7d-017",
+    "train7d-040",
+    "train7d-045",
+    "train7d-052",
+    "train7d-100",
+    "train7d-106",
+    "train7d-127",
+    "train7d-128",
+    "train7d-131",
+    "train7d-152",
+    "train7d-163",
+    "train7d-209",
+    "train7d-217",
+    "train7d-221",
+    "train7s-026",
+    "train7s-039"
+  ],
+  "sha256": {
+    "train1_daily.txt": {
+      "before": "808e75fa377b561803d6ab7dab1a9396371bca4a627a63222afb3dc7dd71345a",
+      "after": "77d595bffb1f0e72ff7fdad20bafa181c13c7b0022b9df8896b24b3b1914010f"
+    },
+    "train1_stress.txt": {
+      "before": "31d0ad2cc7ed4cf09f6a1f81edc9790f8370ed3203dada9ef4a8130f2bca4253",
+      "after": "0d37d4c3ee1ce9117016ba3159b768dcfde0e85bebb025345a9d30aeae9dab3e"
+    },
+    "train2_daily.txt": {
+      "before": "99362ba804df6a14ee24793f1fd31b3a49f236dcf6a9e28c6abcd827ee1d0dd9",
+      "after": "23e2d39c0751113f8d76b4a27fb08dde78a77dfd3cb3f5b2491483063c3c728a"
+    },
+    "train2_stress.txt": {
+      "before": "2292bc5230398dff46a567bf01e08a359108d1dc04f0600cf121649dedfb9541",
+      "after": "161fd48aca974891c28396619d606b2c29a8e4dfe82f1c1d566917618e1d0745"
+    },
+    "train3_daily.txt": {
+      "before": "6ea8c50e008d14cae63061ec58a6af6c8d9bc6f63bedf5d857a4e5ab3814e584",
+      "after": "135e0c3024b18618ede2557a9c3aa04255e900f05d518a97aba7b11d8f10be37"
+    },
+    "train3_stress.txt": {
+      "before": "152d42c58500621f50350f3d586f9d6ce4933e9b6bee53f271217a2301989703",
+      "after": "38921156df25792f31ef974fdeec05fe246b6af57074a3993dacdfb26395cf9e"
+    },
+    "train4_daily.txt": {
+      "before": "84af29226faf9e4518b8182a336acd531d5bfba6491069ee242241826873218b",
+      "after": "d7d244ac896835089f1bc6bd5564082ccbf69de5d66e0cb67554facc7d90d4e5"
+    },
+    "train4_stress.txt": {
+      "before": "e99089f0c7f6f1facd4e4adb56dd0a798769be72ac42a4f5d0734e892963b9dc",
+      "after": "16f83fbb2c0f48c03e1d2bc6ee4a3098a6b1403723d6f252c4b136d89f92ef5d"
+    },
+    "train5_daily.txt": {
+      "before": "b32097ef90ef6d349561563c3a2c0bc5dedbd8419b1c8d723bcf4f505e72adc5",
+      "after": "f063a76914724dc54e353938ed28ff602336e1307b464fa85747e23a207e6df9"
+    },
+    "train5_stress.txt": {
+      "before": "681c3c4b8740ee37cab946d12579cf1b262cd11d7a749947640ac9b2d48be960",
+      "after": "da82d271ab70b9ab48034577b79a0e6573f7e4002a503018906b063c8644e661"
+    },
+    "train6_daily.txt": {
+      "before": "bb2cf474e43e5ef4fd2eb462a93d793fa33d1bc81bd0e27a03785f2ba7ce4303",
+      "after": "3ad8d0def6cc8023e7b6342ca11f3d95315c85a432257f47df0f258aab8e39b2"
+    },
+    "train6_stress.txt": {
+      "before": "09407cc451932a156b6b8d4c6e4ae891f351796fc4e87a38350318470284ee44",
+      "after": "af2ce430eaafb9952db17cb544d7d57dc6ac0a897bc3a6d994ca108863f33c1f"
+    },
+    "train7_daily.txt": {
+      "before": "26afa1f7e075ed6c5aa57e28da89229c72ed05a66fe05bc76bac888c1529acf8",
+      "after": "c61a73fbc0fd145237ff234eb3104ff5ec88409cdf532e9c3ab455ab3d056f2f"
+    },
+    "train7_stress.txt": {
+      "before": "b236babfe02554d33d3e3d113338ecbb90c5301b3fdba42490a061ee8e5a064b",
+      "after": "0bd6f5a847bba8d092ba7864164c330b645f83a4f6e69e012c873114eb0726ef"
+    }
+  }
+}

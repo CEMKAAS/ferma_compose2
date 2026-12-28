@@ -1,0 +1,31 @@
+{
+  "utc": "2026-12-28T07:27:33.742+00:00",
+  "seconds": 559.4219999999987,
+  "kind": "regression_base",
+  "pauses": [],
+  "resources": {
+    "phases": {
+      "init": 1,
+      "imports": 9,
+      "load": 111,
+      "decode": 1243
+    },
+    "samples": 1364,
+    "peak_C": 76.1,
+    "max_gap_s": 2.891,
+    "max_used_MiB": 5961.0,
+    "free_min_MiB": 2046.0,
+    "available_min_MiB": 1406.38,
+    "peak_process_MiB": 1928.06
+  },
+  "base": 1881825088,
+  "trainable": 0,
+  "lora": 0,
+  "base_load_s": 33.375,
+  "n": 1000,
+  "inputs_sha256": "c2e8bdf92368c43a3d34ed0f5b03196f7427b936bc7972f3be6926a4cd3bd91d",
+  "intents_sha256": "9e534ebdf1a4e12fc877961e9c0ce50bcbeb2fd21fdfefd5252dd6a023fa206f",
+  "answers_sha256": "c5b55d2db53bd9a75cfb7da79d43dff9dcf54c5b0ff75c29716d4302002600dc",
+  "peak_allocated_MiB": 4011.8,
+  "peak_reserved_MiB": 4194.0
+}

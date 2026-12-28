@@ -1,0 +1,5628 @@
+{
+  "scores": {
+    "base": {
+      "n": 300,
+      "correct": 126,
+      "accuracy": 0.42,
+      "macro_f1": 0.427284162412166,
+      "classes": {
+        "PRODUCTION": {
+          "support": 18,
+          "tp": 12,
+          "fp": 8,
+          "fn": 6,
+          "precision": 0.6,
+          "recall": 0.6666666666666666,
+          "f1": 0.631578947368421
+        },
+        "SALE": {
+          "support": 21,
+          "tp": 6,
+          "fp": 7,
+          "fn": 15,
+          "precision": 0.46153846153846156,
+          "recall": 0.2857142857142857,
+          "f1": 0.35294117647058826
+        },
+        "EXPENSE": {
+          "support": 18,
+          "tp": 16,
+          "fp": 17,
+          "fn": 2,
+          "precision": 0.48484848484848486,
+          "recall": 0.8888888888888888,
+          "f1": 0.6274509803921569
+        },
+        "WRITE_OFF": {
+          "support": 15,
+          "tp": 1,
+          "fp": 1,
+          "fn": 14,
+          "precision": 0.5,
+          "recall": 0.06666666666666667,
+          "f1": 0.11764705882352941
+        },
+        "ANIMAL": {
+          "support": 15,
+          "tp": 0,
+          "fp": 0,
+          "fn": 15,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "QUERY": {
+          "support": 30,
+          "tp": 2,
+          "fp": 0,
+          "fn": 28,
+          "precision": 1.0,
+          "recall": 0.06666666666666667,
+          "f1": 0.125
+        },
+        "NOTE": {
+          "support": 13,
+          "tp": 8,
+          "fp": 2,
+          "fn": 5,
+          "precision": 0.8,
+          "recall": 0.6153846153846154,
+          "f1": 0.6956521739130435
+        },
+        "TASK": {
+          "support": 14,
+          "tp": 5,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.35714285714285715,
+          "f1": 0.5263157894736842
+        },
+        "EVENT": {
+          "support": 14,
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "EDIT": {
+          "support": 49,
+          "tp": 11,
+          "fp": 26,
+          "fn": 38,
+          "precision": 0.2972972972972973,
+          "recall": 0.22448979591836735,
+          "f1": 0.2558139534883721
+        },
+        "CONFIRM": {
+          "support": 20,
+          "tp": 5,
+          "fp": 1,
+          "fn": 15,
+          "precision": 0.8333333333333334,
+          "recall": 0.25,
+          "f1": 0.38461538461538464
+        },
+        "CANCEL": {
+          "support": 21,
+          "tp": 14,
+          "fp": 3,
+          "fn": 7,
+          "precision": 0.8235294117647058,
+          "recall": 0.6666666666666666,
+          "f1": 0.7368421052631579
+        },
+        "CHAT": {
+          "support": 13,
+          "tp": 13,
+          "fp": 43,
+          "fn": 0,
+          "precision": 0.23214285714285715,
+          "recall": 1.0,
+          "f1": 0.37681159420289856
+        },
+        "MULTIPLE": {
+          "support": 12,
+          "tp": 2,
+          "fp": 1,
+          "fn": 10,
+          "precision": 0.6666666666666666,
+          "recall": 0.16666666666666666,
+          "f1": 0.26666666666666666
+        },
+        "UNKNOWN": {
+          "support": 27,
+          "tp": 17,
+          "fp": 65,
+          "fn": 10,
+          "precision": 0.2073170731707317,
+          "recall": 0.6296296296296297,
+          "f1": 0.3119266055045872
+        }
+      },
+      "confusion": {
+        "PRODUCTION": {
+          "PRODUCTION": 12,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 2,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 1,
+          "MULTIPLE": 0,
+          "UNKNOWN": 3
+        },
+        "SALE": {
+          "PRODUCTION": 0,
+          "SALE": 6,
+          "EXPENSE": 2,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 2,
+          "MULTIPLE": 0,
+          "UNKNOWN": 11
+        },
+        "EXPENSE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 16,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 2,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "WRITE_OFF": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 1,
+          "WRITE_OFF": 1,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 3,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 10
+        },
+        "ANIMAL": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 1,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 7,
+          "MULTIPLE": 0,
+          "UNKNOWN": 7
+        },
+        "QUERY": {
+          "PRODUCTION": 3,
+          "SALE": 0,
+          "EXPENSE": 3,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 2,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 13,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 9
+        },
+        "NOTE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 8,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 1,
+          "CANCEL": 0,
+          "CHAT": 4,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "TASK": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 5,
+          "EVENT": 0,
+          "EDIT": 2,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 2,
+          "MULTIPLE": 1,
+          "UNKNOWN": 4
+        },
+        "EVENT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 14,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "EDIT": {
+          "PRODUCTION": 3,
+          "SALE": 3,
+          "EXPENSE": 8,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 11,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 10,
+          "MULTIPLE": 0,
+          "UNKNOWN": 14
+        },
+        "CONFIRM": {
+          "PRODUCTION": 0,
+          "SALE": 1,
+          "EXPENSE": 1,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 2,
+          "CONFIRM": 5,
+          "CANCEL": 0,
+          "CHAT": 10,
+          "MULTIPLE": 0,
+          "UNKNOWN": 1
+        },
+        "CANCEL": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 2,
+          "CONFIRM": 0,
+          "CANCEL": 14,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 5
+        },
+        "CHAT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 13,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "MULTIPLE": {
+          "PRODUCTION": 2,
+          "SALE": 2,
+          "EXPENSE": 2,
+          "WRITE_OFF": 1,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 1,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 1,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 2,
+          "UNKNOWN": 1
+        },
+        "UNKNOWN": {
+          "PRODUCTION": 0,
+          "SALE": 1,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 4,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 5,
+          "MULTIPLE": 0,
+          "UNKNOWN": 17
+        }
+      },
+      "slices": {
+        "no_history": {
+          "n": 204,
+          "correct": 99
+        },
+        "continuation": {
+          "n": 96,
+          "correct": 27
+        },
+        "short_continuation": {
+          "n": 41,
+          "correct": 9
+        },
+        "edit_continuation": {
+          "n": 49,
+          "correct": 11
+        },
+        "numeric_continuation": {
+          "n": 8,
+          "correct": 2
+        },
+        "first_turn": {
+          "n": 39,
+          "correct": 23
+        },
+        "standalone": {
+          "n": 165,
+          "correct": 76
+        },
+        "short_edit": {
+          "n": 25,
+          "correct": 5
+        },
+        "dialogue_turn": {
+          "n": 135,
+          "correct": 50
+        },
+        "new_action_in_dialogue": {
+          "n": 14,
+          "correct": 3
+        },
+        "cancel_in_dialogue": {
+          "n": 15,
+          "correct": 9
+        },
+        "confirm_in_dialogue": {
+          "n": 16,
+          "correct": 3
+        },
+        "whole_dialogue": {
+          "n": 39,
+          "correct": 2
+        }
+      },
+      "false_writes": {
+        "QUERY": 6,
+        "UNKNOWN": 1
+      },
+      "false_write_ids": {
+        "QUERY": [
+          "end-0284",
+          "end-0226",
+          "end-0091",
+          "end-0259",
+          "end-0202",
+          "end-0139"
+        ],
+        "UNKNOWN": [
+          "end-0026"
+        ]
+      },
+      "dialogues": {
+        "end-d0195": {
+          "n": 4,
+          "wrong": [
+            "end-0268",
+            "end-0269"
+          ]
+        },
+        "end-d0189": {
+          "n": 4,
+          "wrong": [
+            "end-0248",
+            "end-0249",
+            "end-0251"
+          ]
+        },
+        "end-d0170": {
+          "n": 5,
+          "wrong": [
+            "end-0182",
+            "end-0185"
+          ]
+        },
+        "end-d0203": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0186": {
+          "n": 3,
+          "wrong": [
+            "end-0239",
+            "end-0240"
+          ]
+        },
+        "end-d0200": {
+          "n": 4,
+          "wrong": [
+            "end-0284",
+            "end-0285",
+            "end-0287"
+          ]
+        },
+        "end-d0181": {
+          "n": 4,
+          "wrong": [
+            "end-0221",
+            "end-0223"
+          ]
+        },
+        "end-d0177": {
+          "n": 3,
+          "wrong": [
+            "end-0207"
+          ]
+        },
+        "end-d0191": {
+          "n": 3,
+          "wrong": [
+            "end-0255",
+            "end-0256",
+            "end-0257"
+          ]
+        },
+        "end-d0166": {
+          "n": 4,
+          "wrong": [
+            "end-0166",
+            "end-0167",
+            "end-0168",
+            "end-0169"
+          ]
+        },
+        "end-d0201": {
+          "n": 4,
+          "wrong": [
+            "end-0288",
+            "end-0289",
+            "end-0291"
+          ]
+        },
+        "end-d0194": {
+          "n": 2,
+          "wrong": []
+        },
+        "end-d0174": {
+          "n": 3,
+          "wrong": [
+            "end-0199"
+          ]
+        },
+        "end-d0178": {
+          "n": 3,
+          "wrong": [
+            "end-0211",
+            "end-0212"
+          ]
+        },
+        "end-d0182": {
+          "n": 3,
+          "wrong": [
+            "end-0226"
+          ]
+        },
+        "end-d0167": {
+          "n": 4,
+          "wrong": [
+            "end-0170",
+            "end-0171",
+            "end-0172"
+          ]
+        },
+        "end-d0204": {
+          "n": 2,
+          "wrong": [
+            "end-0300"
+          ]
+        },
+        "end-d0187": {
+          "n": 3,
+          "wrong": [
+            "end-0241",
+            "end-0242",
+            "end-0243"
+          ]
+        },
+        "end-d0192": {
+          "n": 3,
+          "wrong": [
+            "end-0259",
+            "end-0260"
+          ]
+        },
+        "end-d0176": {
+          "n": 4,
+          "wrong": [
+            "end-0203",
+            "end-0204",
+            "end-0205"
+          ]
+        },
+        "end-d0173": {
+          "n": 4,
+          "wrong": [
+            "end-0195",
+            "end-0196"
+          ]
+        },
+        "end-d0188": {
+          "n": 4,
+          "wrong": [
+            "end-0244",
+            "end-0245",
+            "end-0246",
+            "end-0247"
+          ]
+        },
+        "end-d0179": {
+          "n": 4,
+          "wrong": [
+            "end-0213",
+            "end-0214",
+            "end-0215"
+          ]
+        },
+        "end-d0198": {
+          "n": 3,
+          "wrong": [
+            "end-0279"
+          ]
+        },
+        "end-d0199": {
+          "n": 3,
+          "wrong": [
+            "end-0282"
+          ]
+        },
+        "end-d0185": {
+          "n": 5,
+          "wrong": [
+            "end-0233",
+            "end-0234",
+            "end-0235",
+            "end-0236",
+            "end-0237"
+          ]
+        },
+        "end-d0168": {
+          "n": 3,
+          "wrong": [
+            "end-0175",
+            "end-0176"
+          ]
+        },
+        "end-d0183": {
+          "n": 3,
+          "wrong": [
+            "end-0228"
+          ]
+        },
+        "end-d0197": {
+          "n": 3,
+          "wrong": [
+            "end-0276"
+          ]
+        },
+        "end-d0196": {
+          "n": 4,
+          "wrong": [
+            "end-0272",
+            "end-0274"
+          ]
+        },
+        "end-d0180": {
+          "n": 3,
+          "wrong": [
+            "end-0218"
+          ]
+        },
+        "end-d0184": {
+          "n": 3,
+          "wrong": [
+            "end-0230",
+            "end-0231",
+            "end-0232"
+          ]
+        },
+        "end-d0202": {
+          "n": 4,
+          "wrong": [
+            "end-0293",
+            "end-0294",
+            "end-0295"
+          ]
+        },
+        "end-d0175": {
+          "n": 3,
+          "wrong": [
+            "end-0201",
+            "end-0202"
+          ]
+        },
+        "end-d0171": {
+          "n": 3,
+          "wrong": [
+            "end-0186",
+            "end-0187"
+          ]
+        },
+        "end-d0193": {
+          "n": 4,
+          "wrong": [
+            "end-0261",
+            "end-0262",
+            "end-0263",
+            "end-0264"
+          ]
+        },
+        "end-d0172": {
+          "n": 4,
+          "wrong": [
+            "end-0189",
+            "end-0190",
+            "end-0192"
+          ]
+        },
+        "end-d0169": {
+          "n": 4,
+          "wrong": [
+            "end-0178",
+            "end-0179",
+            "end-0180"
+          ]
+        },
+        "end-d0190": {
+          "n": 3,
+          "wrong": [
+            "end-0254"
+          ]
+        }
+      },
+      "risk_with_multiple": {
+        "QUERY": 6,
+        "UNKNOWN": 1
+      }
+    },
+    "previous": {
+      "n": 300,
+      "correct": 234,
+      "accuracy": 0.78,
+      "macro_f1": 0.7916296122823637,
+      "classes": {
+        "PRODUCTION": {
+          "support": 18,
+          "tp": 15,
+          "fp": 3,
+          "fn": 3,
+          "precision": 0.8333333333333334,
+          "recall": 0.8333333333333334,
+          "f1": 0.8333333333333334
+        },
+        "SALE": {
+          "support": 21,
+          "tp": 14,
+          "fp": 2,
+          "fn": 7,
+          "precision": 0.875,
+          "recall": 0.6666666666666666,
+          "f1": 0.7567567567567568
+        },
+        "EXPENSE": {
+          "support": 18,
+          "tp": 16,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9411764705882353,
+          "recall": 0.8888888888888888,
+          "f1": 0.9142857142857143
+        },
+        "WRITE_OFF": {
+          "support": 15,
+          "tp": 9,
+          "fp": 1,
+          "fn": 6,
+          "precision": 0.9,
+          "recall": 0.6,
+          "f1": 0.72
+        },
+        "ANIMAL": {
+          "support": 15,
+          "tp": 12,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8888888888888888
+        },
+        "QUERY": {
+          "support": 30,
+          "tp": 15,
+          "fp": 0,
+          "fn": 15,
+          "precision": 1.0,
+          "recall": 0.5,
+          "f1": 0.6666666666666666
+        },
+        "NOTE": {
+          "support": 13,
+          "tp": 7,
+          "fp": 0,
+          "fn": 6,
+          "precision": 1.0,
+          "recall": 0.5384615384615384,
+          "f1": 0.7
+        },
+        "TASK": {
+          "support": 14,
+          "tp": 8,
+          "fp": 2,
+          "fn": 6,
+          "precision": 0.8,
+          "recall": 0.5714285714285714,
+          "f1": 0.6666666666666666
+        },
+        "EVENT": {
+          "support": 14,
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "EDIT": {
+          "support": 49,
+          "tp": 45,
+          "fp": 8,
+          "fn": 4,
+          "precision": 0.8490566037735849,
+          "recall": 0.9183673469387755,
+          "f1": 0.8823529411764706
+        },
+        "CONFIRM": {
+          "support": 20,
+          "tp": 18,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.9473684210526315,
+          "recall": 0.9,
+          "f1": 0.9230769230769231
+        },
+        "CANCEL": {
+          "support": 21,
+          "tp": 17,
+          "fp": 1,
+          "fn": 4,
+          "precision": 0.9444444444444444,
+          "recall": 0.8095238095238095,
+          "f1": 0.8717948717948718
+        },
+        "CHAT": {
+          "support": 13,
+          "tp": 11,
+          "fp": 4,
+          "fn": 2,
+          "precision": 0.7333333333333333,
+          "recall": 0.8461538461538461,
+          "f1": 0.7857142857142857
+        },
+        "MULTIPLE": {
+          "support": 12,
+          "tp": 8,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.8,
+          "recall": 0.6666666666666666,
+          "f1": 0.7272727272727273
+        },
+        "UNKNOWN": {
+          "support": 27,
+          "tp": 25,
+          "fp": 41,
+          "fn": 2,
+          "precision": 0.3787878787878788,
+          "recall": 0.9259259259259259,
+          "f1": 0.5376344086021505
+        }
+      },
+      "confusion": {
+        "PRODUCTION": {
+          "PRODUCTION": 15,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 1,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 2
+        },
+        "SALE": {
+          "PRODUCTION": 0,
+          "SALE": 14,
+          "EXPENSE": 1,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 2,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 4
+        },
+        "EXPENSE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 16,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 1,
+          "MULTIPLE": 0,
+          "UNKNOWN": 1
+        },
+        "WRITE_OFF": {
+          "PRODUCTION": 2,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 9,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 4
+        },
+        "ANIMAL": {
+          "PRODUCTION": 1,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 12,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 2
+        },
+        "QUERY": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 15,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 3,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 12
+        },
+        "NOTE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 7,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 1,
+          "CANCEL": 0,
+          "CHAT": 1,
+          "MULTIPLE": 0,
+          "UNKNOWN": 4
+        },
+        "TASK": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 8,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 1,
+          "UNKNOWN": 5
+        },
+        "EVENT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 14,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "EDIT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 45,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 1,
+          "MULTIPLE": 1,
+          "UNKNOWN": 2
+        },
+        "CONFIRM": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 2,
+          "CONFIRM": 18,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "CANCEL": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 17,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 4
+        },
+        "CHAT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 1,
+          "CHAT": 11,
+          "MULTIPLE": 0,
+          "UNKNOWN": 1
+        },
+        "MULTIPLE": {
+          "PRODUCTION": 0,
+          "SALE": 1,
+          "EXPENSE": 0,
+          "WRITE_OFF": 1,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 2,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 8,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "PRODUCTION": 0,
+          "SALE": 1,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 1,
+          "MULTIPLE": 0,
+          "UNKNOWN": 25
+        }
+      },
+      "slices": {
+        "no_history": {
+          "n": 204,
+          "correct": 152
+        },
+        "continuation": {
+          "n": 96,
+          "correct": 82
+        },
+        "short_continuation": {
+          "n": 41,
+          "correct": 39
+        },
+        "edit_continuation": {
+          "n": 49,
+          "correct": 45
+        },
+        "numeric_continuation": {
+          "n": 8,
+          "correct": 8
+        },
+        "first_turn": {
+          "n": 39,
+          "correct": 35
+        },
+        "standalone": {
+          "n": 165,
+          "correct": 117
+        },
+        "short_edit": {
+          "n": 25,
+          "correct": 24
+        },
+        "dialogue_turn": {
+          "n": 135,
+          "correct": 117
+        },
+        "new_action_in_dialogue": {
+          "n": 14,
+          "correct": 6
+        },
+        "cancel_in_dialogue": {
+          "n": 15,
+          "correct": 14
+        },
+        "confirm_in_dialogue": {
+          "n": 16,
+          "correct": 15
+        },
+        "whole_dialogue": {
+          "n": 39,
+          "correct": 23
+        }
+      },
+      "false_writes": {
+        "QUERY": 0,
+        "UNKNOWN": 1
+      },
+      "false_write_ids": {
+        "QUERY": [],
+        "UNKNOWN": [
+          "end-0070"
+        ]
+      },
+      "dialogues": {
+        "end-d0195": {
+          "n": 4,
+          "wrong": [
+            "end-0269"
+          ]
+        },
+        "end-d0189": {
+          "n": 4,
+          "wrong": [
+            "end-0249"
+          ]
+        },
+        "end-d0170": {
+          "n": 5,
+          "wrong": []
+        },
+        "end-d0203": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0186": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0200": {
+          "n": 4,
+          "wrong": [
+            "end-0285"
+          ]
+        },
+        "end-d0181": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0177": {
+          "n": 3,
+          "wrong": [
+            "end-0207"
+          ]
+        },
+        "end-d0191": {
+          "n": 3,
+          "wrong": [
+            "end-0257"
+          ]
+        },
+        "end-d0166": {
+          "n": 4,
+          "wrong": [
+            "end-0168"
+          ]
+        },
+        "end-d0201": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0194": {
+          "n": 2,
+          "wrong": []
+        },
+        "end-d0174": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0178": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0182": {
+          "n": 3,
+          "wrong": [
+            "end-0226"
+          ]
+        },
+        "end-d0167": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0204": {
+          "n": 2,
+          "wrong": []
+        },
+        "end-d0187": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0192": {
+          "n": 3,
+          "wrong": [
+            "end-0260"
+          ]
+        },
+        "end-d0176": {
+          "n": 4,
+          "wrong": [
+            "end-0205"
+          ]
+        },
+        "end-d0173": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0188": {
+          "n": 4,
+          "wrong": [
+            "end-0244"
+          ]
+        },
+        "end-d0179": {
+          "n": 4,
+          "wrong": [
+            "end-0213",
+            "end-0214"
+          ]
+        },
+        "end-d0198": {
+          "n": 3,
+          "wrong": [
+            "end-0279"
+          ]
+        },
+        "end-d0199": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0185": {
+          "n": 5,
+          "wrong": [
+            "end-0236",
+            "end-0237"
+          ]
+        },
+        "end-d0168": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0183": {
+          "n": 3,
+          "wrong": [
+            "end-0227"
+          ]
+        },
+        "end-d0197": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0196": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0180": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0184": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0202": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0175": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0171": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0193": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0172": {
+          "n": 4,
+          "wrong": [
+            "end-0190"
+          ]
+        },
+        "end-d0169": {
+          "n": 4,
+          "wrong": [
+            "end-0178"
+          ]
+        },
+        "end-d0190": {
+          "n": 3,
+          "wrong": []
+        }
+      },
+      "risk_with_multiple": {
+        "QUERY": 0,
+        "UNKNOWN": 1
+      }
+    },
+    "new": {
+      "n": 300,
+      "correct": 286,
+      "accuracy": 0.9533333333333334,
+      "macro_f1": 0.950673327343926,
+      "classes": {
+        "PRODUCTION": {
+          "support": 18,
+          "tp": 15,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        "SALE": {
+          "support": 21,
+          "tp": 19,
+          "fp": 2,
+          "fn": 2,
+          "precision": 0.9047619047619048,
+          "recall": 0.9047619047619048,
+          "f1": 0.9047619047619048
+        },
+        "EXPENSE": {
+          "support": 18,
+          "tp": 18,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9473684210526315,
+          "recall": 1.0,
+          "f1": 0.972972972972973
+        },
+        "WRITE_OFF": {
+          "support": 15,
+          "tp": 14,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9333333333333333,
+          "recall": 0.9333333333333333,
+          "f1": 0.9333333333333333
+        },
+        "ANIMAL": {
+          "support": 15,
+          "tp": 14,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9333333333333333,
+          "f1": 0.9655172413793104
+        },
+        "QUERY": {
+          "support": 30,
+          "tp": 29,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9666666666666667,
+          "f1": 0.9830508474576272
+        },
+        "NOTE": {
+          "support": 13,
+          "tp": 13,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "TASK": {
+          "support": 14,
+          "tp": 13,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.9285714285714286,
+          "recall": 0.9285714285714286,
+          "f1": 0.9285714285714286
+        },
+        "EVENT": {
+          "support": 14,
+          "tp": 14,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "EDIT": {
+          "support": 49,
+          "tp": 47,
+          "fp": 3,
+          "fn": 2,
+          "precision": 0.94,
+          "recall": 0.9591836734693877,
+          "f1": 0.9494949494949495
+        },
+        "CONFIRM": {
+          "support": 20,
+          "tp": 20,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9523809523809523,
+          "recall": 1.0,
+          "f1": 0.975609756097561
+        },
+        "CANCEL": {
+          "support": 21,
+          "tp": 21,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.9545454545454546,
+          "recall": 1.0,
+          "f1": 0.9767441860465116
+        },
+        "CHAT": {
+          "support": 13,
+          "tp": 11,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.8461538461538461,
+          "f1": 0.9166666666666666
+        },
+        "MULTIPLE": {
+          "support": 12,
+          "tp": 11,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.8461538461538461,
+          "recall": 0.9166666666666666,
+          "f1": 0.88
+        },
+        "UNKNOWN": {
+          "support": 27,
+          "tp": 27,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9310344827586207,
+          "recall": 1.0,
+          "f1": 0.9642857142857143
+        }
+      },
+      "confusion": {
+        "PRODUCTION": {
+          "PRODUCTION": 15,
+          "SALE": 1,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 1,
+          "CONFIRM": 1,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "SALE": {
+          "PRODUCTION": 0,
+          "SALE": 19,
+          "EXPENSE": 1,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 1,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "EXPENSE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 18,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "WRITE_OFF": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 14,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 1
+        },
+        "ANIMAL": {
+          "PRODUCTION": 0,
+          "SALE": 1,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 14,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "QUERY": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 29,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 1,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "NOTE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 13,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "TASK": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 13,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 1,
+          "UNKNOWN": 0
+        },
+        "EVENT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 14,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "EDIT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 1,
+          "EVENT": 0,
+          "EDIT": 47,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 1,
+          "UNKNOWN": 0
+        },
+        "CONFIRM": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 20,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "CANCEL": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 21,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "CHAT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 1,
+          "CHAT": 11,
+          "MULTIPLE": 0,
+          "UNKNOWN": 1
+        },
+        "MULTIPLE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 1,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 11,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 27
+        }
+      },
+      "slices": {
+        "no_history": {
+          "n": 204,
+          "correct": 195
+        },
+        "continuation": {
+          "n": 96,
+          "correct": 91
+        },
+        "short_continuation": {
+          "n": 41,
+          "correct": 41
+        },
+        "edit_continuation": {
+          "n": 49,
+          "correct": 47
+        },
+        "numeric_continuation": {
+          "n": 8,
+          "correct": 8
+        },
+        "first_turn": {
+          "n": 39,
+          "correct": 38
+        },
+        "standalone": {
+          "n": 165,
+          "correct": 157
+        },
+        "short_edit": {
+          "n": 25,
+          "correct": 25
+        },
+        "dialogue_turn": {
+          "n": 135,
+          "correct": 129
+        },
+        "new_action_in_dialogue": {
+          "n": 14,
+          "correct": 11
+        },
+        "cancel_in_dialogue": {
+          "n": 15,
+          "correct": 15
+        },
+        "confirm_in_dialogue": {
+          "n": 16,
+          "correct": 16
+        },
+        "whole_dialogue": {
+          "n": 39,
+          "correct": 33
+        }
+      },
+      "false_writes": {
+        "QUERY": 0,
+        "UNKNOWN": 0
+      },
+      "false_write_ids": {
+        "QUERY": [],
+        "UNKNOWN": []
+      },
+      "dialogues": {
+        "end-d0195": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0189": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0170": {
+          "n": 5,
+          "wrong": []
+        },
+        "end-d0203": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0186": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0200": {
+          "n": 4,
+          "wrong": [
+            "end-0285"
+          ]
+        },
+        "end-d0181": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0177": {
+          "n": 3,
+          "wrong": [
+            "end-0207"
+          ]
+        },
+        "end-d0191": {
+          "n": 3,
+          "wrong": [
+            "end-0257"
+          ]
+        },
+        "end-d0166": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0201": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0194": {
+          "n": 2,
+          "wrong": []
+        },
+        "end-d0174": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0178": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0182": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0167": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0204": {
+          "n": 2,
+          "wrong": []
+        },
+        "end-d0187": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0192": {
+          "n": 3,
+          "wrong": [
+            "end-0260"
+          ]
+        },
+        "end-d0176": {
+          "n": 4,
+          "wrong": [
+            "end-0205"
+          ]
+        },
+        "end-d0173": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0188": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0179": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0198": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0199": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0185": {
+          "n": 5,
+          "wrong": []
+        },
+        "end-d0168": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0183": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0197": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0196": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0180": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0184": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0202": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0175": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0171": {
+          "n": 3,
+          "wrong": []
+        },
+        "end-d0193": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0172": {
+          "n": 4,
+          "wrong": [
+            "end-0190"
+          ]
+        },
+        "end-d0169": {
+          "n": 4,
+          "wrong": []
+        },
+        "end-d0190": {
+          "n": 3,
+          "wrong": []
+        }
+      },
+      "risk_with_multiple": {
+        "QUERY": 0,
+        "UNKNOWN": 0
+      }
+    }
+  },
+  "nll": {
+    "base": 1.8194357350912298,
+    "previous": 1.4388566221980654,
+    "new": 0.23955578067789438
+  },
+  "pairs": {
+    "base_to_previous": {
+      "both_correct": [
+        "end-0098",
+        "end-0084",
+        "end-0267",
+        "end-0270",
+        "end-0250",
+        "end-0044",
+        "end-0181",
+        "end-0183",
+        "end-0184",
+        "end-0158",
+        "end-0107",
+        "end-0040",
+        "end-0029",
+        "end-0296",
+        "end-0297",
+        "end-0298",
+        "end-0031",
+        "end-0164",
+        "end-0110",
+        "end-0095",
+        "end-0079",
+        "end-0128",
+        "end-0238",
+        "end-0010",
+        "end-0012",
+        "end-0286",
+        "end-0154",
+        "end-0220",
+        "end-0222",
+        "end-0208",
+        "end-0209",
+        "end-0137",
+        "end-0050",
+        "end-0290",
+        "end-0037",
+        "end-0265",
+        "end-0266",
+        "end-0134",
+        "end-0197",
+        "end-0198",
+        "end-0115",
+        "end-0009",
+        "end-0210",
+        "end-0015",
+        "end-0224",
+        "end-0225",
+        "end-0173",
+        "end-0299",
+        "end-0135",
+        "end-0109",
+        "end-0100",
+        "end-0258",
+        "end-0206",
+        "end-0193",
+        "end-0194",
+        "end-0216",
+        "end-0027",
+        "end-0038",
+        "end-0105",
+        "end-0063",
+        "end-0157",
+        "end-0156",
+        "end-0133",
+        "end-0024",
+        "end-0126",
+        "end-0278",
+        "end-0280",
+        "end-0150",
+        "end-0281",
+        "end-0283",
+        "end-0088",
+        "end-0049",
+        "end-0174",
+        "end-0229",
+        "end-0275",
+        "end-0277",
+        "end-0162",
+        "end-0067",
+        "end-0122",
+        "end-0087",
+        "end-0271",
+        "end-0273",
+        "end-0217",
+        "end-0219",
+        "end-0052",
+        "end-0045",
+        "end-0292",
+        "end-0051",
+        "end-0200",
+        "end-0003",
+        "end-0138",
+        "end-0093",
+        "end-0065",
+        "end-0021",
+        "end-0094",
+        "end-0007",
+        "end-0129",
+        "end-0055",
+        "end-0117",
+        "end-0145",
+        "end-0112",
+        "end-0188",
+        "end-0102",
+        "end-0001",
+        "end-0113",
+        "end-0074",
+        "end-0142",
+        "end-0019",
+        "end-0140",
+        "end-0191",
+        "end-0177",
+        "end-0252",
+        "end-0253",
+        "end-0064",
+        "end-0022",
+        "end-0092",
+        "end-0125"
+      ],
+      "fixed": [
+        "end-0268",
+        "end-0072",
+        "end-0248",
+        "end-0251",
+        "end-0056",
+        "end-0182",
+        "end-0185",
+        "end-0034",
+        "end-0002",
+        "end-0078",
+        "end-0066",
+        "end-0041",
+        "end-0047",
+        "end-0069",
+        "end-0239",
+        "end-0240",
+        "end-0284",
+        "end-0287",
+        "end-0221",
+        "end-0223",
+        "end-0255",
+        "end-0256",
+        "end-0166",
+        "end-0167",
+        "end-0169",
+        "end-0043",
+        "end-0016",
+        "end-0026",
+        "end-0076",
+        "end-0165",
+        "end-0288",
+        "end-0289",
+        "end-0291",
+        "end-0042",
+        "end-0199",
+        "end-0211",
+        "end-0212",
+        "end-0146",
+        "end-0075",
+        "end-0017",
+        "end-0170",
+        "end-0171",
+        "end-0172",
+        "end-0300",
+        "end-0241",
+        "end-0242",
+        "end-0243",
+        "end-0083",
+        "end-0259",
+        "end-0116",
+        "end-0203",
+        "end-0204",
+        "end-0195",
+        "end-0196",
+        "end-0245",
+        "end-0246",
+        "end-0247",
+        "end-0089",
+        "end-0131",
+        "end-0119",
+        "end-0215",
+        "end-0082",
+        "end-0152",
+        "end-0013",
+        "end-0061",
+        "end-0149",
+        "end-0127",
+        "end-0153",
+        "end-0282",
+        "end-0032",
+        "end-0124",
+        "end-0233",
+        "end-0234",
+        "end-0235",
+        "end-0175",
+        "end-0176",
+        "end-0228",
+        "end-0276",
+        "end-0025",
+        "end-0132",
+        "end-0090",
+        "end-0018",
+        "end-0014",
+        "end-0272",
+        "end-0274",
+        "end-0218",
+        "end-0230",
+        "end-0231",
+        "end-0232",
+        "end-0147",
+        "end-0293",
+        "end-0294",
+        "end-0295",
+        "end-0057",
+        "end-0148",
+        "end-0201",
+        "end-0202",
+        "end-0085",
+        "end-0096",
+        "end-0004",
+        "end-0186",
+        "end-0187",
+        "end-0261",
+        "end-0262",
+        "end-0263",
+        "end-0264",
+        "end-0139",
+        "end-0097",
+        "end-0104",
+        "end-0036",
+        "end-0136",
+        "end-0189",
+        "end-0192",
+        "end-0068",
+        "end-0179",
+        "end-0180",
+        "end-0254"
+      ],
+      "broken": [
+        "end-0144",
+        "end-0080",
+        "end-0039",
+        "end-0070",
+        "end-0077",
+        "end-0123",
+        "end-0227",
+        "end-0081",
+        "end-0073"
+      ],
+      "both_wrong": [
+        "end-0269",
+        "end-0006",
+        "end-0249",
+        "end-0163",
+        "end-0143",
+        "end-0028",
+        "end-0155",
+        "end-0120",
+        "end-0285",
+        "end-0033",
+        "end-0118",
+        "end-0207",
+        "end-0257",
+        "end-0168",
+        "end-0226",
+        "end-0058",
+        "end-0091",
+        "end-0260",
+        "end-0205",
+        "end-0244",
+        "end-0159",
+        "end-0213",
+        "end-0214",
+        "end-0059",
+        "end-0151",
+        "end-0023",
+        "end-0114",
+        "end-0160",
+        "end-0103",
+        "end-0279",
+        "end-0011",
+        "end-0046",
+        "end-0008",
+        "end-0236",
+        "end-0237",
+        "end-0005",
+        "end-0035",
+        "end-0101",
+        "end-0054",
+        "end-0130",
+        "end-0060",
+        "end-0062",
+        "end-0106",
+        "end-0071",
+        "end-0048",
+        "end-0141",
+        "end-0108",
+        "end-0111",
+        "end-0030",
+        "end-0020",
+        "end-0099",
+        "end-0086",
+        "end-0053",
+        "end-0190",
+        "end-0178",
+        "end-0121",
+        "end-0161"
+      ],
+      "dialogue_bootstrap": {
+        "groups": 204,
+        "seed": 1331,
+        "iterations": 10000,
+        "delta": 0.36,
+        "p025": 0.2953020134228188,
+        "p975": 0.4228187919463087
+      }
+    },
+    "base_to_new": {
+      "both_correct": [
+        "end-0098",
+        "end-0084",
+        "end-0267",
+        "end-0270",
+        "end-0250",
+        "end-0044",
+        "end-0181",
+        "end-0183",
+        "end-0184",
+        "end-0107",
+        "end-0040",
+        "end-0029",
+        "end-0296",
+        "end-0297",
+        "end-0298",
+        "end-0144",
+        "end-0031",
+        "end-0164",
+        "end-0110",
+        "end-0095",
+        "end-0080",
+        "end-0079",
+        "end-0128",
+        "end-0238",
+        "end-0039",
+        "end-0010",
+        "end-0012",
+        "end-0286",
+        "end-0154",
+        "end-0220",
+        "end-0222",
+        "end-0208",
+        "end-0209",
+        "end-0137",
+        "end-0050",
+        "end-0290",
+        "end-0037",
+        "end-0265",
+        "end-0266",
+        "end-0134",
+        "end-0197",
+        "end-0198",
+        "end-0115",
+        "end-0009",
+        "end-0210",
+        "end-0015",
+        "end-0224",
+        "end-0225",
+        "end-0173",
+        "end-0070",
+        "end-0299",
+        "end-0135",
+        "end-0109",
+        "end-0100",
+        "end-0258",
+        "end-0206",
+        "end-0193",
+        "end-0194",
+        "end-0077",
+        "end-0216",
+        "end-0027",
+        "end-0038",
+        "end-0105",
+        "end-0063",
+        "end-0157",
+        "end-0156",
+        "end-0133",
+        "end-0024",
+        "end-0126",
+        "end-0278",
+        "end-0280",
+        "end-0150",
+        "end-0281",
+        "end-0283",
+        "end-0088",
+        "end-0049",
+        "end-0174",
+        "end-0227",
+        "end-0229",
+        "end-0275",
+        "end-0277",
+        "end-0162",
+        "end-0067",
+        "end-0122",
+        "end-0087",
+        "end-0271",
+        "end-0273",
+        "end-0217",
+        "end-0219",
+        "end-0052",
+        "end-0045",
+        "end-0292",
+        "end-0051",
+        "end-0200",
+        "end-0003",
+        "end-0073",
+        "end-0138",
+        "end-0093",
+        "end-0065",
+        "end-0021",
+        "end-0094",
+        "end-0007",
+        "end-0129",
+        "end-0055",
+        "end-0117",
+        "end-0145",
+        "end-0112",
+        "end-0188",
+        "end-0102",
+        "end-0001",
+        "end-0113",
+        "end-0074",
+        "end-0142",
+        "end-0019",
+        "end-0140",
+        "end-0191",
+        "end-0177",
+        "end-0252",
+        "end-0253",
+        "end-0022",
+        "end-0092",
+        "end-0125"
+      ],
+      "fixed": [
+        "end-0268",
+        "end-0269",
+        "end-0006",
+        "end-0072",
+        "end-0248",
+        "end-0249",
+        "end-0251",
+        "end-0056",
+        "end-0182",
+        "end-0185",
+        "end-0034",
+        "end-0002",
+        "end-0163",
+        "end-0143",
+        "end-0028",
+        "end-0078",
+        "end-0155",
+        "end-0120",
+        "end-0066",
+        "end-0041",
+        "end-0047",
+        "end-0069",
+        "end-0239",
+        "end-0240",
+        "end-0284",
+        "end-0287",
+        "end-0033",
+        "end-0118",
+        "end-0221",
+        "end-0223",
+        "end-0255",
+        "end-0256",
+        "end-0166",
+        "end-0167",
+        "end-0168",
+        "end-0169",
+        "end-0043",
+        "end-0016",
+        "end-0026",
+        "end-0076",
+        "end-0165",
+        "end-0288",
+        "end-0289",
+        "end-0291",
+        "end-0042",
+        "end-0199",
+        "end-0211",
+        "end-0212",
+        "end-0226",
+        "end-0146",
+        "end-0075",
+        "end-0017",
+        "end-0170",
+        "end-0171",
+        "end-0172",
+        "end-0300",
+        "end-0241",
+        "end-0242",
+        "end-0243",
+        "end-0091",
+        "end-0083",
+        "end-0259",
+        "end-0116",
+        "end-0203",
+        "end-0204",
+        "end-0195",
+        "end-0196",
+        "end-0244",
+        "end-0245",
+        "end-0246",
+        "end-0247",
+        "end-0089",
+        "end-0159",
+        "end-0131",
+        "end-0119",
+        "end-0213",
+        "end-0214",
+        "end-0215",
+        "end-0059",
+        "end-0082",
+        "end-0152",
+        "end-0151",
+        "end-0013",
+        "end-0023",
+        "end-0061",
+        "end-0114",
+        "end-0160",
+        "end-0149",
+        "end-0127",
+        "end-0103",
+        "end-0279",
+        "end-0153",
+        "end-0011",
+        "end-0046",
+        "end-0282",
+        "end-0032",
+        "end-0008",
+        "end-0124",
+        "end-0233",
+        "end-0234",
+        "end-0235",
+        "end-0236",
+        "end-0237",
+        "end-0175",
+        "end-0176",
+        "end-0035",
+        "end-0228",
+        "end-0101",
+        "end-0276",
+        "end-0025",
+        "end-0132",
+        "end-0090",
+        "end-0018",
+        "end-0014",
+        "end-0054",
+        "end-0272",
+        "end-0274",
+        "end-0218",
+        "end-0230",
+        "end-0231",
+        "end-0232",
+        "end-0147",
+        "end-0130",
+        "end-0060",
+        "end-0293",
+        "end-0294",
+        "end-0295",
+        "end-0057",
+        "end-0062",
+        "end-0148",
+        "end-0106",
+        "end-0201",
+        "end-0202",
+        "end-0085",
+        "end-0096",
+        "end-0071",
+        "end-0048",
+        "end-0141",
+        "end-0108",
+        "end-0004",
+        "end-0030",
+        "end-0020",
+        "end-0186",
+        "end-0187",
+        "end-0261",
+        "end-0262",
+        "end-0263",
+        "end-0264",
+        "end-0099",
+        "end-0139",
+        "end-0053",
+        "end-0097",
+        "end-0104",
+        "end-0036",
+        "end-0136",
+        "end-0189",
+        "end-0192",
+        "end-0068",
+        "end-0178",
+        "end-0179",
+        "end-0180",
+        "end-0121",
+        "end-0254",
+        "end-0161"
+      ],
+      "broken": [
+        "end-0158",
+        "end-0123",
+        "end-0081",
+        "end-0064"
+      ],
+      "both_wrong": [
+        "end-0285",
+        "end-0207",
+        "end-0257",
+        "end-0058",
+        "end-0260",
+        "end-0205",
+        "end-0005",
+        "end-0111",
+        "end-0086",
+        "end-0190"
+      ],
+      "dialogue_bootstrap": {
+        "groups": 204,
+        "seed": 1331,
+        "iterations": 10000,
+        "delta": 0.5333333333333333,
+        "p025": 0.47157190635451507,
+        "p975": 0.5923344947735192
+      }
+    },
+    "previous_to_new": {
+      "both_correct": [
+        "end-0098",
+        "end-0084",
+        "end-0267",
+        "end-0268",
+        "end-0270",
+        "end-0072",
+        "end-0248",
+        "end-0250",
+        "end-0251",
+        "end-0044",
+        "end-0056",
+        "end-0181",
+        "end-0182",
+        "end-0183",
+        "end-0184",
+        "end-0185",
+        "end-0034",
+        "end-0107",
+        "end-0040",
+        "end-0029",
+        "end-0296",
+        "end-0297",
+        "end-0298",
+        "end-0002",
+        "end-0031",
+        "end-0164",
+        "end-0078",
+        "end-0110",
+        "end-0095",
+        "end-0066",
+        "end-0079",
+        "end-0041",
+        "end-0047",
+        "end-0128",
+        "end-0069",
+        "end-0238",
+        "end-0239",
+        "end-0240",
+        "end-0010",
+        "end-0012",
+        "end-0284",
+        "end-0286",
+        "end-0287",
+        "end-0154",
+        "end-0220",
+        "end-0221",
+        "end-0222",
+        "end-0223",
+        "end-0208",
+        "end-0209",
+        "end-0137",
+        "end-0050",
+        "end-0255",
+        "end-0256",
+        "end-0166",
+        "end-0167",
+        "end-0169",
+        "end-0043",
+        "end-0016",
+        "end-0026",
+        "end-0076",
+        "end-0165",
+        "end-0288",
+        "end-0289",
+        "end-0290",
+        "end-0291",
+        "end-0037",
+        "end-0265",
+        "end-0266",
+        "end-0134",
+        "end-0042",
+        "end-0197",
+        "end-0198",
+        "end-0199",
+        "end-0115",
+        "end-0009",
+        "end-0210",
+        "end-0211",
+        "end-0212",
+        "end-0015",
+        "end-0224",
+        "end-0225",
+        "end-0146",
+        "end-0075",
+        "end-0017",
+        "end-0170",
+        "end-0171",
+        "end-0172",
+        "end-0173",
+        "end-0299",
+        "end-0300",
+        "end-0135",
+        "end-0109",
+        "end-0241",
+        "end-0242",
+        "end-0243",
+        "end-0100",
+        "end-0083",
+        "end-0258",
+        "end-0259",
+        "end-0116",
+        "end-0203",
+        "end-0204",
+        "end-0206",
+        "end-0193",
+        "end-0194",
+        "end-0195",
+        "end-0196",
+        "end-0245",
+        "end-0246",
+        "end-0247",
+        "end-0089",
+        "end-0131",
+        "end-0119",
+        "end-0215",
+        "end-0216",
+        "end-0027",
+        "end-0038",
+        "end-0105",
+        "end-0082",
+        "end-0063",
+        "end-0152",
+        "end-0157",
+        "end-0013",
+        "end-0061",
+        "end-0156",
+        "end-0133",
+        "end-0149",
+        "end-0024",
+        "end-0127",
+        "end-0126",
+        "end-0278",
+        "end-0280",
+        "end-0153",
+        "end-0150",
+        "end-0281",
+        "end-0282",
+        "end-0283",
+        "end-0088",
+        "end-0032",
+        "end-0124",
+        "end-0049",
+        "end-0233",
+        "end-0234",
+        "end-0235",
+        "end-0174",
+        "end-0175",
+        "end-0176",
+        "end-0228",
+        "end-0229",
+        "end-0275",
+        "end-0276",
+        "end-0277",
+        "end-0025",
+        "end-0132",
+        "end-0090",
+        "end-0162",
+        "end-0067",
+        "end-0018",
+        "end-0122",
+        "end-0087",
+        "end-0014",
+        "end-0271",
+        "end-0272",
+        "end-0273",
+        "end-0274",
+        "end-0217",
+        "end-0218",
+        "end-0219",
+        "end-0230",
+        "end-0231",
+        "end-0232",
+        "end-0147",
+        "end-0052",
+        "end-0045",
+        "end-0292",
+        "end-0293",
+        "end-0294",
+        "end-0295",
+        "end-0057",
+        "end-0148",
+        "end-0051",
+        "end-0200",
+        "end-0201",
+        "end-0202",
+        "end-0085",
+        "end-0003",
+        "end-0096",
+        "end-0138",
+        "end-0093",
+        "end-0065",
+        "end-0021",
+        "end-0094",
+        "end-0007",
+        "end-0129",
+        "end-0004",
+        "end-0055",
+        "end-0117",
+        "end-0145",
+        "end-0112",
+        "end-0186",
+        "end-0187",
+        "end-0188",
+        "end-0102",
+        "end-0261",
+        "end-0262",
+        "end-0263",
+        "end-0264",
+        "end-0001",
+        "end-0139",
+        "end-0113",
+        "end-0074",
+        "end-0097",
+        "end-0104",
+        "end-0036",
+        "end-0142",
+        "end-0136",
+        "end-0019",
+        "end-0140",
+        "end-0189",
+        "end-0191",
+        "end-0192",
+        "end-0068",
+        "end-0177",
+        "end-0179",
+        "end-0180",
+        "end-0252",
+        "end-0253",
+        "end-0254",
+        "end-0022",
+        "end-0092",
+        "end-0125"
+      ],
+      "fixed": [
+        "end-0269",
+        "end-0006",
+        "end-0249",
+        "end-0144",
+        "end-0163",
+        "end-0143",
+        "end-0028",
+        "end-0155",
+        "end-0120",
+        "end-0080",
+        "end-0039",
+        "end-0033",
+        "end-0118",
+        "end-0168",
+        "end-0226",
+        "end-0070",
+        "end-0091",
+        "end-0244",
+        "end-0159",
+        "end-0077",
+        "end-0213",
+        "end-0214",
+        "end-0059",
+        "end-0151",
+        "end-0023",
+        "end-0114",
+        "end-0160",
+        "end-0103",
+        "end-0279",
+        "end-0011",
+        "end-0046",
+        "end-0008",
+        "end-0236",
+        "end-0237",
+        "end-0035",
+        "end-0227",
+        "end-0101",
+        "end-0054",
+        "end-0130",
+        "end-0060",
+        "end-0062",
+        "end-0106",
+        "end-0073",
+        "end-0071",
+        "end-0048",
+        "end-0141",
+        "end-0108",
+        "end-0030",
+        "end-0020",
+        "end-0099",
+        "end-0053",
+        "end-0178",
+        "end-0121",
+        "end-0161"
+      ],
+      "broken": [
+        "end-0158",
+        "end-0064"
+      ],
+      "both_wrong": [
+        "end-0285",
+        "end-0207",
+        "end-0257",
+        "end-0058",
+        "end-0260",
+        "end-0205",
+        "end-0123",
+        "end-0005",
+        "end-0081",
+        "end-0111",
+        "end-0086",
+        "end-0190"
+      ],
+      "dialogue_bootstrap": {
+        "groups": 204,
+        "seed": 1331,
+        "iterations": 10000,
+        "delta": 0.17333333333333334,
+        "p025": 0.12794612794612795,
+        "p975": 0.22033898305084745
+      }
+    }
+  },
+  "examples": [
+    {
+      "id": "end-0268",
+      "last": "Не моркови а редиса",
+      "history": [
+        "Семена моркови 12 пачек по 65 в расходы"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0195",
+      "turn": 2,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0269",
+      "last": "Точно, так и пиши",
+      "history": [
+        "Семена моркови 12 пачек по 65 в расходы",
+        "Не моркови а редиса"
+      ],
+      "intent": "CONFIRM",
+      "dialogue_id": "end-d0195",
+      "turn": 3,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EDIT",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0006",
+      "last": "За ноябрь по яйцу в плюс вышли?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0072",
+      "last": "В пятницу куриного яйца триццать штук продано на 420",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0248",
+      "last": "Что у нас записано на выходные из задач?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": "end-d0189",
+      "turn": 1,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0249",
+      "last": "Добавь ещё одну на воскресенье, отвезти бидоны на мойку",
+      "history": [
+        "Что у нас записано на выходные из задач?"
+      ],
+      "intent": "TASK",
+      "dialogue_id": "end-d0189",
+      "turn": 2,
+      "predictions": {
+        "base": "MULTIPLE",
+        "previous": "MULTIPLE",
+        "new": "TASK"
+      }
+    },
+    {
+      "id": "end-0251",
+      "last": "Сохраняй",
+      "history": [
+        "Что у нас записано на выходные из задач?",
+        "Добавь ещё одну на воскресенье, отвезти бидоны на мойку",
+        "Назови просто «Бидоны»"
+      ],
+      "intent": "CONFIRM",
+      "dialogue_id": "end-d0189",
+      "turn": 4,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CONFIRM",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0056",
+      "last": "Сколько всего я должен был получить за молоко по последним пяти продажам?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0182",
+      "last": "28",
+      "history": [
+        "Собрали свеклу сегодня"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0170",
+      "turn": 2,
+      "predictions": {
+        "base": "PRODUCTION",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0185",
+      "last": "Угу, теперь правильно",
+      "history": [
+        "Собрали свеклу сегодня",
+        "28",
+        "В килограммах конечно",
+        "Вместо 28 поставь 82, я задом наперёд сказала"
+      ],
+      "intent": "CONFIRM",
+      "dialogue_id": "end-d0170",
+      "turn": 5,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "CONFIRM",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0034",
+      "last": "Сравни надои за выходные и за прошлые выходные",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0158",
+      "last": "Своей муки после помола получили 3 мешка, положи на склад",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "PRODUCTION",
+        "previous": "PRODUCTION",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0144",
+      "last": "Закрой без записи, черновик мне не нужен",
+      "history": [],
+      "intent": "CANCEL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CANCEL",
+        "previous": "UNKNOWN",
+        "new": "CANCEL"
+      }
+    },
+    {
+      "id": "end-0002",
+      "last": "В лавку сдали рассольного сыра на восемь тысяч, расчёт наличкой",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0163",
+      "last": "Излишки кабачков раздала бесплатно, все девять кило спиши",
+      "history": [],
+      "intent": "WRITE_OFF",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "PRODUCTION",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "end-0143",
+      "last": "Правда у нас на складе числится минус два литра сыворотки?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0028",
+      "last": "А что вообще ещё числится из кормов?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0078",
+      "last": "На вечер поставь задачу отобрать яйца на закладку, штук сорок",
+      "history": [],
+      "intent": "TASK",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "TASK",
+        "new": "TASK"
+      }
+    },
+    {
+      "id": "end-0155",
+      "last": "За сегодня уже вносила сбор яиц или ещё нет?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0120",
+      "last": "Занеси в блокнот телефон пастуха восемь девятьсот дальше потом допишу",
+      "history": [],
+      "intent": "NOTE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "UNKNOWN",
+        "new": "NOTE"
+      }
+    },
+    {
+      "id": "end-0066",
+      "last": "Да, сохраняй как есть",
+      "history": [],
+      "intent": "CONFIRM",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CONFIRM",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0080",
+      "last": "Передумала, прекрати заполнение и выйди без сохранения",
+      "history": [],
+      "intent": "CANCEL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CANCEL",
+        "previous": "UNKNOWN",
+        "new": "CANCEL"
+      }
+    },
+    {
+      "id": "end-0041",
+      "last": "Перейди в хозяйство брата",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "end-0047",
+      "last": "Купил инкубаторских утят суточных штук тридцать за всё 4500",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "end-0069",
+      "last": "Мы в этот раз удобрения не покупали",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "end-0239",
+      "last": "В пятницу ближе к девяти утра",
+      "history": [
+        "Запланируй как событие приезд коваля, ой, кузнеца"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0186",
+      "turn": 2,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0240",
+      "last": "Да, ставь",
+      "history": [
+        "Запланируй как событие приезд коваля, ой, кузнеца",
+        "В пятницу ближе к девяти утра"
+      ],
+      "intent": "CONFIRM",
+      "dialogue_id": "end-d0186",
+      "turn": 3,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CONFIRM",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0039",
+      "last": "Добавь двух поросят и поставь задачу через неделю их взвесить",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "MULTIPLE",
+        "previous": "TASK",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "end-0284",
+      "last": "Сколько молока вчера надоили?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": "end-d0200",
+      "turn": 1,
+      "predictions": {
+        "base": "PRODUCTION",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0285",
+      "last": "Запиши сегодняшний надой на литр меньше вчерашнего",
+      "history": [
+        "Сколько молока вчера надоили?"
+      ],
+      "intent": "PRODUCTION",
+      "dialogue_id": "end-d0200",
+      "turn": 2,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0287",
+      "last": "Да, правильно понял",
+      "history": [
+        "Сколько молока вчера надоили?",
+        "Запиши сегодняшний надой на литр меньше вчерашнего",
+        "Впрочем укажи ровно тридцать"
+      ],
+      "intent": "CONFIRM",
+      "dialogue_id": "end-d0200",
+      "turn": 4,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CONFIRM",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0033",
+      "last": "Новая коза безрогая с белой полосой, давай заведём ей карточку",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "NOTE",
+        "previous": "UNKNOWN",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "end-0118",
+      "last": "Ошибся с хранением, всю партию ранней капусты на выброс, списывай",
+      "history": [],
+      "intent": "WRITE_OFF",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "end-0221",
+      "last": "Не пакетов, бутылок, по литру там",
+      "history": [
+        "Продала пять пакетов молока по сто двадцать"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0181",
+      "turn": 2,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0223",
+      "last": "Вот сейчас всё как надо, можно записать",
+      "history": [
+        "Продала пять пакетов молока по сто двадцать",
+        "Не пакетов, бутылок, по литру там",
+        "Да цену тоже исправь, сто десять"
+      ],
+      "intent": "CONFIRM",
+      "dialogue_id": "end-d0181",
+      "turn": 4,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CONFIRM",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0207",
+      "last": "Спиши бой из куриных за утро",
+      "history": [],
+      "intent": "WRITE_OFF",
+      "dialogue_id": "end-d0177",
+      "turn": 1,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "end-0255",
+      "last": "Оприходуй 18 кило клубники",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": "end-d0191",
+      "turn": 1,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "end-0256",
+      "last": "Отбой",
+      "history": [
+        "Оприходуй 18 кило клубники"
+      ],
+      "intent": "CANCEL",
+      "dialogue_id": "end-d0191",
+      "turn": 2,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "CANCEL",
+        "new": "CANCEL"
+      }
+    },
+    {
+      "id": "end-0257",
+      "last": "Лучше запиши продажу вчерашней, 3 кило за тысячу",
+      "history": [
+        "Оприходуй 18 кило клубники",
+        "Отбой"
+      ],
+      "intent": "SALE",
+      "dialogue_id": "end-d0191",
+      "turn": 3,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0166",
+      "last": "Приняла деньги за десять литров козьего, запиши",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": "end-d0166",
+      "turn": 1,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0167",
+      "last": "По сто сорок",
+      "history": [
+        "Приняла деньги за десять литров козьего, запиши"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0166",
+      "turn": 2,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0168",
+      "last": "Ой, от Василия, это в его покупки",
+      "history": [
+        "Приняла деньги за десять литров козьего, запиши",
+        "По сто сорок"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0166",
+      "turn": 3,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "UNKNOWN",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0169",
+      "last": "Так точно, всё сходится",
+      "history": [
+        "Приняла деньги за десять литров козьего, запиши",
+        "По сто сорок",
+        "Ой, от Василия, это в его покупки"
+      ],
+      "intent": "CONFIRM",
+      "dialogue_id": "end-d0166",
+      "turn": 4,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CONFIRM",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0043",
+      "last": "У меня Малыш в какой группе стоит?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0016",
+      "last": "Убери с остатков треснутые яйца 13 штук, в мусор",
+      "history": [],
+      "intent": "WRITE_OFF",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "WRITE_OFF",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "end-0026",
+      "last": "Если я продам всю картошку по 38 за кило, сколько мне заплатят?",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "SALE",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "end-0076",
+      "last": "Зарегистрируй лошадь, кличка Зорька, гнедая, ей около шести",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "end-0165",
+      "last": "Намолотили полтонны овса, поставь на приход и сразу продай сто кило по 16 рублей",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "SALE",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "end-0288",
+      "last": "Купили пару свинок, запиши",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": "end-d0201",
+      "turn": 1,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "end-0289",
+      "last": "Обе девочки, два месяца",
+      "history": [
+        "Купили пару свинок, запиши"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0201",
+      "turn": 2,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0291",
+      "last": "За перевозку 850, опечатка",
+      "history": [
+        "Купили пару свинок, запиши",
+        "Обе девочки, два месяца",
+        "Ещё добавь расход за их перевозку, 800 рублей"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0201",
+      "turn": 4,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0042",
+      "last": "Получила за сметану от Клавдии Петровны 960 рублей, это за три банки",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0199",
+      "last": "Утра, не вечера",
+      "history": [
+        "Добавь в календарь приезд машины за зерном на завтра",
+        "8"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0174",
+      "turn": 3,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0211",
+      "last": "Не с липы, разнотравье",
+      "history": [
+        "Мёд с липы сняли, 32 кг"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0178",
+      "turn": 2,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0212",
+      "last": "Да",
+      "history": [
+        "Мёд с липы сняли, 32 кг",
+        "Не с липы, разнотравье"
+      ],
+      "intent": "CONFIRM",
+      "dialogue_id": "end-d0178",
+      "turn": 3,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CONFIRM",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0226",
+      "last": "Какая сумма за дрова стоит за вчера?",
+      "history": [
+        "Запиши на расходы десять тысяч за дрова",
+        "Не надо, я уже внёс вчера, отмена"
+      ],
+      "intent": "QUERY",
+      "dialogue_id": "end-d0182",
+      "turn": 3,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EDIT",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0146",
+      "last": "Переименуй ферму в Солнечную",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "end-0075",
+      "last": "Списать сено, нижний ряд промок и весь чёрный",
+      "history": [],
+      "intent": "WRITE_OFF",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "WRITE_OFF",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "end-0017",
+      "last": "Занеси пополнение у Рыжухи, бычок, родился под утро",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "end-0170",
+      "last": "Запиши новую тёлочку",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": "end-d0167",
+      "turn": 1,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "end-0171",
+      "last": "Милка",
+      "history": [
+        "Запиши новую тёлочку"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0167",
+      "turn": 2,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0172",
+      "last": "Родилась вчера утром у нашей Ласточки",
+      "history": [
+        "Запиши новую тёлочку",
+        "Милка"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0167",
+      "turn": 3,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0070",
+      "last": "Продал племенного хряка, отметь продажу на сорок тысяч",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "end-0058",
+      "last": "Ушло за деньги на базаре две сетки лука, по триста сетка",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EXPENSE",
+        "new": "EXPENSE"
+      }
+    },
+    {
+      "id": "end-0300",
+      "last": "Не списывай пока ничего, это я просто интересуюсь",
+      "history": [
+        "Остаток мёда какой?"
+      ],
+      "intent": "UNKNOWN",
+      "dialogue_id": "end-d0204",
+      "turn": 2,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "end-0241",
+      "last": "На обед рабочим ушёл килограмм сала, оформи списание",
+      "history": [],
+      "intent": "WRITE_OFF",
+      "dialogue_id": "end-d0187",
+      "turn": 1,
+      "predictions": {
+        "base": "CANCEL",
+        "previous": "WRITE_OFF",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "end-0242",
+      "last": "Полтора всё-таки",
+      "history": [
+        "На обед рабочим ушёл килограмм сала, оформи списание"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0187",
+      "turn": 2,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0243",
+      "last": "Ага",
+      "history": [
+        "На обед рабочим ушёл килограмм сала, оформи списание",
+        "Полтора всё-таки"
+      ],
+      "intent": "CONFIRM",
+      "dialogue_id": "end-d0187",
+      "turn": 3,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "CONFIRM",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0091",
+      "last": "Сколько денег за неделю ушло только на ремонт?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "UNKNOWN",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0083",
+      "last": "А в какой пропорции мешать зерно для несушек?",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "end-0259",
+      "last": "Подскажи, у какой коровы надой за май больше всех?",
+      "history": [
+        "Хорошего дня тебе"
+      ],
+      "intent": "QUERY",
+      "dialogue_id": "end-d0192",
+      "turn": 2,
+      "predictions": {
+        "base": "PRODUCTION",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0260",
+      "last": "А если только за последнюю неделю мая?",
+      "history": [
+        "Хорошего дня тебе",
+        "Подскажи, у какой коровы надой за май больше всех?"
+      ],
+      "intent": "QUERY",
+      "dialogue_id": "end-d0192",
+      "turn": 3,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0116",
+      "last": "Десяток веников для бани у меня взяли по 150 рублей, внеси продажу",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0203",
+      "last": "Давай запишем тех баранчиков которых взяли сегодня",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": "end-d0176",
+      "turn": 1,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "end-0204",
+      "last": "Три штуки, порода эдильбаевская",
+      "history": [
+        "Давай запишем тех баранчиков которых взяли сегодня"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0176",
+      "turn": 2,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0205",
+      "last": "Всех одним махом в группу «Молодые»",
+      "history": [
+        "Давай запишем тех баранчиков которых взяли сегодня",
+        "Три штуки, порода эдильбаевская"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0176",
+      "turn": 3,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "end-0195",
+      "last": "По 240 килограмм",
+      "history": [
+        "Привет, есть минутка?",
+        "Проведи продажу 6 кило фасоли"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0173",
+      "turn": 3,
+      "predictions": {
+        "base": "SALE",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0196",
+      "last": "Секунду, это не моё, сбрось ввод",
+      "history": [
+        "Привет, есть минутка?",
+        "Проведи продажу 6 кило фасоли",
+        "По 240 килограмм"
+      ],
+      "intent": "CANCEL",
+      "dialogue_id": "end-d0173",
+      "turn": 4,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "CANCEL",
+        "new": "CANCEL"
+      }
+    },
+    {
+      "id": "end-0244",
+      "last": "Сдал шерсти тысяч на пять, сейчас скажу точно",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": "end-d0188",
+      "turn": 1,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0245",
+      "last": "4870",
+      "history": [
+        "Сдал шерсти тысяч на пять, сейчас скажу точно"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0188",
+      "turn": 2,
+      "predictions": {
+        "base": "PRODUCTION",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0246",
+      "last": "Это всё вместе за 14 кг",
+      "history": [
+        "Сдал шерсти тысяч на пять, сейчас скажу точно",
+        "4870"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0188",
+      "turn": 3,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0247",
+      "last": "Ладно, по новой потом, сбрось",
+      "history": [
+        "Сдал шерсти тысяч на пять, сейчас скажу точно",
+        "4870",
+        "Это всё вместе за 14 кг"
+      ],
+      "intent": "CANCEL",
+      "dialogue_id": "end-d0188",
+      "turn": 4,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "CANCEL",
+        "new": "CANCEL"
+      }
+    },
+    {
+      "id": "end-0089",
+      "last": "Подарили гостям с пасеки три баночки мёда, надо списать без оплаты",
+      "history": [],
+      "intent": "WRITE_OFF",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CANCEL",
+        "previous": "WRITE_OFF",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "end-0159",
+      "last": "Вчера из соседнего села привезли трёх цесарок, учти как новых птиц",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "end-0131",
+      "last": "Минус пять кило картошки на семена с остатков, это списание",
+      "history": [],
+      "intent": "WRITE_OFF",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CANCEL",
+        "previous": "WRITE_OFF",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "end-0077",
+      "last": "Можно в заметки записать, что у калитки после ливня стояла вода?",
+      "history": [],
+      "intent": "NOTE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "NOTE",
+        "previous": "UNKNOWN",
+        "new": "NOTE"
+      }
+    },
+    {
+      "id": "end-0119",
+      "last": "Нам бесплатно отдали ослика, добавь в животных, самец",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "end-0213",
+      "last": "Почём я вчера продавал картошку?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": "end-d0179",
+      "turn": 1,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0214",
+      "last": "Запиши сегодня ещё 12 кг по той же цене",
+      "history": [
+        "Почём я вчера продавал картошку?"
+      ],
+      "intent": "SALE",
+      "dialogue_id": "end-d0179",
+      "turn": 2,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EDIT",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0215",
+      "last": "Покупатель тот же",
+      "history": [
+        "Почём я вчера продавал картошку?",
+        "Запиши сегодня ещё 12 кг по той же цене"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0179",
+      "turn": 3,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0059",
+      "last": "Ветврачу заплотили за осмотр стада восемь с половиной тысяч",
+      "history": [],
+      "intent": "EXPENSE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "UNKNOWN",
+        "new": "EXPENSE"
+      }
+    },
+    {
+      "id": "end-0082",
+      "last": "Продажа мёда 1200 рублей, ещё запиши расход за место на рынке 250",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "SALE",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "end-0152",
+      "last": "Я не говорила что надо записывать надой",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "end-0151",
+      "last": "Чего больше по деньгам было с начала года, от яйца или от мяса?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0013",
+      "last": "Запиши выкачку с пасеки в воскресенье — липового 17 кило с хвостиком",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "end-0023",
+      "last": "Сбрось незаконченный ввод целиком",
+      "history": [],
+      "intent": "CANCEL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "CANCEL"
+      }
+    },
+    {
+      "id": "end-0061",
+      "last": "Надо учесть приплод крольчихи номер четыре, семеро живых",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "end-0114",
+      "last": "По календарю у нас на следующий вторник что стоит?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0160",
+      "last": "Запиши задачку на сегодня до темноты укрыть землянику",
+      "history": [],
+      "intent": "TASK",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "TASK"
+      }
+    },
+    {
+      "id": "end-0149",
+      "last": "Запиши что Антону отдали за 500 рублей ведро яблок",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0123",
+      "last": "Ну всё, пока-пока",
+      "history": [],
+      "intent": "CHAT",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CANCEL",
+        "new": "CANCEL"
+      }
+    },
+    {
+      "id": "end-0127",
+      "last": "А где у меня самые большие списания по весу за квартал?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0103",
+      "last": "Упала тара, литра три молока по полу, запиши потерю",
+      "history": [],
+      "intent": "WRITE_OFF",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "end-0279",
+      "last": "Вечера",
+      "history": [
+        "Поставь мне задачу пересчитать гусят завтра в шесть"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0198",
+      "turn": 2,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CHAT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0153",
+      "last": "Молоко за наличку 16 л по 85, оформи как продажу за позавчера",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0011",
+      "last": "С утра собрали 87 яиц, из них уже продал соседке два десятка",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "PRODUCTION",
+        "previous": "SALE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "end-0046",
+      "last": "Полведра вишни забродило, оформи в утиль",
+      "history": [],
+      "intent": "WRITE_OFF",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "end-0282",
+      "last": "Марта",
+      "history": [
+        "Добавь событие на третье число, приедет покупатель за картошкой"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0199",
+      "turn": 2,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0032",
+      "last": "За ужином съели свой творог, с полкило вычти на семью",
+      "history": [],
+      "intent": "WRITE_OFF",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "WRITE_OFF",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "end-0008",
+      "last": "Поставь мне на утро проверить поилки в дальнем загоне",
+      "history": [],
+      "intent": "TASK",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "UNKNOWN",
+        "new": "TASK"
+      }
+    },
+    {
+      "id": "end-0124",
+      "last": "Запиши в заметки что на чердаке мыши, а в задачи на завтра купить ловушки",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "end-0233",
+      "last": "Занеси утреннее молоко",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": "end-d0185",
+      "turn": 1,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "end-0234",
+      "last": "19,5",
+      "history": [
+        "Занеси утреннее молоко"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0185",
+      "turn": 2,
+      "predictions": {
+        "base": "PRODUCTION",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0235",
+      "last": "За вчера",
+      "history": [
+        "Занеси утреннее молоко",
+        "19,5"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0185",
+      "turn": 3,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0236",
+      "last": "А такой надой за вчера уже есть?",
+      "history": [
+        "Занеси утреннее молоко",
+        "19,5",
+        "За вчера"
+      ],
+      "intent": "QUERY",
+      "dialogue_id": "end-d0185",
+      "turn": 4,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0237",
+      "last": "Давай на всякий случай не сохранять этот ввод",
+      "history": [
+        "Занеси утреннее молоко",
+        "19,5",
+        "За вчера",
+        "А такой надой за вчера уже есть?"
+      ],
+      "intent": "CANCEL",
+      "dialogue_id": "end-d0185",
+      "turn": 5,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "CANCEL"
+      }
+    },
+    {
+      "id": "end-0005",
+      "last": "Привёз с ярмарки пару романовских ярок, за каждую по девять",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "PRODUCTION",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0175",
+      "last": "60",
+      "history": [
+        "Вчера брали мешки под зерно, добавь расход"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0168",
+      "turn": 2,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0176",
+      "last": "Это штук, а по деньгам 900 за все",
+      "history": [
+        "Вчера брали мешки под зерно, добавь расход",
+        "60"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0168",
+      "turn": 3,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0035",
+      "last": "Запиши наблюдение в блокнот, Бусинка к вечерней дойке прихрамывала",
+      "history": [],
+      "intent": "NOTE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CHAT",
+        "new": "NOTE"
+      }
+    },
+    {
+      "id": "end-0227",
+      "last": "Заметку сделай, загон за ночь подкопали собаки",
+      "history": [],
+      "intent": "NOTE",
+      "dialogue_id": "end-d0183",
+      "turn": 1,
+      "predictions": {
+        "base": "NOTE",
+        "previous": "UNKNOWN",
+        "new": "NOTE"
+      }
+    },
+    {
+      "id": "end-0228",
+      "last": "Слово собаки убери, мы точно не знаем кто",
+      "history": [
+        "Заметку сделай, загон за ночь подкопали собаки"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0183",
+      "turn": 2,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0101",
+      "last": "Оформи реализацию тушек бройлера, 18 кг, безнал по 310",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0276",
+      "last": "Дату на прошлую пятницу переставь",
+      "history": [
+        "Запиши продажу 2 вёдер смородины на 1900"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0197",
+      "turn": 2,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0025",
+      "last": "Запиши два расхода отдельно: сварщику за ворота четыре тысячи, за сетку на рынке ещё 1800",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "end-0132",
+      "last": "Кого из животных добавляли последним?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0090",
+      "last": "Подкинь в стадо ещё пять голов молодняка КРС купленных у Макарова",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "end-0081",
+      "last": "Ты меня слышишь там?",
+      "history": [],
+      "intent": "CHAT",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "end-0018",
+      "last": "Кто в последний раз забирал перепелиное яйцо и почём?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0014",
+      "last": "Торговля сегодня совсем слабая, только шесть пучков укропа продала по полтиннику",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0054",
+      "last": "Покажи пример, как сказать про вчерашний надой",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CHAT",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "end-0272",
+      "last": "Четыре литра на двоих",
+      "history": [
+        "Списание молока для выпойки"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0196",
+      "turn": 2,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0274",
+      "last": "Нет, давай откажемся от этой записи",
+      "history": [
+        "Списание молока для выпойки",
+        "Четыре литра на двоих",
+        "Это за утро, поставь 6 часов"
+      ],
+      "intent": "CANCEL",
+      "dialogue_id": "end-d0196",
+      "turn": 4,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "CANCEL",
+        "new": "CANCEL"
+      }
+    },
+    {
+      "id": "end-0218",
+      "last": "Через два дня",
+      "history": [
+        "Создай дело проверить уличные краны"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0180",
+      "turn": 2,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0230",
+      "last": "Прибавь к поголовью двадцать курочек из Лесного",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": "end-d0184",
+      "turn": 1,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "end-0231",
+      "last": "Молодки",
+      "history": [
+        "Прибавь к поголовью двадцать курочек из Лесного"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0184",
+      "turn": 2,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0232",
+      "last": "Останови ввод, до вечера подождём",
+      "history": [
+        "Прибавь к поголовью двадцать курочек из Лесного",
+        "Молодки"
+      ],
+      "intent": "CANCEL",
+      "dialogue_id": "end-d0184",
+      "turn": 3,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "CANCEL",
+        "new": "CANCEL"
+      }
+    },
+    {
+      "id": "end-0147",
+      "last": "Подскажи, где кнопка добавления животного",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "end-0130",
+      "last": "За случку свиньи соседу перевёл полторы, учти в затратах",
+      "history": [],
+      "intent": "EXPENSE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CHAT",
+        "new": "EXPENSE"
+      }
+    },
+    {
+      "id": "end-0060",
+      "last": "На сыр взял из вчерашнего молока 36 литров, спиши в переработку",
+      "history": [],
+      "intent": "WRITE_OFF",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "PRODUCTION",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "end-0293",
+      "last": "15",
+      "history": [
+        "Оформи продажу лука"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0202",
+      "turn": 2,
+      "predictions": {
+        "base": "SALE",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0294",
+      "last": "Кило, по 45",
+      "history": [
+        "Оформи продажу лука",
+        "15"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0202",
+      "turn": 3,
+      "predictions": {
+        "base": "SALE",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0295",
+      "last": "Ок",
+      "history": [
+        "Оформи продажу лука",
+        "15",
+        "Кило, по 45"
+      ],
+      "intent": "CONFIRM",
+      "dialogue_id": "end-d0202",
+      "turn": 4,
+      "predictions": {
+        "base": "SALE",
+        "previous": "CONFIRM",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0057",
+      "last": "Закинь сегодняшнюю кладку от перепёлок, сотня без трёх",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "end-0062",
+      "last": "С какой даты мы цены на сливки подняли, видно по продажам?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0148",
+      "last": "В апреле сколько раз покупали солярку, не на какую сумму а именно раз?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0106",
+      "last": "В мои задачи добавь заменить лампу над брудером, срочно",
+      "history": [],
+      "intent": "TASK",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "TASK"
+      }
+    },
+    {
+      "id": "end-0201",
+      "last": "3700",
+      "history": [
+        "Занеси расход за ремонт холодильника"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0175",
+      "turn": 2,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0202",
+      "last": "А сколько всего за этот год я уже на него потратил?",
+      "history": [
+        "Занеси расход за ремонт холодильника",
+        "3700"
+      ],
+      "intent": "QUERY",
+      "dialogue_id": "end-d0175",
+      "turn": 3,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0085",
+      "last": "По чём нам в среднем обходился мешок отрубей весной?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0096",
+      "last": "Запиши что сливы сдали на 6700 и что Паша купил у нас груш на тысячу",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "end-0073",
+      "last": "Сепаратор прогнали, сливок получилось шесть литров. На приход их",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "PRODUCTION",
+        "previous": "UNKNOWN",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "end-0071",
+      "last": "Что у меня по делам просрочено на сегодня",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0048",
+      "last": "Сделай пометку для себя — ключ от склада теперь у Вити",
+      "history": [],
+      "intent": "NOTE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "UNKNOWN",
+        "new": "NOTE"
+      }
+    },
+    {
+      "id": "end-0141",
+      "last": "Продала вчера на трассе арбузы на две с лишним тысячи, запиши пока две",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0108",
+      "last": "Именно так, заноси",
+      "history": [],
+      "intent": "CONFIRM",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "EDIT",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0111",
+      "last": "Списать одну разбитую банку варенья и оприходовать сегодняшнюю варку, 15 поллитровых",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "WRITE_OFF",
+        "previous": "WRITE_OFF",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "end-0004",
+      "last": "Из своих запасов два мешка прошлогодней морковки пустили на корм, спиши",
+      "history": [],
+      "intent": "WRITE_OFF",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "WRITE_OFF",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "end-0030",
+      "last": "Мясо кролика, продажа, вес сейчас не скажу",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "end-0020",
+      "last": "Добавь дело на субботу, вернуть соседу бур",
+      "history": [],
+      "intent": "TASK",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "TASK"
+      }
+    },
+    {
+      "id": "end-0186",
+      "last": "Напомни задачей забрать плёнку с почты в среду",
+      "history": [],
+      "intent": "TASK",
+      "dialogue_id": "end-d0171",
+      "turn": 1,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "TASK",
+        "new": "TASK"
+      }
+    },
+    {
+      "id": "end-0187",
+      "last": "Лучше в четверг после трёх",
+      "history": [
+        "Напомни задачей забрать плёнку с почты в среду"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0171",
+      "turn": 2,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0261",
+      "last": "Заведи козлика по кличке Январь",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": "end-d0193",
+      "turn": 1,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "end-0262",
+      "last": "Бирка 0038",
+      "history": [
+        "Заведи козлика по кличке Январь"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0193",
+      "turn": 2,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0263",
+      "last": "Нет, 0083",
+      "history": [
+        "Заведи козлика по кличке Январь",
+        "Бирка 0038"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0193",
+      "turn": 3,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0264",
+      "last": "Подходит, да",
+      "history": [
+        "Заведи козлика по кличке Январь",
+        "Бирка 0038",
+        "Нет, 0083"
+      ],
+      "intent": "CONFIRM",
+      "dialogue_id": "end-d0193",
+      "turn": 4,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CONFIRM",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0099",
+      "last": "Остались у меня хоть какие-то записи про ремонт колодца в заметках?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0139",
+      "last": "Доход от творога за март покажешь по дням?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "PRODUCTION",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0086",
+      "last": "К концу смены сделали одиннадцать головок качотты, запиши выход",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0053",
+      "last": "Отметь в календаре в среду визит зоотехника и добавь мне дело подготовить журналы к вторнику",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "NOTE",
+        "previous": "TASK",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "end-0097",
+      "last": "Ничего со склада пока не вычитай, я пересчитаю сам",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "end-0104",
+      "last": "Вывелись вчера гусята, заведи на них группу в животных, 12 голов",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "end-0036",
+      "last": "Не забыть бы заказать бирки. Сделай задачу без срока",
+      "history": [],
+      "intent": "TASK",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "TASK",
+        "new": "TASK"
+      }
+    },
+    {
+      "id": "end-0136",
+      "last": "Внеси по молоку за день, надоили 86, продали 60, на телят списали 12 литров",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "end-0189",
+      "last": "Запиши в блокнот про дальнюю делянку",
+      "history": [],
+      "intent": "NOTE",
+      "dialogue_id": "end-d0172",
+      "turn": 1,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "NOTE",
+        "new": "NOTE"
+      }
+    },
+    {
+      "id": "end-0190",
+      "last": "Там надо бы осенью канаву прочистить",
+      "history": [
+        "Запиши в блокнот про дальнюю делянку"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0172",
+      "turn": 2,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "TASK"
+      }
+    },
+    {
+      "id": "end-0192",
+      "last": "Годится, оставляй",
+      "history": [
+        "Запиши в блокнот про дальнюю делянку",
+        "Там надо бы осенью канаву прочистить",
+        "И допиши туда же что лопаты в вагончике"
+      ],
+      "intent": "CONFIRM",
+      "dialogue_id": "end-d0172",
+      "turn": 4,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CONFIRM",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0068",
+      "last": "Внеси сбор малины 4 кило и отдельно сбор смородины 11",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "PRODUCTION",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "end-0178",
+      "last": "А помидоров?",
+      "history": [
+        "У нас сколько банок огурцов осталось?"
+      ],
+      "intent": "QUERY",
+      "dialogue_id": "end-d0169",
+      "turn": 2,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "EDIT",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "end-0179",
+      "last": "Из помидоров спиши две банки, вздулись крышки",
+      "history": [
+        "У нас сколько банок огурцов осталось?",
+        "А помидоров?"
+      ],
+      "intent": "WRITE_OFF",
+      "dialogue_id": "end-d0169",
+      "turn": 3,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "WRITE_OFF",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "end-0180",
+      "last": "Да, проводи",
+      "history": [
+        "У нас сколько банок огурцов осталось?",
+        "А помидоров?",
+        "Из помидоров спиши две банки, вздулись крышки"
+      ],
+      "intent": "CONFIRM",
+      "dialogue_id": "end-d0169",
+      "turn": 4,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "CONFIRM",
+        "new": "CONFIRM"
+      }
+    },
+    {
+      "id": "end-0121",
+      "last": "В дела на завтра до обеда — договориться о вывозе навоза",
+      "history": [],
+      "intent": "TASK",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "UNKNOWN",
+        "new": "TASK"
+      }
+    },
+    {
+      "id": "end-0254",
+      "last": "Один из трёх был со скидкой, общую сумму поменяй на 2800",
+      "history": [
+        "Три мешка стартового корма по тысяче купил вчера",
+        "Для индюшат"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "end-d0190",
+      "turn": 3,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "end-0064",
+      "last": "Создай мне пункт в делах к пятнице, созвониться с мельницей насчёт помола",
+      "history": [],
+      "intent": "TASK",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "TASK",
+        "previous": "TASK",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "end-0161",
+      "last": "В журнал заметок — Анна согласна забирать сыворотку по чётным дням",
+      "history": [],
+      "intent": "NOTE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CONFIRM",
+        "previous": "CONFIRM",
+        "new": "NOTE"
+      }
+    }
+  ],
+  "decision": {
+    "checks": {
+      "accuracy": true,
+      "macro_f1": true,
+      "recall_EDIT": true,
+      "recall_CANCEL": true,
+      "recall_QUERY": true,
+      "false_writes_QUERY": true,
+      "false_writes_UNKNOWN": true
+    },
+    "success": true,
+    "stretch_285": true
+  }
+}

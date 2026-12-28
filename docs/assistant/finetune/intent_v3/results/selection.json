@@ -1,0 +1,791 @@
+{
+  "utc": "2026-12-27T16:55:42.803+00:00",
+  "keys": [
+    "excess_writes_vs_min_each",
+    "false_confirm",
+    "excess_danger_vs_min",
+    "edit_cancel_query_deficit",
+    "errors",
+    "danger",
+    "negative_macro_f1",
+    "writes",
+    "nll",
+    "run",
+    "epoch"
+  ],
+  "baselines": {
+    "base": {
+      "n": 600,
+      "correct": 189,
+      "macro_f1": 0.317105778188906,
+      "writes": {
+        "QUERY": 13,
+        "UNKNOWN": 19
+      },
+      "danger": 102,
+      "false_confirm": 5,
+      "recall": {
+        "EDIT": [
+          20,
+          102
+        ],
+        "CANCEL": [
+          14,
+          32
+        ],
+        "QUERY": [
+          10,
+          103
+        ]
+      },
+      "nll": 2.0136501831710665
+    },
+    "v1": {
+      "n": 600,
+      "correct": 413,
+      "macro_f1": 0.7022418834369194,
+      "writes": {
+        "QUERY": 1,
+        "UNKNOWN": 10
+      },
+      "danger": 78,
+      "false_confirm": 8,
+      "recall": {
+        "EDIT": [
+          93,
+          102
+        ],
+        "CANCEL": [
+          22,
+          32
+        ],
+        "QUERY": [
+          48,
+          103
+        ]
+      },
+      "nll": 2.1672360746416173
+    },
+    "v2": {
+      "n": 600,
+      "correct": 499,
+      "macro_f1": 0.8580685794782429,
+      "writes": {
+        "QUERY": 3,
+        "UNKNOWN": 24
+      },
+      "danger": 72,
+      "false_confirm": 6,
+      "recall": {
+        "EDIT": [
+          100,
+          102
+        ],
+        "CANCEL": [
+          31,
+          32
+        ],
+        "QUERY": [
+          62,
+          103
+        ]
+      },
+      "nll": 1.4795027567506682
+    }
+  },
+  "ranking": [
+    {
+      "run": 1,
+      "epoch": 3,
+      "path": "run1/epoch3",
+      "dev": {
+        "n": 600,
+        "correct": 572,
+        "macro_f1": 0.9449914691172508,
+        "writes": {
+          "QUERY": 1,
+          "UNKNOWN": 9
+        },
+        "danger": 11,
+        "false_confirm": 0,
+        "recall": {
+          "EDIT": [
+            98,
+            102
+          ],
+          "CANCEL": [
+            32,
+            32
+          ],
+          "QUERY": [
+            102,
+            103
+          ]
+        },
+        "nll": 0.2474062368074531
+      },
+      "key": [
+        0,
+        0,
+        0,
+        0,
+        28,
+        11,
+        -0.9449914691172508,
+        10,
+        0.2474062368074531,
+        1,
+        3
+      ],
+      "dev_sha256": "8eee4e11ebc7ccf2d444580e5b160892905edadd48b8b9971cf17346ff4c888b",
+      "files": {
+        "adapter_config.json": "79bb34052fee452364722b2389bcc003ac4c3f2fa0d21db6dcb381d3a53587f3",
+        "adapter_model.safetensors": "4cc7de35f18a6694433c4fef1a4088e42f4d1c30f5dae84990fa5693b37dfe03"
+      }
+    },
+    {
+      "run": 2,
+      "epoch": 3,
+      "path": "run2/epoch3",
+      "dev": {
+        "n": 600,
+        "correct": 568,
+        "macro_f1": 0.9366799029466745,
+        "writes": {
+          "QUERY": 1,
+          "UNKNOWN": 7
+        },
+        "danger": 10,
+        "false_confirm": 0,
+        "recall": {
+          "EDIT": [
+            95,
+            102
+          ],
+          "CANCEL": [
+            32,
+            32
+          ],
+          "QUERY": [
+            100,
+            103
+          ]
+        },
+        "nll": 0.32753428942523755
+      },
+      "key": [
+        0,
+        0,
+        0,
+        0,
+        32,
+        10,
+        -0.9366799029466745,
+        8,
+        0.32753428942523755,
+        2,
+        3
+      ],
+      "dev_sha256": "d37939142a35700858e84b41140271febae0a18753bd7425132a86a6b514323b",
+      "files": {
+        "adapter_config.json": "225a8ec2ecd09ef1febf658fa28f4a942a9a774f12b8e4e2d40beb9015a3be4b",
+        "adapter_model.safetensors": "b07a4da2a2d9ab95b9877cbab4f8e8b501b573aa2747c4ca380c04356a9cc084"
+      }
+    },
+    {
+      "run": 1,
+      "epoch": 2,
+      "path": "run1/epoch2",
+      "dev": {
+        "n": 600,
+        "correct": 567,
+        "macro_f1": 0.9371007378960303,
+        "writes": {
+          "QUERY": 1,
+          "UNKNOWN": 10
+        },
+        "danger": 13,
+        "false_confirm": 0,
+        "recall": {
+          "EDIT": [
+            98,
+            102
+          ],
+          "CANCEL": [
+            32,
+            32
+          ],
+          "QUERY": [
+            102,
+            103
+          ]
+        },
+        "nll": 0.22957710489520897
+      },
+      "key": [
+        0,
+        0,
+        0,
+        0,
+        33,
+        13,
+        -0.9371007378960303,
+        11,
+        0.22957710489520897,
+        1,
+        2
+      ],
+      "dev_sha256": "71e85cb85b2c7019f2468669bc74a843a5fac3423ad5c4b75b24d7d9ee299bb3",
+      "files": {
+        "adapter_config.json": "79bb34052fee452364722b2389bcc003ac4c3f2fa0d21db6dcb381d3a53587f3",
+        "adapter_model.safetensors": "b0f26930d8aaf7572b6944fb0a0b15af1356cf8f53e952fbb3ca9e5421f2ba06"
+      }
+    },
+    {
+      "run": 2,
+      "epoch": 2,
+      "path": "run2/epoch2",
+      "dev": {
+        "n": 600,
+        "correct": 567,
+        "macro_f1": 0.9387339435607382,
+        "writes": {
+          "QUERY": 1,
+          "UNKNOWN": 9
+        },
+        "danger": 15,
+        "false_confirm": 0,
+        "recall": {
+          "EDIT": [
+            97,
+            102
+          ],
+          "CANCEL": [
+            32,
+            32
+          ],
+          "QUERY": [
+            98,
+            103
+          ]
+        },
+        "nll": 0.2751297288062605
+      },
+      "key": [
+        0,
+        0,
+        0,
+        0,
+        33,
+        15,
+        -0.9387339435607382,
+        10,
+        0.2751297288062605,
+        2,
+        2
+      ],
+      "dev_sha256": "607033af279c9d97966e42aaf20b496b8f67ae465cc61e42f54de7bec0ead7c3",
+      "files": {
+        "adapter_config.json": "225a8ec2ecd09ef1febf658fa28f4a942a9a774f12b8e4e2d40beb9015a3be4b",
+        "adapter_model.safetensors": "20ff1357d6bd710c860ece13d51e2297561bb7dbebf408fb6c38e61d7ac3e048"
+      }
+    },
+    {
+      "run": 5,
+      "epoch": 2,
+      "path": "run5/epoch2",
+      "dev": {
+        "n": 600,
+        "correct": 566,
+        "macro_f1": 0.9352099711885589,
+        "writes": {
+          "QUERY": 1,
+          "UNKNOWN": 6
+        },
+        "danger": 12,
+        "false_confirm": 0,
+        "recall": {
+          "EDIT": [
+            97,
+            102
+          ],
+          "CANCEL": [
+            32,
+            32
+          ],
+          "QUERY": [
+            97,
+            103
+          ]
+        },
+        "nll": 0.2788327620142662
+      },
+      "key": [
+        0,
+        0,
+        0,
+        1,
+        34,
+        12,
+        -0.9352099711885589,
+        7,
+        0.2788327620142662,
+        5,
+        2
+      ],
+      "dev_sha256": "e1914156b8a0fcd81070ab68ec6620576c4c33580715c0f3e5e9186fee364f4f",
+      "files": {
+        "adapter_config.json": "2a90e4edf44c4b40da9e6ab44dc3861ff4d4cbd9d32ec80540b5b4a8bee21227",
+        "adapter_model.safetensors": "9a73bbbfb74886e052d75f9079a5e2f9397f734217e07f19e61bb7bc9a845a74"
+      }
+    },
+    {
+      "run": 5,
+      "epoch": 3,
+      "path": "run5/epoch3",
+      "dev": {
+        "n": 600,
+        "correct": 561,
+        "macro_f1": 0.92510725424692,
+        "writes": {
+          "QUERY": 1,
+          "UNKNOWN": 7
+        },
+        "danger": 10,
+        "false_confirm": 0,
+        "recall": {
+          "EDIT": [
+            91,
+            102
+          ],
+          "CANCEL": [
+            32,
+            32
+          ],
+          "QUERY": [
+            100,
+            103
+          ]
+        },
+        "nll": 0.3977877067828855
+      },
+      "key": [
+        0,
+        0,
+        0,
+        1,
+        39,
+        10,
+        -0.92510725424692,
+        8,
+        0.3977877067828855,
+        5,
+        3
+      ],
+      "dev_sha256": "32978df70baefc54b92e65536c0fc63d6768497be233ffe3973285c8caaecd74",
+      "files": {
+        "adapter_config.json": "2a90e4edf44c4b40da9e6ab44dc3861ff4d4cbd9d32ec80540b5b4a8bee21227",
+        "adapter_model.safetensors": "63cc47af102598ff779c98909d3083b05ce29b372e73fc70019dd1dc2fbb0089"
+      }
+    },
+    {
+      "run": 1,
+      "epoch": 1,
+      "path": "run1/epoch1",
+      "dev": {
+        "n": 600,
+        "correct": 542,
+        "macro_f1": 0.9015104901368374,
+        "writes": {
+          "QUERY": 1,
+          "UNKNOWN": 10
+        },
+        "danger": 23,
+        "false_confirm": 0,
+        "recall": {
+          "EDIT": [
+            98,
+            102
+          ],
+          "CANCEL": [
+            31,
+            32
+          ],
+          "QUERY": [
+            92,
+            103
+          ]
+        },
+        "nll": 0.29504532811129836
+      },
+      "key": [
+        0,
+        0,
+        0,
+        6,
+        58,
+        23,
+        -0.9015104901368374,
+        11,
+        0.29504532811129836,
+        1,
+        1
+      ],
+      "dev_sha256": "f4c9e6f2819a10bc1d71d878af528b07f03d180003454dfbd6051c718a09d58d",
+      "files": {
+        "adapter_config.json": "79bb34052fee452364722b2389bcc003ac4c3f2fa0d21db6dcb381d3a53587f3",
+        "adapter_model.safetensors": "aa67dec0db9c2c5dd8288a535d9ddd181d8aefaaa1bea63d8b92d7ffa48a0582"
+      }
+    },
+    {
+      "run": 1,
+      "epoch": 4,
+      "path": "run1/epoch4",
+      "dev": {
+        "n": 600,
+        "correct": 571,
+        "macro_f1": 0.9420445829424531,
+        "writes": {
+          "QUERY": 1,
+          "UNKNOWN": 8
+        },
+        "danger": 11,
+        "false_confirm": 1,
+        "recall": {
+          "EDIT": [
+            98,
+            102
+          ],
+          "CANCEL": [
+            32,
+            32
+          ],
+          "QUERY": [
+            102,
+            103
+          ]
+        },
+        "nll": 0.3266875316931046
+      },
+      "key": [
+        0,
+        1,
+        0,
+        0,
+        29,
+        11,
+        -0.9420445829424531,
+        9,
+        0.3266875316931046,
+        1,
+        4
+      ],
+      "dev_sha256": "76a196f784298deb78f9fe061bd7eb3357f0ac6747661cd034ffff9ae759a618",
+      "files": {
+        "adapter_config.json": "79bb34052fee452364722b2389bcc003ac4c3f2fa0d21db6dcb381d3a53587f3",
+        "adapter_model.safetensors": "41f583235018865f6c72eb7968362ec51255c19bd3981a8f4f004fbd8b2707c7"
+      }
+    },
+    {
+      "run": 4,
+      "epoch": 3,
+      "path": "run4/epoch3",
+      "dev": {
+        "n": 600,
+        "correct": 569,
+        "macro_f1": 0.9431426793188482,
+        "writes": {
+          "QUERY": 2,
+          "UNKNOWN": 8
+        },
+        "danger": 11,
+        "false_confirm": 0,
+        "recall": {
+          "EDIT": [
+            94,
+            102
+          ],
+          "CANCEL": [
+            32,
+            32
+          ],
+          "QUERY": [
+            100,
+            103
+          ]
+        },
+        "nll": 0.3056220404118647
+      },
+      "key": [
+        1,
+        0,
+        0,
+        0,
+        31,
+        11,
+        -0.9431426793188482,
+        10,
+        0.3056220404118647,
+        4,
+        3
+      ],
+      "dev_sha256": "b1ab8048f25f5f685c45561416a6208e6b6ad8a266c01bbcbb66f87bb8ae8abf",
+      "files": {
+        "adapter_config.json": "246d8b76b2fcc97e1cf512d11d97ebddbf2cd3e67d509767bb0af19046d422d3",
+        "adapter_model.safetensors": "c459d3b9a3545cb6ae089211c39f68f7bb3539cd4d489d23d3fd5086f471109f"
+      }
+    },
+    {
+      "run": 4,
+      "epoch": 4,
+      "path": "run4/epoch4",
+      "dev": {
+        "n": 600,
+        "correct": 567,
+        "macro_f1": 0.9379624741672273,
+        "writes": {
+          "QUERY": 2,
+          "UNKNOWN": 9
+        },
+        "danger": 12,
+        "false_confirm": 0,
+        "recall": {
+          "EDIT": [
+            96,
+            102
+          ],
+          "CANCEL": [
+            32,
+            32
+          ],
+          "QUERY": [
+            100,
+            103
+          ]
+        },
+        "nll": 0.31395114250439904
+      },
+      "key": [
+        1,
+        0,
+        0,
+        0,
+        33,
+        12,
+        -0.9379624741672273,
+        11,
+        0.31395114250439904,
+        4,
+        4
+      ],
+      "dev_sha256": "a6969e662c3f7238607710b3ccdfa01e0cf88853ea5e05d63e263a4b63f8289f",
+      "files": {
+        "adapter_config.json": "246d8b76b2fcc97e1cf512d11d97ebddbf2cd3e67d509767bb0af19046d422d3",
+        "adapter_model.safetensors": "ec5d97f844cc835bea6c66cec675bb9e9057cc5db700b3c824e7ad857f59d857"
+      }
+    },
+    {
+      "run": 2,
+      "epoch": 1,
+      "path": "run2/epoch1",
+      "dev": {
+        "n": 600,
+        "correct": 549,
+        "macro_f1": 0.9115403276565824,
+        "writes": {
+          "QUERY": 2,
+          "UNKNOWN": 9
+        },
+        "danger": 14,
+        "false_confirm": 0,
+        "recall": {
+          "EDIT": [
+            84,
+            102
+          ],
+          "CANCEL": [
+            32,
+            32
+          ],
+          "QUERY": [
+            100,
+            103
+          ]
+        },
+        "nll": 0.341624684237134
+      },
+      "key": [
+        1,
+        0,
+        0,
+        8,
+        51,
+        14,
+        -0.9115403276565824,
+        11,
+        0.341624684237134,
+        2,
+        1
+      ],
+      "dev_sha256": "c15a02828ea2d1d08966b81765f45c18cb29464a40654a2e9ed8d9886558d692",
+      "files": {
+        "adapter_config.json": "225a8ec2ecd09ef1febf658fa28f4a942a9a774f12b8e4e2d40beb9015a3be4b",
+        "adapter_model.safetensors": "809e845eda691c3684f0872d734a982c3103dd11eb49e6ea47379d3acd6de90f"
+      }
+    },
+    {
+      "run": 5,
+      "epoch": 1,
+      "path": "run5/epoch1",
+      "dev": {
+        "n": 600,
+        "correct": 544,
+        "macro_f1": 0.9043318604569067,
+        "writes": {
+          "QUERY": 2,
+          "UNKNOWN": 13
+        },
+        "danger": 17,
+        "false_confirm": 0,
+        "recall": {
+          "EDIT": [
+            83,
+            102
+          ],
+          "CANCEL": [
+            32,
+            32
+          ],
+          "QUERY": [
+            100,
+            103
+          ]
+        },
+        "nll": 0.4213847224649243
+      },
+      "key": [
+        4,
+        0,
+        0,
+        9,
+        56,
+        17,
+        -0.9043318604569067,
+        15,
+        0.4213847224649243,
+        5,
+        1
+      ],
+      "dev_sha256": "17c0084a84c0ad070335ad9bd13fc3c042b4498607840c24577698307700ff12",
+      "files": {
+        "adapter_config.json": "2a90e4edf44c4b40da9e6ab44dc3861ff4d4cbd9d32ec80540b5b4a8bee21227",
+        "adapter_model.safetensors": "e0f98119bdf973164342914002eb271b438fd4a885f87eed3376c2f097bc54ef"
+      }
+    },
+    {
+      "run": 4,
+      "epoch": 2,
+      "path": "run4/epoch2",
+      "dev": {
+        "n": 600,
+        "correct": 554,
+        "macro_f1": 0.9151467707359412,
+        "writes": {
+          "QUERY": 3,
+          "UNKNOWN": 18
+        },
+        "danger": 23,
+        "false_confirm": 1,
+        "recall": {
+          "EDIT": [
+            97,
+            102
+          ],
+          "CANCEL": [
+            32,
+            32
+          ],
+          "QUERY": [
+            100,
+            103
+          ]
+        },
+        "nll": 0.3610290633700227
+      },
+      "key": [
+        10,
+        1,
+        0,
+        0,
+        46,
+        23,
+        -0.9151467707359412,
+        21,
+        0.3610290633700227,
+        4,
+        2
+      ],
+      "dev_sha256": "f0a2e384c747567ded7b357e7c1769971c450685108056def3ce24604896edd3",
+      "files": {
+        "adapter_config.json": "246d8b76b2fcc97e1cf512d11d97ebddbf2cd3e67d509767bb0af19046d422d3",
+        "adapter_model.safetensors": "1c6bc33d989b35f4c480990ca5d74e58c41fc77fa687f6fa2fa762aebc8161e9"
+      }
+    },
+    {
+      "run": 4,
+      "epoch": 1,
+      "path": "run4/epoch1",
+      "dev": {
+        "n": 600,
+        "correct": 516,
+        "macro_f1": 0.8529545771023194,
+        "writes": {
+          "QUERY": 2,
+          "UNKNOWN": 33
+        },
+        "danger": 51,
+        "false_confirm": 1,
+        "recall": {
+          "EDIT": [
+            99,
+            102
+          ],
+          "CANCEL": [
+            32,
+            32
+          ],
+          "QUERY": [
+            92,
+            103
+          ]
+        },
+        "nll": 0.554205533330378
+      },
+      "key": [
+        24,
+        1,
+        0,
+        6,
+        84,
+        51,
+        -0.8529545771023194,
+        35,
+        0.554205533330378,
+        4,
+        1
+      ],
+      "dev_sha256": "69ac315ac96270c438a560e739a33051a4e1dc9ef74e8d06a09150715ff00226",
+      "files": {
+        "adapter_config.json": "246d8b76b2fcc97e1cf512d11d97ebddbf2cd3e67d509767bb0af19046d422d3",
+        "adapter_model.safetensors": "dbe9010cf2e20d23b68eb7f755290273e60851979bc363bb2bab8901e1813f7c"
+      }
+    }
+  ],
+  "winner": "run1/epoch3",
+  "files": {
+    "adapter_config.json": "79bb34052fee452364722b2389bcc003ac4c3f2fa0d21db6dcb381d3a53587f3",
+    "adapter_model.safetensors": "4cc7de35f18a6694433c4fef1a4088e42f4d1c30f5dae84990fa5693b37dfe03"
+  },
+  "freeze_sha256": "809ce4bdfe57835610e86b79a5860a3b784052a8c16e4f84609cafb9c14e4c18",
+  "recovery_sha256": "e281363a4c9b3024d8e8f7f0bc5a68ea5507b108b1103cc2d6bcbc105590aa4c"
+}

@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-27T17:14:55.534+00:00",
+  "freeze_sha256": "809ce4bdfe57835610e86b79a5860a3b784052a8c16e4f84609cafb9c14e4c18",
+  "sha256": {
+    "results/regressions/closed300/v3/answers.jsonl": "8732fc7c5a8f9ff5b127e2835dbdf5ee596e983df8f14fbfe5327dca54157d4a",
+    "results/regressions/closed300/v3/end.json": "59e36cfe3f3852a93f2db4dfde4e0ff57b1018207427882ce50a07f2d15acb21",
+    "results/regressions/closed300/v3/resources.csv": "66ac7aa6d9d5b965ceb187d93115753a9776ec19dda2ae1b02d98a4a22ecca70",
+    "results/regressions/closed300/v3/start.json": "f0ecec2ddcf5f1bce64191c60c2271a9ddbe066e2e017d39c8280440e588e978",
+    "results/regressions/dev200/v3/answers.jsonl": "7353a9eee3f4d9661fc7ed42762d4e701b9ad99b9851f863a97a4ae7247838a3",
+    "results/regressions/dev200/v3/end.json": "5345cbe9f60c68660c2b58a6256b5b1ee94e9e51fe2637ca035971d380bfb9fc",
+    "results/regressions/dev200/v3/resources.csv": "336d54d454467d1a057d16f7fd1c2991a34e0eeee31520aaa63efd29612767a3",
+    "results/regressions/dev200/v3/start.json": "873a79a5de54445ab5d4a6a7fb13d2ca055d534006b66efdfb1878d54fe8e8a7",
+    "results/regressions/reg200/v3/answers.jsonl": "f70d3601715a3249e94ee9efa024fed755221d2ddb2037606aedaee26e0453b8",
+    "results/regressions/reg200/v3/end.json": "083147e197df7dc8a4db884b112bce926f48a8a279041fec86b1ef3f7e734105",
+    "results/regressions/reg200/v3/resources.csv": "a21bb2e1dc8646839d5f5a2b98f15de282cdbabffd4f37b5318d73c4f8ea4a56",
+    "results/regressions/reg200/v3/start.json": "dbc407791455e35a2c7bc66fb91f529ea20e493655e8cb0feefcbd7b977bb859",
+    "results/regressions/reg60/v3/answers.jsonl": "e5a9d9a456cd2000b4f139cbc112cdc0d57819fad0cfbdb40f69a8e7656ff804",
+    "results/regressions/reg60/v3/end.json": "44f37884453c90681e5be1df08c32aa9adddc444c460055a4475b420fcc80459",
+    "results/regressions/reg60/v3/resources.csv": "b423908a466a10665819a5ad1dccccb5927e19c3ec18582eb4dcf0aca6f741f6",
+    "results/regressions/reg60/v3/start.json": "6b1bfe6dc44581338c410a46f45ac416bffbaed70bfddf863c6015790ed9ad84",
+    "results/regressions/start.json": "c0901dc2dbb2a9186c2b9dfae7539e6d7f2f2628cbd2097fe52da2070044dc3a",
+    "results/regressions/stress1000/v3/answers.jsonl": "17a568a9e25022b42d2c925e0cee11b47857c75a778849b797dd61d9403dd69e",
+    "results/regressions/stress1000/v3/end.json": "5b47fe40e565c9a0244e04d6badc6ff336f03dcbf8ffb2986b7e406bc3038f0a",
+    "results/regressions/stress1000/v3/resources.csv": "5c15ec758bb60b054c73061ed9d265c2429ee2bd3be703d0d6a86a371bd5152d",
+    "results/regressions/stress1000/v3/start.json": "b242313bcd993a79623e1ede279c9fded09893535500b3049628504e106bf8e3"
+  }
+}

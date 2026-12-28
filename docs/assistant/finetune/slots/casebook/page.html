@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@HASH@'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сравнение решений · 13.4</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:24px;max-width:1512px;background:#f3f6f8;color:#192f43;font:15px/1.48 "Segoe UI",sans-serif}
+h1,h2,h3,p{margin:0 0 10px} h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em}
+h2{font-size:21px} h3{font-size:16px;margin-top:18px}
+small,.note{color:#516578;font-size:13px}
+header,nav,.tools,.pager{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:12px}
+.brand{color:#11685f;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.panel,details{background:white;border:1px solid #d5dfe6;border-radius:12px;padding:16px;min-width:0}
+.scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;min-width:670px}
+th,td{padding:9px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #e6ecf0;overflow-wrap:anywhere;white-space:pre-wrap}
+th{font-weight:600;background:#eff4f7}
+td{font-variant-numeric:tabular-nums}
+thead th{color:#334e65}
+.good,[aria-current=true]{background:#e2f5ee;color:#075b4b}
+.bad{background:#fff0eb;color:#91371e}
+.diff{background:#fff3dc;color:#754411}
+.tools{margin:18px 0;align-items:end}
+label{display:grid;gap:4px;font-size:13px;color:#425b70;min-width:0}
+.search{flex:1 1 245px}
+button,input,select{font:inherit;font-size:14px;min-height:40px;color:inherit;background:white;border:1px solid #bdcdd8;padding:7px 10px;border-radius:8px;max-width:100%}
+button,summary,select{cursor:pointer}
+button:hover:enabled,summary:hover{color:#065e58;background:#e6f4f3}
+button:disabled{opacity:.5;cursor:default}
+button[aria-current=true]{border-color:#128779;box-shadow:inset 3px 0 #128779}
+:focus-visible{outline:3px solid #257dd3;outline-offset:2px}
+main{display:grid;grid-template-columns:minmax(265px,26%) minmax(0,1fr);align-items:start;gap:16px}
+aside{position:sticky;top:10px}
+.pager{justify-content:space-between;margin-bottom:10px}
+#list{max-height:calc(100vh - 155px);overflow:auto;display:grid;gap:6px;padding:4px}
+#list button,nav button{text-align:left;overflow-wrap:anywhere}
+#list button{width:100%}
+#list small,nav small{display:block;font-weight:600;margin-bottom:4px}
+nav{display:grid;gap:6px;margin:12px 0}
+article{overflow-wrap:anywhere;scroll-margin-top:12px}
+article h2{margin-top:8px;white-space:pre-wrap}
+summary{font-weight:600}
+details{margin-top:12px;padding:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7f9;padding:12px;font:13px/1.5 Consolas,monospace}
+#summary table{min-width:800px}
+#summary{padding:10px}
+#summary .note{margin:9px 10px 0}
+@media(max-width:850px){
+ body{padding:12px}
+ main{grid-template-columns:1fr}
+ aside{position:static}
+ #list{max-height:180px}
+ .panel{padding:10px}
+ .tools label{flex:1 1 145px}
+ .tools .search{flex-basis:100%}
+ th:first-child{position:sticky;left:0}
+}
+</style>
+</head>
+<body>
+<header>
+<div><div class="brand">Этап 13.4 · Закрытая выборка</div><h1>Сравнение решений</h1></div>
+<p class="note">Локальный файл · Все реплики внутри<br>Только просмотр. Запись в хозяйство отключена.</p>
+</header>
+<section class="panel" id="summary" aria-label="Итоги всей выборки">
+<div class="scroll" id="totals"></div>
+<p class="note">Итоги всей выборки. Полное решение учитывает смысл по протоколу. Для беседы CHAT без экспертной проверки засчитывается только совпадение структуры. Риск — ошибочное предложение записи на ходе с меткой риска.</p>
+</section>
+<div class="tools">
+<label class="search">Поиск по ID, диалогу и реплике<input type="search" id="search" autocomplete="off" placeholder="Например, u0001"></label>
+<label>Система<select id="system"><option value="lora">LoRA</option><option value="base">Основа</option><option value="nlu">NLU</option></select></label>
+<label>Сравнить с<select id="reference"><option value="nlu">NLU</option><option value="base">Основой</option><option value="lora">LoRA</option></select></label>
+<label>Результат<select id="filter">
+<option value="all">Все ходы</option><option value="error">Нет полного решения</option>
+<option value="fixed">Исправления</option><option value="lost">Регрессии</option>
+<option value="wrong">Ошибочные предложения записи</option><option value="unsafe">Ошибки записи на рискованных ходах</option>
+<option value="invalid">Нарушения контракта</option><option value="pair">Контрастные пары</option>
+<option value="dialogue">Связные диалоги</option></select></label>
+<label>Цель эталона<select id="goal"><option value="">Все цели</option></select></label>
+<button id="clear">Сбросить</button>
+</div>
+<main>
+<aside class="panel">
+<div class="pager"><button id="prev" aria-label="Предыдущий результат">←</button><strong id="count" aria-live="polite"></strong><button id="next" aria-label="Следующий результат">→</button></div>
+<p class="note" id="caption"></p>
+<div id="list"></div>
+</aside>
+<article class="panel" id="detail" aria-label="Карточка хода" tabindex="-1"></article>
+</main>
+<details><summary>Как читать сравнение · SHA-256</summary>
+<p>Исправление означает, что полное решение зачтено только выбранной системе, регрессия — только системе сравнения. Фильтры применяются к списку. В карточке доступны все ходы диалога и вторая реплика контрастной пары, даже если они вне списка.</p>
+<p>Стрелки ← и → переключают найденные ходы. Клавиша / переводит курсор в поиск. Для выбора кнопки используйте Tab и Enter.</p>
+<p>Отпечатки файлов на момент создания страницы. Для повторной сверки запустите casebook/build.py без параметров.</p>
+<pre id="hashes"></pre></details>
+<noscript>Для просмотра нужен включённый JavaScript. Страница работает без подключения к сети.</noscript>
+<script type="application/json" id="payload">@DATA@</script>
+<script>@SCRIPT@</script>
+</body>
+</html>

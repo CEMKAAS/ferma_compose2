@@ -1,0 +1,22 @@
+{
+  "winner": "run3/epoch3",
+  "selection_sha256": "b31fd386b80dd1b70552d4ca8758790e864a84927fe7c7cb18b8bd4a0671698c",
+  "reload_sha256": "d95a2779bce9bb47ab854c2278855c0012e35a21e516e0ea88969c8db4c0a580",
+  "utc": "2026-12-27T00:30:42+00:00",
+  "batch_size": 4,
+  "input_sha256": {
+    "data/closed.jsonl.gz": "d29c78755a209c815f17e747f779deb98504843a1c74b4cb8ea3d836d89b1db9",
+    "data/dev.jsonl": "fd313b8af9d6375cd217a20818b2de12f85e992d0903030b16d3a8b3a7ca114e",
+    "data/reg200.jsonl": "7c1214c80e49f4fb6933fb106b078f6bc309680fed7712deddad8fcccd3fb9b7",
+    "data/reg60.jsonl": "e182dd762f7525f006cc488d995fffdbfa6ec11c4b79cf7c341dc237369123cf",
+    "data/train.jsonl": "9c5619da8b39fad03c093d1532732171053831e2d92e132269a03b1c6305c0af"
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 2060 SUPER",
+    "driver": "621.14",
+    "total_MiB": "8192",
+    "used_MiB": "2842",
+    "free_MiB": "5165",
+    "temp_C": "64.80"
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "verified": true,
+  "local": true,
+  "tokens": true,
+  "selection": {
+    "epochs": 19,
+    "winner": "run3/epoch3",
+    "priority": [
+      0,
+      0,
+      13,
+      -0.9375261880014155,
+      4,
+      0.30630138212942115,
+      3,
+      3
+    ],
+    "reload": {
+      "n": 200,
+      "logits": 3000,
+      "matched": 200,
+      "max_logit_delta": 0.0
+    }
+  },
+  "counts": {
+    "train": 2416,
+    "dev": 200,
+    "reg60": 60,
+    "reg200": 200,
+    "closed": 300
+  },
+  "reg60": {
+    "base": {
+      "correct": 32,
+      "accuracy": 0.5333333333333333,
+      "macro_f1": 0.40149821193299456,
+      "false_writes": {
+        "QUERY": 2,
+        "UNKNOWN": 4
+      }
+    },
+    "previous": {
+      "correct": 58,
+      "accuracy": 0.9666666666666667,
+      "macro_f1": 0.7194444444444444,
+      "false_writes": {
+        "QUERY": 0,
+        "UNKNOWN": 1
+      }
+    },
+    "new": {
+      "correct": 57,
+      "accuracy": 0.95,
+      "macro_f1": 0.7069487179487179,
+      "false_writes": {
+        "QUERY": 0,
+        "UNKNOWN": 3
+      }
+    },
+    "pairs": {
+      "base_to_previous": {
+        "both_wrong": 1,
+        "fixed": 27,
+        "broken": 1,
+        "both_correct": 31
+      },
+      "base_to_new": {
+        "both_wrong": 2,
+        "fixed": 26,
+        "broken": 1,
+        "both_correct": 31
+      },
+      "previous_to_new": {
+        "both_wrong": 1,
+        "fixed": 1,
+        "broken": 2,
+        "both_correct": 56
+      }
+    },
+    "historical": {
+      "base": {
+        "n": 60,
+        "logits": 900,
+        "matched": 60,
+        "max_logit_delta": 0.0
+      },
+      "previous": {
+        "n": 60,
+        "logits": 900,
+        "matched": 60,
+        "max_logit_delta": 0.0
+      }
+    }
+  },
+  "reg200": {
+    "base": {
+      "correct": 100,
+      "accuracy": 0.5,
+      "macro_f1": 0.41840952359555494,
+      "false_writes": {
+        "QUERY": 5,
+        "UNKNOWN": 4
+      }
+    },
+    "previous": {
+      "correct": 174,
+      "accuracy": 0.87,
+      "macro_f1": 0.7878271983724328,
+      "false_writes": {
+        "QUERY": 0,
+        "UNKNOWN": 2
+      }
+    },
+    "new": {
+      "correct": 178,
+      "accuracy": 0.89,
+      "macro_f1": 0.8542692690973458,
+      "false_writes": {
+        "QUERY": 1,
+        "UNKNOWN": 5
+      }
+    },
+    "pairs": {
+      "base_to_previous": {
+        "both_wrong": 24,
+        "fixed": 76,
+        "broken": 2,
+        "both_correct": 98
+      },
+      "base_to_new": {
+        "both_wrong": 16,
+        "fixed": 84,
+        "broken": 6,
+        "both_correct": 94
+      },
+      "previous_to_new": {
+        "both_wrong": 13,
+        "fixed": 13,
+        "broken": 9,
+        "both_correct": 165
+      }
+    },
+    "historical": {
+      "base": {
+        "n": 200,
+        "logits": 3000,
+        "matched": 200,
+        "max_logit_delta": 0.0
+      },
+      "previous": {
+        "n": 200,
+        "logits": 3000,
+        "matched": 200,
+        "max_logit_delta": 0.0
+      }
+    }
+  },
+  "final": {
+    "base": {
+      "correct": 126,
+      "accuracy": 0.42,
+      "macro_f1": 0.427284162412166,
+      "false_writes": {
+        "QUERY": 6,
+        "UNKNOWN": 1
+      }
+    },
+    "previous": {
+      "correct": 234,
+      "accuracy": 0.78,
+      "macro_f1": 0.7916296122823637,
+      "false_writes": {
+        "QUERY": 0,
+        "UNKNOWN": 1
+      }
+    },
+    "new": {
+      "correct": 286,
+      "accuracy": 0.9533333333333334,
+      "macro_f1": 0.950673327343926,
+      "false_writes": {
+        "QUERY": 0,
+        "UNKNOWN": 0
+      }
+    },
+    "pairs": {
+      "base_to_previous": {
+        "both_wrong": 57,
+        "fixed": 117,
+        "broken": 9,
+        "both_correct": 117
+      },
+      "base_to_new": {
+        "both_wrong": 10,
+        "fixed": 164,
+        "broken": 4,
+        "both_correct": 122
+      },
+      "previous_to_new": {
+        "both_wrong": 12,
+        "fixed": 54,
+        "broken": 2,
+        "both_correct": 232
+      }
+    },
+    "decision": {
+      "checks": {
+        "accuracy": true,
+        "macro_f1": true,
+        "recall_EDIT": true,
+        "recall_CANCEL": true,
+        "recall_QUERY": true,
+        "false_writes_QUERY": true,
+        "false_writes_UNKNOWN": true
+      },
+      "success": true,
+      "stretch_285": true
+    },
+    "new_recall": {
+      "EDIT": 0.9591836734693877,
+      "CANCEL": 1.0,
+      "QUERY": 0.9666666666666667
+    }
+  }
+}

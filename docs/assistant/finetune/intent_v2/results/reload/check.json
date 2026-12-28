@@ -1,0 +1,9 @@
+{
+  "matched": 200,
+  "n": 200,
+  "logits": 3000,
+  "max_logit_delta": 0.0,
+  "utc": "2026-12-27T00:30:35+00:00",
+  "selection_sha256": "b31fd386b80dd1b70552d4ca8758790e864a84927fe7c7cb18b8bd4a0671698c",
+  "load_seconds": 12.078
+}

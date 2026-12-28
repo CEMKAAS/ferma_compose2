@@ -1,0 +1,14 @@
+{
+  "selection_sha256": "7aeccb110357d9b1a5f2d9edbd18bcfeab2bdab429d97724eb122e8e27c0e5ef",
+  "utc": "2026-12-26T20:40:57+00:00",
+  "winner": "run3/epoch4",
+  "batch_size": 4,
+  "device": {
+    "name": "NVIDIA GeForce RTX 2060 SUPER",
+    "driver": "621.14",
+    "total_MiB": "8192",
+    "used_MiB": "5668",
+    "free_MiB": "2339",
+    "temp_C": "61.50"
+  }
+}
