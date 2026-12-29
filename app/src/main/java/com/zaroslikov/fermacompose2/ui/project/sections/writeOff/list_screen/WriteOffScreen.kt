@@ -74,6 +74,8 @@ import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingDetai
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingDisposeBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingProductsBrief
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingItem
+import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingScreen
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.RecyclingEntryFields
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.WriteOffType
 
@@ -184,6 +186,16 @@ internal fun WriteOffEntrySheets(
     onIntent: (WriteOffListIntent) -> Unit,
     onTemplateIntent: (TemplateIntent) -> Unit
 ) {
+    val createBatch = rememberSaveable { mutableStateOf(false) }
+    if (createBatch.value) {
+        RecyclingScreen(startCreation = true, dismissLinked = { createBatch.value = false })
+    }
+    state.linkedBatchId?.let { id ->
+        RecyclingScreen(
+            linkedBatchId = id,
+            dismissLinked = { onIntent(WriteOffListIntent.OpenRecyclingDetail(null)) }
+        )
+    }
     state.recyclingDetail()?.let { recycling ->
         if (state.isOpenRecyclingDelete)
             RecyclingDeleteBottomSheet(
@@ -233,7 +245,12 @@ internal fun WriteOffEntrySheets(
         WriteOffEntryBottomSheet(
             colors = state.ui.colors,
             state = state.currentProduct,
-            onIntent = onIntent,
+            onIntent = { intent ->
+                if (intent is WriteOffListIntent.TypeClicked && intent.value == WriteOffType.RECYCLING) {
+                    onIntent(WriteOffListIntent.OpenBottomSheetEntry(false))
+                    createBatch.value = true
+                } else onIntent(intent)
+            },
             onTemplateIntent = onTemplateIntent
         )
 }

@@ -15,10 +15,18 @@ import java.time.temporal.ChronoUnit
 data class RecyclingItem(
     val recycling: DomainRecycling,
     val products: List<RecyclingProductItem>,
-    val ingredients: List<DomainWriteOffTable>
+    val ingredients: List<DomainWriteOffTable>,
+    val interruptedByEvent: Boolean = false
 ) {
+    val isInterrupted: Boolean get() = interruptedByEvent || recycling.interruptedAt != null
+
     /** Названия всей продукции партии — подпись строк сырья в списаниях. */
     val title: String get() = products.joinToString { it.product.title }
+
+    // Старая форма не знает о ручной приёмке, оценке сырья и уже принятой части партии.
+    val usesReceiptForm: Boolean get() = isInterrupted ||
+        ingredients.any { it.priceSuffix != null } ||
+        products.any { it.product.manualReceipt || it.product.unitPrice != null || it.product.count <= 0 }
 }
 
 data class RecyclingProductItem(
@@ -36,6 +44,7 @@ fun DomainRecyclingProduct.readyDateTime(): LocalDateTime? = readyYear?.let {
 
 /** Прогресс считается в минутах от начала переработки (без времени старта — от 00:00 её дня). */
 fun DomainRecyclingWithProducts.toRecyclingItem(now: LocalDateTime = LocalDateTime.now()): RecyclingItem {
+    val moment = recycling.interruptedAt?.let(LocalDateTime::parse) ?: now
     val start = LocalDateTime.of(
         recycling.year, recycling.month, recycling.day,
         recycling.startHour ?: 0, recycling.startMinute ?: 0
@@ -47,15 +56,16 @@ fun DomainRecyclingWithProducts.toRecyclingItem(now: LocalDateTime = LocalDateTi
             val total = ready?.let { ChronoUnit.MINUTES.between(start, it) } ?: 0L
             RecyclingProductItem(
                 product = product,
-                minutesLeft = if (product.isCompleted || ready == null) null
-                else ChronoUnit.MINUTES.between(now, ready).coerceAtLeast(0L),
+                minutesLeft = if (product.isCompleted || isInterrupted || ready == null) null
+                else ChronoUnit.MINUTES.between(moment.truncatedTo(ChronoUnit.MINUTES), ready).coerceAtLeast(0L),
                 progress = when {
                     product.isCompleted || ready == null || total <= 0L -> 1f
-                    else -> (ChronoUnit.MINUTES.between(start, now).toFloat() / total).coerceIn(0f, 1f)
+                    else -> (ChronoUnit.MINUTES.between(start, moment).toFloat() / total).coerceIn(0f, 1f)
                 }
             )
         },
-        ingredients = ingredients
+        ingredients = ingredients,
+        interruptedByEvent = interruptedByEvent
     )
 }
 

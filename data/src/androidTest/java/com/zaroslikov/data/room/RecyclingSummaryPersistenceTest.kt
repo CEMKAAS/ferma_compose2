@@ -8,6 +8,7 @@ import com.zaroslikov.data.room.database.AppDatabase
 import com.zaroslikov.data.room.database.migration.MIGRATION_19_20
 import com.zaroslikov.data.room.database.migration.MIGRATION_20_21
 import com.zaroslikov.data.room.database.migration.MIGRATION_21_22
+import com.zaroslikov.data.room.database.migration.MIGRATION_22_23
 import com.zaroslikov.data.room.repository.RecyclingRepositoryImpl
 import com.zaroslikov.data.room.table.project.ProjectTable
 import com.zaroslikov.domain.models.enums.Suffix
@@ -133,7 +134,7 @@ class RecyclingSummaryPersistenceTest {
             }
 
             Room.databaseBuilder(context, AppDatabase::class.java, databaseName)
-                .addMigrations(MIGRATION_19_20, MIGRATION_20_21, MIGRATION_21_22).build().useDatabase { db ->
+                .addMigrations(MIGRATION_19_20, MIGRATION_20_21, MIGRATION_21_22, MIGRATION_22_23).build().useDatabase { db ->
                     val repository = RecyclingRepositoryImpl(db.recyclingDao())
                     assertEquals(DomainRecyclingSummary(1, 1, 0, 0), repository.observeSummary(1).first())
                     val batchBeforeDisposal = repository.getRecyclingList(1).first().single()
@@ -152,10 +153,34 @@ class RecyclingSummaryPersistenceTest {
                     assertEquals(id, events.single().recyclingId)
                     assertTrue(events.single().endedCurrentCycle)
 
-                    // Старый файл восстанавливает партию и готовую продукцию без событий.
-                    repository.clearAndInsertRecyclingForImport(batches, products)
+                    // В старых файлах ещё нет ни снимков, ни журнала прерываний.
+                    val legacy = batches.map { it.copy(interruptedAt = null, interruption = null) }
+                    repository.clearAndInsertRecyclingForImport(legacy, products)
                     assertEquals(DomainRecyclingSummary(0, 0, 1, 0), repository.observeSummary(1).first())
                     assertTrue(repository.getAllRecyclingInterruptionsForExport().first().isEmpty())
+
+                    // Версии 20–22 сохраняли событие, но без даты прерывания и снимка.
+                    repository.clearAndInsertRecyclingForImport(legacy, products, events)
+                    val stopped = repository.getRecyclingList(1).first().single()
+                    assertTrue(stopped.isInterrupted)
+                    assertTrue(stopped.recycling.interruptedAt == null)
+                    assertTrue(stopped.products.single().isCompleted)
+                    assertTrue(runCatching { repository.updateRecyclingNote(id, 1, "Изменено") }
+                        .exceptionOrNull() is IllegalStateException)
+                    assertEquals(legacy, repository.getAllRecyclingForExport().first())
+                    assertEquals(DomainRecyclingSummary(0, 0, 0, 1), repository.observeSummary(1).first())
+
+                    repository.clearAndInsertRecyclingForImport(
+                        legacy, products, events.map { it.copy(endedCurrentCycle = false) }
+                    )
+                    assertFalse(repository.getRecyclingList(1).first().single().isInterrupted)
+                    assertEquals(DomainRecyclingSummary(0, 0, 1, 1), repository.observeSummary(1).first())
+
+                    // В версии 19 из ветки переработки сохранены только снимки.
+                    repository.clearAndInsertRecyclingForImport(batches, products)
+                    assertEquals(DomainRecyclingSummary(0, 0, 0, 1), repository.observeSummary(1).first())
+                    assertEquals(id, repository.getAllRecyclingInterruptionsForExport().first().single().recyclingId)
+                    assertEquals(id, repository.getInterruptedRecycling(1).first().single().recycling.id)
 
                     repository.clearAndInsertRecyclingForImport(batches, products, events)
                     assertEquals(DomainRecyclingSummary(0, 0, 0, 1), repository.observeSummary(1).first())

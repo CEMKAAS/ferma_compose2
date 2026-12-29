@@ -2,6 +2,8 @@ package com.zaroslikov.data.room.repository
 
 import com.zaroslikov.data.room.dao.RecyclingDao
 import com.zaroslikov.data.room.mapper.dto.shared.toDomainTitleCountSuffix
+import com.zaroslikov.data.room.mapper.toAddDomainMap
+import com.zaroslikov.domain.models.DomainAddTable
 import com.zaroslikov.data.room.mapper.table.toDomainMap
 import com.zaroslikov.data.room.mapper.table.toRoomMap
 import com.zaroslikov.domain.models.dto.shared.DomainTitleCountSuffix
@@ -22,6 +24,19 @@ class RecyclingRepositoryImpl @Inject constructor(
     private val recyclingDao: RecyclingDao
 ) : RecyclingRepository {
 
+    override fun getRecyclingSources(idPT: Long): Flow<List<DomainAddTable>> =
+        recyclingDao.getRecyclingSources(idPT).map { rows -> rows.map { it.toAddDomainMap() } }
+
+    override suspend fun insertRecyclingFromStock(
+        recycling: DomainRecycling,
+        products: List<DomainRecyclingProduct>,
+        ingredients: List<DomainWriteOffTable>,
+        nowIso: String
+    ): Long = recyclingDao.insertRecyclingFromStock(
+        recycling.toRoomMap(), products.withCompleteNow(nowIso), ingredients.map { it.toRoomMap() },
+        LocalDateTime.parse(nowIso)
+    )
+
     override fun getAllRecyclingForExport(): Flow<List<DomainRecycling>> =
         recyclingDao.getAllRecyclingForExport().map { list -> list.map { it.toDomainMap() } }
 
@@ -30,6 +45,36 @@ class RecyclingRepositoryImpl @Inject constructor(
 
     override fun getAllRecyclingInterruptionsForExport(): Flow<List<DomainRecyclingInterruption>> =
         recyclingDao.getAllRecyclingInterruptionsForExport().map { list -> list.map { it.toDomainMap() } }
+
+    override fun getInterruptedRecycling(idPT: Long): Flow<List<DomainRecyclingWithProducts>> =
+        recyclingDao.getInterruptedRecycling(idPT).map { rows ->
+            rows.map { row ->
+                val batch = row.toDomainMap()
+                val snapshot = checkNotNull(batch.interruption)
+                DomainRecyclingWithProducts(batch, snapshot.products, snapshot.ingredients)
+            }
+        }
+
+    override suspend fun receiveRecycling(
+        recyclingId: Long,
+        idPT: Long,
+        products: List<DomainRecyclingProduct>,
+        nowIso: String
+    ): Boolean = recyclingDao.receiveRecycling(
+        recyclingId, idPT, products.map { it.toRoomMap() }, LocalDateTime.parse(nowIso)
+    )
+
+    override suspend fun updateRecyclingNote(recyclingId: Long, idPT: Long, note: String) =
+        recyclingDao.updateRecyclingNote(recyclingId, idPT, note)
+
+    override suspend fun updateRecyclingPrices(recyclingId: Long, idPT: Long, prices: Map<Long, Double?>) =
+        recyclingDao.updateRecyclingPrices(recyclingId, idPT, prices)
+
+    override suspend fun updateRecyclingDeadlines(
+        recyclingId: Long,
+        idPT: Long,
+        products: List<DomainRecyclingProduct>
+    ) = recyclingDao.updateRecyclingDeadlines(recyclingId, idPT, products.map { it.toRoomMap() })
 
     override suspend fun clearAndInsertRecyclingForImport(
         list: List<DomainRecycling>,
@@ -54,11 +99,12 @@ class RecyclingRepositoryImpl @Inject constructor(
         ) { recyclingList, productList, ingredientList ->
             val products = productList.groupBy { it.recyclingId }
             val ingredients = ingredientList.groupBy { it.recyclingId }
-            recyclingList.map { recycling ->
+            recyclingList.map { (recycling, interruptedByEvent) ->
                 DomainRecyclingWithProducts(
                     recycling = recycling.toDomainMap(),
                     products = products[recycling.id].orEmpty().map { it.toDomainMap() },
-                    ingredients = ingredients[recycling.id].orEmpty().map { it.toDomainMap() }
+                    ingredients = ingredients[recycling.id].orEmpty().map { it.toDomainMap() },
+                    interruptedByEvent = interruptedByEvent
                 )
             }
         }
@@ -85,7 +131,7 @@ class RecyclingRepositoryImpl @Inject constructor(
         ingredients = ingredients.map { it.toRoomMap() }
     )
 
-    /** Продукция без даты готовности или с уже наступившим моментом поступает в учёт сразу. */
+    /** Автоматическое поступление применимо только к известному количеству без ручной приёмки. */
     private fun List<DomainRecyclingProduct>.withCompleteNow(nowIso: String) =
         LocalDateTime.parse(nowIso).let { now ->
             map { product ->
@@ -95,7 +141,8 @@ class RecyclingRepositoryImpl @Inject constructor(
                         product.readyHour ?: 0, product.readyMinute ?: 0
                     )
                 }
-                product.toRoomMap() to (ready == null || !ready.isAfter(now))
+                val automatic = !product.manualReceipt && product.count > 0 && product.count.isFinite()
+                product.toRoomMap() to (automatic && (ready == null || !ready.isAfter(now)))
             }
         }
 
@@ -119,6 +166,9 @@ class RecyclingRepositoryImpl @Inject constructor(
 
     override suspend fun completeDueRecycling(nowIso: String) =
         recyclingDao.completeDueRecycling(nowIso)
+
+    override suspend fun completeDueRecycling(nowIso: String, idPT: Long) =
+        recyclingDao.completeDueRecycling(nowIso, idPT)
 
     override suspend fun disposeRecycling(id: Long, note: String): List<DomainWriteOffTable> =
         recyclingDao.disposeRecycling(id, note).map { it.toDomainMap() }

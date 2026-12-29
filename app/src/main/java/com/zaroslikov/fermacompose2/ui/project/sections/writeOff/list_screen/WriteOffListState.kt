@@ -43,6 +43,8 @@ data class WriteOffListState(
     /** Партии переработки проекта с продукцией и сырьём; незавершённая продукция — блок «В переработке». */
     val recyclingItems: List<RecyclingItem> = emptyList(),
     val recyclingDetailId: Long? = null,
+    /** Карточка остаётся открытой до закрытия итога удаления или утилизации. */
+    val linkedBatchId: Long? = null,
     val isOpenRecyclingDelete: Boolean = false,
     /** Удаление открыто из меню карточки сырья, без шторки деталей: отмена закрывает всё. */
     val isRecyclingDeleteDirect: Boolean = false,
@@ -66,6 +68,19 @@ data class WriteOffListState(
 ) : SectionState
 
 fun WriteOffListState.recyclingDetail(): RecyclingItem? = recyclingItems.findRecycling(recyclingDetailId)
+
+internal fun WriteOffListState.withBatchDetail(
+    id: Long?,
+    source: RecyclingItem? = recyclingItems.findRecycling(id)
+): WriteOffListState = copy(
+    linkedBatchId = id.takeIf { source?.usesReceiptForm == true },
+    recyclingDetailId = id.takeUnless { source?.usesReceiptForm == true },
+    isOpenRecyclingDelete = false,
+    isRecyclingDeleteDirect = false,
+    isOpenRecyclingDispose = false,
+    bottomSheetState = bottomSheetState.copy(isOpenDetail = false, isOpenGroup = false, isOpenEntry = false),
+    productDetail = null
+)
 
 data class WriteOffUiState(
     override val colors: List<Color> = listOf(violet_1, violet_2),

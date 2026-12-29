@@ -28,6 +28,9 @@ class TraceGraphBuilderTest {
         private val known = mapOf(
             R.string.trace_board_produced_s to "Произведено: %s",
             R.string.trace_board_stock_s to "Остаток: %s",
+            R.string.trace_board_manual_receipt to "Ручная приёмка",
+            R.string.trace_board_ready to "Готово",
+            R.string.trace_board_ready_until_s to "Зреет до %s",
             Suffix.KILOGRAM.toResId() to "кг",
             Suffix.GRAM.toResId() to "г",
             Suffix.PIECES.toResId() to "шт",
@@ -314,6 +317,42 @@ class TraceGraphBuilderTest {
         assertEquals(listOf("res:rec:5", "res:rec:9"), graph.children["op:rec:5"])
         assertEquals("Сыворотка", graph.node("res:rec:9").title)
         assertEquals("Остаток: 6 кг", graph.product.subtitle)
+    }
+
+    @Test
+    fun `неизвестный выход до ручной приёмки не показывается нулём или созревающим товаром`() {
+        val trace = rawMaterialTrace()
+        val batch = trace.recyclingUsingProduct.single()
+        val pending = batch.products.single().copy(count = 0.0, manualReceipt = true)
+        val manual = batch.copy(products = listOf(pending))
+        val graph = build(trace.copy(recyclingUsingProduct = listOf(manual)))
+        val source = build(DomainProductTrace(recyclingProducingProduct = listOf(manual))).node("src:rec:5")
+        val result = graph.node("res:rec:5")
+
+        assertEquals("—", result.value)
+        assertEquals("—", source.value)
+        assertEquals("4 кг", graph.node("op:rec:5").value)
+        for (node in listOf(result, source, graph.node("op:rec:5"))) {
+            assertEquals("Ручная приёмка", node.caption)
+            assertTrue(node.details.contains(TraceDetail("str:${R.string.trace_board_detail_count}", "—")))
+            assertTrue(node.details.contains(TraceDetail("str:${R.string.trace_board_detail_status}", "Ручная приёмка")))
+        }
+    }
+
+    @Test
+    fun `план ручной приёмки сохраняет количество и отличается от автоматического и готового выхода`() {
+        val trace = rawMaterialTrace()
+        val batch = trace.recyclingUsingProduct.single()
+        val planned = batch.products.single().copy(id = 6, manualReceipt = true)
+        val received = planned.copy(id = 7, isCompleted = true)
+        val mixed = batch.copy(products = batch.products + planned + received)
+        val graph = build(trace.copy(recyclingUsingProduct = listOf(mixed)))
+
+        assertTrue(graph.node("res:rec:5").caption.orEmpty().startsWith("Зреет до "))
+        assertEquals("2 кг", graph.node("res:rec:6").value)
+        assertEquals("Ручная приёмка", graph.node("res:rec:6").caption)
+        assertEquals("Готово", graph.node("res:rec:7").caption)
+        assertEquals("2 кг", graph.node("res:rec:7").value)
     }
 
     @Test

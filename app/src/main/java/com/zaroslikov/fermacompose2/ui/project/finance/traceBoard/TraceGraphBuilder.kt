@@ -225,7 +225,9 @@ class TraceGraphBuilder(private val resourceProvider: ResourceProvider) {
             category = TraceCategory.RECYCLING,
             title = getString(R.string.trace_board_hub_recycling),
             subtitle = date,
-            value = units.mixedAmount(batch.products.map { it.count to it.countSuffix }),
+            value = units.mixedAmount(
+                batch.products.filterNot { it.unknownQuantity }.map { it.count to it.countSuffix }
+            ).ifEmpty { "—" },
             caption = batchStatus(batch),
             details = recyclingDetails(recycling, batch.products)
         )
@@ -394,7 +396,7 @@ class TraceGraphBuilder(private val resourceProvider: ResourceProvider) {
                     kind = TraceNodeKind.RESULT,
                     category = TraceCategory.RECYCLING_RESULT,
                     title = product.title,
-                    value = amountOf(product.count, product.countSuffix),
+                    value = productAmount(product),
                     caption = readyStatus(product),
                     targetProduct = Triple(idPT, product.title, product.countSuffix.conversation4(units.settings)),
                     details = recyclingDetails(recycling, listOf(product))
@@ -538,7 +540,7 @@ class TraceGraphBuilder(private val resourceProvider: ResourceProvider) {
         )
         products.forEach { product ->
             add(TraceDetail(getString(R.string.trace_board_legend_result), product.title))
-            add(TraceDetail(getString(R.string.trace_board_detail_count), amountOf(product.count, product.countSuffix)))
+            add(TraceDetail(getString(R.string.trace_board_detail_count), productAmount(product)))
             add(TraceDetail(getString(R.string.trace_board_detail_status), readyStatus(product)))
             product.category?.takeIf { it.isNotBlank() }?.let {
                 add(TraceDetail(getString(R.string.trace_board_detail_category), it))
@@ -552,8 +554,15 @@ class TraceGraphBuilder(private val resourceProvider: ResourceProvider) {
 
     // ================= Форматирование =================
 
+    private val DomainRecyclingProduct.unknownQuantity: Boolean
+        get() = !isCompleted && count <= 0
+
+    private fun productAmount(product: DomainRecyclingProduct) =
+        if (product.unknownQuantity) "—" else amountOf(product.count, product.countSuffix)
+
     private fun readyStatus(recycling: DomainRecyclingProduct): String {
         if (recycling.isCompleted) return getString(R.string.trace_board_ready)
+        if (recycling.manualReceipt || recycling.unknownQuantity) return getString(R.string.trace_board_manual_receipt)
         val day = recycling.readyDay
         val month = recycling.readyMonth
         val year = recycling.readyYear

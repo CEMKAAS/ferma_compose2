@@ -1,6 +1,7 @@
 package com.zaroslikov.domain.repository
 
 import com.zaroslikov.domain.models.dto.shared.DomainTitleCountSuffix
+import com.zaroslikov.domain.models.DomainAddTable
 import com.zaroslikov.domain.models.table.DomainRecycling
 import com.zaroslikov.domain.models.table.DomainRecyclingInterruption
 import com.zaroslikov.domain.models.table.DomainRecyclingProduct
@@ -10,6 +11,16 @@ import com.zaroslikov.domain.models.table.DomainWriteOffTable
 import kotlinx.coroutines.flow.Flow
 
 interface RecyclingRepository {
+
+    fun getRecyclingSources(idPT: Long): Flow<List<DomainAddTable>>
+
+    /** Сверяет сырьё с остатками в одной транзакции со списанием. Ноль означает нехватку сырья. */
+    suspend fun insertRecyclingFromStock(
+        recycling: DomainRecycling,
+        products: List<DomainRecyclingProduct>,
+        ingredients: List<DomainWriteOffTable>,
+        nowIso: String
+    ): Long
 
     fun getAllRecyclingForExport(): Flow<List<DomainRecycling>>
 
@@ -28,10 +39,30 @@ interface RecyclingRepository {
     /** Партии переработки проекта с продукцией (незавершённая — первой, по дате готовности) и сырьём. */
     fun getRecyclingList(idPT: Long): Flow<List<DomainRecyclingWithProducts>>
 
+    fun getInterruptedRecycling(idPT: Long): Flow<List<DomainRecyclingWithProducts>>
+
+    /** За один раз принимается хотя бы одна плановая позиция и, возможно, дополнительные (id = 0). */
+    suspend fun receiveRecycling(
+        recyclingId: Long,
+        idPT: Long,
+        products: List<DomainRecyclingProduct>,
+        nowIso: String
+    ): Boolean
+
+    suspend fun updateRecyclingNote(recyclingId: Long, idPT: Long, note: String)
+
+    suspend fun updateRecyclingPrices(recyclingId: Long, idPT: Long, prices: Map<Long, Double?>)
+
+    suspend fun updateRecyclingDeadlines(
+        recyclingId: Long,
+        idPT: Long,
+        products: List<DomainRecyclingProduct>
+    )
+
     /**
      * Сохраняет партию, её продукцию и списание сырья одной транзакцией. Продукция без даты
      * готовности (или если момент готовности уже наступил к [nowIso], `yyyy-MM-dd'T'HH:mm`)
-     * сразу попадает в учёт.
+     * сразу попадает в учёт, если количество известно и не нужна ручная приёмка.
      */
     suspend fun insertRecycling(
         recycling: DomainRecycling,
@@ -77,8 +108,10 @@ interface RecyclingRepository {
         dateEnd: String
     ): Flow<List<DomainTitleCountSuffix>>
 
-    /** Завершает всю продукцию, чей момент готовности наступил к [nowIso] (`yyyy-MM-dd'T'HH:mm`). */
+    /** Автоматическая готовность к [nowIso] применяется только в неархивных проектах. */
     suspend fun completeDueRecycling(nowIso: String)
+
+    suspend fun completeDueRecycling(nowIso: String, idPT: Long)
 
     /**
      * Переработка не удалась: сырьё партии [id] списывается в утиль обычными записями

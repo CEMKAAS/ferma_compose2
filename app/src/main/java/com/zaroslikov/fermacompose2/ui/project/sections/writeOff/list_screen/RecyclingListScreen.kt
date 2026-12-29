@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -44,6 +45,7 @@ internal object RecyclingListDestination {
 @Composable
 internal fun RecyclingListScreen(
     navigateBack: () -> Unit,
+    openRecycling: () -> Unit,
     viewModel: WriteOffViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -63,6 +65,11 @@ internal fun RecyclingListScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 item(key = "summary") { RecyclingSummary(counts) }
+                item(key = "journal") {
+                    TextButton(onClick = openRecycling, modifier = Modifier.fillMaxWidth()) {
+                        Text(stringResource(R.string.recycling_open_journal))
+                    }
+                }
                 if (state.recyclingItems.isEmpty()) {
                     item(key = "empty") {
                         EmptyBookmark(

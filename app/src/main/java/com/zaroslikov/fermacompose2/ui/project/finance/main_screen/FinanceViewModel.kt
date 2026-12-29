@@ -38,7 +38,7 @@ class FinanceViewModel @Inject constructor(
 
     init {
         // Продукция из переработки, чья дата готовности наступила, попадает в учёт
-        viewModelScope.launch { recyclingRepository.completeDueRecycling(nowIso()) }
+        viewModelScope.launch { recyclingRepository.completeDueRecycling(nowIso(), itemId) }
         observeData()
     }
 

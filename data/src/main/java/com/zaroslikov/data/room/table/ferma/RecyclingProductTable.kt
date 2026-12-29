@@ -50,5 +50,11 @@ data class RecyclingProductTable(
     @ColumnInfo(name = "add_id")
     val addId: Long?, // строка add_table с полученной продукцией
     @ColumnInfo(name = "idPT")
-    val idPT: Long
+    val idPT: Long,
+    @ColumnInfo(name = "manual_receipt", defaultValue = "0")
+    val manualReceipt: Boolean = false,
+    @ColumnInfo(name = "unit_price")
+    val unitPrice: Double? = null,
+    @ColumnInfo(name = "use_relative_time", defaultValue = "0")
+    val useRelativeTime: Boolean = false
 )

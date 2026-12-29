@@ -4,6 +4,8 @@ import android.net.Uri
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavController
@@ -77,6 +79,7 @@ fun ProjectNavHost(
     modifier: Modifier = Modifier,
     rootNavController: NavController,
     isOpenTemplate: Boolean,
+    openRecycling: () -> Unit,
 ) {
     NavHost(
         navController = navController,
@@ -142,7 +145,13 @@ fun ProjectNavHost(
             route = RecyclingListDestination.routeWithArgs,
             arguments = listOf(navArgument(WarehouseDestination.itemIdArg) { type = NavType.LongType })
         ) {
-            RecyclingListScreen(navigateBack = { navController.popBackStack() })
+            RecyclingListScreen(
+                navigateBack = { navController.popBackStack() },
+                openRecycling = {
+                    navController.popBackStack()
+                    openRecycling()
+                }
+            )
         }
         composable(
             route = WarehouseEditDestination.routeWithArgs,
@@ -239,7 +248,11 @@ fun ProjectNavHost(
                     type = NavType.LongType
                 })
         ) {
+            val handle = it.savedStateHandle
+            val requested by handle.getStateFlow(HomeDestination.openRecycling, false).collectAsStateWithLifecycle()
             SectionWorkspaceScreen(
+                openRecycling = requested,
+                onRecyclingOpened = { handle[HomeDestination.openRecycling] = false },
                 navigationToFirstScreen = { rootNavController.navigate(FirstDestination.route) },
                 navigateToItemCard = {
                     navController.navigate(

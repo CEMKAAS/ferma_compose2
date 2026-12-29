@@ -11,6 +11,7 @@ import com.zaroslikov.data.room.database.migration.MIGRATION_18_19
 import com.zaroslikov.data.room.database.migration.MIGRATION_19_20
 import com.zaroslikov.data.room.database.migration.MIGRATION_20_21
 import com.zaroslikov.data.room.database.migration.MIGRATION_21_22
+import com.zaroslikov.data.room.database.migration.MIGRATION_22_23
 import com.zaroslikov.data.room.mapper.table.toDomainMap
 import com.zaroslikov.data.room.repository.FarmOperationRepositoryImpl
 import com.zaroslikov.data.room.table.project.ProjectTable
@@ -67,7 +68,7 @@ class FarmOperationTest {
 
     private fun open() {
         db = Room.databaseBuilder(context, AppDatabase::class.java, dbName)
-            .addMigrations(MIGRATION_18_19, MIGRATION_19_20, MIGRATION_20_21, MIGRATION_21_22).build()
+            .addMigrations(MIGRATION_18_19, MIGRATION_19_20, MIGRATION_20_21, MIGRATION_21_22, MIGRATION_22_23).build()
         repo = FarmOperationRepositoryImpl(db)
     }
 
@@ -126,7 +127,7 @@ class FarmOperationTest {
             old.version = 18
         }
         open()
-        assertEquals(22, sql.version)
+        assertEquals(23, sql.version)
         assertEquals(27L, number("SELECT _id FROM add_table WHERE idPT=1 AND note='Прежняя запись' AND count=12"))
         assertEquals(0L, rows("farm_operation_table"))
         val saved = repo.commit(prepare(production))
@@ -171,7 +172,7 @@ class FarmOperationTest {
             old.version = version
         }
         open()
-        assertEquals(22, sql.version)
+        assertEquals(23, sql.version)
         assertEquals(FarmReceipt("op", 1, "farm.production.add", "hash", addId = 17), repo.unreported(1).single())
         assertEquals("Water", db.farmOperationDao().note(1, 9)?.note)
         if (version == 20) {

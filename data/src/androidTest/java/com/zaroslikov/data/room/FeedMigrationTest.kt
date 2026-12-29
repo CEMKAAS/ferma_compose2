@@ -8,6 +8,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.zaroslikov.data.room.database.AppDatabase
 import com.zaroslikov.data.room.database.migration.MIGRATION_20_21
 import com.zaroslikov.data.room.database.migration.MIGRATION_21_22
+import com.zaroslikov.data.room.database.migration.MIGRATION_22_23
 import com.zaroslikov.data.room.mapper.table.exportFeed
 import com.zaroslikov.data.room.mapper.table.restoreFeed
 import com.zaroslikov.data.room.table.ferma.FeedBatchTable
@@ -57,11 +58,11 @@ class FeedMigrationTest {
                 original.close()
             }
             val db = Room.databaseBuilder(context, AppDatabase::class.java, file)
-                .addMigrations(MIGRATION_21_22).build()
+                .addMigrations(MIGRATION_21_22, MIGRATION_22_23).build()
             try {
                 assertEquals(snapshot, db.feedDao().exportFeed())
                 val sql = db.openHelper.writableDatabase
-                assertEquals(22, sql.version)
+                assertEquals(23, sql.version)
                 sql.query("SELECT warehouse_card_codes FROM settings_table WHERE idPT=1").use {
                     assertTrue(it.moveToFirst())
                     assertEquals("[]", it.getString(0))
@@ -94,7 +95,7 @@ class FeedMigrationTest {
                 original.close()
             }
             val db = Room.databaseBuilder(context, AppDatabase::class.java, file)
-                .addMigrations(MIGRATION_20_21, MIGRATION_21_22).build()
+                .addMigrations(MIGRATION_20_21, MIGRATION_21_22, MIGRATION_22_23).build()
             try {
                 val dao = db.feedDao()
                 assertEquals(FeedBackup(), dao.exportFeed())

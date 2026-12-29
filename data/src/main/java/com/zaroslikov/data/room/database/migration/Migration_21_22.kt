@@ -3,8 +3,8 @@ package com.zaroslikov.data.room.database.migration
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
-// Версии 19 и 20 выходили с двумя схемами: склад и переработка либо журнал помощника.
-// Миграция 20→21 создаёт только таблицы кормов и подходит для обеих схем.
+// В версиях 19 и 20 встречаются разные схемы склада, переработки и журнала помощника.
+// Миграция 20→21 создаёт только таблицы кормов и подходит для всех этих схем.
 val MIGRATION_21_22 = object : Migration(21, 22) {
     override fun migrate(db: SupportSQLiteDatabase) {
         if ("warehouse_card_codes" !in db.columnsOf("settings_table")) {
@@ -28,10 +28,10 @@ val MIGRATION_21_22 = object : Migration(21, 22) {
         if ("noteId" !in columns) db.execSQL("ALTER TABLE farm_operation_table ADD COLUMN noteId INTEGER")
         if ("previousNoteHash" !in columns) db.execSQL("ALTER TABLE farm_operation_table ADD COLUMN previousNoteHash TEXT")
     }
-
-    private fun SupportSQLiteDatabase.columnsOf(table: String): Set<String> =
-        query("PRAGMA table_info($table)").use { cursor ->
-            val name = cursor.getColumnIndexOrThrow("name")
-            buildSet { while (cursor.moveToNext()) add(cursor.getString(name)) }
-        }
 }
+
+internal fun SupportSQLiteDatabase.columnsOf(table: String): Set<String> =
+    query("PRAGMA table_info($table)").use { cursor ->
+        val name = cursor.getColumnIndexOrThrow("name")
+        buildSet { while (cursor.moveToNext()) add(cursor.getString(name)) }
+    }

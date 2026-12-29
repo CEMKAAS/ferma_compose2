@@ -86,7 +86,7 @@ class AddViewModel @Inject constructor(
 
     init {
         // Продукция из переработки, чья дата готовности наступила, поступает в список
-        viewModelScope.launch { recyclingRepository.completeDueRecycling(nowIso()) }
+        viewModelScope.launch { recyclingRepository.completeDueRecycling(nowIso(), _itemIdPT) }
         loadData()
         loadRecycling()
         loadTemplate(TemplateType.ADD)
@@ -246,9 +246,12 @@ class AddViewModel @Inject constructor(
                 )
                 return@launch
             }
-            if (!isTemplate && id != null && addRepository.isFeedLinked(id)) {
-                showMessage(resourceProvider.getString(R.string.feed_source_locked))
-                return@launch
+            if (!isTemplate && id != null) {
+                if (openLinkedProduct(id)) return@launch
+                if (addRepository.isFeedLinked(id)) {
+                    showMessage(resourceProvider.getString(R.string.feed_source_locked))
+                    return@launch
+                }
             }
             val newState =
                 if (!getState().bottomSheetState.isSaveStateForBottomSheet || id != null) {
@@ -393,10 +396,23 @@ class AddViewModel @Inject constructor(
         }
     }
 
+    /** Связь со складом проверяется и до открытия формы, и перед записью старого черновика. */
+    private suspend fun openLinkedProduct(addId: Long): Boolean {
+        if (!recyclingRepository.isRecycledProduct(addId)) return false
+        val batch = recyclingRepository.getRecyclingList(_itemIdPT).first()
+            .firstOrNull { row -> row.products.any { it.addId == addId } } ?: return true
+        val product = batch.products.first { it.addId == addId }
+        val source = batch.toRecyclingItem()
+        updateState { it.withBatchDetail(batch.recycling.id, product.id, source) }
+        return true
+    }
+
     override fun update() {
         viewModelScope.launch {
+            val current = getState().currentProduct
+            if (openLinkedProduct(current.product.itemId)) return@launch
             try {
-                addRepository.updateAdd(getState().currentProduct.toDomainMap())
+                addRepository.updateAdd(current.toDomainMap())
                 showSnackbar(ProductOperation.EDIT)
                 loadDataForEntryOrEdit(false, null)
             } catch (_: FeedSourceLocked) {

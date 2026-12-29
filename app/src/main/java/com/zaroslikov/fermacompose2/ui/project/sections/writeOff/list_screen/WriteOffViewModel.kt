@@ -29,7 +29,6 @@ import com.zaroslikov.fermacompose2.ui.project.sections.recycling.toRecyclingIte
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.readyDateTime
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.start
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingItem
-import com.zaroslikov.fermacompose2.ui.project.sections.recycling.findRecycling
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.RecyclingForm
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.RecyclingIngredientForm
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.RecyclingProductForm
@@ -180,7 +179,7 @@ class WriteOffViewModel @Inject constructor(
 
     internal suspend fun refreshRecycling() {
         try {
-            recyclingRepository.completeDueRecycling(nowIso())
+            recyclingRepository.completeDueRecycling(nowIso(), _itemIdPT)
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
@@ -211,10 +210,15 @@ class WriteOffViewModel @Inject constructor(
     override fun update() {
         if (getState().currentProduct.product.isRecycling) return updateRecycling()
         stockEntry.save {
+            val product = getState().currentProduct.product
+            writeOffRepository.getItemWriteOff(product.itemId).first().recyclingId?.let {
+                openRecyclingEdit(it)
+                return@save
+            }
             try {
-                writeOffRepository.updateWriteOff(getState().currentProduct.product.updateForSave())
+                writeOffRepository.updateWriteOff(product.updateForSave())
                 if (getState().productDetail != null)
-                    updateState { it.copy(productDetail = getState().currentProduct.product.updateForSave()) }
+                    updateState { it.copy(productDetail = product.updateForSave()) }
                 showSnackbar(ProductOperation.EDIT)
                 loadDataForEntryOrEdit(false, null)
             } catch (_: FeedSourceLocked) {
@@ -342,7 +346,12 @@ class WriteOffViewModel @Inject constructor(
 
     /** Открывает форму ввода в режиме переработки, заполненную партией [recyclingId]. */
     private suspend fun openRecyclingEdit(recyclingId: Long) {
-        val item = getState().recyclingItems.findRecycling(recyclingId) ?: return
+        val item = recyclingRepository.getRecyclingList(_itemIdPT).first()
+            .firstOrNull { it.recycling.id == recyclingId }?.toRecyclingItem() ?: return
+        if (item.usesReceiptForm) {
+            updateState { it.withBatchDetail(recyclingId, item) }
+            return
+        }
         val state = loadDataForPickList().toRecyclingUi(item)
         sendIntent(WriteOffListIntent.RefreshEntryBottomSheetState(true, state))
         state.product.recycling.ingredients.forEach { ingredient ->

@@ -1876,6 +1876,7 @@
     <string name="detail_card_recycling">Получено переработкой из</string>
     <string name="recycling_label">Переработка → %1$s</string>
     <string name="recycling_detail_title">Переработка</string>
+    <string name="recycling_open_journal">Открыть журнал переработки</string>
     <string name="recycling_status_in_progress">В переработке</string>
     <string name="recycling_status_done">Готово</string>
     <string name="recycling_detail_product">Продукция</string>
@@ -1952,6 +1953,7 @@
     <string name="trace_board_batch_from_s">Партия от %s</string>
     <string name="trace_board_batch_deleted">Партия удалена</string>
     <string name="trace_board_ready">Готово</string>
+    <string name="trace_board_manual_receipt">Ручная приёмка</string>
     <string name="trace_board_ready_until_s">Зреет до %s</string>
     <string name="trace_board_ripening">Зреет</string>
     <string name="trace_board_open_board">Открыть доску продукта</string>

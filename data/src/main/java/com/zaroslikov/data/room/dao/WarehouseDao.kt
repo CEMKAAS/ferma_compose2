@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Query
 import com.zaroslikov.data.room.dto.shared.CountSuffixDto
 import com.zaroslikov.data.room.dto.shared.TitleCountSuffixDto
+import com.zaroslikov.data.room.table.ferma.FeedIngredientTable
 import kotlinx.coroutines.flow.Flow
 
 // Feed ingredients remove availability immediately. Their final write-offs only
@@ -39,6 +40,12 @@ internal const val PURCHASE_STOCK = """
 
 @Dao
 interface WarehouseDao {
+    @Query("""
+        SELECT i.* FROM feed_ingredient i JOIN feed_batch b ON b.id = i.batchId
+        WHERE b.projectId = :id AND b.legacyId IS NULL AND i.sourceId IS NOT NULL
+    """)
+    fun getFeedReservations(id: Long): Flow<List<FeedIngredientTable>>
+
     @Query(PRODUCTION_STOCK)
     fun getCurrentBalanceWarehouse(id: Long): Flow<List<TitleCountSuffixDto>>
 

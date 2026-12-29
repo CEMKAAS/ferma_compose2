@@ -1,7 +1,9 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.workspace
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -17,7 +19,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.PrimaryScrollableTabRow
-import androidx.compose.foundation.layout.BoxWithConstraints
 import com.zaroslikov.fermacompose2.ui.project.sections.feed.FeedScreen
 import androidx.compose.material3.TabRowDefaults
 import androidx.compose.material3.Text
@@ -27,7 +28,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -44,15 +47,14 @@ import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.desing.theme.text_10
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.AddScreen
-import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.AddViewModel
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.Page
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.AnimalListScreen
 import com.zaroslikov.fermacompose2.ui.project.sections.expenses.list_screen.ExpensesScreen
-import com.zaroslikov.fermacompose2.ui.project.sections.expenses.list_screen.ExpensesViewModel
+import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingScreen
 import com.zaroslikov.fermacompose2.ui.project.sections.sale.list_screen.SaleScreen
-import com.zaroslikov.fermacompose2.ui.project.sections.sale.list_screen.SaleViewModel
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.WriteOffScreen
-import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.WriteOffViewModel
+import com.zaroslikov.desing.theme.violet_13
+import com.zaroslikov.desing.theme.violet_15
 import com.zaroslikov.desing.theme.white
 import kotlinx.coroutines.launch
 
@@ -61,6 +63,7 @@ object HomeDestination : NavigationDestination {
     override val titleRes = R.string.app_name
     const val itemIdArg = "itemId"
     const val templateArg = "template"
+    const val openRecycling = "openRecycling"
     val routeWithArgs = "$route/{$itemIdArg}?$templateArg={$templateArg}"
 }
 
@@ -71,18 +74,23 @@ fun SectionWorkspaceScreen(
     navigateToItemCard: (Pair<Long, Long>) -> Unit,
     navigateToHerdCard: (Pair<Long, Long>) -> Unit,
     navigationToAnalysis: (Triple<Long, String, Suffix>) -> Unit,
+    openRecycling: Boolean,
+    onRecyclingOpened: () -> Unit,
     viewModel: SectionWorkspaceViewModel = hiltViewModel()
 ) {
     val pages = Page.entries
 
     val pagerState = rememberPagerState(
         pageCount = { pages.size },
-        initialPage = Page.ADD.ordinal
+        initialPage = if (openRecycling) Page.RECYCLING.ordinal else Page.ADD.ordinal
     )
 
     val pageRequest = viewModel.pageRequest
-    LaunchedEffect(pageRequest) {
-        if (pageRequest != null) {
+    LaunchedEffect(pageRequest, openRecycling) {
+        if (openRecycling) {
+            pagerState.scrollToPage(Page.RECYCLING.ordinal)
+            onRecyclingOpened()
+        } else if (pageRequest != null) {
             pagerState.animateScrollToPage(pageRequest)
             viewModel.onPageRequestHandled()
         }
@@ -137,6 +145,7 @@ fun SectionWorkspaceScreen(
                 )
 
                 Page.FEED -> FeedScreen()
+                Page.RECYCLING -> RecyclingScreen()
 
                 Page.ANIMAL -> AnimalListScreen(
                     navigateToItemCard = navigateToItemCard,
@@ -172,7 +181,7 @@ private fun CardSection(
     Card(
         modifier = Modifier
             .clip(RoundedCornerShape(16.dp))
-            .clickable {
+            .selectable(selected = pagerState.currentPage == index, role = Role.Tab) {
                 coroutineScope.launch {
                     pagerState.animateScrollToPage(index)
                 }
@@ -196,7 +205,11 @@ private fun CardSection(
                 shape = RoundedCornerShape(14.dp)
             ) {
                 Column(
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize().then(
+                        if (page == Page.RECYCLING && pagerState.currentPage == index)
+                            Modifier.background(Brush.linearGradient(listOf(violet_13, violet_15)))
+                        else Modifier
+                    ),
                     verticalArrangement = Arrangement.Center,
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {

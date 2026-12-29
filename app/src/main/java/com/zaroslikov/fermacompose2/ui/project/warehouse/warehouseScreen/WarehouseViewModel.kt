@@ -88,7 +88,9 @@ class WarehouseViewModel @Inject constructor(
     ) { recycling, tasks, notes, today ->
         WarehouseRecordCounts(
             counts = mapOf(
-                WarehouseCard.RECYCLING to recycling.count { batch -> batch.products.any { !it.isCompleted } },
+                WarehouseCard.RECYCLING to recycling.count { batch ->
+                    batch.recycling.interruptedAt == null && batch.products.any { !it.isCompleted }
+                },
                 WarehouseCard.TASKS to tasks.size,
                 WarehouseCard.NOTES to notes.size,
             ),
@@ -102,7 +104,7 @@ class WarehouseViewModel @Inject constructor(
 
     suspend fun refreshRecycling() {
         try {
-            recyclingRepository.completeDueRecycling(nowIso())
+            recyclingRepository.completeDueRecycling(nowIso(), itemId)
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {

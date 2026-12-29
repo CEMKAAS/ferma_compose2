@@ -133,13 +133,7 @@ class WriteOffListReduce(
             is WriteOffListIntent.RecyclingStartTime ->
                 state.updateRecycling { it.copy(startTime = intent.value) }.updateValid()
 
-            is WriteOffListIntent.OpenRecyclingDetail ->
-                state.copy(
-                    recyclingDetailId = intent.id,
-                    isOpenRecyclingDelete = false,
-                    isRecyclingDeleteDirect = false,
-                    isOpenRecyclingDispose = false
-                )
+            is WriteOffListIntent.OpenRecyclingDetail -> state.withBatchDetail(intent.id)
 
             is WriteOffListIntent.OpenRecyclingEdit ->
                 state.copy(
@@ -271,7 +265,7 @@ class WriteOffListReduce(
         else {
             val domain = mainList.items.find { it.id == id }
             // Сырьё переработки открывается всей переработкой
-            domain?.recyclingId?.let { return copy(recyclingDetailId = it) }
+            domain?.recyclingId?.let { return withBatchDetail(it) }
             copy(
                 bottomSheetState = bottomSheetState.copy(
                     isOpenDetail = domain?.let { true } ?: false),

@@ -64,7 +64,7 @@ class TraceBoardViewModel @Inject constructor(
             // Созревшие переработки завершаем до показа, иначе доска покажет «зреет до» прошедшей даты.
             // Сбой здесь не должен ронять экран — доска и так покажет актуальные данные
             try {
-                recyclingRepository.completeDueRecycling(nowIso())
+                recyclingRepository.completeDueRecycling(nowIso(), idPT)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

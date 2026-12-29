@@ -59,6 +59,7 @@ import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingDetai
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingInProgressBlock
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingProductDeleteBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingItem
+import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingScreen
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.associateByAddId
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.inProgressOnlyGroups
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.rawText
@@ -125,6 +126,12 @@ fun AddScreen(
                     viewModel.onIntent(AddListIntent.OpenRecyclingDetail(id, productId))
                 }
             )
+            state.linkedBatchId?.let { id ->
+                RecyclingScreen(
+                    linkedBatchId = id,
+                    dismissLinked = { viewModel.onIntent(AddListIntent.OpenRecyclingDetail(null)) }
+                )
+            }
             state.recyclingDetail()?.let { recycling ->
                 val productId = state.recyclingDetailProductId
                 if (state.isOpenRecyclingDelete && productId != null)
@@ -640,5 +647,5 @@ fun WarningCard2() {
 }
 
 enum class Page {
-    WRITE_OFF, SALE, ADD, EXPENSES, FEED, ANIMAL
+    WRITE_OFF, SALE, ADD, EXPENSES, FEED, RECYCLING, ANIMAL
 }
