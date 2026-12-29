@@ -2,6 +2,8 @@ package com.zaroslikov.fermacompose2.ui.navigation
 
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavController
 import androidx.navigation.NavHostController
@@ -59,6 +61,7 @@ fun ProjectNavHost(
     modifier: Modifier = Modifier,
     rootNavController: NavController,
     isOpenTemplate: Boolean,
+    openRecycling: () -> Unit,
 ) {
     NavHost(
         navController = navController,
@@ -72,6 +75,7 @@ fun ProjectNavHost(
             })
         ) {
             WarehouseScreen(
+                openRecycling = openRecycling,
                 navigateToStart = {
                     rootNavController.navigate(FirstDestination.route) {
                         popUpTo(0) {
@@ -166,7 +170,11 @@ fun ProjectNavHost(
                     type = NavType.LongType
                 })
         ) {
+            val handle = it.savedStateHandle
+            val requested by handle.getStateFlow(HomeDestination.openRecycling, false).collectAsStateWithLifecycle()
             SectionWorkspaceScreen(
+                openRecycling = requested,
+                onRecyclingOpened = { handle[HomeDestination.openRecycling] = false },
                 navigationToFirstScreen = { rootNavController.navigate(FirstDestination.route) },
                 navigateToItemCard = {
                     navController.navigate(

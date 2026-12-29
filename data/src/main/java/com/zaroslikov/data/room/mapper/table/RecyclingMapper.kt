@@ -4,6 +4,8 @@ import com.zaroslikov.data.room.table.ferma.RecyclingProductTable
 import com.zaroslikov.data.room.table.ferma.RecyclingTable
 import com.zaroslikov.domain.models.table.DomainRecycling
 import com.zaroslikov.domain.models.table.DomainRecyclingProduct
+import com.zaroslikov.domain.models.table.RecyclingInterruption
+import kotlinx.serialization.json.Json
 
 fun DomainRecycling.toRoomMap(): RecyclingTable = RecyclingTable(
     id = id,
@@ -13,6 +15,8 @@ fun DomainRecycling.toRoomMap(): RecyclingTable = RecyclingTable(
     startHour = startHour,
     startMinute = startMinute,
     note = note,
+    interruptedAt = interruptedAt,
+    interruptionJson = interruption?.let { Json.encodeToString(RecyclingInterruption.serializer(), it) },
     idPT = idPT
 )
 
@@ -24,6 +28,8 @@ fun RecyclingTable.toDomainMap(): DomainRecycling = DomainRecycling(
     startHour = startHour,
     startMinute = startMinute,
     note = note,
+    interruptedAt = interruptedAt,
+    interruption = interruptionJson?.let { Json.decodeFromString(RecyclingInterruption.serializer(), it) },
     idPT = idPT
 )
 
@@ -41,6 +47,9 @@ fun DomainRecyclingProduct.toRoomMap(): RecyclingProductTable = RecyclingProduct
     readyMinute = readyMinute,
     isCompleted = isCompleted,
     addId = addId,
+    manualReceipt = manualReceipt,
+    unitPrice = unitPrice,
+    useRelativeTime = useRelativeTime,
     idPT = idPT
 )
 
@@ -58,5 +67,8 @@ fun RecyclingProductTable.toDomainMap(): DomainRecyclingProduct = DomainRecyclin
     readyMinute = readyMinute,
     isCompleted = isCompleted,
     addId = addId,
+    manualReceipt = manualReceipt,
+    unitPrice = unitPrice,
+    useRelativeTime = useRelativeTime,
     idPT = idPT
 )

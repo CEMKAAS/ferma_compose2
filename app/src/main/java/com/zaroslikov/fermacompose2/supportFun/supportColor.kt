@@ -53,6 +53,7 @@ import com.zaroslikov.fermacompose2.ui.incubator_project.main_screen.Destination
 import com.zaroslikov.fermacompose2.ui.project.mainScreen.Destination
 import com.zaroslikov.fermacompose2.ui.project.mainScreen.Destination.*
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.Page
+import com.zaroslikov.fermacompose2.ui.project.sections.recycling.ProcessingPurple
 import com.zaroslikov.fermacompose2.violet_1
 import com.zaroslikov.fermacompose2.violet_2
 import com.zaroslikov.fermacompose2.violet_3
@@ -74,6 +75,7 @@ fun Page.toColorList(): Color {
         Page.EXPENSES -> orang_1
         Page.SALE -> blue_1
         Page.WRITE_OFF -> violet_1
+        Page.RECYCLING -> ProcessingPurple
         Page.ANIMAL -> animal_1
     }
 }

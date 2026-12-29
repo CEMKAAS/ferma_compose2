@@ -81,7 +81,7 @@ class AddViewModel @Inject constructor(
 
     init {
         // Продукция из переработки, чья дата готовности наступила, поступает в список
-        viewModelScope.launch { recyclingRepository.completeDueRecycling(nowIso()) }
+        viewModelScope.launch { recyclingRepository.completeDueRecycling(nowIso(), _itemIdPT) }
         loadData()
         loadRecycling()
         loadTemplate(TemplateType.ADD)
@@ -236,6 +236,7 @@ class AddViewModel @Inject constructor(
                 )
                 return@launch
             }
+            if (!isTemplate && id != null && openLinkedProduct(id)) return@launch
             val newState =
                 if (!getState().bottomSheetState.isSaveStateForBottomSheet || id != null) {
                     val baseState = loadDataForPickList()
@@ -379,9 +380,22 @@ class AddViewModel @Inject constructor(
         }
     }
 
+    /** Связь со складом проверяется и до открытия формы, и перед записью старого черновика. */
+    private suspend fun openLinkedProduct(addId: Long): Boolean {
+        if (!recyclingRepository.isRecycledProduct(addId)) return false
+        val batch = recyclingRepository.getRecyclingList(_itemIdPT).first()
+            .firstOrNull { row -> row.products.any { it.addId == addId } } ?: return true
+        val product = batch.products.first { it.addId == addId }
+        val source = batch.toRecyclingItem()
+        updateState { it.withBatchDetail(batch.recycling.id, product.id, source) }
+        return true
+    }
+
     override fun update() {
         viewModelScope.launch {
-            addRepository.updateAdd(getState().currentProduct.toDomainMap())
+            val current = getState().currentProduct
+            if (openLinkedProduct(current.product.itemId)) return@launch
+            addRepository.updateAdd(current.toDomainMap())
             showSnackbar(ProductOperation.EDIT)
             loadDataForEntryOrEdit(false, null)
         }

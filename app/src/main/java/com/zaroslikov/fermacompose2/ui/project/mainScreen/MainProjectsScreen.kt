@@ -21,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.compose.currentBackStackEntryAsState
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.gray_6
 import com.zaroslikov.fermacompose2.supportFun.toColorList
@@ -31,6 +32,8 @@ import com.zaroslikov.fermacompose2.ui.elements.BottomBarButton
 import com.zaroslikov.fermacompose2.ui.incubator_project.main_screen.MainIncubatorDestination
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.navigation.ProjectNavHost
+import com.zaroslikov.fermacompose2.ui.project.sections.workspace.HomeDestination
+import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseDestination
 
 
 object MainProjectsDestination : NavigationDestination {
@@ -51,6 +54,23 @@ fun MainProjectScreen(
 
     val startDestination = if (ioOpenTemplate) Destination.MAGAZINE else Destination.WAREHOUSE
     var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
+    val entry by projectNavController.currentBackStackEntryAsState()
+    val selectedTab = when (entry?.destination?.route) {
+        HomeDestination.routeWithArgs -> Destination.MAGAZINE.ordinal
+        WarehouseDestination.routeWithArgs -> Destination.WAREHOUSE.ordinal
+        else -> selectedDestination
+    }
+
+    fun selectDestination(destination: Destination) {
+        projectNavController.navigate(route = destination.toNav(itemPT)) {
+            popUpTo(projectNavController.graph.findStartDestination().id) {
+                saveState = true
+            }
+            launchSingleTop = true
+            restoreState = true
+        }
+        selectedDestination = destination.ordinal
+    }
 
     Scaffold(
         contentWindowInsets = WindowInsets(0),
@@ -65,20 +85,11 @@ fun MainProjectScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.SpaceAround
                     ) {
-                        Destination.entries.forEachIndexed { index, destination ->
+                        Destination.entries.forEach { destination ->
                             BottomBarButton(
                                 destination = destination.ordinal,
-                                index = selectedDestination,
-                                onClick = {
-                                    projectNavController.navigate(route = destination.toNav(itemPT)) {
-                                        popUpTo(projectNavController.graph.findStartDestination().id) {
-                                            saveState = true
-                                        }
-                                        launchSingleTop = true
-                                        restoreState = true
-                                    }
-                                    selectedDestination = index
-                                },
+                                index = selectedTab,
+                                onClick = { selectDestination(destination) },
                                 colors = destination.toColorList(),
                                 drawableRes = destination.toDrawRes(),
                                 stringRes = destination.toResId()
@@ -94,6 +105,10 @@ fun MainProjectScreen(
             isOpenTemplate = ioOpenTemplate,
             rootNavController = rootNavController,
             navController = projectNavController,
+            openRecycling = {
+                selectDestination(Destination.MAGAZINE)
+                projectNavController.currentBackStackEntry?.savedStateHandle?.set(HomeDestination.openRecycling, true)
+            },
             itemPT = itemPT
         )
     }

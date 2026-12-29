@@ -38,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
@@ -106,6 +107,8 @@ import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.elements.AdsCard
 import com.zaroslikov.fermacompose2.ui.warehouse.WarehouseViewModel
 import com.zaroslikov.fermacompose2.violet_1
+import com.zaroslikov.fermacompose2.violet_12
+import com.zaroslikov.fermacompose2.violet_13
 import com.zaroslikov.fermacompose2.white
 import io.appmetrica.analytics.AppMetrica
 
@@ -119,6 +122,7 @@ object WarehouseDestination : NavigationDestination {
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WarehouseScreen(
+    openRecycling: () -> Unit,
     navigateToStart: () -> Unit,
     navigateToEdit: (Long) -> Unit,
     navigateToNote: (Long) -> Unit,
@@ -127,6 +131,7 @@ fun WarehouseScreen(
     viewModel: WarehouseViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val activeCount by viewModel.activeRecyclingCount.collectAsStateWithLifecycle(initialValue = null)
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
 
     Scaffold(
@@ -148,18 +153,22 @@ fun WarehouseScreen(
                 modifier = Modifier.padding(innerPadding),
             )
         else
-            if (state.productList.isEmpty() && state.expensesList.isEmpty() && state.fastAddList.isEmpty())
-                EmptyBookmark(
-                    modifier = Modifier.padding(innerPadding),
-                    iconRes = R.drawable.baseline_warehouse_24,
-                    title = R.string.warehouse_screen_welcome,
-                    supportText = R.string.warehouse_screen_welcome_support_text,
-                    supportSecondText = R.string.warehouse_screen_welcome_support_second_text,
-                    iconColor = blue_4,
-                    backgroundColor = blue_3,
-                )
-            else
+            if (state.productList.isEmpty() && state.expensesList.isEmpty() && state.fastAddList.isEmpty()) {
+                Column(Modifier.modifierScreen(innerPadding)) {
+                    WarehouseRecyclingCard(activeCount, openRecycling)
+                    EmptyBookmark(
+                        iconRes = R.drawable.baseline_warehouse_24,
+                        title = R.string.warehouse_screen_welcome,
+                        supportText = R.string.warehouse_screen_welcome_support_text,
+                        supportSecondText = R.string.warehouse_screen_welcome_support_second_text,
+                        iconColor = blue_4,
+                        backgroundColor = blue_3,
+                    )
+                }
+            } else
                 WarehouseContainer(
+                    activeCount = activeCount,
+                    openRecycling = openRecycling,
                     modifier = Modifier.modifierScreen(innerPadding),
                     state = state,
                     onFastAddClick = { viewModel.onIntent(WarehouseIntent.FastAddClicked(it)) },
@@ -198,7 +207,27 @@ fun WarehouseScreen(
 }
 
 @Composable
+private fun WarehouseRecyclingCard(activeCount: Int?, onClick: () -> Unit) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp))
+            .background(Brush.linearGradient(listOf(violet_13, violet_12)))
+            .clickable(onClick = onClick).padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Icon(painterResource(R.drawable.baseline_autorenew_24), null, tint = white)
+        Text(stringResource(R.string.recycling_detail_title), Modifier.weight(1f),
+            style = text_16, fontWeight = FontWeight.Bold, color = white)
+        if (activeCount != null) {
+            Text("В работе · $activeCount", style = text_14, color = white)
+        }
+    }
+}
+
+@Composable
 private fun WarehouseContainer(
+    activeCount: Int?,
+    openRecycling: () -> Unit,
     modifier: Modifier = Modifier,
     state: WarehouseState,
     onShowAllProduct: (Boolean) -> Unit,
@@ -213,6 +242,7 @@ private fun WarehouseContainer(
             .padding(bottom = 10.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
+        WarehouseRecyclingCard(activeCount, openRecycling)
         if (!state.isArchive)
             FastAdd(
                 isShowFastAddProduct = state.isShowFastAddProduct, list = state.fastAddList,

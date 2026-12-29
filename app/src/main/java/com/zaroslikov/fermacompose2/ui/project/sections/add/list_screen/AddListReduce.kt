@@ -31,12 +31,7 @@ class AddListReduce(private val resourceProvider: ResourceProvider) :
             )
 
             is AddListIntent.RecyclingLoaded -> state.copy(recyclingItems = intent.value)
-            is AddListIntent.OpenRecyclingDetail ->
-                state.copy(
-                    recyclingDetailId = intent.id,
-                    recyclingDetailProductId = intent.productId,
-                    isOpenRecyclingDelete = false
-                )
+            is AddListIntent.OpenRecyclingDetail -> state.withBatchDetail(intent.id, intent.productId)
 
             is AddListIntent.OpenRecyclingDelete -> state.copy(isOpenRecyclingDelete = intent.value)
 

@@ -38,5 +38,9 @@ data class RecyclingTable(
     @ColumnInfo(name = "note")
     val note: String,
     @ColumnInfo(name = "idPT")
-    val idPT: Long
+    val idPT: Long,
+    @ColumnInfo(name = "interrupted_at")
+    val interruptedAt: String? = null,
+    @ColumnInfo(name = "interruption_json")
+    val interruptionJson: String? = null
 )

@@ -2,6 +2,8 @@ package com.zaroslikov.domain.models.table
 
 import com.zaroslikov.domain.models.enums.Suffix
 import kotlinx.serialization.Serializable
+import java.time.LocalDateTime
+import java.time.format.DateTimeParseException
 
 /**
  * Партия переработки: сырьё списывается (строки write_off с [id] в `recyclingId`),
@@ -17,7 +19,30 @@ data class DomainRecycling(
     val startHour: Int? = null,
     val startMinute: Int? = null,
     val note: String = "",
-    val idPT: Long
+    val idPT: Long,
+    /** Снимок хранится с партией и попадает в резервную копию, не участвуя в остатках. */
+    val interruptedAt: String? = null,
+    val interruption: RecyclingInterruption? = null
+) {
+    init {
+        // Проверяем при чтении файла, до замены таблиц хозяйства.
+        require((interruptedAt == null) == (interruption == null)) {
+            "Дата прерывания и снимок партии должны присутствовать вместе"
+        }
+        if (interruptedAt != null) {
+            try {
+                LocalDateTime.parse(interruptedAt)
+            } catch (error: DateTimeParseException) {
+                throw IllegalArgumentException("Некорректная дата прерывания партии", error)
+            }
+        }
+    }
+}
+
+@Serializable
+data class RecyclingInterruption(
+    val products: List<DomainRecyclingProduct>,
+    val ingredients: List<DomainWriteOffTable>
 )
 
 /**
@@ -41,7 +66,12 @@ data class DomainRecyclingProduct(
     val readyMinute: Int? = null,
     val isCompleted: Boolean = false,
     val addId: Long? = null,
-    val idPT: Long
+    val idPT: Long,
+    /** Срок — ориентир. До явной приёмки даже просроченный план не попадает на склад. */
+    val manualReceipt: Boolean = false,
+    /** Цена одной единицы [countSuffix], null при отсутствии оценки. */
+    val unitPrice: Double? = null,
+    val useRelativeTime: Boolean = false
 )
 
 /** Партия переработки целиком: продукция и списанное сырьё. */

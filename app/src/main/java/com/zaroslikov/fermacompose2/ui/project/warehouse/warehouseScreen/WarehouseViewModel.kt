@@ -40,6 +40,7 @@ import com.zaroslikov.fermacompose2.utils.ResourceProvider
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -68,9 +69,15 @@ class WarehouseViewModel @Inject constructor(
 
     private val itemId: Long = checkNotNull(savedStateHandle[WarehouseDestination.itemIdArg])
 
+    val activeRecyclingCount = recyclingRepository.getRecyclingList(itemId).map { batches ->
+        batches.count { batch ->
+            batch.recycling.interruptedAt == null && batch.products.any { !it.isCompleted }
+        }
+    }
+
     init {
         // Продукция из переработки, чья дата готовности наступила, поступает на склад
-        viewModelScope.launch { recyclingRepository.completeDueRecycling(nowIso()) }
+        viewModelScope.launch { recyclingRepository.completeDueRecycling(nowIso(), itemId) }
         loadData()
     }
 

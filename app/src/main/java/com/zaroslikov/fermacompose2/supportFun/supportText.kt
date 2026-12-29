@@ -116,6 +116,7 @@ fun Page.toResId(): Int {
         Page.SALE -> R.string.sale_screen_title2
         Page.EXPENSES -> R.string.expenses_screen_title2
         Page.WRITE_OFF -> R.string.write_off_screen_title2
+        Page.RECYCLING -> R.string.recycling_detail_title
         Page.ANIMAL -> R.string.animal_screen_title2
     }
 }

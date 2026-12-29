@@ -39,6 +39,8 @@ data class AddListState(
     /** Партии переработки: незавершённая продукция — блок «В переработке» над списком. */
     val recyclingItems: List<RecyclingItem> = emptyList(),
     val recyclingDetailId: Long? = null,
+    /** Карточка остаётся открытой до закрытия итога, даже если партия уже удалена. */
+    val linkedBatchId: Long? = null,
     /** Товар партии, по которому нажали, — в деталях показывается только он. */
     val recyclingDetailProductId: Long? = null,
     val isOpenRecyclingDelete: Boolean = false,
@@ -61,6 +63,19 @@ data class AddListState(
 ) : SectionState
 
 fun AddListState.recyclingDetail(): RecyclingItem? = recyclingItems.findRecycling(recyclingDetailId)
+
+internal fun AddListState.withBatchDetail(
+    id: Long?,
+    productId: Long? = null,
+    source: RecyclingItem? = recyclingItems.findRecycling(id)
+): AddListState = copy(
+    linkedBatchId = id.takeIf { source?.usesReceiptForm == true },
+    recyclingDetailId = id.takeUnless { source?.usesReceiptForm == true },
+    recyclingDetailProductId = productId,
+    isOpenRecyclingDelete = false,
+    bottomSheetState = bottomSheetState.copy(isOpenDetail = false, isOpenGroup = false, isOpenEntry = false),
+    productDetail = null
+)
 
 data class AddUiState(
     override val colors: List<Color> = listOf(price_green, green_shamrock),

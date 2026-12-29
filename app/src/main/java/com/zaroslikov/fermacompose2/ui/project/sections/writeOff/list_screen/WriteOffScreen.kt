@@ -67,6 +67,8 @@ import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingDetai
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingDisposeBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingProductsBrief
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingItem
+import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingScreen
+import androidx.compose.runtime.saveable.rememberSaveable
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.RecyclingEntryFields
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.WriteOffType
 
@@ -90,6 +92,10 @@ fun WriteOffScreen(
     val primeColor = violet_1
     val priceSuffix = state.settings.currencySuffix
     val writeOffBoolean = state.isNotProduction
+    val createBatch = rememberSaveable { mutableStateOf(false) }
+    if (createBatch.value) {
+        RecyclingScreen(startCreation = true, dismissLinked = { createBatch.value = false })
+    }
     val iconRes = state.ui.iconRes
 
     val eventFlow = viewModel.navigation
@@ -149,6 +155,12 @@ fun WriteOffScreen(
                     viewModel.onIntent(WriteOffListIntent.OpenRecyclingDetail(it))
                 }
             )
+            state.linkedBatchId?.let { id ->
+                RecyclingScreen(
+                    linkedBatchId = id,
+                    dismissLinked = { viewModel.onIntent(WriteOffListIntent.OpenRecyclingDetail(null)) }
+                )
+            }
             state.recyclingDetail()?.let { recycling ->
                 if (state.isOpenRecyclingDelete)
                     RecyclingDeleteBottomSheet(
@@ -198,7 +210,12 @@ fun WriteOffScreen(
                 WriteOffEntryBottomSheet(
                     colors = colors,
                     state = state.currentProduct,
-                    onIntent = viewModel::onIntent,
+                    onIntent = { intent ->
+                        if (intent is WriteOffListIntent.TypeClicked && intent.value == WriteOffType.RECYCLING) {
+                            viewModel.onIntent(WriteOffListIntent.OpenBottomSheetEntry(false))
+                            createBatch.value = true
+                        } else viewModel.onIntent(intent)
+                    },
                     onTemplateIntent = viewModel::onTemplateIntent
                 )
             if (state.bottomSheetState.isOpenGroup)

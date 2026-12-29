@@ -137,7 +137,8 @@ private fun RecyclingProgressCard(
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f, fill = false)
                         )
-                    CountColorCard(product.count, product.countSuffix, product.countSuffix.toColorList())
+                    if (product.count > 0) CountColorCard(product.count, product.countSuffix, product.countSuffix.toColorList())
+                    else Text("—", style = text_14)
                 }
             }
             product.category?.takeIf { it.isNotBlank() }?.let {
@@ -261,7 +262,8 @@ fun RecyclingProductsBrief(item: RecyclingItem) {
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false)
                     )
-                    CountColorCard(product.count, product.countSuffix, product.countSuffix.toColorList())
+                    if (product.count > 0) CountColorCard(product.count, product.countSuffix, product.countSuffix.toColorList())
+                    else Text("—", style = text_14)
                 }
                 if (product.isCompleted)
                     CardClips(

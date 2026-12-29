@@ -1,0 +1,334 @@
+package com.zaroslikov.fermacompose2.ui.project.sections.recycling
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.zaroslikov.fermacompose2.black_2
+import com.zaroslikov.fermacompose2.R
+import com.zaroslikov.fermacompose2.blue_3
+import com.zaroslikov.fermacompose2.blue_16
+import com.zaroslikov.fermacompose2.ghostly_white
+import com.zaroslikov.fermacompose2.grey_2
+import com.zaroslikov.fermacompose2.marengo
+import com.zaroslikov.fermacompose2.orang_2
+import com.zaroslikov.fermacompose2.orang_3
+import com.zaroslikov.fermacompose2.violet_10
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import kotlin.math.roundToInt
+
+private val journalTime = DateTimeFormatter.ofPattern("d MMMM, HH:mm", Locale.forLanguageTag("ru"))
+
+private fun Int.batchForm(one: String, few: String, many: String) = when {
+    this % 100 in 11..14 -> many
+    this % 10 == 1 -> one
+    this % 10 in 2..4 -> few
+    else -> many
+}
+
+internal fun searchSummary(count: Int) = if (count == 1) "Найдена одна партия"
+else count.batchForm("Найдена $count партия", "Найдены $count партии", "Найдено $count партий")
+
+internal fun showBatchesLabel(count: Int) = "Показать $count " + count.batchForm("партию", "партии", "партий")
+
+internal fun RecyclingItem.matchesJournal(query: String, completed: Boolean): Boolean {
+    if (recycling.interruptedAt != null || products.isEmpty()) return false
+    if (products.all { it.product.isCompleted } != completed) return false
+    val term = query.trim()
+    return term.isEmpty() || products.any { it.product.title.contains(term, ignoreCase = true) } ||
+        ingredients.any { it.title.contains(term, ignoreCase = true) }
+}
+
+@Composable
+internal fun RecyclingJournal(
+    items: List<RecyclingItem>,
+    archived: Boolean,
+    onOpen: (Long) -> Unit,
+    onCreate: () -> Unit,
+    onHistory: () -> Unit
+) {
+    var search by rememberSaveable { mutableStateOf("") }
+    var completed by rememberSaveable { mutableStateOf(false) }
+    var filters by rememberSaveable { mutableStateOf(false) }
+    val visible = remember(items, search, completed) { items.filter { it.matchesJournal(search, completed) } }
+    val empty = items.isEmpty() && search.isBlank() && !completed
+
+    Box(Modifier.fillMaxSize().background(Color.White)) {
+        Column(Modifier.fillMaxSize()) {
+            if (!empty) {
+                Row(
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    ProcessingSearch(search, { search = it }, "Поиск по сырью и продукции", Modifier.weight(1f))
+                    val shape = RoundedCornerShape(14.dp)
+                    IconButton(
+                        onClick = { filters = true },
+                        modifier = Modifier.size(48.dp)
+                            .background(if (completed) ProcessingMint else ghostly_white, shape)
+                            .border(1.dp, if (completed) ProcessingGreen else grey_2, shape)
+                    ) {
+                        Icon(Icons.Outlined.Tune, "Фильтр", tint = if (completed) ProcessingGreen else black_2)
+                    }
+                }
+            }
+            if (visible.isEmpty()) {
+                Column(
+                    Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
+                ) {
+                    if (empty) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            EmptyIcon(Icons.Outlined.Science, blue_16, blue_3)
+                            EmptyIcon(Icons.Outlined.Autorenew, ProcessingPurple, violet_10)
+                            Icon(painterResource(R.drawable.icon_add_product), null,
+                                Modifier.size(52.dp).background(orang_3, RoundedCornerShape(16.dp)).padding(14.dp),
+                                tint = orang_2)
+                        }
+                    }
+                    Text(
+                        when {
+                            search.isNotBlank() -> "Ничего не найдено"
+                            completed -> "Нет завершённых партий"
+                            empty -> "Пока нет партий"
+                            else -> "Нет партий в работе"
+                        },
+                        color = black_2, fontSize = 18.sp, fontWeight = FontWeight.Bold
+                    )
+                    if (search.isNotBlank()) {
+                        TextButton(onClick = { search = "" }) { Text("Сбросить поиск", color = ProcessingGreen) }
+                    } else if (empty && !archived) {
+                        Text(
+                            "Выберите сырьё со склада и укажите, какую продукцию хотите получить.",
+                            fontSize = 14.sp, color = marengo, textAlign = TextAlign.Center
+                        )
+                        ProcessingButton("Добавить переработку", onCreate)
+                    }
+                    TextButton(onHistory) { Text("История переработки", color = ProcessingGreen) }
+                    if (!empty && !archived) Spacer(Modifier.height(64.dp))
+                }
+            } else {
+                key(search, completed) {
+                    LazyColumn(
+                        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 86.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        if (search.isNotBlank()) {
+                            item {
+                                Text(searchSummary(visible.size), fontSize = 14.sp, color = black_2,
+                                    fontWeight = FontWeight.Bold)
+                            }
+                        }
+                        items(visible, key = { it.recycling.id }) { batch ->
+                            JournalBatch(batch, completed) { onOpen(batch.recycling.id) }
+                        }
+                        if (search.isNotBlank()) {
+                            item {
+                                TextButton({ search = "" }, Modifier.fillMaxWidth()) {
+                                    Text("Сбросить поиск", color = ProcessingGreen)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (!empty && !archived) {
+            FloatingActionButton(
+                onClick = onCreate,
+                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 8.dp).size(48.dp),
+                shape = RoundedCornerShape(14.dp),
+                containerColor = ProcessingGreen,
+                contentColor = Color.White
+            ) { Icon(Icons.Filled.Add, "Добавить переработку") }
+        }
+    }
+
+    if (filters) {
+        JournalFilters(
+            completed = completed,
+            countFor = { done -> items.count { it.matchesJournal(search, done) } },
+            onDismiss = { filters = false },
+            onApply = {
+                completed = it
+                filters = false
+            },
+            onHistory = {
+                filters = false
+                onHistory()
+            }
+        )
+    }
+}
+
+@Composable
+private fun EmptyIcon(icon: ImageVector, tint: Color, background: Color) {
+    Icon(icon, null, modifier = Modifier.size(52.dp).background(background, RoundedCornerShape(16.dp)).padding(14.dp), tint = tint)
+}
+
+@Composable
+private fun JournalBatch(item: RecyclingItem, completed: Boolean, onOpen: () -> Unit) {
+    val progress = item.batchProgress()
+    val accent = if (completed) ProcessingGreen else ProcessingPurple
+    ProcessingCard(Modifier.fillMaxWidth(), onClick = onOpen) {
+        Column(
+            modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+            BatchProductRows(item.products)
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                ProcessingProgress(progress, Modifier.weight(1f))
+                Text("${(progress * 100).roundToInt()} %", fontSize = 14.sp, lineHeight = 16.sp, color = accent, fontWeight = FontWeight.Bold)
+            }
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Icon(Icons.Outlined.Schedule, null, Modifier.size(16.dp), tint = accent)
+                val next = item.products.filterNot { it.product.isCompleted }.minByOrNull { it.minutesLeft ?: Long.MAX_VALUE }
+                val time = when {
+                    completed -> "На складе · ${item.historyMoment().shortMoment()}"
+                    next?.minutesLeft == null -> "Без срока"
+                    next.minutesLeft == 0L || next.product.useRelativeTime -> next.minutesLeft.remainingLabel()
+                    else -> next.product.readyDateTime()?.format(journalTime).orEmpty()
+                }
+                Text(time, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium, color = marengo)
+            }
+            if (item.ingredients.isNotEmpty()) {
+                val names = item.ingredients.take(2).map {
+                    "${it.title} ${it.count.processingNumber()} ${it.countSuffix.processingSymbol()}"
+                }
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Icon(painterResource(R.drawable.icon_add_product), null, Modifier.size(16.dp), tint = ProcessingGreen)
+                    IngredientSummary(names, item.ingredients.size)
+                }
+            }
+        }
+    }
+}
+
+@Composable
+internal fun BatchProductRows(
+    products: List<RecyclingProductItem>, modifier: Modifier = Modifier, history: Boolean = false
+) {
+    val stacked = history || (products.size > 1 && processingCompact())
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        products.forEachIndexed { index, (product) ->
+            if (index > 0) HorizontalDivider(color = grey_2)
+            if (stacked) {
+                Column {
+                    Text(product.title, color = black_2, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    Text(if (product.count > 0) product.quantityLabel() else "Без количества",
+                        fontSize = 13.sp, color = marengo)
+                }
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(product.title, Modifier.weight(1f), fontSize = 16.sp, lineHeight = 19.sp,
+                        fontWeight = FontWeight.Bold, color = black_2)
+                    if (product.count > 0 || products.size > 1) {
+                        Text(product.quantityLabel(), fontSize = 16.sp, lineHeight = 19.sp,
+                            fontWeight = FontWeight.Bold, color = black_2)
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun IngredientSummary(names: List<String>, total: Int) {
+    val style = LocalTextStyle.current.copy(
+        fontSize = 13.sp, lineHeight = 18.sp, color = marengo, fontWeight = FontWeight.Medium
+    )
+    fun summary(count: Int) = buildAnnotatedString {
+        append(names.take(count).joinToString(" · "))
+        if (total > count) withStyle(SpanStyle(ProcessingGreen, fontWeight = FontWeight.Bold)) {
+            append(" · ещё ${total - count}")
+        }
+    }
+    BoxWithConstraints {
+        val measurer = rememberTextMeasurer()
+        val label = summary(names.size)
+        val shorten = names.size > 1 && measurer.measure(label, style).size.width > constraints.maxWidth
+        Text(if (shorten) summary(1) else label, style = style)
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun JournalFilters(
+    completed: Boolean,
+    countFor: (Boolean) -> Int,
+    onDismiss: () -> Unit,
+    onApply: (Boolean) -> Unit,
+    onHistory: () -> Unit
+) {
+    var chosen by rememberSaveable { mutableStateOf(completed) }
+    ModalBottomSheet(
+        onDismissRequest = onDismiss, containerColor = Color.White,
+        sheetState = rememberProcessingSheetState()
+    ) {
+        Column(
+            Modifier.weight(1f, fill = false).fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("Фильтр", Modifier.weight(1f), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = black_2)
+                IconButton(onDismiss) { Icon(Icons.Outlined.Close, "Закрыть") }
+            }
+            Text("Состояние партии", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = black_2)
+            Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf(false, true).forEach { done ->
+                    val shape = RoundedCornerShape(14.dp)
+                    Row(
+                        Modifier.fillMaxWidth().border(1.dp, if (done == chosen) ProcessingGreen else grey_2, shape)
+                            .selectable(done == chosen, role = Role.RadioButton) { chosen = done }
+                            .padding(12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(if (done) Icons.Outlined.CheckCircle else Icons.Outlined.Autorenew, null,
+                            tint = if (done) ProcessingGreen else ProcessingPurple)
+                        Column(Modifier.weight(1f)) {
+                            Text(if (done) "Завершённые" else "В работе", fontWeight = FontWeight.Bold, color = black_2)
+                            Text(if (done) "Все продукты на складе" else "Есть непринятая продукция", fontSize = 12.sp, color = marengo)
+                        }
+                        RadioButton(selected = done == chosen, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = ProcessingGreen))
+                    }
+                }
+            }
+            TextButton(onHistory, Modifier.fillMaxWidth()) {
+                Icon(Icons.Outlined.History, null, tint = ProcessingGreen)
+                Text("История переработки", Modifier.weight(1f).padding(start = 8.dp), color = ProcessingGreen)
+                Icon(Icons.Outlined.ChevronRight, null, tint = marengo)
+            }
+        }
+        ProcessingFooter(showBatchesLabel(countFor(chosen)), { onApply(chosen) },
+            onCancel = { onApply(false) }, cancelText = "Сбросить")
+    }
+}
