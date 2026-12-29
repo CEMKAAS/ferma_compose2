@@ -1,0 +1,9 @@
+{
+  "utc": "2026-12-27T17:12:02.858+00:00",
+  "pid": 3268,
+  "phase": "regressions",
+  "mode": "closed300",
+  "name": "v3",
+  "freeze_sha256": "809ce4bdfe57835610e86b79a5860a3b784052a8c16e4f84609cafb9c14e4c18",
+  "parent_sha256": "c0901dc2dbb2a9186c2b9dfae7539e6d7f2f2628cbd2097fe52da2070044dc3a"
+}

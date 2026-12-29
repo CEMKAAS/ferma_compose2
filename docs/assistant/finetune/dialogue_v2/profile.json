@@ -1,0 +1,97 @@
+{
+  "stage": "13.5",
+  "source": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+  "base": "aa33250c4fc64891ddfaba3a314fd9542ea371843c387178b425fbcc5ed680b1",
+  "intent": "4cc7de35f18a6694433c4fef1a4088e42f4d1c30f5dae84990fa5693b37dfe03",
+  "slots": "da8bca16768acf266886d3763f67db9ac2cd4f6e1d3d310c4429dd7cfb406025",
+  "sizing": {
+    "train": [
+      5,
+      400,
+      13501
+    ],
+    "dev": [
+      2,
+      250,
+      13502
+    ],
+    "main": [
+      4,
+      250,
+      13503
+    ],
+    "pilot": [
+      4,
+      250,
+      13504
+    ]
+  },
+  "blind": {
+    "main": [
+      13511,
+      13512
+    ],
+    "pilot": [
+      13513,
+      13514
+    ]
+  },
+  "bootstrap": {
+    "seed": 1351729,
+    "repeats": 10000,
+    "chunk": 200
+  },
+  "decode_batch": 6,
+  "intent_batch": 4,
+  "max_new_tokens": 144,
+  "context": 1280,
+  "stop_id": 248046,
+  "thinking": false,
+  "decoding": "greedy",
+  "optimizer": "AdamW",
+  "loss": "mean answer CE per example including EOS",
+  "weight_decay": 0.01,
+  "warmup": 0.08,
+  "clip": 1,
+  "initial_adapter": "slots/local/best",
+  "first_layer": 11,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "batch": 8,
+  "micro": 3,
+  "token_budget": 960,
+  "answer_budget": 120,
+  "scale": 1,
+  "runs": [
+    {
+      "name": "run1",
+      "seed": 13521,
+      "epochs": 3,
+      "lr": 0.000035,
+      "sensitive": 0.15,
+      "edit": 0.3,
+      "context_prompt": true
+    },
+    {
+      "name": "run2",
+      "seed": 13522,
+      "epochs": 2,
+      "lr": 0.000025,
+      "sensitive": 0.3,
+      "edit": 0.2,
+      "context_prompt": false
+    },
+    {
+      "name": "run3",
+      "seed": 13523,
+      "epochs": 2,
+      "lr": 0.00002,
+      "sensitive": 0,
+      "edit": 0.2,
+      "context_prompt": true,
+      "micro": 2,
+      "token_budget": 720
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "utc": "2026-12-27T09:16:08.418+00:00",
+  "pid": 27276,
+  "queue": [
+    [
+      "dev",
+      "base"
+    ],
+    [
+      "dev",
+      "v1"
+    ],
+    [
+      "dev",
+      "v2"
+    ],
+    [
+      "train",
+      "run1"
+    ],
+    [
+      "train",
+      "run2"
+    ],
+    [
+      "train",
+      "run3"
+    ],
+    [
+      "train",
+      "run4"
+    ],
+    [
+      "train",
+      "run5"
+    ]
+  ],
+  "selection_sha256": null,
+  "freeze_sha256": "809ce4bdfe57835610e86b79a5860a3b784052a8c16e4f84609cafb9c14e4c18"
+}

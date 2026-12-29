@@ -1,0 +1,14 @@
+{
+  "train": {
+    "empty": 30000,
+    "grounded": 30000,
+    "invalid": 30000,
+    "rejected_foreign_state": 1101
+  },
+  "dev": {
+    "empty": 7500,
+    "grounded": 7500,
+    "invalid": 7500,
+    "rejected_foreign_state": 288
+  }
+}

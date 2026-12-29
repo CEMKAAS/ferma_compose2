@@ -1,0 +1,56 @@
+j0001|F|k=tasks|d=конце недели|z=unsupported
+j0002|J|r=85
+j0003|B|o=наш|p=кефир|r=95|u=литр
+j0004|F|k=production|d=этом сезоне|u=тонны|p=яблок|z=unsupported
+j0005|H|d=пятницу|t=вечером
+j0006|B|c=Глебу|p=сыра|q=6|u=кг|r=700|s=3900
+j0007|F|k=tasks|z=unsupported
+j0008|F|k=sales|c=Теремом|z=unsupported
+j0009|F|k=notes|c=Аллы|z=unsupported
+j0010|O
+j0011|G|n=выдаче|x=Секции 4 и 7 закрыты до обеда
+j0012|A|d=утренний|a=Несушек
+j0013|J|d=до конца недели
+j0014|F|k=events|z=unsupported
+j0015|O
+j0016|J|s=тысячу|r=двести
+j0017|F|k=production|p=сена|d=августа|z=unsupported
+j0018|F|k=production|d=утро
+j0019|F|k=expenses|d=сентябре|z=unsupported
+j0020|A|p=молоко|a=Ракеты|q=11,2|u=литра|d=утро
+j0021|O
+j0022|O
+j0023|F|k=notes|z=unsupported
+j0024|D|q=11|u=кг|p=фасоли|w=own
+j0025|F|k=events|z=unsupported
+j0026|F|k=events|z=unsupported
+j0027|J|r=сто десять
+j0028|B|d=Вчера|p=творог|r=420|u=кг
+j0029|J|r=80
+j0030|J|b=rate
+j0031|F|k=animals|d=С весны|e=овец|z=unsupported
+j0032|E|e=молодняка|q=тридцать|r=250
+j0033|F|k=sales|p=молока|z=unsupported
+j0034|F|k=notes|c=Олега|z=unsupported
+j0035|F|k=writeoffs|p=яблок|d=август|z=unsupported
+j0036|C|d=вчерашнюю|p=парковки|s=180
+j0037|G|c=Нины|x=возврате пустых ящиков
+j0038|J|r=сто|s=1200
+j0039|J|r=650
+j0040|F|k=tasks|z=unsupported
+j0041|F|k=production|p=овощей|d=с понедельника
+j0042|J|a=коровы Розы
+j0043|G|c=Глеба|x=пустые банки
+j0044|J|s=800|r=400
+j0045|J|b=rate
+j0046|A|a=Ивы|d=вечер|q=7|u=л|p=молока
+j0047|F|k=expenses|z=unsupported
+j0048|G|n=школьную ярмарку
+j0049|G|c=Веры|x=возврате бутылок
+j0050|B|p=сливок|c=пекарню
+j0051|C|p=развозку по городу|s=2300
+j0052|C|d=Сегодня утром|p=дизель|q=25|u=л|s=1700
+j0053|A|a=Милки|d=утро|p=надоили|q=шесть с половиной|u=литров
+j0054|F|k=notes|c=Нины|z=unsupported
+j0055|B|p=Мёд|c=Зое
+j0056|J|q=двадцать

@@ -1,0 +1,118 @@
+{
+  "utc": "2026-12-29T17:39:39.913+00:00",
+  "seconds": 270.75,
+  "kind": "closed_candidate",
+  "pauses": [
+    {
+      "phase": "decode135",
+      "at": "decode:5",
+      "reasons": [
+        "temperature"
+      ],
+      "start_clock": 103364.062,
+      "initial": [
+        103363.734,
+        80.5,
+        1762.0,
+        4984.0625
+      ],
+      "final": [
+        103364.546,
+        73.0,
+        1762.0,
+        4978.421875
+      ],
+      "seconds": 0.48399999999674037
+    },
+    {
+      "phase": "decode135",
+      "at": "decode:5",
+      "reasons": [
+        "temperature"
+      ],
+      "start_clock": 103390.14,
+      "initial": [
+        103389.843,
+        80.0,
+        1760.0,
+        4927.36328125
+      ],
+      "final": [
+        103390.656,
+        72.8,
+        1760.0,
+        4938.2109375
+      ],
+      "seconds": 0.5160000000032596
+    },
+    {
+      "phase": "decode135",
+      "at": "decode:5",
+      "reasons": [
+        "temperature"
+      ],
+      "start_clock": 103395.875,
+      "initial": [
+        103395.593,
+        80.0,
+        1760.0,
+        4922.75390625
+      ],
+      "final": [
+        103396.406,
+        72.8,
+        1760.0,
+        4921.28125
+      ],
+      "seconds": 0.5310000000026776
+    },
+    {
+      "phase": "decode135",
+      "at": 966,
+      "reasons": [
+        "temperature"
+      ],
+      "start_clock": 103403.109,
+      "initial": [
+        103402.953,
+        80.3,
+        1660.0,
+        4916.1796875
+      ],
+      "final": [
+        103403.781,
+        73.1,
+        1660.0,
+        4924.39453125
+      ],
+      "seconds": 0.6720000000059372
+    }
+  ],
+  "resources": {
+    "phases": {
+      "init": 1,
+      "imports": 4,
+      "load": 70,
+      "decode135": 587
+    },
+    "samples": 662,
+    "peak_C": 80.5,
+    "max_gap_s": 1.469,
+    "max_used_MiB": 6347.0,
+    "free_min_MiB": 1660.0,
+    "available_min_MiB": 3244.73,
+    "peak_process_MiB": 1933.99
+  },
+  "base": 1881825088,
+  "trainable": 0,
+  "lora": 7864320,
+  "base_load_s": 20.812,
+  "adapter_sha256": "da8bca16768acf266886d3763f67db9ac2cd4f6e1d3d310c4429dd7cfb406025",
+  "n": 1000,
+  "inputs_sha256": "b1a5b97ef1c8de936a081ee21417942916be130b1dc8ad9252684a31fe2495e8",
+  "intents_sha256": "2149defdd1d417ffa32f94cdf6e996e3eaa763d91022fca8208e851a3b4f3fb9",
+  "answers_sha256": "0416a7e5509ed31f9b1c827fd720ef771509dc4c5b2cd2efafea4de0a0f28082",
+  "context_prompt": false,
+  "peak_allocated_MiB": 4043.05,
+  "peak_reserved_MiB": 4698.0
+}

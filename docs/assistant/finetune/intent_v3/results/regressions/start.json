@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-27T17:10:27.191+00:00",
+  "pid": 23116,
+  "queue": [
+    [
+      "reg60",
+      "v3"
+    ],
+    [
+      "reg200",
+      "v3"
+    ],
+    [
+      "dev200",
+      "v3"
+    ],
+    [
+      "closed300",
+      "v3"
+    ],
+    [
+      "stress1000",
+      "v3"
+    ]
+  ],
+  "selection_sha256": "500635f4ff06b7495b6994434dc977ded82993840fb89fb62a5220ae98aea702",
+  "freeze_sha256": "809ce4bdfe57835610e86b79a5860a3b784052a8c16e4f84609cafb9c14e4c18",
+  "recovery_sha256": "e281363a4c9b3024d8e8f7f0bc5a68ea5507b108b1103cc2d6bcbc105590aa4c"
+}

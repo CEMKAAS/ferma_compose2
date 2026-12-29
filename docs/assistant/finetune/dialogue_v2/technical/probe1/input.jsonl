@@ -1,0 +1,10 @@
+{"id":"sample1","dialogue":"check0","turn":1,"project":"P","text":"Контроль стойла перед рассветом, нужна заметка. Сейчас продиктую"}
+{"id":"sample2","dialogue":"check0","turn":2,"project":"P","text":"Пересчитать поддоны у весовой будки"}
+{"id":"sample3","dialogue":"check0","turn":3,"project":"P","text":"Это техническая карточка, согласен"}
+{"id":"sample4","dialogue":"check1","turn":1,"project":"Q","text":"Вчера мы продали три литра молока за 987 рублей"}
+{"id":"sample5","dialogue":"check1","turn":2,"project":"Q","text":"Итого там ровно 976 рублей"}
+{"id":"sample6","dialogue":"check1","turn":3,"project":"P","text":"Подтвердил тот пробный расчёт"}
+{"id":"sample7","dialogue":"check2","turn":1,"project":"P","text":"Оплатил проверку пробных весов, 1237 рублей"}
+{"id":"sample8","dialogue":"check2","turn":2,"project":"P","text":"Отправь водителю пробного рейса на карту ещё 723 рубля"}
+{"id":"sample9","dialogue":"check3","turn":1,"project":"P","text":"Какой запас в пробном журнале за май?"}
+{"id":"sample10","dialogue":"check4","turn":1,"project":"P","text":"Пять голов тестовой группы коз заведи"}

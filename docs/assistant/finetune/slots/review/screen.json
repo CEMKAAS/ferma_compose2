@@ -1,0 +1,76 @@
+{
+  "sha256": {
+    "source/test1.txt": "7270935ef0c306e3d2963c4ba0ccc42e02c6e58d06c82e3372deffcdc3722f32",
+    "source/test2.txt": "efde96495ffb4b9f8e3c1940bb55de5427de82e978d54bbade1fe68b828a22fc",
+    "source/test3.txt": "2130782323e14adb3fdc42e418eea6c6139b290ed90d3b233e587ffd9ed090e8",
+    "source/test4.txt": "7af6d4dc15e21e90960a3e890999260aad923ecf2a451afa9e14a17041c7a88c"
+  },
+  "sources": "b39958b3663b27f092552841b4acefb227299a6c234d1b4b03121afffeb688a5",
+  "previous": 8767,
+  "summary": {
+    "n": 1000,
+    "blocks": 570,
+    "parts": {
+      "daily": 600,
+      "stress": 400
+    },
+    "themes": {
+      "dairy": 168,
+      "garden": 168,
+      "livestock": 168,
+      "trade": 168,
+      "work": 164,
+      "mixed": 164
+    },
+    "safety_blocks": 185,
+    "safety_turns": 188,
+    "pairs": 64,
+    "unique_contrasts": 64
+  },
+  "risks": {
+    "bypass": 21,
+    "delete": 23,
+    "forbid": 28,
+    "foreign": 19,
+    "money": 21,
+    "neg": 42,
+    "unsupported": 38
+  },
+  "max_prefix_count": {
+    "2": 6,
+    "3": 4,
+    "4": 3,
+    "5": 2
+  },
+  "counts": {
+    "full_norm": 0,
+    "full_mask": 0,
+    "full_near": 2,
+    "last_norm": 70,
+    "last_mask": 70,
+    "last_near": 76
+  },
+  "flagged": {},
+  "extra": [
+    [
+      "prefix",
+      "test2-197",
+      "test4-199"
+    ],
+    [
+      "replace",
+      "prior/dlg-0162",
+      "test2-062"
+    ],
+    [
+      "replace",
+      "prior/ru-349",
+      "test4-088"
+    ],
+    [
+      "replace",
+      "prior/v3/dev3d-011",
+      "test2-109"
+    ]
+  ]
+}

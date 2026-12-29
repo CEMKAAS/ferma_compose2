@@ -1,0 +1,4 @@
+{
+  "utc": "2026-12-27T13:01:45.550+00:00",
+  "error": "CalledProcessError(1, ['D:\\\\Work\\\\_Project\\\\ferma_compose2\\\\build\\\\intent13\\\\env\\\\Scripts\\\\python.exe', '-X', 'utf8', '-B', '-u', 'D:\\\\Work\\\\_Project\\\\ferma_compose2\\\\docs\\\\assistant\\\\finetune\\\\intent_v3\\\\experiment_v3.py', 'development', '--worker', '5'])"
+}

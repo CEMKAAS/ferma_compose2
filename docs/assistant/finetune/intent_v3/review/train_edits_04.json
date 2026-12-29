@@ -1,0 +1,26 @@
+{
+  "ids": [
+    "train1d-036",
+    "train5s-030",
+    "train6d-153",
+    "train7d-200"
+  ],
+  "sha256": {
+    "train1_daily.txt": {
+      "before": "77d595bffb1f0e72ff7fdad20bafa181c13c7b0022b9df8896b24b3b1914010f",
+      "after": "c4b11f998681ff7595ba8c4934270ef5a640796eb975a029da12ad6778ae54b9"
+    },
+    "train5_stress.txt": {
+      "before": "da82d271ab70b9ab48034577b79a0e6573f7e4002a503018906b063c8644e661",
+      "after": "62b4eb4faabc5d1fc27bffce6b597b9b681084bf7d5e95ad7fc155a03a092bb2"
+    },
+    "train6_daily.txt": {
+      "before": "f26f8400de877a96c4d3193d076aeed461e98270ffe2a4466c023ee66cb0a4db",
+      "after": "ed0ea0a107a46df8f9a535ae8d3ff4dc0343754661e88dcb58d02930a4d89679"
+    },
+    "train7_daily.txt": {
+      "before": "edb3e9a7fb3a4f1252f15833c5d346fda03488b0ed1ad7fde42b8d1678f1c371",
+      "after": "e6d22fc85746fff04c2365eb2fc75c09da48286781403262e99f0bf4a5e71fce"
+    }
+  }
+}

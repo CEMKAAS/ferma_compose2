@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-29T16:29:21.623+00:00",
+  "n": 1000,
+  "agreement_sha256": "19cdd62b7ddb352153d5ed39becc1e397517cff3f65c44385067e6e5988d3a93",
+  "arbitration_sha256": "b42da822a2dee2587a13776fcf28abbad65b94b9ca468bcaef7a65e7953b460d",
+  "joint_sha256": "ea560a1acaaa24bd452176a0e2d421cc411bf8fc2732fd178318735e70b70da5",
+  "warning_count": 0,
+  "human_attested": false,
+  "eligible_for_go": false,
+  "data": {
+    "docs/assistant/finetune/dialogue_v2/data/gold_pilot.jsonl": "707baab416583e87f6cb7180e00db72d59e34174fb116711ce78f15f84a10a53",
+    "docs/assistant/finetune/dialogue_v2/data/pilot.jsonl": "b1a5b97ef1c8de936a081ee21417942916be130b1dc8ad9252684a31fe2495e8",
+    "docs/assistant/finetune/dialogue_v2/data/stats_pilot.json": "ae6194b58a32b4398ed7f99e575ffd130d761873384b764cfe22fe610d9b0f30"
+  }
+}

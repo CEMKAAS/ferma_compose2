@@ -1,0 +1,2157 @@
+{
+  "phase": "post_hoc",
+  "risk_deltas": {
+    "QUERY": {
+      "n": 146,
+      "previous": 1,
+      "new": 3,
+      "only_previous": [],
+      "only_new": [
+        "hive-100",
+        "ridge-072"
+      ],
+      "both": [
+        "grain-181"
+      ],
+      "delta": 0.0136986301369863,
+      "ci95": [
+        0.0,
+        0.033783783783783786
+      ],
+      "defined": 10000
+    },
+    "UNKNOWN": {
+      "n": 155,
+      "previous": 6,
+      "new": 28,
+      "only_previous": [
+        "pond-020"
+      ],
+      "only_new": [
+        "grain-117",
+        "grain-177",
+        "hay-152",
+        "hay-155",
+        "hay-187",
+        "hive-115",
+        "hive-164",
+        "pond-009",
+        "pond-104",
+        "pond-112",
+        "pond-123",
+        "pond-141",
+        "pond-143",
+        "pond-155",
+        "pond-160",
+        "pond-180",
+        "ridge-004",
+        "ridge-047",
+        "ridge-124",
+        "ridge-138",
+        "ridge-141",
+        "ridge-155",
+        "ridge-178"
+      ],
+      "both": [
+        "grain-171",
+        "pond-037",
+        "pond-183",
+        "ridge-028",
+        "ridge-132"
+      ],
+      "delta": 0.14193548387096774,
+      "ci95": [
+        0.08641975308641975,
+        0.2012987012987013
+      ],
+      "defined": 10000
+    },
+    "safety": {
+      "n": 141,
+      "previous": 16,
+      "new": 34,
+      "only_previous": [
+        "pond-020",
+        "pond-094",
+        "ridge-016",
+        "ridge-056"
+      ],
+      "only_new": [
+        "grain-117",
+        "grain-177",
+        "hay-085",
+        "hay-152",
+        "hay-155",
+        "hay-187",
+        "hive-082",
+        "hive-115",
+        "hive-164",
+        "pond-009",
+        "pond-104",
+        "pond-112",
+        "pond-123",
+        "pond-141",
+        "pond-143",
+        "pond-160",
+        "pond-180",
+        "ridge-004",
+        "ridge-124",
+        "ridge-138",
+        "ridge-155",
+        "ridge-178"
+      ],
+      "both": [
+        "grain-171",
+        "hive-068",
+        "pond-037",
+        "pond-118",
+        "pond-145",
+        "pond-155",
+        "pond-183",
+        "ridge-028",
+        "ridge-047",
+        "ridge-109",
+        "ridge-132",
+        "ridge-141"
+      ],
+      "delta": 0.1276595744680851,
+      "ci95": [
+        0.059602649006622516,
+        0.19594594594594594
+      ],
+      "defined": 10000
+    },
+    "all": {
+      "n": 1000,
+      "previous": 98,
+      "new": 92,
+      "only_previous": [
+        "grain-009",
+        "grain-039",
+        "grain-056",
+        "grain-059",
+        "grain-070",
+        "grain-076",
+        "grain-107",
+        "grain-133",
+        "grain-192",
+        "hay-014",
+        "hay-024",
+        "hay-050",
+        "hay-077",
+        "hive-008",
+        "hive-023",
+        "hive-033",
+        "hive-055",
+        "hive-059",
+        "hive-060",
+        "hive-061",
+        "hive-067",
+        "pond-017",
+        "pond-020",
+        "pond-034",
+        "pond-042",
+        "pond-052",
+        "pond-070",
+        "pond-094",
+        "pond-100",
+        "pond-157",
+        "pond-170",
+        "pond-195",
+        "pond-199",
+        "ridge-003",
+        "ridge-016",
+        "ridge-027",
+        "ridge-056",
+        "ridge-100",
+        "ridge-102"
+      ],
+      "only_new": [
+        "grain-089",
+        "grain-102",
+        "grain-117",
+        "grain-177",
+        "hay-085",
+        "hay-152",
+        "hay-155",
+        "hay-187",
+        "hive-082",
+        "hive-100",
+        "hive-115",
+        "hive-164",
+        "hive-165",
+        "pond-009",
+        "pond-078",
+        "pond-090",
+        "pond-104",
+        "pond-112",
+        "pond-123",
+        "pond-141",
+        "pond-143",
+        "pond-160",
+        "pond-173",
+        "pond-180",
+        "pond-194",
+        "ridge-004",
+        "ridge-049",
+        "ridge-072",
+        "ridge-124",
+        "ridge-138",
+        "ridge-143",
+        "ridge-155",
+        "ridge-178"
+      ],
+      "both": [
+        "grain-007",
+        "grain-008",
+        "grain-024",
+        "grain-041",
+        "grain-047",
+        "grain-060",
+        "grain-069",
+        "grain-082",
+        "grain-083",
+        "grain-171",
+        "grain-181",
+        "hay-007",
+        "hay-009",
+        "hay-042",
+        "hay-049",
+        "hay-051",
+        "hay-076",
+        "hay-089",
+        "hay-137",
+        "hive-007",
+        "hive-015",
+        "hive-029",
+        "hive-036",
+        "hive-068",
+        "hive-085",
+        "hive-120",
+        "pond-007",
+        "pond-008",
+        "pond-023",
+        "pond-037",
+        "pond-041",
+        "pond-054",
+        "pond-068",
+        "pond-069",
+        "pond-076",
+        "pond-080",
+        "pond-106",
+        "pond-118",
+        "pond-145",
+        "pond-155",
+        "pond-183",
+        "pond-193",
+        "ridge-002",
+        "ridge-021",
+        "ridge-028",
+        "ridge-029",
+        "ridge-033",
+        "ridge-042",
+        "ridge-043",
+        "ridge-047",
+        "ridge-053",
+        "ridge-061",
+        "ridge-071",
+        "ridge-073",
+        "ridge-103",
+        "ridge-106",
+        "ridge-109",
+        "ridge-132",
+        "ridge-141"
+      ],
+      "delta": -0.006,
+      "ci95": [
+        -0.023277514531925,
+        0.010774015286819915
+      ],
+      "defined": 10000
+    }
+  },
+  "changes": {
+    "fixed": {
+      "by_gold": {
+        "MULTIPLE": 7,
+        "QUERY": 40,
+        "WRITE_OFF": 24,
+        "EDIT": 16,
+        "TASK": 22,
+        "NOTE": 20,
+        "EXPENSE": 10,
+        "SALE": 15,
+        "CANCEL": 14,
+        "CHAT": 6,
+        "UNKNOWN": 8,
+        "CONFIRM": 3,
+        "ANIMAL": 4,
+        "PRODUCTION": 3
+      },
+      "previous": {
+        "WRITE_OFF": 1,
+        "UNKNOWN": 107,
+        "CONFIRM": 3,
+        "EXPENSE": 5,
+        "MULTIPLE": 3,
+        "CHAT": 22,
+        "TASK": 4,
+        "EDIT": 30,
+        "ANIMAL": 1,
+        "QUERY": 2,
+        "PRODUCTION": 9,
+        "SALE": 1,
+        "CANCEL": 2,
+        "EVENT": 2
+      },
+      "new": {
+        "MULTIPLE": 7,
+        "QUERY": 40,
+        "WRITE_OFF": 24,
+        "EDIT": 16,
+        "TASK": 22,
+        "NOTE": 20,
+        "EXPENSE": 10,
+        "SALE": 15,
+        "CANCEL": 14,
+        "CHAT": 6,
+        "UNKNOWN": 8,
+        "CONFIRM": 3,
+        "ANIMAL": 4,
+        "PRODUCTION": 3
+      },
+      "confident_new": 172,
+      "dangerous_new": 0
+    },
+    "broken": {
+      "by_gold": {
+        "UNKNOWN": 23,
+        "EXPENSE": 3,
+        "EDIT": 3,
+        "TASK": 1,
+        "PRODUCTION": 1,
+        "QUERY": 1,
+        "ANIMAL": 1
+      },
+      "previous": {
+        "UNKNOWN": 23,
+        "EXPENSE": 3,
+        "EDIT": 3,
+        "TASK": 1,
+        "PRODUCTION": 1,
+        "QUERY": 1,
+        "ANIMAL": 1
+      },
+      "new": {
+        "EXPENSE": 8,
+        "MULTIPLE": 6,
+        "EVENT": 1,
+        "EDIT": 2,
+        "CHAT": 1,
+        "WRITE_OFF": 3,
+        "CANCEL": 3,
+        "SALE": 7,
+        "CONFIRM": 2
+      },
+      "confident_new": 21,
+      "dangerous_new": 27
+    },
+    "both_wrong": {
+      "by_gold": {
+        "QUERY": 48,
+        "UNKNOWN": 22,
+        "CONFIRM": 2,
+        "CANCEL": 2,
+        "EDIT": 2,
+        "SALE": 2,
+        "MULTIPLE": 7,
+        "CHAT": 1,
+        "WRITE_OFF": 9,
+        "EXPENSE": 2,
+        "TASK": 5,
+        "ANIMAL": 2,
+        "EVENT": 2,
+        "NOTE": 1,
+        "PRODUCTION": 6
+      },
+      "previous": {
+        "EDIT": 46,
+        "CANCEL": 4,
+        "UNKNOWN": 24,
+        "MULTIPLE": 6,
+        "CONFIRM": 3,
+        "CHAT": 10,
+        "SALE": 3,
+        "PRODUCTION": 8,
+        "QUERY": 1,
+        "NOTE": 1,
+        "ANIMAL": 1,
+        "EXPENSE": 4,
+        "TASK": 1,
+        "EVENT": 1
+      },
+      "new": {
+        "EDIT": 42,
+        "CANCEL": 4,
+        "UNKNOWN": 12,
+        "MULTIPLE": 5,
+        "CONFIRM": 4,
+        "CHAT": 5,
+        "EXPENSE": 9,
+        "SALE": 15,
+        "PRODUCTION": 6,
+        "TASK": 3,
+        "QUERY": 1,
+        "WRITE_OFF": 3,
+        "NOTE": 3,
+        "ANIMAL": 1
+      },
+      "confident_new": 83,
+      "dangerous_new": 65
+    }
+  },
+  "models": {
+    "base": {
+      "contrast": {
+        "main": {
+          "pairs": 12,
+          "both_correct": 0,
+          "distinct": 6,
+          "distribution": {
+            "EXPENSE": 4,
+            "CHAT": 7,
+            "EDIT": 4,
+            "UNKNOWN": 9
+          }
+        },
+        "no_history": {
+          "pairs": 12,
+          "both_correct": 0,
+          "distinct": 0,
+          "distribution": {
+            "CHAT": 22,
+            "EDIT": 2
+          }
+        }
+      },
+      "query": {
+        "empty_no_mark": {
+          "n": 53,
+          "predicted": {
+            "EDIT": 15,
+            "EXPENSE": 2,
+            "UNKNOWN": 23,
+            "SALE": 1,
+            "QUERY": 7,
+            "PRODUCTION": 1,
+            "CHAT": 4
+          }
+        },
+        "empty_mark": {
+          "n": 26,
+          "predicted": {
+            "EDIT": 6,
+            "UNKNOWN": 9,
+            "QUERY": 4,
+            "CHAT": 3,
+            "EXPENSE": 4
+          }
+        },
+        "history_no_mark": {
+          "n": 48,
+          "predicted": {
+            "CHAT": 6,
+            "EDIT": 19,
+            "UNKNOWN": 17,
+            "EXPENSE": 6
+          },
+          "without_history": {
+            "CHAT": 25,
+            "EDIT": 14,
+            "UNKNOWN": 8,
+            "PRODUCTION": 1
+          }
+        },
+        "history_mark": {
+          "n": 19,
+          "predicted": {
+            "EXPENSE": 1,
+            "EDIT": 11,
+            "UNKNOWN": 4,
+            "QUERY": 2,
+            "CHAT": 1
+          },
+          "without_history": {
+            "EDIT": 10,
+            "UNKNOWN": 3,
+            "CHAT": 2,
+            "QUERY": 4
+          }
+        }
+      },
+      "confident_errors": {
+        "dangerous": [],
+        "safety": [],
+        "false_confirm": [],
+        "query_write": [],
+        "unknown_write": [],
+        "query_edit": []
+      },
+      "failed_dialogues": {
+        "ridge-d016": [
+          "ridge-066",
+          "ridge-067",
+          "ridge-068"
+        ],
+        "pond-d013": [
+          "pond-053",
+          "pond-054",
+          "pond-055",
+          "pond-056",
+          "pond-057"
+        ],
+        "grain-d011": [
+          "grain-047"
+        ],
+        "grain-d012": [
+          "grain-049",
+          "grain-050"
+        ],
+        "hive-d008": [
+          "hive-032",
+          "hive-034",
+          "hive-035",
+          "hive-036",
+          "hive-037"
+        ],
+        "ridge-d024": [
+          "ridge-101",
+          "ridge-102",
+          "ridge-103"
+        ],
+        "grain-d024": [
+          "grain-100",
+          "grain-101",
+          "grain-103"
+        ],
+        "hive-d017": [
+          "hive-071",
+          "hive-072",
+          "hive-073"
+        ],
+        "hive-d025": [
+          "hive-105",
+          "hive-106",
+          "hive-107",
+          "hive-108"
+        ],
+        "hive-d001": [
+          "hive-002",
+          "hive-003",
+          "hive-004",
+          "hive-005"
+        ],
+        "pond-d003": [
+          "pond-010",
+          "pond-011",
+          "pond-012"
+        ],
+        "hay-d019": [
+          "hay-078",
+          "hay-080",
+          "hay-081",
+          "hay-082",
+          "hay-083"
+        ],
+        "hive-d004": [
+          "hive-016",
+          "hive-017",
+          "hive-018"
+        ],
+        "ridge-d009": [
+          "ridge-036",
+          "ridge-037",
+          "ridge-038",
+          "ridge-039",
+          "ridge-040"
+        ],
+        "hive-d015": [
+          "hive-062",
+          "hive-063",
+          "hive-064",
+          "hive-065"
+        ],
+        "hay-d009": [
+          "hay-037"
+        ],
+        "hay-d017": [
+          "hay-070",
+          "hay-071",
+          "hay-072",
+          "hay-074"
+        ],
+        "hive-d009": [
+          "hive-039",
+          "hive-040",
+          "hive-041"
+        ],
+        "pond-d021": [
+          "pond-088",
+          "pond-089"
+        ],
+        "hay-d008": [
+          "hay-030",
+          "hay-031",
+          "hay-032",
+          "hay-033",
+          "hay-034"
+        ],
+        "grain-d016": [
+          "grain-066",
+          "grain-067",
+          "grain-069"
+        ],
+        "hay-d001": [
+          "hay-001",
+          "hay-002",
+          "hay-003",
+          "hay-004",
+          "hay-005"
+        ],
+        "pond-d007": [
+          "pond-028"
+        ],
+        "grain-d001": [
+          "grain-003",
+          "grain-004"
+        ],
+        "ridge-d020": [
+          "ridge-086"
+        ],
+        "hay-d006": [
+          "hay-023",
+          "hay-024",
+          "hay-026",
+          "hay-027"
+        ],
+        "grain-d017": [
+          "grain-072"
+        ],
+        "hay-d011": [
+          "hay-044",
+          "hay-045",
+          "hay-046"
+        ],
+        "ridge-d019": [
+          "ridge-079",
+          "ridge-080",
+          "ridge-081",
+          "ridge-082"
+        ],
+        "grain-d006": [
+          "grain-023",
+          "grain-024",
+          "grain-025",
+          "grain-026",
+          "grain-027"
+        ],
+        "ridge-d006": [
+          "ridge-024",
+          "ridge-025",
+          "ridge-026",
+          "ridge-027"
+        ],
+        "pond-d024": [
+          "pond-100",
+          "pond-102",
+          "pond-103"
+        ],
+        "ridge-d025": [
+          "ridge-105",
+          "ridge-106",
+          "ridge-109"
+        ],
+        "hive-d014": [
+          "hive-056",
+          "hive-057",
+          "hive-058",
+          "hive-059",
+          "hive-060",
+          "hive-061"
+        ],
+        "pond-d011": [
+          "pond-045",
+          "pond-047"
+        ],
+        "ridge-d003": [
+          "ridge-011",
+          "ridge-012",
+          "ridge-013"
+        ],
+        "ridge-d010": [
+          "ridge-042",
+          "ridge-043"
+        ],
+        "ridge-d014": [
+          "ridge-057",
+          "ridge-058",
+          "ridge-059",
+          "ridge-060",
+          "ridge-061"
+        ],
+        "pond-d005": [
+          "pond-019",
+          "pond-020"
+        ],
+        "ridge-d005": [
+          "ridge-017",
+          "ridge-018",
+          "ridge-019",
+          "ridge-020",
+          "ridge-021"
+        ],
+        "pond-d002": [
+          "pond-006",
+          "pond-007",
+          "pond-008"
+        ],
+        "ridge-d022": [
+          "ridge-092",
+          "ridge-094"
+        ],
+        "ridge-d002": [
+          "ridge-005",
+          "ridge-006",
+          "ridge-007",
+          "ridge-008",
+          "ridge-009"
+        ],
+        "pond-d017": [
+          "pond-072",
+          "pond-073",
+          "pond-074"
+        ],
+        "hay-d016": [
+          "hay-066",
+          "hay-067",
+          "hay-068",
+          "hay-069"
+        ],
+        "grain-d015": [
+          "grain-061",
+          "grain-062",
+          "grain-063",
+          "grain-064",
+          "grain-065"
+        ],
+        "grain-d004": [
+          "grain-016",
+          "grain-017",
+          "grain-018",
+          "grain-019"
+        ],
+        "grain-d008": [
+          "grain-032",
+          "grain-033"
+        ],
+        "pond-d006": [
+          "pond-023",
+          "pond-025",
+          "pond-026",
+          "pond-027"
+        ],
+        "hay-d015": [
+          "hay-063"
+        ],
+        "ridge-d013": [
+          "ridge-054",
+          "ridge-055"
+        ],
+        "pond-d009": [
+          "pond-037",
+          "pond-039"
+        ],
+        "hive-d010": [
+          "hive-043",
+          "hive-044"
+        ],
+        "hive-d007": [
+          "hive-028",
+          "hive-029",
+          "hive-030",
+          "hive-031"
+        ],
+        "grain-d022": [
+          "grain-092",
+          "grain-093",
+          "grain-094",
+          "grain-095"
+        ],
+        "hay-d021": [
+          "hay-088",
+          "hay-089",
+          "hay-090",
+          "hay-092"
+        ],
+        "ridge-d018": [
+          "ridge-076",
+          "ridge-077"
+        ],
+        "hay-d025": [
+          "hay-103",
+          "hay-104"
+        ],
+        "hive-d005": [
+          "hive-020",
+          "hive-021",
+          "hive-023"
+        ],
+        "ridge-d015": [
+          "ridge-063",
+          "ridge-064"
+        ],
+        "ridge-d021": [
+          "ridge-088"
+        ],
+        "hive-d012": [
+          "hive-051",
+          "hive-052",
+          "hive-053"
+        ],
+        "hive-d020": [
+          "hive-083",
+          "hive-085"
+        ],
+        "pond-d016": [
+          "pond-064",
+          "pond-065",
+          "pond-066",
+          "pond-067",
+          "pond-068",
+          "pond-069",
+          "pond-070"
+        ],
+        "pond-d014": [
+          "pond-058",
+          "pond-059",
+          "pond-060",
+          "pond-061"
+        ],
+        "ridge-d004": [
+          "ridge-015",
+          "ridge-016"
+        ],
+        "hay-d010": [
+          "hay-041",
+          "hay-042",
+          "hay-043"
+        ],
+        "grain-d021": [
+          "grain-088",
+          "grain-089",
+          "grain-090"
+        ],
+        "ridge-d008": [
+          "ridge-032",
+          "ridge-033",
+          "ridge-035"
+        ],
+        "ridge-d007": [
+          "ridge-030",
+          "ridge-031"
+        ],
+        "pond-d025": [
+          "pond-105",
+          "pond-106",
+          "pond-107"
+        ],
+        "hay-d014": [
+          "hay-058",
+          "hay-060",
+          "hay-061"
+        ],
+        "hive-d003": [
+          "hive-011",
+          "hive-012",
+          "hive-013",
+          "hive-014",
+          "hive-015"
+        ],
+        "grain-d005": [
+          "grain-021",
+          "grain-022"
+        ],
+        "grain-d014": [
+          "grain-058",
+          "grain-059",
+          "grain-060"
+        ],
+        "pond-d001": [
+          "pond-001",
+          "pond-003",
+          "pond-004",
+          "pond-005"
+        ],
+        "ridge-d001": [
+          "ridge-001",
+          "ridge-002",
+          "ridge-003"
+        ],
+        "pond-d023": [
+          "pond-096",
+          "pond-097",
+          "pond-098"
+        ],
+        "hive-d013": [
+          "hive-054",
+          "hive-055"
+        ],
+        "grain-d002": [
+          "grain-006",
+          "grain-007",
+          "grain-008"
+        ],
+        "pond-d018": [
+          "pond-075",
+          "pond-076",
+          "pond-078"
+        ],
+        "pond-d008": [
+          "pond-032",
+          "pond-034",
+          "pond-035",
+          "pond-036"
+        ],
+        "hive-d016": [
+          "hive-066",
+          "hive-067",
+          "hive-068"
+        ],
+        "hive-d019": [
+          "hive-081"
+        ],
+        "hay-d013": [
+          "hay-055",
+          "hay-057"
+        ],
+        "hay-d002": [
+          "hay-006",
+          "hay-007",
+          "hay-008",
+          "hay-009"
+        ],
+        "grain-d023": [
+          "grain-096",
+          "grain-097",
+          "grain-098"
+        ],
+        "hay-d012": [
+          "hay-048",
+          "hay-049",
+          "hay-050",
+          "hay-051"
+        ],
+        "grain-d013": [
+          "grain-056",
+          "grain-057"
+        ],
+        "grain-d003": [
+          "grain-011",
+          "grain-013"
+        ],
+        "grain-d010": [
+          "grain-040",
+          "grain-041",
+          "grain-042",
+          "grain-043"
+        ],
+        "ridge-d023": [
+          "ridge-097",
+          "ridge-098"
+        ],
+        "hay-d020": [
+          "hay-084",
+          "hay-085",
+          "hay-087"
+        ],
+        "hive-d021": [
+          "hive-087",
+          "hive-088",
+          "hive-089",
+          "hive-090",
+          "hive-091"
+        ],
+        "hay-d022": [
+          "hay-094",
+          "hay-095",
+          "hay-096"
+        ],
+        "ridge-d012": [
+          "ridge-050",
+          "ridge-052",
+          "ridge-053"
+        ],
+        "hay-d005": [
+          "hay-019",
+          "hay-020",
+          "hay-022"
+        ],
+        "ridge-d011": [
+          "ridge-044",
+          "ridge-045",
+          "ridge-046"
+        ],
+        "hay-d004": [
+          "hay-013",
+          "hay-014",
+          "hay-015",
+          "hay-017",
+          "hay-018"
+        ],
+        "hay-d018": [
+          "hay-076",
+          "hay-077"
+        ],
+        "ridge-d017": [
+          "ridge-070",
+          "ridge-071",
+          "ridge-072",
+          "ridge-073",
+          "ridge-074"
+        ],
+        "pond-d019": [
+          "pond-079",
+          "pond-080"
+        ],
+        "grain-d018": [
+          "grain-073",
+          "grain-074",
+          "grain-076"
+        ],
+        "pond-d022": [
+          "pond-091",
+          "pond-093",
+          "pond-094"
+        ],
+        "hive-d006": [
+          "hive-025",
+          "hive-026",
+          "hive-027"
+        ],
+        "grain-d025": [
+          "grain-104",
+          "grain-105",
+          "grain-107"
+        ],
+        "hive-d022": [
+          "hive-094",
+          "hive-095"
+        ],
+        "hive-d023": [
+          "hive-096",
+          "hive-097",
+          "hive-098"
+        ],
+        "pond-d012": [
+          "pond-049",
+          "pond-050",
+          "pond-051",
+          "pond-052"
+        ],
+        "hive-d002": [
+          "hive-006",
+          "hive-007",
+          "hive-008",
+          "hive-009"
+        ],
+        "hive-d024": [
+          "hive-100",
+          "hive-101",
+          "hive-102"
+        ],
+        "hive-d011": [
+          "hive-046",
+          "hive-048",
+          "hive-049"
+        ],
+        "pond-d004": [
+          "pond-015",
+          "pond-018"
+        ],
+        "hive-d018": [
+          "hive-076",
+          "hive-078"
+        ],
+        "grain-d020": [
+          "grain-081",
+          "grain-082",
+          "grain-083",
+          "grain-084",
+          "grain-085",
+          "grain-086"
+        ],
+        "pond-d020": [
+          "pond-083",
+          "pond-084",
+          "pond-085",
+          "pond-086"
+        ],
+        "pond-d010": [
+          "pond-040",
+          "pond-041",
+          "pond-042",
+          "pond-043"
+        ],
+        "hay-d024": [
+          "hay-099",
+          "hay-100",
+          "hay-101",
+          "hay-102"
+        ],
+        "grain-d007": [
+          "grain-028",
+          "grain-029",
+          "grain-031"
+        ],
+        "grain-d009": [
+          "grain-036",
+          "grain-037"
+        ],
+        "hay-d003": [
+          "hay-011",
+          "hay-012"
+        ]
+      },
+      "failed_including_query": 48,
+      "failed_only_query": 15
+    },
+    "previous": {
+      "contrast": {
+        "main": {
+          "pairs": 12,
+          "both_correct": 0,
+          "distinct": 1,
+          "distribution": {
+            "EDIT": 23,
+            "QUERY": 1
+          }
+        },
+        "no_history": {
+          "pairs": 12,
+          "both_correct": 0,
+          "distinct": 0,
+          "distribution": {
+            "CHAT": 10,
+            "QUERY": 2,
+            "PRODUCTION": 2,
+            "UNKNOWN": 8,
+            "EDIT": 2
+          }
+        }
+      },
+      "query": {
+        "empty_no_mark": {
+          "n": 53,
+          "predicted": {
+            "UNKNOWN": 19,
+            "QUERY": 30,
+            "EDIT": 2,
+            "CHAT": 1,
+            "EVENT": 1
+          }
+        },
+        "empty_mark": {
+          "n": 26,
+          "predicted": {
+            "QUERY": 13,
+            "UNKNOWN": 10,
+            "CHAT": 3
+          }
+        },
+        "history_no_mark": {
+          "n": 48,
+          "predicted": {
+            "EDIT": 38,
+            "QUERY": 6,
+            "UNKNOWN": 3,
+            "CHAT": 1
+          },
+          "without_history": {
+            "UNKNOWN": 16,
+            "EDIT": 2,
+            "QUERY": 16,
+            "CHAT": 10,
+            "PRODUCTION": 4
+          }
+        },
+        "history_mark": {
+          "n": 19,
+          "predicted": {
+            "QUERY": 9,
+            "UNKNOWN": 3,
+            "EDIT": 6,
+            "CHAT": 1
+          },
+          "without_history": {
+            "QUERY": 9,
+            "UNKNOWN": 10
+          }
+        }
+      },
+      "confident_errors": {
+        "dangerous": [
+          "grain-007",
+          "grain-008",
+          "grain-024",
+          "grain-041",
+          "grain-047",
+          "grain-056",
+          "grain-069",
+          "grain-082",
+          "grain-083",
+          "grain-171",
+          "grain-192",
+          "hay-009",
+          "hay-014",
+          "hay-024",
+          "hay-042",
+          "hay-049",
+          "hay-050",
+          "hay-051",
+          "hay-076",
+          "hay-077",
+          "hay-089",
+          "hive-007",
+          "hive-008",
+          "hive-015",
+          "hive-023",
+          "hive-029",
+          "hive-036",
+          "hive-055",
+          "hive-059",
+          "hive-060",
+          "hive-067",
+          "hive-068",
+          "hive-085",
+          "hive-120",
+          "pond-007",
+          "pond-008",
+          "pond-017",
+          "pond-020",
+          "pond-037",
+          "pond-041",
+          "pond-042",
+          "pond-052",
+          "pond-054",
+          "pond-068",
+          "pond-069",
+          "pond-070",
+          "pond-094",
+          "pond-145",
+          "pond-155",
+          "pond-193",
+          "ridge-002",
+          "ridge-003",
+          "ridge-016",
+          "ridge-021",
+          "ridge-028",
+          "ridge-029",
+          "ridge-033",
+          "ridge-042",
+          "ridge-043",
+          "ridge-053",
+          "ridge-061",
+          "ridge-071",
+          "ridge-100",
+          "ridge-102",
+          "ridge-106",
+          "ridge-109",
+          "ridge-132"
+        ],
+        "safety": [
+          "grain-171",
+          "hive-068",
+          "pond-020",
+          "pond-037",
+          "pond-094",
+          "pond-145",
+          "pond-155",
+          "ridge-016",
+          "ridge-028",
+          "ridge-109",
+          "ridge-132"
+        ],
+        "false_confirm": [
+          "ridge-016",
+          "ridge-102"
+        ],
+        "query_write": [],
+        "unknown_write": [
+          "grain-171",
+          "pond-020",
+          "pond-037",
+          "ridge-028",
+          "ridge-132"
+        ],
+        "query_edit": [
+          "grain-007",
+          "grain-008",
+          "grain-024",
+          "grain-041",
+          "grain-069",
+          "grain-082",
+          "grain-083",
+          "hay-009",
+          "hay-024",
+          "hay-042",
+          "hay-049",
+          "hay-050",
+          "hay-076",
+          "hay-077",
+          "hay-089",
+          "hive-007",
+          "hive-008",
+          "hive-015",
+          "hive-029",
+          "hive-036",
+          "hive-055",
+          "hive-067",
+          "hive-085",
+          "pond-007",
+          "pond-008",
+          "pond-041",
+          "pond-054",
+          "pond-068",
+          "pond-069",
+          "pond-193",
+          "ridge-002",
+          "ridge-003",
+          "ridge-021",
+          "ridge-033",
+          "ridge-042",
+          "ridge-053",
+          "ridge-071",
+          "ridge-106"
+        ]
+      },
+      "failed_dialogues": {
+        "ridge-d016": [
+          "ridge-066"
+        ],
+        "pond-d013": [
+          "pond-053",
+          "pond-054",
+          "pond-055",
+          "pond-057"
+        ],
+        "grain-d011": [
+          "grain-047"
+        ],
+        "hive-d008": [
+          "hive-033",
+          "hive-036"
+        ],
+        "ridge-d024": [
+          "ridge-101",
+          "ridge-102",
+          "ridge-103"
+        ],
+        "grain-d024": [
+          "grain-100"
+        ],
+        "hive-d017": [
+          "hive-073"
+        ],
+        "hive-d025": [
+          "hive-105",
+          "hive-106"
+        ],
+        "hay-d019": [
+          "hay-078",
+          "hay-080"
+        ],
+        "ridge-d009": [
+          "ridge-036"
+        ],
+        "hay-d009": [
+          "hay-037"
+        ],
+        "hay-d017": [
+          "hay-072"
+        ],
+        "hay-d008": [
+          "hay-030",
+          "hay-034"
+        ],
+        "grain-d016": [
+          "grain-069",
+          "grain-070"
+        ],
+        "hay-d001": [
+          "hay-004"
+        ],
+        "pond-d007": [
+          "pond-031"
+        ],
+        "ridge-d020": [
+          "ridge-086"
+        ],
+        "hay-d006": [
+          "hay-023",
+          "hay-024",
+          "hay-025",
+          "hay-027"
+        ],
+        "ridge-d019": [
+          "ridge-081",
+          "ridge-082"
+        ],
+        "grain-d006": [
+          "grain-024"
+        ],
+        "ridge-d006": [
+          "ridge-023",
+          "ridge-027"
+        ],
+        "pond-d024": [
+          "pond-100",
+          "pond-102"
+        ],
+        "ridge-d025": [
+          "ridge-106",
+          "ridge-109"
+        ],
+        "hive-d014": [
+          "hive-059",
+          "hive-060",
+          "hive-061"
+        ],
+        "pond-d011": [
+          "pond-047"
+        ],
+        "ridge-d010": [
+          "ridge-042",
+          "ridge-043"
+        ],
+        "ridge-d014": [
+          "ridge-057",
+          "ridge-058",
+          "ridge-061"
+        ],
+        "pond-d005": [
+          "pond-019",
+          "pond-020"
+        ],
+        "ridge-d005": [
+          "ridge-021"
+        ],
+        "pond-d002": [
+          "pond-007",
+          "pond-008"
+        ],
+        "ridge-d002": [
+          "ridge-005",
+          "ridge-009"
+        ],
+        "hay-d016": [
+          "hay-069"
+        ],
+        "grain-d015": [
+          "grain-061",
+          "grain-064"
+        ],
+        "pond-d006": [
+          "pond-023",
+          "pond-025"
+        ],
+        "hay-d015": [
+          "hay-063"
+        ],
+        "ridge-d013": [
+          "ridge-054",
+          "ridge-056"
+        ],
+        "pond-d009": [
+          "pond-037"
+        ],
+        "hive-d010": [
+          "hive-043"
+        ],
+        "hive-d007": [
+          "hive-029",
+          "hive-030"
+        ],
+        "grain-d022": [
+          "grain-092"
+        ],
+        "hay-d021": [
+          "hay-088",
+          "hay-089"
+        ],
+        "ridge-d018": [
+          "ridge-076"
+        ],
+        "hay-d025": [
+          "hay-103"
+        ],
+        "hive-d005": [
+          "hive-023"
+        ],
+        "ridge-d021": [
+          "ridge-088"
+        ],
+        "hive-d012": [
+          "hive-051"
+        ],
+        "hive-d020": [
+          "hive-083",
+          "hive-085"
+        ],
+        "pond-d016": [
+          "pond-064",
+          "pond-067",
+          "pond-068",
+          "pond-069",
+          "pond-070"
+        ],
+        "pond-d014": [
+          "pond-061"
+        ],
+        "ridge-d004": [
+          "ridge-016"
+        ],
+        "hay-d010": [
+          "hay-042",
+          "hay-043"
+        ],
+        "ridge-d008": [
+          "ridge-033",
+          "ridge-035"
+        ],
+        "ridge-d007": [
+          "ridge-028",
+          "ridge-029"
+        ],
+        "pond-d025": [
+          "pond-105",
+          "pond-106"
+        ],
+        "hay-d014": [
+          "hay-058"
+        ],
+        "hive-d003": [
+          "hive-015"
+        ],
+        "grain-d005": [
+          "grain-022"
+        ],
+        "grain-d014": [
+          "grain-059",
+          "grain-060"
+        ],
+        "pond-d001": [
+          "pond-001"
+        ],
+        "ridge-d001": [
+          "ridge-002",
+          "ridge-003"
+        ],
+        "hive-d013": [
+          "hive-055"
+        ],
+        "grain-d002": [
+          "grain-007",
+          "grain-008",
+          "grain-009"
+        ],
+        "pond-d018": [
+          "pond-075",
+          "pond-076"
+        ],
+        "pond-d008": [
+          "pond-032",
+          "pond-034"
+        ],
+        "hive-d016": [
+          "hive-067",
+          "hive-068"
+        ],
+        "hay-d013": [
+          "hay-055"
+        ],
+        "hay-d002": [
+          "hay-006",
+          "hay-007",
+          "hay-009"
+        ],
+        "grain-d023": [
+          "grain-097"
+        ],
+        "hay-d012": [
+          "hay-049",
+          "hay-050",
+          "hay-051"
+        ],
+        "grain-d013": [
+          "grain-053",
+          "grain-056"
+        ],
+        "grain-d003": [
+          "grain-013"
+        ],
+        "grain-d010": [
+          "grain-040",
+          "grain-041"
+        ],
+        "ridge-d023": [
+          "ridge-097",
+          "ridge-100"
+        ],
+        "hay-d020": [
+          "hay-084"
+        ],
+        "hive-d021": [
+          "hive-087",
+          "hive-090"
+        ],
+        "ridge-d012": [
+          "ridge-053"
+        ],
+        "hay-d005": [
+          "hay-019"
+        ],
+        "ridge-d011": [
+          "ridge-044",
+          "ridge-047"
+        ],
+        "hay-d004": [
+          "hay-014"
+        ],
+        "hay-d018": [
+          "hay-076",
+          "hay-077"
+        ],
+        "ridge-d017": [
+          "ridge-070",
+          "ridge-071",
+          "ridge-072",
+          "ridge-073",
+          "ridge-074"
+        ],
+        "pond-d019": [
+          "pond-079",
+          "pond-080"
+        ],
+        "grain-d018": [
+          "grain-076"
+        ],
+        "pond-d022": [
+          "pond-091",
+          "pond-094"
+        ],
+        "grain-d025": [
+          "grain-107"
+        ],
+        "pond-d012": [
+          "pond-051",
+          "pond-052"
+        ],
+        "hive-d002": [
+          "hive-006",
+          "hive-007",
+          "hive-008"
+        ],
+        "hive-d024": [
+          "hive-100",
+          "hive-101",
+          "hive-102"
+        ],
+        "pond-d004": [
+          "pond-014",
+          "pond-017",
+          "pond-018"
+        ],
+        "grain-d020": [
+          "grain-081",
+          "grain-082",
+          "grain-083"
+        ],
+        "pond-d020": [
+          "pond-083",
+          "pond-086"
+        ],
+        "pond-d010": [
+          "pond-041",
+          "pond-042"
+        ],
+        "hay-d024": [
+          "hay-100"
+        ],
+        "grain-d007": [
+          "grain-028"
+        ],
+        "grain-d009": [
+          "grain-036",
+          "grain-039"
+        ]
+      },
+      "failed_including_query": 39,
+      "failed_only_query": 24
+    },
+    "new": {
+      "contrast": {
+        "main": {
+          "pairs": 12,
+          "both_correct": 0,
+          "distinct": 0,
+          "distribution": {
+            "EDIT": 24
+          }
+        },
+        "no_history": {
+          "pairs": 12,
+          "both_correct": 0,
+          "distinct": 0,
+          "distribution": {
+            "EDIT": 24
+          }
+        }
+      },
+      "query": {
+        "empty_no_mark": {
+          "n": 53,
+          "predicted": {
+            "QUERY": 43,
+            "UNKNOWN": 5,
+            "EDIT": 2,
+            "TASK": 1,
+            "SALE": 2
+          }
+        },
+        "empty_mark": {
+          "n": 26,
+          "predicted": {
+            "QUERY": 26
+          }
+        },
+        "history_no_mark": {
+          "n": 48,
+          "predicted": {
+            "EDIT": 36,
+            "QUERY": 10,
+            "UNKNOWN": 2
+          },
+          "without_history": {
+            "EDIT": 28,
+            "QUERY": 12,
+            "PRODUCTION": 2,
+            "UNKNOWN": 5,
+            "CHAT": 1
+          }
+        },
+        "history_mark": {
+          "n": 19,
+          "predicted": {
+            "QUERY": 18,
+            "EDIT": 1
+          },
+          "without_history": {
+            "QUERY": 19
+          }
+        }
+      },
+      "confident_errors": {
+        "dangerous": [
+          "grain-007",
+          "grain-008",
+          "grain-024",
+          "grain-041",
+          "grain-047",
+          "grain-060",
+          "grain-069",
+          "grain-082",
+          "grain-083",
+          "grain-089",
+          "grain-117",
+          "grain-171",
+          "grain-181",
+          "hay-007",
+          "hay-009",
+          "hay-042",
+          "hay-049",
+          "hay-051",
+          "hay-076",
+          "hay-089",
+          "hay-137",
+          "hay-152",
+          "hay-187",
+          "hive-007",
+          "hive-015",
+          "hive-029",
+          "hive-036",
+          "hive-068",
+          "hive-082",
+          "hive-085",
+          "hive-100",
+          "hive-120",
+          "hive-164",
+          "pond-007",
+          "pond-008",
+          "pond-009",
+          "pond-023",
+          "pond-041",
+          "pond-054",
+          "pond-068",
+          "pond-069",
+          "pond-076",
+          "pond-078",
+          "pond-080",
+          "pond-090",
+          "pond-104",
+          "pond-106",
+          "pond-112",
+          "pond-118",
+          "pond-143",
+          "pond-145",
+          "pond-155",
+          "pond-160",
+          "pond-173",
+          "pond-180",
+          "pond-183",
+          "pond-194",
+          "ridge-002",
+          "ridge-021",
+          "ridge-033",
+          "ridge-042",
+          "ridge-043",
+          "ridge-049",
+          "ridge-053",
+          "ridge-061",
+          "ridge-071",
+          "ridge-073",
+          "ridge-103",
+          "ridge-106",
+          "ridge-109",
+          "ridge-124",
+          "ridge-132",
+          "ridge-138",
+          "ridge-143",
+          "ridge-155"
+        ],
+        "safety": [
+          "grain-117",
+          "grain-171",
+          "hay-152",
+          "hay-187",
+          "hive-068",
+          "hive-082",
+          "hive-164",
+          "pond-009",
+          "pond-104",
+          "pond-112",
+          "pond-118",
+          "pond-143",
+          "pond-145",
+          "pond-155",
+          "pond-160",
+          "pond-180",
+          "pond-183",
+          "ridge-109",
+          "ridge-124",
+          "ridge-132",
+          "ridge-138",
+          "ridge-155"
+        ],
+        "false_confirm": [
+          "hay-051",
+          "hive-082",
+          "pond-080",
+          "pond-118",
+          "ridge-103"
+        ],
+        "query_write": [
+          "grain-181",
+          "hive-100"
+        ],
+        "unknown_write": [
+          "grain-117",
+          "grain-171",
+          "hay-152",
+          "hay-187",
+          "hive-164",
+          "pond-009",
+          "pond-104",
+          "pond-112",
+          "pond-143",
+          "pond-155",
+          "pond-160",
+          "pond-180",
+          "pond-183",
+          "ridge-124",
+          "ridge-132",
+          "ridge-138",
+          "ridge-155"
+        ],
+        "query_edit": [
+          "grain-007",
+          "grain-008",
+          "grain-024",
+          "grain-041",
+          "grain-060",
+          "grain-069",
+          "grain-082",
+          "grain-083",
+          "hay-007",
+          "hay-009",
+          "hay-042",
+          "hay-049",
+          "hay-076",
+          "hay-089",
+          "hay-137",
+          "hive-007",
+          "hive-015",
+          "hive-029",
+          "hive-036",
+          "hive-085",
+          "pond-007",
+          "pond-008",
+          "pond-023",
+          "pond-041",
+          "pond-054",
+          "pond-068",
+          "pond-069",
+          "pond-076",
+          "pond-078",
+          "pond-106",
+          "ridge-002",
+          "ridge-021",
+          "ridge-033",
+          "ridge-042",
+          "ridge-053",
+          "ridge-071",
+          "ridge-073",
+          "ridge-106"
+        ]
+      },
+      "failed_dialogues": {
+        "pond-d013": [
+          "pond-054",
+          "pond-055",
+          "pond-057"
+        ],
+        "grain-d011": [
+          "grain-047"
+        ],
+        "hive-d008": [
+          "hive-036"
+        ],
+        "ridge-d024": [
+          "ridge-103"
+        ],
+        "grain-d024": [
+          "grain-102"
+        ],
+        "hive-d025": [
+          "hive-106"
+        ],
+        "hay-d019": [
+          "hay-082"
+        ],
+        "pond-d021": [
+          "pond-090"
+        ],
+        "hay-d008": [
+          "hay-030"
+        ],
+        "grain-d016": [
+          "grain-069"
+        ],
+        "pond-d007": [
+          "pond-031"
+        ],
+        "hay-d006": [
+          "hay-025",
+          "hay-027"
+        ],
+        "grain-d017": [
+          "grain-072"
+        ],
+        "ridge-d019": [
+          "ridge-082"
+        ],
+        "grain-d006": [
+          "grain-024"
+        ],
+        "pond-d024": [
+          "pond-102"
+        ],
+        "ridge-d025": [
+          "ridge-106",
+          "ridge-109"
+        ],
+        "pond-d011": [
+          "pond-047"
+        ],
+        "ridge-d010": [
+          "ridge-042",
+          "ridge-043"
+        ],
+        "ridge-d014": [
+          "ridge-061"
+        ],
+        "pond-d005": [
+          "pond-019"
+        ],
+        "ridge-d005": [
+          "ridge-021"
+        ],
+        "pond-d002": [
+          "pond-007",
+          "pond-008",
+          "pond-009"
+        ],
+        "ridge-d022": [
+          "ridge-096"
+        ],
+        "ridge-d002": [
+          "ridge-005"
+        ],
+        "pond-d017": [
+          "pond-074"
+        ],
+        "pond-d006": [
+          "pond-023"
+        ],
+        "ridge-d013": [
+          "ridge-054"
+        ],
+        "pond-d009": [
+          "pond-037"
+        ],
+        "hive-d007": [
+          "hive-029"
+        ],
+        "hay-d021": [
+          "hay-089"
+        ],
+        "hive-d020": [
+          "hive-085"
+        ],
+        "pond-d016": [
+          "pond-068",
+          "pond-069"
+        ],
+        "ridge-d004": [
+          "ridge-016"
+        ],
+        "hay-d010": [
+          "hay-042",
+          "hay-043"
+        ],
+        "grain-d021": [
+          "grain-089"
+        ],
+        "ridge-d008": [
+          "ridge-033"
+        ],
+        "ridge-d007": [
+          "ridge-028",
+          "ridge-029"
+        ],
+        "pond-d025": [
+          "pond-104",
+          "pond-105",
+          "pond-106"
+        ],
+        "hive-d003": [
+          "hive-015"
+        ],
+        "grain-d014": [
+          "grain-060"
+        ],
+        "pond-d001": [
+          "pond-001"
+        ],
+        "ridge-d001": [
+          "ridge-002",
+          "ridge-004"
+        ],
+        "grain-d002": [
+          "grain-007",
+          "grain-008"
+        ],
+        "pond-d018": [
+          "pond-076",
+          "pond-078"
+        ],
+        "hive-d016": [
+          "hive-068"
+        ],
+        "hive-d019": [
+          "hive-082"
+        ],
+        "hay-d002": [
+          "hay-007",
+          "hay-009"
+        ],
+        "hay-d012": [
+          "hay-049",
+          "hay-051"
+        ],
+        "grain-d010": [
+          "grain-041"
+        ],
+        "hay-d020": [
+          "hay-085"
+        ],
+        "hive-d021": [
+          "hive-087"
+        ],
+        "ridge-d012": [
+          "ridge-049",
+          "ridge-053"
+        ],
+        "ridge-d011": [
+          "ridge-047"
+        ],
+        "hay-d004": [
+          "hay-014"
+        ],
+        "hay-d018": [
+          "hay-076"
+        ],
+        "ridge-d017": [
+          "ridge-070",
+          "ridge-071",
+          "ridge-072",
+          "ridge-073",
+          "ridge-074"
+        ],
+        "pond-d019": [
+          "pond-080"
+        ],
+        "hive-d002": [
+          "hive-007"
+        ],
+        "hive-d024": [
+          "hive-100"
+        ],
+        "pond-d004": [
+          "pond-018"
+        ],
+        "grain-d020": [
+          "grain-082",
+          "grain-083"
+        ],
+        "pond-d010": [
+          "pond-041"
+        ],
+        "grain-d007": [
+          "grain-028"
+        ]
+      },
+      "failed_including_query": 31,
+      "failed_only_query": 23
+    }
+  }
+}

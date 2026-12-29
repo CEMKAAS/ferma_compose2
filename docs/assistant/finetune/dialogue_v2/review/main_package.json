@@ -1,0 +1,38 @@
+{
+  "utc": "2026-12-29T16:11:22.267+00:00",
+  "issued_sha256": "47fabbc304588a38f8f790e56a3332208417f002e6738b589fffc4a938bd1c1e",
+  "stats": {
+    "n": 1000,
+    "blocks": 325,
+    "dialogues": 296,
+    "dialogue_turns": 971,
+    "parts": {
+      "daily": 600,
+      "stress": 400
+    },
+    "safety_blocks": 172,
+    "pairs": 73,
+    "resets": 35,
+    "returns": 9
+  },
+  "packages": {
+    "A": {
+      "name": "human_A.zip",
+      "sha256": "d8670eea1ebc433e634b2079221a77d32ab8f4a024c36582707f54dc899362c3",
+      "size": 95102,
+      "files": 28
+    },
+    "B": {
+      "name": "human_B.zip",
+      "sha256": "87131703a7b2f9af30563817d60069274e9130ea8cd964a43b842af8db8981d6",
+      "size": 95225,
+      "files": 28
+    }
+  },
+  "custodian": {
+    "name": "custodian.zip",
+    "sha256": "6e79a9813c908fffcc955f2d8b50d249bac209930d16348a7728453e8b138205",
+    "size": 358261,
+    "files": 62
+  }
+}

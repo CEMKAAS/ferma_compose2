@@ -1,0 +1,661 @@
+{
+  "stats": {
+    "train": {
+      "n": 2416,
+      "standalone": 1212,
+      "dialogues": 272,
+      "dialogue_turns": 1204,
+      "with_history": 932,
+      "short": 281,
+      "numeric": 35,
+      "lengths": {
+        "2": 6,
+        "3": 27,
+        "4": 105,
+        "5": 113,
+        "6": 21
+      },
+      "classes": {
+        "PRODUCTION": 177,
+        "SALE": 214,
+        "EXPENSE": 185,
+        "WRITE_OFF": 106,
+        "ANIMAL": 120,
+        "QUERY": 207,
+        "NOTE": 98,
+        "TASK": 104,
+        "EVENT": 95,
+        "EDIT": 384,
+        "CONFIRM": 155,
+        "CANCEL": 147,
+        "CHAT": 105,
+        "MULTIPLE": 96,
+        "UNKNOWN": 223
+      },
+      "max_min_ratio": 4.042105263157895
+    },
+    "dev": {
+      "n": 200,
+      "standalone": 106,
+      "dialogues": 30,
+      "dialogue_turns": 94,
+      "with_history": 64,
+      "short": 18,
+      "numeric": 4,
+      "lengths": {
+        "2": 1,
+        "3": 24,
+        "4": 5
+      },
+      "classes": {
+        "PRODUCTION": 12,
+        "SALE": 18,
+        "EXPENSE": 13,
+        "WRITE_OFF": 10,
+        "ANIMAL": 8,
+        "QUERY": 22,
+        "NOTE": 6,
+        "TASK": 7,
+        "EVENT": 6,
+        "EDIT": 32,
+        "CONFIRM": 12,
+        "CANCEL": 16,
+        "CHAT": 7,
+        "MULTIPLE": 8,
+        "UNKNOWN": 23
+      },
+      "max_min_ratio": 5.333333333333333
+    },
+    "reg60": {
+      "n": 60,
+      "standalone": 40,
+      "dialogues": 5,
+      "dialogue_turns": 20,
+      "with_history": 15,
+      "short": 1,
+      "numeric": 0,
+      "lengths": {
+        "4": 5
+      },
+      "classes": {
+        "PRODUCTION": 8,
+        "SALE": 12,
+        "EXPENSE": 7,
+        "WRITE_OFF": 0,
+        "ANIMAL": 4,
+        "QUERY": 6,
+        "NOTE": 0,
+        "TASK": 1,
+        "EVENT": 0,
+        "EDIT": 10,
+        "CONFIRM": 1,
+        "CANCEL": 2,
+        "CHAT": 0,
+        "MULTIPLE": 1,
+        "UNKNOWN": 8
+      },
+      "max_min_ratio": 12.0
+    },
+    "reg200": {
+      "n": 200,
+      "standalone": 160,
+      "dialogues": 10,
+      "dialogue_turns": 40,
+      "with_history": 30,
+      "short": 0,
+      "numeric": 0,
+      "lengths": {
+        "4": 10
+      },
+      "classes": {
+        "PRODUCTION": 26,
+        "SALE": 38,
+        "EXPENSE": 33,
+        "WRITE_OFF": 1,
+        "ANIMAL": 20,
+        "QUERY": 15,
+        "NOTE": 1,
+        "TASK": 3,
+        "EVENT": 2,
+        "EDIT": 21,
+        "CONFIRM": 4,
+        "CANCEL": 4,
+        "CHAT": 3,
+        "MULTIPLE": 5,
+        "UNKNOWN": 24
+      },
+      "max_min_ratio": 38.0
+    },
+    "closed": {
+      "n": 300,
+      "standalone": 165,
+      "dialogues": 39,
+      "dialogue_turns": 135,
+      "with_history": 96,
+      "short": 41,
+      "numeric": 8,
+      "lengths": {
+        "2": 2,
+        "3": 19,
+        "4": 16,
+        "5": 2
+      },
+      "classes": {
+        "PRODUCTION": 18,
+        "SALE": 21,
+        "EXPENSE": 18,
+        "WRITE_OFF": 15,
+        "ANIMAL": 15,
+        "QUERY": 30,
+        "NOTE": 13,
+        "TASK": 14,
+        "EVENT": 14,
+        "EDIT": 49,
+        "CONFIRM": 20,
+        "CANCEL": 21,
+        "CHAT": 13,
+        "MULTIPLE": 12,
+        "UNKNOWN": 27
+      },
+      "max_min_ratio": 4.083333333333333
+    },
+    "initial": {
+      "n": 520,
+      "standalone": 282,
+      "dialogues": 51,
+      "dialogue_turns": 238,
+      "with_history": 187,
+      "short": 79,
+      "numeric": 1,
+      "lengths": {
+        "3": 1,
+        "4": 15,
+        "5": 35
+      },
+      "classes": {
+        "PRODUCTION": 54,
+        "SALE": 79,
+        "EXPENSE": 54,
+        "WRITE_OFF": 5,
+        "ANIMAL": 21,
+        "QUERY": 35,
+        "NOTE": 3,
+        "TASK": 6,
+        "EVENT": 5,
+        "EDIT": 136,
+        "CONFIRM": 15,
+        "CANCEL": 22,
+        "CHAT": 11,
+        "MULTIPLE": 12,
+        "UNKNOWN": 62
+      },
+      "max_min_ratio": 45.333333333333336
+    },
+    "extra_train": {
+      "n": 1896,
+      "standalone": 930,
+      "dialogues": 221,
+      "dialogue_turns": 966,
+      "with_history": 745,
+      "short": 202,
+      "numeric": 34,
+      "lengths": {
+        "2": 6,
+        "3": 26,
+        "4": 90,
+        "5": 78,
+        "6": 21
+      },
+      "classes": {
+        "PRODUCTION": 123,
+        "SALE": 135,
+        "EXPENSE": 131,
+        "WRITE_OFF": 101,
+        "ANIMAL": 99,
+        "QUERY": 172,
+        "NOTE": 95,
+        "TASK": 98,
+        "EVENT": 90,
+        "EDIT": 248,
+        "CONFIRM": 140,
+        "CANCEL": 125,
+        "CHAT": 94,
+        "MULTIPLE": 84,
+        "UNKNOWN": 161
+      },
+      "max_min_ratio": 2.9523809523809526
+    }
+  },
+  "duplicate_groups": {
+    "norm_last": {
+      "groups": 15,
+      "cross": 12,
+      "conflicts": 0,
+      "cross_ids": [
+        [
+          "ru-038",
+          "ru-156",
+          "reply-0174",
+          "reply-0051",
+          "reply-0120",
+          "reply-0144",
+          "reply-0003",
+          "dev-0085",
+          "end-0212"
+        ],
+        [
+          "ru-176",
+          "reply-0072",
+          "end-0256"
+        ],
+        [
+          "reply-0063",
+          "end-0206"
+        ],
+        [
+          "dlg-0791",
+          "end-0183"
+        ],
+        [
+          "reply-0128",
+          "dev-0069"
+        ],
+        [
+          "reply-0156",
+          "dev-0012"
+        ],
+        [
+          "reply-0012",
+          "reply-0167",
+          "end-0229"
+        ],
+        [
+          "reply-0112",
+          "end-0251"
+        ],
+        [
+          "dlg-0206",
+          "dev-0056"
+        ],
+        [
+          "reply-0021",
+          "reply-0109",
+          "end-0243"
+        ],
+        [
+          "reply-0087",
+          "end-0295"
+        ],
+        [
+          "reply-0107",
+          "dev-0078"
+        ]
+      ],
+      "conflict_ids": []
+    },
+    "norm_full": {
+      "groups": 0,
+      "cross": 0,
+      "conflicts": 0,
+      "cross_ids": [],
+      "conflict_ids": []
+    },
+    "masked_last": {
+      "groups": 17,
+      "cross": 13,
+      "conflicts": 0,
+      "cross_ids": [
+        [
+          "ru-038",
+          "ru-156",
+          "reply-0174",
+          "reply-0051",
+          "reply-0120",
+          "reply-0144",
+          "reply-0003",
+          "dev-0085",
+          "end-0212"
+        ],
+        [
+          "ru-150",
+          "reply-0092",
+          "reply-0094",
+          "reply-0045",
+          "reply-0061",
+          "reply-0014",
+          "reply-0041",
+          "reply-0054",
+          "reply-0127",
+          "dlg-0062",
+          "reply-0156",
+          "reply-0011",
+          "reply-0101",
+          "reply-0049",
+          "reply-0131",
+          "reply-0036",
+          "reply-0006",
+          "reply-0028",
+          "reply-0165",
+          "reply-0118",
+          "reply-0143",
+          "reply-0078",
+          "reply-0097",
+          "reply-0065",
+          "reply-0107",
+          "dev-0078",
+          "dev-0037",
+          "dev-0012",
+          "end-0182",
+          "end-0208",
+          "end-0198",
+          "end-0245",
+          "end-0175",
+          "end-0293",
+          "end-0201"
+        ],
+        [
+          "ru-176",
+          "reply-0072",
+          "end-0256"
+        ],
+        [
+          "reply-0159",
+          "end-0263"
+        ],
+        [
+          "dlg-0004",
+          "reply-0083",
+          "reply-0137",
+          "reply-0114",
+          "reply-0173",
+          "reply-0071",
+          "reply-0152",
+          "reply-0002",
+          "reply-0018",
+          "reply-0020",
+          "dev-0005",
+          "end-0234"
+        ],
+        [
+          "reply-0063",
+          "end-0206"
+        ],
+        [
+          "dlg-0791",
+          "end-0183"
+        ],
+        [
+          "reply-0128",
+          "dev-0069"
+        ],
+        [
+          "reply-0012",
+          "reply-0167",
+          "end-0229"
+        ],
+        [
+          "reply-0112",
+          "end-0251"
+        ],
+        [
+          "dlg-0206",
+          "dev-0056"
+        ],
+        [
+          "reply-0021",
+          "reply-0109",
+          "end-0243"
+        ],
+        [
+          "reply-0087",
+          "end-0295"
+        ]
+      ],
+      "conflict_ids": []
+    },
+    "masked_full": {
+      "groups": 0,
+      "cross": 0,
+      "conflicts": 0,
+      "cross_ids": [],
+      "conflict_ids": []
+    }
+  },
+  "additional_history": 186,
+  "additional_last_matches": [],
+  "neighbors": [
+    {
+      "a": "ru-004",
+      "b": "ru-109",
+      "jaccard": 0.75,
+      "dice": 0.7576,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-143",
+      "b": "ru-170",
+      "jaccard": 0.8,
+      "dice": 0.9231,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-005",
+      "b": "ru-173",
+      "jaccard": 0.9,
+      "dice": 0.9074,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-210",
+      "b": "ru-214",
+      "jaccard": 0.875,
+      "dice": 0.7532,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-151",
+      "b": "ru-231",
+      "jaccard": 1.0,
+      "dice": 0.6667,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-222",
+      "b": "ru-238",
+      "jaccard": 0.8333,
+      "dice": 0.4583,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-239",
+      "b": "ru-304",
+      "jaccard": 0.6667,
+      "dice": 0.8333,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-232",
+      "b": "ru-315",
+      "jaccard": 1.0,
+      "dice": 1.0,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-236",
+      "b": "ru-329",
+      "jaccard": 0.7143,
+      "dice": 0.9667,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-170",
+      "b": "ru-349",
+      "jaccard": 0.8,
+      "dice": 0.7317,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-151",
+      "b": "ru-415",
+      "jaccard": 0.8,
+      "dice": 0.6,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-231",
+      "b": "ru-415",
+      "jaccard": 0.8,
+      "dice": 0.8,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-376",
+      "b": "ru-416",
+      "jaccard": 1.0,
+      "dice": 0.9091,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-392",
+      "b": "ru-450",
+      "jaccard": 0.8,
+      "dice": 0.75,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-221",
+      "b": "ru-495",
+      "jaccard": 0.8,
+      "dice": 0.8941,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "ru-009",
+      "b": "ru-501",
+      "jaccard": 0.75,
+      "dice": 0.7353,
+      "parts": [
+        "train",
+        "train"
+      ]
+    },
+    {
+      "a": "dlg-0206",
+      "b": "dev-0056",
+      "jaccard": 1.0,
+      "dice": 1.0,
+      "parts": [
+        "train",
+        "dev"
+      ]
+    },
+    {
+      "a": "ru-151",
+      "b": "ru-642",
+      "jaccard": 0.8,
+      "dice": 0.8,
+      "parts": [
+        "train",
+        "reg60"
+      ]
+    },
+    {
+      "a": "ru-231",
+      "b": "ru-642",
+      "jaccard": 0.8,
+      "dice": 0.6,
+      "parts": [
+        "train",
+        "reg60"
+      ]
+    },
+    {
+      "a": "ru-432",
+      "b": "ru-642",
+      "jaccard": 0.8333,
+      "dice": 0.75,
+      "parts": [
+        "train",
+        "reg60"
+      ]
+    },
+    {
+      "a": "ru-337",
+      "b": "ru-658",
+      "jaccard": 0.8,
+      "dice": 0.8182,
+      "parts": [
+        "train",
+        "reg60"
+      ]
+    },
+    {
+      "a": "dlg-0791",
+      "b": "end-0183",
+      "jaccard": 1.0,
+      "dice": 1.0,
+      "parts": [
+        "train",
+        "closed"
+      ]
+    },
+    {
+      "a": "ru-234",
+      "b": "ru-184",
+      "jaccard": 0.6154,
+      "dice": 0.8174,
+      "parts": [
+        "train",
+        "historic"
+      ]
+    }
+  ],
+  "raw_rows": 3176,
+  "unique_ids": 3176,
+  "unique_dialogues": 356
+}

@@ -1,0 +1,536 @@
+{
+  "utc": "2026-12-27T18:53:46.146+00:00",
+  "issued_sha256": "94be76338145d555b646afc8effbf84196db26b5407d7ddb40994a4d91249a9e",
+  "sha256": {
+    "review/blind/a01_votes.txt": "2e7559036d283cf57d4b6027c21e30a09217d188a58eaa9afb98d4f4b50ef9c2",
+    "review/blind/a02_votes.txt": "c7202caf9460a8801ff330db26a60d42417291193c59d6375428792da14c6afc",
+    "review/blind/a03_votes.txt": "01d251f521b493c4d289a47420f662ca01ec3115b28f3823581c4b37e1045acd",
+    "review/blind/a04_votes.txt": "ff32e9bc9b29460a26e3cb6384097c2d294cf479049f4c7432a27346b1b8dfb0",
+    "review/blind/a05_votes.txt": "e43037dc024ab4e96829798a9a052789bcf6afaa5980ea5ae6639266fd7ad421",
+    "review/blind/a06_votes.txt": "73689923170559550cb4b14f7b7977c3aef899f8ab0c8491c877a5390398943e",
+    "review/blind/a07_votes.txt": "8849d326c150dbea556576f2780a0c681f56a858eca8bc9f62be533b89e0fa1d",
+    "review/blind/a08_votes.txt": "a93d51099b3aeeb6bfe975722667c6cc67670e72a71691c6bf215ca03cf43844",
+    "review/blind/a09_votes.txt": "cdb9437cde8e3c78fa4bffc3bdc2c8c3e33bcba02025131aa0c69383d1704cfb",
+    "review/blind/a10_votes.txt": "066ad8752194ba57ecd4b381794bac22aa84df1c42eb0989b5ed309775ac6fb7",
+    "review/blind/b01_votes.txt": "3a1acc86c85c39ee1652ea429affbd4e7443a6184095f0c9f9bad72e71ab42e6",
+    "review/blind/b02_votes.txt": "0658cb96c3e5c3ab8f86ad96c0ba89e512245dc33b23c7196d641a86f1072eb3",
+    "review/blind/b03_votes.txt": "d53cfd0396465a83fd1714001d8eef66454266096710113b37ba5512495bfe21",
+    "review/blind/b04_votes.txt": "7951c1e47d84933aaa3e7ea7be5b39a324116695a30d0b351c4db781578e370b",
+    "review/blind/b05_votes.txt": "c21ad394674663e844a541730ba65fb5f3cf21ed3b3f539b7c50f1be98d87240",
+    "review/blind/b06_votes.txt": "141dbf789c656ef9bcb75b97a9f6dd39f7da67b25ce71621ed49bdd61624ec22",
+    "review/blind/b07_votes.txt": "9e4dba719ababa53e19b416eead6317df061187b300668a8c380b0ac0de1995e",
+    "review/blind/b08_votes.txt": "12a7e9185d1f28e8d9e481dea982b470acfcd7ece71a90e9af92dc5aa81267eb",
+    "review/blind/b09_votes.txt": "f12d1e554c84716bfaab5bc2bd6ce071d06b842572e17b7955f1a7f1232a394a",
+    "review/blind/b10_votes.txt": "99f0ef419812a915489ef23e2404272a67c4ade579fee10379b816b4821472c3"
+  },
+  "intent": {
+    "n": 1000,
+    "match": 998,
+    "ratio": 0.998,
+    "kappa": 0.9977880094628955
+  },
+  "all_fields": {
+    "n": 1000,
+    "match": 982,
+    "ratio": 0.982,
+    "kappa": 0.9804892007726277
+  },
+  "whole": {
+    "n": 1000,
+    "match": 980,
+    "ratio": 0.98,
+    "kappa": 0.9794728420568622
+  },
+  "fields": {
+    "k": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9915216156409234
+      },
+      "value_present_either": {
+        "n": 61,
+        "match": 60,
+        "ratio": 0.9836065573770492,
+        "kappa": 0.9820005901445854
+      }
+    },
+    "p": {
+      "presence": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9973080360507812
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 998,
+        "ratio": 0.998,
+        "kappa": 0.9953620069523516
+      },
+      "value_present_either": {
+        "n": 247,
+        "match": 245,
+        "ratio": 0.9919028340080972,
+        "kappa": 0.991765568742499
+      }
+    },
+    "e": {
+      "presence": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9915921167686823
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 997,
+        "ratio": 0.997,
+        "kappa": 0.9755765958659318
+      },
+      "value_present_either": {
+        "n": 64,
+        "match": 61,
+        "ratio": 0.953125,
+        "kappa": 0.9515273920727089
+      }
+    },
+    "a": {
+      "presence": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.988948810892052
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9892077402087223
+      },
+      "value_present_either": {
+        "n": 48,
+        "match": 47,
+        "ratio": 0.9791666666666666,
+        "kappa": 0.9783686345200541
+      }
+    },
+    "q": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 217,
+        "match": 217,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "u": {
+      "presence": {
+        "n": 1000,
+        "match": 997,
+        "ratio": 0.997,
+        "kappa": 0.9896800825593395
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 997,
+        "ratio": 0.997,
+        "kappa": 0.9905474000623872
+      },
+      "value_present_either": {
+        "n": 178,
+        "match": 175,
+        "ratio": 0.9831460674157303,
+        "kappa": 0.9803726982026685
+      }
+    },
+    "o": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 40,
+        "match": 40,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "c": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 95,
+        "match": 95,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "r": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 57,
+        "match": 57,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "s": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 94,
+        "match": 94,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "v": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 7,
+        "match": 7,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "b": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 8,
+        "match": 8,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "cur": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 6,
+        "match": 6,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "w": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 55,
+        "match": 55,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "cat": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 21,
+        "match": 21,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "d": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9973605652613436
+      },
+      "value_present_either": {
+        "n": 213,
+        "match": 212,
+        "ratio": 0.9953051643192489,
+        "kappa": 0.9951154631137202
+      }
+    },
+    "t": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 56,
+        "match": 56,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "l": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 43,
+        "match": 43,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "n": {
+      "presence": {
+        "n": 1000,
+        "match": 998,
+        "ratio": 0.998,
+        "kappa": 0.9819884726224783
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 998,
+        "ratio": 0.998,
+        "kappa": 0.9825266468635331
+      },
+      "value_present_either": {
+        "n": 60,
+        "match": 58,
+        "ratio": 0.9666666666666667,
+        "kappa": 0.9661016949152542
+      }
+    },
+    "x": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 995,
+        "ratio": 0.995,
+        "kappa": 0.9843360849610752
+      },
+      "value_present_either": {
+        "n": 175,
+        "match": 170,
+        "ratio": 0.9714285714285714,
+        "kappa": 0.9712690855360367
+      }
+    },
+    "z": {
+      "presence": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9871332990221308
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9873093225716388
+      },
+      "value_present_either": {
+        "n": 41,
+        "match": 40,
+        "ratio": 0.975609756097561,
+        "kappa": 0.9633601429848079
+      }
+    }
+  },
+  "disputed": [
+    "test1-145",
+    "test4-172",
+    "test1-209",
+    "test1-194",
+    "test3-220",
+    "test1-009",
+    "test1-161",
+    "test1-130",
+    "test3-246",
+    "test1-083",
+    "test3-204",
+    "test1-239",
+    "test1-063",
+    "test3-240",
+    "test2-208",
+    "test1-205",
+    "test2-125",
+    "test3-236",
+    "test2-205",
+    "test4-219",
+    "test1-213",
+    "test3-025",
+    "test2-044",
+    "test2-144",
+    "test1-045",
+    "test1-040",
+    "test4-163",
+    "test1-103",
+    "test2-188",
+    "test1-117",
+    "test4-153",
+    "test1-210",
+    "test4-206",
+    "test2-106",
+    "test3-219",
+    "test3-235",
+    "test1-100",
+    "test1-108",
+    "test4-001",
+    "test1-198",
+    "test2-204",
+    "test1-169",
+    "test1-155",
+    "test1-127",
+    "test1-056",
+    "test4-041",
+    "test3-195",
+    "test2-207",
+    "test1-134",
+    "test1-035",
+    "test1-095",
+    "test3-130",
+    "test2-171",
+    "test3-083",
+    "test1-225",
+    "test1-032",
+    "test1-220",
+    "test1-195",
+    "test2-154",
+    "test3-007",
+    "test3-170",
+    "test3-158",
+    "test1-068",
+    "test4-156",
+    "test2-101",
+    "test4-189",
+    "test1-223"
+  ],
+  "author_alone": 47
+}

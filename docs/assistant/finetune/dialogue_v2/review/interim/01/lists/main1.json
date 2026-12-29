@@ -1,0 +1,11 @@
+{
+  "sha256": "dc5b239a30fe772e44e7cca12d8f99e372d1bedc25ddda17cab527e734580e5d",
+  "targets": [
+    17,
+    26,
+    48,
+    53,
+    234
+  ],
+  "blocks": 5
+}

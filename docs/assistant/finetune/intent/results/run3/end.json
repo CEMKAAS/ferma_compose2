@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-26T20:22:37+00:00",
+  "epochs": 4,
+  "train_seconds": 353.7820000000647,
+  "cache_seconds": 23.735000000044238,
+  "cache_logit_delta": 0.0,
+  "wall_seconds": 415.875,
+  "memory": {
+    "peak_allocated_MiB": 3210.64,
+    "peak_reserved_MiB": 3344.0,
+    "current_allocated_MiB": 2695.69,
+    "device_snapshot": {
+      "name": "NVIDIA GeForce RTX 2060 SUPER",
+      "driver": "621.14",
+      "total_MiB": "8192",
+      "used_MiB": "6470",
+      "free_MiB": "1537",
+      "temp_C": "84.00"
+    }
+  }
+}

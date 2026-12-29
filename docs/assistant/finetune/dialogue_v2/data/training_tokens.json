@@ -1,0 +1,16 @@
+{
+  "original": {
+    "n": 2000,
+    "sha256": "c2fabe2f2348032a75b017d599a38cde354fba5cc184595b52ed494b374b5b81",
+    "input_max": 279,
+    "target_max": 40,
+    "target_tokens": 20004
+  },
+  "context": {
+    "n": 2000,
+    "sha256": "ebf433fb542a7d16eb1731f7acff0636d7a5fca51d87f9f01dfb9dc279902e3a",
+    "input_max": 315,
+    "target_max": 40,
+    "target_tokens": 20004
+  }
+}

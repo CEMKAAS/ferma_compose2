@@ -1,0 +1,44 @@
+{
+  "utc": "2026-12-29T17:26:25.462+00:00",
+  "winner": "run0",
+  "selection_sha256": "11c6ae06a54ec6d4a7c8464ba11deede67611987a4f792f69e0f95e7258b589c",
+  "n": 500,
+  "intent": {
+    "exact": 500,
+    "old": "296a239505254abd29696d2c37918bcba3d394241223ab61073be320bc45eace",
+    "new": "70c4bdf82205113dcf9865483fac79a287e10cb20111069e8d6235258ef1377c",
+    "identical_top": 500
+  },
+  "candidate": {
+    "exact": 500,
+    "old": "3300f7fdb4942a0a72ec25568daca277b5272db8233d05e7db662ffc57aa6561",
+    "new": "35c9bdb55dbe27de99946cec5cba62fb025b46aca81c28e355b01ac404fa9f78",
+    "identical_top": 500
+  },
+  "audit": {
+    "inputs_sha256": "3d03fea539b9e1cb0d9c8b6979c389a931b3d98018f7fe89b31f942af9362bcf",
+    "token_digest": "143eae3a7ca6498335d56d6b052319538c2cb09e92a179235cc801928b3931e2",
+    "rows": 500,
+    "logs": {
+      "candidate": {
+        "n": 500,
+        "cards_sha256": "f7f3a85d560cdbbfe17d8c6824916a4a180d4db483820f5ada32e939edaa2097",
+        "unresolved": [],
+        "visible": 186,
+        "repeats": 31
+      }
+    }
+  },
+  "sha256": {
+    "candidate/answers.jsonl": "35c9bdb55dbe27de99946cec5cba62fb025b46aca81c28e355b01ac404fa9f78",
+    "candidate/cards.jsonl": "f7f3a85d560cdbbfe17d8c6824916a4a180d4db483820f5ada32e939edaa2097",
+    "candidate/end.json": "33c91d398df722345aa3d9eb712f5950d715b9b2a3aca9f8ab429ff037b97c1b",
+    "candidate/resources.csv": "c3c86a8fbc8e3c653ddd106eac5c7122312b71f9fef92dbbdb967c6e39d318e9",
+    "candidate/start.json": "6f9541ef3cec29d7b3603313ff2fcab22e81b991d15e3c4e0ad7a56bd8214cda",
+    "intent/end.json": "69b98877b623e1e1b01b9402762fa5c3345a87abf903a769ce7a1e887492cbe4",
+    "intent/predictions.jsonl": "70c4bdf82205113dcf9865483fac79a287e10cb20111069e8d6235258ef1377c",
+    "intent/resources.csv": "034fa1ddc7455241f4f4c0e75080ec72aebd2d5686d9deb27706813cfc736e96",
+    "intent/start.json": "d4fac58f21abc7a81ca217ff091783200a32f6740bd2dda89d76b66827bf7372",
+    "start.json": "b135b724e4ba5fe4183010a8e2c19285750b6cd744ba998b73afad9ad8d1ea56"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "utc": "2026-12-26T20:14:55+00:00",
+  "epochs": 1,
+  "status": "interrupted",
+  "train_seconds": 139.76499999995576,
+  "memory": {
+    "peak_allocated_MiB": 3210.64,
+    "peak_reserved_MiB": 3344.0,
+    "current_allocated_MiB": 2695.69,
+    "device_snapshot": {
+      "name": "NVIDIA GeForce RTX 2060 SUPER",
+      "driver": "621.14",
+      "total_MiB": "8192",
+      "used_MiB": "6625",
+      "free_MiB": "1382",
+      "temp_C": "80.80"
+    }
+  },
+  "last_dev_utc": "2026-12-26T20:12:50+00:00",
+  "timing_scope": "completed epoch only; last sample in epoch 2 at step 20: 39.5 s, 138/160, mean loss 0.50211; no exact final wall time or memory peak for partial epoch",
+  "failure": {
+    "epoch": 2,
+    "step_range": [
+      21,
+      30
+    ],
+    "last_logged_step": 20,
+    "exit_code": 1,
+    "source": "train.py:103 clip_grad_norm_(params, 1.0, error_if_nonfinite=True)",
+    "exception": "RuntimeError: The total norm of order 2.0 for gradients from parameters is non-finite, so it cannot be clipped.",
+    "optimizer_updated_on_failure": false
+  }
+}

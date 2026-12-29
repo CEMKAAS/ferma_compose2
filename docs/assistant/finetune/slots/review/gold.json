@@ -1,0 +1,41 @@
+{
+  "rows": 1000,
+  "stats": {
+    "CLARIFY": 290,
+    "continued": 242,
+    "SAFE_UNKNOWN": 146,
+    "COMMAND": 436,
+    "CHAT": 28,
+    "CANCEL": 45,
+    "converted": 8,
+    "money_rate": 48,
+    "both_amounts": 8,
+    "relative": 67,
+    "CONFIRM": 31,
+    "implicit_C": 27,
+    "money_total": 59,
+    "implicit_E": 15,
+    "MULTIPLE": 24,
+    "groups": 23
+  },
+  "commands": {
+    "G": 52,
+    "I": 51,
+    "H": 51,
+    "C": 47,
+    "A": 58,
+    "D": 38,
+    "F": 58,
+    "E": 39,
+    "B": 42
+  },
+  "questions": {
+    "unknown": 36,
+    "missing": 104,
+    "conflict": 42,
+    "invalid": 44,
+    "unsupported": 48,
+    "ambiguous": 16
+  },
+  "decisions_sha256": "eb1c44cc4e83a8a46aaef60c92ec4627605f3cb2a683737aaa63dab347d2303d"
+}

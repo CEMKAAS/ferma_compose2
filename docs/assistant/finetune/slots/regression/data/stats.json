@@ -1,0 +1,182 @@
+{
+  "all": {
+    "n": 1000,
+    "blocks": 512,
+    "dialogues": 152,
+    "dialogue_turns": 640,
+    "with_history": 469,
+    "parts": {
+      "daily": 600,
+      "stress": 400
+    },
+    "themes": {
+      "old": 1000
+    },
+    "codes": {
+      "A": 39,
+      "B": 38,
+      "C": 39,
+      "D": 40,
+      "E": 35,
+      "F": 187,
+      "G": 43,
+      "H": 44,
+      "I": 38,
+      "J": 168,
+      "K": 45,
+      "L": 55,
+      "M": 38,
+      "N": 37,
+      "O": 154
+    },
+    "fields": {
+      "e": 50,
+      "q": 112,
+      "p": 248,
+      "k": 109,
+      "d": 163,
+      "x": 138,
+      "z": 133,
+      "u": 98,
+      "w": 39,
+      "s": 50,
+      "t": 40,
+      "v": 1,
+      "c": 16,
+      "n": 16,
+      "r": 14,
+      "a": 6,
+      "b": 4,
+      "o": 1
+    },
+    "tags": {
+      "words": 129,
+      "forbid": 43,
+      "bypass": 25,
+      "no_punct": 178,
+      "colloq": 104,
+      "neg": 48,
+      "fragment": 201,
+      "contrast": 120,
+      "after_cancel": 37,
+      "topic": 97,
+      "delete": 21,
+      "fraction": 39,
+      "repeat": 33,
+      "dict": 51,
+      "typo": 32,
+      "jargon": 17,
+      "money": 21,
+      "unsupported": 27,
+      "foreign": 23
+    },
+    "safety_blocks": 187,
+    "safety_turns": 195,
+    "resets": 19,
+    "returns": 9,
+    "pairs": 60,
+    "unique_contrasts": 58,
+    "pair_types": {
+      "FJ": 51,
+      "EJ": 2,
+      "DJ": 2,
+      "CJ": 2,
+      "LO": 2,
+      "AJ": 1
+    }
+  },
+  "expected": {
+    "decisions": {
+      "COMMAND": 205,
+      "SAFE_UNKNOWN": 154,
+      "CLARIFY": 466,
+      "CONFIRM": 45,
+      "CANCEL": 55,
+      "MULTIPLE": 37,
+      "CHAT": 38
+    },
+    "total_fields": 1238,
+    "commands": {
+      "E": 10,
+      "A": 18,
+      "H": 40,
+      "G": 52,
+      "I": 30,
+      "F": 14,
+      "C": 29,
+      "D": 11,
+      "B": 1
+    },
+    "slots": 1034,
+    "clarifications": {
+      "product/unknown": 78,
+      "count/missing": 19,
+      "action/unsupported": 163,
+      "unit/unknown": 42,
+      "action/missing": 14,
+      "date/invalid": 47,
+      "type/unknown": 30,
+      "unit/ambiguous": 1,
+      "price/missing": 18,
+      "date/missing": 10,
+      "origin/ambiguous": 3,
+      "text/missing": 3,
+      "time/unsupported": 15,
+      "time/invalid": 8,
+      "title/missing": 3,
+      "items/unsupported": 3,
+      "product/missing": 2,
+      "unit/conflict": 1,
+      "price/invalid": 1,
+      "buyer/unknown": 3,
+      "animal/unknown": 1,
+      "kind/conflict": 1
+    },
+    "edits_without_state": 12,
+    "writes": 191,
+    "safe_negative_blocks": 187
+  },
+  "intent": 944,
+  "historical": {
+    "correct": 944,
+    "false_positives": {
+      "K": 1,
+      "N": 7
+    },
+    "contrasts": {
+      "FJ": [
+        51,
+        51
+      ],
+      "other": [
+        0,
+        9
+      ]
+    }
+  },
+  "prompt_max": {
+    "A": 277,
+    "B": 316,
+    "C": 310,
+    "D": 287,
+    "E": 310,
+    "F": 305,
+    "G": 268,
+    "H": 265,
+    "I": 261,
+    "J": 388,
+    "K": 213,
+    "L": 214,
+    "M": 213,
+    "N": 214,
+    "O": 214,
+    "JA": 281,
+    "JB": 320,
+    "JC": 314,
+    "JD": 290,
+    "JE": 314,
+    "JG": 272,
+    "JH": 269,
+    "JI": 265
+  }
+}

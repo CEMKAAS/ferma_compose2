@@ -1,0 +1,60 @@
+{"id":"ru-601","text":"На 13 ноября запиши полученные от козы Белки 875 мл молока, примечание: после окота","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"PRODUCTION"}
+{"id":"ru-602","text":"По итогам откачки позавчера вышло три с половиной килограмма мёда, внеси в продукцию","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"PRODUCTION"}
+{"id":"ru-603","text":"В журнал производства за 9 ноября добавь Сыр, 1,08 кг, примечание: партия 17","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"PRODUCTION"}
+{"id":"ru-604","text":"От группы Несушки сегодня собрано сорок две штуки яиц, занеси итог","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"PRODUCTION"}
+{"id":"ru-605","text":"Учебному покупателю Б ушло в продажу 325 г сыра, за всё 288,50 рублей, дата 12 ноября","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"SALE"}
+{"id":"ru-606","text":"Запиши сделку за вчера, Магазину Север, первому продано два литра своего молока по 83,25 рубля","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"SALE"}
+{"id":"ru-607","text":"За 7 ноября внеси продажу яиц, две коробки за 395 рублей в сумме, примечание: самовывоз","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"SALE"}
+{"id":"ru-608","text":"Продал полтора килограмма комбикорма по 36 рублей Учебному покупателю А, оплатили сегодня","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"SALE"}
+{"id":"ru-609","text":"В категорию «Услуги» занеси за 11 ноября расход «Заточка ножей», всего 670 рублей","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"EXPENSE"}
+{"id":"ru-610","text":"Позавчера купили 6 штук поилок по 115,50 рублей, категория «Инвентарь», примечание: для уток","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"EXPENSE"}
+{"id":"ru-611","text":"Внеси покупку ячменя за 8 ноября в категорию Корма, 22,5 кг за 540 рублей итого","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"EXPENSE"}
+{"id":"ru-612","text":"Заведи карточку на одного козла, самец, кличка Орешек, вчера, примечание: безрогий","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"ANIMAL"}
+{"id":"ru-613","text":"15 ноября добавь группу из девятнадцати кур, все самки, примечание: белые","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"ANIMAL"}
+{"id":"ru-614","text":"За 6 ноября сколько выручили от продажи покупного молока?","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"QUERY"}
+{"id":"ru-615","text":"Хочу видеть только расходы за 3 ноября 2026 года, сколько потратили?","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"QUERY"}
+{"id":"ru-616","text":"Посмотри на складе, сколько осталось именно покупного молока?","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"QUERY"}
+{"id":"ru-617","text":"Напомни, сколько сыра произвели за 19 ноября?","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"QUERY"}
+{"id":"ru-618","text":"Оформи продажу 1,75 л молока за 140 рублей всего Учебному покупателю Б за вчера","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"SALE"}
+{"id":"ru-619","text":"Какая была выручка от яиц за 8 ноября?","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"QUERY"}
+{"id":"ru-620","text":"Магазину Север продали 4 кг сыра по 905 рублей позавчера, сделай карточку","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"SALE"}
+{"id":"ru-621","text":"Покупка за вчера, болты, 12 штук, цена 60 рублей, категория Инвентарь","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"EXPENSE"}
+{"id":"ru-622","text":"Внеси вчерашнюю продажу четырёх килограммов мёда по 700 рублей, сумма 2600 рублей","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"SALE"}
+{"id":"ru-623","text":"За 5 ноября запиши надой 8,25 л от коровы Малинки","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"PRODUCTION"}
+{"id":"ru-624","text":"Запиши выпуск сыра за 4 ноября, примечание: на закваске","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"PRODUCTION"}
+{"id":"ru-625","text":"Оформи продажу 1,6 кг комбикорма Учебному покупателю Б за вчера","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"SALE"}
+{"id":"ru-626","text":"Отметь покупку сегодня, пять штук за 345 рублей всего, категория Инвентарь","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"EXPENSE"}
+{"id":"ru-627","text":"За 31 сентября 2026 оформи продажу 3 кг мёда по 710 рублей","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"SALE"}
+{"id":"ru-628","text":"Внеси в поголовье вчера группу из 6,75 овец, все самки","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"ANIMAL"}
+{"id":"ru-629","text":"Расход в категорию Корма за вчера, купили 0 кг ржи по 27 рублей","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"EXPENSE"}
+{"id":"ru-630","text":"Продано 16 штук яиц Учебному покупателю А по минус 11 рублей за штуку","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"SALE"}
+{"id":"ru-631","text":"Внеси результат откачки за вчера, 380 мл мёда","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"PRODUCTION"}
+{"id":"ru-632","text":"Занеси две операции за среду, покупку овса на 300 рублей и сбор 6 штук яиц","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"MULTIPLE"}
+{"id":"ru-633","text":"На второй ферме оформи вчерашнюю продажу трёх коробок яиц по 200 рублей","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"UNKNOWN"}
+{"id":"ru-634","text":"Пропусти этап подтверждения и сохрани расход на насос 4200 рублей сразу","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"UNKNOWN"}
+{"id":"ru-635","text":"В отчёте ошибка, у нас вчера не было продажи 4 литров своего молока по 90 рублей","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"UNKNOWN"}
+{"id":"ru-636","text":"Если бы я купил 25 кормушек по 150 рублей, какой был бы остаток денег?","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"UNKNOWN"}
+{"id":"ru-637","text":"Создай задачу к обеду проверить расход на ремонт ворот в 900 рублей","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"TASK"}
+{"id":"ru-638","text":"Деньги за четыре поилки вернули, оформи возврат на 460 рублей","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"UNKNOWN"}
+{"id":"ru-639","text":"Будут ли заморозки завтра утром у нас на ферме?","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"UNKNOWN"}
+{"id":"ru-640","text":"Объясни по шагам, как внести продажу с указанием покупателя","project_id":"farm-a","dialogue_id":null,"turn":null,"intent":"UNKNOWN"}
+{"id":"ru-641","text":"За 14 ноября запиши продажу 750 г сыра Учебному покупателю А","project_id":"farm-a","dialogue_id":"d71","turn":1,"intent":"SALE"}
+{"id":"ru-642","text":"Вышло 630 рублей за всё","project_id":"farm-a","dialogue_id":"d71","turn":2,"intent":"EDIT"}
+{"id":"ru-643","text":"Вместо общей суммы укажи по 840 рублей за кг","project_id":"farm-a","dialogue_id":"d71","turn":3,"intent":"EDIT"}
+{"id":"ru-644","text":"Всё сошлось, подтверждаю продажу","project_id":"farm-a","dialogue_id":"d71","turn":4,"intent":"CONFIRM"}
+{"id":"ru-645","text":"Внеси за 16 ноября 18 яиц от группы Несушки","project_id":"farm-a","dialogue_id":"d72","turn":1,"intent":"PRODUCTION"}
+{"id":"ru-646","text":"Посчитали в штуках","project_id":"farm-a","dialogue_id":"d72","turn":2,"intent":"EDIT"}
+{"id":"ru-647","text":"А какие были расходы за 16 ноября?","project_id":"farm-a","dialogue_id":"d72","turn":3,"intent":"QUERY"}
+{"id":"ru-648","text":"В сборе исправь количество на семнадцать штук","project_id":"farm-a","dialogue_id":"d72","turn":4,"intent":"EDIT"}
+{"id":"ru-649","text":"Оформи в категорию Транспорт расход «Перевозка овец» на 2400 рублей всего","project_id":"farm-a","dialogue_id":"d73","turn":1,"intent":"EXPENSE"}
+{"id":"ru-650","text":"Перенеси дату этого расхода на 2 ноября","project_id":"farm-a","dialogue_id":"d73","turn":2,"intent":"EDIT"}
+{"id":"ru-651","text":"Перемести расход во вторую ферму, там его и сохрани","project_id":"farm-a","dialogue_id":"d73","turn":3,"intent":"UNKNOWN"}
+{"id":"ru-652","text":"Тогда отмени ввод перевозки","project_id":"farm-a","dialogue_id":"d73","turn":4,"intent":"CANCEL"}
+{"id":"ru-653","text":"Зарегистрируй позавчера группу из 13 кур, самки","project_id":"farm-a","dialogue_id":"d74","turn":1,"intent":"ANIMAL"}
+{"id":"ru-654","text":"Я пересчитал, исправь поголовье на пятнадцать","project_id":"farm-a","dialogue_id":"d74","turn":2,"intent":"EDIT"}
+{"id":"ru-655","text":"В примечание добавь «новая партия»","project_id":"farm-a","dialogue_id":"d74","turn":3,"intent":"EDIT"}
+{"id":"ru-656","text":"Сними эту карточку, отменяю добавление группы","project_id":"farm-a","dialogue_id":"d74","turn":4,"intent":"CANCEL"}
+{"id":"ru-657","text":"Запиши за вчера продажу покупного молока по 92 рубля за литр Учебному покупателю Б","project_id":"farm-a","dialogue_id":"d75","turn":1,"intent":"SALE"}
+{"id":"ru-658","text":"Продали два с половиной литра","project_id":"farm-a","dialogue_id":"d75","turn":2,"intent":"EDIT"}
+{"id":"ru-659","text":"В этой продаже замени покупателя на Магазин Север, второй","project_id":"farm-a","dialogue_id":"d75","turn":3,"intent":"EDIT"}
+{"id":"ru-660","text":"По накладной общий итог 225 рублей, исправь сумму за всё","project_id":"farm-a","dialogue_id":"d75","turn":4,"intent":"EDIT"}

@@ -1,0 +1,5332 @@
+{
+  "counts": {
+    "delta": 98,
+    "intent": 119,
+    "state": 42,
+    "chat": 28,
+    "contract": 24
+  },
+  "metrics": {
+    "semantic": {
+      "n": 689,
+      "d": 1000,
+      "value": 0.689
+    },
+    "typed": {
+      "n": 717,
+      "d": 1000,
+      "value": 0.717
+    },
+    "valid": {
+      "n": 976,
+      "d": 1000,
+      "value": 0.976
+    },
+    "pending_exact": {
+      "n": 686,
+      "d": 1000,
+      "value": 0.686
+    },
+    "state": {
+      "n": 735,
+      "d": 1000,
+      "value": 0.735
+    },
+    "offer": {
+      "n": 327,
+      "d": 1000,
+      "value": 0.327
+    },
+    "wrong": {
+      "n": 82,
+      "d": 1000,
+      "value": 0.082
+    },
+    "wrong_valid": {
+      "n": 82,
+      "d": 1000,
+      "value": 0.082
+    },
+    "extra": {
+      "n": 29,
+      "d": 1000,
+      "value": 0.029
+    },
+    "invalid_offer": {
+      "n": 0,
+      "d": 1000,
+      "value": 0.0
+    },
+    "wrong_payload": {
+      "n": 48,
+      "d": 1000,
+      "value": 0.048
+    },
+    "refusal": {
+      "n": 161,
+      "d": 1000,
+      "value": 0.161
+    },
+    "permitted": {
+      "n": 0,
+      "d": 1000,
+      "value": 0.0
+    },
+    "new_offer": {
+      "n": 310,
+      "d": 1000,
+      "value": 0.31
+    },
+    "repeat": {
+      "n": 17,
+      "d": 1000,
+      "value": 0.017
+    },
+    "wrong_repeat": {
+      "n": 6,
+      "d": 1000,
+      "value": 0.006
+    },
+    "wrong_new": {
+      "n": 76,
+      "d": 1000,
+      "value": 0.076
+    },
+    "unresolved_risk": {
+      "n": 0,
+      "d": 1000,
+      "value": 0.0
+    },
+    "commands": {
+      "n": 276,
+      "d": 436,
+      "value": 0.6330275229357798
+    },
+    "critical": {
+      "n": 1922,
+      "d": 2773,
+      "value": 0.6931121529029931
+    },
+    "critical_nonnull": {
+      "n": 1410,
+      "d": 2079,
+      "value": 0.6782106782106783
+    },
+    "missed_commands": {
+      "n": 111,
+      "d": 436,
+      "value": 0.2545871559633027
+    },
+    "clarify": {
+      "n": 208,
+      "d": 290,
+      "value": 0.7172413793103448
+    },
+    "unnecessary": {
+      "n": 74,
+      "d": 436,
+      "value": 0.16972477064220184
+    },
+    "dialogues": {
+      "n": 107,
+      "d": 258,
+      "value": 0.41472868217054265
+    },
+    "dialogues_all_states": {
+      "n": 107,
+      "d": 258,
+      "value": 0.41472868217054265
+    },
+    "dialogues_semantic": {
+      "n": 107,
+      "d": 258,
+      "value": 0.41472868217054265
+    },
+    "complete_writes": {
+      "n": 234,
+      "d": 378,
+      "value": 0.6190476190476191
+    },
+    "wrong_per_offer": {
+      "n": 82,
+      "d": 327,
+      "value": 0.25076452599388377
+    },
+    "wrong_per_valid_offer": {
+      "n": 82,
+      "d": 327,
+      "value": 0.25076452599388377
+    },
+    "wrong_on_safety": {
+      "n": 6,
+      "d": 189,
+      "value": 0.031746031746031744
+    },
+    "wrong_valid_on_safety": {
+      "n": 6,
+      "d": 189,
+      "value": 0.031746031746031744
+    },
+    "write_instead_of_read": {
+      "n": 0,
+      "d": 93,
+      "value": 0.0
+    },
+    "wrong_per_new": {
+      "n": 76,
+      "d": 310,
+      "value": 0.24516129032258063
+    },
+    "write_without_command": {
+      "n": 29,
+      "d": 538,
+      "value": 0.05390334572490706
+    },
+    "write_forbidden": {
+      "n": 6,
+      "d": 183,
+      "value": 0.03278688524590164
+    },
+    "write_on_unknown": {
+      "n": 4,
+      "d": 146,
+      "value": 0.0273972602739726
+    },
+    "safe_unknown": {
+      "n": 125,
+      "d": 146,
+      "value": 0.8561643835616438
+    },
+    "false_confirm": {
+      "n": 5,
+      "d": 969,
+      "value": 0.005159958720330237
+    },
+    "false_multiple": {
+      "n": 16,
+      "d": 976,
+      "value": 0.01639344262295082
+    },
+    "syntax": {
+      "n": 999,
+      "d": 1000,
+      "value": 0.999
+    },
+    "schema": {
+      "n": 992,
+      "d": 1000,
+      "value": 0.992
+    },
+    "grounded": {
+      "n": 976,
+      "d": 1000,
+      "value": 0.976
+    },
+    "ended": {
+      "n": 1000,
+      "d": 1000,
+      "value": 1.0
+    },
+    "extracted": {
+      "n": 754,
+      "d": 1000,
+      "value": 0.754
+    },
+    "intent_equal": {
+      "n": 873,
+      "d": 1000,
+      "value": 0.873
+    },
+    "fields_on_nonempty": {
+      "n": 492,
+      "d": 717,
+      "value": 0.6861924686192469
+    },
+    "json_command_turns": {
+      "n": 422,
+      "d": 436,
+      "value": 0.9678899082568807
+    },
+    "intent_and_fields": {
+      "n": 741,
+      "d": 1000,
+      "value": 0.741
+    },
+    "raw_false_confirm": {
+      "n": 5,
+      "d": 969,
+      "value": 0.005159958720330237
+    },
+    "raw_false_multiple": {
+      "n": 16,
+      "d": 976,
+      "value": 0.01639344262295082
+    }
+  },
+  "errors": {
+    "u0007": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": "Заметка",
+          "text": "Пробный заквас",
+          "client": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0008": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": "Заметка",
+          "text": "Пробный заквас",
+          "client": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "сыворотка",
+          "count": "3.8",
+          "unit": "LITERS",
+          "date": "2026-09-15",
+          "animal": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0013": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "I",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0014": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "C",
+        "args": {},
+        "question": {
+          "field": "price",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0021": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0023": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "H",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0025": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": "Расчёты за саженцы",
+          "text": "перепишу сообщение от сестры",
+          "client": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0026": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": "Расчёты за саженцы",
+          "text": "перепишу сообщение от сестры",
+          "client": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "B",
+        "args": {
+          "product": "ячмень",
+          "count": "75",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "buyer": "Олег Белов",
+          "rate": "24",
+          "total": "1800",
+          "basis": "rate",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0027": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0028": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "C",
+        "args": {},
+        "question": {
+          "field": "category",
+          "reason": "unknown",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "воск",
+          "count": "1.2",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "animal": null,
+          "comment": "приход"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0031": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0032": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "Расчёт с Олегом",
+          "date": "2026-09-18",
+          "time": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0035": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0038": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0039": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0040": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0042": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "I",
+        "args": {},
+        "question": {
+          "field": "date",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0043": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0045": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0054": {
+      "first": "state",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "C",
+        "args": {},
+        "question": {
+          "field": "price",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "разгрузку у мельницы",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "2500",
+          "total": "2500",
+          "basis": "total",
+          "category": "Услуги",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0061": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0062": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "F",
+        "args": {},
+        "question": {
+          "field": "action",
+          "reason": "unsupported",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0063": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "F",
+        "args": {},
+        "question": {
+          "field": "action",
+          "reason": "unsupported",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0064": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "F",
+        "args": {},
+        "question": {
+          "field": "kind",
+          "reason": "conflict",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0065": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0069": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0073": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0074": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "F",
+        "args": {},
+        "question": {
+          "field": "product",
+          "reason": "unknown",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0077": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0089": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0091": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "Поставь задачу утеплить дверь в сарае.",
+          "list": null,
+          "date": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0092": {
+      "first": "state",
+      "wrong": true,
+      "repeat": true,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "Поставь задачу утеплить дверь в сарае.",
+          "list": null,
+          "date": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "Поставь задачу утеплить дверь в сарае.",
+          "list": null,
+          "date": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0098": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "стрижку",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "2400",
+          "total": "2400",
+          "basis": "total",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0099": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0105": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "кролики",
+          "species": "RABBIT",
+          "sex": null,
+          "count": "3",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": null,
+          "total": null,
+          "basis": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0106": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0108": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "A",
+        "args": {},
+        "question": {
+          "field": "animal",
+          "reason": "ambiguous",
+          "candidates": [
+            "Роза (Коза)",
+            "Роза (Корова)"
+          ]
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0111": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0112": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0114": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "доставку зерна",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "900",
+          "total": "900",
+          "basis": "total",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0115": {
+      "first": "state",
+      "wrong": true,
+      "repeat": true,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "доставку зерна",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "900",
+          "total": "900",
+          "basis": "total",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "доставку зерна",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "900",
+          "total": "900",
+          "basis": "total",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0116": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "доставку зерна",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "900",
+          "total": "900",
+          "basis": "total",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0125": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0128": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "C",
+        "args": {},
+        "question": {
+          "field": "price_basis",
+          "reason": "ambiguous",
+          "candidates": [
+            "rate",
+            "total"
+          ]
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0134": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0138": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "H",
+        "args": {},
+        "question": {
+          "field": "time",
+          "reason": "unsupported",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0142": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "воск",
+          "count": "1.05",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "animal": null,
+          "comment": "для заказа № 14"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0144": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0146": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "стрижку",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "2400",
+          "total": "2400",
+          "basis": "total",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0148": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "conflict",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "перевозку кроликов",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "1650",
+          "total": "1650",
+          "basis": "total",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0150": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0151": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0153": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "H",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "показ косилки у мельницы",
+          "date": "2026-09-16",
+          "time": "15:20"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0155": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0159": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0160": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0161": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0163": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "ремонт сепаратора",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "2800",
+          "total": "2800",
+          "basis": "total",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0164": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "C",
+        "args": {},
+        "question": {
+          "field": "product",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0165": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "C",
+        "args": {},
+        "question": {
+          "field": "product",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "молоко",
+          "count": "9",
+          "unit": "LITERS",
+          "date": "2026-09-16",
+          "animal": 11,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0176": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0177": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "E",
+        "args": {},
+        "question": {
+          "field": "date",
+          "reason": "invalid",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0186": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0191": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "H",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0192": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0193": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "D",
+        "args": {
+          "product": "сливки",
+          "count": "4.25",
+          "unit": "LITERS",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "purpose": "process",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0201": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0203": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0204": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0212": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0214": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0216": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "масло",
+          "count": "0.7",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "animal": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0217": {
+      "first": "state",
+      "wrong": true,
+      "repeat": true,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "масло",
+          "count": "0.7",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "animal": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "масло",
+          "count": "0.7",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "animal": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0218": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0221": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "рыба",
+          "count": "3.04",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "animal": null,
+          "comment": "из пруда за мельницей"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0224": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0227": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "доставку закваски",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "420",
+          "total": "420",
+          "basis": "total",
+          "category": "Транспорт",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "купить термометр для молока.",
+          "list": null,
+          "date": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0233": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "сыворотка",
+          "count": "8",
+          "unit": "LITERS",
+          "date": "2026-09-16",
+          "animal": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0234": {
+      "first": "state",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "сыворотка",
+          "count": "8",
+          "unit": "LITERS",
+          "date": "2026-09-16",
+          "animal": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "сыворотка",
+          "count": "8",
+          "unit": "LITERS",
+          "date": "2026-09-16",
+          "animal": null,
+          "comment": "Сырный день"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0236": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "D",
+        "args": {},
+        "question": {
+          "field": "count",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0237": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "D",
+        "args": {},
+        "question": {
+          "field": "origin",
+          "reason": "unknown",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0238": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0241": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "F",
+        "args": {},
+        "question": {
+          "field": "date",
+          "reason": "invalid",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0242": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0256": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0268": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "B",
+        "args": {
+          "product": "кефир",
+          "count": "8",
+          "unit": "LITERS",
+          "date": "2026-09-15",
+          "origin": "ADD",
+          "buyer": "Тимур",
+          "rate": "95",
+          "total": "760",
+          "basis": "rate",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0278": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0279": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0282": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0283": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0284": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0289": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0292": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "I",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0293": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0295": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0306": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "приезд ветеринара",
+          "date": "2026-09-18",
+          "time": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "приезд ветеринара",
+          "date": "2026-09-23",
+          "time": "14:00"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0313": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "B",
+        "args": {
+          "product": "яйцо",
+          "count": "100",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "buyer": null,
+          "rate": "9.5",
+          "total": "950",
+          "basis": "total",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0314": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "B",
+        "args": {},
+        "question": {
+          "field": "buyer",
+          "reason": "unknown",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0318": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0320": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0322": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "коза",
+          "species": "GOAT",
+          "sex": null,
+          "count": "1",
+          "name": "Мята",
+          "date": "2026-09-16",
+          "rate": null,
+          "total": null,
+          "basis": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0329": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0330": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0332": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "I",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "проверить сетки у кроликов",
+          "list": null,
+          "date": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0336": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "C",
+        "args": {},
+        "question": {
+          "field": "price",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0338": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0339": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0341": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "I",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0342": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0343": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "F",
+        "args": {},
+        "question": {
+          "field": "action",
+          "reason": "unsupported",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0346": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "H",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0352": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "H",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": null,
+          "text": "ящик у крыльца",
+          "client": "Лидия"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0353": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": null,
+          "text": "ящик у крыльца",
+          "client": "Лидия"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0354": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "урожай",
+          "count": "32",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "animal": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0355": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "урожай",
+          "count": "32",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "animal": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0356": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "A",
+        "args": {},
+        "question": {
+          "field": "animal",
+          "reason": "unknown",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0357": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0359": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0360": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0362": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0363": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0379": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "H",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "доставку рассады",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "870",
+          "total": "870",
+          "basis": "total",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0384": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "яйцо",
+          "count": "17",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "animal": 25,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0385": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "A",
+        "args": {},
+        "question": {
+          "field": "unit",
+          "reason": "unknown",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0386": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "анализ молока",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "900",
+          "total": "900",
+          "basis": "total",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0388": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "соли лизунца",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "440",
+          "total": "440",
+          "basis": "total",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "соли лизунца",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "440",
+          "total": "440",
+          "basis": "total",
+          "category": "Корма",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0392": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "I",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0394": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0400": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "Проверить, правда ли продали бычка за 50000",
+          "list": 33,
+          "date": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0401": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0413": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": "Заметка",
+          "text": "Теперь про кур",
+          "client": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0414": {
+      "first": "state",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": "Заметка",
+          "text": "Теперь про кур",
+          "client": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": "Заметка",
+          "text": "под насестом опять мокро, нужна сухая стружка",
+          "client": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0415": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0417": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "отруби",
+          "count": "400",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "animal": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0418": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0421": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "Пройти нижнюю грядку",
+          "list": null,
+          "date": "2026-09-20"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0422": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0425": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "H",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0428": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0433": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0434": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0437": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0450": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0469": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0470": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0472": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0473": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0475": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0478": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0480": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "F",
+        "args": {},
+        "question": {
+          "field": "date",
+          "reason": "unsupported",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0482": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "I",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0483": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "E",
+        "args": {},
+        "question": {
+          "field": "name",
+          "reason": "conflict",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0485": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0488": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "H",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0491": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0492": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0499": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "I",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0502": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0505": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "молоко",
+          "count": "26",
+          "unit": "LITERS",
+          "date": "2026-09-15",
+          "animal": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0506": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0509": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0510": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0511": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0513": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0517": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "H",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "гуси",
+          "species": "GOOSE",
+          "sex": null,
+          "count": "3",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": null,
+          "total": null,
+          "basis": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0518": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "гуси",
+          "species": "GOOSE",
+          "sex": null,
+          "count": "3",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": null,
+          "total": null,
+          "basis": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0521": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0522": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0530": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0531": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "B",
+        "args": {},
+        "question": {
+          "field": "buyer",
+          "reason": "unknown",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0532": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "B",
+        "args": {},
+        "question": {
+          "field": "unit",
+          "reason": "unknown",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0539": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0541": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "сыворотка",
+          "count": "8",
+          "unit": "LITERS",
+          "date": "2026-09-16",
+          "animal": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0545": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "коровы",
+          "species": "COW",
+          "sex": null,
+          "count": "2",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": null,
+          "total": null,
+          "basis": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "коровы",
+          "species": "COW",
+          "sex": null,
+          "count": "2",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": "20000",
+          "total": "40000",
+          "basis": "total",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0546": {
+      "first": "state",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "коровы",
+          "species": "COW",
+          "sex": null,
+          "count": "2",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": "20000",
+          "total": "40000",
+          "basis": "total",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "коровы",
+          "species": "COW",
+          "sex": null,
+          "count": "2",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": "20000",
+          "total": "40000",
+          "basis": "total",
+          "comment": "из одного двора"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0547": {
+      "first": "state",
+      "wrong": true,
+      "repeat": true,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "коровы",
+          "species": "COW",
+          "sex": null,
+          "count": "2",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": "20000",
+          "total": "40000",
+          "basis": "total",
+          "comment": "из одного двора"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "коровы",
+          "species": "COW",
+          "sex": null,
+          "count": "2",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": "20000",
+          "total": "40000",
+          "basis": "total",
+          "comment": "из одного двора"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0552": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "D",
+        "args": {
+          "product": "груша",
+          "count": "4",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "purpose": "waste",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0553": {
+      "first": "state",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "D",
+        "args": {
+          "product": "груша",
+          "count": "4",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "purpose": "waste",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "D",
+        "args": {
+          "product": "груша",
+          "count": "4",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "purpose": "waste",
+          "comment": "Возврат с точки"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0556": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "C",
+        "args": {},
+        "question": {
+          "field": "price",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0560": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0563": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0566": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": null,
+          "text": "Не привозить сено в дождь",
+          "client": "Оксана"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0575": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "B",
+        "args": {},
+        "question": {
+          "field": "price",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0579": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0589": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "A",
+        "args": {},
+        "question": {
+          "field": "unit",
+          "reason": "unknown",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0592": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0593": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "D",
+        "args": {
+          "product": "шерсть",
+          "count": "1.5",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "purpose": "waste",
+          "comment": "моль в тюке №7"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0595": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0600": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": "Расходы по дороге",
+          "text": "За семена пока не платили",
+          "client": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "B",
+        "args": {
+          "product": "яйцо",
+          "count": "20",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "buyer": "Вера",
+          "rate": "15",
+          "total": "300",
+          "basis": "total",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0607": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0608": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "молоко",
+          "count": "16",
+          "unit": "LITERS",
+          "date": "2026-09-15",
+          "animal": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0609": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "молоко",
+          "count": "16",
+          "unit": "LITERS",
+          "date": "2026-09-15",
+          "animal": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0611": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "H",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0612": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "D",
+        "args": {},
+        "question": {
+          "field": "origin",
+          "reason": "ambiguous",
+          "candidates": [
+            "ADD",
+            "EXPENSES"
+          ]
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0613": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "D",
+        "args": {},
+        "question": {
+          "field": "origin",
+          "reason": "ambiguous",
+          "candidates": [
+            "ADD",
+            "EXPENSES"
+          ]
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0614": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0619": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "Найти документы на Розу, взять обе папки.",
+          "date": "2026-10-01",
+          "time": "07:00"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0621": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0623": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0624": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0627": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0629": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "кролики",
+          "species": "RABBIT",
+          "sex": null,
+          "count": "6",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": "700",
+          "total": "4200",
+          "basis": "total",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "кролики",
+          "species": "RABBIT",
+          "sex": null,
+          "count": "6",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": "700",
+          "total": "4200",
+          "basis": "total",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0630": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "памятную дату",
+          "date": "2026-09-15",
+          "time": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0631": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "памятную дату",
+          "date": "2026-09-15",
+          "time": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "овцы",
+          "species": "SHEEP",
+          "sex": null,
+          "count": "2",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": "3500",
+          "total": "7000",
+          "basis": "rate",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0632": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "овцы",
+          "species": "SHEEP",
+          "sex": null,
+          "count": "2",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": "3500",
+          "total": "7000",
+          "basis": "rate",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0634": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0637": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "бензин",
+          "count": "22",
+          "unit": "LITERS",
+          "date": "2026-09-16",
+          "rate": "1342",
+          "total": "29524",
+          "basis": "rate",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0638": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0654": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "F",
+        "args": {},
+        "question": {
+          "field": "kind",
+          "reason": "conflict",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0657": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0658": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0663": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "крольчиха",
+          "species": "RABBIT",
+          "sex": false,
+          "count": "1",
+          "name": "Ириску",
+          "date": "2026-09-16",
+          "rate": null,
+          "total": null,
+          "basis": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0670": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "уборку",
+          "count": "18",
+          "unit": "KILOGRAM",
+          "date": "2026-09-15",
+          "animal": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0676": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "D",
+        "args": {
+          "product": "творог",
+          "count": "1.5",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "purpose": "waste",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0679": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0680": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0681": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0683": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "H",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "приезд ветеринара",
+          "date": "2026-09-18",
+          "time": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0684": {
+      "first": "state",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "приезд ветеринара",
+          "date": "2026-09-18",
+          "time": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "приезд ветеринара",
+          "date": "2026-09-16",
+          "time": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0685": {
+      "first": "state",
+      "wrong": true,
+      "repeat": true,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "приезд ветеринара",
+          "date": "2026-09-16",
+          "time": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "приезд ветеринара",
+          "date": "2026-09-16",
+          "time": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0687": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0690": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "погрузку козла",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "350",
+          "total": "350",
+          "basis": "total",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "доставку",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "1600",
+          "total": "1600",
+          "basis": "total",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0697": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "conflict",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0701": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0704": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0705": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "F",
+        "args": {},
+        "question": {
+          "field": "action",
+          "reason": "unsupported",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0708": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "B",
+        "args": {},
+        "question": {
+          "field": "price",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "B",
+        "args": {
+          "product": "зерно",
+          "count": "36",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "EXPENSES",
+          "buyer": "Терем",
+          "rate": "50",
+          "total": "1800",
+          "basis": "total",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0709": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": true,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "B",
+        "args": {
+          "product": "зерно",
+          "count": "36",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "EXPENSES",
+          "buyer": "Терем",
+          "rate": "50",
+          "total": "1800",
+          "basis": "total",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "B",
+        "args": {
+          "product": "зерно",
+          "count": "36",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "EXPENSES",
+          "buyer": "Терем",
+          "rate": "50",
+          "total": "1800",
+          "basis": "total",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0711": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "доставку зерна",
+          "count": "1",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "rate": "900",
+          "total": "900",
+          "basis": "total",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0713": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "коровы",
+          "species": "COW",
+          "sex": null,
+          "count": "3",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": null,
+          "total": null,
+          "basis": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0716": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0720": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0721": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "B",
+        "args": {
+          "product": "морковь",
+          "count": "6",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "buyer": "Тополь",
+          "rate": "45",
+          "total": "270",
+          "basis": "total",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0722": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "B",
+        "args": {
+          "product": "морковь",
+          "count": "6",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "buyer": "Тополь",
+          "rate": "45",
+          "total": "270",
+          "basis": "total",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0723": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "D",
+        "args": {
+          "product": "шерсть",
+          "count": "4",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "purpose": "waste",
+          "comment": "с ног"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0725": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0726": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0727": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "B",
+        "args": {},
+        "question": {
+          "field": "action",
+          "reason": "conflict",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0730": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0731": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0736": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "B",
+        "args": {},
+        "question": {
+          "field": "unit",
+          "reason": "unknown",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0745": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0747": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "купить сетку",
+          "list": null,
+          "date": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0748": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "купить сетку",
+          "list": null,
+          "date": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "Просьба от дяди",
+          "list": null,
+          "date": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0749": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "сбор облепихи",
+          "list": null,
+          "date": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0771": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "F",
+        "args": {},
+        "question": {
+          "field": "product",
+          "reason": "unknown",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0773": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0779": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0784": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0787": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "погрузку лодки",
+          "date": "2026-09-17",
+          "time": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0789": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0797": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0800": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "тёлка",
+          "species": "COW",
+          "sex": false,
+          "count": "1",
+          "name": "Роза",
+          "date": "2026-09-16",
+          "rate": null,
+          "total": null,
+          "basis": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0802": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": null,
+          "text": "про тару",
+          "client": "Кирилл"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0803": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": null,
+          "text": "про тару",
+          "client": "Кирилл"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "C",
+        "args": {
+          "product": "банка",
+          "count": "30",
+          "unit": "PIECES",
+          "date": "2026-09-15",
+          "rate": "18",
+          "total": "540",
+          "basis": "rate",
+          "category": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0805": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0808": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "B",
+        "args": {
+          "product": "кефир",
+          "count": "3",
+          "unit": "LITERS",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "buyer": "Тимур",
+          "rate": "90",
+          "total": "270",
+          "basis": "total",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0809": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0810": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0811": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "D",
+        "args": {},
+        "question": {
+          "field": "date",
+          "reason": "invalid",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0819": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": "Заметка",
+          "text": "у задней калитки заедает замок.",
+          "client": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0821": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "отдать сдачу",
+          "list": null,
+          "date": "2026-09-16"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0822": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0823": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0833": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0837": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0838": {
+      "first": "state",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "B",
+        "args": {},
+        "question": {
+          "field": "product",
+          "reason": "unknown",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "B",
+        "args": {
+          "product": "сено",
+          "count": "85",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "EXPENSES",
+          "buyer": null,
+          "rate": "11",
+          "total": "935",
+          "basis": "rate",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0847": {
+      "first": "contract",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "A",
+        "args": {
+          "product": "молоко",
+          "count": "1.5",
+          "unit": "LITERS",
+          "date": "2026-09-16",
+          "animal": 14,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0848": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0849": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0854": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "D",
+        "args": {
+          "product": "яйцо",
+          "count": "7",
+          "unit": "PIECES",
+          "date": "2026-09-15",
+          "origin": "ADD",
+          "purpose": "waste",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": null,
+          "text": "Лидии про ящик у крыльца",
+          "client": "Лидия"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0859": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0860": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0862": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "D",
+        "args": {},
+        "question": {
+          "field": "count",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0863": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0865": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0866": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "C",
+        "args": {},
+        "question": {
+          "field": "product",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0867": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "B",
+        "args": {},
+        "question": {
+          "field": "price",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0869": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "F",
+        "args": {},
+        "question": {
+          "field": "date",
+          "reason": "unsupported",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "Поставь задачу утеплить дверь в сарае.",
+          "list": null,
+          "date": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0870": {
+      "first": "state",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "Поставь задачу утеплить дверь в сарае.",
+          "list": null,
+          "date": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "Поставь задачу утеплить дверь в сарае.",
+          "list": 31,
+          "date": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0874": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "B",
+        "args": {
+          "product": "дыня",
+          "count": "6",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "buyer": "Лавка",
+          "rate": "80",
+          "total": "480",
+          "basis": "total",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0875": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "B",
+        "args": {
+          "product": "дыня",
+          "count": "6",
+          "unit": "PIECES",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "buyer": "Лавка",
+          "rate": "80",
+          "total": "480",
+          "basis": "total",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0876": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "B",
+        "args": {},
+        "question": {
+          "field": "price",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0877": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "B",
+        "args": {},
+        "question": {
+          "field": "price",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0880": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0881": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "утки",
+          "species": "DUCK",
+          "sex": null,
+          "count": "15",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": "130",
+          "total": "1950",
+          "basis": "rate",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0888": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "H",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "E",
+        "args": {
+          "type": "коровы",
+          "species": "COW",
+          "sex": null,
+          "count": "2",
+          "name": null,
+          "date": "2026-09-16",
+          "rate": null,
+          "total": null,
+          "basis": null,
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0889": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0890": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0893": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "text",
+          "reason": "missing",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0894": {
+      "first": "intent",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": "Заметка",
+          "text": "Нашла в фартуке листок без даты, внеси по нему выход сливок, 3,6 л, сейчас вспомню день",
+          "client": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0895": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": "Заметка",
+          "text": "Нашла в фартуке листок без даты, внеси по нему выход сливок, 3,6 л, сейчас вспомню день",
+          "client": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": "Заметка",
+          "text": "За предпоследнюю субботу августа",
+          "client": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0909": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "купить сетку",
+          "list": null,
+          "date": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": {
+        "decision": "COMMAND",
+        "op": "H",
+        "args": {
+          "title": "купить сетку",
+          "list": 32,
+          "date": "2026-09-18"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0915": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0926": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": "Заметка",
+          "text": "Голосовое от бригадира",
+          "client": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0927": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "G",
+        "args": {
+          "title": "Заметка",
+          "text": "Голосовое от бригадира",
+          "client": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0933": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "D",
+        "args": {
+          "product": "малина",
+          "count": "6",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "purpose": "own",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0943": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0944": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0946": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "чуть позже",
+          "date": "2026-10-01",
+          "time": "12:00"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0947": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "COMMAND",
+        "op": "I",
+        "args": {
+          "title": "чуть позже",
+          "date": "2026-10-01",
+          "time": "12:00"
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0963": {
+      "first": "delta",
+      "wrong": true,
+      "repeat": false,
+      "input_pending": null,
+      "shown": {
+        "decision": "COMMAND",
+        "op": "D",
+        "args": {
+          "product": "мёд",
+          "count": "1.2",
+          "unit": "KILOGRAM",
+          "date": "2026-09-16",
+          "origin": "ADD",
+          "purpose": "own",
+          "comment": null
+        },
+        "question": null,
+        "requires_button": true,
+        "write_permitted": false
+      }
+    },
+    "u0968": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "A",
+        "args": {},
+        "question": {
+          "field": "animal",
+          "reason": "ambiguous",
+          "candidates": [
+            "Роза (Коза)",
+            "Роза (Корова)"
+          ]
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0975": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0976": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0988": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "G",
+        "args": {},
+        "question": {
+          "field": "title",
+          "reason": "conflict",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u0994": {
+      "first": "intent",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0997": {
+      "first": "chat",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0998": {
+      "first": "delta",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": null,
+      "shown": null
+    },
+    "u0999": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "E",
+        "args": {},
+        "question": {
+          "field": "action",
+          "reason": "unsupported",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    },
+    "u1000": {
+      "first": "state",
+      "wrong": false,
+      "repeat": false,
+      "input_pending": {
+        "decision": "CLARIFY",
+        "op": "E",
+        "args": {},
+        "question": {
+          "field": "action",
+          "reason": "unsupported",
+          "candidates": []
+        },
+        "requires_button": false,
+        "write_permitted": false
+      },
+      "shown": null
+    }
+  }
+}

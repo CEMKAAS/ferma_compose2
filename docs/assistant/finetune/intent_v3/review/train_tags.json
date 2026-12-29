@@ -1,0 +1,44 @@
+{
+  "ids": [
+    "train7d-002",
+    "train7d-015",
+    "train7d-016",
+    "train7d-024",
+    "train7d-031",
+    "train7d-037",
+    "train7d-047",
+    "train7d-059",
+    "train7d-072",
+    "train7d-079",
+    "train7d-086",
+    "train7d-093",
+    "train7d-111",
+    "train7d-132",
+    "train7d-149",
+    "train7d-175",
+    "train7d-184",
+    "train7d-228",
+    "train7s-002",
+    "train7s-016",
+    "train7s-021",
+    "train7s-022",
+    "train7s-023",
+    "train7s-033",
+    "train7s-041",
+    "train7s-049",
+    "train7s-057",
+    "train7s-058",
+    "train7s-067",
+    "train7s-068",
+    "train7s-081",
+    "train7s-135"
+  ],
+  "old": {
+    "train7_daily.txt": "e6d22fc85746fff04c2365eb2fc75c09da48286781403262e99f0bf4a5e71fce",
+    "train7_stress.txt": "0bd6f5a847bba8d092ba7864164c330b645f83a4f6e69e012c873114eb0726ef"
+  },
+  "new": {
+    "train7_daily.txt": "f01d767962a6354c407fb921f5cabac32d5cc8c9f324db99f0e83a0c043de58c",
+    "train7_stress.txt": "cf8e815a984375f6208bbbf4df623cacbcfa65fbb520b3ac4312c24313013053"
+  }
+}

@@ -1,0 +1,1004 @@
+{
+  "utc": "2026-12-27T06:59:08.160+00:00",
+  "source_sha256": {
+    "source/grain.txt": "74604ea239cdc912c15384627ecd14ec6e5fe589e9762a308f3def6682772b8f",
+    "source/hay.txt": "9647198ae913ba7dd25fc6d8daf0779103c59b03da38c47ff814d68552fc0098",
+    "source/hive.txt": "1141f733ca8b3a2591469dff3289dd7798934ff711195ef550aea1cd9bb93ce6"
+  },
+  "initial": {
+    "previous": 3367,
+    "new": 600,
+    "norm_full": [
+      {
+        "key": [
+          "здорово как сам"
+        ],
+        "new": [
+          "hive-050"
+        ],
+        "old": [
+          "end-0010"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          false
+        ],
+        "short": true
+      }
+    ],
+    "norm_last": [
+      {
+        "key": [
+          "в пятницу"
+        ],
+        "new": [
+          "grain-021",
+          "grain-024"
+        ],
+        "old": [],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "по месяцам"
+        ],
+        "new": [
+          "grain-041",
+          "grain-083"
+        ],
+        "old": [],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "46"
+        ],
+        "new": [
+          "grain-062"
+        ],
+        "old": [
+          "reply-0028"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "60"
+        ],
+        "new": [
+          "grain-074"
+        ],
+        "old": [
+          "end-0175"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "за май"
+        ],
+        "new": [
+          "hay-009",
+          "hay-045"
+        ],
+        "old": [],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "все верно"
+        ],
+        "new": [
+          "hay-022"
+        ],
+        "old": [
+          "reply-0046"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "18"
+        ],
+        "new": [
+          "hay-032"
+        ],
+        "old": [
+          "reply-0061"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "верно"
+        ],
+        "new": [
+          "hay-060"
+        ],
+        "old": [
+          "reply-0012",
+          "reply-0167",
+          "end-0229"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "12"
+        ],
+        "new": [
+          "hay-067",
+          "hive-064"
+        ],
+        "old": [],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "да"
+        ],
+        "new": [
+          "hay-102",
+          "hive-041",
+          "hive-095",
+          "grain-019",
+          "grain-031"
+        ],
+        "old": [
+          "ru-038",
+          "ru-156",
+          "reply-0174",
+          "reply-0051",
+          "reply-0120",
+          "reply-0144",
+          "reply-0003",
+          "dev-0085",
+          "end-0212"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "за июль"
+        ],
+        "new": [
+          "hive-007",
+          "hive-021"
+        ],
+        "old": [],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "ага все так"
+        ],
+        "new": [
+          "hive-018"
+        ],
+        "old": [
+          "dlg-0568"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "подтверждаю"
+        ],
+        "new": [
+          "hive-027",
+          "grain-057"
+        ],
+        "old": [
+          "reply-0063",
+          "end-0206"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "только яблочный"
+        ],
+        "new": [
+          "hive-029",
+          "hive-063"
+        ],
+        "old": [],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "здорово как сам"
+        ],
+        "new": [
+          "hive-050"
+        ],
+        "old": [
+          "end-0010"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          false
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "а за второй"
+        ],
+        "new": [
+          "hive-085",
+          "hive-101"
+        ],
+        "old": [],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "6"
+        ],
+        "new": [
+          "hive-098"
+        ],
+        "old": [
+          "reply-0041"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true
+        ],
+        "short": true
+      }
+    ],
+    "mask_full": [
+      {
+        "key": [
+          "здорово как сам"
+        ],
+        "new": [
+          "hive-050"
+        ],
+        "old": [
+          "end-0010"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          false
+        ],
+        "short": true
+      }
+    ],
+    "mask_last": [
+      {
+        "key": [
+          "в пятницу"
+        ],
+        "new": [
+          "grain-021",
+          "grain-024"
+        ],
+        "old": [],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "по месяцам"
+        ],
+        "new": [
+          "grain-041",
+          "grain-083"
+        ],
+        "old": [],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "# #"
+        ],
+        "new": [
+          "hay-003",
+          "hay-020",
+          "hay-074",
+          "hay-092",
+          "hive-002",
+          "hive-011",
+          "hive-057",
+          "hive-089",
+          "grain-029",
+          "grain-053"
+        ],
+        "old": [
+          "dlg-0004",
+          "reply-0083",
+          "reply-0137",
+          "reply-0114",
+          "reply-0173",
+          "reply-0071",
+          "reply-0152",
+          "reply-0002",
+          "reply-0018",
+          "reply-0020",
+          "dev-0005",
+          "end-0234"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "за май"
+        ],
+        "new": [
+          "hay-009",
+          "hay-045"
+        ],
+        "old": [],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "#"
+        ],
+        "new": [
+          "hay-011",
+          "hay-026",
+          "hay-032",
+          "hay-046",
+          "hay-067",
+          "hay-096",
+          "hive-020",
+          "hive-039",
+          "hive-048",
+          "hive-064",
+          "hive-081",
+          "hive-098",
+          "grain-003",
+          "grain-049",
+          "grain-062",
+          "grain-074",
+          "grain-088",
+          "grain-100",
+          "grain-103"
+        ],
+        "old": [
+          "ru-150",
+          "reply-0092",
+          "reply-0094",
+          "reply-0045",
+          "reply-0061",
+          "reply-0014",
+          "reply-0041",
+          "reply-0054",
+          "reply-0127",
+          "dlg-0062",
+          "reply-0156",
+          "reply-0011",
+          "reply-0101",
+          "reply-0049",
+          "reply-0131",
+          "reply-0036",
+          "reply-0006",
+          "reply-0028",
+          "reply-0165",
+          "reply-0118",
+          "reply-0143",
+          "reply-0078",
+          "reply-0097",
+          "reply-0065",
+          "reply-0107",
+          "dev-0078",
+          "dev-0037",
+          "dev-0012",
+          "end-0182",
+          "end-0208",
+          "end-0198",
+          "end-0245",
+          "end-0175",
+          "end-0293",
+          "end-0201"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "все верно"
+        ],
+        "new": [
+          "hay-022"
+        ],
+        "old": [
+          "reply-0046"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "верно"
+        ],
+        "new": [
+          "hay-060"
+        ],
+        "old": [
+          "reply-0012",
+          "reply-0167",
+          "end-0229"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "по #"
+        ],
+        "new": [
+          "hay-068",
+          "grain-015"
+        ],
+        "old": [],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "с # до #"
+        ],
+        "new": [
+          "hay-082"
+        ],
+        "old": [
+          "dlg-0440"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true
+        ],
+        "short": false
+      },
+      {
+        "key": [
+          "да"
+        ],
+        "new": [
+          "hay-102",
+          "hive-041",
+          "hive-095",
+          "grain-019",
+          "grain-031"
+        ],
+        "old": [
+          "ru-038",
+          "ru-156",
+          "reply-0174",
+          "reply-0051",
+          "reply-0120",
+          "reply-0144",
+          "reply-0003",
+          "dev-0085",
+          "end-0212"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "за июль"
+        ],
+        "new": [
+          "hive-007",
+          "hive-021"
+        ],
+        "old": [],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "ага все так"
+        ],
+        "new": [
+          "hive-018"
+        ],
+        "old": [
+          "dlg-0568"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "подтверждаю"
+        ],
+        "new": [
+          "hive-027",
+          "grain-057"
+        ],
+        "old": [
+          "reply-0063",
+          "end-0206"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "только яблочный"
+        ],
+        "new": [
+          "hive-029",
+          "hive-063"
+        ],
+        "old": [],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "здорово как сам"
+        ],
+        "new": [
+          "hive-050"
+        ],
+        "old": [
+          "end-0010"
+        ],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          false
+        ],
+        "short": true
+      },
+      {
+        "key": [
+          "а за второй"
+        ],
+        "new": [
+          "hive-085",
+          "hive-101"
+        ],
+        "old": [],
+        "parts": [
+          "daily"
+        ],
+        "histories": [
+          true,
+          true
+        ],
+        "short": true
+      }
+    ],
+    "similar": [
+      {
+        "a": "ru-337",
+        "b": "hay-002",
+        "jaccard": 0.6,
+        "dice": 0.27778,
+        "strict": false
+      },
+      {
+        "a": "dlg-0161",
+        "b": "hay-014",
+        "jaccard": 0.6,
+        "dice": 0.42857,
+        "strict": false
+      },
+      {
+        "a": "ru-412",
+        "b": "hay-047",
+        "jaccard": 0,
+        "dice": 0.64,
+        "strict": false
+      },
+      {
+        "a": "end-0185",
+        "b": "hay-053",
+        "jaccard": 0,
+        "dice": 0.65,
+        "strict": false
+      },
+      {
+        "a": "dlg-0401",
+        "b": "hay-059",
+        "jaccard": 0,
+        "dice": 0.66667,
+        "strict": false
+      },
+      {
+        "a": "end-0261",
+        "b": "hay-070",
+        "jaccard": 0.66667,
+        "dice": 0.77193,
+        "strict": false
+      },
+      {
+        "a": "end-0066",
+        "b": "hay-108",
+        "jaccard": 0,
+        "dice": 0.90323,
+        "strict": true
+      },
+      {
+        "a": "dlg-0257",
+        "b": "hive-033",
+        "jaccard": 0,
+        "dice": 0.64706,
+        "strict": false
+      },
+      {
+        "a": "reply-0004",
+        "b": "hive-037",
+        "jaccard": 0,
+        "dice": 0.85714,
+        "strict": true
+      },
+      {
+        "a": "dlg-0791",
+        "b": "hive-047",
+        "jaccard": 0,
+        "dice": 0.64706,
+        "strict": false
+      },
+      {
+        "a": "end-0183",
+        "b": "hive-047",
+        "jaccard": 0,
+        "dice": 0.64706,
+        "strict": false
+      },
+      {
+        "a": "org-0335",
+        "b": "hive-061",
+        "jaccard": 0,
+        "dice": 0.80952,
+        "strict": true
+      },
+      {
+        "a": "dlg-0146",
+        "b": "hive-107",
+        "jaccard": 0,
+        "dice": 0.64516,
+        "strict": false
+      },
+      {
+        "a": "hive-005",
+        "b": "grain-005",
+        "jaccard": 0,
+        "dice": 0.72727,
+        "strict": false
+      },
+      {
+        "a": "dlg-0206",
+        "b": "grain-027",
+        "jaccard": 0,
+        "dice": 0.64516,
+        "strict": false
+      },
+      {
+        "a": "dev-0056",
+        "b": "grain-027",
+        "jaccard": 0,
+        "dice": 0.64516,
+        "strict": false
+      },
+      {
+        "a": "ru-142",
+        "b": "grain-030",
+        "jaccard": 0,
+        "dice": 0.7619,
+        "strict": false
+      },
+      {
+        "a": "dlg-0791",
+        "b": "grain-030",
+        "jaccard": 0,
+        "dice": 0.71429,
+        "strict": false
+      },
+      {
+        "a": "end-0183",
+        "b": "grain-030",
+        "jaccard": 0,
+        "dice": 0.71429,
+        "strict": false
+      },
+      {
+        "a": "end-0195",
+        "b": "grain-030",
+        "jaccard": 0,
+        "dice": 0.66667,
+        "strict": false
+      },
+      {
+        "a": "hive-047",
+        "b": "grain-030",
+        "jaccard": 0,
+        "dice": 0.76923,
+        "strict": false
+      },
+      {
+        "a": "hive-017",
+        "b": "grain-034",
+        "jaccard": 0,
+        "dice": 0.89655,
+        "strict": true
+      },
+      {
+        "a": "ru-378",
+        "b": "grain-047",
+        "jaccard": 0,
+        "dice": 0.86957,
+        "strict": true
+      },
+      {
+        "a": "end-0185",
+        "b": "grain-076",
+        "jaccard": 0,
+        "dice": 0.72222,
+        "strict": false
+      },
+      {
+        "a": "hay-053",
+        "b": "grain-076",
+        "jaccard": 0,
+        "dice": 0.66667,
+        "strict": false
+      },
+      {
+        "a": "dlg-0116",
+        "b": "grain-105",
+        "jaccard": 0.57143,
+        "dice": 0.4375,
+        "strict": false
+      },
+      {
+        "a": "org-0251",
+        "b": "grain-125",
+        "jaccard": 0.75,
+        "dice": 0.83784,
+        "strict": true
+      }
+    ],
+    "starts": {
+      "поставь мне на": [
+        "hay-017",
+        "hay-199",
+        "hive-009"
+      ]
+    },
+    "phrases": {
+      "с # до #": [
+        "hay-082",
+        "grain-111",
+        "grain-158"
+      ]
+    },
+    "structures": {
+      "PRODUCTION EDIT EDIT EDIT CONFIRM": [
+        "hay-d001",
+        "hive-d001",
+        "hive-d011",
+        "grain-d001"
+      ]
+    }
+  }
+}

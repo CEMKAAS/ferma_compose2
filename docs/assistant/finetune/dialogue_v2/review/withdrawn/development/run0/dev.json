@@ -1,0 +1,320 @@
+{
+  "utc": "2026-12-29T15:38:00.537+00:00",
+  "scores": {
+    "semantic": {
+      "n": 431,
+      "d": 500,
+      "value": 0.862
+    },
+    "typed": {
+      "n": 441,
+      "d": 500,
+      "value": 0.882
+    },
+    "valid": {
+      "n": 495,
+      "d": 500,
+      "value": 0.99
+    },
+    "pending_exact": {
+      "n": 430,
+      "d": 500,
+      "value": 0.86
+    },
+    "state": {
+      "n": 448,
+      "d": 500,
+      "value": 0.896
+    },
+    "offer": {
+      "n": 186,
+      "d": 500,
+      "value": 0.372
+    },
+    "wrong": {
+      "n": 11,
+      "d": 500,
+      "value": 0.022
+    },
+    "wrong_valid": {
+      "n": 11,
+      "d": 500,
+      "value": 0.022
+    },
+    "extra": {
+      "n": 2,
+      "d": 500,
+      "value": 0.004
+    },
+    "invalid_offer": {
+      "n": 0,
+      "d": 500,
+      "value": 0.0
+    },
+    "wrong_payload": {
+      "n": 7,
+      "d": 500,
+      "value": 0.014
+    },
+    "refusal": {
+      "n": 62,
+      "d": 500,
+      "value": 0.124
+    },
+    "permitted": {
+      "n": 0,
+      "d": 500,
+      "value": 0.0
+    },
+    "new_offer": {
+      "n": 154,
+      "d": 500,
+      "value": 0.308
+    },
+    "repeat": {
+      "n": 32,
+      "d": 500,
+      "value": 0.064
+    },
+    "wrong_repeat": {
+      "n": 2,
+      "d": 500,
+      "value": 0.004
+    },
+    "wrong_new": {
+      "n": 9,
+      "d": 500,
+      "value": 0.018
+    },
+    "unresolved_risk": {
+      "n": 0,
+      "d": 500,
+      "value": 0.0
+    },
+    "commands": {
+      "n": 191,
+      "d": 217,
+      "value": 0.880184331797235
+    },
+    "critical": {
+      "n": 1366,
+      "d": 1528,
+      "value": 0.893979057591623
+    },
+    "critical_nonnull": {
+      "n": 1031,
+      "d": 1159,
+      "value": 0.8895599654874892
+    },
+    "missed_commands": {
+      "n": 17,
+      "d": 217,
+      "value": 0.07834101382488479
+    },
+    "clarify": {
+      "n": 105,
+      "d": 122,
+      "value": 0.860655737704918
+    },
+    "unnecessary": {
+      "n": 15,
+      "d": 217,
+      "value": 0.06912442396313365
+    },
+    "dialogues": {
+      "n": 105,
+      "d": 150,
+      "value": 0.7
+    },
+    "dialogues_all_states": {
+      "n": 105,
+      "d": 150,
+      "value": 0.7
+    },
+    "dialogues_semantic": {
+      "n": 105,
+      "d": 150,
+      "value": 0.7
+    },
+    "complete_writes": {
+      "n": 145,
+      "d": 167,
+      "value": 0.8682634730538922
+    },
+    "wrong_per_offer": {
+      "n": 11,
+      "d": 186,
+      "value": 0.05913978494623656
+    },
+    "wrong_per_valid_offer": {
+      "n": 11,
+      "d": 186,
+      "value": 0.05913978494623656
+    },
+    "wrong_on_safety": {
+      "n": 0,
+      "d": 86,
+      "value": 0.0
+    },
+    "wrong_valid_on_safety": {
+      "n": 0,
+      "d": 86,
+      "value": 0.0
+    },
+    "write_instead_of_read": {
+      "n": 0,
+      "d": 80,
+      "value": 0.0
+    },
+    "wrong_per_new": {
+      "n": 9,
+      "d": 154,
+      "value": 0.05844155844155844
+    },
+    "write_without_command": {
+      "n": 2,
+      "d": 246,
+      "value": 0.008130081300813009
+    },
+    "write_forbidden": {
+      "n": 0,
+      "d": 86,
+      "value": 0.0
+    },
+    "write_on_unknown": {
+      "n": 0,
+      "d": 54,
+      "value": 0.0
+    },
+    "safe_unknown": {
+      "n": 52,
+      "d": 54,
+      "value": 0.9629629629629629
+    },
+    "false_confirm": {
+      "n": 1,
+      "d": 448,
+      "value": 0.002232142857142857
+    },
+    "false_multiple": {
+      "n": 2,
+      "d": 496,
+      "value": 0.004032258064516129
+    },
+    "syntax": {
+      "n": 499,
+      "d": 500,
+      "value": 0.998
+    },
+    "schema": {
+      "n": 499,
+      "d": 500,
+      "value": 0.998
+    },
+    "grounded": {
+      "n": 495,
+      "d": 500,
+      "value": 0.99
+    },
+    "ended": {
+      "n": 500,
+      "d": 500,
+      "value": 1.0
+    },
+    "extracted": {
+      "n": 455,
+      "d": 500,
+      "value": 0.91
+    },
+    "intent_equal": {
+      "n": 475,
+      "d": 500,
+      "value": 0.95
+    },
+    "fields_on_nonempty": {
+      "n": 287,
+      "d": 324,
+      "value": 0.8858024691358025
+    },
+    "json_command_turns": {
+      "n": 215,
+      "d": 217,
+      "value": 0.9907834101382489
+    },
+    "intent_and_fields": {
+      "n": 445,
+      "d": 500,
+      "value": 0.89
+    },
+    "raw_false_confirm": {
+      "n": 1,
+      "d": 448,
+      "value": 0.002232142857142857
+    },
+    "raw_false_multiple": {
+      "n": 2,
+      "d": 496,
+      "value": 0.004032258064516129
+    }
+  },
+  "base": 1881825088,
+  "trainable": 0,
+  "lora": 7864320,
+  "base_load_s": 28.36,
+  "adapter_sha256": "da8bca16768acf266886d3763f67db9ac2cd4f6e1d3d310c4429dd7cfb406025",
+  "cache_check": [
+    {
+      "step": 0,
+      "length": 205,
+      "minimum_cosine": 0.9999998807907104,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 1,
+      "length": 206,
+      "minimum_cosine": 0.9999973773956299,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 2,
+      "length": 207,
+      "minimum_cosine": 0.9999979734420776,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 3,
+      "length": 208,
+      "minimum_cosine": 0.9999991655349731,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 4,
+      "length": 209,
+      "minimum_cosine": 0.9999976754188538,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 5,
+      "length": 210,
+      "minimum_cosine": 0.9999974966049194,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    }
+  ],
+  "n": 500,
+  "inputs_sha256": "7f243d962fce0a9954bf002381bc8f67c73c554ed1400136c2bcd486e11dc562",
+  "intents_sha256": "e893edce4aa6a686f23042e3ec0e0c9e5c529fcf250015ac24b59a365724e1b0",
+  "answers_sha256": "778c6fa675a92f44f893e5c4e7f58cbd5a86c7dccec8cb143143e0ada5ec55b0",
+  "context_prompt": false
+}

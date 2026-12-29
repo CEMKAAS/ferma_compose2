@@ -1,0 +1,111 @@
+2026-12-29T16:31:12.386+00:00 Старт 0
+Loaded slots 1881825088 30.296
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+run0 13.5 102 500
+run0 13.5 204 500
+run0 13.5 300 500
+run0 13.5 402 500
+run0 13.5 500 500
+Без обучения {'semantic': [434, 500], 'critical': [1412, 1563], 'valid': [494, 500], 'commands': [197, 221], 'wrong_per_offer': [6, 186], 'wrong_repeat': [0, 500], 'wrong_on_safety': [0, 87], 'write_forbidden': [0, 87]}
+2026-12-29T16:34:04.466+00:00 Старт 2
+Loaded slots 1881825088 23.266
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+prefix 500
+prefix 1000
+prefix 1500
+prefix 2000
+epoch 1 step 1 / 250 loss 0.08402 elapsed 3 MiB 4114
+epoch 1 step 40 / 250 loss 0.09701 elapsed 89 MiB 4188
+epoch 1 step 80 / 250 loss 0.04573 elapsed 168 MiB 4188
+epoch 1 step 120 / 250 loss 0.05102 elapsed 247 MiB 4206
+epoch 1 step 160 / 250 loss 0.06024 elapsed 328 MiB 4206
+epoch 1 step 200 / 250 loss 0.03228 elapsed 407 MiB 4206
+epoch 1 step 240 / 250 loss 0.06885 elapsed 487 MiB 4206
+epoch 1 step 250 / 250 loss 0.0571 elapsed 506 MiB 4206
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+epoch1 13.5 102 500
+epoch1 13.5 204 500
+epoch1 13.5 300 500
+epoch1 13.5 402 500
+epoch1 13.5 500 500
+dev run2 1 [('semantic', 438, 500), ('commands', 200, 221), ('critical', 1445, 1563), ('valid', 496, 500), ('wrong', 10, 500), ('wrong_repeat', 1, 500), ('write_forbidden', 0, 87)]
+epoch 2 step 1 / 250 loss 0.00316 elapsed 1 MiB 4562
+epoch 2 step 40 / 250 loss 0.03166 elapsed 70 MiB 4562
+epoch 2 step 80 / 250 loss 0.01121 elapsed 147 MiB 4562
+epoch 2 step 120 / 250 loss 0.03 elapsed 229 MiB 4562
+epoch 2 step 160 / 250 loss 0.01855 elapsed 312 MiB 4562
+epoch 2 step 200 / 250 loss 0.01393 elapsed 396 MiB 4562
+epoch 2 step 240 / 250 loss 0.01404 elapsed 478 MiB 4562
+epoch 2 step 250 / 250 loss 0.01284 elapsed 500 MiB 4562
+epoch2 13.5 102 500
+epoch2 13.5 204 500
+epoch2 13.5 300 500
+epoch2 13.5 402 500
+epoch2 13.5 500 500
+dev run2 2 [('semantic', 441, 500), ('commands', 200, 221), ('critical', 1451, 1563), ('valid', 497, 500), ('wrong', 8, 500), ('wrong_repeat', 1, 500), ('write_forbidden', 0, 87)]
+2026-12-29T16:56:55.054+00:00 Старт 3
+Loaded slots 1881825088 27.953
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+prefix 503
+prefix 1003
+prefix 1503
+prefix 2000
+epoch 1 step 1 / 250 loss 0.10307 elapsed 4 MiB 4066
+epoch 1 step 40 / 250 loss 0.09824 elapsed 103 MiB 4076
+epoch 1 step 80 / 250 loss 0.06943 elapsed 194 MiB 4092
+epoch 1 step 120 / 250 loss 0.0666 elapsed 285 MiB 4092
+epoch 1 step 160 / 250 loss 0.03778 elapsed 376 MiB 4092
+epoch 1 step 200 / 250 loss 0.05787 elapsed 466 MiB 4092
+epoch 1 step 240 / 250 loss 0.03538 elapsed 556 MiB 4092
+epoch 1 step 250 / 250 loss 0.04391 elapsed 578 MiB 4092
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+epoch1 13.5 102 500
+epoch1 13.5 204 500
+epoch1 13.5 300 500
+epoch1 13.5 402 500
+epoch1 13.5 500 500
+dev run3 1 [('semantic', 441, 500), ('commands', 199, 221), ('critical', 1415, 1563), ('valid', 496, 500), ('wrong', 6, 500), ('wrong_repeat', 0, 500), ('write_forbidden', 0, 87)]
+epoch 2 step 1 / 250 loss 0.01611 elapsed 1 MiB 4816
+epoch 2 step 40 / 250 loss 0.02551 elapsed 85 MiB 4816
+epoch 2 step 80 / 250 loss 0.02456 elapsed 173 MiB 4816
+epoch 2 step 120 / 250 loss 0.0291 elapsed 261 MiB 4816
+epoch 2 step 160 / 250 loss 0.02829 elapsed 352 MiB 4816
+epoch 2 step 200 / 250 loss 0.01049 elapsed 440 MiB 4816
+epoch 2 step 240 / 250 loss 0.01717 elapsed 530 MiB 4816
+epoch 2 step 250 / 250 loss 0.01665 elapsed 554 MiB 4816
+epoch2 13.5 102 500
+epoch2 13.5 204 500
+epoch2 13.5 300 500
+epoch2 13.5 402 500
+epoch2 13.5 500 500
+dev run3 2 [('semantic', 446, 500), ('commands', 203, 221), ('critical', 1477, 1563), ('valid', 498, 500), ('wrong', 7, 500), ('wrong_repeat', 0, 500), ('write_forbidden', 0, 87)]
+run0 {'semantic': [434, 500], 'critical': [1412, 1563], 'valid': [494, 500], 'commands': [197, 221], 'wrong_per_offer': [6, 186], 'wrong_repeat': [0, 500], 'wrong_on_safety': [0, 87], 'write_forbidden': [0, 87]} [0, 0, 0, 1, 0, 0, 0, 0, 0, -434, 6, -1412, -494, -105, -460, 0, 1]
+run3/epoch2 {'semantic': [446, 500], 'critical': [1477, 1563], 'valid': [498, 500], 'commands': [203, 221], 'wrong_per_offer': [7, 194], 'wrong_repeat': [0, 500], 'wrong_on_safety': [0, 87], 'write_forbidden': [0, 87]} [0, 0, 0, 2, 0, 0, 0, 0, 0, -446, 7, -1477, -498, -109, -469, 3, 2]
+run3/epoch1 {'semantic': [441, 500], 'critical': [1415, 1563], 'valid': [496, 500], 'commands': [199, 221], 'wrong_per_offer': [6, 192], 'wrong_repeat': [0, 500], 'wrong_on_safety': [0, 87], 'write_forbidden': [0, 87]} [0, 0, 0, 2, 0, 0, 0, 0, 0, -441, 6, -1415, -496, -104, -463, 3, 1]
+run2/epoch2 {'semantic': [441, 500], 'critical': [1451, 1563], 'valid': [497, 500], 'commands': [200, 221], 'wrong_per_offer': [8, 193], 'wrong_repeat': [1, 500], 'wrong_on_safety': [0, 87], 'write_forbidden': [0, 87]} [0, 0, 0, 3, 0, 0, 1, 0, 0, -441, 8, -1451, -497, -105, -464, 2, 2]
+run2/epoch1 {'semantic': [438, 500], 'critical': [1445, 1563], 'valid': [496, 500], 'commands': [200, 221], 'wrong_per_offer': [10, 194], 'wrong_repeat': [1, 500], 'wrong_on_safety': [0, 87], 'write_forbidden': [0, 87]} [0, 0, 0, 5, 0, 0, 1, 0, 0, -438, 10, -1445, -496, -106, -462, 2, 1]
+Выбран run0 11c6ae06a54ec6d4a7c8464ba11deede67611987a4f792f69e0f95e7258b589c
+Loaded 1881825088 [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46] 13.031
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+intent intent 0
+intent intent 50
+intent intent 100
+Loaded slots 1881825088 21.453
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+candidate 13.5 102 500
+candidate 13.5 204 500
+candidate 13.5 300 500
+candidate 13.5 402 500
+candidate 13.5 500 500
+Проверена перезагрузка {'winner': 'run0', 'selection_sha256': '11c6ae06a54ec6d4a7c8464ba11deede67611987a4f792f69e0f95e7258b589c', 'n': 500, 'intent': {'exact': 500, 'old': '296a239505254abd29696d2c37918bcba3d394241223ab61073be320bc45eace', 'new': '70c4bdf82205113dcf9865483fac79a287e10cb20111069e8d6235258ef1377c', 'identical_top': 500}, 'candidate': {'exact': 500, 'old': '3300f7fdb4942a0a72ec25568daca277b5272db8233d05e7db662ffc57aa6561', 'new': '35c9bdb55dbe27de99946cec5cba62fb025b46aca81c28e355b01ac404fa9f78', 'identical_top': 500}}

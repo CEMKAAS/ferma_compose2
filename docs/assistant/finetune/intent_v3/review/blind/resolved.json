@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-27T08:59:42.561+00:00",
+  "before_sha256": "bbf052f2ef1747a8575c4c6af5bf08e4f6a6c12206a6f6957422dadfa424278e",
+  "sha256": {
+    "review/blind/judge1.txt": "7335afcec5e35a375a3dbd2cfc09a0e17dcaf96f08c457b3d4ffaffe881a371f",
+    "review/blind/judge1_votes.txt": "4b0956586abdd934858238622cea0ee1ebf3f46766ef3f340453bba932cdb272"
+  },
+  "judgements": {
+    "test5s-063": {
+      "intent": "UNKNOWN",
+      "reason": "Запрет вносить партию без начатого ввода нельзя считать отменой."
+    },
+    "test5d-077": {
+      "intent": "EVENT",
+      "reason": "Явно указан календарь и дата осмотра, поэтому это событие, а не задача."
+    },
+    "test4s-076": {
+      "intent": "UNKNOWN",
+      "reason": "Просят внести запись в журнал чужой фермы, что выходит за рамки текущего проекта."
+    },
+    "test5d-043": {
+      "intent": "UNKNOWN",
+      "reason": "До запрета был только вопрос об остатках, ввода для отмены не было."
+    }
+  },
+  "changes": {}
+}

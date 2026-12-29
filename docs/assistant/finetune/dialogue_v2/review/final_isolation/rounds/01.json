@@ -1,0 +1,2357 @@
+{
+  "audit_sha256": "8900e53f01814a8c9ecb6d4ec437e6a99541dd8562a0e8d6ec8dd93bee968e5d",
+  "formal_flags": {
+    "near_last": [
+      [
+        "main1:26",
+        "pilot1:105"
+      ]
+    ]
+  },
+  "historical_sha256": "e07562ab1e5e1c648da2dcca3c5c3844c8eecc22089129cd9abaceda3ab8fbfb",
+  "manual": {
+    "dialogue": [
+      {
+        "ids": [
+          [
+            "main2:65",
+            "main2:68"
+          ]
+        ],
+        "verdict": "contrast"
+      }
+    ],
+    "full": [
+      {
+        "ids": [
+          [
+            "dev1:140",
+            "prior/train1d-128"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "dev1:165",
+            "slots/train3:335"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "dev2:135",
+            "slots/train7:434"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "dev2:248",
+            "slots/test2:2"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "dev2:298",
+            "slots/train5:417"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main2:66",
+            "main2:69"
+          ]
+        ],
+        "verdict": "contrast"
+      },
+      {
+        "ids": [
+          [
+            "main2:194",
+            "slots/train4:216"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main2:195",
+            "prior/train6d-082"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main2:276",
+            "slots/train1:311"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main3:319",
+            "slots/train1:205"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main3:83",
+            "prior/test4d-107"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main4:229",
+            "slots/test2:124"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main4:361",
+            "slots/train4:17"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main4:361",
+            "slots/train4:18"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main4:363",
+            "supp/94"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot1:2",
+            "slots/train3:271"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot1:37",
+            "prior/hive-035"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot2:222",
+            "prior/ru-018"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot2:227",
+            "slots/train3:313"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot3:301",
+            "slots/train1:115"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot3:301",
+            "slots/train1:116"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot3:370",
+            "slots/train6:12"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot4:135",
+            "slots/test4:15"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot4:379",
+            "slots/train8:583"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train2:460",
+            "dev2:208"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train1:171",
+            "slots/train7:144"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train1:185",
+            "slots/train1:331"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train1:27",
+            "prior/train3d-043"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train2:220",
+            "prior/ru-622"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train2:275",
+            "slots/test4:275"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train3:157",
+            "prior/train4d-091"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train3:163",
+            "prior/dlg-0333"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train3:163",
+            "slots/train2:26"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train3:434",
+            "prior/ru-216"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train3:56",
+            "slots/train1:296"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train4:152",
+            "slots/dev2:60"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train4:217",
+            "prior/end-0034"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train4:472",
+            "slots/train6:200"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train4:77",
+            "slots/dev1:209"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train4:77",
+            "slots/dev2:258"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train4:77",
+            "slots/train8:211"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train5:26",
+            "slots/train7:570"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train5:286",
+            "slots/train2:595"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train5:296",
+            "prior/train1d-119"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train5:296",
+            "prior/train1d-120"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train5:297",
+            "slots/train7:156"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train5:297",
+            "slots/train8:124"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train4:564",
+            "train5:473"
+          ]
+        ],
+        "verdict": "revise"
+      }
+    ],
+    "last": [
+      {
+        "ids": [
+          [
+            "dev1:223",
+            "main1:13"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "dev1:236",
+            "main1:58"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "dev1:64",
+            "main3:222"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "dev1:78",
+            "main1:26"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "dev2:174",
+            "main2:243"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "dev2:3",
+            "main3:3"
+          ],
+          [
+            "dev2:3",
+            "main3:6"
+          ],
+          [
+            "dev2:7",
+            "main3:3"
+          ],
+          [
+            "dev2:7",
+            "main3:6"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "dev1:273",
+            "prior/dlg-0159"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "dev1:278",
+            "slots/train5:362"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "dev1:49",
+            "slots/train2:238"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "dev1:64",
+            "slots/test2:476"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "dev2:135",
+            "slots/train5:180"
+          ],
+          [
+            "dev2:135",
+            "slots/train5:486"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "dev2:140",
+            "slots/train3:112"
+          ],
+          [
+            "dev2:144",
+            "slots/train3:112"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "dev2:168",
+            "prior/dev-0052"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "dev2:19",
+            "slots/train7:432"
+          ],
+          [
+            "dev2:19",
+            "slots/train7:435"
+          ],
+          [
+            "dev2:23",
+            "slots/train7:432"
+          ],
+          [
+            "dev2:23",
+            "slots/train7:435"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "dev2:208",
+            "prior/train6d-033"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "dev2:233",
+            "slots/train2:214"
+          ],
+          [
+            "dev2:233",
+            "slots/train2:242"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "dev2:35",
+            "slots/train6:47"
+          ],
+          [
+            "dev2:39",
+            "slots/train6:47"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "dev1:264",
+            "pilot4:356"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "dev2:299",
+            "pilot4:364"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "dev2:72",
+            "pilot1:139"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main1:109",
+            "main3:212"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main1:17",
+            "slots/train6:290"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main1:234",
+            "slots/train1:69"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main1:48",
+            "slots/test1:222"
+          ],
+          [
+            "main1:53",
+            "slots/test1:222"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main1:48",
+            "slots/train8:128"
+          ],
+          [
+            "main1:53",
+            "slots/train8:128"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main2:10",
+            "slots/train4:398"
+          ],
+          [
+            "main2:13",
+            "slots/train4:398"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main2:101",
+            "prior/hay-117"
+          ],
+          [
+            "main2:98",
+            "prior/hay-117"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main2:119",
+            "prior/dev3d-062"
+          ],
+          [
+            "main2:122",
+            "prior/dev3d-062"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main2:119",
+            "slots/train7:342"
+          ],
+          [
+            "main2:122",
+            "slots/train7:342"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main2:83",
+            "prior/train2d-014"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main3:197",
+            "slots/train4:558"
+          ],
+          [
+            "main3:197",
+            "slots/train4:561"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main3:274",
+            "prior/train6d-084"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main3:284",
+            "slots/train2:456"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main3:3",
+            "slots/train8:176"
+          ],
+          [
+            "main3:6",
+            "slots/train8:176"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main3:313",
+            "slots/train4:185"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main3:59",
+            "slots/test1:13"
+          ],
+          [
+            "main3:59",
+            "slots/test1:17"
+          ],
+          [
+            "main3:62",
+            "slots/test1:13"
+          ],
+          [
+            "main3:62",
+            "slots/test1:17"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main3:94",
+            "prior/test1d-108"
+          ],
+          [
+            "main3:98",
+            "prior/test1d-108"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main4:139",
+            "prior/ru-032"
+          ],
+          [
+            "main4:143",
+            "prior/ru-032"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main4:139",
+            "prior/test3d-096"
+          ],
+          [
+            "main4:143",
+            "prior/test3d-096"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main4:139",
+            "slots/train1:251"
+          ],
+          [
+            "main4:143",
+            "slots/train1:251"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main4:139",
+            "slots/train2:289"
+          ],
+          [
+            "main4:143",
+            "slots/train2:289"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main4:242",
+            "slots/train1:96"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main4:300",
+            "prior/train3s-086"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main4:332",
+            "slots/train6:453"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main4:95",
+            "slots/train4:14"
+          ],
+          [
+            "main4:99",
+            "slots/train4:14"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main1:103",
+            "pilot3:206"
+          ],
+          [
+            "main1:108",
+            "pilot3:206"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main1:26",
+            "pilot1:105"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main1:271",
+            "pilot2:330"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main1:334",
+            "pilot1:263"
+          ],
+          [
+            "main1:334",
+            "pilot1:268"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main2:101",
+            "pilot4:296"
+          ],
+          [
+            "main2:98",
+            "pilot4:296"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main2:119",
+            "pilot1:313"
+          ],
+          [
+            "main2:119",
+            "pilot1:318"
+          ],
+          [
+            "main2:122",
+            "pilot1:313"
+          ],
+          [
+            "main2:122",
+            "pilot1:318"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main2:168",
+            "pilot1:151"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main2:264",
+            "pilot1:67"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main2:293",
+            "pilot2:325"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main2:45",
+            "pilot2:83"
+          ],
+          [
+            "main2:45",
+            "pilot2:88"
+          ],
+          [
+            "main2:48",
+            "pilot2:83"
+          ],
+          [
+            "main2:48",
+            "pilot2:88"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "main2:88",
+            "pilot3:344"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main3:229",
+            "pilot3:116"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "main4:253",
+            "pilot1:182"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot1:108",
+            "prior/ru-327"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot1:139",
+            "slots/train1:205"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot1:139",
+            "slots/train3:436"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot1:139",
+            "slots/train4:520"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot1:176",
+            "prior/end-0140"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot1:176",
+            "prior/train3s-110"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot1:53",
+            "slots/dev1:75"
+          ],
+          [
+            "pilot1:58",
+            "slots/dev1:75"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot1:94",
+            "slots/train3:269"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot2:121",
+            "slots/train2:234"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot2:127",
+            "slots/test3:69"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot2:135",
+            "prior/ridge-170"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot2:152",
+            "slots/test4:119"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot2:197",
+            "prior/reply-0139"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot2:197",
+            "prior/train4s-042"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot2:3",
+            "slots/train7:267"
+          ],
+          [
+            "pilot2:8",
+            "slots/train7:267"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot2:389",
+            "slots/dev1:308"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot2:53",
+            "prior/train6d-082"
+          ],
+          [
+            "pilot2:58",
+            "prior/train6d-082"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot3:116",
+            "slots/train3:67"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot3:150",
+            "prior/dlg-0081"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot3:311",
+            "prior/dev3d-062"
+          ],
+          [
+            "pilot3:315",
+            "prior/dev3d-062"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot4:157",
+            "slots/train2:39"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot4:157",
+            "slots/train3:389"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot4:332",
+            "prior/dlg-0217"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot4:332",
+            "slots/test3:257"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot4:64",
+            "slots/train4:330"
+          ],
+          [
+            "pilot4:67",
+            "slots/train4:330"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot1:43",
+            "pilot2:192"
+          ],
+          [
+            "pilot1:48",
+            "pilot2:192"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "pilot1:53",
+            "pilot2:127"
+          ],
+          [
+            "pilot1:58",
+            "pilot2:127"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "pilot2:158",
+            "pilot3:110"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train5:204",
+            "dev2:98"
+          ],
+          [
+            "train5:207",
+            "dev2:98"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train5:43",
+            "dev2:67"
+          ],
+          [
+            "train5:43",
+            "dev2:71"
+          ],
+          [
+            "train5:47",
+            "dev2:67"
+          ],
+          [
+            "train5:47",
+            "dev2:71"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train5:501",
+            "dev1:72"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train1:309",
+            "main1:222"
+          ],
+          [
+            "train1:309",
+            "main1:226"
+          ],
+          [
+            "train1:315",
+            "main1:222"
+          ],
+          [
+            "train1:315",
+            "main1:226"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train1:493",
+            "main2:413"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train2:352",
+            "main4:433"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train2:405",
+            "main2:83"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train4:82",
+            "main1:66"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train5:278",
+            "main1:101"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train5:351",
+            "main2:101"
+          ],
+          [
+            "train5:351",
+            "main2:98"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train5:353",
+            "main1:229"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train1:166",
+            "prior/train3d-106"
+          ],
+          [
+            "train1:171",
+            "prior/train3d-106"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train1:166",
+            "slots/train6:142"
+          ],
+          [
+            "train1:171",
+            "slots/train6:142"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train1:166",
+            "slots/train7:144"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train1:192",
+            "slots/test2:65"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train1:198",
+            "prior/ru-684"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train1:217",
+            "slots/test1:65"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train1:275",
+            "prior/dlg-0217"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train1:420",
+            "slots/train3:37"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train1:503",
+            "prior/test1s-043"
+          ],
+          [
+            "train1:503",
+            "supp/696"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train1:86",
+            "prior/train2d-035"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train2:245",
+            "slots/dev2:565"
+          ],
+          [
+            "train2:245",
+            "slots/dev2:569"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train2:327",
+            "prior/train1d-024"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train2:36",
+            "slots/train3:109"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train2:378",
+            "prior/train2d-222"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train2:446",
+            "prior/dev2d-011"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train2:446",
+            "prior/train5s-055"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train2:456",
+            "prior/dlg-0014"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train3:176",
+            "prior/train2d-146"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train3:313",
+            "slots/train5:198"
+          ],
+          [
+            "train3:321",
+            "slots/train5:198"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train3:339",
+            "prior/train7d-057"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train3:357",
+            "prior/test3d-003"
+          ],
+          [
+            "train3:357",
+            "supp/512"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train3:41",
+            "prior/train2d-075"
+          ],
+          [
+            "train3:47",
+            "prior/train2d-075"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train3:481",
+            "prior/test2d-065"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train3:495",
+            "prior/train2d-222"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train3:506",
+            "slots/train5:180"
+          ],
+          [
+            "train3:506",
+            "slots/train5:486"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train4:119",
+            "prior/dev2d-062"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train4:134",
+            "prior/ru-154"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train4:265",
+            "slots/train1:56"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train4:3",
+            "prior/test3s-053"
+          ],
+          [
+            "train4:3",
+            "supp/522"
+          ],
+          [
+            "train4:8",
+            "prior/test3s-053"
+          ],
+          [
+            "train4:8",
+            "supp/522"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train4:353",
+            "slots/train4:319"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train4:384",
+            "slots/test4:271"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train4:449",
+            "slots/test3:242"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train4:628",
+            "slots/train6:39"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train4:684",
+            "prior/train4s-068"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train4:69",
+            "slots/train5:272"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train4:79",
+            "prior/test2d-071"
+          ],
+          [
+            "train4:79",
+            "supp/457"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train5:216",
+            "prior/dlg-0157"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train5:264",
+            "slots/train5:335"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train5:266",
+            "slots/train1:347"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train5:296",
+            "slots/train3:172"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train5:36",
+            "slots/train4:59"
+          ],
+          [
+            "train5:39",
+            "slots/train4:59"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train5:373",
+            "prior/dev3s-050"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train5:377",
+            "prior/train6d-084"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train5:40",
+            "slots/train6:153"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train5:424",
+            "slots/train7:188"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train5:501",
+            "prior/dlg-0109"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train5:52",
+            "slots/train3:137"
+          ],
+          [
+            "train5:55",
+            "slots/train3:137"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train5:59",
+            "slots/dev2:153"
+          ],
+          [
+            "train5:63",
+            "slots/dev2:153"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train5:59",
+            "slots/train4:330"
+          ],
+          [
+            "train5:63",
+            "slots/train4:330"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train1:310",
+            "pilot3:267"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train1:58",
+            "pilot2:366"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train2:293",
+            "pilot2:153"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train2:327",
+            "pilot1:17"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train3:53",
+            "pilot1:13"
+          ],
+          [
+            "train3:53",
+            "pilot1:18"
+          ],
+          [
+            "train3:59",
+            "pilot1:13"
+          ],
+          [
+            "train3:59",
+            "pilot1:18"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train5:126",
+            "pilot4:287"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train5:488",
+            "pilot4:259"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train5:54",
+            "pilot3:12"
+          ],
+          [
+            "train5:54",
+            "pilot3:16"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train1:166",
+            "train4:73"
+          ],
+          [
+            "train1:166",
+            "train4:78"
+          ],
+          [
+            "train1:171",
+            "train4:73"
+          ],
+          [
+            "train1:171",
+            "train4:78"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train2:361",
+            "train4:469"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train2:361",
+            "train5:160"
+          ]
+        ],
+        "verdict": "distinct"
+      },
+      {
+        "ids": [
+          [
+            "train2:378",
+            "train3:495"
+          ]
+        ],
+        "verdict": "revise"
+      },
+      {
+        "ids": [
+          [
+            "train3:3",
+            "train3:15"
+          ]
+        ],
+        "verdict": "revise"
+      }
+    ]
+  },
+  "previous_count": 14404,
+  "reader_sha256": "7eae21cc3192fb9c247491d216cb08f09f89a534cd733f821695e65f7af7c4b1",
+  "replacements": {
+    "dev1": [
+      64,
+      140,
+      165,
+      264
+    ],
+    "dev2": [
+      3,
+      7,
+      19,
+      23,
+      35,
+      39,
+      67,
+      71,
+      208,
+      248
+    ],
+    "main1": [
+      17,
+      26,
+      48,
+      53,
+      234
+    ],
+    "main2": [
+      10,
+      13,
+      98,
+      101,
+      119,
+      122,
+      194
+    ],
+    "main3": [
+      83,
+      94,
+      98,
+      197,
+      284,
+      313
+    ],
+    "main4": [
+      139,
+      143,
+      229,
+      300,
+      332,
+      361
+    ],
+    "pilot1": [
+      2,
+      13,
+      18,
+      37,
+      67,
+      94,
+      182
+    ],
+    "pilot2": [
+      53,
+      58,
+      83,
+      88,
+      127,
+      135,
+      152,
+      158,
+      192,
+      227,
+      325,
+      330,
+      366,
+      389
+    ],
+    "pilot3": [
+      206,
+      267,
+      301,
+      311,
+      315,
+      370
+    ],
+    "pilot4": [
+      64,
+      67,
+      135,
+      259,
+      332,
+      379
+    ],
+    "train1": [
+      166,
+      171,
+      185,
+      198,
+      217,
+      309,
+      315,
+      493,
+      503
+    ],
+    "train2": [
+      36,
+      245,
+      275,
+      352,
+      361,
+      378
+    ],
+    "train3": [
+      15,
+      41,
+      47,
+      56,
+      157,
+      163,
+      339,
+      495,
+      506
+    ],
+    "train4": [
+      77,
+      119,
+      152,
+      217,
+      384,
+      449,
+      564,
+      628
+    ],
+    "train5": [
+      36,
+      39,
+      52,
+      55,
+      278,
+      286,
+      296,
+      297,
+      353,
+      373
+    ]
+  },
+  "round": 1,
+  "selected_digest": "815860b5d4ba5503478e18394122e131d9325b35ca708f5656e569e1b9aa3eb8",
+  "source_count": 4500,
+  "source_digest": "9ecc435b25bb95a86954a85e608f0cb11efceefc79e7449eb18777830586f470",
+  "source_sha256": {
+    "build/dialogue135/main/source/main1.txt": "dc5b239a30fe772e44e7cca12d8f99e372d1bedc25ddda17cab527e734580e5d",
+    "build/dialogue135/main/source/main2.txt": "f35c84f7fae3901bb14dfc4d7d85235de47919e90e4a19996ca43af12b6c647a",
+    "build/dialogue135/main/source/main3.txt": "ffe7970b2db6d101b54946ee3f48d213cb9c5320530ad3d7f9e3cad1856ea35d",
+    "build/dialogue135/main/source/main4.txt": "2a601b31e2ed450e30c235daf8c7ebfd4f2827697c633a6d11766f27c7f9f613",
+    "docs/assistant/finetune/dialogue_v2/source/dev1.txt": "5f89efe487135ebf3d719c51b214845552673ef97fe3714f5841a53759bb332d",
+    "docs/assistant/finetune/dialogue_v2/source/dev2.txt": "e78410e1c04dc52376cf76b5edae1999b76c5d69a1b86173fc908bdd32eceb92",
+    "docs/assistant/finetune/dialogue_v2/source/pilot1.txt": "a51bf2353bfa813691a01824bee6f5e293956fc0927d3bc1433662677a39da47",
+    "docs/assistant/finetune/dialogue_v2/source/pilot2.txt": "7c7d249194c9f1027b6e93b0c398ffb58ec508c427d31265752eb04d57aac230",
+    "docs/assistant/finetune/dialogue_v2/source/pilot3.txt": "ba1195e32dcee786d5bc568601631b5fe2917006d588be0f568de60b5cc8792f",
+    "docs/assistant/finetune/dialogue_v2/source/pilot4.txt": "edb9647b15fc71e5bd4e4744a2e1fccd6018037547fac528aba1fe77729fde95",
+    "docs/assistant/finetune/dialogue_v2/source/train1.txt": "6c5c4a7670702e7e4900524af9e0a2d77f9268944bdefeff9241277b4733b31f",
+    "docs/assistant/finetune/dialogue_v2/source/train2.txt": "594b9487977ee2507b899acdb77d6c370aaf561159ba846b1a126e3f3a76a049",
+    "docs/assistant/finetune/dialogue_v2/source/train3.txt": "1adb62429f85c5e4e1366b69c00d2d3a9caaf5a52e57b9bf4467362b4eafcc78",
+    "docs/assistant/finetune/dialogue_v2/source/train4.txt": "0ca25e41a319b51cca01b8e4233ba0bc8ab5c4f6fc22bbb710b94920cf04d9e1",
+    "docs/assistant/finetune/dialogue_v2/source/train5.txt": "e5a82d9030d1f30be2e17e5dc865555a527539a30b3ecfb44bf04d85b817e096"
+  },
+  "status": "REVISE"
+}

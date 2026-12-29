@@ -1,0 +1,186 @@
+{
+  "contract": {
+    "field_count": 21,
+    "differ": {
+      "l": {
+        "table": 100,
+        "validator": 200
+      }
+    },
+    "profiles": [
+      "H",
+      "J"
+    ]
+  },
+  "gold": {
+    "train": {
+      "rows": 3200,
+      "file_sha256": "c5d7dd62f9c1c448a0c96c3ac8052e69e826a48fee1c4e730f99de9948d1b400",
+      "present": 120,
+      "maximum": 11,
+      "over_100": []
+    },
+    "dev": {
+      "rows": 550,
+      "file_sha256": "fd2e4f8452b231944a6921ece0f1334975b248654c5507c25af32def9610d4c2",
+      "present": 19,
+      "maximum": 6,
+      "over_100": []
+    },
+    "test": {
+      "rows": 1000,
+      "file_sha256": "1bcb3b27359eb3cef0df3e2e3352d4923d121a54a6f0c1e7fd6c18e58544c31f",
+      "present": 43,
+      "maximum": 6,
+      "over_100": []
+    },
+    "regression": {
+      "rows": 1000,
+      "file_sha256": "1482619938782edc5ca2627ce04d62059cd995d295d621c3d3629d0b33294df5",
+      "present": 0,
+      "maximum": 0,
+      "over_100": []
+    }
+  },
+  "answers": {
+    "results/dev/base": {
+      "rows": 550,
+      "file_sha256": "cb556dfb6cfe0f15a91aabc136e6096cc21da47365cfb52f017207040843865e",
+      "present": 3,
+      "maximum": 27,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "results/reload": {
+      "rows": 550,
+      "file_sha256": "0b67af32aba13c6524dbc82df7dd58be7051afb1a17b9f3502187c55198b77ad",
+      "present": 19,
+      "maximum": 10,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "results/closed/base": {
+      "rows": 1000,
+      "file_sha256": "8df0153fafe4eb7b987ade99758ce72c5824dd0f074d7b8d623ef1dac1656211",
+      "present": 8,
+      "maximum": 46,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "results/closed/lora": {
+      "rows": 1000,
+      "file_sha256": "084ec14c7cdf2f8c427f696cd289029ca4df4213d8c118d91c163d22cc7bf177",
+      "present": 37,
+      "maximum": 10,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "regression/run/base": {
+      "rows": 1000,
+      "file_sha256": "c5b55d2db53bd9a75cfb7da79d43dff9dcf54c5b0ff75c29716d4302002600dc",
+      "present": 4,
+      "maximum": 49,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "regression/run/lora": {
+      "rows": 1000,
+      "file_sha256": "d4387886a552a7e3bf0e04adf5410aed5ec64d826d57126732cb7bf3aaf0ec6f",
+      "present": 3,
+      "maximum": 13,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "results/run1/epoch1": {
+      "rows": 550,
+      "file_sha256": "177c2ef186e5c03f26e02fbd99c7d36892fcd94ef7904dd9e2bf8032c5f0bf19",
+      "present": 16,
+      "maximum": 29,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "results/run1/epoch2": {
+      "rows": 550,
+      "file_sha256": "9cb68adc9d566603002f8433781159dc1ee646f52b1ed01be916b64704be312c",
+      "present": 17,
+      "maximum": 10,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "results/run1/epoch3": {
+      "rows": 550,
+      "file_sha256": "8f03282e6008ee050df539e75f320fb9f44b4e714f977e40b52c11e34c5a29ed",
+      "present": 18,
+      "maximum": 10,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "results/run1/epoch4": {
+      "rows": 550,
+      "file_sha256": "16b06e86806f1dad55052d5f925252306a0a72647388b6f06fea44aa1be8325d",
+      "present": 19,
+      "maximum": 10,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "results/run2/epoch1": {
+      "rows": 550,
+      "file_sha256": "b87da97dd116a575ebdabfc432e0a345e0b85acbdb3878cffb44d4ba147a3f04",
+      "present": 17,
+      "maximum": 13,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "results/run2/epoch2": {
+      "rows": 550,
+      "file_sha256": "6fe87d179833b343d4a0484aee1be65a4ff1b098893602bda2075878c5cc5623",
+      "present": 17,
+      "maximum": 10,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "results/run2/epoch3": {
+      "rows": 550,
+      "file_sha256": "7020fba185221461085eefeecdcac1ab3d5d689aafb71fe4dda16a293b4266aa",
+      "present": 18,
+      "maximum": 10,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "results/run2/epoch4": {
+      "rows": 550,
+      "file_sha256": "b89bc005f502c398b77dd262d923dd8b794b4b442a295087af090c28dbc02af7",
+      "present": 19,
+      "maximum": 10,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "results/run3/epoch1": {
+      "rows": 550,
+      "file_sha256": "d22f3c2727e3234a603123376f86fbda3f95c697e7a9205c2cfaf16733471f3c",
+      "present": 18,
+      "maximum": 6,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "results/run3/epoch2": {
+      "rows": 550,
+      "file_sha256": "8110d1072c5c7541493665067241cdd297adc96dd50705f257f23d9d55fa4356",
+      "present": 20,
+      "maximum": 22,
+      "over_100": [],
+      "would_change_schema": []
+    },
+    "results/run3/epoch3": {
+      "rows": 550,
+      "file_sha256": "caa724c2beeb73efb051d57d57204f1995a8306a97a69ac65f744b362b1e8eb7",
+      "present": 18,
+      "maximum": 6,
+      "over_100": [],
+      "would_change_schema": []
+    }
+  },
+  "affected_gold": 0,
+  "affected_schemas": 0,
+  "affected_extractions": 0
+}

@@ -1,0 +1,18 @@
+{
+  "rationale": "Повторяем лучшие настройки 13.3 run3 на расширенном корпусе. Изменяем данные, сохраняем модель, инструкцию, гиперпараметры, порядок выбора токена и схему расписания. Число шагов за эпоху растёт вместе с объёмом train.",
+  "init": "base",
+  "seed": 1313,
+  "first_layer": 11,
+  "targets": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "in_proj_qkv", "out_proj"],
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0.05,
+  "lr": 0.0001,
+  "batch": 8,
+  "micro": 4,
+  "epochs": 4,
+  "weight_power": 0,
+  "label_smoothing": 0,
+  "checkpoint": true,
+  "scale": 1
+}

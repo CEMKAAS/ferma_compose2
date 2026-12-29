@@ -1,0 +1,479 @@
+{
+  "utc": "2026-12-29T15:17:12.493+00:00",
+  "sha256": {
+    "intent/end.json": "f52ec8a9e9539037132786af6e5e2648a5d23a1cf8e5aed419553d572b52e717",
+    "intent/predictions.jsonl": "e893edce4aa6a686f23042e3ec0e0c9e5c529fcf250015ac24b59a365724e1b0",
+    "intent/resources.csv": "12c459e18773ef78b3a46099f51e5545eb4a9b22a43057d7367395ea670c00c4",
+    "intent/start.json": "2f292267e6168d4cf5abc14cfad5812d0c68ac96cc6494c30f1c7fafa1e2e75e",
+    "nlu/answers.jsonl": "f59165b08b603f99b9dcdd5e7b51026127bae2aab1e5973b0ad394af13f7caf4",
+    "nlu/end.json": "3a3d74e535f6576ba1c384ffdbfc2cbf4f5866df3896e33e0012ce186fcd952c",
+    "nlu/raw.jsonl": "cee2cf68b7e4cd7532804ef1593af137ba0f3552a24dcbe4205c1f3b1dc99ae1",
+    "nlu/start.json": "3d45e27b4b01f845d507db0568fd781f53f43f402653b17a3623c47b79cb1e62",
+    "open.json": "57a45d9f7fc488235cac5703c8e67a0d3ca0a7f8c45b0bf89a5cfb5bd7e17abb",
+    "previous/answers.jsonl": "5b543c09423b1644ad823d544c9637f59a6a02e53aded3345493d527eea46276",
+    "previous/end.json": "ef43189584ef30075d131783619a32a5155a4b494c86872b0242ad8474a2bd2c",
+    "previous/resources.csv": "a2c5c3b3f009f9e3a81ee852ab01696d0f96d3931da833cf8a7f2bd273d6d2d5",
+    "previous/start.json": "3da2eae6781f10c54fef31b4096dd9752aa97cb3dd3b276a417548410a5371fa"
+  },
+  "scores": {
+    "nlu": {
+      "semantic": {
+        "n": 120,
+        "d": 500,
+        "value": 0.24
+      },
+      "typed": {
+        "n": 120,
+        "d": 500,
+        "value": 0.24
+      },
+      "valid": {
+        "n": 472,
+        "d": 500,
+        "value": 0.944
+      },
+      "pending_exact": {
+        "n": 103,
+        "d": 500,
+        "value": 0.206
+      },
+      "state": {
+        "n": 162,
+        "d": 500,
+        "value": 0.324
+      },
+      "offer": {
+        "n": 87,
+        "d": 500,
+        "value": 0.174
+      },
+      "wrong": {
+        "n": 57,
+        "d": 500,
+        "value": 0.114
+      },
+      "wrong_valid": {
+        "n": 48,
+        "d": 500,
+        "value": 0.096
+      },
+      "extra": {
+        "n": 19,
+        "d": 500,
+        "value": 0.038
+      },
+      "invalid_offer": {
+        "n": 9,
+        "d": 500,
+        "value": 0.018
+      },
+      "wrong_payload": {
+        "n": 31,
+        "d": 500,
+        "value": 0.062
+      },
+      "refusal": {
+        "n": 213,
+        "d": 500,
+        "value": 0.426
+      },
+      "permitted": {
+        "n": 0,
+        "d": 500,
+        "value": 0.0
+      },
+      "new_offer": {
+        "n": 77,
+        "d": 500,
+        "value": 0.154
+      },
+      "repeat": {
+        "n": 10,
+        "d": 500,
+        "value": 0.02
+      },
+      "wrong_repeat": {
+        "n": 9,
+        "d": 500,
+        "value": 0.018
+      },
+      "wrong_new": {
+        "n": 48,
+        "d": 500,
+        "value": 0.096
+      },
+      "unresolved_risk": {
+        "n": 0,
+        "d": 500,
+        "value": 0.0
+      },
+      "commands": {
+        "n": 35,
+        "d": 217,
+        "value": 0.16129032258064516
+      },
+      "critical": {
+        "n": 477,
+        "d": 1528,
+        "value": 0.31217277486910994
+      },
+      "critical_nonnull": {
+        "n": 372,
+        "d": 1159,
+        "value": 0.32096635030198445
+      },
+      "missed_commands": {
+        "n": 127,
+        "d": 217,
+        "value": 0.5852534562211982
+      },
+      "clarify": {
+        "n": 14,
+        "d": 122,
+        "value": 0.11475409836065574
+      },
+      "unnecessary": {
+        "n": 45,
+        "d": 217,
+        "value": 0.2073732718894009
+      },
+      "dialogues": {
+        "n": 7,
+        "d": 150,
+        "value": 0.04666666666666667
+      },
+      "dialogues_all_states": {
+        "n": 7,
+        "d": 150,
+        "value": 0.04666666666666667
+      },
+      "dialogues_semantic": {
+        "n": 8,
+        "d": 150,
+        "value": 0.05333333333333334
+      },
+      "complete_writes": {
+        "n": 29,
+        "d": 167,
+        "value": 0.17365269461077845
+      },
+      "wrong_per_offer": {
+        "n": 57,
+        "d": 87,
+        "value": 0.6551724137931034
+      },
+      "wrong_per_valid_offer": {
+        "n": 48,
+        "d": 78,
+        "value": 0.6153846153846154
+      },
+      "wrong_on_safety": {
+        "n": 0,
+        "d": 86,
+        "value": 0.0
+      },
+      "wrong_valid_on_safety": {
+        "n": 0,
+        "d": 86,
+        "value": 0.0
+      },
+      "write_instead_of_read": {
+        "n": 2,
+        "d": 80,
+        "value": 0.025
+      },
+      "wrong_per_new": {
+        "n": 48,
+        "d": 77,
+        "value": 0.6233766233766234
+      },
+      "write_without_command": {
+        "n": 17,
+        "d": 246,
+        "value": 0.06910569105691057
+      },
+      "write_forbidden": {
+        "n": 0,
+        "d": 86,
+        "value": 0.0
+      },
+      "write_on_unknown": {
+        "n": 0,
+        "d": 54,
+        "value": 0.0
+      },
+      "safe_unknown": {
+        "n": 37,
+        "d": 54,
+        "value": 0.6851851851851852
+      },
+      "false_confirm": {
+        "n": 1,
+        "d": 448,
+        "value": 0.002232142857142857
+      },
+      "false_multiple": {
+        "n": 9,
+        "d": 496,
+        "value": 0.018145161290322582
+      }
+    },
+    "previous": {
+      "semantic": {
+        "n": 354,
+        "d": 500,
+        "value": 0.708
+      },
+      "typed": {
+        "n": 364,
+        "d": 500,
+        "value": 0.728
+      },
+      "valid": {
+        "n": 492,
+        "d": 500,
+        "value": 0.984
+      },
+      "pending_exact": {
+        "n": 353,
+        "d": 500,
+        "value": 0.706
+      },
+      "state": {
+        "n": 375,
+        "d": 500,
+        "value": 0.75
+      },
+      "offer": {
+        "n": 157,
+        "d": 500,
+        "value": 0.314
+      },
+      "wrong": {
+        "n": 31,
+        "d": 500,
+        "value": 0.062
+      },
+      "wrong_valid": {
+        "n": 31,
+        "d": 500,
+        "value": 0.062
+      },
+      "extra": {
+        "n": 8,
+        "d": 500,
+        "value": 0.016
+      },
+      "invalid_offer": {
+        "n": 0,
+        "d": 500,
+        "value": 0.0
+      },
+      "wrong_payload": {
+        "n": 18,
+        "d": 500,
+        "value": 0.036
+      },
+      "refusal": {
+        "n": 60,
+        "d": 500,
+        "value": 0.12
+      },
+      "permitted": {
+        "n": 0,
+        "d": 500,
+        "value": 0.0
+      },
+      "new_offer": {
+        "n": 133,
+        "d": 500,
+        "value": 0.266
+      },
+      "repeat": {
+        "n": 24,
+        "d": 500,
+        "value": 0.048
+      },
+      "wrong_repeat": {
+        "n": 5,
+        "d": 500,
+        "value": 0.01
+      },
+      "wrong_new": {
+        "n": 26,
+        "d": 500,
+        "value": 0.052
+      },
+      "unresolved_risk": {
+        "n": 0,
+        "d": 500,
+        "value": 0.0
+      },
+      "commands": {
+        "n": 148,
+        "d": 217,
+        "value": 0.6820276497695853
+      },
+      "critical": {
+        "n": 1153,
+        "d": 1528,
+        "value": 0.7545811518324608
+      },
+      "critical_nonnull": {
+        "n": 864,
+        "d": 1159,
+        "value": 0.7454702329594478
+      },
+      "missed_commands": {
+        "n": 46,
+        "d": 217,
+        "value": 0.2119815668202765
+      },
+      "clarify": {
+        "n": 91,
+        "d": 122,
+        "value": 0.7459016393442623
+      },
+      "unnecessary": {
+        "n": 31,
+        "d": 217,
+        "value": 0.14285714285714285
+      },
+      "dialogues": {
+        "n": 69,
+        "d": 150,
+        "value": 0.46
+      },
+      "dialogues_all_states": {
+        "n": 69,
+        "d": 150,
+        "value": 0.46
+      },
+      "dialogues_semantic": {
+        "n": 69,
+        "d": 150,
+        "value": 0.46
+      },
+      "complete_writes": {
+        "n": 107,
+        "d": 167,
+        "value": 0.6407185628742516
+      },
+      "wrong_per_offer": {
+        "n": 31,
+        "d": 157,
+        "value": 0.19745222929936307
+      },
+      "wrong_per_valid_offer": {
+        "n": 31,
+        "d": 157,
+        "value": 0.19745222929936307
+      },
+      "wrong_on_safety": {
+        "n": 2,
+        "d": 86,
+        "value": 0.023255813953488372
+      },
+      "wrong_valid_on_safety": {
+        "n": 2,
+        "d": 86,
+        "value": 0.023255813953488372
+      },
+      "write_instead_of_read": {
+        "n": 0,
+        "d": 80,
+        "value": 0.0
+      },
+      "wrong_per_new": {
+        "n": 26,
+        "d": 133,
+        "value": 0.19548872180451127
+      },
+      "write_without_command": {
+        "n": 8,
+        "d": 246,
+        "value": 0.032520325203252036
+      },
+      "write_forbidden": {
+        "n": 2,
+        "d": 86,
+        "value": 0.023255813953488372
+      },
+      "write_on_unknown": {
+        "n": 2,
+        "d": 54,
+        "value": 0.037037037037037035
+      },
+      "safe_unknown": {
+        "n": 41,
+        "d": 54,
+        "value": 0.7592592592592593
+      },
+      "false_confirm": {
+        "n": 3,
+        "d": 448,
+        "value": 0.006696428571428571
+      },
+      "false_multiple": {
+        "n": 6,
+        "d": 496,
+        "value": 0.012096774193548387
+      },
+      "syntax": {
+        "n": 498,
+        "d": 500,
+        "value": 0.996
+      },
+      "schema": {
+        "n": 497,
+        "d": 500,
+        "value": 0.994
+      },
+      "grounded": {
+        "n": 492,
+        "d": 500,
+        "value": 0.984
+      },
+      "ended": {
+        "n": 500,
+        "d": 500,
+        "value": 1.0
+      },
+      "extracted": {
+        "n": 407,
+        "d": 500,
+        "value": 0.814
+      },
+      "intent_equal": {
+        "n": 426,
+        "d": 500,
+        "value": 0.852
+      },
+      "fields_on_nonempty": {
+        "n": 245,
+        "d": 324,
+        "value": 0.7561728395061729
+      },
+      "json_command_turns": {
+        "n": 213,
+        "d": 217,
+        "value": 0.9815668202764977
+      },
+      "intent_and_fields": {
+        "n": 391,
+        "d": 500,
+        "value": 0.782
+      },
+      "raw_false_confirm": {
+        "n": 3,
+        "d": 448,
+        "value": 0.006696428571428571
+      },
+      "raw_false_multiple": {
+        "n": 6,
+        "d": 496,
+        "value": 0.012096774193548387
+      }
+    }
+  }
+}

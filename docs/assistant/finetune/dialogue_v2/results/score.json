@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-29T17:40:40.549+00:00",
+  "started": "2026-12-29T17:40:38.290+00:00",
+  "source_sha256": "b1a5b97ef1c8de936a081ee21417942916be130b1dc8ad9252684a31fe2495e8",
+  "freeze_sha256": "5244295da69a1ded4f33ef6141bdf2dec971a64d98c78374bf221a08a71ad476",
+  "raw_sha256": "5a9580a3f6ad901ab725e2bb679c46b908f42b53172e660f4786942dd53022ff",
+  "closed_sha256": "997496f213e453b2fa9c8e1bdf4c2d3b60a464d70b07e861feb81ecdb2f20aff",
+  "gold_sha256": "707baab416583e87f6cb7180e00db72d59e34174fb116711ce78f15f84a10a53",
+  "n": 1000,
+  "mode": "pilot",
+  "go": false,
+  "sha256": {
+    "metrics.json": "c7985e555007741c618113a58d116b4eb1a89d89b3e73c3c45a940317b081a46",
+    "scored_candidate.jsonl": "4752cdb62300ebffb59c4ac38dbf9f36ba1be72e4753a01de13d56e1ed89e871",
+    "scored_nlu.jsonl": "d6a5d9f8962f0b0567ad958404c5699ee6baec4dd74e68cb55f754990ca0a0ea",
+    "scored_previous.jsonl": "0ec89003a3d814449c87894910e798e8827a37bfa97f48f9dcab672daded5fdf"
+  }
+}

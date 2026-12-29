@@ -1,0 +1,184 @@
+{
+  "utc": "2026-12-27T17:10:50.138+00:00",
+  "pid": 21360,
+  "mode": "reg60",
+  "name": "v3",
+  "profile": {
+    "adapter_parameters": 7864320,
+    "head": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "base_parameters": 1881825088,
+    "grad": false,
+    "load_base_s": 9.67200000000048,
+    "attach_s": 0.2970000000004802,
+    "load_total_s": 9.96900000000096
+  },
+  "freeze_sha256": "809ce4bdfe57835610e86b79a5860a3b784052a8c16e4f84609cafb9c14e4c18",
+  "memory": {
+    "peak_allocated_MiB": 2818.76,
+    "peak_reserved_MiB": 3076.0,
+    "current_allocated_MiB": 2657.56,
+    "device_snapshot": {
+      "name": "NVIDIA GeForce RTX 2060 SUPER",
+      "driver": "621.14",
+      "total_MiB": "8192",
+      "used_MiB": "4995",
+      "free_MiB": "3012",
+      "temp_C": "73.70"
+    }
+  },
+  "pauses": [],
+  "sha256": {
+    "answers.jsonl": "e5a9d9a456cd2000b4f139cbc112cdc0d57819fad0cfbdb40f69a8e7656ff804",
+    "resources.csv": "b423908a466a10665819a5ad1dccccb5927e19c3ec18582eb4dcf0aca6f741f6",
+    "start.json": "6b1bfe6dc44581338c410a46f45ac416bffbaed70bfddf863c6015790ed9ad84"
+  },
+  "forward": {
+    "batch_size": 4,
+    "n": 60,
+    "start_utc": "2026-12-27T17:10:42.912+00:00",
+    "end_utc": "2026-12-27T17:10:50.058+00:00",
+    "wall_s": 7.147304300000542,
+    "warmup": [],
+    "batches": [
+      {
+        "start": 0,
+        "n": 4,
+        "tokens": 1066,
+        "encode_ms": 28.995799999393057,
+        "total_ms": 1371.742199999062,
+        "model_ms": 1342.746399999669
+      },
+      {
+        "start": 4,
+        "n": 4,
+        "tokens": 1088,
+        "encode_ms": 2.968299999338342,
+        "total_ms": 426.20890000034706,
+        "model_ms": 423.2406000010087
+      },
+      {
+        "start": 8,
+        "n": 4,
+        "tokens": 1093,
+        "encode_ms": 2.7423999999882653,
+        "total_ms": 418.39919999983977,
+        "model_ms": 415.6567999998515
+      },
+      {
+        "start": 12,
+        "n": 4,
+        "tokens": 1037,
+        "encode_ms": 2.641000000949134,
+        "total_ms": 414.3621000002895,
+        "model_ms": 411.72109999934037
+      },
+      {
+        "start": 16,
+        "n": 4,
+        "tokens": 1047,
+        "encode_ms": 2.4783999997453066,
+        "total_ms": 409.10559999974794,
+        "model_ms": 406.62720000000263
+      },
+      {
+        "start": 20,
+        "n": 4,
+        "tokens": 1064,
+        "encode_ms": 2.652299999681418,
+        "total_ms": 422.1063000004506,
+        "model_ms": 419.45400000076916
+      },
+      {
+        "start": 24,
+        "n": 4,
+        "tokens": 1056,
+        "encode_ms": 2.3385000004054746,
+        "total_ms": 414.56639999887557,
+        "model_ms": 412.2278999984701
+      },
+      {
+        "start": 28,
+        "n": 4,
+        "tokens": 1054,
+        "encode_ms": 2.6287000000593252,
+        "total_ms": 411.5397000005032,
+        "model_ms": 408.9110000004439
+      },
+      {
+        "start": 32,
+        "n": 4,
+        "tokens": 1056,
+        "encode_ms": 2.3879000000306405,
+        "total_ms": 261.45010000072944,
+        "model_ms": 259.0622000006988
+      },
+      {
+        "start": 36,
+        "n": 4,
+        "tokens": 1035,
+        "encode_ms": 2.421600000161561,
+        "total_ms": 417.1769000004133,
+        "model_ms": 414.75530000025174
+      },
+      {
+        "start": 40,
+        "n": 4,
+        "tokens": 1128,
+        "encode_ms": 2.472000000125263,
+        "total_ms": 435.7894999993732,
+        "model_ms": 433.31749999924796
+      },
+      {
+        "start": 44,
+        "n": 4,
+        "tokens": 1090,
+        "encode_ms": 2.653699999427772,
+        "total_ms": 427.75459999938903,
+        "model_ms": 425.10089999996126
+      },
+      {
+        "start": 48,
+        "n": 4,
+        "tokens": 1129,
+        "encode_ms": 2.912300000389223,
+        "total_ms": 436.4287000007607,
+        "model_ms": 433.5164000003715
+      },
+      {
+        "start": 52,
+        "n": 4,
+        "tokens": 1119,
+        "encode_ms": 2.5574999999662396,
+        "total_ms": 435.432000000219,
+        "model_ms": 432.87450000025274
+      },
+      {
+        "start": 56,
+        "n": 4,
+        "tokens": 1132,
+        "encode_ms": 2.592900000308873,
+        "total_ms": 435.16359999921406,
+        "model_ms": 432.5706999989052
+      }
+    ],
+    "sha256": "e5a9d9a456cd2000b4f139cbc112cdc0d57819fad0cfbdb40f69a8e7656ff804",
+    "file": "answers.jsonl",
+    "paused_s": 0
+  }
+}

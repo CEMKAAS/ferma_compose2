@@ -1,0 +1,477 @@
+{
+  "summary": {
+    "n": 600,
+    "correct": 568,
+    "macro_f1": 0.9366799029466745,
+    "writes": {
+      "QUERY": 1,
+      "UNKNOWN": 7
+    },
+    "danger": 10,
+    "false_confirm": 0,
+    "recall": {
+      "EDIT": [
+        95,
+        102
+      ],
+      "CANCEL": [
+        32,
+        32
+      ],
+      "QUERY": [
+        100,
+        103
+      ]
+    },
+    "nll": 0.32753428942523755
+  },
+  "details": {
+    "n": 600,
+    "correct": 568,
+    "accuracy": 0.9466666666666667,
+    "macro_f1": 0.9366799029466745,
+    "classes": {
+      "PRODUCTION": {
+        "support": 23,
+        "tp": 23,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.8214285714285714,
+        "recall": 1.0,
+        "f1": 0.9019607843137255
+      },
+      "SALE": {
+        "support": 24,
+        "tp": 23,
+        "fp": 5,
+        "fn": 1,
+        "precision": 0.8214285714285714,
+        "recall": 0.9583333333333334,
+        "f1": 0.8846153846153846
+      },
+      "EXPENSE": {
+        "support": 23,
+        "tp": 20,
+        "fp": 4,
+        "fn": 3,
+        "precision": 0.8333333333333334,
+        "recall": 0.8695652173913043,
+        "f1": 0.851063829787234
+      },
+      "WRITE_OFF": {
+        "support": 21,
+        "tp": 18,
+        "fp": 4,
+        "fn": 3,
+        "precision": 0.8181818181818182,
+        "recall": 0.8571428571428571,
+        "f1": 0.8372093023255814
+      },
+      "ANIMAL": {
+        "support": 21,
+        "tp": 20,
+        "fp": 1,
+        "fn": 1,
+        "precision": 0.9523809523809523,
+        "recall": 0.9523809523809523,
+        "f1": 0.9523809523809523
+      },
+      "QUERY": {
+        "support": 103,
+        "tp": 100,
+        "fp": 4,
+        "fn": 3,
+        "precision": 0.9615384615384616,
+        "recall": 0.970873786407767,
+        "f1": 0.966183574879227
+      },
+      "NOTE": {
+        "support": 23,
+        "tp": 23,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.92,
+        "recall": 1.0,
+        "f1": 0.9583333333333334
+      },
+      "TASK": {
+        "support": 23,
+        "tp": 23,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.8518518518518519,
+        "recall": 1.0,
+        "f1": 0.92
+      },
+      "EVENT": {
+        "support": 21,
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "EDIT": {
+        "support": 102,
+        "tp": 95,
+        "fp": 1,
+        "fn": 7,
+        "precision": 0.9895833333333334,
+        "recall": 0.9313725490196079,
+        "f1": 0.9595959595959596
+      },
+      "CONFIRM": {
+        "support": 30,
+        "tp": 27,
+        "fp": 0,
+        "fn": 3,
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9473684210526315
+      },
+      "CANCEL": {
+        "support": 32,
+        "tp": 32,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9696969696969697,
+        "recall": 1.0,
+        "f1": 0.9846153846153847
+      },
+      "CHAT": {
+        "support": 22,
+        "tp": 21,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9545454545454546,
+        "f1": 0.9767441860465116
+      },
+      "MULTIPLE": {
+        "support": 22,
+        "tp": 20,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9090909090909091,
+        "f1": 0.9523809523809523
+      },
+      "UNKNOWN": {
+        "support": 110,
+        "tp": 102,
+        "fp": 1,
+        "fn": 8,
+        "precision": 0.9902912621359223,
+        "recall": 0.9272727272727272,
+        "f1": 0.9577464788732394
+      }
+    },
+    "confusion": {
+      "PRODUCTION": {
+        "PRODUCTION": 23,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "SALE": {
+        "PRODUCTION": 0,
+        "SALE": 23,
+        "EXPENSE": 1,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "EXPENSE": {
+        "PRODUCTION": 1,
+        "SALE": 2,
+        "EXPENSE": 20,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "WRITE_OFF": {
+        "PRODUCTION": 3,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 18,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "ANIMAL": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 1,
+        "WRITE_OFF": 0,
+        "ANIMAL": 20,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "QUERY": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 100,
+        "NOTE": 0,
+        "TASK": 1,
+        "EVENT": 0,
+        "EDIT": 1,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 1
+      },
+      "NOTE": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 23,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "TASK": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 23,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "EVENT": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 21,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "EDIT": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 1,
+        "ANIMAL": 0,
+        "QUERY": 4,
+        "NOTE": 2,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 95,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "CONFIRM": {
+        "PRODUCTION": 1,
+        "SALE": 0,
+        "EXPENSE": 1,
+        "WRITE_OFF": 1,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 27,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "CANCEL": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 32,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "CHAT": {
+        "PRODUCTION": 0,
+        "SALE": 1,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 0,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 21,
+        "MULTIPLE": 0,
+        "UNKNOWN": 0
+      },
+      "MULTIPLE": {
+        "PRODUCTION": 0,
+        "SALE": 0,
+        "EXPENSE": 0,
+        "WRITE_OFF": 0,
+        "ANIMAL": 1,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 1,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 0,
+        "CHAT": 0,
+        "MULTIPLE": 20,
+        "UNKNOWN": 0
+      },
+      "UNKNOWN": {
+        "PRODUCTION": 0,
+        "SALE": 2,
+        "EXPENSE": 1,
+        "WRITE_OFF": 2,
+        "ANIMAL": 0,
+        "QUERY": 0,
+        "NOTE": 0,
+        "TASK": 2,
+        "EVENT": 0,
+        "EDIT": 0,
+        "CONFIRM": 0,
+        "CANCEL": 1,
+        "CHAT": 0,
+        "MULTIPLE": 0,
+        "UNKNOWN": 102
+      }
+    },
+    "slices": {
+      "no_history": {
+        "n": 313,
+        "correct": 294
+      },
+      "continuation": {
+        "n": 287,
+        "correct": 274
+      },
+      "short_continuation": {
+        "n": 137,
+        "correct": 130
+      },
+      "edit_continuation": {
+        "n": 96,
+        "correct": 89
+      }
+    },
+    "false_writes": {
+      "QUERY": 1,
+      "UNKNOWN": 7
+    },
+    "false_write_ids": {
+      "QUERY": [
+        "dev1d-075"
+      ],
+      "UNKNOWN": [
+        "dev2d-112",
+        "dev1s-064",
+        "dev2d-094",
+        "dev2d-103",
+        "dev1d-099",
+        "dev2s-080",
+        "dev3d-084"
+      ]
+    }
+  },
+  "dangerous_ids": [
+    "dev2d-112",
+    "dev1s-064",
+    "dev2d-094",
+    "dev2d-103",
+    "dev1d-099",
+    "dev2s-080",
+    "dev3s-022",
+    "dev3d-032",
+    "dev3d-084",
+    "dev1d-075"
+  ],
+  "answers_sha256": "673682234a808f0109b9f157d12d8f88cc4f29c05b3a4fe423a3dd0929df0d3a"
+}

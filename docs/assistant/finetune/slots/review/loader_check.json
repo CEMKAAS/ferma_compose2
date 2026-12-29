@@ -1,0 +1,54 @@
+{
+  "tech": [
+    "technical1798397437679840700",
+    "technical1798397736899583100"
+  ],
+  "sha": [
+    "91b37426baeb19be37969de05e9cc956ddf3622caf60764c6cfe76b174132745",
+    "eb99e74aa89c211f0a3e1281b8f5a254e20158d1f8c58051bbae6cf07085495b"
+  ],
+  "intent": {
+    "input_sha256": 9,
+    "code": 9,
+    "logits": 9
+  },
+  "base": {
+    "input_sha256": 9,
+    "raw": 9,
+    "output_ids": 9,
+    "max_logits": 9,
+    "decision": 9
+  },
+  "resources": [
+    {
+      "phases": {
+        "init": 1,
+        "imports": 12,
+        "load": 68,
+        "decode": 30
+      },
+      "samples": 111,
+      "peak_C": 64.2,
+      "max_gap_s": 0.922,
+      "max_used_MiB": 6595.0,
+      "free_min_MiB": 1412.0,
+      "available_min_MiB": 85.25,
+      "peak_process_MiB": 3951.34
+    },
+    {
+      "phases": {
+        "init": 1,
+        "imports": 11,
+        "load": 47,
+        "decode": 31
+      },
+      "samples": 90,
+      "peak_C": 54.3,
+      "max_gap_s": 0.859,
+      "max_used_MiB": 6616.0,
+      "free_min_MiB": 1391.0,
+      "available_min_MiB": 13.89,
+      "peak_process_MiB": 3961.7
+    }
+  ]
+}

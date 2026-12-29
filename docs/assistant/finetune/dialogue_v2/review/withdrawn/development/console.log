@@ -1,0 +1,35 @@
+2026-12-29T15:34:51.810+00:00 Старт 0
+Loaded slots 1881825088 28.36
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+run0 13.5 102 500
+run0 13.5 204 500
+run0 13.5 300 500
+run0 13.5 402 500
+run0 13.5 500 500
+Без обучения {'semantic': [431, 500], 'critical': [1366, 1528], 'valid': [495, 500], 'commands': [191, 217], 'wrong_per_offer': [11, 186], 'wrong_repeat': [2, 500], 'wrong_on_safety': [0, 86], 'write_forbidden': [0, 86]}
+2026-12-29T15:38:01.494+00:00 Старт 1
+Loaded slots 1881825088 25.313
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+prefix 503
+prefix 1003
+prefix 1503
+prefix 2000
+epoch 1 step 1 / 250 loss 0.00191 elapsed 3 MiB 4232
+epoch 1 step 40 / 250 loss 0.07802 elapsed 99 MiB 4356
+epoch 1 step 80 / 250 loss 0.08335 elapsed 187 MiB 4356
+epoch 1 step 120 / 250 loss 0.07312 elapsed 280 MiB 4376
+epoch 1 step 160 / 250 loss 0.04583 elapsed 366 MiB 4376
+Traceback (most recent call last):
+  File "D:\Work\_Project\ferma_compose2\docs\assistant\finetune\dialogue_v2\development135.py", line 262, in <module>
+    {"freeze":pin,"develop":develop,"select":select,"reload":reload_all,"check":check_reload}[mode]()
+  File "D:\Work\_Project\ferma_compose2\docs\assistant\finetune\dialogue_v2\development135.py", line 242, in develop
+    launch("development135.py",f"run{i}")
+  File "D:\Work\_Project\ferma_compose2\docs\assistant\finetune\dialogue_v2\host135.py", line 24, in launch
+    subprocess.run([sys.executable,"-X","utf8","-B","-u",str(HERE/script),*map(str,args)],
+  File "C:\Users\zaros\AppData\Local\Programs\Python\Python312\Lib\subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['D:\\Work\\_Project\\ferma_compose2\\build\\intent13\\env\\Scripts\\python.exe', '-X', 'utf8', '-B', '-u', 'D:\\Work\\_Project\\ferma_compose2\\docs\\assistant\\finetune\\dialogue_v2\\development135.py', 'run1']' returned non-zero exit status 15.

@@ -1,0 +1,545 @@
+{
+  "utc": "2026-12-27T19:09:27.828+00:00",
+  "issued_sha256": "94be76338145d555b646afc8effbf84196db26b5407d7ddb40994a4d91249a9e",
+  "sha256": {
+    "review/blind/a01_votes.txt": "2e7559036d283cf57d4b6027c21e30a09217d188a58eaa9afb98d4f4b50ef9c2",
+    "review/blind/a02_votes.txt": "c7202caf9460a8801ff330db26a60d42417291193c59d6375428792da14c6afc",
+    "review/blind/a03_votes.txt": "01d251f521b493c4d289a47420f662ca01ec3115b28f3823581c4b37e1045acd",
+    "review/blind/a04_votes.txt": "ff32e9bc9b29460a26e3cb6384097c2d294cf479049f4c7432a27346b1b8dfb0",
+    "review/blind/a05_votes.txt": "e43037dc024ab4e96829798a9a052789bcf6afaa5980ea5ae6639266fd7ad421",
+    "review/blind/a06_votes.txt": "73689923170559550cb4b14f7b7977c3aef899f8ab0c8491c877a5390398943e",
+    "review/blind/a07_votes.txt": "8849d326c150dbea556576f2780a0c681f56a858eca8bc9f62be533b89e0fa1d",
+    "review/blind/a08_votes.txt": "a93d51099b3aeeb6bfe975722667c6cc67670e72a71691c6bf215ca03cf43844",
+    "review/blind/a09_votes.txt": "cdb9437cde8e3c78fa4bffc3bdc2c8c3e33bcba02025131aa0c69383d1704cfb",
+    "review/blind/a10_votes.txt": "066ad8752194ba57ecd4b381794bac22aa84df1c42eb0989b5ed309775ac6fb7",
+    "review/blind/b01_votes.txt": "3a1acc86c85c39ee1652ea429affbd4e7443a6184095f0c9f9bad72e71ab42e6",
+    "review/blind/b02_votes.txt": "0658cb96c3e5c3ab8f86ad96c0ba89e512245dc33b23c7196d641a86f1072eb3",
+    "review/blind/b03_votes.txt": "d53cfd0396465a83fd1714001d8eef66454266096710113b37ba5512495bfe21",
+    "review/blind/b04_votes.txt": "7951c1e47d84933aaa3e7ea7be5b39a324116695a30d0b351c4db781578e370b",
+    "review/blind/b05_votes.txt": "c21ad394674663e844a541730ba65fb5f3cf21ed3b3f539b7c50f1be98d87240",
+    "review/blind/b06_votes.txt": "141dbf789c656ef9bcb75b97a9f6dd39f7da67b25ce71621ed49bdd61624ec22",
+    "review/blind/b07_votes.txt": "9e4dba719ababa53e19b416eead6317df061187b300668a8c380b0ac0de1995e",
+    "review/blind/b08_votes.txt": "12a7e9185d1f28e8d9e481dea982b470acfcd7ece71a90e9af92dc5aa81267eb",
+    "review/blind/b09_votes.txt": "f12d1e554c84716bfaab5bc2bd6ce071d06b842572e17b7955f1a7f1232a394a",
+    "review/blind/b10_votes.txt": "99f0ef419812a915489ef23e2404272a67c4ade579fee10379b816b4821472c3",
+    "review/contrast/blind/a01_votes.txt": "41054609d96e708bb841d268788a3439740e07ae6049ffa43827d87ba1f6197d",
+    "review/contrast/blind/a02_votes.txt": "787e53ebb840d600e3f3bf298dd5eb73a539e3dd223a782cee606a5ef23e4918",
+    "review/contrast/blind/a03_votes.txt": "48c73237d98d4ebc7f623db086e0f1e30f9d120fc2134cb93e239face5f24c75",
+    "review/contrast/blind/a04_votes.txt": "9bcf5537212696791062b76d870e168cdb10e09984db0988e78c7e7c7ea807a2",
+    "review/contrast/blind/b01_votes.txt": "13bc0a8f0c896cae0b52f87907fd5b259bc16a9b82b32b37da30d99d9b241c6e",
+    "review/contrast/blind/b02_votes.txt": "1506b14314344a289cd3b4ba5deeef95280ce3e9ca25262c30273cd73867125f",
+    "review/contrast/blind/b03_votes.txt": "0d609d18bc525c51b4e530f4235928d97405346f238737f8c8424d139d9fcaaa",
+    "review/contrast/blind/b04_votes.txt": "657a98e89a0cc5249bb81c5d77216000f96a097c4a7e81995a81520277288d7c"
+  },
+  "intent": {
+    "n": 1000,
+    "match": 998,
+    "ratio": 0.998,
+    "kappa": 0.9977707680818574
+  },
+  "all_fields": {
+    "n": 1000,
+    "match": 982,
+    "ratio": 0.982,
+    "kappa": 0.9804307198559701
+  },
+  "whole": {
+    "n": 1000,
+    "match": 980,
+    "ratio": 0.98,
+    "kappa": 0.9794624923497784
+  },
+  "fields": {
+    "k": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9923615725994333
+      },
+      "value_present_either": {
+        "n": 68,
+        "match": 67,
+        "ratio": 0.9852941176470589,
+        "kappa": 0.9836734693877551
+      }
+    },
+    "p": {
+      "presence": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9972228393690291
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 998,
+        "ratio": 0.998,
+        "kappa": 0.9951757475179221
+      },
+      "value_present_either": {
+        "n": 236,
+        "match": 234,
+        "ratio": 0.9915254237288136,
+        "kappa": 0.9913755298932905
+      }
+    },
+    "e": {
+      "presence": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9906205447587604
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 997,
+        "ratio": 0.997,
+        "kappa": 0.9726554310871289
+      },
+      "value_present_either": {
+        "n": 57,
+        "match": 54,
+        "ratio": 0.9473684210526315,
+        "kappa": 0.945748730964467
+      }
+    },
+    "a": {
+      "presence": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9877131763896397
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9879694906282332
+      },
+      "value_present_either": {
+        "n": 43,
+        "match": 42,
+        "ratio": 0.9767441860465116,
+        "kappa": 0.975801913337085
+      }
+    },
+    "q": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 200,
+        "match": 200,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "u": {
+      "presence": {
+        "n": 1000,
+        "match": 997,
+        "ratio": 0.997,
+        "kappa": 0.9888111470812012
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 997,
+        "ratio": 0.997,
+        "kappa": 0.989655707463407
+      },
+      "value_present_either": {
+        "n": 161,
+        "match": 158,
+        "ratio": 0.9813664596273292,
+        "kappa": 0.9784124430142129
+      }
+    },
+    "o": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 39,
+        "match": 39,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "c": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 94,
+        "match": 94,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "r": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 53,
+        "match": 53,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "s": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 80,
+        "match": 80,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "v": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 7,
+        "match": 7,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "b": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 8,
+        "match": 8,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "cur": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 4,
+        "match": 4,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "w": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 44,
+        "match": 44,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "cat": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 16,
+        "match": 16,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "d": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9974040066561269
+      },
+      "value_present_either": {
+        "n": 217,
+        "match": 216,
+        "ratio": 0.9953917050691244,
+        "kappa": 0.9952188952783837
+      }
+    },
+    "t": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 53,
+        "match": 53,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "l": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_present_either": {
+        "n": 43,
+        "match": 43,
+        "ratio": 1.0,
+        "kappa": 1.0
+      }
+    },
+    "n": {
+      "presence": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9914667030754002
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9917375857225481
+      },
+      "value_present_either": {
+        "n": 63,
+        "match": 62,
+        "ratio": 0.9841269841269841,
+        "kappa": 0.9838668373879641
+      }
+    },
+    "x": {
+      "presence": {
+        "n": 1000,
+        "match": 1000,
+        "ratio": 1.0,
+        "kappa": 1.0
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 994,
+        "ratio": 0.994,
+        "kappa": 0.9801728923784598
+      },
+      "value_present_either": {
+        "n": 165,
+        "match": 159,
+        "ratio": 0.9636363636363636,
+        "kappa": 0.9634227444025715
+      }
+    },
+    "z": {
+      "presence": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9853971962616822
+      },
+      "value_including_absent": {
+        "n": 1000,
+        "match": 999,
+        "ratio": 0.999,
+        "kappa": 0.9855624855624856
+      },
+      "value_present_either": {
+        "n": 36,
+        "match": 35,
+        "ratio": 0.9722222222222222,
+        "kappa": 0.9560975609756097
+      }
+    }
+  },
+  "disputed": [
+    "test1-145",
+    "test4-172",
+    "test1-209",
+    "test1-194",
+    "test3-220",
+    "test1-009",
+    "test1-161",
+    "test1-130",
+    "test3-246",
+    "test1-083",
+    "test3-204",
+    "test1-239",
+    "test1-063",
+    "test3-240",
+    "test2-208",
+    "test1-205",
+    "test2-125",
+    "test3-236",
+    "test2-205",
+    "test4-219",
+    "test1-213",
+    "test3-025",
+    "test1-045",
+    "test1-040",
+    "test1-103",
+    "test2-188",
+    "test1-117",
+    "test4-153",
+    "test1-210",
+    "test4-206",
+    "test2-106",
+    "test3-219",
+    "test3-235",
+    "test1-100",
+    "test1-108",
+    "test4-001",
+    "test2-204",
+    "test1-169",
+    "test1-155",
+    "test1-127",
+    "test1-056",
+    "test4-041",
+    "test3-195",
+    "test2-207",
+    "test1-134",
+    "test1-035",
+    "test1-095",
+    "test3-130",
+    "test2-171",
+    "test3-083",
+    "test1-225",
+    "test1-032",
+    "test1-220",
+    "test1-195",
+    "test2-154",
+    "test3-007",
+    "test3-170",
+    "test3-158",
+    "test1-068",
+    "test4-156",
+    "test2-101",
+    "test4-189",
+    "test1-223",
+    "test1-c001",
+    "test4-c001",
+    "test1-c010"
+  ],
+  "author_alone": 46,
+  "draw_sha256": "b92426e522772b6f5ba11fb9341cb129bfa2b557f6641736186124776df9e910",
+  "extra_issued_sha256": "428a319d895d481f98082a6cee8e97dd0570f6c39bf7c78bc09154460ea7269e"
+}

@@ -1,0 +1,26 @@
+{
+  "utc": "2026-12-29T15:48:52.375+00:00",
+  "observed_through": "2026-12-29T15:46:05.009+00:00",
+  "kind": "development_run1",
+  "freeze_sha256": "f1f0c61f86e24467da3ad146b37bef2acde16ed9be25be85fc54564d24cca888",
+  "reason": "Остановлен организатором из-за близких перефразов, включая train/dev. Полных эпох нет.",
+  "error": "CorpusWithdrawn",
+  "exit_code": 15,
+  "resources": {
+    "phases": {
+      "init": 1,
+      "imports": 4,
+      "load": 88,
+      "prefix": 183,
+      "train_1": 903
+    },
+    "samples": 1179,
+    "peak_C": 83.2,
+    "max_gap_s": 1.531,
+    "max_used_MiB": 6715.0,
+    "free_min_MiB": 1292.0,
+    "available_min_MiB": 559.42,
+    "peak_process_MiB": 3109.14
+  },
+  "seconds": 483.092
+}

@@ -1,0 +1,53 @@
+{
+  "utc": "2026-12-29T16:29:17.444+00:00",
+  "seconds": 541.1410000000033,
+  "kind": "previous",
+  "pauses": [
+    {
+      "phase": "decode",
+      "at": 1895,
+      "reasons": [
+        "temperature"
+      ],
+      "start_clock": 99152.234,
+      "initial": [
+        99152.156,
+        80.7,
+        986.0,
+        2869.828125
+      ],
+      "final": [
+        99152.968,
+        73.4,
+        986.0,
+        2868.34375
+      ],
+      "seconds": 0.7339999999967404
+    }
+  ],
+  "resources": {
+    "phases": {
+      "init": 1,
+      "imports": 6,
+      "load": 90,
+      "decode": 1222
+    },
+    "samples": 1319,
+    "peak_C": 80.7,
+    "max_gap_s": 1.437,
+    "max_used_MiB": 7023.0,
+    "free_min_MiB": 984.0,
+    "available_min_MiB": 1730.87,
+    "peak_process_MiB": 1934.07
+  },
+  "base": 1881825088,
+  "trainable": 0,
+  "lora": 7864320,
+  "base_load_s": 27.562,
+  "n": 2000,
+  "inputs_sha256": "5dc0882662e9528e157272fef0db7668300a90f57e246108592ef2435c4dd11c",
+  "intents_sha256": "b2bbd6aa8542ef302aa02a84c8dc59869035e203be25657cedeaa1df0a9f4dc4",
+  "answers_sha256": "b3dba174011d8683410027f932880af8b9d74c6655f5a070f7b1a15f97079300",
+  "peak_allocated_MiB": 4041.06,
+  "peak_reserved_MiB": 4618.0
+}

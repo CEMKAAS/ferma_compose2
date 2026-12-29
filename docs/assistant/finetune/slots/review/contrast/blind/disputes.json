@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-27T19:09:27.996+00:00",
+  "agreement_sha256": "b0f402b019bf23a49596965df51ef48ceca4854788412f916132902541512aa2",
+  "sha256": {
+    "review/contrast/blind/j01.jsonl": "f23bab659a7c1fdb8f63793f0e212c7fc43088c3653e67440ea601afb95280f3"
+  },
+  "groups": {
+    "j01": [
+      "test1-c010",
+      "test1-c001",
+      "test4-c001"
+    ]
+  }
+}

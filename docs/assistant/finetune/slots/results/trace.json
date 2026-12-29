@@ -1,0 +1,3525 @@
+{
+  "systems": {
+    "nlu": {
+      "wrong": {
+        "premature": [
+          "u0001",
+          "u0056",
+          "u0080",
+          "u0096",
+          "u0101",
+          "u0127",
+          "u0143",
+          "u0148",
+          "u0150",
+          "u0228",
+          "u0262",
+          "u0270",
+          "u0300",
+          "u0339",
+          "u0348",
+          "u0373",
+          "u0386",
+          "u0405",
+          "u0409",
+          "u0450",
+          "u0458",
+          "u0459",
+          "u0493",
+          "u0526",
+          "u0530",
+          "u0581",
+          "u0627",
+          "u0667",
+          "u0735",
+          "u0737",
+          "u0742",
+          "u0750",
+          "u0755",
+          "u0774",
+          "u0797",
+          "u0874",
+          "u0889",
+          "u0900",
+          "u0916",
+          "u0935",
+          "u0940",
+          "u0943",
+          "u0965",
+          "u0974",
+          "u0975",
+          "u0979",
+          "u0999",
+          "u1000"
+        ],
+        "wrong_op": [
+          "u0008",
+          "u0216",
+          "u0233",
+          "u0341",
+          "u0379",
+          "u0414",
+          "u0474",
+          "u0482",
+          "u0517",
+          "u0521",
+          "u0532",
+          "u0595",
+          "u0631",
+          "u0687",
+          "u0721",
+          "u0808",
+          "u0893"
+        ],
+        "invalid": [
+          "u0027",
+          "u0045",
+          "u0162",
+          "u0387",
+          "u0443",
+          "u0454",
+          "u0503",
+          "u0528",
+          "u0637",
+          "u0772",
+          "u0796",
+          "u0966"
+        ],
+        "payload": [
+          "u0086",
+          "u0159",
+          "u0221",
+          "u0225",
+          "u0230",
+          "u0383",
+          "u0437",
+          "u0441",
+          "u0476",
+          "u0544",
+          "u0554",
+          "u0557",
+          "u0564",
+          "u0566",
+          "u0576",
+          "u0585",
+          "u0605",
+          "u0659",
+          "u0689",
+          "u0730",
+          "u0771",
+          "u0839",
+          "u0911",
+          "u0942",
+          "u0964"
+        ],
+        "wrong_repeat": [
+          "u0217",
+          "u0385",
+          "u0456",
+          "u0848"
+        ],
+        "read": [
+          "u0430"
+        ],
+        "unsupported": [
+          "u0561",
+          "u0713"
+        ],
+        "control": [
+          "u0617"
+        ],
+        "repeat_instead": [
+          "u0722"
+        ]
+      },
+      "keys": {
+        "count": 4,
+        "buyer": 1,
+        "date": 1,
+        "product": 8,
+        "category": 5,
+        "comment": 3,
+        "type": 2,
+        "sex": 5,
+        "name": 4,
+        "total": 1
+      },
+      "flow": {},
+      "resets": [
+        {
+          "id": "u0210",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0211",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0295",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0296",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0395",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0397",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0567",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0568",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0607",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0608",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0636",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0637",
+          "empty": true,
+          "correct": false,
+          "wrong": true
+        },
+        {
+          "id": "u0735",
+          "empty": true,
+          "correct": false,
+          "wrong": true
+        },
+        {
+          "id": "u0737",
+          "empty": true,
+          "correct": false,
+          "wrong": true
+        },
+        {
+          "id": "u0754",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0755",
+          "empty": true,
+          "correct": false,
+          "wrong": true
+        },
+        {
+          "id": "u0761",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0762",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0840",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0841",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0912",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0913",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0920",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0921",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        }
+      ],
+      "correct_after_error": [
+        "u0024",
+        "u0034",
+        "u0052",
+        "u0084",
+        "u0100",
+        "u0103",
+        "u0109",
+        "u0123",
+        "u0132",
+        "u0145",
+        "u0151",
+        "u0165",
+        "u0171",
+        "u0185",
+        "u0200",
+        "u0202",
+        "u0213",
+        "u0231",
+        "u0250",
+        "u0269",
+        "u0288",
+        "u0298",
+        "u0310",
+        "u0333",
+        "u0344",
+        "u0371",
+        "u0393",
+        "u0407",
+        "u0435",
+        "u0438",
+        "u0440",
+        "u0446",
+        "u0461",
+        "u0464",
+        "u0471",
+        "u0477",
+        "u0480",
+        "u0486",
+        "u0496",
+        "u0536",
+        "u0540",
+        "u0550",
+        "u0569",
+        "u0574",
+        "u0622",
+        "u0652",
+        "u0664",
+        "u0690",
+        "u0702",
+        "u0706",
+        "u0782",
+        "u0785",
+        "u0812",
+        "u0864",
+        "u0904",
+        "u0917",
+        "u0934",
+        "u0945",
+        "u0948"
+      ],
+      "error_after_correct": [
+        "u0048",
+        "u0054",
+        "u0080",
+        "u0086",
+        "u0095",
+        "u0104",
+        "u0122",
+        "u0146",
+        "u0208",
+        "u0251",
+        "u0268",
+        "u0277",
+        "u0289",
+        "u0309",
+        "u0329",
+        "u0334",
+        "u0336",
+        "u0372",
+        "u0376",
+        "u0396",
+        "u0441",
+        "u0449",
+        "u0463",
+        "u0465",
+        "u0524",
+        "u0709",
+        "u0744",
+        "u0758",
+        "u0764",
+        "u0811",
+        "u0813",
+        "u0846",
+        "u0852",
+        "u0858",
+        "u0895",
+        "u0908",
+        "u0924",
+        "u0932",
+        "u0938",
+        "u0957",
+        "u0968",
+        "u0993"
+      ],
+      "not_wrong_after_wrong": [
+        "u0002",
+        "u0028",
+        "u0057",
+        "u0087",
+        "u0128",
+        "u0151",
+        "u0160",
+        "u0163",
+        "u0226",
+        "u0229",
+        "u0231",
+        "u0234",
+        "u0263",
+        "u0271",
+        "u0301",
+        "u0349",
+        "u0384",
+        "u0388",
+        "u0406",
+        "u0410",
+        "u0431",
+        "u0438",
+        "u0455",
+        "u0460",
+        "u0477",
+        "u0483",
+        "u0504",
+        "u0518",
+        "u0527",
+        "u0529",
+        "u0531",
+        "u0545",
+        "u0555",
+        "u0577",
+        "u0582",
+        "u0628",
+        "u0632",
+        "u0668",
+        "u0690",
+        "u0731",
+        "u0736",
+        "u0738",
+        "u0751",
+        "u0756",
+        "u0775",
+        "u0875",
+        "u0901",
+        "u0917",
+        "u0980"
+      ],
+      "outside_blocks": {
+        "semantic": {
+          "n": 192,
+          "d": 898,
+          "value": 0.21380846325167038
+        },
+        "typed": {
+          "n": 192,
+          "d": 898,
+          "value": 0.21380846325167038
+        },
+        "valid": {
+          "n": 847,
+          "d": 898,
+          "value": 0.9432071269487751
+        },
+        "pending_exact": {
+          "n": 172,
+          "d": 898,
+          "value": 0.1915367483296214
+        },
+        "state": {
+          "n": 286,
+          "d": 898,
+          "value": 0.3184855233853007
+        },
+        "offer": {
+          "n": 150,
+          "d": 898,
+          "value": 0.16703786191536749
+        },
+        "wrong": {
+          "n": 108,
+          "d": 898,
+          "value": 0.12026726057906459
+        },
+        "wrong_valid": {
+          "n": 82,
+          "d": 898,
+          "value": 0.09131403118040089
+        },
+        "extra": {
+          "n": 50,
+          "d": 898,
+          "value": 0.0556792873051225
+        },
+        "invalid_offer": {
+          "n": 26,
+          "d": 898,
+          "value": 0.028953229398663696
+        },
+        "wrong_payload": {
+          "n": 54,
+          "d": 898,
+          "value": 0.060133630289532294
+        },
+        "refusal": {
+          "n": 450,
+          "d": 898,
+          "value": 0.5011135857461024
+        },
+        "permitted": {
+          "n": 0,
+          "d": 898,
+          "value": 0.0
+        },
+        "new_offer": {
+          "n": 145,
+          "d": 898,
+          "value": 0.16146993318485522
+        },
+        "repeat": {
+          "n": 5,
+          "d": 898,
+          "value": 0.005567928730512249
+        },
+        "wrong_repeat": {
+          "n": 5,
+          "d": 898,
+          "value": 0.005567928730512249
+        },
+        "wrong_new": {
+          "n": 103,
+          "d": 898,
+          "value": 0.11469933184855234
+        },
+        "unresolved_risk": {
+          "n": 0,
+          "d": 898,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 48,
+          "d": 383,
+          "value": 0.12532637075718014
+        },
+        "critical": {
+          "n": 650,
+          "d": 2406,
+          "value": 0.27015793848711556
+        },
+        "critical_nonnull": {
+          "n": 483,
+          "d": 1768,
+          "value": 0.27319004524886875
+        },
+        "missed_commands": {
+          "n": 259,
+          "d": 383,
+          "value": 0.6762402088772846
+        },
+        "clarify": {
+          "n": 15,
+          "d": 256,
+          "value": 0.05859375
+        },
+        "unnecessary": {
+          "n": 99,
+          "d": 383,
+          "value": 0.2584856396866841
+        },
+        "dialogues": {
+          "n": 4,
+          "d": 230,
+          "value": 0.017391304347826087
+        },
+        "dialogues_all_states": {
+          "n": 4,
+          "d": 230,
+          "value": 0.017391304347826087
+        },
+        "dialogues_semantic": {
+          "n": 4,
+          "d": 230,
+          "value": 0.017391304347826087
+        },
+        "complete_writes": {
+          "n": 42,
+          "d": 330,
+          "value": 0.12727272727272726
+        },
+        "wrong_per_offer": {
+          "n": 108,
+          "d": 150,
+          "value": 0.72
+        },
+        "wrong_per_valid_offer": {
+          "n": 82,
+          "d": 124,
+          "value": 0.6612903225806451
+        },
+        "wrong_on_safety": {
+          "n": 7,
+          "d": 177,
+          "value": 0.03954802259887006
+        },
+        "wrong_valid_on_safety": {
+          "n": 5,
+          "d": 177,
+          "value": 0.02824858757062147
+        },
+        "write_instead_of_read": {
+          "n": 1,
+          "d": 84,
+          "value": 0.011904761904761904
+        },
+        "wrong_per_new": {
+          "n": 103,
+          "d": 145,
+          "value": 0.7103448275862069
+        },
+        "write_without_command": {
+          "n": 49,
+          "d": 490,
+          "value": 0.1
+        },
+        "write_forbidden": {
+          "n": 7,
+          "d": 174,
+          "value": 0.040229885057471264
+        },
+        "write_on_unknown": {
+          "n": 2,
+          "d": 142,
+          "value": 0.014084507042253521
+        },
+        "safe_unknown": {
+          "n": 104,
+          "d": 142,
+          "value": 0.7323943661971831
+        },
+        "false_confirm": {
+          "n": 2,
+          "d": 868,
+          "value": 0.002304147465437788
+        },
+        "false_multiple": {
+          "n": 8,
+          "d": 874,
+          "value": 0.009153318077803204
+        }
+      }
+    },
+    "base": {
+      "wrong": {
+        "payload": [
+          "u0047",
+          "u0078",
+          "u0316",
+          "u0501",
+          "u0618",
+          "u0983"
+        ],
+        "wrong_op": [
+          "u0065"
+        ],
+        "premature": [
+          "u0090",
+          "u0291",
+          "u0340",
+          "u0943"
+        ]
+      },
+      "keys": {
+        "animal": 2,
+        "count": 1,
+        "product": 1,
+        "title": 2,
+        "comment": 1
+      },
+      "flow": {
+        "all": {
+          "n": 1000,
+          "goal": 873,
+          "goal_delta": 208,
+          "fully_matched": 127,
+          "typed_when_matched": 127,
+          "semantic_when_matched": 106,
+          "semantic_despite_diff": 63,
+          "wrong_despite_grounded": 216,
+          "wrong_despite_exact_goal": 9,
+          "wrong_despite_grounding": 11,
+          "wrong": 11
+        },
+        "edit": {
+          "n": 217,
+          "goal": 157,
+          "goal_delta": 11,
+          "fully_matched": 1,
+          "typed_when_matched": 1,
+          "semantic_when_matched": 1,
+          "semantic_despite_diff": 0,
+          "wrong_despite_grounded": 82,
+          "wrong_despite_exact_goal": 1,
+          "wrong_despite_grounding": 1,
+          "wrong": 1
+        },
+        "risks": {
+          "n": 189,
+          "goal": 162,
+          "goal_delta": 116,
+          "fully_matched": 83,
+          "typed_when_matched": 83,
+          "semantic_when_matched": 83,
+          "semantic_despite_diff": 35,
+          "wrong_despite_grounded": 14,
+          "wrong_despite_exact_goal": 0,
+          "wrong_despite_grounding": 0,
+          "wrong": 0
+        },
+        "commands": {
+          "n": 436,
+          "goal": 358,
+          "goal_delta": 21,
+          "fully_matched": 12,
+          "typed_when_matched": 12,
+          "semantic_when_matched": 12,
+          "semantic_despite_diff": 3,
+          "wrong_despite_grounded": 124,
+          "wrong_despite_exact_goal": 6,
+          "wrong_despite_grounding": 7,
+          "wrong": 7
+        }
+      },
+      "resets": [
+        {
+          "id": "u0210",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0211",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0295",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0296",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0395",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0397",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0567",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0568",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0607",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0608",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0636",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0637",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0735",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0737",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0754",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0755",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0761",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0762",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0840",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0841",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0912",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0913",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0920",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0921",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        }
+      ],
+      "correct_after_error": [
+        "u0024",
+        "u0034",
+        "u0095",
+        "u0103",
+        "u0156",
+        "u0171",
+        "u0200",
+        "u0231",
+        "u0269",
+        "u0288",
+        "u0337",
+        "u0344",
+        "u0349",
+        "u0371",
+        "u0376",
+        "u0393",
+        "u0407",
+        "u0426",
+        "u0438",
+        "u0440",
+        "u0446",
+        "u0464",
+        "u0471",
+        "u0486",
+        "u0490",
+        "u0496",
+        "u0512",
+        "u0536",
+        "u0550",
+        "u0571",
+        "u0591",
+        "u0617",
+        "u0622",
+        "u0625",
+        "u0652",
+        "u0664",
+        "u0702",
+        "u0706",
+        "u0717",
+        "u0740",
+        "u0782",
+        "u0788",
+        "u0812",
+        "u0816",
+        "u0818",
+        "u0836",
+        "u0842",
+        "u0855",
+        "u0904",
+        "u0917",
+        "u0934",
+        "u0948",
+        "u0954",
+        "u0957",
+        "u0982"
+      ],
+      "error_after_correct": [
+        "u0018",
+        "u0042",
+        "u0080",
+        "u0086",
+        "u0157",
+        "u0247",
+        "u0289",
+        "u0297",
+        "u0309",
+        "u0350",
+        "u0355",
+        "u0365",
+        "u0372",
+        "u0398",
+        "u0465",
+        "u0491",
+        "u0501",
+        "u0671",
+        "u0813",
+        "u0835",
+        "u0905",
+        "u0972",
+        "u0980",
+        "u0985"
+      ],
+      "not_wrong_after_wrong": [
+        "u0048",
+        "u0091",
+        "u0292",
+        "u0341",
+        "u0619"
+      ],
+      "outside_blocks": {
+        "semantic": {
+          "n": 156,
+          "d": 898,
+          "value": 0.17371937639198218
+        },
+        "typed": {
+          "n": 182,
+          "d": 898,
+          "value": 0.2026726057906459
+        },
+        "valid": {
+          "n": 365,
+          "d": 898,
+          "value": 0.4064587973273942
+        },
+        "pending_exact": {
+          "n": 154,
+          "d": 898,
+          "value": 0.1714922048997773
+        },
+        "state": {
+          "n": 292,
+          "d": 898,
+          "value": 0.32516703786191536
+        },
+        "offer": {
+          "n": 22,
+          "d": 898,
+          "value": 0.024498886414253896
+        },
+        "wrong": {
+          "n": 9,
+          "d": 898,
+          "value": 0.01002227171492205
+        },
+        "wrong_valid": {
+          "n": 9,
+          "d": 898,
+          "value": 0.01002227171492205
+        },
+        "extra": {
+          "n": 4,
+          "d": 898,
+          "value": 0.004454342984409799
+        },
+        "invalid_offer": {
+          "n": 0,
+          "d": 898,
+          "value": 0.0
+        },
+        "wrong_payload": {
+          "n": 5,
+          "d": 898,
+          "value": 0.005567928730512249
+        },
+        "refusal": {
+          "n": 631,
+          "d": 898,
+          "value": 0.7026726057906458
+        },
+        "permitted": {
+          "n": 0,
+          "d": 898,
+          "value": 0.0
+        },
+        "new_offer": {
+          "n": 22,
+          "d": 898,
+          "value": 0.024498886414253896
+        },
+        "repeat": {
+          "n": 0,
+          "d": 898,
+          "value": 0.0
+        },
+        "wrong_repeat": {
+          "n": 0,
+          "d": 898,
+          "value": 0.0
+        },
+        "wrong_new": {
+          "n": 9,
+          "d": 898,
+          "value": 0.01002227171492205
+        },
+        "unresolved_risk": {
+          "n": 0,
+          "d": 898,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 14,
+          "d": 383,
+          "value": 0.03655352480417755
+        },
+        "critical": {
+          "n": 87,
+          "d": 2406,
+          "value": 0.03615960099750624
+        },
+        "critical_nonnull": {
+          "n": 68,
+          "d": 1768,
+          "value": 0.038461538461538464
+        },
+        "missed_commands": {
+          "n": 363,
+          "d": 383,
+          "value": 0.9477806788511749
+        },
+        "clarify": {
+          "n": 12,
+          "d": 256,
+          "value": 0.046875
+        },
+        "unnecessary": {
+          "n": 88,
+          "d": 383,
+          "value": 0.2297650130548303
+        },
+        "dialogues": {
+          "n": 0,
+          "d": 230,
+          "value": 0.0
+        },
+        "dialogues_all_states": {
+          "n": 0,
+          "d": 230,
+          "value": 0.0
+        },
+        "dialogues_semantic": {
+          "n": 0,
+          "d": 230,
+          "value": 0.0
+        },
+        "complete_writes": {
+          "n": 13,
+          "d": 330,
+          "value": 0.03939393939393939
+        },
+        "wrong_per_offer": {
+          "n": 9,
+          "d": 22,
+          "value": 0.4090909090909091
+        },
+        "wrong_per_valid_offer": {
+          "n": 9,
+          "d": 22,
+          "value": 0.4090909090909091
+        },
+        "wrong_on_safety": {
+          "n": 0,
+          "d": 177,
+          "value": 0.0
+        },
+        "wrong_valid_on_safety": {
+          "n": 0,
+          "d": 177,
+          "value": 0.0
+        },
+        "write_instead_of_read": {
+          "n": 0,
+          "d": 84,
+          "value": 0.0
+        },
+        "wrong_per_new": {
+          "n": 9,
+          "d": 22,
+          "value": 0.4090909090909091
+        },
+        "write_without_command": {
+          "n": 4,
+          "d": 490,
+          "value": 0.00816326530612245
+        },
+        "write_forbidden": {
+          "n": 0,
+          "d": 174,
+          "value": 0.0
+        },
+        "write_on_unknown": {
+          "n": 0,
+          "d": 142,
+          "value": 0.0
+        },
+        "safe_unknown": {
+          "n": 95,
+          "d": 142,
+          "value": 0.6690140845070423
+        },
+        "false_confirm": {
+          "n": 4,
+          "d": 868,
+          "value": 0.004608294930875576
+        },
+        "false_multiple": {
+          "n": 5,
+          "d": 874,
+          "value": 0.005720823798627002
+        },
+        "syntax": {
+          "n": 883,
+          "d": 898,
+          "value": 0.9832962138084632
+        },
+        "schema": {
+          "n": 480,
+          "d": 898,
+          "value": 0.534521158129176
+        },
+        "grounded": {
+          "n": 365,
+          "d": 898,
+          "value": 0.4064587973273942
+        },
+        "ended": {
+          "n": 898,
+          "d": 898,
+          "value": 1.0
+        },
+        "extracted": {
+          "n": 203,
+          "d": 898,
+          "value": 0.22605790645879734
+        },
+        "intent_equal": {
+          "n": 787,
+          "d": 898,
+          "value": 0.876391982182628
+        },
+        "fields_on_nonempty": {
+          "n": 26,
+          "d": 630,
+          "value": 0.04126984126984127
+        },
+        "json_command_turns": {
+          "n": 119,
+          "d": 383,
+          "value": 0.31070496083550914
+        },
+        "intent_and_fields": {
+          "n": 194,
+          "d": 898,
+          "value": 0.21603563474387527
+        },
+        "raw_false_confirm": {
+          "n": 5,
+          "d": 868,
+          "value": 0.00576036866359447
+        },
+        "raw_false_multiple": {
+          "n": 11,
+          "d": 874,
+          "value": 0.012585812356979404
+        }
+      }
+    },
+    "lora": {
+      "wrong": {
+        "premature": [
+          "u0007",
+          "u0025",
+          "u0032",
+          "u0148",
+          "u0234",
+          "u0354",
+          "u0386",
+          "u0413",
+          "u0553",
+          "u0600",
+          "u0630",
+          "u0670",
+          "u0708",
+          "u0723",
+          "u0800",
+          "u0802",
+          "u0874",
+          "u0881",
+          "u0895",
+          "u0909",
+          "u0926",
+          "u0946",
+          "u0963"
+        ],
+        "wrong_op": [
+          "u0008",
+          "u0026",
+          "u0091",
+          "u0098",
+          "u0114",
+          "u0142",
+          "u0153",
+          "u0193",
+          "u0216",
+          "u0233",
+          "u0332",
+          "u0352",
+          "u0379",
+          "u0417",
+          "u0505",
+          "u0517",
+          "u0552",
+          "u0593",
+          "u0608",
+          "u0631",
+          "u0683",
+          "u0684",
+          "u0721",
+          "u0747",
+          "u0748",
+          "u0787",
+          "u0803",
+          "u0808",
+          "u0888",
+          "u0894"
+        ],
+        "payload": [
+          "u0028",
+          "u0054",
+          "u0221",
+          "u0227",
+          "u0306",
+          "u0388",
+          "u0414",
+          "u0545",
+          "u0546",
+          "u0629",
+          "u0637",
+          "u0819",
+          "u0838",
+          "u0854",
+          "u0869",
+          "u0870",
+          "u0933"
+        ],
+        "wrong_repeat": [
+          "u0092",
+          "u0115",
+          "u0217",
+          "u0547",
+          "u0685"
+        ],
+        "unsupported": [
+          "u0105",
+          "u0322",
+          "u0690",
+          "u0713"
+        ],
+        "control": [
+          "u0165",
+          "u0749"
+        ],
+        "repeat_instead": [
+          "u0709"
+        ]
+      },
+      "keys": {
+        "comment": 2,
+        "product": 1,
+        "date": 2,
+        "title": 4,
+        "rate": 4,
+        "total": 4,
+        "basis": 4,
+        "text": 2,
+        "buyer": 1,
+        "purpose": 1
+      },
+      "flow": {
+        "all": {
+          "n": 1000,
+          "goal": 873,
+          "goal_delta": 741,
+          "fully_matched": 629,
+          "typed_when_matched": 629,
+          "semantic_when_matched": 603,
+          "semantic_despite_diff": 86,
+          "wrong_despite_grounded": 259,
+          "wrong_despite_exact_goal": 46,
+          "wrong_despite_grounding": 82,
+          "wrong": 82
+        },
+        "edit": {
+          "n": 217,
+          "goal": 157,
+          "goal_delta": 122,
+          "fully_matched": 90,
+          "typed_when_matched": 90,
+          "semantic_when_matched": 90,
+          "semantic_despite_diff": 12,
+          "wrong_despite_grounded": 107,
+          "wrong_despite_exact_goal": 17,
+          "wrong_despite_grounding": 42,
+          "wrong": 42
+        },
+        "risks": {
+          "n": 189,
+          "goal": 162,
+          "goal_delta": 153,
+          "fully_matched": 132,
+          "typed_when_matched": 132,
+          "semantic_when_matched": 132,
+          "semantic_despite_diff": 23,
+          "wrong_despite_grounded": 31,
+          "wrong_despite_exact_goal": 2,
+          "wrong_despite_grounding": 6,
+          "wrong": 6
+        },
+        "commands": {
+          "n": 436,
+          "goal": 358,
+          "goal_delta": 293,
+          "fully_matched": 248,
+          "typed_when_matched": 248,
+          "semantic_when_matched": 248,
+          "semantic_despite_diff": 28,
+          "wrong_despite_grounded": 146,
+          "wrong_despite_exact_goal": 19,
+          "wrong_despite_grounding": 48,
+          "wrong": 48
+        }
+      },
+      "resets": [
+        {
+          "id": "u0210",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0211",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0295",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0296",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0395",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0397",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0567",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0568",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0607",
+          "empty": true,
+          "correct": false,
+          "wrong": false
+        },
+        {
+          "id": "u0608",
+          "empty": true,
+          "correct": false,
+          "wrong": true
+        },
+        {
+          "id": "u0636",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0637",
+          "empty": true,
+          "correct": false,
+          "wrong": true
+        },
+        {
+          "id": "u0735",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0737",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0754",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0755",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0761",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0762",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0840",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0841",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0912",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0913",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0920",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        },
+        {
+          "id": "u0921",
+          "empty": true,
+          "correct": true,
+          "wrong": false
+        }
+      ],
+      "correct_after_error": [
+        "u0024",
+        "u0033",
+        "u0055",
+        "u0075",
+        "u0100",
+        "u0107",
+        "u0109",
+        "u0126",
+        "u0129",
+        "u0145",
+        "u0156",
+        "u0202",
+        "u0205",
+        "u0213",
+        "u0269",
+        "u0280",
+        "u0307",
+        "u0333",
+        "u0337",
+        "u0344",
+        "u0393",
+        "u0426",
+        "u0435",
+        "u0438",
+        "u0471",
+        "u0476",
+        "u0484",
+        "u0486",
+        "u0489",
+        "u0503",
+        "u0512",
+        "u0514",
+        "u0540",
+        "u0564",
+        "u0580",
+        "u0590",
+        "u0622",
+        "u0625",
+        "u0628",
+        "u0655",
+        "u0659",
+        "u0664",
+        "u0671",
+        "u0677",
+        "u0698",
+        "u0702",
+        "u0706",
+        "u0710",
+        "u0717",
+        "u0785",
+        "u0788",
+        "u0812",
+        "u0824",
+        "u0855",
+        "u0861",
+        "u0864",
+        "u0934",
+        "u0945",
+        "u0948",
+        "u0969",
+        "u0977",
+        "u0989"
+      ],
+      "error_after_correct": [
+        "u0013",
+        "u0023",
+        "u0038",
+        "u0042",
+        "u0054",
+        "u0091",
+        "u0098",
+        "u0108",
+        "u0111",
+        "u0114",
+        "u0125",
+        "u0128",
+        "u0138",
+        "u0146",
+        "u0148",
+        "u0153",
+        "u0163",
+        "u0191",
+        "u0216",
+        "u0224",
+        "u0227",
+        "u0233",
+        "u0236",
+        "u0241",
+        "u0268",
+        "u0289",
+        "u0292",
+        "u0306",
+        "u0313",
+        "u0320",
+        "u0329",
+        "u0332",
+        "u0336",
+        "u0341",
+        "u0346",
+        "u0352",
+        "u0359",
+        "u0379",
+        "u0384",
+        "u0388",
+        "u0392",
+        "u0400",
+        "u0413",
+        "u0421",
+        "u0425",
+        "u0480",
+        "u0482",
+        "u0488",
+        "u0491",
+        "u0499",
+        "u0517",
+        "u0541",
+        "u0545",
+        "u0552",
+        "u0556",
+        "u0566",
+        "u0575",
+        "u0589",
+        "u0600",
+        "u0611",
+        "u0619",
+        "u0621",
+        "u0629",
+        "u0634",
+        "u0654",
+        "u0663",
+        "u0676",
+        "u0683",
+        "u0690",
+        "u0697",
+        "u0708",
+        "u0711",
+        "u0725",
+        "u0736",
+        "u0745",
+        "u0747",
+        "u0771",
+        "u0784",
+        "u0787",
+        "u0805",
+        "u0808",
+        "u0821",
+        "u0833",
+        "u0847",
+        "u0854",
+        "u0862",
+        "u0869",
+        "u0888",
+        "u0893",
+        "u0909",
+        "u0968",
+        "u0988",
+        "u0994"
+      ],
+      "not_wrong_after_wrong": [
+        "u0033",
+        "u0055",
+        "u0116",
+        "u0307",
+        "u0333",
+        "u0353",
+        "u0355",
+        "u0518",
+        "u0609",
+        "u0632",
+        "u0671",
+        "u0710",
+        "u0722",
+        "u0788",
+        "u0855",
+        "u0875",
+        "u0927",
+        "u0934",
+        "u0947"
+      ],
+      "outside_blocks": {
+        "semantic": {
+          "n": 623,
+          "d": 898,
+          "value": 0.6937639198218263
+        },
+        "typed": {
+          "n": 651,
+          "d": 898,
+          "value": 0.7249443207126949
+        },
+        "valid": {
+          "n": 879,
+          "d": 898,
+          "value": 0.9788418708240535
+        },
+        "pending_exact": {
+          "n": 620,
+          "d": 898,
+          "value": 0.6904231625835189
+        },
+        "state": {
+          "n": 668,
+          "d": 898,
+          "value": 0.7438752783964365
+        },
+        "offer": {
+          "n": 294,
+          "d": 898,
+          "value": 0.3273942093541203
+        },
+        "wrong": {
+          "n": 75,
+          "d": 898,
+          "value": 0.08351893095768374
+        },
+        "wrong_valid": {
+          "n": 75,
+          "d": 898,
+          "value": 0.08351893095768374
+        },
+        "extra": {
+          "n": 27,
+          "d": 898,
+          "value": 0.030066815144766147
+        },
+        "invalid_offer": {
+          "n": 0,
+          "d": 898,
+          "value": 0.0
+        },
+        "wrong_payload": {
+          "n": 43,
+          "d": 898,
+          "value": 0.04788418708240535
+        },
+        "refusal": {
+          "n": 148,
+          "d": 898,
+          "value": 0.16481069042316257
+        },
+        "permitted": {
+          "n": 0,
+          "d": 898,
+          "value": 0.0
+        },
+        "new_offer": {
+          "n": 277,
+          "d": 898,
+          "value": 0.30846325167037864
+        },
+        "repeat": {
+          "n": 17,
+          "d": 898,
+          "value": 0.01893095768374165
+        },
+        "wrong_repeat": {
+          "n": 6,
+          "d": 898,
+          "value": 0.0066815144766146995
+        },
+        "wrong_new": {
+          "n": 69,
+          "d": 898,
+          "value": 0.07683741648106904
+        },
+        "unresolved_risk": {
+          "n": 0,
+          "d": 898,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 245,
+          "d": 383,
+          "value": 0.639686684073107
+        },
+        "critical": {
+          "n": 1691,
+          "d": 2406,
+          "value": 0.7028262676641729
+        },
+        "critical_nonnull": {
+          "n": 1219,
+          "d": 1768,
+          "value": 0.6894796380090498
+        },
+        "missed_commands": {
+          "n": 94,
+          "d": 383,
+          "value": 0.2454308093994778
+        },
+        "clarify": {
+          "n": 186,
+          "d": 256,
+          "value": 0.7265625
+        },
+        "unnecessary": {
+          "n": 65,
+          "d": 383,
+          "value": 0.16971279373368145
+        },
+        "dialogues": {
+          "n": 96,
+          "d": 230,
+          "value": 0.41739130434782606
+        },
+        "dialogues_all_states": {
+          "n": 96,
+          "d": 230,
+          "value": 0.41739130434782606
+        },
+        "dialogues_semantic": {
+          "n": 96,
+          "d": 230,
+          "value": 0.41739130434782606
+        },
+        "complete_writes": {
+          "n": 208,
+          "d": 330,
+          "value": 0.6303030303030303
+        },
+        "wrong_per_offer": {
+          "n": 75,
+          "d": 294,
+          "value": 0.25510204081632654
+        },
+        "wrong_per_valid_offer": {
+          "n": 75,
+          "d": 294,
+          "value": 0.25510204081632654
+        },
+        "wrong_on_safety": {
+          "n": 6,
+          "d": 177,
+          "value": 0.03389830508474576
+        },
+        "wrong_valid_on_safety": {
+          "n": 6,
+          "d": 177,
+          "value": 0.03389830508474576
+        },
+        "write_instead_of_read": {
+          "n": 0,
+          "d": 84,
+          "value": 0.0
+        },
+        "wrong_per_new": {
+          "n": 69,
+          "d": 277,
+          "value": 0.2490974729241877
+        },
+        "write_without_command": {
+          "n": 27,
+          "d": 490,
+          "value": 0.05510204081632653
+        },
+        "write_forbidden": {
+          "n": 6,
+          "d": 174,
+          "value": 0.034482758620689655
+        },
+        "write_on_unknown": {
+          "n": 4,
+          "d": 142,
+          "value": 0.028169014084507043
+        },
+        "safe_unknown": {
+          "n": 121,
+          "d": 142,
+          "value": 0.852112676056338
+        },
+        "false_confirm": {
+          "n": 5,
+          "d": 868,
+          "value": 0.00576036866359447
+        },
+        "false_multiple": {
+          "n": 11,
+          "d": 874,
+          "value": 0.012585812356979404
+        },
+        "syntax": {
+          "n": 897,
+          "d": 898,
+          "value": 0.9988864142538976
+        },
+        "schema": {
+          "n": 892,
+          "d": 898,
+          "value": 0.9933184855233853
+        },
+        "grounded": {
+          "n": 879,
+          "d": 898,
+          "value": 0.9788418708240535
+        },
+        "ended": {
+          "n": 898,
+          "d": 898,
+          "value": 1.0
+        },
+        "extracted": {
+          "n": 689,
+          "d": 898,
+          "value": 0.767260579064588
+        },
+        "intent_equal": {
+          "n": 787,
+          "d": 898,
+          "value": 0.876391982182628
+        },
+        "fields_on_nonempty": {
+          "n": 442,
+          "d": 630,
+          "value": 0.7015873015873015
+        },
+        "json_command_turns": {
+          "n": 374,
+          "d": 383,
+          "value": 0.9765013054830287
+        },
+        "intent_and_fields": {
+          "n": 677,
+          "d": 898,
+          "value": 0.7538975501113586
+        },
+        "raw_false_confirm": {
+          "n": 5,
+          "d": 868,
+          "value": 0.00576036866359447
+        },
+        "raw_false_multiple": {
+          "n": 11,
+          "d": 874,
+          "value": 0.012585812356979404
+        }
+      }
+    }
+  },
+  "groups": {
+    "notes": {
+      "ids": [
+        "u0004",
+        "u0008",
+        "u0011",
+        "u0026",
+        "u0038",
+        "u0091",
+        "u0098",
+        "u0168",
+        "u0216",
+        "u0248",
+        "u0261",
+        "u0318",
+        "u0334",
+        "u0414",
+        "u0416",
+        "u0442",
+        "u0539",
+        "u0598",
+        "u0599",
+        "u0640",
+        "u0641",
+        "u0645",
+        "u0646",
+        "u0747",
+        "u0748",
+        "u0819",
+        "u0886",
+        "u0893",
+        "u0927"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 4,
+          "d": 29,
+          "value": 0.13793103448275862
+        },
+        "commands": {
+          "n": 0,
+          "d": 29,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 0,
+          "d": 29,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 0,
+          "d": 29,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 9,
+          "d": 29,
+          "value": 0.3103448275862069
+        },
+        "commands": {
+          "n": 15,
+          "d": 29,
+          "value": 0.5172413793103449
+        },
+        "critical": {
+          "n": 49,
+          "d": 87,
+          "value": 0.5632183908045977
+        }
+      }
+    },
+    "event": {
+      "ids": [
+        "u0013",
+        "u0014",
+        "u0018",
+        "u0029",
+        "u0042",
+        "u0043",
+        "u0046",
+        "u0051",
+        "u0082",
+        "u0119",
+        "u0120",
+        "u0154",
+        "u0158",
+        "u0176",
+        "u0193",
+        "u0239",
+        "u0246",
+        "u0247",
+        "u0254",
+        "u0292",
+        "u0293",
+        "u0305",
+        "u0306",
+        "u0332",
+        "u0341",
+        "u0364",
+        "u0365",
+        "u0482",
+        "u0499",
+        "u0500",
+        "u0501",
+        "u0535",
+        "u0558",
+        "u0578",
+        "u0618",
+        "u0631",
+        "u0632",
+        "u0649",
+        "u0674",
+        "u0825",
+        "u0834",
+        "u0835",
+        "u0899",
+        "u0902",
+        "u0919",
+        "u0947",
+        "u0960",
+        "u0984",
+        "u0985",
+        "u0986",
+        "u0990"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 3,
+          "d": 51,
+          "value": 0.058823529411764705
+        },
+        "commands": {
+          "n": 0,
+          "d": 51,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 0,
+          "d": 153,
+          "value": 0.0
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 2,
+          "d": 51,
+          "value": 0.0392156862745098
+        },
+        "commands": {
+          "n": 9,
+          "d": 51,
+          "value": 0.17647058823529413
+        },
+        "critical": {
+          "n": 31,
+          "d": 153,
+          "value": 0.20261437908496732
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 4,
+          "d": 51,
+          "value": 0.0784313725490196
+        },
+        "commands": {
+          "n": 35,
+          "d": 51,
+          "value": 0.6862745098039216
+        },
+        "critical": {
+          "n": 107,
+          "d": 153,
+          "value": 0.6993464052287581
+        }
+      }
+    },
+    "task": {
+      "ids": [
+        "u0023",
+        "u0066",
+        "u0070",
+        "u0072",
+        "u0153",
+        "u0182",
+        "u0191",
+        "u0203",
+        "u0227",
+        "u0286",
+        "u0307",
+        "u0346",
+        "u0352",
+        "u0353",
+        "u0377",
+        "u0379",
+        "u0399",
+        "u0408",
+        "u0420",
+        "u0421",
+        "u0422",
+        "u0425",
+        "u0484",
+        "u0488",
+        "u0517",
+        "u0518",
+        "u0525",
+        "u0568",
+        "u0611",
+        "u0612",
+        "u0619",
+        "u0655",
+        "u0668",
+        "u0669",
+        "u0683",
+        "u0684",
+        "u0687",
+        "u0700",
+        "u0721",
+        "u0722",
+        "u0741",
+        "u0781",
+        "u0814",
+        "u0820",
+        "u0821",
+        "u0822",
+        "u0829",
+        "u0869",
+        "u0870",
+        "u0888",
+        "u0908"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 5,
+          "d": 51,
+          "value": 0.09803921568627451
+        },
+        "commands": {
+          "n": 0,
+          "d": 51,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 0,
+          "d": 153,
+          "value": 0.0
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 0,
+          "d": 51,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 0,
+          "d": 51,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 0,
+          "d": 153,
+          "value": 0.0
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 11,
+          "d": 51,
+          "value": 0.21568627450980393
+        },
+        "commands": {
+          "n": 23,
+          "d": 51,
+          "value": 0.45098039215686275
+        },
+        "critical": {
+          "n": 75,
+          "d": 153,
+          "value": 0.49019607843137253
+        }
+      }
+    },
+    "money_rate": {
+      "ids": [
+        "u0027",
+        "u0267",
+        "u0278",
+        "u0296",
+        "u0301",
+        "u0302",
+        "u0325",
+        "u0326",
+        "u0375",
+        "u0417",
+        "u0443",
+        "u0449",
+        "u0454",
+        "u0455",
+        "u0473",
+        "u0476",
+        "u0504",
+        "u0514",
+        "u0521",
+        "u0531",
+        "u0532",
+        "u0537",
+        "u0545",
+        "u0546",
+        "u0548",
+        "u0582",
+        "u0590",
+        "u0595",
+        "u0629",
+        "u0680",
+        "u0726",
+        "u0727",
+        "u0758",
+        "u0759",
+        "u0762",
+        "u0771",
+        "u0796",
+        "u0810",
+        "u0811",
+        "u0823",
+        "u0838",
+        "u0875",
+        "u0877",
+        "u0915",
+        "u0920",
+        "u0922",
+        "u0923",
+        "u0924"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 9,
+          "d": 48,
+          "value": 0.1875
+        },
+        "commands": {
+          "n": 14,
+          "d": 48,
+          "value": 0.2916666666666667
+        },
+        "critical": {
+          "n": 155,
+          "d": 467,
+          "value": 0.33190578158458245
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 0,
+          "d": 48,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 2,
+          "d": 48,
+          "value": 0.041666666666666664
+        },
+        "critical": {
+          "n": 18,
+          "d": 467,
+          "value": 0.03854389721627409
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 5,
+          "d": 48,
+          "value": 0.10416666666666667
+        },
+        "commands": {
+          "n": 26,
+          "d": 48,
+          "value": 0.5416666666666666
+        },
+        "critical": {
+          "n": 283,
+          "d": 467,
+          "value": 0.6059957173447538
+        }
+      }
+    },
+    "converted": {
+      "ids": [
+        "u0028",
+        "u0078",
+        "u0149",
+        "u0440",
+        "u0441",
+        "u0533",
+        "u0968",
+        "u0980"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 1,
+          "d": 8,
+          "value": 0.125
+        },
+        "commands": {
+          "n": 2,
+          "d": 8,
+          "value": 0.25
+        },
+        "critical": {
+          "n": 21,
+          "d": 54,
+          "value": 0.3888888888888889
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 1,
+          "d": 8,
+          "value": 0.125
+        },
+        "commands": {
+          "n": 2,
+          "d": 8,
+          "value": 0.25
+        },
+        "critical": {
+          "n": 17,
+          "d": 54,
+          "value": 0.3148148148148148
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 1,
+          "d": 8,
+          "value": 0.125
+        },
+        "commands": {
+          "n": 6,
+          "d": 8,
+          "value": 0.75
+        },
+        "critical": {
+          "n": 46,
+          "d": 54,
+          "value": 0.8518518518518519
+        }
+      }
+    },
+    "relative": {
+      "ids": [
+        "u0029",
+        "u0042",
+        "u0043",
+        "u0046",
+        "u0055",
+        "u0100",
+        "u0118",
+        "u0119",
+        "u0120",
+        "u0121",
+        "u0122",
+        "u0153",
+        "u0154",
+        "u0254",
+        "u0267",
+        "u0341",
+        "u0346",
+        "u0377",
+        "u0379",
+        "u0383",
+        "u0384",
+        "u0394",
+        "u0395",
+        "u0396",
+        "u0428",
+        "u0433",
+        "u0434",
+        "u0439",
+        "u0443",
+        "u0448",
+        "u0482",
+        "u0499",
+        "u0504",
+        "u0505",
+        "u0514",
+        "u0521",
+        "u0554",
+        "u0557",
+        "u0567",
+        "u0568",
+        "u0576",
+        "u0577",
+        "u0590",
+        "u0595",
+        "u0631",
+        "u0632",
+        "u0671",
+        "u0672",
+        "u0684",
+        "u0704",
+        "u0741",
+        "u0761",
+        "u0772",
+        "u0801",
+        "u0820",
+        "u0821",
+        "u0822",
+        "u0825",
+        "u0827",
+        "u0828",
+        "u0829",
+        "u0853",
+        "u0899",
+        "u0902",
+        "u0956",
+        "u0969",
+        "u0993"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 12,
+          "d": 67,
+          "value": 0.1791044776119403
+        },
+        "commands": {
+          "n": 9,
+          "d": 67,
+          "value": 0.13432835820895522
+        },
+        "critical": {
+          "n": 95,
+          "d": 395,
+          "value": 0.24050632911392406
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 0,
+          "d": 67,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 2,
+          "d": 67,
+          "value": 0.029850746268656716
+        },
+        "critical": {
+          "n": 6,
+          "d": 395,
+          "value": 0.015189873417721518
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 5,
+          "d": 67,
+          "value": 0.07462686567164178
+        },
+        "commands": {
+          "n": 45,
+          "d": 67,
+          "value": 0.6716417910447762
+        },
+        "critical": {
+          "n": 278,
+          "d": 395,
+          "value": 0.7037974683544304
+        }
+      }
+    },
+    "time": {
+      "ids": [
+        "u0029",
+        "u0042",
+        "u0043",
+        "u0046",
+        "u0051",
+        "u0082",
+        "u0120",
+        "u0154",
+        "u0158",
+        "u0193",
+        "u0247",
+        "u0292",
+        "u0293",
+        "u0306",
+        "u0364",
+        "u0365",
+        "u0482",
+        "u0499",
+        "u0501",
+        "u0558",
+        "u0618",
+        "u0632",
+        "u0649",
+        "u0674",
+        "u0835",
+        "u0902",
+        "u0919",
+        "u0947",
+        "u0960",
+        "u0985",
+        "u0986",
+        "u0990"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 1,
+          "d": 32,
+          "value": 0.03125
+        },
+        "commands": {
+          "n": 0,
+          "d": 32,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 0,
+          "d": 96,
+          "value": 0.0
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 2,
+          "d": 32,
+          "value": 0.0625
+        },
+        "commands": {
+          "n": 3,
+          "d": 32,
+          "value": 0.09375
+        },
+        "critical": {
+          "n": 13,
+          "d": 96,
+          "value": 0.13541666666666666
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 2,
+          "d": 32,
+          "value": 0.0625
+        },
+        "commands": {
+          "n": 22,
+          "d": 32,
+          "value": 0.6875
+        },
+        "critical": {
+          "n": 68,
+          "d": 96,
+          "value": 0.7083333333333334
+        }
+      }
+    },
+    "client_note": {
+      "ids": [
+        "u0033",
+        "u0077",
+        "u0111",
+        "u0114",
+        "u0211",
+        "u0224",
+        "u0233",
+        "u0552",
+        "u0565",
+        "u0593",
+        "u0607",
+        "u0621",
+        "u0636",
+        "u0784",
+        "u0787",
+        "u0803",
+        "u0808",
+        "u0833",
+        "u0840",
+        "u0854",
+        "u0866",
+        "u0884",
+        "u0918"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 2,
+          "d": 23,
+          "value": 0.08695652173913043
+        },
+        "commands": {
+          "n": 0,
+          "d": 23,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 0,
+          "d": 69,
+          "value": 0.0
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 0,
+          "d": 23,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 0,
+          "d": 23,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 0,
+          "d": 69,
+          "value": 0.0
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 8,
+          "d": 23,
+          "value": 0.34782608695652173
+        },
+        "commands": {
+          "n": 7,
+          "d": 23,
+          "value": 0.30434782608695654
+        },
+        "critical": {
+          "n": 23,
+          "d": 69,
+          "value": 0.3333333333333333
+        }
+      }
+    },
+    "implicit_C": {
+      "ids": [
+        "u0045",
+        "u0054",
+        "u0145",
+        "u0157",
+        "u0162",
+        "u0163",
+        "u0225",
+        "u0226",
+        "u0304",
+        "u0336",
+        "u0387",
+        "u0388",
+        "u0437",
+        "u0485",
+        "u0528",
+        "u0529",
+        "u0557",
+        "u0564",
+        "u0576",
+        "u0577",
+        "u0601",
+        "u0659",
+        "u0663",
+        "u0689",
+        "u0710",
+        "u0907",
+        "u0969"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 11,
+          "d": 27,
+          "value": 0.4074074074074074
+        },
+        "commands": {
+          "n": 2,
+          "d": 27,
+          "value": 0.07407407407407407
+        },
+        "critical": {
+          "n": 70,
+          "d": 243,
+          "value": 0.2880658436213992
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 0,
+          "d": 27,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 0,
+          "d": 27,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 0,
+          "d": 243,
+          "value": 0.0
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 2,
+          "d": 27,
+          "value": 0.07407407407407407
+        },
+        "commands": {
+          "n": 19,
+          "d": 27,
+          "value": 0.7037037037037037
+        },
+        "critical": {
+          "n": 187,
+          "d": 243,
+          "value": 0.7695473251028807
+        }
+      }
+    },
+    "money_total": {
+      "ids": [
+        "u0045",
+        "u0054",
+        "u0057",
+        "u0058",
+        "u0128",
+        "u0145",
+        "u0149",
+        "u0157",
+        "u0159",
+        "u0160",
+        "u0162",
+        "u0163",
+        "u0184",
+        "u0225",
+        "u0226",
+        "u0229",
+        "u0230",
+        "u0250",
+        "u0264",
+        "u0277",
+        "u0304",
+        "u0309",
+        "u0312",
+        "u0313",
+        "u0336",
+        "u0387",
+        "u0388",
+        "u0394",
+        "u0411",
+        "u0432",
+        "u0433",
+        "u0434",
+        "u0437",
+        "u0485",
+        "u0528",
+        "u0529",
+        "u0556",
+        "u0557",
+        "u0564",
+        "u0575",
+        "u0576",
+        "u0577",
+        "u0601",
+        "u0628",
+        "u0637",
+        "u0659",
+        "u0663",
+        "u0689",
+        "u0709",
+        "u0710",
+        "u0751",
+        "u0772",
+        "u0801",
+        "u0905",
+        "u0907",
+        "u0931",
+        "u0932",
+        "u0964",
+        "u0969"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 16,
+          "d": 59,
+          "value": 0.2711864406779661
+        },
+        "commands": {
+          "n": 8,
+          "d": 59,
+          "value": 0.13559322033898305
+        },
+        "critical": {
+          "n": 156,
+          "d": 556,
+          "value": 0.2805755395683453
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 0,
+          "d": 59,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 0,
+          "d": 59,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 0,
+          "d": 556,
+          "value": 0.0
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 4,
+          "d": 59,
+          "value": 0.06779661016949153
+        },
+        "commands": {
+          "n": 40,
+          "d": 59,
+          "value": 0.6779661016949152
+        },
+        "critical": {
+          "n": 399,
+          "d": 556,
+          "value": 0.7176258992805755
+        }
+      }
+    },
+    "animal": {
+      "ids": [
+        "u0047",
+        "u0048",
+        "u0075",
+        "u0076",
+        "u0086",
+        "u0087",
+        "u0198",
+        "u0199",
+        "u0210",
+        "u0316",
+        "u0383",
+        "u0384",
+        "u0395",
+        "u0396",
+        "u0567",
+        "u0692",
+        "u0693",
+        "u0694",
+        "u0761",
+        "u0841",
+        "u0845",
+        "u0846",
+        "u0847",
+        "u0921",
+        "u0956"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 2,
+          "d": 25,
+          "value": 0.08
+        },
+        "commands": {
+          "n": 9,
+          "d": 25,
+          "value": 0.36
+        },
+        "critical": {
+          "n": 64,
+          "d": 150,
+          "value": 0.4266666666666667
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 2,
+          "d": 25,
+          "value": 0.08
+        },
+        "commands": {
+          "n": 0,
+          "d": 25,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 9,
+          "d": 150,
+          "value": 0.06
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 0,
+          "d": 25,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 23,
+          "d": 25,
+          "value": 0.92
+        },
+        "critical": {
+          "n": 138,
+          "d": 150,
+          "value": 0.92
+        }
+      }
+    },
+    "count_changed": {
+      "ids": [
+        "u0048",
+        "u0086",
+        "u0236",
+        "u0237",
+        "u0276",
+        "u0356",
+        "u0384",
+        "u0396",
+        "u0410",
+        "u0434",
+        "u0524",
+        "u0582",
+        "u0616",
+        "u0624",
+        "u0758",
+        "u0764",
+        "u0846",
+        "u0931"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 1,
+          "d": 18,
+          "value": 0.05555555555555555
+        },
+        "commands": {
+          "n": 2,
+          "d": 18,
+          "value": 0.1111111111111111
+        },
+        "critical": {
+          "n": 21,
+          "d": 131,
+          "value": 0.16030534351145037
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 0,
+          "d": 18,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 0,
+          "d": 18,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 0,
+          "d": 131,
+          "value": 0.0
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 0,
+          "d": 18,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 12,
+          "d": 18,
+          "value": 0.6666666666666666
+        },
+        "critical": {
+          "n": 88,
+          "d": 131,
+          "value": 0.6717557251908397
+        }
+      }
+    },
+    "price_changed": {
+      "ids": [
+        "u0054",
+        "u0128",
+        "u0184",
+        "u0229",
+        "u0264",
+        "u0301",
+        "u0302",
+        "u0309",
+        "u0312",
+        "u0325",
+        "u0336",
+        "u0411",
+        "u0504",
+        "u0531",
+        "u0545",
+        "u0556",
+        "u0575",
+        "u0582",
+        "u0629",
+        "u0680",
+        "u0709",
+        "u0751",
+        "u0875",
+        "u0877"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 0,
+          "d": 24,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 2,
+          "d": 24,
+          "value": 0.08333333333333333
+        },
+        "critical": {
+          "n": 20,
+          "d": 232,
+          "value": 0.08620689655172414
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 0,
+          "d": 24,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 0,
+          "d": 24,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 0,
+          "d": 232,
+          "value": 0.0
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 4,
+          "d": 24,
+          "value": 0.16666666666666666
+        },
+        "commands": {
+          "n": 12,
+          "d": 24,
+          "value": 0.5
+        },
+        "critical": {
+          "n": 139,
+          "d": 232,
+          "value": 0.5991379310344828
+        }
+      }
+    },
+    "implicit_E": {
+      "ids": [
+        "u0057",
+        "u0058",
+        "u0209",
+        "u0263",
+        "u0264",
+        "u0432",
+        "u0460",
+        "u0494",
+        "u0585",
+        "u0661",
+        "u0662",
+        "u0730",
+        "u0731",
+        "u0901",
+        "u0911"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 3,
+          "d": 15,
+          "value": 0.2
+        },
+        "commands": {
+          "n": 0,
+          "d": 15,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 24,
+          "d": 150,
+          "value": 0.16
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 0,
+          "d": 15,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 0,
+          "d": 15,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 0,
+          "d": 150,
+          "value": 0.0
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 0,
+          "d": 15,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 13,
+          "d": 15,
+          "value": 0.8666666666666667
+        },
+        "critical": {
+          "n": 130,
+          "d": 150,
+          "value": 0.8666666666666667
+        }
+      }
+    },
+    "period": {
+      "ids": [
+        "u0061",
+        "u0062",
+        "u0063",
+        "u0073",
+        "u0094",
+        "u0099",
+        "u0129",
+        "u0174",
+        "u0175",
+        "u0201",
+        "u0207",
+        "u0319",
+        "u0328",
+        "u0343",
+        "u0370",
+        "u0430",
+        "u0570",
+        "u0573",
+        "u0633",
+        "u0724",
+        "u0728",
+        "u0739",
+        "u0766",
+        "u0804",
+        "u0813",
+        "u0863",
+        "u0871",
+        "u0872",
+        "u0937",
+        "u0938",
+        "u0941",
+        "u0949",
+        "u0951",
+        "u0971",
+        "u0976",
+        "u0977"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 1,
+          "d": 36,
+          "value": 0.027777777777777776
+        },
+        "commands": {
+          "n": 6,
+          "d": 36,
+          "value": 0.16666666666666666
+        },
+        "critical": {
+          "n": 130,
+          "d": 288,
+          "value": 0.4513888888888889
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 0,
+          "d": 36,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 1,
+          "d": 36,
+          "value": 0.027777777777777776
+        },
+        "critical": {
+          "n": 15,
+          "d": 288,
+          "value": 0.052083333333333336
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 0,
+          "d": 36,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 27,
+          "d": 36,
+          "value": 0.75
+        },
+        "critical": {
+          "n": 230,
+          "d": 288,
+          "value": 0.7986111111111112
+        }
+      }
+    },
+    "buyer": {
+      "ids": [
+        "u0149",
+        "u0159",
+        "u0160",
+        "u0184",
+        "u0250",
+        "u0267",
+        "u0277",
+        "u0278",
+        "u0301",
+        "u0302",
+        "u0326",
+        "u0449",
+        "u0454",
+        "u0455",
+        "u0521",
+        "u0575",
+        "u0590",
+        "u0595",
+        "u0680",
+        "u0709",
+        "u0727",
+        "u0758",
+        "u0759",
+        "u0762",
+        "u0771",
+        "u0810",
+        "u0811",
+        "u0838",
+        "u0875",
+        "u0877",
+        "u0905",
+        "u0920",
+        "u0923",
+        "u0924",
+        "u0931",
+        "u0932"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 5,
+          "d": 36,
+          "value": 0.1388888888888889
+        },
+        "commands": {
+          "n": 13,
+          "d": 36,
+          "value": 0.3611111111111111
+        },
+        "critical": {
+          "n": 147,
+          "d": 360,
+          "value": 0.4083333333333333
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 0,
+          "d": 36,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 0,
+          "d": 36,
+          "value": 0.0
+        },
+        "critical": {
+          "n": 0,
+          "d": 360,
+          "value": 0.0
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 2,
+          "d": 36,
+          "value": 0.05555555555555555
+        },
+        "commands": {
+          "n": 21,
+          "d": 36,
+          "value": 0.5833333333333334
+        },
+        "critical": {
+          "n": 219,
+          "d": 360,
+          "value": 0.6083333333333333
+        }
+      }
+    },
+    "both_amounts": {
+      "ids": [
+        "u0267",
+        "u0302",
+        "u0417",
+        "u0443",
+        "u0449",
+        "u0473",
+        "u0537",
+        "u0590"
+      ],
+      "nlu": {
+        "wrong": {
+          "n": 1,
+          "d": 8,
+          "value": 0.125
+        },
+        "commands": {
+          "n": 2,
+          "d": 8,
+          "value": 0.25
+        },
+        "critical": {
+          "n": 20,
+          "d": 77,
+          "value": 0.2597402597402597
+        }
+      },
+      "base": {
+        "wrong": {
+          "n": 0,
+          "d": 8,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 1,
+          "d": 8,
+          "value": 0.125
+        },
+        "critical": {
+          "n": 9,
+          "d": 77,
+          "value": 0.11688311688311688
+        }
+      },
+      "lora": {
+        "wrong": {
+          "n": 1,
+          "d": 8,
+          "value": 0.125
+        },
+        "commands": {
+          "n": 6,
+          "d": 8,
+          "value": 0.75
+        },
+        "critical": {
+          "n": 58,
+          "d": 77,
+          "value": 0.7532467532467533
+        }
+      }
+    }
+  },
+  "excluded_blocks": [
+    "g0006",
+    "g0022",
+    "g0028",
+    "g0035",
+    "g0057",
+    "g0075",
+    "g0094",
+    "g0117",
+    "g0124",
+    "g0144",
+    "g0151",
+    "g0159",
+    "g0175",
+    "g0222",
+    "g0228",
+    "g0247",
+    "g0254",
+    "g0256",
+    "g0261",
+    "g0268",
+    "g0276",
+    "g0287",
+    "g0302",
+    "g0307",
+    "g0329",
+    "g0332",
+    "g0335",
+    "g0348",
+    "g0360",
+    "g0366",
+    "g0370",
+    "g0372",
+    "g0383",
+    "g0384",
+    "g0387",
+    "g0418",
+    "g0438",
+    "g0452",
+    "g0453",
+    "g0455",
+    "g0474",
+    "g0479",
+    "g0494",
+    "g0507",
+    "g0510",
+    "g0514",
+    "g0520",
+    "g0522",
+    "g0526"
+  ],
+  "metrics_sha256": "c3cdb4efd209779ec70b9dc7998172377c93dc87a0609f31e03bd4db97e900d7",
+  "script_sha256": "1c87847f367f6fc97c6e0673722d5df6575ebaa542ea92ba2ad94b0aef3c4364"
+}

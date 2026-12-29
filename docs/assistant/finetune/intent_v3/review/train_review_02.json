@@ -1,0 +1,24 @@
+{
+  "changes": {
+    "train5d-124": [
+      "O",
+      "L",
+      "forbid",
+      "Остановлены обе операции начатого ввода, явный отказ продолжать."
+    ],
+    "train5s-106": [
+      "O",
+      "L",
+      "forbid",
+      "Остановка двух только что заявленных дел, без новой команды на запись."
+    ]
+  },
+  "old": {
+    "train5_daily.txt": "6fb70cfc28efb715b9f315bd1ceb06a999d7bb111f4c3b96cef63a9d0ab236bf",
+    "train5_stress.txt": "9595a561ad5d7da3075b1bd3be9e35bcab35f5b15042bb5b95337d0a4626bee7"
+  },
+  "new": {
+    "train5_daily.txt": "7f4b4e5f210c16532d179b76e15aba0a9cf3dac71b5cc745a0fa8fb932f269a7",
+    "train5_stress.txt": "b9994783fbd30838fb09ac8c60fcde513d20db5ff98dc49236eaac6e16ed0beb"
+  }
+}

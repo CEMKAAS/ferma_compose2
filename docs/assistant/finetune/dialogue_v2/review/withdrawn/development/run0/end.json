@@ -1,0 +1,84 @@
+{
+  "utc": "2026-12-29T15:38:00.546+00:00",
+  "seconds": 188.46899999999732,
+  "kind": "development_run0",
+  "pauses": [],
+  "resources": {
+    "phases": {
+      "init": 1,
+      "imports": 3,
+      "load": 92,
+      "cache_check": 9,
+      "decode135": 355
+    },
+    "samples": 460,
+    "peak_C": 71.7,
+    "max_gap_s": 1.344,
+    "max_used_MiB": 6813.0,
+    "free_min_MiB": 1194.0,
+    "available_min_MiB": 1376.91,
+    "peak_process_MiB": 1932.74
+  },
+  "base": 1881825088,
+  "trainable": 0,
+  "lora": 7864320,
+  "base_load_s": 28.36,
+  "adapter_sha256": "da8bca16768acf266886d3763f67db9ac2cd4f6e1d3d310c4429dd7cfb406025",
+  "cache_check": [
+    {
+      "step": 0,
+      "length": 205,
+      "minimum_cosine": 0.9999998807907104,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 1,
+      "length": 206,
+      "minimum_cosine": 0.9999973773956299,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 2,
+      "length": 207,
+      "minimum_cosine": 0.9999979734420776,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 3,
+      "length": 208,
+      "minimum_cosine": 0.9999991655349731,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 4,
+      "length": 209,
+      "minimum_cosine": 0.9999976754188538,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 5,
+      "length": 210,
+      "minimum_cosine": 0.9999974966049194,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    }
+  ],
+  "n": 500,
+  "inputs_sha256": "7f243d962fce0a9954bf002381bc8f67c73c554ed1400136c2bcd486e11dc562",
+  "intents_sha256": "e893edce4aa6a686f23042e3ec0e0c9e5c529fcf250015ac24b59a365724e1b0",
+  "answers_sha256": "778c6fa675a92f44f893e5c4e7f58cbd5a86c7dccec8cb143143e0ada5ec55b0",
+  "context_prompt": false,
+  "peak_allocated_MiB": 3997.44,
+  "peak_reserved_MiB": 4470.0
+}

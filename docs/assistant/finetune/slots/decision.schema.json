@@ -1,0 +1,1289 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "13.4. Каноническое решение v1",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "COMMAND"
+        },
+        "op": {
+          "const": "A"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "product": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "count": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]*[1-9])?$",
+              "maxLength": 50
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "CENTIMETERS",
+                "CUBIC_METERS",
+                "GRAM",
+                "HEADS",
+                "KILOGRAM",
+                "LITERS",
+                "METERS",
+                "MILLILITRES",
+                "MILLIMETERS",
+                "PIECES",
+                "TONS",
+                "UNITS"
+              ]
+            },
+            "date": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+            },
+            "animal": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "comment": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "product",
+            "count",
+            "unit",
+            "date",
+            "animal",
+            "comment"
+          ],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "const": true
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "COMMAND"
+        },
+        "op": {
+          "const": "B"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "product": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "count": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]*[1-9])?$",
+              "maxLength": 50
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "CENTIMETERS",
+                "CUBIC_METERS",
+                "GRAM",
+                "HEADS",
+                "KILOGRAM",
+                "LITERS",
+                "METERS",
+                "MILLILITRES",
+                "MILLIMETERS",
+                "PIECES",
+                "TONS",
+                "UNITS"
+              ]
+            },
+            "date": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+            },
+            "origin": {
+              "type": "string",
+              "enum": [
+                "ADD",
+                "EXPENSES",
+                "SALE"
+              ]
+            },
+            "buyer": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "rate": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]*[1-9])?$",
+              "maxLength": 50
+            },
+            "total": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]*[1-9])?$",
+              "maxLength": 50
+            },
+            "basis": {
+              "type": "string",
+              "enum": [
+                "rate",
+                "total"
+              ]
+            },
+            "comment": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "product",
+            "count",
+            "unit",
+            "date",
+            "origin",
+            "buyer",
+            "rate",
+            "total",
+            "basis",
+            "comment"
+          ],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "const": true
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "COMMAND"
+        },
+        "op": {
+          "const": "C"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "product": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "count": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]*[1-9])?$",
+              "maxLength": 50
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "CENTIMETERS",
+                "CUBIC_METERS",
+                "GRAM",
+                "HEADS",
+                "KILOGRAM",
+                "LITERS",
+                "METERS",
+                "MILLILITRES",
+                "MILLIMETERS",
+                "PIECES",
+                "TONS",
+                "UNITS"
+              ]
+            },
+            "date": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+            },
+            "rate": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]*[1-9])?$",
+              "maxLength": 50
+            },
+            "total": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]*[1-9])?$",
+              "maxLength": 50
+            },
+            "basis": {
+              "type": "string",
+              "enum": [
+                "rate",
+                "total"
+              ]
+            },
+            "category": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "comment": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "product",
+            "count",
+            "unit",
+            "date",
+            "rate",
+            "total",
+            "basis",
+            "category",
+            "comment"
+          ],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "const": true
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "COMMAND"
+        },
+        "op": {
+          "const": "D"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "product": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "count": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]*[1-9])?$",
+              "maxLength": 50
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "CENTIMETERS",
+                "CUBIC_METERS",
+                "GRAM",
+                "HEADS",
+                "KILOGRAM",
+                "LITERS",
+                "METERS",
+                "MILLILITRES",
+                "MILLIMETERS",
+                "PIECES",
+                "TONS",
+                "UNITS"
+              ]
+            },
+            "date": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+            },
+            "origin": {
+              "type": "string",
+              "enum": [
+                "ADD",
+                "EXPENSES",
+                "SALE"
+              ]
+            },
+            "purpose": {
+              "type": "string",
+              "enum": [
+                "own",
+                "waste",
+                "process"
+              ]
+            },
+            "comment": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "product",
+            "count",
+            "unit",
+            "date",
+            "origin",
+            "purpose",
+            "comment"
+          ],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "const": true
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "COMMAND"
+        },
+        "op": {
+          "const": "E"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "species": {
+              "type": "string",
+              "enum": [
+                "CHICKEN",
+                "COW",
+                "DUCK",
+                "GOAT",
+                "GOOSE",
+                "HORSE",
+                "MUSCOVY_DUCK",
+                "PHEASANT",
+                "PIG",
+                "QUAIL",
+                "RABBIT",
+                "SHEEP",
+                "TURKEY"
+              ]
+            },
+            "sex": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "count": {
+              "type": "string",
+              "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]*[1-9])?$",
+              "maxLength": 50
+            },
+            "name": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "date": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+            },
+            "rate": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]*[1-9])?$",
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "total": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]*[1-9])?$",
+                  "maxLength": 50
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "basis": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "rate",
+                    "total"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "comment": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "type",
+            "species",
+            "sex",
+            "count",
+            "name",
+            "date",
+            "rate",
+            "total",
+            "basis",
+            "comment"
+          ],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "const": true
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "COMMAND"
+        },
+        "op": {
+          "const": "F"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "production",
+                "sales",
+                "expenses",
+                "finance",
+                "stock",
+                "animals",
+                "summary",
+                "clients",
+                "notes",
+                "tasks",
+                "events",
+                "writeoffs"
+              ]
+            },
+            "product": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "unit": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "CENTIMETERS",
+                    "CUBIC_METERS",
+                    "GRAM",
+                    "HEADS",
+                    "KILOGRAM",
+                    "LITERS",
+                    "METERS",
+                    "MILLILITRES",
+                    "MILLIMETERS",
+                    "PIECES",
+                    "TONS",
+                    "UNITS"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "origin": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "ADD",
+                    "EXPENSES",
+                    "SALE"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "species": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "CHICKEN",
+                    "COW",
+                    "DUCK",
+                    "GOAT",
+                    "GOOSE",
+                    "HORSE",
+                    "MUSCOVY_DUCK",
+                    "PHEASANT",
+                    "PIG",
+                    "QUAIL",
+                    "RABBIT",
+                    "SHEEP",
+                    "TURKEY"
+                  ]
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "client": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "begin": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "end": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "product",
+            "unit",
+            "origin",
+            "species",
+            "client",
+            "begin",
+            "end"
+          ],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "const": false
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "COMMAND"
+        },
+        "op": {
+          "const": "G"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "client": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 150
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "title",
+            "text",
+            "client"
+          ],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "const": true
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "COMMAND"
+        },
+        "op": {
+          "const": "H"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "list": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "date": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "title",
+            "list",
+            "date"
+          ],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "const": true
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "COMMAND"
+        },
+        "op": {
+          "const": "I"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            },
+            "date": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^\\d{4}-\\d\\d-\\d\\d$"
+            },
+            "time": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "title",
+            "date",
+            "time"
+          ],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "const": true
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "CLARIFY"
+        },
+        "op": {
+          "enum": [
+            null,
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H",
+            "I"
+          ]
+        },
+        "args": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "enum": [
+                "action",
+                "product",
+                "count",
+                "unit",
+                "date",
+                "animal",
+                "comment",
+                "origin",
+                "buyer",
+                "price",
+                "price_basis",
+                "category",
+                "type",
+                "name",
+                "purpose",
+                "kind",
+                "client",
+                "title",
+                "text",
+                "list",
+                "time",
+                "items"
+              ]
+            },
+            "reason": {
+              "enum": [
+                "missing",
+                "invalid",
+                "ambiguous",
+                "conflict",
+                "unknown",
+                "unsupported"
+              ]
+            },
+            "candidates": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              },
+              "uniqueItems": true,
+              "maxItems": 100
+            }
+          },
+          "required": [
+            "field",
+            "reason",
+            "candidates"
+          ],
+          "additionalProperties": false
+        },
+        "requires_button": {
+          "const": false
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "CONFIRM"
+        },
+        "op": {
+          "type": "null"
+        },
+        "args": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "type": "boolean"
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "CANCEL"
+        },
+        "op": {
+          "type": "null"
+        },
+        "args": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "const": false
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "CHAT"
+        },
+        "op": {
+          "type": "null"
+        },
+        "args": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "const": false
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "MULTIPLE"
+        },
+        "op": {
+          "type": "null"
+        },
+        "args": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "const": false
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "SAFE_UNKNOWN"
+        },
+        "op": {
+          "type": "null"
+        },
+        "args": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "const": false
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "decision": {
+          "const": "HELP"
+        },
+        "op": {
+          "type": "null"
+        },
+        "args": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "additionalProperties": false
+        },
+        "question": {
+          "type": "null"
+        },
+        "requires_button": {
+          "const": false
+        },
+        "write_permitted": {
+          "const": false
+        }
+      },
+      "required": [
+        "decision",
+        "op",
+        "args",
+        "question",
+        "requires_button",
+        "write_permitted"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

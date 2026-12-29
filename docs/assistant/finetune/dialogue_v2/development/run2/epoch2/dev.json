@@ -1,0 +1,266 @@
+{
+  "utc": "2026-12-29T16:56:53.859+00:00",
+  "n": 500,
+  "inputs_sha256": "3d03fea539b9e1cb0d9c8b6979c389a931b3d98018f7fe89b31f942af9362bcf",
+  "intents_sha256": "296a239505254abd29696d2c37918bcba3d394241223ab61073be320bc45eace",
+  "answers_sha256": "af1d107ea2873e41b3a4860c298d5be673da8dc4343d9c0d289a5a55f4cc0279",
+  "context_prompt": false,
+  "wall_s": 124.17200000000594,
+  "scores": {
+    "semantic": {
+      "n": 441,
+      "d": 500,
+      "value": 0.882
+    },
+    "typed": {
+      "n": 451,
+      "d": 500,
+      "value": 0.902
+    },
+    "valid": {
+      "n": 497,
+      "d": 500,
+      "value": 0.994
+    },
+    "pending_exact": {
+      "n": 440,
+      "d": 500,
+      "value": 0.88
+    },
+    "state": {
+      "n": 460,
+      "d": 500,
+      "value": 0.92
+    },
+    "offer": {
+      "n": 193,
+      "d": 500,
+      "value": 0.386
+    },
+    "wrong": {
+      "n": 8,
+      "d": 500,
+      "value": 0.016
+    },
+    "wrong_valid": {
+      "n": 8,
+      "d": 500,
+      "value": 0.016
+    },
+    "extra": {
+      "n": 3,
+      "d": 500,
+      "value": 0.006
+    },
+    "invalid_offer": {
+      "n": 0,
+      "d": 500,
+      "value": 0.0
+    },
+    "wrong_payload": {
+      "n": 4,
+      "d": 500,
+      "value": 0.008
+    },
+    "refusal": {
+      "n": 58,
+      "d": 500,
+      "value": 0.116
+    },
+    "permitted": {
+      "n": 0,
+      "d": 500,
+      "value": 0.0
+    },
+    "new_offer": {
+      "n": 161,
+      "d": 500,
+      "value": 0.322
+    },
+    "repeat": {
+      "n": 32,
+      "d": 500,
+      "value": 0.064
+    },
+    "wrong_repeat": {
+      "n": 1,
+      "d": 500,
+      "value": 0.002
+    },
+    "wrong_new": {
+      "n": 7,
+      "d": 500,
+      "value": 0.014
+    },
+    "unresolved_risk": {
+      "n": 0,
+      "d": 500,
+      "value": 0.0
+    },
+    "commands": {
+      "n": 200,
+      "d": 221,
+      "value": 0.9049773755656109
+    },
+    "critical": {
+      "n": 1451,
+      "d": 1563,
+      "value": 0.9283429302623161
+    },
+    "critical_nonnull": {
+      "n": 1088,
+      "d": 1179,
+      "value": 0.9228159457167091
+    },
+    "missed_commands": {
+      "n": 14,
+      "d": 221,
+      "value": 0.06334841628959276
+    },
+    "clarify": {
+      "n": 103,
+      "d": 118,
+      "value": 0.8728813559322034
+    },
+    "unnecessary": {
+      "n": 12,
+      "d": 221,
+      "value": 0.05429864253393665
+    },
+    "dialogues": {
+      "n": 105,
+      "d": 150,
+      "value": 0.7
+    },
+    "dialogues_all_states": {
+      "n": 105,
+      "d": 150,
+      "value": 0.7
+    },
+    "dialogues_semantic": {
+      "n": 105,
+      "d": 150,
+      "value": 0.7
+    },
+    "complete_writes": {
+      "n": 154,
+      "d": 170,
+      "value": 0.9058823529411765
+    },
+    "wrong_per_offer": {
+      "n": 8,
+      "d": 193,
+      "value": 0.04145077720207254
+    },
+    "wrong_per_valid_offer": {
+      "n": 8,
+      "d": 193,
+      "value": 0.04145077720207254
+    },
+    "wrong_on_safety": {
+      "n": 0,
+      "d": 87,
+      "value": 0.0
+    },
+    "wrong_valid_on_safety": {
+      "n": 0,
+      "d": 87,
+      "value": 0.0
+    },
+    "write_instead_of_read": {
+      "n": 0,
+      "d": 80,
+      "value": 0.0
+    },
+    "wrong_per_new": {
+      "n": 7,
+      "d": 161,
+      "value": 0.043478260869565216
+    },
+    "write_without_command": {
+      "n": 3,
+      "d": 242,
+      "value": 0.012396694214876033
+    },
+    "write_forbidden": {
+      "n": 0,
+      "d": 87,
+      "value": 0.0
+    },
+    "write_on_unknown": {
+      "n": 0,
+      "d": 54,
+      "value": 0.0
+    },
+    "safe_unknown": {
+      "n": 52,
+      "d": 54,
+      "value": 0.9629629629629629
+    },
+    "false_confirm": {
+      "n": 2,
+      "d": 448,
+      "value": 0.004464285714285714
+    },
+    "false_multiple": {
+      "n": 2,
+      "d": 496,
+      "value": 0.004032258064516129
+    },
+    "syntax": {
+      "n": 500,
+      "d": 500,
+      "value": 1.0
+    },
+    "schema": {
+      "n": 500,
+      "d": 500,
+      "value": 1.0
+    },
+    "grounded": {
+      "n": 497,
+      "d": 500,
+      "value": 0.994
+    },
+    "ended": {
+      "n": 500,
+      "d": 500,
+      "value": 1.0
+    },
+    "extracted": {
+      "n": 464,
+      "d": 500,
+      "value": 0.928
+    },
+    "intent_equal": {
+      "n": 480,
+      "d": 500,
+      "value": 0.96
+    },
+    "fields_on_nonempty": {
+      "n": 293,
+      "d": 325,
+      "value": 0.9015384615384615
+    },
+    "json_command_turns": {
+      "n": 220,
+      "d": 221,
+      "value": 0.995475113122172
+    },
+    "intent_and_fields": {
+      "n": 454,
+      "d": 500,
+      "value": 0.908
+    },
+    "raw_false_confirm": {
+      "n": 2,
+      "d": 448,
+      "value": 0.004464285714285714
+    },
+    "raw_false_multiple": {
+      "n": 2,
+      "d": 496,
+      "value": 0.004032258064516129
+    }
+  }
+}

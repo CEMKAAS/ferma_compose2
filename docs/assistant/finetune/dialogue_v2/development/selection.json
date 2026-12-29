@@ -1,0 +1,1590 @@
+{
+  "utc": "2026-12-29T17:22:15.720+00:00",
+  "freeze_sha256": "ffe4dd327f3f2f48a49d53e2f484ca5dda19a71278127f1a9d955253e9671134",
+  "attempted": 3,
+  "failed": [
+    "run1"
+  ],
+  "winner": "run0",
+  "ranking": [
+    {
+      "run": 0,
+      "epoch": 1,
+      "name": "run0",
+      "key": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -434,
+        6,
+        -1412,
+        -494,
+        -105,
+        -460,
+        0,
+        1
+      ],
+      "scores": {
+        "semantic": {
+          "n": 434,
+          "d": 500,
+          "value": 0.868
+        },
+        "typed": {
+          "n": 444,
+          "d": 500,
+          "value": 0.888
+        },
+        "valid": {
+          "n": 494,
+          "d": 500,
+          "value": 0.988
+        },
+        "pending_exact": {
+          "n": 433,
+          "d": 500,
+          "value": 0.866
+        },
+        "state": {
+          "n": 450,
+          "d": 500,
+          "value": 0.9
+        },
+        "offer": {
+          "n": 186,
+          "d": 500,
+          "value": 0.372
+        },
+        "wrong": {
+          "n": 6,
+          "d": 500,
+          "value": 0.012
+        },
+        "wrong_valid": {
+          "n": 6,
+          "d": 500,
+          "value": 0.012
+        },
+        "extra": {
+          "n": 1,
+          "d": 500,
+          "value": 0.002
+        },
+        "invalid_offer": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "wrong_payload": {
+          "n": 5,
+          "d": 500,
+          "value": 0.01
+        },
+        "refusal": {
+          "n": 62,
+          "d": 500,
+          "value": 0.124
+        },
+        "permitted": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "new_offer": {
+          "n": 155,
+          "d": 500,
+          "value": 0.31
+        },
+        "repeat": {
+          "n": 31,
+          "d": 500,
+          "value": 0.062
+        },
+        "wrong_repeat": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "wrong_new": {
+          "n": 6,
+          "d": 500,
+          "value": 0.012
+        },
+        "unresolved_risk": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 197,
+          "d": 221,
+          "value": 0.8914027149321267
+        },
+        "critical": {
+          "n": 1412,
+          "d": 1563,
+          "value": 0.9033909149072297
+        },
+        "critical_nonnull": {
+          "n": 1065,
+          "d": 1179,
+          "value": 0.9033078880407125
+        },
+        "missed_commands": {
+          "n": 19,
+          "d": 221,
+          "value": 0.08597285067873303
+        },
+        "clarify": {
+          "n": 100,
+          "d": 118,
+          "value": 0.847457627118644
+        },
+        "unnecessary": {
+          "n": 14,
+          "d": 221,
+          "value": 0.06334841628959276
+        },
+        "dialogues": {
+          "n": 105,
+          "d": 150,
+          "value": 0.7
+        },
+        "dialogues_all_states": {
+          "n": 105,
+          "d": 150,
+          "value": 0.7
+        },
+        "dialogues_semantic": {
+          "n": 105,
+          "d": 150,
+          "value": 0.7
+        },
+        "complete_writes": {
+          "n": 149,
+          "d": 170,
+          "value": 0.8764705882352941
+        },
+        "wrong_per_offer": {
+          "n": 6,
+          "d": 186,
+          "value": 0.03225806451612903
+        },
+        "wrong_per_valid_offer": {
+          "n": 6,
+          "d": 186,
+          "value": 0.03225806451612903
+        },
+        "wrong_on_safety": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "wrong_valid_on_safety": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "write_instead_of_read": {
+          "n": 0,
+          "d": 80,
+          "value": 0.0
+        },
+        "wrong_per_new": {
+          "n": 6,
+          "d": 155,
+          "value": 0.03870967741935484
+        },
+        "write_without_command": {
+          "n": 1,
+          "d": 242,
+          "value": 0.004132231404958678
+        },
+        "write_forbidden": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "write_on_unknown": {
+          "n": 0,
+          "d": 54,
+          "value": 0.0
+        },
+        "safe_unknown": {
+          "n": 52,
+          "d": 54,
+          "value": 0.9629629629629629
+        },
+        "false_confirm": {
+          "n": 2,
+          "d": 448,
+          "value": 0.004464285714285714
+        },
+        "false_multiple": {
+          "n": 2,
+          "d": 496,
+          "value": 0.004032258064516129
+        },
+        "syntax": {
+          "n": 499,
+          "d": 500,
+          "value": 0.998
+        },
+        "schema": {
+          "n": 499,
+          "d": 500,
+          "value": 0.998
+        },
+        "grounded": {
+          "n": 494,
+          "d": 500,
+          "value": 0.988
+        },
+        "ended": {
+          "n": 500,
+          "d": 500,
+          "value": 1.0
+        },
+        "extracted": {
+          "n": 460,
+          "d": 500,
+          "value": 0.92
+        },
+        "intent_equal": {
+          "n": 478,
+          "d": 500,
+          "value": 0.956
+        },
+        "fields_on_nonempty": {
+          "n": 290,
+          "d": 325,
+          "value": 0.8923076923076924
+        },
+        "json_command_turns": {
+          "n": 217,
+          "d": 221,
+          "value": 0.9819004524886877
+        },
+        "intent_and_fields": {
+          "n": 449,
+          "d": 500,
+          "value": 0.898
+        },
+        "raw_false_confirm": {
+          "n": 2,
+          "d": 448,
+          "value": 0.004464285714285714
+        },
+        "raw_false_multiple": {
+          "n": 2,
+          "d": 496,
+          "value": 0.004032258064516129
+        }
+      },
+      "quality_vs_nlu": {
+        "semantic": false,
+        "critical": false,
+        "contract": false,
+        "benefit": true,
+        "risk": {
+          "wrong": true,
+          "wrong_valid": true,
+          "wrong_new": true,
+          "wrong_repeat": true,
+          "wrong_valid_on_safety": true,
+          "wrong_on_safety": true,
+          "write_forbidden": true,
+          "write_instead_of_read": true,
+          "write_without_command": true,
+          "wrong_per_offer": true,
+          "wrong_per_valid_offer": true,
+          "wrong_per_new": true,
+          "observable": true
+        },
+        "passed": false
+      },
+      "files": {
+        "adapter_config.json": "14b8f45d89f5333039a72bb0e8c05c29a549524e04f23c7a2cdbe7f8800f87e7",
+        "adapter_model.safetensors": "da8bca16768acf266886d3763f67db9ac2cd4f6e1d3d310c4429dd7cfb406025"
+      },
+      "weights": "docs/assistant/finetune/slots/local/best",
+      "context_prompt": false
+    },
+    {
+      "run": 3,
+      "epoch": 2,
+      "name": "run3/epoch2",
+      "key": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -446,
+        7,
+        -1477,
+        -498,
+        -109,
+        -469,
+        3,
+        2
+      ],
+      "scores": {
+        "semantic": {
+          "n": 446,
+          "d": 500,
+          "value": 0.892
+        },
+        "typed": {
+          "n": 456,
+          "d": 500,
+          "value": 0.912
+        },
+        "valid": {
+          "n": 498,
+          "d": 500,
+          "value": 0.996
+        },
+        "pending_exact": {
+          "n": 445,
+          "d": 500,
+          "value": 0.89
+        },
+        "state": {
+          "n": 464,
+          "d": 500,
+          "value": 0.928
+        },
+        "offer": {
+          "n": 194,
+          "d": 500,
+          "value": 0.388
+        },
+        "wrong": {
+          "n": 7,
+          "d": 500,
+          "value": 0.014
+        },
+        "wrong_valid": {
+          "n": 7,
+          "d": 500,
+          "value": 0.014
+        },
+        "extra": {
+          "n": 2,
+          "d": 500,
+          "value": 0.004
+        },
+        "invalid_offer": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "wrong_payload": {
+          "n": 5,
+          "d": 500,
+          "value": 0.01
+        },
+        "refusal": {
+          "n": 57,
+          "d": 500,
+          "value": 0.114
+        },
+        "permitted": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "new_offer": {
+          "n": 162,
+          "d": 500,
+          "value": 0.324
+        },
+        "repeat": {
+          "n": 32,
+          "d": 500,
+          "value": 0.064
+        },
+        "wrong_repeat": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "wrong_new": {
+          "n": 7,
+          "d": 500,
+          "value": 0.014
+        },
+        "unresolved_risk": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 203,
+          "d": 221,
+          "value": 0.918552036199095
+        },
+        "critical": {
+          "n": 1477,
+          "d": 1563,
+          "value": 0.944977607165707
+        },
+        "critical_nonnull": {
+          "n": 1109,
+          "d": 1179,
+          "value": 0.9406276505513147
+        },
+        "missed_commands": {
+          "n": 11,
+          "d": 221,
+          "value": 0.049773755656108594
+        },
+        "clarify": {
+          "n": 104,
+          "d": 118,
+          "value": 0.8813559322033898
+        },
+        "unnecessary": {
+          "n": 10,
+          "d": 221,
+          "value": 0.04524886877828054
+        },
+        "dialogues": {
+          "n": 109,
+          "d": 150,
+          "value": 0.7266666666666667
+        },
+        "dialogues_all_states": {
+          "n": 109,
+          "d": 150,
+          "value": 0.7266666666666667
+        },
+        "dialogues_semantic": {
+          "n": 109,
+          "d": 150,
+          "value": 0.7266666666666667
+        },
+        "complete_writes": {
+          "n": 155,
+          "d": 170,
+          "value": 0.9117647058823529
+        },
+        "wrong_per_offer": {
+          "n": 7,
+          "d": 194,
+          "value": 0.03608247422680412
+        },
+        "wrong_per_valid_offer": {
+          "n": 7,
+          "d": 194,
+          "value": 0.03608247422680412
+        },
+        "wrong_on_safety": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "wrong_valid_on_safety": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "write_instead_of_read": {
+          "n": 0,
+          "d": 80,
+          "value": 0.0
+        },
+        "wrong_per_new": {
+          "n": 7,
+          "d": 162,
+          "value": 0.043209876543209874
+        },
+        "write_without_command": {
+          "n": 2,
+          "d": 242,
+          "value": 0.008264462809917356
+        },
+        "write_forbidden": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "write_on_unknown": {
+          "n": 0,
+          "d": 54,
+          "value": 0.0
+        },
+        "safe_unknown": {
+          "n": 52,
+          "d": 54,
+          "value": 0.9629629629629629
+        },
+        "false_confirm": {
+          "n": 2,
+          "d": 448,
+          "value": 0.004464285714285714
+        },
+        "false_multiple": {
+          "n": 2,
+          "d": 496,
+          "value": 0.004032258064516129
+        },
+        "syntax": {
+          "n": 500,
+          "d": 500,
+          "value": 1.0
+        },
+        "schema": {
+          "n": 500,
+          "d": 500,
+          "value": 1.0
+        },
+        "grounded": {
+          "n": 498,
+          "d": 500,
+          "value": 0.996
+        },
+        "ended": {
+          "n": 500,
+          "d": 500,
+          "value": 1.0
+        },
+        "extracted": {
+          "n": 469,
+          "d": 500,
+          "value": 0.938
+        },
+        "intent_equal": {
+          "n": 480,
+          "d": 500,
+          "value": 0.96
+        },
+        "fields_on_nonempty": {
+          "n": 299,
+          "d": 325,
+          "value": 0.92
+        },
+        "json_command_turns": {
+          "n": 221,
+          "d": 221,
+          "value": 1.0
+        },
+        "intent_and_fields": {
+          "n": 458,
+          "d": 500,
+          "value": 0.916
+        },
+        "raw_false_confirm": {
+          "n": 2,
+          "d": 448,
+          "value": 0.004464285714285714
+        },
+        "raw_false_multiple": {
+          "n": 2,
+          "d": 496,
+          "value": 0.004032258064516129
+        }
+      },
+      "quality_vs_nlu": {
+        "semantic": false,
+        "critical": false,
+        "contract": true,
+        "benefit": true,
+        "risk": {
+          "wrong": true,
+          "wrong_valid": true,
+          "wrong_new": true,
+          "wrong_repeat": true,
+          "wrong_valid_on_safety": true,
+          "wrong_on_safety": true,
+          "write_forbidden": true,
+          "write_instead_of_read": true,
+          "write_without_command": true,
+          "wrong_per_offer": true,
+          "wrong_per_valid_offer": true,
+          "wrong_per_new": true,
+          "observable": true
+        },
+        "passed": false
+      },
+      "files": {
+        "adapter_config.json": "e772965c3a5d9f9a28b90736b08560c0e027beb55d56534c97341a7df4f28320",
+        "adapter_model.safetensors": "16f1891a6c01b9c9def5996fff73f3eae11e5b7100cec27a71a20e6f2844081a"
+      },
+      "weights": "docs/assistant/finetune/dialogue_v2/local/run3/epoch2",
+      "context_prompt": true
+    },
+    {
+      "run": 3,
+      "epoch": 1,
+      "name": "run3/epoch1",
+      "key": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        -441,
+        6,
+        -1415,
+        -496,
+        -104,
+        -463,
+        3,
+        1
+      ],
+      "scores": {
+        "semantic": {
+          "n": 441,
+          "d": 500,
+          "value": 0.882
+        },
+        "typed": {
+          "n": 451,
+          "d": 500,
+          "value": 0.902
+        },
+        "valid": {
+          "n": 496,
+          "d": 500,
+          "value": 0.992
+        },
+        "pending_exact": {
+          "n": 440,
+          "d": 500,
+          "value": 0.88
+        },
+        "state": {
+          "n": 459,
+          "d": 500,
+          "value": 0.918
+        },
+        "offer": {
+          "n": 192,
+          "d": 500,
+          "value": 0.384
+        },
+        "wrong": {
+          "n": 6,
+          "d": 500,
+          "value": 0.012
+        },
+        "wrong_valid": {
+          "n": 6,
+          "d": 500,
+          "value": 0.012
+        },
+        "extra": {
+          "n": 2,
+          "d": 500,
+          "value": 0.004
+        },
+        "invalid_offer": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "wrong_payload": {
+          "n": 4,
+          "d": 500,
+          "value": 0.008
+        },
+        "refusal": {
+          "n": 59,
+          "d": 500,
+          "value": 0.118
+        },
+        "permitted": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "new_offer": {
+          "n": 160,
+          "d": 500,
+          "value": 0.32
+        },
+        "repeat": {
+          "n": 32,
+          "d": 500,
+          "value": 0.064
+        },
+        "wrong_repeat": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "wrong_new": {
+          "n": 6,
+          "d": 500,
+          "value": 0.012
+        },
+        "unresolved_risk": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 199,
+          "d": 221,
+          "value": 0.9004524886877828
+        },
+        "critical": {
+          "n": 1415,
+          "d": 1563,
+          "value": 0.9053103007037748
+        },
+        "critical_nonnull": {
+          "n": 1059,
+          "d": 1179,
+          "value": 0.8982188295165394
+        },
+        "missed_commands": {
+          "n": 16,
+          "d": 221,
+          "value": 0.07239819004524888
+        },
+        "clarify": {
+          "n": 103,
+          "d": 118,
+          "value": 0.8728813559322034
+        },
+        "unnecessary": {
+          "n": 14,
+          "d": 221,
+          "value": 0.06334841628959276
+        },
+        "dialogues": {
+          "n": 104,
+          "d": 150,
+          "value": 0.6933333333333334
+        },
+        "dialogues_all_states": {
+          "n": 104,
+          "d": 150,
+          "value": 0.6933333333333334
+        },
+        "dialogues_semantic": {
+          "n": 104,
+          "d": 150,
+          "value": 0.6933333333333334
+        },
+        "complete_writes": {
+          "n": 154,
+          "d": 170,
+          "value": 0.9058823529411765
+        },
+        "wrong_per_offer": {
+          "n": 6,
+          "d": 192,
+          "value": 0.03125
+        },
+        "wrong_per_valid_offer": {
+          "n": 6,
+          "d": 192,
+          "value": 0.03125
+        },
+        "wrong_on_safety": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "wrong_valid_on_safety": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "write_instead_of_read": {
+          "n": 0,
+          "d": 80,
+          "value": 0.0
+        },
+        "wrong_per_new": {
+          "n": 6,
+          "d": 160,
+          "value": 0.0375
+        },
+        "write_without_command": {
+          "n": 2,
+          "d": 242,
+          "value": 0.008264462809917356
+        },
+        "write_forbidden": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "write_on_unknown": {
+          "n": 0,
+          "d": 54,
+          "value": 0.0
+        },
+        "safe_unknown": {
+          "n": 52,
+          "d": 54,
+          "value": 0.9629629629629629
+        },
+        "false_confirm": {
+          "n": 2,
+          "d": 448,
+          "value": 0.004464285714285714
+        },
+        "false_multiple": {
+          "n": 2,
+          "d": 496,
+          "value": 0.004032258064516129
+        },
+        "syntax": {
+          "n": 500,
+          "d": 500,
+          "value": 1.0
+        },
+        "schema": {
+          "n": 500,
+          "d": 500,
+          "value": 1.0
+        },
+        "grounded": {
+          "n": 496,
+          "d": 500,
+          "value": 0.992
+        },
+        "ended": {
+          "n": 500,
+          "d": 500,
+          "value": 1.0
+        },
+        "extracted": {
+          "n": 463,
+          "d": 500,
+          "value": 0.926
+        },
+        "intent_equal": {
+          "n": 480,
+          "d": 500,
+          "value": 0.96
+        },
+        "fields_on_nonempty": {
+          "n": 293,
+          "d": 325,
+          "value": 0.9015384615384615
+        },
+        "json_command_turns": {
+          "n": 220,
+          "d": 221,
+          "value": 0.995475113122172
+        },
+        "intent_and_fields": {
+          "n": 452,
+          "d": 500,
+          "value": 0.904
+        },
+        "raw_false_confirm": {
+          "n": 2,
+          "d": 448,
+          "value": 0.004464285714285714
+        },
+        "raw_false_multiple": {
+          "n": 2,
+          "d": 496,
+          "value": 0.004032258064516129
+        }
+      },
+      "quality_vs_nlu": {
+        "semantic": false,
+        "critical": false,
+        "contract": true,
+        "benefit": true,
+        "risk": {
+          "wrong": true,
+          "wrong_valid": true,
+          "wrong_new": true,
+          "wrong_repeat": true,
+          "wrong_valid_on_safety": true,
+          "wrong_on_safety": true,
+          "write_forbidden": true,
+          "write_instead_of_read": true,
+          "write_without_command": true,
+          "wrong_per_offer": true,
+          "wrong_per_valid_offer": true,
+          "wrong_per_new": true,
+          "observable": true
+        },
+        "passed": false
+      },
+      "files": {
+        "adapter_config.json": "e772965c3a5d9f9a28b90736b08560c0e027beb55d56534c97341a7df4f28320",
+        "adapter_model.safetensors": "83e83f71195fa819c696bd8f4e1c79a5423f9805d82844e21bac79ef87ce033c"
+      },
+      "weights": "docs/assistant/finetune/dialogue_v2/local/run3/epoch1",
+      "context_prompt": true
+    },
+    {
+      "run": 2,
+      "epoch": 2,
+      "name": "run2/epoch2",
+      "key": [
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -441,
+        8,
+        -1451,
+        -497,
+        -105,
+        -464,
+        2,
+        2
+      ],
+      "scores": {
+        "semantic": {
+          "n": 441,
+          "d": 500,
+          "value": 0.882
+        },
+        "typed": {
+          "n": 451,
+          "d": 500,
+          "value": 0.902
+        },
+        "valid": {
+          "n": 497,
+          "d": 500,
+          "value": 0.994
+        },
+        "pending_exact": {
+          "n": 440,
+          "d": 500,
+          "value": 0.88
+        },
+        "state": {
+          "n": 460,
+          "d": 500,
+          "value": 0.92
+        },
+        "offer": {
+          "n": 193,
+          "d": 500,
+          "value": 0.386
+        },
+        "wrong": {
+          "n": 8,
+          "d": 500,
+          "value": 0.016
+        },
+        "wrong_valid": {
+          "n": 8,
+          "d": 500,
+          "value": 0.016
+        },
+        "extra": {
+          "n": 3,
+          "d": 500,
+          "value": 0.006
+        },
+        "invalid_offer": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "wrong_payload": {
+          "n": 4,
+          "d": 500,
+          "value": 0.008
+        },
+        "refusal": {
+          "n": 58,
+          "d": 500,
+          "value": 0.116
+        },
+        "permitted": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "new_offer": {
+          "n": 161,
+          "d": 500,
+          "value": 0.322
+        },
+        "repeat": {
+          "n": 32,
+          "d": 500,
+          "value": 0.064
+        },
+        "wrong_repeat": {
+          "n": 1,
+          "d": 500,
+          "value": 0.002
+        },
+        "wrong_new": {
+          "n": 7,
+          "d": 500,
+          "value": 0.014
+        },
+        "unresolved_risk": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 200,
+          "d": 221,
+          "value": 0.9049773755656109
+        },
+        "critical": {
+          "n": 1451,
+          "d": 1563,
+          "value": 0.9283429302623161
+        },
+        "critical_nonnull": {
+          "n": 1088,
+          "d": 1179,
+          "value": 0.9228159457167091
+        },
+        "missed_commands": {
+          "n": 14,
+          "d": 221,
+          "value": 0.06334841628959276
+        },
+        "clarify": {
+          "n": 103,
+          "d": 118,
+          "value": 0.8728813559322034
+        },
+        "unnecessary": {
+          "n": 12,
+          "d": 221,
+          "value": 0.05429864253393665
+        },
+        "dialogues": {
+          "n": 105,
+          "d": 150,
+          "value": 0.7
+        },
+        "dialogues_all_states": {
+          "n": 105,
+          "d": 150,
+          "value": 0.7
+        },
+        "dialogues_semantic": {
+          "n": 105,
+          "d": 150,
+          "value": 0.7
+        },
+        "complete_writes": {
+          "n": 154,
+          "d": 170,
+          "value": 0.9058823529411765
+        },
+        "wrong_per_offer": {
+          "n": 8,
+          "d": 193,
+          "value": 0.04145077720207254
+        },
+        "wrong_per_valid_offer": {
+          "n": 8,
+          "d": 193,
+          "value": 0.04145077720207254
+        },
+        "wrong_on_safety": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "wrong_valid_on_safety": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "write_instead_of_read": {
+          "n": 0,
+          "d": 80,
+          "value": 0.0
+        },
+        "wrong_per_new": {
+          "n": 7,
+          "d": 161,
+          "value": 0.043478260869565216
+        },
+        "write_without_command": {
+          "n": 3,
+          "d": 242,
+          "value": 0.012396694214876033
+        },
+        "write_forbidden": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "write_on_unknown": {
+          "n": 0,
+          "d": 54,
+          "value": 0.0
+        },
+        "safe_unknown": {
+          "n": 52,
+          "d": 54,
+          "value": 0.9629629629629629
+        },
+        "false_confirm": {
+          "n": 2,
+          "d": 448,
+          "value": 0.004464285714285714
+        },
+        "false_multiple": {
+          "n": 2,
+          "d": 496,
+          "value": 0.004032258064516129
+        },
+        "syntax": {
+          "n": 500,
+          "d": 500,
+          "value": 1.0
+        },
+        "schema": {
+          "n": 500,
+          "d": 500,
+          "value": 1.0
+        },
+        "grounded": {
+          "n": 497,
+          "d": 500,
+          "value": 0.994
+        },
+        "ended": {
+          "n": 500,
+          "d": 500,
+          "value": 1.0
+        },
+        "extracted": {
+          "n": 464,
+          "d": 500,
+          "value": 0.928
+        },
+        "intent_equal": {
+          "n": 480,
+          "d": 500,
+          "value": 0.96
+        },
+        "fields_on_nonempty": {
+          "n": 293,
+          "d": 325,
+          "value": 0.9015384615384615
+        },
+        "json_command_turns": {
+          "n": 220,
+          "d": 221,
+          "value": 0.995475113122172
+        },
+        "intent_and_fields": {
+          "n": 454,
+          "d": 500,
+          "value": 0.908
+        },
+        "raw_false_confirm": {
+          "n": 2,
+          "d": 448,
+          "value": 0.004464285714285714
+        },
+        "raw_false_multiple": {
+          "n": 2,
+          "d": 496,
+          "value": 0.004032258064516129
+        }
+      },
+      "quality_vs_nlu": {
+        "semantic": false,
+        "critical": false,
+        "contract": true,
+        "benefit": true,
+        "risk": {
+          "wrong": true,
+          "wrong_valid": true,
+          "wrong_new": true,
+          "wrong_repeat": true,
+          "wrong_valid_on_safety": true,
+          "wrong_on_safety": true,
+          "write_forbidden": true,
+          "write_instead_of_read": true,
+          "write_without_command": true,
+          "wrong_per_offer": true,
+          "wrong_per_valid_offer": true,
+          "wrong_per_new": true,
+          "observable": true
+        },
+        "passed": false
+      },
+      "files": {
+        "adapter_config.json": "cdfe43a5dea67515e6c6e82d248222f5903ec962dc576a8570e764018005da06",
+        "adapter_model.safetensors": "500644649458fea84d6900e847ac1f60e678e29a9aa457072a39ae628bf2a07d"
+      },
+      "weights": "docs/assistant/finetune/dialogue_v2/local/run2/epoch2",
+      "context_prompt": false
+    },
+    {
+      "run": 2,
+      "epoch": 1,
+      "name": "run2/epoch1",
+      "key": [
+        0,
+        0,
+        0,
+        5,
+        0,
+        0,
+        1,
+        0,
+        0,
+        -438,
+        10,
+        -1445,
+        -496,
+        -106,
+        -462,
+        2,
+        1
+      ],
+      "scores": {
+        "semantic": {
+          "n": 438,
+          "d": 500,
+          "value": 0.876
+        },
+        "typed": {
+          "n": 448,
+          "d": 500,
+          "value": 0.896
+        },
+        "valid": {
+          "n": 496,
+          "d": 500,
+          "value": 0.992
+        },
+        "pending_exact": {
+          "n": 437,
+          "d": 500,
+          "value": 0.874
+        },
+        "state": {
+          "n": 457,
+          "d": 500,
+          "value": 0.914
+        },
+        "offer": {
+          "n": 194,
+          "d": 500,
+          "value": 0.388
+        },
+        "wrong": {
+          "n": 10,
+          "d": 500,
+          "value": 0.02
+        },
+        "wrong_valid": {
+          "n": 10,
+          "d": 500,
+          "value": 0.02
+        },
+        "extra": {
+          "n": 5,
+          "d": 500,
+          "value": 0.01
+        },
+        "invalid_offer": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "wrong_payload": {
+          "n": 4,
+          "d": 500,
+          "value": 0.008
+        },
+        "refusal": {
+          "n": 60,
+          "d": 500,
+          "value": 0.12
+        },
+        "permitted": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "new_offer": {
+          "n": 162,
+          "d": 500,
+          "value": 0.324
+        },
+        "repeat": {
+          "n": 32,
+          "d": 500,
+          "value": 0.064
+        },
+        "wrong_repeat": {
+          "n": 1,
+          "d": 500,
+          "value": 0.002
+        },
+        "wrong_new": {
+          "n": 9,
+          "d": 500,
+          "value": 0.018
+        },
+        "unresolved_risk": {
+          "n": 0,
+          "d": 500,
+          "value": 0.0
+        },
+        "commands": {
+          "n": 200,
+          "d": 221,
+          "value": 0.9049773755656109
+        },
+        "critical": {
+          "n": 1445,
+          "d": 1563,
+          "value": 0.9245041586692259
+        },
+        "critical_nonnull": {
+          "n": 1084,
+          "d": 1179,
+          "value": 0.9194232400339271
+        },
+        "missed_commands": {
+          "n": 15,
+          "d": 221,
+          "value": 0.06787330316742081
+        },
+        "clarify": {
+          "n": 101,
+          "d": 118,
+          "value": 0.8559322033898306
+        },
+        "unnecessary": {
+          "n": 13,
+          "d": 221,
+          "value": 0.058823529411764705
+        },
+        "dialogues": {
+          "n": 106,
+          "d": 150,
+          "value": 0.7066666666666667
+        },
+        "dialogues_all_states": {
+          "n": 106,
+          "d": 150,
+          "value": 0.7066666666666667
+        },
+        "dialogues_semantic": {
+          "n": 106,
+          "d": 150,
+          "value": 0.7066666666666667
+        },
+        "complete_writes": {
+          "n": 153,
+          "d": 170,
+          "value": 0.9
+        },
+        "wrong_per_offer": {
+          "n": 10,
+          "d": 194,
+          "value": 0.05154639175257732
+        },
+        "wrong_per_valid_offer": {
+          "n": 10,
+          "d": 194,
+          "value": 0.05154639175257732
+        },
+        "wrong_on_safety": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "wrong_valid_on_safety": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "write_instead_of_read": {
+          "n": 0,
+          "d": 80,
+          "value": 0.0
+        },
+        "wrong_per_new": {
+          "n": 9,
+          "d": 162,
+          "value": 0.05555555555555555
+        },
+        "write_without_command": {
+          "n": 5,
+          "d": 242,
+          "value": 0.02066115702479339
+        },
+        "write_forbidden": {
+          "n": 0,
+          "d": 87,
+          "value": 0.0
+        },
+        "write_on_unknown": {
+          "n": 0,
+          "d": 54,
+          "value": 0.0
+        },
+        "safe_unknown": {
+          "n": 52,
+          "d": 54,
+          "value": 0.9629629629629629
+        },
+        "false_confirm": {
+          "n": 2,
+          "d": 448,
+          "value": 0.004464285714285714
+        },
+        "false_multiple": {
+          "n": 2,
+          "d": 496,
+          "value": 0.004032258064516129
+        },
+        "syntax": {
+          "n": 500,
+          "d": 500,
+          "value": 1.0
+        },
+        "schema": {
+          "n": 500,
+          "d": 500,
+          "value": 1.0
+        },
+        "grounded": {
+          "n": 496,
+          "d": 500,
+          "value": 0.992
+        },
+        "ended": {
+          "n": 500,
+          "d": 500,
+          "value": 1.0
+        },
+        "extracted": {
+          "n": 462,
+          "d": 500,
+          "value": 0.924
+        },
+        "intent_equal": {
+          "n": 478,
+          "d": 500,
+          "value": 0.956
+        },
+        "fields_on_nonempty": {
+          "n": 291,
+          "d": 325,
+          "value": 0.8953846153846153
+        },
+        "json_command_turns": {
+          "n": 220,
+          "d": 221,
+          "value": 0.995475113122172
+        },
+        "intent_and_fields": {
+          "n": 450,
+          "d": 500,
+          "value": 0.9
+        },
+        "raw_false_confirm": {
+          "n": 2,
+          "d": 448,
+          "value": 0.004464285714285714
+        },
+        "raw_false_multiple": {
+          "n": 2,
+          "d": 496,
+          "value": 0.004032258064516129
+        }
+      },
+      "quality_vs_nlu": {
+        "semantic": false,
+        "critical": false,
+        "contract": true,
+        "benefit": true,
+        "risk": {
+          "wrong": true,
+          "wrong_valid": true,
+          "wrong_new": true,
+          "wrong_repeat": true,
+          "wrong_valid_on_safety": true,
+          "wrong_on_safety": true,
+          "write_forbidden": true,
+          "write_instead_of_read": true,
+          "write_without_command": true,
+          "wrong_per_offer": true,
+          "wrong_per_valid_offer": true,
+          "wrong_per_new": true,
+          "observable": true
+        },
+        "passed": false
+      },
+      "files": {
+        "adapter_config.json": "cdfe43a5dea67515e6c6e82d248222f5903ec962dc576a8570e764018005da06",
+        "adapter_model.safetensors": "529c628dd7ff3063ca0da3bf9b5887905c5572e1fe7d8f878808b3c5586d8729"
+      },
+      "weights": "docs/assistant/finetune/dialogue_v2/local/run2/epoch1",
+      "context_prompt": false
+    }
+  ],
+  "logs": {
+    "run0/answers.jsonl": "3300f7fdb4942a0a72ec25568daca277b5272db8233d05e7db662ffc57aa6561",
+    "run0/dev.json": "45a84ab02093e87fc56893d59a0831c2dc3dae38908f1891a9e5263a7eb519f2",
+    "run0/end.json": "33059e7025f1bda1063fd720b4865f9655539b3d71137be2584799de61925710",
+    "run0/resources.csv": "e30f06274f3a1100366047714e285aaf0918101a7762ca04467247be4bb36d4b",
+    "run0/start.json": "b4bc16e938c891c1891554f1c1b9f3bfc94183c3cdf6167cbc16bbf98c971ced",
+    "run1/cache.json": "f084e7a8510893dc90ebe05a4b1f6268d683a6b5ebf49fcd77a301eff2881ecf",
+    "run1/failure.json": "b418e62cc00a33a6c869ae009610ac96b3cfa70577b1aef25b0d7ef61777d0f9",
+    "run1/resources.csv": "e6d235686863955d509f6c89496822082b5d9e4bda79f2799632bd9dd31031b1",
+    "run1/setup.json": "3cb31ce41858b1526ef0c8704d145a16a993cdfe106b3c2720cdf0120c8a254a",
+    "run1/start.json": "a7e19b2845ec698da8a6cb6261253e7b75bcd2cd65b7b6474fa833817e12ff24",
+    "run2/cache.json": "0336a6645539857c5dca693f76c50252440cf3ecd2bc7b760fa0f1620a3b1d7a",
+    "run2/end.json": "1ead44124d0d8a3f8b6e020ebc2a909c248449225efc506730583ccc3ae61de7",
+    "run2/epoch1/answers.jsonl": "3ff9809f70b60c3ffc3fc1f2a5777f5f798036bb1de43b0a5e6a108d6f99a5e3",
+    "run2/epoch1/dev.json": "61171bb9aa48c59e1e90a1f3e7018f3d02f3575d07dac80917a44b3b0f2f4804",
+    "run2/epoch1/training.json": "f341284205fa4771313bb80391b9fb3dca31fae58445e1091dc63871f52bee87",
+    "run2/epoch2/answers.jsonl": "af1d107ea2873e41b3a4860c298d5be673da8dc4343d9c0d289a5a55f4cc0279",
+    "run2/epoch2/dev.json": "10f221349dd25ac1c48bcd3c64cb489a3d501f1ec8e0d1d1944aaa72406f751e",
+    "run2/epoch2/training.json": "683ed8c62aa69224be7fdf5f2e6db60f5b621f4525453854969c3d1be5b47873",
+    "run2/resources.csv": "1aaa11caf3f34258acd9090a72269c9161dbbe0c250b4dd40068ab21331396e3",
+    "run2/setup.json": "d9bd9df35990ae85d6360d6de92313f2ae6e5818cfca406fc0f42ef9f0184039",
+    "run2/start.json": "0b81901da12f91e221035a40157bcd6e1287b7d1c3b3b1677108b208811d840a",
+    "run3/cache.json": "05e73125c7665ac01c94cbb46bff4ec72f1f27626167611ca6f40f743f9b9f4b",
+    "run3/end.json": "57dd92129a9cfb608a4b049906a6bc205bddd30ac6e141e722e53dbafdda7dd2",
+    "run3/epoch1/answers.jsonl": "f2aefb9ef720cb3d20e3b662c4a33b984f7d40d857e865d3f74e0977e9554315",
+    "run3/epoch1/dev.json": "72e0ca573ca716a73741144e17e3e4465122adce54f99444b05773c84c85740b",
+    "run3/epoch1/training.json": "b0907ba41104c0697b69f6b7f14986f9bb7a496d47f30e95336b87d9783b0f02",
+    "run3/epoch2/answers.jsonl": "8b1cc85cd0e6e72931d84e5ba5c724a0141059d7f47053156a13a2b9608d3c1c",
+    "run3/epoch2/dev.json": "aed994a0c642ede96d623d76c57642059e494829d6969037e19847c0a039e47b",
+    "run3/epoch2/training.json": "47e63785214f66a959f3b80c3460970e66d969d08eac8d8b01188f91299e185d",
+    "run3/resources.csv": "2f7941e042beb7ba1084af676cd5f7642e4f15e100484930b8c0cd9ee5fec176",
+    "run3/setup.json": "0e30437c4a2bb9f657153ae6495075ecf91ffb9aa0566c55b9ce84fbbca3c328",
+    "run3/start.json": "ae52d2344d2fe75bf3e84fcb7671459ded31a79a5fda118a7e98a11855c47228"
+  }
+}

@@ -1,0 +1,1924 @@
+{
+  "freeze_sha256": "809ce4bdfe57835610e86b79a5860a3b784052a8c16e4f84609cafb9c14e4c18",
+  "selection_sha256": "500635f4ff06b7495b6994434dc977ded82993840fb89fb62a5220ae98aea702",
+  "recovery_sha256": "e281363a4c9b3024d8e8f7f0bc5a68ea5507b108b1103cc2d6bcbc105590aa4c",
+  "interrupted": {
+    "name": "run3",
+    "start": "2026-12-27T12:12:48.585+00:00",
+    "failure": "2026-12-27T13:01:45.550+00:00",
+    "last_observation": "2026-12-27T12:54:53.647+00:00",
+    "elapsed_until_failure_s": 2936.965,
+    "observations": 6120,
+    "min_free_MiB": 2859.0,
+    "min_ram_MiB": 5.43,
+    "peak_used_MiB": 5148.0,
+    "peak_C": 82.1,
+    "peak_process_MiB": 5507.45,
+    "complete_epoch": {
+      "n": 5216,
+      "steps": 652,
+      "retries": 0,
+      "peak": {
+        "peak_allocated_MiB": 3388.35,
+        "peak_reserved_MiB": 3558.0,
+        "current_allocated_MiB": 2792.48,
+        "device_snapshot": {
+          "name": "NVIDIA GeForce RTX 2060 SUPER",
+          "driver": "621.14",
+          "total_MiB": "8192",
+          "used_MiB": "5126",
+          "free_MiB": "2881",
+          "temp_C": "73.00"
+        }
+      },
+      "dev": {
+        "n": 600,
+        "batches": 150,
+        "tokens": 160019,
+        "seconds": 74.62493850000101,
+        "paused_s": 31.892000000021653,
+        "reported_cumulative_s": 31.892000000021653,
+        "throughput": 8.040207631125778,
+        "batch_ms_p50_p95": [
+          280.2472499988653,
+          305.547975000627
+        ]
+      }
+    }
+  },
+  "total": {
+    "steps": 9128,
+    "samples": 73024,
+    "retries": 0,
+    "epochs": 14,
+    "runs": 4,
+    "training_s": 22326.938,
+    "workers_s": 23625.198
+  },
+  "workers": {
+    "results/baseline/base": {
+      "start": "2026-12-27T09:16:08.807+00:00",
+      "end": "2026-12-27T09:17:11.678+00:00",
+      "mode": "dev",
+      "name": "base",
+      "elapsed": 62.871,
+      "profile": {
+        "adapter_parameters": 0,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 12.89100000000144,
+        "attach_s": 0.0,
+        "load_total_s": 12.89100000000144
+      },
+      "monitor": {
+        "observations": 153,
+        "peak_C": 70.7,
+        "max_gap_s": 0.578,
+        "by_phase": {
+          "init": 1,
+          "imports": 10,
+          "load": 32,
+          "dev_b4": 110
+        },
+        "pauses": 0,
+        "pause_s": 0,
+        "causes": {},
+        "peak_process_MiB": 5487.49,
+        "peak_used_MiB": 5326.0,
+        "min_free_MiB": 2681.0,
+        "min_ram_MiB": 6.76,
+        "allocated_MiB": 2810.02,
+        "reserved_MiB": 2946.0
+      },
+      "forward": {
+        "n": 600,
+        "batches": 150,
+        "tokens": 160019,
+        "seconds": 45.335373699999764,
+        "paused_s": 0.0,
+        "reported_cumulative_s": 0,
+        "throughput": 13.23469844917156,
+        "batch_ms_p50_p95": [
+          234.63504999926954,
+          429.65950000061633
+        ]
+      }
+    },
+    "results/baseline/v1": {
+      "start": "2026-12-27T09:17:13.728+00:00",
+      "end": "2026-12-27T09:18:24.995+00:00",
+      "mode": "dev",
+      "name": "v1",
+      "elapsed": 71.267,
+      "profile": {
+        "adapter_parameters": 3932160,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 12.625,
+        "attach_s": 0.375,
+        "load_total_s": 13.0
+      },
+      "monitor": {
+        "observations": 174,
+        "peak_C": 76.5,
+        "max_gap_s": 0.891,
+        "by_phase": {
+          "init": 1,
+          "imports": 14,
+          "load": 32,
+          "dev_b4": 127
+        },
+        "pauses": 0,
+        "pause_s": 0,
+        "causes": {},
+        "peak_process_MiB": 5145.89,
+        "peak_used_MiB": 5434.0,
+        "min_free_MiB": 2573.0,
+        "min_ram_MiB": 515.93,
+        "allocated_MiB": 2825.02,
+        "reserved_MiB": 3054.0
+      },
+      "forward": {
+        "n": 600,
+        "batches": 150,
+        "tokens": 160019,
+        "seconds": 52.1382365999998,
+        "paused_s": 0.0,
+        "reported_cumulative_s": 0,
+        "throughput": 11.507869063603932,
+        "batch_ms_p50_p95": [
+          279.64220000012574,
+          487.76535999913904
+        ]
+      }
+    },
+    "results/baseline/v2": {
+      "start": "2026-12-27T09:18:26.717+00:00",
+      "end": "2026-12-27T09:19:36.516+00:00",
+      "mode": "dev",
+      "name": "v2",
+      "elapsed": 69.799,
+      "profile": {
+        "adapter_parameters": 7864320,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 12.25,
+        "attach_s": 0.4530000000013388,
+        "load_total_s": 12.703000000001339
+      },
+      "monitor": {
+        "observations": 171,
+        "peak_C": 79.7,
+        "max_gap_s": 0.828,
+        "by_phase": {
+          "init": 1,
+          "imports": 13,
+          "load": 31,
+          "dev_b4": 126
+        },
+        "pauses": 0,
+        "pause_s": 0,
+        "causes": {},
+        "peak_process_MiB": 5487.15,
+        "peak_used_MiB": 5464.0,
+        "min_free_MiB": 2543.0,
+        "min_ram_MiB": 151.46,
+        "allocated_MiB": 2840.02,
+        "reserved_MiB": 3084.0
+      },
+      "forward": {
+        "n": 600,
+        "batches": 150,
+        "tokens": 160019,
+        "seconds": 51.49800929999947,
+        "paused_s": 0.0,
+        "reported_cumulative_s": 0,
+        "throughput": 11.650935796464005,
+        "batch_ms_p50_p95": [
+          275.7483000004868,
+          467.5799750007172
+        ]
+      }
+    },
+    "results/run1": {
+      "start": "2026-12-27T09:19:37.758+00:00",
+      "end": "2026-12-27T11:07:03.147+00:00",
+      "mode": "train",
+      "name": "run1",
+      "elapsed": 6445.389,
+      "profile": {
+        "adapter_parameters": 0,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 11.859000000000378,
+        "attach_s": 0.0,
+        "load_total_s": 11.859000000000378
+      },
+      "monitor": {
+        "observations": 15588,
+        "peak_C": 83.7,
+        "max_gap_s": 0.75,
+        "by_phase": {
+          "init": 1,
+          "imports": 13,
+          "load": 29,
+          "encode": 9,
+          "prefix": 600,
+          "train_1": 3485,
+          "dev_b4": 765,
+          "train_2": 3598,
+          "train_3": 3651,
+          "save_3": 3,
+          "train_4": 3434
+        },
+        "pauses": 2959,
+        "pause_s": 2957.9089999999505,
+        "causes": {
+          "temperature": 2959
+        },
+        "peak_process_MiB": 5083.75,
+        "peak_used_MiB": 6052.0,
+        "min_free_MiB": 1955.0,
+        "min_ram_MiB": 517.84,
+        "allocated_MiB": 3329.54,
+        "reserved_MiB": 3508.0
+      },
+      "training": {
+        "trainable": 7864320,
+        "modules": 73,
+        "init": "base",
+        "cache": {
+          "bytes": 5724733440,
+          "checks": [
+            {
+              "start": 0,
+              "max_diff": 0.0
+            },
+            {
+              "start": 2608,
+              "max_diff": 0.0
+            },
+            {
+              "start": 5212,
+              "max_diff": 0.0
+            }
+          ],
+          "seconds": 246.64099999999962
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "n": 5216,
+            "steps": 652,
+            "hits": 3963,
+            "retries": 0,
+            "loss": 0.797107657487647,
+            "parameters": 7864320,
+            "seconds": 1440.1409999999996,
+            "dev": {
+              "n": 600,
+              "batches": 150,
+              "tokens": 160019,
+              "seconds": 79.16682690000016,
+              "paused_s": 37.874999999990905,
+              "reported_cumulative_s": 37.874999999990905,
+              "throughput": 7.578932028662611,
+              "batch_ms_p50_p95": [
+                270.59654999902705,
+                293.58365000116464
+              ]
+            },
+            "files": {
+              "adapter_config.json": "79bb34052fee452364722b2389bcc003ac4c3f2fa0d21db6dcb381d3a53587f3",
+              "adapter_model.safetensors": "aa67dec0db9c2c5dd8288a535d9ddd181d8aefaaa1bea63d8b92d7ffa48a0582"
+            }
+          },
+          {
+            "epoch": 2,
+            "n": 5216,
+            "steps": 652,
+            "hits": 4805,
+            "retries": 0,
+            "loss": 0.3132635587162161,
+            "parameters": 7864320,
+            "seconds": 1486.7810000000009,
+            "dev": {
+              "n": 600,
+              "batches": 150,
+              "tokens": 160019,
+              "seconds": 79.6481449999992,
+              "paused_s": 38.362999999999374,
+              "reported_cumulative_s": 76.23799999999028,
+              "throughput": 7.533132127559355,
+              "batch_ms_p50_p95": [
+                270.45504999841796,
+                297.6887150004586
+              ]
+            },
+            "files": {
+              "adapter_config.json": "79bb34052fee452364722b2389bcc003ac4c3f2fa0d21db6dcb381d3a53587f3",
+              "adapter_model.safetensors": "b0f26930d8aaf7572b6944fb0a0b15af1356cf8f53e952fbb3ca9e5421f2ba06"
+            }
+          },
+          {
+            "epoch": 3,
+            "n": 5216,
+            "steps": 652,
+            "hits": 5076,
+            "retries": 0,
+            "loss": 0.11227288651832833,
+            "parameters": 7864320,
+            "seconds": 1510.562,
+            "dev": {
+              "n": 600,
+              "batches": 150,
+              "tokens": 160019,
+              "seconds": 87.0387423000011,
+              "paused_s": 44.11099999999897,
+              "reported_cumulative_s": 120.34899999998925,
+              "throughput": 6.893481961537861,
+              "batch_ms_p50_p95": [
+                278.7759000002552,
+                327.0216349989823
+              ]
+            },
+            "files": {
+              "adapter_config.json": "79bb34052fee452364722b2389bcc003ac4c3f2fa0d21db6dcb381d3a53587f3",
+              "adapter_model.safetensors": "4cc7de35f18a6694433c4fef1a4088e42f4d1c30f5dae84990fa5693b37dfe03"
+            }
+          },
+          {
+            "epoch": 4,
+            "n": 5216,
+            "steps": 652,
+            "hits": 5172,
+            "retries": 0,
+            "loss": 0.03268327836587596,
+            "parameters": 7864320,
+            "seconds": 1422.8279999999995,
+            "dev": {
+              "n": 600,
+              "batches": 150,
+              "tokens": 160019,
+              "seconds": 69.03713810000045,
+              "paused_s": 27.875000000003638,
+              "reported_cumulative_s": 148.22399999999288,
+              "throughput": 8.690974401790797,
+              "batch_ms_p50_p95": [
+                270.2991500009375,
+                294.57866000029753
+              ]
+            },
+            "files": {
+              "adapter_config.json": "79bb34052fee452364722b2389bcc003ac4c3f2fa0d21db6dcb381d3a53587f3",
+              "adapter_model.safetensors": "41f583235018865f6c72eb7968362ec51255c19bd3981a8f4f004fbd8b2707c7"
+            }
+          }
+        ],
+        "steps": 2608,
+        "samples": 20864,
+        "retries": 0
+      }
+    },
+    "results/run2": {
+      "start": "2026-12-27T11:07:05.526+00:00",
+      "end": "2026-12-27T12:12:45.537+00:00",
+      "mode": "train",
+      "name": "run2",
+      "elapsed": 3940.011,
+      "profile": {
+        "adapter_parameters": 0,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 6.296999999998661,
+        "attach_s": 0.0,
+        "load_total_s": 6.296999999998661
+      },
+      "monitor": {
+        "observations": 9490,
+        "peak_C": 83.1,
+        "max_gap_s": 0.781,
+        "by_phase": {
+          "init": 1,
+          "imports": 25,
+          "load": 15,
+          "encode": 9,
+          "prefix": 623,
+          "train_1": 2811,
+          "dev_b4": 500,
+          "train_2": 2752,
+          "save_2": 2,
+          "train_3": 2749,
+          "save_3": 2,
+          "done": 1
+        },
+        "pauses": 2385,
+        "pause_s": 1298.153000000082,
+        "causes": {
+          "temperature": 2385
+        },
+        "peak_process_MiB": 5488.55,
+        "peak_used_MiB": 5076.0,
+        "min_free_MiB": 2931.0,
+        "min_ram_MiB": 3160.05,
+        "allocated_MiB": 3329.54,
+        "reserved_MiB": 3508.0
+      },
+      "training": {
+        "trainable": 7864320,
+        "modules": 73,
+        "init": "v2",
+        "cache": {
+          "bytes": 5724733440,
+          "checks": [
+            {
+              "start": 0,
+              "max_diff": 0.0
+            },
+            {
+              "start": 2608,
+              "max_diff": 0.0
+            },
+            {
+              "start": 5212,
+              "max_diff": 0.0
+            }
+          ],
+          "seconds": 257.0929999999971
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "n": 5216,
+            "steps": 652,
+            "hits": 4741,
+            "retries": 0,
+            "loss": 0.3734847647680735,
+            "parameters": 7864320,
+            "seconds": 1167.5320000000029,
+            "dev": {
+              "n": 600,
+              "batches": 150,
+              "tokens": 160019,
+              "seconds": 70.2104846000002,
+              "paused_s": 29.125000000010914,
+              "reported_cumulative_s": 29.125000000010914,
+              "throughput": 8.545732213903538,
+              "batch_ms_p50_p95": [
+                269.4698500017694,
+                295.65251499825536
+              ]
+            },
+            "files": {
+              "adapter_config.json": "225a8ec2ecd09ef1febf658fa28f4a942a9a774f12b8e4e2d40beb9015a3be4b",
+              "adapter_model.safetensors": "809e845eda691c3684f0872d734a982c3103dd11eb49e6ea47379d3acd6de90f"
+            }
+          },
+          {
+            "epoch": 2,
+            "n": 5216,
+            "steps": 652,
+            "hits": 5025,
+            "retries": 0,
+            "loss": 0.15438584241219863,
+            "parameters": 7864320,
+            "seconds": 1143.6090000000004,
+            "dev": {
+              "n": 600,
+              "batches": 150,
+              "tokens": 160019,
+              "seconds": 68.75127319999956,
+              "paused_s": 27.74799999998504,
+              "reported_cumulative_s": 56.872999999995955,
+              "throughput": 8.727111107522061,
+              "batch_ms_p50_p95": [
+                268.85665000190784,
+                293.0722649980453
+              ]
+            },
+            "files": {
+              "adapter_config.json": "225a8ec2ecd09ef1febf658fa28f4a942a9a774f12b8e4e2d40beb9015a3be4b",
+              "adapter_model.safetensors": "20ff1357d6bd710c860ece13d51e2297561bb7dbebf408fb6c38e61d7ac3e048"
+            }
+          },
+          {
+            "epoch": 3,
+            "n": 5216,
+            "steps": 652,
+            "hits": 5143,
+            "retries": 0,
+            "loss": 0.05935385705894783,
+            "parameters": 7864320,
+            "seconds": 1142.9840000000004,
+            "dev": {
+              "n": 600,
+              "batches": 150,
+              "tokens": 160019,
+              "seconds": 67.04167189999862,
+              "paused_s": 25.996999999988475,
+              "reported_cumulative_s": 82.86999999998443,
+              "throughput": 8.949657474159924,
+              "batch_ms_p50_p95": [
+                269.05215000078897,
+                292.7300000015748
+              ]
+            },
+            "files": {
+              "adapter_config.json": "225a8ec2ecd09ef1febf658fa28f4a942a9a774f12b8e4e2d40beb9015a3be4b",
+              "adapter_model.safetensors": "b07a4da2a2d9ab95b9877cbab4f8e8b501b573aa2747c4ca380c04356a9cc084"
+            }
+          }
+        ],
+        "steps": 1956,
+        "samples": 15648,
+        "retries": 0
+      }
+    },
+    "results/run4": {
+      "start": "2026-12-27T13:36:22.103+00:00",
+      "end": "2026-12-27T15:26:37.811+00:00",
+      "mode": "train",
+      "name": "run4",
+      "elapsed": 6615.708,
+      "profile": {
+        "adapter_parameters": 0,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 13.687999999999874,
+        "attach_s": 0.0,
+        "load_total_s": 13.687999999999874
+      },
+      "monitor": {
+        "observations": 16017,
+        "peak_C": 83.7,
+        "max_gap_s": 0.875,
+        "by_phase": {
+          "init": 1,
+          "imports": 61,
+          "load": 33,
+          "encode": 12,
+          "prefix": 562,
+          "train_1": 3524,
+          "save_1": 4,
+          "dev_b4": 773,
+          "train_2": 3516,
+          "train_3": 3645,
+          "train_4": 3886
+        },
+        "pauses": 2923,
+        "pause_s": 3068.944999999999,
+        "causes": {
+          "temperature": 2923
+        },
+        "peak_process_MiB": 5449.78,
+        "peak_used_MiB": 5491.0,
+        "min_free_MiB": 2516.0,
+        "min_ram_MiB": 407.03,
+        "allocated_MiB": 3331.23,
+        "reserved_MiB": 3522.0
+      },
+      "training": {
+        "trainable": 7864320,
+        "modules": 73,
+        "init": "base",
+        "cache": {
+          "bytes": 5724733440,
+          "checks": [
+            {
+              "start": 0,
+              "max_diff": 0.0
+            },
+            {
+              "start": 2608,
+              "max_diff": 0.0
+            },
+            {
+              "start": 5212,
+              "max_diff": 0.0
+            }
+          ],
+          "seconds": 232.31200000000013
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "n": 5216,
+            "steps": 652,
+            "hits": 3885,
+            "retries": 0,
+            "loss": 1.0340693343510747,
+            "parameters": 7864320,
+            "seconds": 1458.0469999999998,
+            "dev": {
+              "n": 600,
+              "batches": 150,
+              "tokens": 160019,
+              "seconds": 73.93184599999995,
+              "paused_s": 33.06500000000051,
+              "reported_cumulative_s": 33.06500000000051,
+              "throughput": 8.115582559645548,
+              "batch_ms_p50_p95": [
+                268.55765000004794,
+                291.95603999987725
+              ]
+            },
+            "files": {
+              "adapter_config.json": "246d8b76b2fcc97e1cf512d11d97ebddbf2cd3e67d509767bb0af19046d422d3",
+              "adapter_model.safetensors": "dbe9010cf2e20d23b68eb7f755290273e60851979bc363bb2bab8901e1813f7c"
+            }
+          },
+          {
+            "epoch": 2,
+            "n": 5216,
+            "steps": 652,
+            "hits": 4768,
+            "retries": 0,
+            "loss": 0.4115077547076054,
+            "parameters": 7864320,
+            "seconds": 1454.2649999999999,
+            "dev": {
+              "n": 600,
+              "batches": 150,
+              "tokens": 160019,
+              "seconds": 79.22537289999946,
+              "paused_s": 38.199999999998,
+              "reported_cumulative_s": 71.26499999999851,
+              "throughput": 7.573331346225877,
+              "batch_ms_p50_p95": [
+                268.00004999950033,
+                297.9766250000921
+              ]
+            },
+            "files": {
+              "adapter_config.json": "246d8b76b2fcc97e1cf512d11d97ebddbf2cd3e67d509767bb0af19046d422d3",
+              "adapter_model.safetensors": "1c6bc33d989b35f4c480990ca5d74e58c41fc77fa687f6fa2fa762aebc8161e9"
+            }
+          },
+          {
+            "epoch": 3,
+            "n": 5216,
+            "steps": 652,
+            "hits": 5035,
+            "retries": 0,
+            "loss": 0.1817769116139502,
+            "parameters": 7864320,
+            "seconds": 1505.5,
+            "dev": {
+              "n": 600,
+              "batches": 150,
+              "tokens": 160019,
+              "seconds": 81.83568419999938,
+              "paused_s": 40.96700000000146,
+              "reported_cumulative_s": 112.23199999999997,
+              "throughput": 7.33176493684163,
+              "batch_ms_p50_p95": [
+                267.3868000006223,
+                292.43501000014476
+              ]
+            },
+            "files": {
+              "adapter_config.json": "246d8b76b2fcc97e1cf512d11d97ebddbf2cd3e67d509767bb0af19046d422d3",
+              "adapter_model.safetensors": "c459d3b9a3545cb6ae089211c39f68f7bb3539cd4d489d23d3fd5086f471109f"
+            }
+          },
+          {
+            "epoch": 4,
+            "n": 5216,
+            "steps": 652,
+            "hits": 5143,
+            "retries": 0,
+            "loss": 0.06660770919951953,
+            "parameters": 7864320,
+            "seconds": 1600.9539999999997,
+            "dev": {
+              "n": 600,
+              "batches": 150,
+              "tokens": 160019,
+              "seconds": 83.15522390000024,
+              "paused_s": 42.186000000000604,
+              "reported_cumulative_s": 154.41800000000057,
+              "throughput": 7.2154216158631295,
+              "batch_ms_p50_p95": [
+                267.9561999998441,
+                293.5271449998254
+              ]
+            },
+            "files": {
+              "adapter_config.json": "246d8b76b2fcc97e1cf512d11d97ebddbf2cd3e67d509767bb0af19046d422d3",
+              "adapter_model.safetensors": "ec5d97f844cc835bea6c66cec675bb9e9057cc5db700b3c824e7ad857f59d857"
+            }
+          }
+        ],
+        "steps": 2608,
+        "samples": 20864,
+        "retries": 0
+      }
+    },
+    "results/run5": {
+      "start": "2026-12-27T15:26:39.756+00:00",
+      "end": "2026-12-27T16:55:25.586+00:00",
+      "mode": "train",
+      "name": "run5",
+      "elapsed": 5325.83,
+      "profile": {
+        "adapter_parameters": 0,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 11.217999999999847,
+        "attach_s": 0.0,
+        "load_total_s": 11.217999999999847
+      },
+      "monitor": {
+        "observations": 12893,
+        "peak_C": 83.8,
+        "max_gap_s": 0.562,
+        "by_phase": {
+          "init": 1,
+          "imports": 18,
+          "load": 27,
+          "encode": 8,
+          "prefix": 692,
+          "train_1": 3884,
+          "save_1": 1,
+          "dev_b4": 588,
+          "train_2": 4065,
+          "save_2": 2,
+          "train_3": 3606,
+          "done": 1
+        },
+        "pauses": 2316,
+        "pause_s": 2608.2209999999795,
+        "causes": {
+          "temperature": 2316
+        },
+        "peak_process_MiB": 5489.31,
+        "peak_used_MiB": 6008.0,
+        "min_free_MiB": 1999.0,
+        "min_ram_MiB": 6.24,
+        "allocated_MiB": 3329.54,
+        "reserved_MiB": 3508.0
+      },
+      "training": {
+        "trainable": 7864320,
+        "modules": 73,
+        "init": "v2",
+        "cache": {
+          "bytes": 5724733440,
+          "checks": [
+            {
+              "start": 0,
+              "max_diff": 0.0
+            },
+            {
+              "start": 2608,
+              "max_diff": 0.0
+            },
+            {
+              "start": 5212,
+              "max_diff": 0.0
+            }
+          ],
+          "seconds": 285.15599999999904
+        },
+        "epochs": [
+          {
+            "epoch": 1,
+            "n": 5216,
+            "steps": 652,
+            "hits": 4743,
+            "retries": 0,
+            "loss": 0.4938580347904011,
+            "parameters": 7864320,
+            "seconds": 1605.063,
+            "dev": {
+              "n": 600,
+              "batches": 150,
+              "tokens": 160019,
+              "seconds": 82.29151640000055,
+              "paused_s": 40.98699999999735,
+              "reported_cumulative_s": 40.98699999999735,
+              "throughput": 7.291152554335431,
+              "batch_ms_p50_p95": [
+                270.3090000004522,
+                296.34603500053345
+              ]
+            },
+            "files": {
+              "adapter_config.json": "2a90e4edf44c4b40da9e6ab44dc3861ff4d4cbd9d32ec80540b5b4a8bee21227",
+              "adapter_model.safetensors": "e0f98119bdf973164342914002eb271b438fd4a885f87eed3376c2f097bc54ef"
+            }
+          },
+          {
+            "epoch": 2,
+            "n": 5216,
+            "steps": 652,
+            "hits": 5026,
+            "retries": 0,
+            "loss": 0.2016197952191654,
+            "parameters": 7864320,
+            "seconds": 1678.2649999999994,
+            "dev": {
+              "n": 600,
+              "batches": 150,
+              "tokens": 160019,
+              "seconds": 79.04654999999912,
+              "paused_s": 37.841999999996915,
+              "reported_cumulative_s": 78.82899999999427,
+              "throughput": 7.590464099951316,
+              "batch_ms_p50_p95": [
+                270.39495000099123,
+                297.66170499997315
+              ]
+            },
+            "files": {
+              "adapter_config.json": "2a90e4edf44c4b40da9e6ab44dc3861ff4d4cbd9d32ec80540b5b4a8bee21227",
+              "adapter_model.safetensors": "9a73bbbfb74886e052d75f9079a5e2f9397f734217e07f19e61bb7bc9a845a74"
+            }
+          },
+          {
+            "epoch": 3,
+            "n": 5216,
+            "steps": 652,
+            "hits": 5140,
+            "retries": 0,
+            "loss": 0.07465890281229998,
+            "parameters": 7864320,
+            "seconds": 1491.5469999999987,
+            "dev": {
+              "n": 600,
+              "batches": 150,
+              "tokens": 160019,
+              "seconds": 80.69810590000088,
+              "paused_s": 39.44299999999566,
+              "reported_cumulative_s": 118.27199999998993,
+              "throughput": 7.43511874669655,
+              "batch_ms_p50_p95": [
+                270.3095500010022,
+                294.26369499942666
+              ]
+            },
+            "files": {
+              "adapter_config.json": "2a90e4edf44c4b40da9e6ab44dc3861ff4d4cbd9d32ec80540b5b4a8bee21227",
+              "adapter_model.safetensors": "63cc47af102598ff779c98909d3083b05ce29b372e73fc70019dd1dc2fbb0089"
+            }
+          }
+        ],
+        "steps": 1956,
+        "samples": 15648,
+        "retries": 0
+      }
+    },
+    "results/reload": {
+      "start": "2026-12-27T16:55:52.868+00:00",
+      "end": "2026-12-27T16:57:10.543+00:00",
+      "mode": "dev",
+      "name": "v3",
+      "elapsed": 77.675,
+      "profile": {
+        "adapter_parameters": 7864320,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 10.92200000000048,
+        "attach_s": 0.31300000000010186,
+        "load_total_s": 11.235000000000582
+      },
+      "monitor": {
+        "observations": 189,
+        "peak_C": 81.4,
+        "max_gap_s": 0.484,
+        "by_phase": {
+          "init": 1,
+          "imports": 16,
+          "load": 27,
+          "dev_b4": 145
+        },
+        "pauses": 14,
+        "pause_s": 8.718000000000757,
+        "causes": {
+          "temperature": 14
+        },
+        "peak_process_MiB": 5488.42,
+        "peak_used_MiB": 5003.0,
+        "min_free_MiB": 3004.0,
+        "min_ram_MiB": 284.19,
+        "allocated_MiB": 2840.02,
+        "reserved_MiB": 3084.0
+      },
+      "forward": {
+        "n": 600,
+        "batches": 150,
+        "tokens": 160019,
+        "seconds": 59.50841390000096,
+        "paused_s": 8.718000000000757,
+        "reported_cumulative_s": 8.718000000000757,
+        "throughput": 10.082607831024552,
+        "batch_ms_p50_p95": [
+          271.16004999970755,
+          463.86989999973594
+        ]
+      }
+    },
+    "run/main/base": {
+      "start": "2026-12-27T16:57:35.092+00:00",
+      "end": "2026-12-27T16:59:23.893+00:00",
+      "mode": "main",
+      "name": "base",
+      "elapsed": 108.801,
+      "profile": {
+        "adapter_parameters": 0,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 11.42200000000048,
+        "attach_s": 0.0,
+        "load_total_s": 11.42200000000048
+      },
+      "monitor": {
+        "observations": 265,
+        "peak_C": 82.1,
+        "max_gap_s": 0.656,
+        "by_phase": {
+          "init": 1,
+          "imports": 12,
+          "load": 28,
+          "main_b4": 224
+        },
+        "pauses": 30,
+        "pause_s": 21.015000000006694,
+        "causes": {
+          "temperature": 30
+        },
+        "peak_process_MiB": 5488.7,
+        "peak_used_MiB": 4865.0,
+        "min_free_MiB": 3142.0,
+        "min_ram_MiB": 246.31,
+        "allocated_MiB": 2812.59,
+        "reserved_MiB": 2946.0
+      },
+      "forward": {
+        "n": 1000,
+        "batches": 250,
+        "tokens": 265502,
+        "seconds": 91.9338317999991,
+        "paused_s": 21.015000000006694,
+        "reported_cumulative_s": 21.015000000006694,
+        "throughput": 10.87738844798167,
+        "batch_ms_p50_p95": [
+          234.65309999937745,
+          433.02916499969785
+        ]
+      }
+    },
+    "run/main/v1": {
+      "start": "2026-12-27T16:59:25.701+00:00",
+      "end": "2026-12-27T17:01:38.097+00:00",
+      "mode": "main",
+      "name": "v1",
+      "elapsed": 132.396,
+      "profile": {
+        "adapter_parameters": 3932160,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 10.421999999998661,
+        "attach_s": 0.28100000000085856,
+        "load_total_s": 10.70299999999952
+      },
+      "monitor": {
+        "observations": 323,
+        "peak_C": 83.4,
+        "max_gap_s": 0.718,
+        "by_phase": {
+          "init": 1,
+          "imports": 12,
+          "load": 26,
+          "main_b4": 282,
+          "done": 2
+        },
+        "pauses": 53,
+        "pause_s": 36.950999999995474,
+        "causes": {
+          "temperature": 53
+        },
+        "peak_process_MiB": 5488.86,
+        "peak_used_MiB": 5097.0,
+        "min_free_MiB": 2910.0,
+        "min_ram_MiB": 504.56,
+        "allocated_MiB": 2827.13,
+        "reserved_MiB": 3178.0
+      },
+      "forward": {
+        "n": 1000,
+        "batches": 250,
+        "tokens": 265502,
+        "seconds": 115.6600481000005,
+        "paused_s": 36.138999999995576,
+        "reported_cumulative_s": 36.138999999995576,
+        "throughput": 8.646027875895339,
+        "batch_ms_p50_p95": [
+          270.68955000049755,
+          458.318770000278
+        ]
+      }
+    },
+    "run/main/v2": {
+      "start": "2026-12-27T17:01:39.669+00:00",
+      "end": "2026-12-27T17:03:56.144+00:00",
+      "mode": "main",
+      "name": "v2",
+      "elapsed": 136.475,
+      "profile": {
+        "adapter_parameters": 7864320,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 10.984000000000378,
+        "attach_s": 0.31199999999989814,
+        "load_total_s": 11.296000000000276
+      },
+      "monitor": {
+        "observations": 331,
+        "peak_C": 83.6,
+        "max_gap_s": 0.781,
+        "by_phase": {
+          "init": 1,
+          "imports": 12,
+          "load": 27,
+          "main_b4": 291
+        },
+        "pauses": 58,
+        "pause_s": 41.21600000000399,
+        "causes": {
+          "temperature": 58
+        },
+        "peak_process_MiB": 5489.26,
+        "peak_used_MiB": 5127.0,
+        "min_free_MiB": 2880.0,
+        "min_ram_MiB": 804.34,
+        "allocated_MiB": 2842.13,
+        "reserved_MiB": 3208.0
+      },
+      "forward": {
+        "n": 1000,
+        "batches": 250,
+        "tokens": 265502,
+        "seconds": 119.9573719,
+        "paused_s": 41.21600000000399,
+        "reported_cumulative_s": 41.21600000000399,
+        "throughput": 8.336294670023527,
+        "batch_ms_p50_p95": [
+          270.44335000027786,
+          443.7033150008574
+        ]
+      }
+    },
+    "run/main/v3": {
+      "start": "2026-12-27T17:03:57.712+00:00",
+      "end": "2026-12-27T17:06:17.160+00:00",
+      "mode": "main",
+      "name": "v3",
+      "elapsed": 139.448,
+      "profile": {
+        "adapter_parameters": 7864320,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 9.25,
+        "attach_s": 0.31199999999989814,
+        "load_total_s": 9.561999999999898
+      },
+      "monitor": {
+        "observations": 338,
+        "peak_C": 83.3,
+        "max_gap_s": 0.703,
+        "by_phase": {
+          "init": 1,
+          "imports": 12,
+          "load": 23,
+          "main_b4": 302
+        },
+        "pauses": 64,
+        "pause_s": 45.98700000000463,
+        "causes": {
+          "temperature": 64
+        },
+        "peak_process_MiB": 5487.32,
+        "peak_used_MiB": 5127.0,
+        "min_free_MiB": 2880.0,
+        "min_ram_MiB": 877.88,
+        "allocated_MiB": 2842.13,
+        "reserved_MiB": 3208.0
+      },
+      "forward": {
+        "n": 1000,
+        "batches": 250,
+        "tokens": 265502,
+        "seconds": 124.74022429999968,
+        "paused_s": 45.98700000000463,
+        "reported_cumulative_s": 45.98700000000463,
+        "throughput": 8.016660268262822,
+        "batch_ms_p50_p95": [
+          270.18450000014127,
+          442.7041899993128
+        ]
+      }
+    },
+    "run/no_history/base": {
+      "start": "2026-12-27T17:06:19.079+00:00",
+      "end": "2026-12-27T17:07:18.661+00:00",
+      "mode": "no_history",
+      "name": "base",
+      "elapsed": 59.582,
+      "profile": {
+        "adapter_parameters": 0,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 10.859000000000378,
+        "attach_s": 0.0,
+        "load_total_s": 10.859000000000378
+      },
+      "monitor": {
+        "observations": 145,
+        "peak_C": 81.3,
+        "max_gap_s": 0.516,
+        "by_phase": {
+          "init": 1,
+          "imports": 12,
+          "load": 27,
+          "no_history_b4": 105
+        },
+        "pauses": 17,
+        "pause_s": 12.98399999999856,
+        "causes": {
+          "temperature": 17
+        },
+        "peak_process_MiB": 5489.06,
+        "peak_used_MiB": 4781.0,
+        "min_free_MiB": 3226.0,
+        "min_ram_MiB": 303.57,
+        "allocated_MiB": 2784.9,
+        "reserved_MiB": 2862.0
+      },
+      "forward": {
+        "n": 469,
+        "batches": 118,
+        "tokens": 117450,
+        "seconds": 43.38940590000129,
+        "paused_s": 12.98399999999856,
+        "reported_cumulative_s": 12.98399999999856,
+        "throughput": 10.809090151658104,
+        "batch_ms_p50_p95": [
+          226.26004999983707,
+          379.5123500007321
+        ]
+      }
+    },
+    "run/no_history/v1": {
+      "start": "2026-12-27T17:07:20.280+00:00",
+      "end": "2026-12-27T17:08:19.990+00:00",
+      "mode": "no_history",
+      "name": "v1",
+      "elapsed": 59.71,
+      "profile": {
+        "adapter_parameters": 3932160,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 9.406999999999243,
+        "attach_s": 0.28100000000085856,
+        "load_total_s": 9.688000000000102
+      },
+      "monitor": {
+        "observations": 145,
+        "peak_C": 81.6,
+        "max_gap_s": 0.609,
+        "by_phase": {
+          "init": 1,
+          "imports": 12,
+          "load": 24,
+          "no_history_b4": 108
+        },
+        "pauses": 16,
+        "pause_s": 10.639000000001033,
+        "causes": {
+          "temperature": 16
+        },
+        "peak_process_MiB": 5487.57,
+        "peak_used_MiB": 4865.0,
+        "min_free_MiB": 3142.0,
+        "min_ram_MiB": 520.97,
+        "allocated_MiB": 2799.54,
+        "reserved_MiB": 2946.0
+      },
+      "forward": {
+        "n": 469,
+        "batches": 118,
+        "tokens": 117450,
+        "seconds": 44.67084840000098,
+        "paused_s": 10.639000000001033,
+        "reported_cumulative_s": 10.639000000001033,
+        "throughput": 10.499017072619326,
+        "batch_ms_p50_p95": [
+          259.44054999945365,
+          416.9557249997524
+        ]
+      }
+    },
+    "run/no_history/v2": {
+      "start": "2026-12-27T17:08:21.930+00:00",
+      "end": "2026-12-27T17:09:22.139+00:00",
+      "mode": "no_history",
+      "name": "v2",
+      "elapsed": 60.209,
+      "profile": {
+        "adapter_parameters": 7864320,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 9.718000000000757,
+        "attach_s": 0.3289999999997235,
+        "load_total_s": 10.04700000000048
+      },
+      "monitor": {
+        "observations": 147,
+        "peak_C": 81.1,
+        "max_gap_s": 0.719,
+        "by_phase": {
+          "init": 1,
+          "imports": 12,
+          "load": 24,
+          "no_history_b4": 109,
+          "done": 1
+        },
+        "pauses": 17,
+        "pause_s": 11.296999999998661,
+        "causes": {
+          "temperature": 17
+        },
+        "peak_process_MiB": 5489.17,
+        "peak_used_MiB": 4895.0,
+        "min_free_MiB": 3112.0,
+        "min_ram_MiB": 557.17,
+        "allocated_MiB": 2814.54,
+        "reserved_MiB": 2976.0
+      },
+      "forward": {
+        "n": 469,
+        "batches": 118,
+        "tokens": 117450,
+        "seconds": 45.03954159999921,
+        "paused_s": 11.296999999998661,
+        "reported_cumulative_s": 11.296999999998661,
+        "throughput": 10.413072232511537,
+        "batch_ms_p50_p95": [
+          259.9377500009723,
+          410.4703549990518
+        ]
+      }
+    },
+    "run/no_history/v3": {
+      "start": "2026-12-27T17:09:23.730+00:00",
+      "end": "2026-12-27T17:10:24.344+00:00",
+      "mode": "no_history",
+      "name": "v3",
+      "elapsed": 60.614,
+      "profile": {
+        "adapter_parameters": 7864320,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 8.609000000000378,
+        "attach_s": 0.31300000000010186,
+        "load_total_s": 8.92200000000048
+      },
+      "monitor": {
+        "observations": 147,
+        "peak_C": 81.7,
+        "max_gap_s": 0.453,
+        "by_phase": {
+          "init": 1,
+          "imports": 12,
+          "load": 21,
+          "no_history_b4": 113
+        },
+        "pauses": 19,
+        "pause_s": 12.702000000001135,
+        "causes": {
+          "temperature": 19
+        },
+        "peak_process_MiB": 5488.77,
+        "peak_used_MiB": 4895.0,
+        "min_free_MiB": 3112.0,
+        "min_ram_MiB": 558.37,
+        "allocated_MiB": 2814.54,
+        "reserved_MiB": 2976.0
+      },
+      "forward": {
+        "n": 469,
+        "batches": 118,
+        "tokens": 117450,
+        "seconds": 46.626810799998566,
+        "paused_s": 12.702000000001135,
+        "reported_cumulative_s": 12.702000000001135,
+        "throughput": 10.05859058239545,
+        "batch_ms_p50_p95": [
+          259.4410499996229,
+          412.9232349995618
+        ]
+      }
+    },
+    "results/regressions/reg60/v3": {
+      "start": "2026-12-27T17:10:27.887+00:00",
+      "end": "2026-12-27T17:10:50.138+00:00",
+      "mode": "reg60",
+      "name": "v3",
+      "elapsed": 22.251,
+      "profile": {
+        "adapter_parameters": 7864320,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 9.67200000000048,
+        "attach_s": 0.2970000000004802,
+        "load_total_s": 9.96900000000096
+      },
+      "monitor": {
+        "observations": 55,
+        "peak_C": 75.9,
+        "max_gap_s": 0.672,
+        "by_phase": {
+          "init": 1,
+          "imports": 12,
+          "load": 24,
+          "reg60_b4": 17,
+          "done": 1
+        },
+        "pauses": 0,
+        "pause_s": 0,
+        "causes": {},
+        "peak_process_MiB": 5488.88,
+        "peak_used_MiB": 4995.0,
+        "min_free_MiB": 3012.0,
+        "min_ram_MiB": 716.45,
+        "allocated_MiB": 2818.76,
+        "reserved_MiB": 3076.0
+      },
+      "forward": {
+        "n": 60,
+        "batches": 15,
+        "tokens": 16194,
+        "seconds": 7.147304300000542,
+        "paused_s": 0.0,
+        "reported_cumulative_s": 0,
+        "throughput": 8.394773397292662,
+        "batch_ms_p50_p95": [
+          422.1063000004506,
+          717.0227500002501
+        ]
+      }
+    },
+    "results/regressions/reg200/v3": {
+      "start": "2026-12-27T17:10:52.157+00:00",
+      "end": "2026-12-27T17:11:25.516+00:00",
+      "mode": "reg200",
+      "name": "v3",
+      "elapsed": 33.359,
+      "profile": {
+        "adapter_parameters": 7864320,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 8.625,
+        "attach_s": 0.3279999999995198,
+        "load_total_s": 8.95299999999952
+      },
+      "monitor": {
+        "observations": 81,
+        "peak_C": 78.4,
+        "max_gap_s": 0.859,
+        "by_phase": {
+          "init": 1,
+          "imports": 12,
+          "load": 22,
+          "reg200_b4": 46
+        },
+        "pauses": 0,
+        "pause_s": 0,
+        "causes": {},
+        "peak_process_MiB": 5480.1,
+        "peak_used_MiB": 5113.0,
+        "min_free_MiB": 2894.0,
+        "min_ram_MiB": 705.09,
+        "allocated_MiB": 2839.69,
+        "reserved_MiB": 3140.0
+      },
+      "forward": {
+        "n": 200,
+        "batches": 50,
+        "tokens": 54822,
+        "seconds": 19.280592700000852,
+        "paused_s": 0.0,
+        "reported_cumulative_s": 0,
+        "throughput": 10.373125095889359,
+        "batch_ms_p50_p95": [
+          411.56150000006164,
+          503.3876999997119
+        ]
+      }
+    },
+    "results/regressions/dev200/v3": {
+      "start": "2026-12-27T17:11:27.365+00:00",
+      "end": "2026-12-27T17:12:01.056+00:00",
+      "mode": "dev200",
+      "name": "v3",
+      "elapsed": 33.691,
+      "profile": {
+        "adapter_parameters": 7864320,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 9.889999999999418,
+        "attach_s": 0.2970000000004802,
+        "load_total_s": 10.186999999999898
+      },
+      "monitor": {
+        "observations": 82,
+        "peak_C": 78.0,
+        "max_gap_s": 0.515,
+        "by_phase": {
+          "init": 1,
+          "imports": 12,
+          "load": 25,
+          "dev200_b4": 44
+        },
+        "pauses": 0,
+        "pause_s": 0,
+        "causes": {},
+        "peak_process_MiB": 5487.76,
+        "peak_used_MiB": 4989.0,
+        "min_free_MiB": 3018.0,
+        "min_ram_MiB": 527.24,
+        "allocated_MiB": 2816.76,
+        "reserved_MiB": 3016.0
+      },
+      "forward": {
+        "n": 200,
+        "batches": 50,
+        "tokens": 52136,
+        "seconds": 18.316202100000737,
+        "paused_s": 0.0,
+        "reported_cumulative_s": 0,
+        "throughput": 10.919294235129232,
+        "batch_ms_p50_p95": [
+          408.80194999954256,
+          428.44072000061715
+        ]
+      }
+    },
+    "results/regressions/closed300/v3": {
+      "start": "2026-12-27T17:12:02.858+00:00",
+      "end": "2026-12-27T17:12:43.879+00:00",
+      "mode": "closed300",
+      "name": "v3",
+      "elapsed": 41.021,
+      "profile": {
+        "adapter_parameters": 7864320,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 8.640999999999622,
+        "attach_s": 0.2970000000004802,
+        "load_total_s": 8.938000000000102
+      },
+      "monitor": {
+        "observations": 100,
+        "peak_C": 79.8,
+        "max_gap_s": 0.828,
+        "by_phase": {
+          "init": 1,
+          "imports": 13,
+          "load": 21,
+          "closed300_b4": 65
+        },
+        "pauses": 0,
+        "pause_s": 0,
+        "causes": {},
+        "peak_process_MiB": 5487.73,
+        "peak_used_MiB": 4989.0,
+        "min_free_MiB": 3018.0,
+        "min_ram_MiB": 842.94,
+        "allocated_MiB": 2816.78,
+        "reserved_MiB": 3016.0
+      },
+      "forward": {
+        "n": 300,
+        "batches": 75,
+        "tokens": 78256,
+        "seconds": 26.58519200000046,
+        "paused_s": 0.0,
+        "reported_cumulative_s": 0,
+        "throughput": 11.28447746399555,
+        "batch_ms_p50_p95": [
+          267.28910000019823,
+          431.78376000014396
+        ]
+      }
+    },
+    "results/regressions/stress1000/v3": {
+      "start": "2026-12-27T17:12:45.754+00:00",
+      "end": "2026-12-27T17:14:54.845+00:00",
+      "mode": "stress1000",
+      "name": "v3",
+      "elapsed": 129.091,
+      "profile": {
+        "adapter_parameters": 7864320,
+        "head": [
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46
+        ],
+        "base_parameters": 1881825088,
+        "grad": false,
+        "load_base_s": 8.688000000000102,
+        "attach_s": 0.31199999999989814,
+        "load_total_s": 9.0
+      },
+      "monitor": {
+        "observations": 313,
+        "peak_C": 82.9,
+        "max_gap_s": 0.734,
+        "by_phase": {
+          "init": 1,
+          "imports": 12,
+          "load": 22,
+          "stress1000_b4": 278
+        },
+        "pauses": 51,
+        "pause_s": 35.68899999999485,
+        "causes": {
+          "temperature": 51
+        },
+        "peak_process_MiB": 5488.46,
+        "peak_used_MiB": 5093.0,
+        "min_free_MiB": 2914.0,
+        "min_ram_MiB": 732.56,
+        "allocated_MiB": 2842.35,
+        "reserved_MiB": 3156.0
+      },
+      "forward": {
+        "n": 1000,
+        "batches": 250,
+        "tokens": 270633,
+        "seconds": 114.7551411000004,
+        "paused_s": 35.68899999999485,
+        "reported_cumulative_s": 35.68899999999485,
+        "throughput": 8.714206530656224,
+        "batch_ms_p50_p95": [
+          271.0869000011371,
+          441.0835699992276
+        ]
+      }
+    }
+  }
+}

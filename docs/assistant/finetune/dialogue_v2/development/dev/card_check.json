@@ -1,0 +1,21 @@
+{
+  "inputs_sha256": "3d03fea539b9e1cb0d9c8b6979c389a931b3d98018f7fe89b31f942af9362bcf",
+  "token_digest": "143eae3a7ca6498335d56d6b052319538c2cb09e92a179235cc801928b3931e2",
+  "rows": 500,
+  "logs": {
+    "nlu": {
+      "n": 500,
+      "cards_sha256": "f6bf30cc09e7ebe1420f2129d022d6fc4e28c9d85e494b8bfdecbc641f0273f5",
+      "unresolved": [],
+      "visible": 83,
+      "repeats": 7
+    },
+    "previous": {
+      "n": 500,
+      "cards_sha256": "881122a0f86aa0220701cbffa37e3c65a1c30772c60e11ab679743db087fe9fe",
+      "unresolved": [],
+      "visible": 162,
+      "repeats": 24
+    }
+  }
+}

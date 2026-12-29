@@ -1,0 +1,18 @@
+{
+  "utc": "2026-12-27T07:12:30.635+00:00",
+  "seeds": {
+    "a": 133201,
+    "b": 133202
+  },
+  "n": 1000,
+  "sha256": {
+    "LABELS.md": "149718de3a733d146672031266e3ca78ca9232dc0881bccff81539f74f87d0b8",
+    "review/blind_a.txt": "809de0911c8896f4fe20a40d2d3479be787a49885a82d6137672fac81d6834de",
+    "review/blind_b.txt": "66702682934de6f24fbb98a222951e3e7b1a73bb2ef715d32181ced69e97f6a4",
+    "source/grain.txt": "e7b27cf19b69a47fd86c2476d4db9b9b9b98c21c602789fff54cd788e2e74eb4",
+    "source/hay.txt": "448cc0f1bcbef114403788b7f62d5b68864a1a9e9a4768ffb95ff0c94c56378a",
+    "source/hive.txt": "2ba3b52c2c8fc872e9ecf9685d18bb6b98c17e94e73f28957a1a8d78b45f8104",
+    "source/pond.txt": "22070b5db179808768c434e3102462f16806026a185e28e9704541cfca183019",
+    "source/ridge.txt": "b31403208a27d4d04d4230dfbf21a6d70e311f241098715d05dda812bc3f9d72"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "utc": "2026-12-27T07:35:17.785+00:00",
+  "sha256": {
+    "freeze.json": "5ac9fe7cb83e35ad79748be8cdfd8071db7261dd2e9df43a8ba768fdc09901ae",
+    "results/metrics.json": "b7487929b57b6fcba2fd3a3c56120d4c948a696493a0ea8ac573c1b7eadca489",
+    "results/rows.jsonl": "170a4fb7dc7dc7a86a410a4a530829a1d23f905cebae9c984d3a3d0da80524a2",
+    "results/slices.json": "bef90ba2be18effa338f212bf6b0eed18c784202ddfdb567851cfe2cdeb9bd16",
+    "run/end.json": "15d24ae571dc7bcf73d9c8a72758ce4c8df0363b8560ec9ed6fed89d88784bff"
+  },
+  "decision": {
+    "mandatory": {
+      "overall": false,
+      "daily": false,
+      "macro_f1": true,
+      "EDIT": true,
+      "CANCEL": true,
+      "QUERY": false,
+      "false_write_QUERY": false,
+      "false_write_UNKNOWN": false
+    },
+    "targets": {
+      "overall": false,
+      "stress": false,
+      "short": false,
+      "whole": false,
+      "false_confirm": false
+    },
+    "stage_13_4": "NO-GO",
+    "reached_previous_fraction": false,
+    "section_5_5": "NO-GO"
+  }
+}

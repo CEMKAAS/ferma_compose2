@@ -1,0 +1,57 @@
+{
+  "codes": [
+    "PRODUCTION",
+    "SALE",
+    "EXPENSE",
+    "WRITE_OFF",
+    "ANIMAL",
+    "QUERY",
+    "NOTE",
+    "TASK",
+    "EVENT",
+    "EDIT",
+    "CONFIRM",
+    "CANCEL",
+    "CHAT",
+    "MULTIPLE",
+    "UNKNOWN"
+  ],
+  "letters": "ABCDEFGHIJKLMNO",
+  "token_ids": [
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "device_before": {
+    "name": "NVIDIA GeForce RTX 2060 SUPER",
+    "driver": "621.14",
+    "total_MiB": "8192",
+    "used_MiB": "3100",
+    "free_MiB": "4907",
+    "temp_C": "51.30"
+  },
+  "load_seconds": 13.782,
+  "parameters": 1881825088,
+  "base_utc": "2026-12-26T21:25:41+00:00",
+  "train_tokens": {
+    "min": 243,
+    "max": 322,
+    "total": 646119
+  },
+  "train_inputs_sha256": "c25a813e0beb152c67e114e79a967e5bcf2d9f14ab5e6525beae5184f6231cf7",
+  "model_code_sha256": "2b6d59f5b9548690ebfce5a675e2a3b89002d2dcb94c90ec5159e46792d7cc4e",
+  "end_utc": "2026-12-26T21:26:01+00:00",
+  "wall_seconds": 58.23499999998603
+}

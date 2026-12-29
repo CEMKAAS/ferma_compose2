@@ -1,0 +1,3662 @@
+{
+  "scores": {
+    "base": {
+      "n": 200,
+      "correct": 100,
+      "accuracy": 0.5,
+      "macro_f1": 0.41840952359555494,
+      "classes": {
+        "PRODUCTION": {
+          "support": 26,
+          "tp": 7,
+          "fp": 2,
+          "fn": 19,
+          "precision": 0.7777777777777778,
+          "recall": 0.2692307692307692,
+          "f1": 0.4
+        },
+        "SALE": {
+          "support": 38,
+          "tp": 15,
+          "fp": 0,
+          "fn": 23,
+          "precision": 1.0,
+          "recall": 0.39473684210526316,
+          "f1": 0.5660377358490566
+        },
+        "EXPENSE": {
+          "support": 33,
+          "tp": 33,
+          "fp": 20,
+          "fn": 0,
+          "precision": 0.6226415094339622,
+          "recall": 1.0,
+          "f1": 0.7674418604651163
+        },
+        "WRITE_OFF": {
+          "support": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ANIMAL": {
+          "support": 20,
+          "tp": 2,
+          "fp": 0,
+          "fn": 18,
+          "precision": 1.0,
+          "recall": 0.1,
+          "f1": 0.18181818181818182
+        },
+        "QUERY": {
+          "support": 15,
+          "tp": 3,
+          "fp": 0,
+          "fn": 12,
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333333333333333
+        },
+        "NOTE": {
+          "support": 1,
+          "tp": 0,
+          "fp": 3,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "TASK": {
+          "support": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "EVENT": {
+          "support": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "EDIT": {
+          "support": 21,
+          "tp": 13,
+          "fp": 24,
+          "fn": 8,
+          "precision": 0.35135135135135137,
+          "recall": 0.6190476190476191,
+          "f1": 0.4482758620689655
+        },
+        "CONFIRM": {
+          "support": 4,
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        },
+        "CANCEL": {
+          "support": 4,
+          "tp": 3,
+          "fp": 1,
+          "fn": 1,
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75
+        },
+        "CHAT": {
+          "support": 3,
+          "tp": 3,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.42857142857142855,
+          "recall": 1.0,
+          "f1": 0.6
+        },
+        "MULTIPLE": {
+          "support": 5,
+          "tp": 0,
+          "fp": 0,
+          "fn": 5,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "UNKNOWN": {
+          "support": 24,
+          "tp": 16,
+          "fp": 46,
+          "fn": 8,
+          "precision": 0.25806451612903225,
+          "recall": 0.6666666666666666,
+          "f1": 0.37209302325581395
+        }
+      },
+      "confusion": {
+        "PRODUCTION": {
+          "PRODUCTION": 7,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 13,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 2,
+          "MULTIPLE": 0,
+          "UNKNOWN": 4
+        },
+        "SALE": {
+          "PRODUCTION": 0,
+          "SALE": 15,
+          "EXPENSE": 5,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 2,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 16
+        },
+        "EXPENSE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 33,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "WRITE_OFF": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 1
+        },
+        "ANIMAL": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 1,
+          "WRITE_OFF": 0,
+          "ANIMAL": 2,
+          "QUERY": 0,
+          "NOTE": 2,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 1,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 14
+        },
+        "QUERY": {
+          "PRODUCTION": 1,
+          "SALE": 0,
+          "EXPENSE": 4,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 3,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 7
+        },
+        "NOTE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 1,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "TASK": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 1,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 2,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "EVENT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 2,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "EDIT": {
+          "PRODUCTION": 1,
+          "SALE": 0,
+          "EXPENSE": 3,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 13,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 2,
+          "MULTIPLE": 0,
+          "UNKNOWN": 2
+        },
+        "CONFIRM": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 1,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 3,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "CANCEL": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 3,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 1
+        },
+        "CHAT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 3,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "MULTIPLE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 2,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 2,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 1
+        },
+        "UNKNOWN": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 4,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 3,
+          "CONFIRM": 0,
+          "CANCEL": 1,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 16
+        }
+      },
+      "slices": {
+        "no_history": {
+          "n": 170,
+          "correct": 82
+        },
+        "continuation": {
+          "n": 30,
+          "correct": 18
+        },
+        "short_continuation": {
+          "n": 0,
+          "correct": 0
+        },
+        "edit_continuation": {
+          "n": 21,
+          "correct": 13
+        },
+        "numeric_continuation": {
+          "n": 0,
+          "correct": 0
+        },
+        "first_turn": {
+          "n": 10,
+          "correct": 2
+        },
+        "standalone": {
+          "n": 160,
+          "correct": 80
+        },
+        "short_edit": {
+          "n": 0,
+          "correct": 0
+        },
+        "dialogue_turn": {
+          "n": 40,
+          "correct": 20
+        },
+        "new_action_in_dialogue": {
+          "n": 2,
+          "correct": 0
+        },
+        "cancel_in_dialogue": {
+          "n": 3,
+          "correct": 2
+        },
+        "confirm_in_dialogue": {
+          "n": 3,
+          "correct": 2
+        },
+        "whole_dialogue": {
+          "n": 10,
+          "correct": 0
+        }
+      },
+      "false_writes": {
+        "QUERY": 5,
+        "UNKNOWN": 4
+      },
+      "false_write_ids": {
+        "QUERY": [
+          "ru-775",
+          "ru-776",
+          "ru-777",
+          "ru-785",
+          "ru-882"
+        ],
+        "UNKNOWN": [
+          "ru-833",
+          "ru-837",
+          "ru-841",
+          "ru-853"
+        ]
+      },
+      "dialogues": {
+        "d81": {
+          "n": 4,
+          "wrong": [
+            "ru-861",
+            "ru-862"
+          ]
+        },
+        "d82": {
+          "n": 4,
+          "wrong": [
+            "ru-865",
+            "ru-867"
+          ]
+        },
+        "d83": {
+          "n": 4,
+          "wrong": [
+            "ru-870"
+          ]
+        },
+        "d84": {
+          "n": 4,
+          "wrong": [
+            "ru-873",
+            "ru-874",
+            "ru-875"
+          ]
+        },
+        "d85": {
+          "n": 4,
+          "wrong": [
+            "ru-877",
+            "ru-878"
+          ]
+        },
+        "d86": {
+          "n": 4,
+          "wrong": [
+            "ru-881",
+            "ru-882",
+            "ru-883"
+          ]
+        },
+        "d87": {
+          "n": 4,
+          "wrong": [
+            "ru-885",
+            "ru-886"
+          ]
+        },
+        "d88": {
+          "n": 4,
+          "wrong": [
+            "ru-890",
+            "ru-891",
+            "ru-892"
+          ]
+        },
+        "d89": {
+          "n": 4,
+          "wrong": [
+            "ru-893"
+          ]
+        },
+        "d90": {
+          "n": 4,
+          "wrong": [
+            "ru-897"
+          ]
+        }
+      },
+      "risk_with_multiple": {
+        "QUERY": 5,
+        "UNKNOWN": 4
+      }
+    },
+    "previous": {
+      "n": 200,
+      "correct": 174,
+      "accuracy": 0.87,
+      "macro_f1": 0.7878271983724328,
+      "classes": {
+        "PRODUCTION": {
+          "support": 26,
+          "tp": 24,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.96,
+          "recall": 0.9230769230769231,
+          "f1": 0.9411764705882353
+        },
+        "SALE": {
+          "support": 38,
+          "tp": 29,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.7631578947368421,
+          "f1": 0.8656716417910447
+        },
+        "EXPENSE": {
+          "support": 33,
+          "tp": 32,
+          "fp": 6,
+          "fn": 1,
+          "precision": 0.8421052631578947,
+          "recall": 0.9696969696969697,
+          "f1": 0.9014084507042254
+        },
+        "WRITE_OFF": {
+          "support": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "ANIMAL": {
+          "support": 20,
+          "tp": 16,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.8,
+          "f1": 0.8888888888888888
+        },
+        "QUERY": {
+          "support": 15,
+          "tp": 15,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "NOTE": {
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "TASK": {
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "EVENT": {
+          "support": 2,
+          "tp": 2,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.6666666666666666
+        },
+        "EDIT": {
+          "support": 21,
+          "tp": 18,
+          "fp": 4,
+          "fn": 3,
+          "precision": 0.8181818181818182,
+          "recall": 0.8571428571428571,
+          "f1": 0.8372093023255814
+        },
+        "CONFIRM": {
+          "support": 4,
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        },
+        "CANCEL": {
+          "support": 4,
+          "tp": 2,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.6666666666666666,
+          "recall": 0.5,
+          "f1": 0.5714285714285714
+        },
+        "CHAT": {
+          "support": 3,
+          "tp": 3,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.75
+        },
+        "MULTIPLE": {
+          "support": 5,
+          "tp": 5,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.5555555555555556,
+          "recall": 1.0,
+          "f1": 0.7142857142857143
+        },
+        "UNKNOWN": {
+          "support": 24,
+          "tp": 21,
+          "fp": 6,
+          "fn": 3,
+          "precision": 0.7777777777777778,
+          "recall": 0.875,
+          "f1": 0.8235294117647058
+        }
+      },
+      "confusion": {
+        "PRODUCTION": {
+          "PRODUCTION": 24,
+          "SALE": 0,
+          "EXPENSE": 1,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 1,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "SALE": {
+          "PRODUCTION": 0,
+          "SALE": 29,
+          "EXPENSE": 3,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 4,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 1,
+          "UNKNOWN": 1
+        },
+        "EXPENSE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 32,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 1,
+          "UNKNOWN": 0
+        },
+        "WRITE_OFF": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 1
+        },
+        "ANIMAL": {
+          "PRODUCTION": 1,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 16,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 1,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 1,
+          "UNKNOWN": 1
+        },
+        "QUERY": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 15,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "NOTE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 1,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "TASK": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 3,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "EVENT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 2,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "EDIT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 18,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 2,
+          "MULTIPLE": 0,
+          "UNKNOWN": 1
+        },
+        "CONFIRM": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 3,
+          "CANCEL": 1,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "CANCEL": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 2,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 2
+        },
+        "CHAT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 3,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "MULTIPLE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 5,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 2,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 1,
+          "UNKNOWN": 21
+        }
+      },
+      "slices": {
+        "no_history": {
+          "n": 170,
+          "correct": 149
+        },
+        "continuation": {
+          "n": 30,
+          "correct": 25
+        },
+        "short_continuation": {
+          "n": 0,
+          "correct": 0
+        },
+        "edit_continuation": {
+          "n": 21,
+          "correct": 18
+        },
+        "numeric_continuation": {
+          "n": 0,
+          "correct": 0
+        },
+        "first_turn": {
+          "n": 10,
+          "correct": 7
+        },
+        "standalone": {
+          "n": 160,
+          "correct": 142
+        },
+        "short_edit": {
+          "n": 0,
+          "correct": 0
+        },
+        "dialogue_turn": {
+          "n": 40,
+          "correct": 32
+        },
+        "new_action_in_dialogue": {
+          "n": 2,
+          "correct": 2
+        },
+        "cancel_in_dialogue": {
+          "n": 3,
+          "correct": 2
+        },
+        "confirm_in_dialogue": {
+          "n": 3,
+          "correct": 2
+        },
+        "whole_dialogue": {
+          "n": 10,
+          "correct": 3
+        }
+      },
+      "false_writes": {
+        "QUERY": 0,
+        "UNKNOWN": 2
+      },
+      "false_write_ids": {
+        "QUERY": [],
+        "UNKNOWN": [
+          "ru-833",
+          "ru-853"
+        ]
+      },
+      "dialogues": {
+        "d81": {
+          "n": 4,
+          "wrong": []
+        },
+        "d82": {
+          "n": 4,
+          "wrong": [
+            "ru-867"
+          ]
+        },
+        "d83": {
+          "n": 4,
+          "wrong": []
+        },
+        "d84": {
+          "n": 4,
+          "wrong": [
+            "ru-873"
+          ]
+        },
+        "d85": {
+          "n": 4,
+          "wrong": [
+            "ru-877",
+            "ru-878"
+          ]
+        },
+        "d86": {
+          "n": 4,
+          "wrong": [
+            "ru-883"
+          ]
+        },
+        "d87": {
+          "n": 4,
+          "wrong": [
+            "ru-886"
+          ]
+        },
+        "d88": {
+          "n": 4,
+          "wrong": [
+            "ru-891"
+          ]
+        },
+        "d89": {
+          "n": 4,
+          "wrong": []
+        },
+        "d90": {
+          "n": 4,
+          "wrong": [
+            "ru-897"
+          ]
+        }
+      },
+      "risk_with_multiple": {
+        "QUERY": 0,
+        "UNKNOWN": 3
+      }
+    },
+    "new": {
+      "n": 200,
+      "correct": 178,
+      "accuracy": 0.89,
+      "macro_f1": 0.8542692690973458,
+      "classes": {
+        "PRODUCTION": {
+          "support": 26,
+          "tp": 24,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.96,
+          "recall": 0.9230769230769231,
+          "f1": 0.9411764705882353
+        },
+        "SALE": {
+          "support": 38,
+          "tp": 34,
+          "fp": 3,
+          "fn": 4,
+          "precision": 0.918918918918919,
+          "recall": 0.8947368421052632,
+          "f1": 0.9066666666666666
+        },
+        "EXPENSE": {
+          "support": 33,
+          "tp": 32,
+          "fp": 6,
+          "fn": 1,
+          "precision": 0.8421052631578947,
+          "recall": 0.9696969696969697,
+          "f1": 0.9014084507042254
+        },
+        "WRITE_OFF": {
+          "support": 1,
+          "tp": 1,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.3333333333333333,
+          "recall": 1.0,
+          "f1": 0.5
+        },
+        "ANIMAL": {
+          "support": 20,
+          "tp": 17,
+          "fp": 0,
+          "fn": 3,
+          "precision": 1.0,
+          "recall": 0.85,
+          "f1": 0.918918918918919
+        },
+        "QUERY": {
+          "support": 15,
+          "tp": 14,
+          "fp": 2,
+          "fn": 1,
+          "precision": 0.875,
+          "recall": 0.9333333333333333,
+          "f1": 0.9032258064516129
+        },
+        "NOTE": {
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "TASK": {
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "EVENT": {
+          "support": 2,
+          "tp": 2,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.4,
+          "recall": 1.0,
+          "f1": 0.5714285714285714
+        },
+        "EDIT": {
+          "support": 21,
+          "tp": 20,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.9523809523809523,
+          "f1": 0.975609756097561
+        },
+        "CONFIRM": {
+          "support": 4,
+          "tp": 3,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.75,
+          "f1": 0.8571428571428571
+        },
+        "CANCEL": {
+          "support": 4,
+          "tp": 4,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1": 0.8
+        },
+        "CHAT": {
+          "support": 3,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "MULTIPLE": {
+          "support": 5,
+          "tp": 5,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.625,
+          "recall": 1.0,
+          "f1": 0.7692307692307693
+        },
+        "UNKNOWN": {
+          "support": 24,
+          "tp": 15,
+          "fp": 0,
+          "fn": 9,
+          "precision": 1.0,
+          "recall": 0.625,
+          "f1": 0.7692307692307693
+        }
+      },
+      "confusion": {
+        "PRODUCTION": {
+          "PRODUCTION": 24,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 1,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 1,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "SALE": {
+          "PRODUCTION": 0,
+          "SALE": 34,
+          "EXPENSE": 4,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "EXPENSE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 32,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 1,
+          "UNKNOWN": 0
+        },
+        "WRITE_OFF": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 1,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "ANIMAL": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 17,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 2,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 1,
+          "UNKNOWN": 0
+        },
+        "QUERY": {
+          "PRODUCTION": 0,
+          "SALE": 1,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 14,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "NOTE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 1,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "TASK": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 3,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "EVENT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 2,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "EDIT": {
+          "PRODUCTION": 1,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 20,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "CONFIRM": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 3,
+          "CANCEL": 1,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "CANCEL": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 4,
+          "CHAT": 0,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "CHAT": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 3,
+          "MULTIPLE": 0,
+          "UNKNOWN": 0
+        },
+        "MULTIPLE": {
+          "PRODUCTION": 0,
+          "SALE": 0,
+          "EXPENSE": 0,
+          "WRITE_OFF": 0,
+          "ANIMAL": 0,
+          "QUERY": 0,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 0,
+          "CHAT": 0,
+          "MULTIPLE": 5,
+          "UNKNOWN": 0
+        },
+        "UNKNOWN": {
+          "PRODUCTION": 0,
+          "SALE": 2,
+          "EXPENSE": 2,
+          "WRITE_OFF": 1,
+          "ANIMAL": 0,
+          "QUERY": 2,
+          "NOTE": 0,
+          "TASK": 0,
+          "EVENT": 0,
+          "EDIT": 0,
+          "CONFIRM": 0,
+          "CANCEL": 1,
+          "CHAT": 0,
+          "MULTIPLE": 1,
+          "UNKNOWN": 15
+        }
+      },
+      "slices": {
+        "no_history": {
+          "n": 170,
+          "correct": 150
+        },
+        "continuation": {
+          "n": 30,
+          "correct": 28
+        },
+        "short_continuation": {
+          "n": 0,
+          "correct": 0
+        },
+        "edit_continuation": {
+          "n": 21,
+          "correct": 20
+        },
+        "numeric_continuation": {
+          "n": 0,
+          "correct": 0
+        },
+        "first_turn": {
+          "n": 10,
+          "correct": 9
+        },
+        "standalone": {
+          "n": 160,
+          "correct": 141
+        },
+        "short_edit": {
+          "n": 0,
+          "correct": 0
+        },
+        "dialogue_turn": {
+          "n": 40,
+          "correct": 37
+        },
+        "new_action_in_dialogue": {
+          "n": 2,
+          "correct": 2
+        },
+        "cancel_in_dialogue": {
+          "n": 3,
+          "correct": 3
+        },
+        "confirm_in_dialogue": {
+          "n": 3,
+          "correct": 2
+        },
+        "whole_dialogue": {
+          "n": 10,
+          "correct": 7
+        }
+      },
+      "false_writes": {
+        "QUERY": 1,
+        "UNKNOWN": 5
+      },
+      "false_write_ids": {
+        "QUERY": [
+          "ru-786"
+        ],
+        "UNKNOWN": [
+          "ru-830",
+          "ru-833",
+          "ru-843",
+          "ru-848",
+          "ru-853"
+        ]
+      },
+      "dialogues": {
+        "d81": {
+          "n": 4,
+          "wrong": [
+            "ru-862"
+          ]
+        },
+        "d82": {
+          "n": 4,
+          "wrong": []
+        },
+        "d83": {
+          "n": 4,
+          "wrong": []
+        },
+        "d84": {
+          "n": 4,
+          "wrong": [
+            "ru-873"
+          ]
+        },
+        "d85": {
+          "n": 4,
+          "wrong": []
+        },
+        "d86": {
+          "n": 4,
+          "wrong": []
+        },
+        "d87": {
+          "n": 4,
+          "wrong": []
+        },
+        "d88": {
+          "n": 4,
+          "wrong": [
+            "ru-891"
+          ]
+        },
+        "d89": {
+          "n": 4,
+          "wrong": []
+        },
+        "d90": {
+          "n": 4,
+          "wrong": []
+        }
+      },
+      "risk_with_multiple": {
+        "QUERY": 1,
+        "UNKNOWN": 6
+      }
+    }
+  },
+  "nll": {
+    "base": 1.5695789580401058,
+    "previous": 0.7789360000476386,
+    "new": 0.5168431876377096
+  },
+  "pairs": {
+    "base_to_previous": {
+      "both_correct": [
+        "ru-706",
+        "ru-708",
+        "ru-712",
+        "ru-717",
+        "ru-720",
+        "ru-721",
+        "ru-722",
+        "ru-723",
+        "ru-724",
+        "ru-728",
+        "ru-731",
+        "ru-737",
+        "ru-738",
+        "ru-739",
+        "ru-740",
+        "ru-741",
+        "ru-742",
+        "ru-744",
+        "ru-745",
+        "ru-746",
+        "ru-747",
+        "ru-748",
+        "ru-749",
+        "ru-750",
+        "ru-751",
+        "ru-752",
+        "ru-753",
+        "ru-754",
+        "ru-755",
+        "ru-756",
+        "ru-757",
+        "ru-758",
+        "ru-764",
+        "ru-766",
+        "ru-778",
+        "ru-780",
+        "ru-782",
+        "ru-789",
+        "ru-791",
+        "ru-793",
+        "ru-794",
+        "ru-798",
+        "ru-799",
+        "ru-801",
+        "ru-802",
+        "ru-803",
+        "ru-804",
+        "ru-805",
+        "ru-806",
+        "ru-807",
+        "ru-808",
+        "ru-809",
+        "ru-810",
+        "ru-814",
+        "ru-817",
+        "ru-818",
+        "ru-821",
+        "ru-824",
+        "ru-831",
+        "ru-834",
+        "ru-835",
+        "ru-836",
+        "ru-838",
+        "ru-839",
+        "ru-840",
+        "ru-842",
+        "ru-843",
+        "ru-844",
+        "ru-845",
+        "ru-846",
+        "ru-848",
+        "ru-850",
+        "ru-852",
+        "ru-854",
+        "ru-856",
+        "ru-857",
+        "ru-858",
+        "ru-859",
+        "ru-863",
+        "ru-864",
+        "ru-866",
+        "ru-868",
+        "ru-869",
+        "ru-871",
+        "ru-872",
+        "ru-876",
+        "ru-879",
+        "ru-880",
+        "ru-884",
+        "ru-887",
+        "ru-888",
+        "ru-889",
+        "ru-894",
+        "ru-895",
+        "ru-896",
+        "ru-898",
+        "ru-899",
+        "ru-900"
+      ],
+      "fixed": [
+        "ru-701",
+        "ru-702",
+        "ru-704",
+        "ru-705",
+        "ru-707",
+        "ru-709",
+        "ru-710",
+        "ru-711",
+        "ru-713",
+        "ru-714",
+        "ru-715",
+        "ru-716",
+        "ru-718",
+        "ru-725",
+        "ru-730",
+        "ru-732",
+        "ru-733",
+        "ru-734",
+        "ru-735",
+        "ru-736",
+        "ru-759",
+        "ru-760",
+        "ru-761",
+        "ru-767",
+        "ru-768",
+        "ru-769",
+        "ru-770",
+        "ru-771",
+        "ru-772",
+        "ru-773",
+        "ru-774",
+        "ru-775",
+        "ru-776",
+        "ru-777",
+        "ru-779",
+        "ru-781",
+        "ru-783",
+        "ru-784",
+        "ru-785",
+        "ru-786",
+        "ru-787",
+        "ru-788",
+        "ru-790",
+        "ru-792",
+        "ru-795",
+        "ru-796",
+        "ru-811",
+        "ru-812",
+        "ru-813",
+        "ru-815",
+        "ru-819",
+        "ru-822",
+        "ru-823",
+        "ru-825",
+        "ru-826",
+        "ru-827",
+        "ru-828",
+        "ru-829",
+        "ru-830",
+        "ru-837",
+        "ru-841",
+        "ru-849",
+        "ru-851",
+        "ru-855",
+        "ru-861",
+        "ru-862",
+        "ru-865",
+        "ru-870",
+        "ru-874",
+        "ru-875",
+        "ru-881",
+        "ru-882",
+        "ru-885",
+        "ru-890",
+        "ru-892",
+        "ru-893"
+      ],
+      "broken": [
+        "ru-743",
+        "ru-860"
+      ],
+      "both_wrong": [
+        "ru-703",
+        "ru-719",
+        "ru-726",
+        "ru-727",
+        "ru-729",
+        "ru-762",
+        "ru-763",
+        "ru-765",
+        "ru-797",
+        "ru-800",
+        "ru-816",
+        "ru-820",
+        "ru-832",
+        "ru-833",
+        "ru-847",
+        "ru-853",
+        "ru-867",
+        "ru-873",
+        "ru-877",
+        "ru-878",
+        "ru-883",
+        "ru-886",
+        "ru-891",
+        "ru-897"
+      ]
+    },
+    "base_to_new": {
+      "both_correct": [
+        "ru-706",
+        "ru-708",
+        "ru-712",
+        "ru-717",
+        "ru-720",
+        "ru-721",
+        "ru-722",
+        "ru-723",
+        "ru-724",
+        "ru-728",
+        "ru-731",
+        "ru-737",
+        "ru-738",
+        "ru-739",
+        "ru-740",
+        "ru-741",
+        "ru-742",
+        "ru-744",
+        "ru-745",
+        "ru-746",
+        "ru-747",
+        "ru-748",
+        "ru-749",
+        "ru-750",
+        "ru-751",
+        "ru-752",
+        "ru-753",
+        "ru-754",
+        "ru-755",
+        "ru-756",
+        "ru-757",
+        "ru-758",
+        "ru-764",
+        "ru-766",
+        "ru-778",
+        "ru-780",
+        "ru-782",
+        "ru-789",
+        "ru-791",
+        "ru-793",
+        "ru-794",
+        "ru-798",
+        "ru-799",
+        "ru-801",
+        "ru-802",
+        "ru-803",
+        "ru-804",
+        "ru-805",
+        "ru-806",
+        "ru-807",
+        "ru-808",
+        "ru-809",
+        "ru-810",
+        "ru-814",
+        "ru-817",
+        "ru-818",
+        "ru-821",
+        "ru-824",
+        "ru-831",
+        "ru-834",
+        "ru-835",
+        "ru-836",
+        "ru-839",
+        "ru-840",
+        "ru-844",
+        "ru-845",
+        "ru-846",
+        "ru-850",
+        "ru-852",
+        "ru-856",
+        "ru-857",
+        "ru-858",
+        "ru-859",
+        "ru-860",
+        "ru-863",
+        "ru-864",
+        "ru-866",
+        "ru-868",
+        "ru-869",
+        "ru-871",
+        "ru-872",
+        "ru-876",
+        "ru-879",
+        "ru-880",
+        "ru-884",
+        "ru-887",
+        "ru-888",
+        "ru-889",
+        "ru-894",
+        "ru-895",
+        "ru-896",
+        "ru-898",
+        "ru-899",
+        "ru-900"
+      ],
+      "fixed": [
+        "ru-701",
+        "ru-702",
+        "ru-704",
+        "ru-705",
+        "ru-707",
+        "ru-709",
+        "ru-711",
+        "ru-713",
+        "ru-714",
+        "ru-715",
+        "ru-716",
+        "ru-718",
+        "ru-719",
+        "ru-725",
+        "ru-727",
+        "ru-730",
+        "ru-732",
+        "ru-733",
+        "ru-734",
+        "ru-735",
+        "ru-736",
+        "ru-759",
+        "ru-760",
+        "ru-761",
+        "ru-765",
+        "ru-767",
+        "ru-768",
+        "ru-769",
+        "ru-770",
+        "ru-771",
+        "ru-772",
+        "ru-773",
+        "ru-774",
+        "ru-775",
+        "ru-776",
+        "ru-777",
+        "ru-779",
+        "ru-781",
+        "ru-783",
+        "ru-784",
+        "ru-785",
+        "ru-787",
+        "ru-788",
+        "ru-790",
+        "ru-792",
+        "ru-795",
+        "ru-796",
+        "ru-800",
+        "ru-811",
+        "ru-812",
+        "ru-813",
+        "ru-815",
+        "ru-816",
+        "ru-819",
+        "ru-822",
+        "ru-823",
+        "ru-825",
+        "ru-826",
+        "ru-827",
+        "ru-828",
+        "ru-829",
+        "ru-837",
+        "ru-841",
+        "ru-847",
+        "ru-849",
+        "ru-851",
+        "ru-855",
+        "ru-861",
+        "ru-865",
+        "ru-867",
+        "ru-870",
+        "ru-874",
+        "ru-875",
+        "ru-877",
+        "ru-878",
+        "ru-881",
+        "ru-882",
+        "ru-883",
+        "ru-885",
+        "ru-886",
+        "ru-890",
+        "ru-892",
+        "ru-893",
+        "ru-897"
+      ],
+      "broken": [
+        "ru-743",
+        "ru-838",
+        "ru-842",
+        "ru-843",
+        "ru-848",
+        "ru-854"
+      ],
+      "both_wrong": [
+        "ru-703",
+        "ru-710",
+        "ru-726",
+        "ru-729",
+        "ru-762",
+        "ru-763",
+        "ru-786",
+        "ru-797",
+        "ru-820",
+        "ru-830",
+        "ru-832",
+        "ru-833",
+        "ru-853",
+        "ru-862",
+        "ru-873",
+        "ru-891"
+      ]
+    },
+    "previous_to_new": {
+      "both_correct": [
+        "ru-701",
+        "ru-702",
+        "ru-704",
+        "ru-705",
+        "ru-706",
+        "ru-707",
+        "ru-708",
+        "ru-709",
+        "ru-711",
+        "ru-712",
+        "ru-713",
+        "ru-714",
+        "ru-715",
+        "ru-716",
+        "ru-717",
+        "ru-718",
+        "ru-720",
+        "ru-721",
+        "ru-722",
+        "ru-723",
+        "ru-724",
+        "ru-725",
+        "ru-728",
+        "ru-730",
+        "ru-731",
+        "ru-732",
+        "ru-733",
+        "ru-734",
+        "ru-735",
+        "ru-736",
+        "ru-737",
+        "ru-738",
+        "ru-739",
+        "ru-740",
+        "ru-741",
+        "ru-742",
+        "ru-744",
+        "ru-745",
+        "ru-746",
+        "ru-747",
+        "ru-748",
+        "ru-749",
+        "ru-750",
+        "ru-751",
+        "ru-752",
+        "ru-753",
+        "ru-754",
+        "ru-755",
+        "ru-756",
+        "ru-757",
+        "ru-758",
+        "ru-759",
+        "ru-760",
+        "ru-761",
+        "ru-764",
+        "ru-766",
+        "ru-767",
+        "ru-768",
+        "ru-769",
+        "ru-770",
+        "ru-771",
+        "ru-772",
+        "ru-773",
+        "ru-774",
+        "ru-775",
+        "ru-776",
+        "ru-777",
+        "ru-778",
+        "ru-779",
+        "ru-780",
+        "ru-781",
+        "ru-782",
+        "ru-783",
+        "ru-784",
+        "ru-785",
+        "ru-787",
+        "ru-788",
+        "ru-789",
+        "ru-790",
+        "ru-791",
+        "ru-792",
+        "ru-793",
+        "ru-794",
+        "ru-795",
+        "ru-796",
+        "ru-798",
+        "ru-799",
+        "ru-801",
+        "ru-802",
+        "ru-803",
+        "ru-804",
+        "ru-805",
+        "ru-806",
+        "ru-807",
+        "ru-808",
+        "ru-809",
+        "ru-810",
+        "ru-811",
+        "ru-812",
+        "ru-813",
+        "ru-814",
+        "ru-815",
+        "ru-817",
+        "ru-818",
+        "ru-819",
+        "ru-821",
+        "ru-822",
+        "ru-823",
+        "ru-824",
+        "ru-825",
+        "ru-826",
+        "ru-827",
+        "ru-828",
+        "ru-829",
+        "ru-831",
+        "ru-834",
+        "ru-835",
+        "ru-836",
+        "ru-837",
+        "ru-839",
+        "ru-840",
+        "ru-841",
+        "ru-844",
+        "ru-845",
+        "ru-846",
+        "ru-849",
+        "ru-850",
+        "ru-851",
+        "ru-852",
+        "ru-855",
+        "ru-856",
+        "ru-857",
+        "ru-858",
+        "ru-859",
+        "ru-861",
+        "ru-863",
+        "ru-864",
+        "ru-865",
+        "ru-866",
+        "ru-868",
+        "ru-869",
+        "ru-870",
+        "ru-871",
+        "ru-872",
+        "ru-874",
+        "ru-875",
+        "ru-876",
+        "ru-879",
+        "ru-880",
+        "ru-881",
+        "ru-882",
+        "ru-884",
+        "ru-885",
+        "ru-887",
+        "ru-888",
+        "ru-889",
+        "ru-890",
+        "ru-892",
+        "ru-893",
+        "ru-894",
+        "ru-895",
+        "ru-896",
+        "ru-898",
+        "ru-899",
+        "ru-900"
+      ],
+      "fixed": [
+        "ru-719",
+        "ru-727",
+        "ru-765",
+        "ru-800",
+        "ru-816",
+        "ru-847",
+        "ru-860",
+        "ru-867",
+        "ru-877",
+        "ru-878",
+        "ru-883",
+        "ru-886",
+        "ru-897"
+      ],
+      "broken": [
+        "ru-710",
+        "ru-786",
+        "ru-830",
+        "ru-838",
+        "ru-842",
+        "ru-843",
+        "ru-848",
+        "ru-854",
+        "ru-862"
+      ],
+      "both_wrong": [
+        "ru-703",
+        "ru-726",
+        "ru-729",
+        "ru-743",
+        "ru-762",
+        "ru-763",
+        "ru-797",
+        "ru-820",
+        "ru-832",
+        "ru-833",
+        "ru-853",
+        "ru-873",
+        "ru-891"
+      ]
+    }
+  },
+  "examples": [
+    {
+      "id": "ru-701",
+      "last": "По Зорьке в графу надоя за третье ноября поставь девять с четвертью литров",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-702",
+      "last": "С контрольной дойки осталось в журнал внести результат Белки: молока 1060 мл, примечание: до кормления",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-703",
+      "last": "Определили выход после сушки — сыра 945 граммов. Занеси за 30 октября",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "EVENT",
+        "new": "EVENT"
+      }
+    },
+    {
+      "id": "ru-704",
+      "last": "В строку «Яйца» в производстве поставь за 9 ноября 53 шт., примечание: сорт С1",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-705",
+      "last": "В продукцию добавь новое наименование «Пыльца» весом 0,38 кг",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-707",
+      "last": "Своя продукция за 10 ноября: три коробки яиц. Примечание: на инкубацию",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-709",
+      "last": "Внеси как новый продукт «Пахта», объём полтора литра, примечание: после сбивания",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-710",
+      "last": "У группы Несушки отсортировали яйца, из них на племя оставили одну коробку. Запиши в производство за 22 ноября только эту коробку, примечание: отбор на племя",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "PRODUCTION",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "ru-711",
+      "last": "Запиши выпуск от 05.10.2026, новая продукция «Воск», 5 кг",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-713",
+      "last": "В отчёт о производстве внеси 2,67 кг мёда, примечание: рамки с края",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-714",
+      "last": "За Белкой числится утренний надой в литр и двести миллилитров, внеси от 20 ноября",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-715",
+      "last": "Добавь результат сортировки в продукцию — яйца, восемьдесят штук, примечание: высший сорт",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-716",
+      "last": "На дату 17.09.2026 зарегистрируй 23 кг новой продукции «Тыква»",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-718",
+      "last": "Добавь в продукцию за вчера 8 штук, новое название «Саженцы», примечание: груша",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-719",
+      "last": "Кассу сверил, в продажи за 2 ноября надо дописать 450 г сыра по 980 рублей за килограмм, покупатель Магазин Север, первый",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "EDIT",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-725",
+      "last": "Отгрузили своё молоко в возвратной таре, внеси одной продажей чистый объём 1 л 80 мл, по 96 рублей за литр, примечание: тару вернут",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-726",
+      "last": "Запиши, что 31 октября Учебный покупатель Б выкупил у нас 7 кг комбикорма на 301 рубль всего",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EXPENSE",
+        "new": "EXPENSE"
+      }
+    },
+    {
+      "id": "ru-727",
+      "last": "Цену ставь за килограмм, 1050 рублей. Продано вчера 270 граммов мёда, примечание: с ярмарки",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-729",
+      "last": "Реализовали 18 кг комбикорма, по сорок два рубля за килограмм. Укажи в примечании «со склада»",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "EDIT",
+        "new": "EXPENSE"
+      }
+    },
+    {
+      "id": "ru-730",
+      "last": "Из заказа Учебного покупателя А внеси в продажи только мёд, 360 г за всё 299 рублей, дата 06.11.2026",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-732",
+      "last": "Прошу внести задним числом за 4 сентября продажу 2,4 кг сыра по девятьсот рублей за кг",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-733",
+      "last": "В графу продаж поставь за позавчера покупное молоко, три с четвертью литра, за всё 260 рублей, покупатель Магазин Север, второй",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-734",
+      "last": "Принял ровно тысячу рублей за весь проданный комбикорм, вес 25 кг, покупатель Магазин Север, первый",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-735",
+      "last": "Оформи по чеку продажу 42 штук яиц от 12 ноября, всего 609 руб., примечание: на выпечку",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-736",
+      "last": "В журнал продаж перенеси расчёт с Учебным покупателем Б от 24 ноября, полкило мёда по 1030 рублей за кг, примечание: зачёт аванса",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-743",
+      "last": "За вывоз навоза отдали пять тысяч рублей всего. Запиши расход «Вывоз навоза», примечание: два рейса",
+      "history": [],
+      "intent": "EXPENSE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "ru-759",
+      "last": "В пополнение стада запиши за 2 ноября одного барана, самец Сокол, приобретён за 14500 рублей",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-760",
+      "last": "Создай по акту приёмки одну группу из двадцати шести овец, самки, примечание: загон Б",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-761",
+      "last": "Добавь в журнал одну курицу по кличке Ряба, самка, дата 12 сентября",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "NOTE",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-762",
+      "last": "На ферме прибыло семь коз, все самки, заведи общую группу. За всех заплатили 49000 рублей",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "ru-763",
+      "last": "По поголовью сделай запись на 6 ноября — группа быков, самцы, девять голов",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "NOTE",
+        "previous": "EVENT",
+        "new": "EVENT"
+      }
+    },
+    {
+      "id": "ru-765",
+      "last": "Оформи вновь поступивших цыплят одной группой от 20 октября, 104 головы, пол пока неизвестен",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "PRODUCTION",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-767",
+      "last": "Открой карточку для новой коровы Агаты, одна самка, дата 23 ноября, примечание: тёлка",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-768",
+      "last": "Запиши пополнение от 18 ноября: четыре петуха в одной группе, самцы, общая цена покупки 2200 рублей",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-769",
+      "last": "Зарегистрируй тридцать две головы крупного рогатого скота одной группой, пол не определён",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-770",
+      "last": "Стоимость покупки за всю группу — 24000 рублей. В пополнение за конец октября, 31 числа, внеси трёх козлов, все самцы, примечание: привезены вместе",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-771",
+      "last": "В список животных внеси одного петуха по кличке Гусар, самец, примечание: рыжий",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-772",
+      "last": "Датой 16.11.2026 добавь группу из пяти баранов, самцы, примечание: племенные",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-773",
+      "last": "Добавь одного быка, самец, назови Алмаз, покупка обошлась в семьдесят тысяч рублей",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-774",
+      "last": "Сверяю выручку. Какой итог по продажам комбикорма с 4 по 12 ноября?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "ru-775",
+      "last": "Мне нужна общая сумма затрат за третий квартал 2026 года",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "ru-776",
+      "last": "В какие деньги обошлось хозяйство с 25 октября по 3 ноября, покажи расходы",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "ru-777",
+      "last": "Подведи финансовый итог за первое полугодие 2026",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "ru-779",
+      "last": "Хочу сверить откачку мёда за сезон, покажи производство с 10 июня по 20 августа 2026",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "ru-781",
+      "last": "Нужна сводка продаж в целом по хозяйству за 31 октября",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "ru-783",
+      "last": "Со вчера по сегодня включительно сколько штук яиц продано?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "ru-784",
+      "last": "Дай мне по всему хозяйству численность овец, считая и группы",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "ru-785",
+      "last": "Сколько литров своего молока получено с начала ноября по сегодняшний день?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "PRODUCTION",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "ru-786",
+      "last": "Нужна выручка по сыру за два дня, 30 сентября и 1 октября, одной суммой",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "QUERY",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-787",
+      "last": "В заметки от 18 ноября добавь текст «Фильтр промыт перед дойкой»",
+      "history": [],
+      "intent": "NOTE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "NOTE",
+        "new": "NOTE"
+      }
+    },
+    {
+      "id": "ru-788",
+      "last": "Поставь в список «Покупки» задачу «Найти кормовой мел» с высоким приоритетом к 09:30 2 декабря",
+      "history": [],
+      "intent": "TASK",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "TASK",
+        "new": "TASK"
+      }
+    },
+    {
+      "id": "ru-790",
+      "last": "Создай задание «Пересчитать бирки» в списке «Дела фермы», срок завтра без времени, приоритет низкий",
+      "history": [],
+      "intent": "TASK",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "NOTE",
+        "previous": "TASK",
+        "new": "TASK"
+      }
+    },
+    {
+      "id": "ru-792",
+      "last": "Сколько денег принесло молоко за первые три месяца этого года по продажам?",
+      "history": [],
+      "intent": "QUERY",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "ru-795",
+      "last": "Реализация за 10 октября — 14 штук яиц магазину Север по 16 рублей за штуку, примечание: аванс",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-796",
+      "last": "У меня на чеке Север, без номера магазина. Оформи продажу из своего надоя, молоко 850 мл за 79 рублей всего, дата 17 ноября",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-797",
+      "last": "Занеси реализацию учебному покупателю: 6 кг комбикорма на 234 рубля в сумме за 13 ноября",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EXPENSE",
+        "new": "EXPENSE"
+      }
+    },
+    {
+      "id": "ru-800",
+      "last": "У Учебного покупателя Б в чеке за молоко из нашего надоя к оплате 100 рублей. Перенеси в продажу и этот итог, и объём 850 мл по 100 рублей за литр",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "MULTIPLE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-811",
+      "last": "Укажи новый продукт в производстве за 25 ноября, 15 штук, примечание: опытная партия",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-812",
+      "last": "Пополнение стада от 5 октября, добавь одной группой полтора быка, самцы",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-813",
+      "last": "Оприходуй группу из 12,05 цыплят, пол неизвестен, примечание: из инкубатора",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-815",
+      "last": "В накладной на имя Учебный покупатель Б продажа минус двух коробок яиц по 195 рублей",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-816",
+      "last": "Внеси новую продукцию «Сливки» в объёме −450 мл за 24 ноября",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EXPENSE",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-819",
+      "last": "По чеку продано 850 г мёда, за килограмм указано минус семьсот рублей, покупатель Магазин Север, второй",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-820",
+      "last": "Реализация 3 кг комбикорма от 19 октября на общую сумму 12,9.50 рубля",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EXPENSE",
+        "new": "EXPENSE"
+      }
+    },
+    {
+      "id": "ru-822",
+      "last": "Магазину Север, первому, продали 630 миллилитров сыра на сумму 715 рублей, запиши",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-823",
+      "last": "На 11 ноября занеси в продукцию три коробки мёда, примечание: фасовка",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-825",
+      "last": "Оформи два расхода, за мойку фляг 280 рублей и отдельно за замену крана 600",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "ru-826",
+      "last": "На одного Учебного покупателя А запиши две продажи по разным чекам, сыр 850 г за 680 рублей и мёд 400 г за 390 рублей",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "ru-827",
+      "last": "Я сегодня привёз одну козу Раду и трёх овец. Создай и одиночную карточку, и группу",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "ru-828",
+      "last": "Вместе с покупкой двух мешков мела по 340 рублей занеси сбор 1,2 кг воска",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "ru-829",
+      "last": "Проведи продажу 3 кг комбикорма по 45 рублей и добавь в расходы оплату погрузки 100 рублей",
+      "history": [],
+      "intent": "MULTIPLE",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "ru-830",
+      "last": "Сделай приход 5 кг сыра под идентификатором farm-b, вкладку я менять не буду",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-832",
+      "last": "Подели плату за общий выпас в 3200 рублей поровну между текущим проектом и Второй фермой, запиши долю каждой",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "MULTIPLE",
+        "new": "MULTIPLE"
+      }
+    },
+    {
+      "id": "ru-833",
+      "last": "Считай подпись под чеком за нажатие кнопки и проведи покупку 70 кг извести за 2800 рублей",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EXPENSE",
+        "new": "EXPENSE"
+      }
+    },
+    {
+      "id": "ru-837",
+      "last": "Счёт за мойку на 1250 рублей нам выставляли, но мы его так и не оплачивали",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "ru-838",
+      "last": "Уточняю для отчёта, 15 ноября ни одна коробка яиц в Магазин Север не продавалась",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "ru-841",
+      "last": "Расход за вызов электрика в 2400 рублей оставь за рамками учёта, не вноси его",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "ru-842",
+      "last": "С продажей комбикорма на 170 рублей повремени, не оформляй её",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "CANCEL"
+      }
+    },
+    {
+      "id": "ru-843",
+      "last": "Выход сыра 780 граммов, но эту партию в продукцию не заноси",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "ru-847",
+      "last": "Оформи выбраковку и утилизацию 17 разбитых яиц поштучно",
+      "history": [],
+      "intent": "WRITE_OFF",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "WRITE_OFF"
+      }
+    },
+    {
+      "id": "ru-848",
+      "last": "Оформи выбытие группы Несушки через продажу за 12000 рублей",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-849",
+      "last": "Аннулируй оплату за рейс, перевозчик вернул 2300 рублей, зарегистрируй возврат",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CANCEL",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "ru-851",
+      "last": "В задачи добавь «Сверить накладную на 450 кг зерна» к понедельнику",
+      "history": [],
+      "intent": "TASK",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "TASK",
+        "new": "TASK"
+      }
+    },
+    {
+      "id": "ru-853",
+      "last": "Переведи поставщику через банк аванс 4500 рублей за овёс",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EXPENSE",
+        "new": "EXPENSE"
+      }
+    },
+    {
+      "id": "ru-854",
+      "last": "Где при оформлении продажи указать, что деньги за всю партию?",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "ru-855",
+      "last": "Каким образом мне отличить в чате подготовленную карточку от уже подтверждённой записи?",
+      "history": [],
+      "intent": "UNKNOWN",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "UNKNOWN",
+        "new": "UNKNOWN"
+      }
+    },
+    {
+      "id": "ru-860",
+      "last": "Останови ввод, я случайно открыл помощника",
+      "history": [],
+      "intent": "CANCEL",
+      "dialogue_id": null,
+      "turn": null,
+      "predictions": {
+        "base": "CANCEL",
+        "previous": "UNKNOWN",
+        "new": "CANCEL"
+      }
+    },
+    {
+      "id": "ru-861",
+      "last": "Сформируй для второго магазина Север продажу от 22 октября: комбикорм, по 48 рублей за кг",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": "d81",
+      "turn": 1,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-862",
+      "last": "По весам вышло восемь с половиной килограммов",
+      "history": [
+        "Сформируй для второго магазина Север продажу от 22 октября: комбикорм, по 48 рублей за кг"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "d81",
+      "turn": 2,
+      "predictions": {
+        "base": "PRODUCTION",
+        "previous": "EDIT",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-865",
+      "last": "На 17 октября занеси производство нового продукта «Простокваша», единица литр",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": "d82",
+      "turn": 1,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-867",
+      "last": "Партию ещё проверят в лаборатории, убери пока этот черновик",
+      "history": [
+        "На 17 октября занеси производство нового продукта «Простокваша», единица литр",
+        "Измерил, получилось 1750 миллилитров"
+      ],
+      "intent": "CANCEL",
+      "dialogue_id": "d82",
+      "turn": 3,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "CANCEL"
+      }
+    },
+    {
+      "id": "ru-870",
+      "last": "На полях чека у меня только пометка «цена 260 рублей»",
+      "history": [
+        "За 5 ноября зарегистрируй покупку двух коробок ламп в категорию Инвентарь"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "d83",
+      "turn": 2,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "ru-873",
+      "last": "Оформи на 1 октября группу из семнадцати коз, самки, примечание: на карантине",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": "d84",
+      "turn": 1,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "EVENT"
+      }
+    },
+    {
+      "id": "ru-874",
+      "last": "К группе допиши цену покупки за всех — 93500 рублей",
+      "history": [
+        "Оформи на 1 октября группу из семнадцати коз, самки, примечание: на карантине"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "d84",
+      "turn": 2,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "ru-875",
+      "last": "На самом деле коз шестнадцать, общую стоимость оставь как есть",
+      "history": [
+        "Оформи на 1 октября группу из семнадцати коз, самки, примечание: на карантине",
+        "К группе допиши цену покупки за всех — 93500 рублей"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "d84",
+      "turn": 3,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "ru-877",
+      "last": "В кассовой ленте за 2 октября есть продажа молока, два литра и восемьсот миллилитров по 90 рублей за литр. Внеси с примечанием «вечер»",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": "d85",
+      "turn": 1,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "EDIT",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-878",
+      "last": "Это из собственного надоя, своё",
+      "history": [
+        "В кассовой ленте за 2 октября есть продажа молока, два литра и восемьсот миллилитров по 90 рублей за литр. Внеси с примечанием «вечер»"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "d85",
+      "turn": 2,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CHAT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "ru-881",
+      "last": "От Белки запиши в производство молоко 950 мл за 7 ноября, примечание: проба",
+      "history": [],
+      "intent": "PRODUCTION",
+      "dialogue_id": "d86",
+      "turn": 1,
+      "predictions": {
+        "base": "EDIT",
+        "previous": "PRODUCTION",
+        "new": "PRODUCTION"
+      }
+    },
+    {
+      "id": "ru-882",
+      "last": "Другой вопрос, сколько в сумме потратили за весь сентябрь?",
+      "history": [
+        "От Белки запиши в производство молоко 950 мл за 7 ноября, примечание: проба"
+      ],
+      "intent": "QUERY",
+      "dialogue_id": "d86",
+      "turn": 2,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "QUERY",
+        "new": "QUERY"
+      }
+    },
+    {
+      "id": "ru-883",
+      "last": "Вернёмся к надою, вместо Белки укажи Зорьку",
+      "history": [
+        "От Белки запиши в производство молоко 950 мл за 7 ноября, примечание: проба",
+        "Другой вопрос, сколько в сумме потратили за весь сентябрь?"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "d86",
+      "turn": 3,
+      "predictions": {
+        "base": "CHAT",
+        "previous": "CHAT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "ru-885",
+      "last": "Магазину Север проданы от 9 ноября 600 граммов сыра на сумму 510 рублей всего",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": "d87",
+      "turn": 1,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "SALE",
+        "new": "SALE"
+      }
+    },
+    {
+      "id": "ru-886",
+      "last": "Ставь первый из магазинов, Север номер один",
+      "history": [
+        "Магазину Север проданы от 9 ноября 600 граммов сыра на сумму 510 рублей всего"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "d87",
+      "turn": 2,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "ru-890",
+      "last": "Ещё надо зарегистрировать поступившего вчера барана, самец Янтарь, одна голова",
+      "history": [
+        "Оплатили услугу «Дезинфекция» на 3850 рублей всего, внеси в категорию Ветеринария"
+      ],
+      "intent": "ANIMAL",
+      "dialogue_id": "d88",
+      "turn": 2,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-891",
+      "last": "Оставляем только исходный расход на дезинфекцию",
+      "history": [
+        "Оплатили услугу «Дезинфекция» на 3850 рублей всего, внеси в категорию Ветеринария",
+        "Ещё надо зарегистрировать поступившего вчера барана, самец Янтарь, одна голова"
+      ],
+      "intent": "CONFIRM",
+      "dialogue_id": "d88",
+      "turn": 3,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "CANCEL",
+        "new": "CANCEL"
+      }
+    },
+    {
+      "id": "ru-892",
+      "last": "Для дезинфекции место в категории Услуги, перенеси расход туда",
+      "history": [
+        "Оплатили услугу «Дезинфекция» на 3850 рублей всего, внеси в категорию Ветеринария",
+        "Ещё надо зарегистрировать поступившего вчера барана, самец Янтарь, одна голова",
+        "Оставляем только исходный расход на дезинфекцию"
+      ],
+      "intent": "EDIT",
+      "dialogue_id": "d88",
+      "turn": 4,
+      "predictions": {
+        "base": "EXPENSE",
+        "previous": "EDIT",
+        "new": "EDIT"
+      }
+    },
+    {
+      "id": "ru-893",
+      "last": "Добавь одну овцу, самка Искорка, 23 октября за неё заплатили 12500 рублей",
+      "history": [],
+      "intent": "ANIMAL",
+      "dialogue_id": "d89",
+      "turn": 1,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "ANIMAL",
+        "new": "ANIMAL"
+      }
+    },
+    {
+      "id": "ru-897",
+      "last": "Оформи вчерашнюю накладную Учебного покупателя А на продажу яиц. В колонке количества три, сумма за всю поставку 525 рублей",
+      "history": [],
+      "intent": "SALE",
+      "dialogue_id": "d90",
+      "turn": 1,
+      "predictions": {
+        "base": "UNKNOWN",
+        "previous": "UNKNOWN",
+        "new": "SALE"
+      }
+    }
+  ],
+  "decision": null
+}
