@@ -129,9 +129,8 @@ class FeedJournalUiTest {
 
     private fun fillMix(capture: Boolean = false) {
         compose.onNodeWithContentDescription("Добавить корм").performClick()
-        pick("Кормосмесь")
         pick("Ячмень")
-        compose.onNodeWithText("Далее").assertIsNotEnabled()
+        compose.onNodeWithText("Далее").assertIsEnabled()
         pick("Овёс")
         if (capture) screen("K1-selection")
         tap("Далее")
@@ -186,35 +185,109 @@ class FeedJournalUiTest {
         compose.onNodeWithText("Без расписания").assertDoesNotExist()
     }
 
-    @Test fun mixHintOverLongListExpiresAndClearsOnSecondProduct() {
-        runBlocking { for (i in 1..20) addProduct("Трава $i") }
-        compose.waitUntil(10000) { vm.ui.value?.state?.stock?.size == 23 }
+    @Test fun productCountDeterminesRecipeAfterReturningToSelection() {
         compose.onNodeWithContentDescription("Добавить корм").performClick()
-        pick("Кормосмесь")
-        val hint = compose.onNodeWithText("Для смеси выберите ещё один продукт.")
+        compose.onNodeWithText("Кормосмесь").assertDoesNotExist()
+        compose.onNodeWithText("Один продукт").assertDoesNotExist()
         val next = compose.onNodeWithText("Далее")
-        hint.assertDoesNotExist()
-        pick("Сено луговое")
-        compose.onNodeWithText("Овёс").assertIsNotDisplayed()
-        hint.assertIsDisplayed()
         next.assertIsNotEnabled()
-        screen("K1-mix-hint")
-        pick("Один продукт")
-        hint.assertDoesNotExist()
+        pick("Ячмень")
         next.assertIsEnabled()
-        pick("Кормосмесь")
-        hint.assertIsDisplayed()
-        compose.mainClock.advanceTimeBy(5000)
-        hint.assertDoesNotExist()
+        pick("Овёс")
+        screen("K1-selected")
+        tap("Далее")
+        compose.onNode(inHeader and text("Состав кормосмеси")).assertIsDisplayed()
+        tap("Назад")
+        for (title in listOf("Ячмень", "Овёс")) {
+            compose.onNode(isToggleable() and (hasText(title) or hasAnyDescendant(hasText(title)))).assertIsOn()
+        }
+        pick("Ячмень")
+        compose.onNodeWithText("Для смеси выберите ещё один продукт.").assertDoesNotExist()
+        tap("Далее")
+        compose.onNode(inHeader and text("Корм из продукта")).assertIsDisplayed()
+        compose.onNodeWithText("Овёс").assertExists()
+        tap("Назад")
+        pick("Овёс")
         next.assertIsNotEnabled()
+    }
 
-        pick("Трава 1")
-        next.assertIsEnabled()
-        pick("Трава 1")
-        hint.assertIsDisplayed()
-        pick("Трава 1")
-        hint.assertDoesNotExist()
-        next.assertIsEnabled()
+    @Test fun stockAmountsAlignBesideCheckboxesForBothSources() {
+        runBlocking { addProduct("Отруби", 12.5) }
+        compose.waitUntil(10000) { vm.ui.value?.state?.stock?.size == 4 }
+        compose.onNodeWithContentDescription("Добавить корм").performClick()
+        compose.onNodeWithText("Остаток", useUnmergedTree = true).assertDoesNotExist()
+        fun checkAmount(title: String, quantity: String, cost: String? = null) {
+            val row = compose.onNodeWithText(title).performScrollTo().getUnclippedBoundsInRoot()
+            val inRow = hasAnyAncestor(isToggleable() and hasAnyDescendant(hasText(title)))
+            val amount = compose.onNode(inRow and text(quantity), useUnmergedTree = true)
+                .assertIsDisplayed().getUnclippedBoundsInRoot()
+            assertTrue(title, amount.left > (row.left + row.right) / 2f)
+            assertTrue(title, row.right - amount.right in 30.dp..52.dp)
+            val bottom = if (cost == null) amount.bottom else {
+                val price = compose.onNode(inRow and text(cost), useUnmergedTree = true)
+                    .assertIsDisplayed().getUnclippedBoundsInRoot()
+                assertTrue(title, price.top >= amount.bottom)
+                assertTrue(title, price.right - amount.right in (-1).dp..1.dp)
+                price.bottom
+            }
+            val offset = (amount.top + bottom - row.top - row.bottom) / 2f
+            assertTrue(title, offset in (-1).dp..1.dp)
+        }
+        checkAmount("Отруби", "12,5 кг")
+        checkAmount("Овёс", "50 кг", "1250 ₽")
+        compose.onNodeWithText("Овёс").assert(hasText("25\u00a0₽/кг", substring = true) and
+            hasText("15.12.2026", substring = true))
+        screen("K1-stock")
+    }
+
+    @Test fun stockSectionsCollapseIndependentlyAndKeepSelection() {
+        compose.onNodeWithContentDescription("Добавить корм").performClick()
+        pick("Ячмень")
+        pick("Овёс")
+        val own = compose.onNodeWithText("Своя продукция").performScrollTo()
+        val purchases = compose.onNodeWithText("Покупки")
+        fun gap() = purchases.getUnclippedBoundsInRoot().top - own.getUnclippedBoundsInRoot().bottom
+        val expanded = gap()
+        compose.mainClock.autoAdvance = false
+        val shrinking = try {
+            own.performClick()
+            compose.mainClock.advanceTimeBy(80)
+            gap()
+        } finally {
+            compose.mainClock.autoAdvance = true
+        }
+        assertTrue(gap() < shrinking && shrinking < expanded)
+        compose.onNodeWithText("Ячмень").assertDoesNotExist()
+        compose.onNodeWithText("Сено луговое").assertDoesNotExist()
+        compose.onNodeWithText("Овёс").assertIsDisplayed()
+        screen("K1-collapsed")
+        purchases.performClick()
+        compose.onNodeWithText("Овёс").assertDoesNotExist()
+        tap("Далее")
+        compose.onNode(inHeader and text("Состав кормосмеси")).assertIsDisplayed()
+        tap("Назад")
+        pick("Своя продукция")
+        compose.onNodeWithText("Ячмень").assertIsDisplayed()
+        compose.onNodeWithText("Овёс").assertDoesNotExist()
+        pick("Покупки")
+        for (title in listOf("Ячмень", "Овёс")) {
+            compose.onNode(isToggleable() and (hasText(title) or hasAnyDescendant(hasText(title)))).assertIsOn()
+        }
+        compose.onNodeWithText("Далее").assertIsEnabled()
+    }
+
+    @Test fun stockSearchTemporarilyRevealsMatchesInCollapsedSection() {
+        compose.onNodeWithContentDescription("Добавить корм").performClick()
+        pick("Своя продукция")
+        compose.onNodeWithText("Ячмень").assertDoesNotExist()
+        enter("Поиск по остаткам", "Ячм")
+        compose.onNodeWithContentDescription("Поиск по остаткам").performImeAction()
+        pick("Ячмень")
+        compose.onNodeWithContentDescription("Очистить поиск").performClick()
+        compose.onNodeWithText("Своя продукция").assertIsDisplayed()
+        compose.onNodeWithText("Ячмень").assertDoesNotExist()
+        compose.onNodeWithText("Овёс").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Далее").assertIsEnabled()
     }
 
     @Test fun recipeStepsSlideInBothDirectionsInsideTheSameDialog() {
@@ -344,9 +417,13 @@ class FeedJournalUiTest {
     }
 
     private fun stockTextLayout(label: String, card: String = label): TextLayoutResult {
-        val layouts = mutableListOf<TextLayoutResult>()
         val inCard = hasAnyAncestor(hasClickAction() and hasAnyDescendant(hasText(card)))
-        compose.onNode(hasText(label) and inCard, useUnmergedTree = true)
+        return textLayout(hasText(label) and inCard)
+    }
+
+    private fun textLayout(matcher: SemanticsMatcher): TextLayoutResult {
+        val layouts = mutableListOf<TextLayoutResult>()
+        compose.onNode(matcher, useUnmergedTree = true)
             .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
         return layouts.single()
     }
@@ -472,6 +549,11 @@ class FeedJournalUiTest {
         screen("stock-mix")
     }
 
+    private fun assertRecipientCard(first: String, second: String) =
+        compose.onNode(hasTestTag("feedRecipientCard") and hasAnyAncestor(isDialog()))
+            .assert(hasAnyDescendant(hasText(first)) and hasAnyDescendant(hasText(second)))
+            .assert(!hasAnyDescendant(isToggleable()))
+
     @Test fun groupShowsPerHeadAmountAndShareOfWholeServing() {
         runBlocking { addCalves(2) }
         compose.waitUntil(10000) { vm.ui.value?.state?.animals?.any { it.name == "Телята" && it.heads == 2 } == true }
@@ -479,15 +561,22 @@ class FeedJournalUiTest {
         tap("К животным")
         pick("Телята")
         pick("Зорька")
+        compose.onNodeWithTag("feedRecipientCard").assertDoesNotExist()
+        for (name in listOf("Телята", "Зорька")) {
+            compose.onNode(isToggleable() and (hasText(name) or hasAnyDescendant(hasText(name)))).assertIsOn()
+        }
         tap("Распределить")
         pick("Рассчитать по суточным нормам")
         compose.onNodeWithContentDescription("Количество за одну выдачу").assertTextContains("8")
         compose.onAllNodesWithContentDescription("Значение, %").assertCountEquals(2).assertAll(hasText("50"))
+        assertRecipientCard("Телята", "Зорька").performScrollTo().assertIsDisplayed()
+        screen("K3-recipient-card")
         tap("К выдаче")
         compose.onNodeWithText("Списание корма").assertIsDisplayed()
         val perHead = hasText("на голову", substring = true, ignoreCase = true)
         compose.onNode(perHead and hasText("2 кг", substring = true)).performScrollTo().assertIsDisplayed()
         compose.onAllNodesWithText("50\u00a0% порции", substring = true).assertCountEquals(2)
+        assertRecipientCard("Телята", "Зорька").performScrollTo().assertIsDisplayed()
         screen("K4-group-share")
 
         pick("Автоматически")
@@ -505,6 +594,26 @@ class FeedJournalUiTest {
         screen("K3-different")
     }
 
+    private fun assertReviewRow(label: String, value: String) {
+        val labelNode = compose.onNodeWithText(label)
+        val valueNode = compose.onNode(text(value) and !hasClickAction())
+        labelNode.performScrollTo()
+        val caption = labelNode.assertIsDisplayed().getUnclippedBoundsInRoot()
+        val amount = valueNode.assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertTrue("$label — $value", caption.right <= amount.left &&
+            caption.top < amount.bottom && amount.top < caption.bottom)
+    }
+
+    private fun assertReviewPortions(count: String, weight: String) {
+        val subtitle = inHeader and text("Сверьте состав и получателей")
+        compose.onNode(subtitle).assertIsDisplayed()
+        val layout = textLayout(subtitle)
+        assertTrue("Подзаголовок проверки партии обрезан", !layout.isLineEllipsized(layout.lineCount - 1))
+        compose.onNodeWithText("При создании партии сырьё спишется", substring = true).assertDoesNotExist()
+        assertReviewRow("Количество порций", count)
+        assertReviewRow("Одна порция", weight)
+    }
+
     @Test fun createAndGiveOnlyAfterConfirming() {
         allocateMix(capture = true)
         assertProgress(83)
@@ -513,8 +622,14 @@ class FeedJournalUiTest {
         screen("K4-manual")
         tap("Проверить")
         assertProgress(100)
-        compose.onNode(hasText("40 кг", substring = true) and hasText("10 порций", substring = true)).assertIsDisplayed()
+        compose.onNode(text("40 кг")).assertIsDisplayed()
+        assertReviewPortions("10 порций", "4 кг")
+        assertReviewRow("Стоимость партии", "400 ₽")
+        assertReviewRow("Цена за единицу", "10 ₽/кг")
+        assertReviewRow("Цена за порцию", "40 ₽")
         screen("K4-review")
+        assertRecipientCard("Зорька", "Милка").performScrollTo().assertIsDisplayed()
+        screen("K4-review-recipients")
         compose.onAllNodesWithText("Изменить")[0].performScrollTo().performClick()
         tap("К животным")
         tap("Распределить")
@@ -527,8 +642,11 @@ class FeedJournalUiTest {
         compose.onNodeWithText("Остаток корма").assertIsDisplayed()
         compose.onNodeWithText("История").assertIsDisplayed()
         screen("K5-before")
+        assertRecipientCard("Зорька", "Милка").performScrollTo().assertIsDisplayed()
+        screen("K5-detail-recipients")
         tap("Покормить")
         compose.onNode(headerBar).assertDoesNotExist()
+        assertRecipientCard("Зорька", "Милка").performScrollTo().assertIsDisplayed()
         screen("K9-give")
         assertEquals(40.0, runBlocking { repo.observe(1).first().batches.single().remaining }, 0.0)
         tap("Покормить 4 кг")
@@ -553,6 +671,9 @@ class FeedJournalUiTest {
         compose.onNodeWithText("Зарезервировано при создании").assertIsDisplayed()
         screen("K6-stock")
         compose.onNodeWithText("Зорька, Милка").performScrollTo().performClick()
+        compose.onNode(hasScrollToIndexAction() and hasAnyAncestor(isDialog()))
+            .performScrollToNode(hasTestTag("feedRecipientCard"))
+        assertRecipientCard("Зорька", "Милка").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Начислено за выдачу").performScrollTo().assertIsDisplayed()
         screen("K6-cost")
         tap("На доску")
@@ -719,12 +840,24 @@ class FeedJournalUiTest {
         compose.onNodeWithText("Остаток корма").assertIsDisplayed()
     }
 
+    private fun sourceCardHeight(title: String, expanded: Boolean) = compose.onNodeWithTag("feedBatchSourceCard")
+        .assertHasNoClickAction()
+        .assert(hasAnyDescendant(hasText(title) and hasClickAction() and
+            hasContentDescription(if (expanded) "Свернуть" else "Развернуть")))
+        .apply {
+            for (label in listOf("Стоимость партии", "Приготовлено", "Осталось")) {
+                val detail = hasAnyDescendant(hasText(label) and !hasClickAction())
+                assert(if (expanded) detail else !detail)
+            }
+        }.fetchSemanticsNode().size.height
+
     @Test fun mixDetailsExpandWithProductSourceIcons() {
         allocateMix()
         tap("Проверить")
         tap("Создать корм")
         compose.waitUntil(10000) { vm.ui.value?.state?.batches?.size == 1 && !vm.busy }
         val composition = compose.onNodeWithText("Состав кормосмеси").performScrollTo()
+        val collapsedHeight = sourceCardHeight("Состав кормосмеси", expanded = false)
         assertEquals(400.0, checkNotNull(vm.ui.value).state.batches.single().remainingCost, 0.0)
         compose.onNode(hasAnyAncestor(isDialog()) and (hasText("400 ₽", substring = true)
             or hasText("₽/кг", substring = true))).assertDoesNotExist()
@@ -747,12 +880,15 @@ class FeedJournalUiTest {
             compose.mainClock.autoAdvance = true
         }
         assertTrue(collapsedGap < expandingGap && expandingGap < gap())
+        assertTrue(sourceCardHeight("Состав кормосмеси", expanded = true) > collapsedHeight)
+        compose.onNode(hasAnyAncestor(isDialog()) and hasText("№", substring = true)).assertDoesNotExist()
+        assertReviewRow("Стоимость партии", "400 ₽")
         val created = compose.onNodeWithText("Приготовлено").assertIsDisplayed()
         val left = compose.onNodeWithText("Осталось")
         assertTrue(created.getUnclippedBoundsInRoot().bottom <= left.getUnclippedBoundsInRoot().top)
         compose.onNode(hasText("10 порций") and hasAnyAncestor(isDialog())).assertExists()
         compose.onNode(hasAnyAncestor(isDialog()) and hasText("₽", substring = true)
-            and hasAnySibling(hasText("Ячмень") or hasText("Овёс"))).assertDoesNotExist()
+            and hasAnySibling(hasText("Приготовлено"))).assert(text("400 ₽"))
         for (percent in listOf("60", "40")) {
             compose.onNode(text("$percent %") or text("$percent%")).assertIsDisplayed()
         }
@@ -762,6 +898,7 @@ class FeedJournalUiTest {
         }
         screen("K5-mix-expanded")
         pick("Состав кормосмеси")
+        assertEquals(collapsedHeight, sourceCardHeight("Состав кормосмеси", expanded = false))
         compose.onNodeWithText("Приготовлено").assertDoesNotExist()
         compose.onNodeWithText("Осталось").assertDoesNotExist()
     }
@@ -1077,7 +1214,10 @@ class FeedJournalUiTest {
         tap("Назад")
         openFeedActions()
         pick("Приготовить повторно")
-        pick("Овёс")
+        compose.onNode(hasText("Овёс") and hasText("Нет на складе"))
+            .assert(!hasText("№", substring = true))
+        compose.onNode(hasAnyAncestor(isDialog()) and hasText("Овёс") and !hasText("Нет на складе"))
+            .performScrollTo().assertIsEnabled().performClick()
         tap("Далее")
         compose.onNodeWithText("Состав кормосмеси").assertIsDisplayed()
         assertEquals(original, runBlocking { repo.observe(1).first().batches })
@@ -1119,13 +1259,14 @@ class FeedJournalUiTest {
     @Test fun editingSingleFeedReusesStockAndSavesWithoutRecipients() {
         val id = runBlocking {
             val hay = repo.observe(1).first().stock.single { it.key.title == "Сено луговое" }
-            repo.prepare(1, "Сено луговое", listOf(FeedInput(hay.key, 50.0)), Suffix.RUBLE)
+            repo.prepare(1, "Старое название", listOf(FeedInput(hay.key, 50.0)), Suffix.RUBLE)
         }
         openBatchDetails(id)
         openFeedActions()
         compose.onNodeWithText("Продукт и вес").assertExists()
         openRecipeEditor()
         compose.onNode(inHeader and text("Корм из продукта")).assertIsDisplayed()
+        compose.onNodeWithContentDescription("Название корма").assertDoesNotExist()
         screen("K32-edit-single")
         enter("Количество на корм", "42")
         compose.onNodeWithContentDescription("Количество на корм").performImeAction()
@@ -1133,12 +1274,15 @@ class FeedJournalUiTest {
         compose.waitUntil(10000) { !vm.busy && vm.ui.value?.state?.batches?.singleOrNull()?.quantity == 42.0 }
         val state = runBlocking { repo.observe(1).first() }
         assertEquals(id, state.batches.single().id)
+        assertEquals("Старое название", state.batches.single().name)
         assertEquals(null, state.batches.single().plan)
         assertEquals(8.0, state.stock.single { it.key.title == "Сено луговое" }.available, 0.0)
 
         openFeedActions()
         openRecipeEditor()
         pick("Изменить продукт")
+        compose.onNode(hasAnyAncestor(isDialog()) and hasText("Сено луговое"))
+            .performScrollTo().assertIsEnabled().performClick()
         pick("Овёс")
         tap("Далее")
         enter("Количество на корм", "12")
@@ -1147,6 +1291,7 @@ class FeedJournalUiTest {
         compose.waitUntil(10000) { !vm.busy && vm.ui.value?.state?.batches?.singleOrNull()?.quantity == 12.0 }
         val replaced = runBlocking { repo.observe(1).first() }
         assertEquals(id, replaced.batches.single().id)
+        assertEquals("Овёс", replaced.batches.single().name)
         assertEquals("Овёс", replaced.batches.single().ingredients.single().input.key.title)
         assertEquals(50.0, replaced.stock.single { it.key.title == "Сено луговое" }.available, 0.0)
         assertEquals(38.0, replaced.stock.single { it.key.title == "Овёс" }.available, 0.0)
@@ -1174,6 +1319,46 @@ class FeedJournalUiTest {
             .any { Regex("""\d[ \u00a0]*л\b""").containsMatchIn(it.text) }
     }
 
+    @Test fun singleProductDetailsShowNameAboveQuantityAndMass() {
+        val id = runBlocking {
+            addProduct("3333", 1.0, Suffix.PIECES)
+            val key = repo.observe(1).first().stock.single { it.key.title == "3333" }.key
+            repo.prepare(1, "Разовая порция", listOf(FeedInput(key, 1.0, 11.0)), Suffix.RUBLE)
+        }
+        openBatchDetails(id)
+        val details = hasAnyAncestor(isDialog())
+        compose.onNode(details and hasText("Источник")).assertDoesNotExist()
+        val name = compose.onNode(details and text("3333"), useUnmergedTree = true)
+            .performScrollTo().assertIsDisplayed()
+        val amount = compose.onNode(details and text("1 шт. → 11 кг"), useUnmergedTree = true)
+            .assertIsDisplayed()
+        assertTrue(name.getUnclippedBoundsInRoot().bottom <= amount.getUnclippedBoundsInRoot().top)
+        screen("K5-single-product")
+    }
+
+    @Test fun purchasedFeedDetailsKeepFullBatchCostAfterFeeding() {
+        val id = runBlocking {
+            val state = repo.observe(1).first()
+            val oats = state.stock.single { it.key.title == "Овёс" }.key
+            val portions = listOf(FeedPortion(state.animals.first().id, 2.0))
+            val id = repo.prepare(1, "Зерновой корм", listOf(FeedInput(oats, 10.0)), Suffix.RUBLE, FeedPlan(portions))
+            repo.give(1, id, portions, "oats")
+            id
+        }
+        compose.waitUntil(10000) { vm.ui.value?.state?.batches?.singleOrNull()?.remainingCost == 200.0 }
+        openBatchDetails(id)
+        val details = hasAnyAncestor(isDialog())
+        val header = compose.onNode(details and hasText("Овёс")).performScrollTo()
+        val collapsedHeight = sourceCardHeight("Овёс", expanded = false)
+        header.performClick()
+        assertTrue(sourceCardHeight("Овёс", expanded = true) > collapsedHeight)
+        compose.onNode(details and hasText("№", substring = true)).assertDoesNotExist()
+        assertReviewRow("Стоимость партии", "250 ₽")
+        screen("K5-purchased-after-feeding")
+        header.performScrollTo().performClick()
+        assertEquals(collapsedHeight, sourceCardHeight("Овёс", expanded = false))
+    }
+
     @Test fun milkDetailsShowMassAfterFeedingWithoutPricesOrReceipt() {
         val id = runBlocking {
             addProduct("Молоко", 2.0, Suffix.LITERS)
@@ -1195,16 +1380,16 @@ class FeedJournalUiTest {
         compose.onNodeWithText("Осталось 3,6 кг. На полную порцию нужно 6 кг.").assertIsDisplayed()
         compose.onAllNodes(details and text("6 кг")).assertCountEquals(2)
         compose.onNodeWithText("Получатели - 1 голова").assertExists()
-        val source = compose.onNodeWithText("Источник").assertIsDisplayed()
+        val source = compose.onNode(details and hasText("Молоко")).assertIsDisplayed()
         source.assert(hasContentDescription("Своя продукция"))
-        source.assert(hasText("5 л → 6 кг", substring = true))
+        source.assert(text("5 л → 6 кг"))
         screen("K5-milk")
         source.performClick()
         for (absent in listOf("Выдано ", "Из своего хозяйства", "Ориентировочно до", "Склад", "₽")) {
             compose.onNode(hasAnyAncestor(isDialog()) and hasText(absent, substring = true)).assertDoesNotExist()
         }
         compose.onNode(details and hasText("0 порций")).performScrollTo().assertIsDisplayed()
-        compose.onNode(details and literAmount).assert(hasText("Источник"))
+        compose.onNode(details and literAmount).assert(hasText("Молоко"))
         screen("K5-milk-expanded")
     }
 
@@ -1224,10 +1409,9 @@ class FeedJournalUiTest {
         compose.onNode(details and hasText("Ежедневно в 08:00")).assert(text("0,005 кг"))
         compose.onNodeWithText("Получатели - 1 голова").assertExists()
         compose.onAllNodes(details and text("0,005 кг")).assertCountEquals(2)
-        pick("Источник")
+        compose.onNode(details and literAmount).assert(hasText("Молоко")).performScrollTo().performClick()
         compose.onNode(details and text("200 порций")).assertIsDisplayed()
-        compose.onNode(details and literAmount).assert(hasText("Источник"))
-            .assert(hasText("1 л → 1 кг", substring = true))
+        compose.onNode(details and literAmount).assert(hasText("Молоко")).assert(text("1 л → 1 кг"))
         screen("K5-liter-auto")
     }
 
@@ -1251,7 +1435,9 @@ class FeedJournalUiTest {
         assertEquals(75.0, checkNotNull(vm.ui.value).state.batches.single().remainingCost, 0.0)
         pick("Состав кормосмеси")
         val details = hasAnyAncestor(isDialog())
-        compose.onNode(details and hasText("₽", substring = true)).assertDoesNotExist()
+        compose.onNode(details and hasText("₽", substring = true)).assert(text("75 ₽"))
+        assertReviewRow("Стоимость партии", "75 ₽")
+        compose.onNode(details and hasText("№", substring = true)).assertDoesNotExist()
         compose.onNode(details and hasText("Списано", substring = true)).assertDoesNotExist()
         val ingredients = listOf(
             Triple("Молоко", "5 л → 6 кг", "30 %"),
@@ -1283,8 +1469,8 @@ class FeedJournalUiTest {
             repo.prepare(1, "Запас сыворотки", listOf(FeedInput(key, 5.0)), Suffix.RUBLE, plan)
         }
         openBatchDetails(id)
-        compose.onNodeWithText("Источник").assert(hasContentDescription("Покупка"))
-            .assert(hasText("5 л · масса не указана", substring = true)).performClick()
+        compose.onNode(hasAnyAncestor(isDialog()) and hasText("Сыворотка")).assert(hasContentDescription("Покупка"))
+            .assert(text("5 л · масса не указана")).performClick()
         compose.onNode(hasAnyAncestor(isDialog()) and hasText("5 порций")).performScrollTo().assertIsDisplayed()
         for (absent in listOf("кг", "₽", "Склад")) {
             compose.onNode(hasAnyAncestor(isDialog()) and hasText(absent, substring = true)).assertDoesNotExist()
@@ -1371,6 +1557,35 @@ class FeedJournalUiTest {
         assertTrue(toggle.getUnclippedBoundsInRoot().bottom <= heading.getUnclippedBoundsInRoot().top)
     }
 
+    private fun assertPurchaseDetails(date: String, price: String) {
+        compose.onNodeWithText(date, substring = true).assert(hasText("$price\u00a0₽/кг", substring = true))
+        compose.onNode(hasText("Покупка", substring = true) or hasText("№", substring = true)).assertDoesNotExist()
+    }
+
+    @Test fun mixIngredientDetailsStayCenteredInBothModesWithoutReceiptNumbers() {
+        compose.onNodeWithContentDescription("Добавить корм").performClick()
+        pick("Овёс")
+        pick("Ячмень")
+        tap("Далее")
+        fun checkRows(unit: String) {
+            assertPurchaseDetails("15.12.2026", "25")
+            val amounts = compose.onAllNodesWithContentDescription("Значение, $unit").assertCountEquals(2)
+            val subtitles = compose.onAllNodesWithText("Остаток ", substring = true).assertCountEquals(2)
+            listOf("Овёс", "Ячмень").forEachIndexed { index, title ->
+                val top = compose.onNodeWithText(title).getUnclippedBoundsInRoot().top
+                val bottom = subtitles[index].getUnclippedBoundsInRoot().bottom
+                val field = amounts[index].getUnclippedBoundsInRoot()
+                val offset = (top + bottom - field.top - field.bottom) / 2f
+                assertTrue("$title ($unit): $offset", offset in (-1).dp..1.dp)
+            }
+        }
+        checkRows("%")
+        screen("K2-ingredients-percent")
+        pick("Вручную")
+        checkRows("кг")
+        screen("K2-ingredients-manual")
+    }
+
     @Test fun switchingFromOneProductDoesNotReuseQuantityTextAsAPercent() {
         compose.onNodeWithContentDescription("Добавить корм").performClick()
         pick("Ячмень")
@@ -1378,14 +1593,58 @@ class FeedJournalUiTest {
         enter("Количество на корм", "0,000")
         compose.onNodeWithContentDescription("Количество на корм").performImeAction()
         tap("Назад")
-        pick("Кормосмесь")
         pick("Овёс")
         tap("Далее")
         compose.onAllNodesWithContentDescription("Значение, %").assertCountEquals(2).assertAll(hasText(""))
     }
 
+    @Test fun addingSecondProductPreservesEnteredQuantityInManualMix() {
+        compose.onNodeWithContentDescription("Добавить корм").performClick()
+        pick("Ячмень")
+        tap("Далее")
+        enter("Количество на корм", "12")
+        compose.onNodeWithContentDescription("Количество на корм").performImeAction()
+        tap("Назад")
+        pick("Овёс")
+        tap("Далее")
+        val amounts = compose.onAllNodesWithContentDescription("Значение, кг").assertCountEquals(2)
+        amounts[0].assertTextContains("12")
+        amounts[1].assertTextContains("")
+    }
+
+    @Test fun removingProductFromPercentMixKeepsRemainingQuantityInKilograms() {
+        fillMix()
+        tap("Назад")
+        pick("Ячмень")
+        tap("Далее")
+        compose.onNode(inHeader and text("Корм из продукта")).assertIsDisplayed()
+        compose.onNodeWithContentDescription("Количество на корм").assertTextContains("16")
+        compose.onNodeWithContentDescription("Название корма").assertDoesNotExist()
+        tap("К животным")
+        pick("Без получателей")
+        compose.onNodeWithText("Овёс").assertIsDisplayed()
+        compose.onNodeWithText("Зерносмесь").assertDoesNotExist()
+    }
+
+    @Test fun removingTwoProductsFromEqualThirdsKeepsExactlyOneKilogram() {
+        compose.onNodeWithContentDescription("Добавить корм").performClick()
+        pick("Сено луговое")
+        pick("Ячмень")
+        pick("Овёс")
+        tap("Далее")
+        enter("Общий вес партии", "3")
+        compose.onNodeWithContentDescription("Общий вес партии").performImeAction()
+        pick("Поровну")
+        tap("Назад")
+        pick("Сено луговое")
+        pick("Овёс")
+        tap("Далее")
+        compose.onNodeWithContentDescription("Количество на корм").assertTextContains("1", substring = false)
+    }
+
     @Test fun equalMixSharesKeepBatchWeightAndAreOnlyOfferedInPercentMode() {
         fillMix()
+        assertPurchaseDetails("15.12.2026", "25")
         compose.onNodeWithText("60% - 24\u00a0кг", substring = true).assertExists()
         compose.onNodeWithText("40% - 16\u00a0кг", substring = true).assertExists()
         val shares = compose.onAllNodesWithContentDescription("Значение, %")
@@ -1421,7 +1680,133 @@ class FeedJournalUiTest {
             .any { it.text.replace('\u00a0', ' ') == value }
     }
 
-    @Test fun singleProductLitersRequireMassAndConvertTheWholeStock() {
+    private fun assertSingleHeader(title: String, stock: String, total: String? = null) {
+        compose.onNodeWithContentDescription("Переименовать корм").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Название корма").assertDoesNotExist()
+        val name = compose.onNodeWithText(title).assertHasNoClickAction().getUnclippedBoundsInRoot()
+        val amount = compose.onNode(text(stock)).getUnclippedBoundsInRoot()
+        assertTrue(name.right <= amount.left)
+        if (total != null) {
+            val cost = compose.onNode(text(total)).getUnclippedBoundsInRoot()
+            assertTrue(name.right <= cost.left)
+        }
+    }
+
+    private val portionsInKg = "Порции для животных будут указаны в кг."
+
+    private fun assertSingleSummary(
+        quantity: String, cost: String? = null, calculation: String? = null, converted: Boolean = false
+    ) {
+        if (converted) {
+            compose.onNodeWithText("На корм").assertExists()
+            compose.onNode(text(quantity)).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText(portionsInKg).assertExists()
+            assertEquals(FeedKind.Own.tint, textLayout(text(portionsInKg)).layoutInput.style.color)
+        } else {
+            compose.onNodeWithText("На корм").assertDoesNotExist()
+            compose.onNode(text(quantity)).assertDoesNotExist()
+            compose.onNodeWithText(portionsInKg).assertDoesNotExist()
+        }
+        compose.onNode(text("−$quantity")).assertDoesNotExist()
+        compose.onNodeWithText("Доступно").assertDoesNotExist()
+        compose.onNodeWithText("Останется").assertDoesNotExist()
+        if (cost == null) {
+            compose.onNodeWithText("Стоимость корма").assertDoesNotExist()
+        } else {
+            compose.onNodeWithText("Стоимость корма").assertExists()
+            compose.onNode(text(cost)).assertExists()
+            compose.onNode(text(checkNotNull(calculation))).performScrollTo().assertIsDisplayed()
+        }
+    }
+
+    private fun assertSameSummaryStyle(first: String, second: String) {
+        val expected = textLayout(text(first)).layoutInput.style
+        val actual = textLayout(text(second)).layoutInput.style
+        assertEquals(second, expected.fontSize, actual.fontSize)
+        assertEquals(second, expected.fontWeight, actual.fontWeight)
+        assertEquals(second, expected.fontFamily, actual.fontFamily)
+        assertEquals(second, expected.color, actual.color)
+    }
+
+    @Test fun purchasedPiecesShowOneConvertedQuantityAndItsCost() {
+        runBlocking {
+            ExpensesRepositoryImpl(db.expensesDao()).insertExpenses(DomainExpensesTable(
+                title = "Тыква", count = 22.0, countSuffix = Suffix.PIECES, price = 22.0, priceAll = 484.0,
+                day = 28, month = 12, year = 2026, category = null, idPT = 1))
+        }
+        compose.waitUntil(10000) { vm.ui.value?.state?.stock?.size == 4 }
+        compose.onNodeWithContentDescription("Добавить корм").performClick()
+        pick("Тыква")
+        tap("Далее")
+        assertSingleHeader("Тыква", "22 шт.", "484 ₽")
+        enter("Количество на корм", "12")
+        enter("Масса 1 шт.", "22")
+        compose.onNodeWithContentDescription("Масса 1 шт.").performImeAction()
+        compose.onNodeWithText("К животным").assertIsEnabled()
+        compose.onNode(text("12 шт. × 22 кг = 264 кг")).assertExists()
+        assertSingleSummary("264 кг", "264 ₽", "264 кг × 1 ₽/кг", converted = true)
+        assertSameSummaryStyle("На корм", "Стоимость корма")
+        assertSameSummaryStyle("264 кг", "264 ₽")
+        screen("K27-purchase-pieces")
+
+        enter("Количество на корм", "22")
+        compose.onNodeWithContentDescription("Количество на корм").performImeAction()
+        compose.onNodeWithText("К животным").assertIsEnabled()
+        compose.onNodeWithText("На корм").assertExists()
+        compose.onNode(text("484 кг")).assertExists()
+        compose.onNode(text("22 шт. × 22 кг = 484 кг")).assertExists()
+        compose.onNodeWithText("Стоимость корма").assertExists()
+        compose.onAllNodes(text("484 ₽")).assertCountEquals(2)
+        compose.onNode(text("484 кг × 1 ₽/кг")).performScrollTo().assertIsDisplayed()
+        screen("K27-purchase-full")
+    }
+
+    @Test fun purchasedPiecesReviewPricesOnlyTheFullServingWeight() {
+        runBlocking {
+            ExpensesRepositoryImpl(db.expensesDao()).insertExpenses(DomainExpensesTable(
+                title = "Тыква", count = 5.0, countSuffix = Suffix.PIECES, price = 30.0, priceAll = 150.0,
+                day = 28, month = 12, year = 2026, category = null, idPT = 1))
+        }
+        compose.waitUntil(10000) { vm.ui.value?.state?.stock?.size == 4 }
+        compose.onNodeWithContentDescription("Добавить корм").performClick()
+        pick("Тыква")
+        tap("Далее")
+        enter("Количество на корм", "3")
+        enter("Масса 1 шт.", "1,5")
+        compose.onNodeWithContentDescription("Масса 1 шт.").performImeAction()
+        tap("К животным")
+        pick("Зорька")
+        tap("Далее")
+        enter("Количество за одну выдачу", "1")
+        compose.onNodeWithContentDescription("Количество за одну выдачу").performImeAction()
+        tap("Проверить")
+        compose.onAllNodesWithText("Тыква").assertCountEquals(1)
+        assertReviewRow("Пересчёт", "−3 шт. → 4,5 кг")
+        assertReviewPortions("4 порции", "1 кг")
+        assertReviewRow("Стоимость партии", "90 ₽")
+        // The extra half kilogram belongs to the batch, not to the four full servings.
+        assertReviewRow("Цена за порцию", "20 ₽")
+        screen("K7-review-pieces")
+    }
+
+    @Test fun freePurchaseShowsQuantityWithoutFeedCost() {
+        runBlocking {
+            ExpensesRepositoryImpl(db.expensesDao()).insertExpenses(DomainExpensesTable(
+                title = "Отруби", count = 10.0, countSuffix = Suffix.KILOGRAM, price = 0.0, priceAll = 0.0,
+                day = 28, month = 12, year = 2026, category = null, idPT = 1))
+        }
+        compose.waitUntil(10000) { vm.ui.value?.state?.stock?.size == 4 }
+        compose.onNodeWithContentDescription("Добавить корм").performClick()
+        pick("Отруби")
+        tap("Далее")
+        enter("Количество на корм", "3")
+        compose.onNodeWithContentDescription("Количество на корм").performImeAction()
+        compose.onNodeWithText("К животным").assertIsEnabled()
+        assertSingleSummary("3 кг")
+        compose.onNode(text("3 кг × 0 ₽/кг")).assertDoesNotExist()
+    }
+
+    @Test fun singleProductLitersRequireMassAndConvertEnteredQuantity() {
         runBlocking { addProduct("Молоко", 9.0, Suffix.LITERS) }
         compose.waitUntil(10000) { vm.ui.value?.state?.stock?.size == 4 }
         compose.onNodeWithContentDescription("Добавить корм").performClick()
@@ -1437,7 +1822,8 @@ class FeedJournalUiTest {
         next.assertIsNotEnabled()
         compose.onNodeWithText("Укажите массу в килограммах.").assertIsDisplayed()
         compose.onNodeWithText("Вес появится после ввода массы.").assertIsDisplayed()
-        compose.onAllNodes(text("— кг")).assertCountEquals(4)
+        compose.onNodeWithText(portionsInKg).assertDoesNotExist()
+        compose.onNode(text("— кг")).assertExists()
         compose.onNodeWithText("Без массы в кг продолжить нельзя.").assertIsDisplayed()
         screen("K27-missing")
 
@@ -1445,15 +1831,16 @@ class FeedJournalUiTest {
         next.assertIsNotEnabled()
         fill("Масса 1 л", "1,03")
         next.assertIsEnabled()
-        listOf("4 л × 1,03 кг = 4,12 кг", "9,27 кг", "−4,12 кг", "5,15 кг").forEach {
-            compose.onNode(text(it)).assertIsDisplayed()
-        }
-        compose.onNodeWithText("Порции для животных будут указаны в кг.").assertIsDisplayed()
+        assertSingleHeader("Молоко", "9 л")
+        assertSingleSummary("4,12 кг", converted = true)
+        compose.onNode(text("4 л × 1,03 кг = 4,12 кг")).assertIsDisplayed()
+        compose.onNodeWithText(portionsInKg).performScrollTo().assertIsDisplayed()
         screen("K27-valid")
 
         fill("Масса 1 л", "")
         next.assertIsNotEnabled()
-        compose.onAllNodes(text("— кг")).assertCountEquals(4)
+        compose.onNodeWithText(portionsInKg).assertDoesNotExist()
+        compose.onNode(text("— кг")).assertExists()
         fill("Масса 1 л", "1,03")
         fill("Количество на корм", "10")
         next.assertIsNotEnabled()
@@ -1470,7 +1857,8 @@ class FeedJournalUiTest {
         tap("Далее")
         compose.onNodeWithText("Ячмень").assertHasNoClickAction().performTouchInput { click() }
         compose.onNodeWithText("Корм из продукта").assertIsDisplayed()
-        compose.onNodeWithContentDescription("Переименовать корм").assertHasClickAction()
+        assertSingleHeader("Ячмень", "50 кг")
+        assertSingleSummary("— кг")
         screen("K27-kg")
         tap("Назад")
         compose.onNodeWithText("Добавить корм").assertIsDisplayed()
@@ -1494,24 +1882,28 @@ class FeedJournalUiTest {
         fun checkMass(title: String, quantity: String, expected: String) {
             select(title, quantity)
             compose.onNodeWithContentDescription("Масса 1", substring = true).assertDoesNotExist()
-            compose.onNode(text(expected)).performScrollTo().assertIsDisplayed()
+            assertSingleSummary(expected)
+            compose.onNodeWithText(" × ", substring = true).assertDoesNotExist()
             next.assertIsEnabled()
             tap("Назад")
+            pick(title)
         }
         checkMass("Отруби", "500", "0,5 кг")
         checkMass("Силос", "1", "1000 кг")
         select("Тыква", "1")
         next.assertIsNotEnabled()
+        enter("Масса 1 шт.", "0,000001")
+        compose.onNodeWithContentDescription("Масса 1 шт.").performImeAction()
+        next.assertIsEnabled()
+        assertSingleSummary("0,000001 кг", converted = true)
+        compose.onNode(text("1 шт. × 0,000001 кг = 0,000001 кг")).assertExists()
         enter("Масса 1 шт.", "2")
         compose.onNodeWithContentDescription("Масса 1 шт.").performImeAction()
         next.assertIsEnabled()
         compose.onNode(text("1 шт. × 2 кг = 2 кг")).performScrollTo().assertIsDisplayed()
         screen("K27-pieces")
-        pick("Тыква")
-        enter("Название корма", "Тыква утренняя")
-        compose.onNodeWithContentDescription("Название корма").performImeAction()
-        compose.onNodeWithText("Тыква").performScrollTo().assertHasNoClickAction()
-        compose.onNodeWithContentDescription("Название корма").assertTextContains("Тыква утренняя")
+        assertSingleHeader("Тыква", "5 шт.")
+        assertSingleSummary("2 кг", converted = true)
         next.assertIsEnabled()
     }
 
@@ -1522,7 +1914,6 @@ class FeedJournalUiTest {
         }
         compose.waitUntil(10000) { vm.ui.value?.state?.stock?.size == 5 }
         compose.onNodeWithContentDescription("Добавить корм").performClick()
-        pick("Кормосмесь")
         listOf("Тыква", "Молоко", "Ячмень", "Овёс").forEach { pick(it) }
         tap("Далее")
         val mixName = "Тыква + Молоко + Ячмень + Овёс"
@@ -1585,7 +1976,6 @@ class FeedJournalUiTest {
         runBlocking { addProduct("Тыква", 20.0, Suffix.PIECES) }
         compose.waitUntil(10000) { vm.ui.value?.state?.stock?.size == 4 }
         compose.onNodeWithContentDescription("Добавить корм").performClick()
-        pick("Кормосмесь")
         pick("Тыква")
         pick("Ячмень")
         tap("Далее")
@@ -1683,6 +2073,40 @@ class FeedJournalUiTest {
         screen("K3-manual-count")
     }
 
+    @Test fun mixReviewRoundsHalfKopeckEquallyForKilogramAndServing() {
+        fillMix()
+        pick("Вручную")
+        val amounts = compose.onAllNodesWithContentDescription("Значение, кг")
+        amounts[0].performScrollTo().performTextReplacement("5,9196")
+        amounts[1].performScrollTo().performTextReplacement("0,0804")
+        amounts[1].performImeAction()
+        tap("К животным")
+        pick("Зорька")
+        tap("Далее")
+        enter("Количество за одну выдачу", "1")
+        compose.onNodeWithContentDescription("Количество за одну выдачу").performImeAction()
+        tap("Проверить")
+        assertReviewRow("Стоимость партии", "2,01 ₽")
+        assertReviewRow("Цена за единицу", "0,34 ₽/кг")
+        assertReviewRow("Цена за порцию", "0,34 ₽")
+    }
+
+    @Test fun variableServingReviewShowsCountWeightAndPriceRanges() {
+        allocateMix(byHerd = true)
+        pick("Автоматически")
+        compose.onNodeWithContentDescription("Раз в день").performScrollTo().performClick()
+        compose.onNode(hasText("2") and hasAnyAncestor(isPopup())).performClick()
+        pick("Разные размеры порций")
+        enter("Порция в 18:00", "6")
+        compose.onNodeWithContentDescription("Порция в 18:00").performImeAction()
+        tap("Проверить")
+        assertReviewPortions("8 порций", "4–6 кг")
+        assertReviewRow("Стоимость партии", "400 ₽")
+        assertReviewRow("Цена за порцию", "40–60 ₽")
+        screen("K17-variable-review")
+        compose.onNode(text("08:00 — 4 кг, 18:00 — 6 кг")).performScrollTo().assertIsDisplayed()
+    }
+
     @Test fun automaticTwoServingsShowDailyUsageBeforeSaving() {
         allocateMix(byHerd = true)
         pick("Автоматически")
@@ -1704,6 +2128,7 @@ class FeedJournalUiTest {
         tap("Проверить")
         compose.onNode(hasText("40 кг", substring = true) and
             (hasText("5 дней", substring = true) or hasText("6 дней", substring = true))).assertIsDisplayed()
+        assertReviewPortions("10 порций", "4 кг")
         screen("K17-review")
         tap("Создать корм")
         compose.waitUntil(10000) { vm.ui.value?.state?.batches?.size == 1 && !vm.busy }
@@ -1732,12 +2157,17 @@ class FeedJournalUiTest {
         compose.waitUntil(10000) { vm.ui.value?.state?.stock?.count { it.key.title == "Овёс" } == 2 }
         compose.onNodeWithContentDescription("Добавить корм").performClick()
         compose.onAllNodesWithText("Овёс").assertCountEquals(2)
-        val selected = compose.onNode(hasText("Покупка №$later", substring = true))
-        selected.performScrollTo().assert(hasText("19.12.2026", substring = true))
-            .assert(hasText("40", substring = true)).performClick()
+        compose.onNodeWithText("№", substring = true).assertDoesNotExist()
+        val selected = compose.onNode(hasText("Овёс") and hasText("19.12.2026", substring = true))
+        selected.performScrollTo().assert(hasText("40\u00a0₽/кг", substring = true) and text("400 ₽")).performClick()
         tap("Далее")
+        assertSingleHeader("Овёс", "10 кг", "400 ₽")
+        assertSingleSummary("— кг")
+        compose.onNodeWithText("19.12.2026", substring = true).assertExists()
         enter("Количество на корм", "8")
         compose.onNodeWithContentDescription("Количество на корм").performImeAction()
+        assertSingleSummary("8 кг", "320 ₽", "8 кг × 40 ₽/кг")
+        screen("K27-purchase-kg")
         tap("К животным")
         pick("Без получателей")
         compose.onNode(text("320 ₽")).assertExists()
@@ -1765,31 +2195,33 @@ class FeedJournalUiTest {
         pick("Автоматически")
         tap("Проверить")
         val title = compose.onNodeWithText("Овёс").assertIsDisplayed().getUnclippedBoundsInRoot()
-        val cost = compose.onNodeWithText("300 ${context.getString(R.string.currency_ruble)}")
-            .assertIsDisplayed().getUnclippedBoundsInRoot()
+        assertReviewPortions("3 порции", "4 кг")
+        assertReviewRow("Стоимость партии", "300 ₽")
+        assertReviewRow("Цена за порцию", "100 ₽")
         val edit = compose.onNodeWithContentDescription("Изменить состав").assertIsDisplayed()
         val bounds = edit.getUnclippedBoundsInRoot()
         assertTrue((bounds.top + bounds.bottom) / 2f <= (title.top + title.bottom) / 2f + 4.dp)
-        assertTrue((bounds.left + bounds.right) / 2f > cost.right)
+        assertTrue(bounds.left >= title.right)
         compose.onNode(hasText("12 кг", substring = true) and hasText("3 дня", substring = true)).assertIsDisplayed()
         compose.onNodeWithText("Изменить состав").assertDoesNotExist()
         compose.onNodeWithText("Остаток на складе уменьшится", substring = true).assertDoesNotExist()
         screen("K7-review-auto")
         edit.performClick()
         compose.onNodeWithContentDescription("Количество на корм").assertTextContains("12")
-        compose.onNodeWithContentDescription("Переименовать корм").performScrollTo().performClick()
-        enter("Название корма", "Утренний корм")
-        compose.onNodeWithContentDescription("Название корма").performImeAction()
+        assertSingleHeader("Овёс", "50 кг", "1250 ₽")
+        enter("Количество на корм", "10")
+        compose.onNodeWithContentDescription("Количество на корм").performImeAction()
+        assertSingleSummary("10 кг", "250 ₽", "10 кг × 25 ₽/кг")
         tap("К животным")
         pick("Без получателей")
-        compose.onNodeWithText("Утренний корм").assertIsDisplayed()
-        compose.onNodeWithText("12 кг").assertIsDisplayed()
+        compose.onNodeWithText("Овёс").assertIsDisplayed()
+        compose.onNodeWithText("10 кг").assertIsDisplayed()
+        compose.onNode(text("250 ₽")).assertIsDisplayed()
+        for (label in listOf("Количество порций", "Одна порция", "Цена за порцию")) {
+            compose.onNodeWithText(label).assertDoesNotExist()
+        }
         compose.onNodeWithText("3 дня", substring = true).assertDoesNotExist()
-        val source = compose.onNodeWithText("Овёс").assertIsDisplayed().getUnclippedBoundsInRoot()
-        val used = compose.onNode(hasText("−12 кг") or hasText("−12\u00a0кг"))
-            .assertIsDisplayed().getUnclippedBoundsInRoot()
-        assertTrue(source.right <= used.left)
-        screen("K7-review-renamed")
+        screen("K7-review-edited")
     }
 
     @Test fun oneProductOneAnimalManualServingOnlyReducesPreparedStock() {
@@ -1798,7 +2230,7 @@ class FeedJournalUiTest {
         tap("Далее")
         enter("Количество на корм", "12")
         compose.onNodeWithContentDescription("Количество на корм").performImeAction()
-        compose.onNodeWithText("38 кг").performScrollTo().assertIsDisplayed()
+        assertSingleSummary("12 кг")
         screen("K1-hay")
         tap("К животным")
         pick("Зорька")
@@ -1820,7 +2252,10 @@ class FeedJournalUiTest {
         compose.onNodeWithText("6 порций").performScrollTo().assertIsDisplayed()
         screen("K7-serving")
         tap("Проверить")
-        compose.onNode(hasText("12 кг", substring = true) and hasText("6 порций", substring = true)).assertIsDisplayed()
+        compose.onNode(text("12 кг")).assertIsDisplayed()
+        assertReviewPortions("6 порций", "2 кг")
+        compose.onNodeWithText("Стоимость партии").assertDoesNotExist()
+        compose.onNodeWithText("Цена за порцию").assertDoesNotExist()
         compose.onNodeWithContentDescription("Изменить состав").assertHasClickAction()
         screen("K7-review")
         tap("Создать корм")

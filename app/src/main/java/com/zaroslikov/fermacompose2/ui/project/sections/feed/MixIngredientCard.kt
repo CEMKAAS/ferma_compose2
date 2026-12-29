@@ -60,7 +60,8 @@ internal fun MixIngredientCard(
         if (restore != null) FeedLink("Вернуть ${restore.number().pretty()} $unit") { change(restore) }
     }
     FeedCard(padding = 12.dp, gap = 6.dp) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 54.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             ProductTile(key.kind())
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
                 Text(key.title, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.ExtraBold)
@@ -77,11 +78,11 @@ internal fun MixIngredientCard(
             }
             if (needsWeight) {
                 val kg = (input.amount * weight.number()).takeIf { it.isFinite() && it > 0 }
-                Text("${kg?.pretty() ?: "—"} кг", Modifier.align(Alignment.CenterVertically).widthIn(max = 125.dp),
+                Text("${kg?.pretty() ?: "—"} кг", Modifier.widthIn(max = 125.dp),
                     color = if (kg == null) FeedMuted else FeedGreen,
                     style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.ExtraBold)
             } else {
-                Column(Modifier.weight(.85f).align(Alignment.CenterVertically),
+                Column(Modifier.weight(.85f),
                     horizontalAlignment = Alignment.CenterHorizontally) { amountField() }
             }
         }

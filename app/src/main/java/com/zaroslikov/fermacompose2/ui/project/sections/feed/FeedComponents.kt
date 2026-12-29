@@ -172,20 +172,7 @@ internal fun FeedRow(
         toggleableState = androidx.compose.ui.state.ToggleableState(checked)
     }
     FeedCard(modifier, onClick) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            tile()
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                if (subtitle.isNotBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = FeedMuted)
-            }
-            if (value.isNotEmpty() || detail.isNotEmpty()) {
-                Column(Modifier.widthIn(max = 112.dp), horizontalAlignment = Alignment.End) {
-                    Text(value, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.End)
-                    if (detail.isNotEmpty()) Text(detail, color = FeedMuted,
-                        style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.End)
-                }
-            }
+        FeedRowContent(title, subtitle, value, detail, tile) {
             if (checked != null) {
                 val shape = RoundedCornerShape(5.dp)
                 Box(Modifier.size(20.dp).background(if (checked) FeedInk else Color.White, shape)
@@ -195,6 +182,29 @@ internal fun FeedRow(
             } else if (onClick != null && showChevron) Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                 null, Modifier.size(17.dp), tint = FeedMuted)
         }
+    }
+}
+
+@Composable
+internal fun FeedRowContent(
+    title: String, subtitle: String, value: String, detail: String,
+    tile: @Composable () -> Unit, trailing: @Composable () -> Unit = {}
+) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        tile()
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            if (subtitle.isNotBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = FeedMuted)
+        }
+        if (value.isNotEmpty() || detail.isNotEmpty()) {
+            Column(Modifier.widthIn(max = 112.dp), horizontalAlignment = Alignment.End) {
+                Text(value, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.End)
+                if (detail.isNotEmpty()) Text(detail, color = FeedMuted,
+                    style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.End)
+            }
+        }
+        trailing()
     }
 }
 

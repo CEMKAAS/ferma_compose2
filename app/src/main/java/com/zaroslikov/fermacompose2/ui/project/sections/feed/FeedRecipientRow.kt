@@ -4,8 +4,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -13,8 +15,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.zaroslikov.domain.models.enums.AppIcon
@@ -67,6 +71,20 @@ private fun FeedAnimal.recipientSubtitle(grouped: Boolean = false, showHeads: Bo
 }
 
 @Composable
+internal fun <T> FeedRecipientsCard(
+    recipients: List<T>, dividerStart: Dp = 50.dp, padding: Dp = 12.dp,
+    row: @Composable (Int, T) -> Unit
+) {
+    if (recipients.isEmpty()) return
+    FeedCard(Modifier.testTag("feedRecipientCard"), padding = padding) {
+        recipients.forEachIndexed { index, recipient ->
+            if (index > 0) HorizontalDivider(Modifier.padding(start = dividerStart), color = FeedLine)
+            row(index, recipient)
+        }
+    }
+}
+
+@Composable
 internal fun ServingRecipient(
     animal: FeedAnimal?, amount: Double, sum: Double, unit: String, cost: String?, single: Boolean,
     showGroupSize: Boolean = false, showHeadCount: Boolean = false
@@ -79,7 +97,7 @@ internal fun ServingRecipient(
         if (!single) "${(portionRatio(amount, sum) * 100).percentText()} % порции" else null,
         if (animal != null && animal.heads > 1) "${(amount / animal.heads).pretty()} $unit на голову" else null
     ).joinToString(if (headCount != null) "\n" else "  ·  ")
-    FeedRow(FeedKind.Animal, animal?.name ?: "Недоступное животное", subtitle,
+    FeedRowContent(animal?.name ?: "Недоступное животное", subtitle,
         "${amount.pretty()} $unit", listOfNotNull(headCount, cost).joinToString("\n"),
         tile = { if (animal != null) RecipientTile(animal) else FeedTile(FeedKind.Animal) })
 }

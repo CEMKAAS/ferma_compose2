@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
@@ -20,7 +21,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.domain.models.enums.Suffix
@@ -39,24 +42,21 @@ internal fun FeedBatchSource(batch: FeedBatch, ingredients: Map<FeedKey, List<Fe
     val amounts = remember(ingredients) {
         ingredients.mapValues { (_, rows) -> rows.sumOf { it.quantity } }
     }
-    Column(Modifier.bringIntoViewRequester(composition)) {
-        FeedCard(onClick = { expanded = !expanded }) {
-            Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                if (single == null) FeedTile(FeedKind.Mix)
-                else SourceIcon(single, single.kind().surface, single.kind().tint)
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                    Text(if (single == null) "Состав кормосмеси" else "Источник",
-                        style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                    if (single == null) FeedCompositionBar(amounts.values.toList())
-                    else {
-                        val amount = single.sourceAmount(ingredients.getValue(single), batch.suffix)
-                        FeedAmountText("${single.receiptTitle()}  $amount")
-                    }
-                }
-                Icon(if (expanded) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
-                    if (expanded) "Свернуть" else "Развернуть", Modifier.size(20.dp), tint = FeedMuted)
+    FeedCard(Modifier.bringIntoViewRequester(composition).testTag("feedBatchSourceCard"),
+        padding = 0.dp, gap = 0.dp) {
+        Row(Modifier.fillMaxWidth().clickable(role = Role.Button) { expanded = !expanded }
+            .padding(12.dp).heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (single == null) FeedTile(FeedKind.Mix)
+            else SourceIcon(single, single.kind().surface, single.kind().tint)
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(single?.title ?: "Состав кормосмеси",
+                    style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                if (single == null) FeedCompositionBar(amounts.values.toList())
+                else FeedAmountText(single.sourceAmount(ingredients.getValue(single), batch.suffix))
             }
+            Icon(if (expanded) Icons.Outlined.KeyboardArrowUp else Icons.Outlined.KeyboardArrowDown,
+                if (expanded) "Свернуть" else "Развернуть", Modifier.size(20.dp), tint = FeedMuted)
         }
         AnimatedVisibility(
             visible = expanded,
@@ -66,13 +66,18 @@ internal fun FeedBatchSource(batch: FeedBatch, ingredients: Map<FeedKey, List<Fe
             LaunchedEffect(transition.currentState) {
                 if (transition.currentState == EnterExitState.Visible) composition.bringIntoView()
             }
-            FeedCard(Modifier.padding(top = 12.dp)) {
+            Column(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                HorizontalDivider(color = FeedLine)
                 if (single == null) {
                     val shares = remember(amounts) { FeedSplit.from(amounts).toggle().fields }
                     ingredients.entries.forEachIndexed { index, (key, rows) ->
                         FeedIngredientRow(index, key, key.sourceAmount(rows, batch.suffix), "${shares.getValue(key)} %")
                     }
                     HorizontalDivider(color = FeedLine)
+                }
+                if (batch.cost > 0) {
+                    FeedPair("Стоимость партии", "${batch.cost.cash()} ${batch.currency.unitText()}")
                 }
                 FeedPair("Приготовлено", batch.created.displayDate())
                 batch.fullServings()?.let { FeedPair("Осталось", it.servingLabel()) }
@@ -109,7 +114,6 @@ internal fun FeedIngredientRow(index: Int, key: FeedKey, detail: String?, value:
             Text(key.title, style = MaterialTheme.typography.bodyMedium)
             if (!detail.isNullOrBlank()) FeedAmountText(detail)
         }
-        key.sourceId?.let { Text("№$it", style = MaterialTheme.typography.labelSmall, color = FeedMuted) }
         Text(value, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
     }
 }

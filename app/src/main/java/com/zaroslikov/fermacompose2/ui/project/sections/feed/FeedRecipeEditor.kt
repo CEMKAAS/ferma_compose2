@@ -1,25 +1,29 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.feed
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -36,14 +40,27 @@ private val receiptDate = DateTimeFormatter.ofPattern("dd.MM.yyyy")
 
 @Composable
 private fun FeedStock.stockSubtitle(ui: FeedUi): String {
-    val unit = key.suffix.unitText()
-    val amount = "${available.pretty()} $unit"
-    if (key.origin == ProductOrigin.ADD || lots.isEmpty() || available <= 0) return amount
+    val amount = "${available.pretty()} ${key.suffix.unitText()}"
+    val purchase = purchaseSubtitle(ui, dateSeparator = "\n")
+    return if (purchase.isEmpty()) amount else "$amount  ·  $purchase"
+}
+
+@Composable
+private fun FeedStock.purchaseSubtitle(ui: FeedUi, dateSeparator: String = "  ·  "): String {
+    if (key.origin == ProductOrigin.ADD || lots.isEmpty() || available <= 0) return ""
     val lot = lots.first()
     val currency = lot.currency ?: ui.currency
     val unitPrice = lots.sumOf { it.cost } / available
-    val date = lot.date?.let { "  ·  ${it.format(receiptDate)}" }.orEmpty()
-    return "$amount  ·  ${unitPrice.cash()} ${currency.unitText()}/$unit\nПокупка №${lot.id}$date"
+    val date = lot.date?.let { "$dateSeparator${it.format(receiptDate)}" }.orEmpty()
+    return "${unitPrice.cash()} ${currency.unitText()}/${key.suffix.unitText()}$date"
+}
+
+@Composable
+private fun FeedStock.purchaseTotal(ui: FeedUi): String {
+    if (key.origin != ProductOrigin.EXPENSES || lots.isEmpty() || available <= 0) return ""
+    val total = lots.sumOf { it.cost }
+    val currency = lots.first().currency ?: ui.currency
+    return if (total > 0) "${total.cash()} ${currency.unitText()}" else ""
 }
 
 @Composable
@@ -68,14 +85,29 @@ internal fun EditRecipe(ui: FeedUi, vm: FeedViewModel, batch: FeedBatch, back: (
 }
 
 @Composable
-private fun MixSelectionHint() {
-    val host = remember { SnackbarHostState() }
-    LaunchedEffect(host) {
-        host.showSnackbar("Для смеси выберите ещё один продукт.", duration = SnackbarDuration.Short)
-    }
-    SnackbarHost(host, Modifier.padding(16.dp)) { data ->
-        Surface(shape = FeedShape, color = FeedKind.Mix.surface, shadowElevation = 4.dp) {
-            FeedNote(data.visuals.message, FeedKind.Mix)
+private fun StockSection(
+    origin: ProductOrigin, expanded: Boolean, onToggle: () -> Unit, content: @Composable ColumnScope.() -> Unit
+) = key(origin) {
+    val angle by animateFloatAsState(if (expanded) 180f else 0f, label = "Stock section arrow")
+    Column(Modifier.fillMaxWidth()) {
+        Row(
+            Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                .clickable(role = Role.Button, onClickLabel = if (expanded) "Свернуть" else "Развернуть", onClick = onToggle)
+                .semantics { stateDescription = if (expanded) "Развернуто" else "Свернуто" },
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(Modifier.weight(1f)) {
+                Heading(if (origin == ProductOrigin.ADD) "Своя продукция" else "Покупки")
+            }
+            Icon(Icons.Outlined.KeyboardArrowDown, null, Modifier.padding(end = 10.dp).size(24.dp).rotate(angle),
+                tint = FeedMuted)
+        }
+        AnimatedVisibility(
+            visible = expanded,
+            enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(),
+            exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut()
+        ) {
+            Column(Modifier.padding(vertical = 2.dp), verticalArrangement = Arrangement.spacedBy(10.dp), content = content)
         }
     }
 }
@@ -88,10 +120,11 @@ private fun recipePage(
     val stock = ui.state.stock
     val byKey = remember(stock) { stock.associateBy { it.key } }
     val previous = remember { source?.ingredients.orEmpty().groupBy { it.input.key } }
-    var name by remember { mutableStateOf(source?.name.orEmpty()) }
-    var rename by remember { mutableStateOf(false) }
+    var mixName by remember { mutableStateOf(source?.name.takeIf { previous.size > 1 }.orEmpty()) }
     var search by remember { mutableStateOf("") }
-    var mix by remember { mutableStateOf(previous.size > 1) }
+    val stockSections = remember { mutableStateMapOf<ProductOrigin, Boolean>() }
+    val searchSections = remember(search) { mutableStateMapOf<ProductOrigin, Boolean>() }
+    val sections = if (search.isBlank()) stockSections else searchSections
     var selecting by remember { mutableStateOf(previous.isEmpty() || previous.keys.any { it !in byKey }) }
     var review by remember { mutableStateOf<FeedBatch?>(null) }
     val feeding = remember { PortionDraft() }
@@ -103,33 +136,33 @@ private fun recipePage(
         mutableStateOf(previous.mapValues { it.value.first().input.kgPerUnit?.exact().orEmpty() })
     }
     val keys = split.fields.keys
+    val mix = keys.size > 1
     val factor: (FeedKey) -> Double = { FeedMath.kg(it.suffix) ?: weights[it].orEmpty().number() }
 
     fun select(next: FeedSplit<FeedKey>) {
-        if (name.isBlank() || name == keys.joinToString(" + ") { it.title }) {
-            name = next.fields.keys.joinToString(" + ") { it.title }
+        if (mixName.isBlank() || mixName == keys.joinToString(" + ") { it.title }) {
+            mixName = next.fields.keys.joinToString(" + ") { it.title }
         }
-        split = next
+        split = when {
+            next.percent && next.fields.size == 1 -> {
+                val remaining = next.fields.keys.single()
+                val amount = next.amounts(factor).getValue(remaining)
+                FeedSplit(mapOf(remaining to if (amount > 0) amount.exact() else ""))
+            }
+            !mix && next.fields.size > 1 && next.fields.values.none { it.number() > 0 } -> next.toggle(factor)
+            else -> next
+        }
     }
 
     if (selecting) {
         val missing = keys - byKey.keys
-        val valid = missing.isEmpty() && if (mix) keys.size >= 2 else keys.size == 1
+        val valid = missing.isEmpty() && keys.isNotEmpty()
         return FeedFormPage(0, if (editing) "Изменить корм" else "Добавить корм", "Выбор продукции", "Отмена", "Далее",
-            valid && !ui.archived, onCancelEdit ?: { vm.open() }, { selecting = false },
-            snackbarHost = { if (mix && keys.size == 1) MixSelectionHint() }) {
-            FeedSegments("Один продукт", "Кормосмесь", mix) { multiple ->
-                if (multiple != mix) {
-                    mix = multiple
-                    val amounts = split.amounts(factor)
-                    if (!multiple) select(FeedSplit.from(amounts.entries.take(1).associate { it.toPair() }))
-                    else if (amounts.values.none { it > 0 }) split = split.toggle(factor)
-                }
-            }
+            valid && !ui.archived, onCancelEdit ?: { vm.open() }, { selecting = false }, gap = 6.dp) {
             FeedSearch(search, "Поиск по остаткам") { search = it }
             if (missing.isNotEmpty()) FeedNote("Выберите замену для недоступных ингредиентов или снимите их с выбора.")
             missing.forEach { key ->
-                FeedRow(key.kind(), key.receiptTitle(), "Нет на складе", checked = true) { select(split.edit(key, null)) }
+                FeedRow(key.kind(), key.title, "Нет на складе", checked = true) { select(split.without(key)) }
             }
             val visible = stock.filter { it.key.title.contains(search.trim(), ignoreCase = true) }
             if (stock.isEmpty()) {
@@ -144,22 +177,24 @@ private fun recipePage(
             for (origin in listOf(ProductOrigin.ADD, ProductOrigin.EXPENSES)) {
                 val rows = visible.filter { it.key.origin == origin }
                 if (rows.isEmpty()) continue
-                Heading(if (origin == ProductOrigin.ADD) "Своя продукция" else "Покупки")
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                val expanded = sections[origin] ?: true
+                StockSection(origin, expanded, onToggle = { sections[origin] = !expanded }) {
                     rows.forEach { row ->
                         val key = row.key
-                        FeedRow(key.kind(), key.title, "Остаток ${row.stockSubtitle(ui)}", checked = key in keys,
+                        FeedRow(key.kind(), key.title, row.purchaseSubtitle(ui),
+                            value = "${row.available.stockAmount()} ${key.suffix.unitText()}",
+                            detail = row.purchaseTotal(ui),
+                            checked = key in keys,
                             tile = { ProductTile(key.kind()) }) {
                             val replace = missing.singleOrNull { it.copy(sourceId = key.sourceId) == key }
                             select(when {
-                                key in keys -> split.edit(key, null)
+                                key in keys -> split.without(key)
                                 replace != null -> {
                                     weights = weights + (key to weights[replace].orEmpty())
                                     FeedSplit(split.fields.mapKeys { if (it.key == replace) key else it.key },
                                         split.percent, split.total)
                                 }
-                                mix -> split.edit(key, "")
-                                else -> FeedSplit(mapOf(key to ""))
+                                else -> split.edit(key, "")
                             })
                         }
                     }
@@ -168,6 +203,11 @@ private fun recipePage(
         }
     }
 
+    val name = when {
+        mix -> mixName
+        editing && keys == previous.keys -> checkNotNull(source).name
+        else -> keys.single().title
+    }
     val amounts = split.amounts(factor)
     val inputs = amounts.map { (key, amount) ->
         FeedInput(key, amount, weights[key]?.takeIf { it.isNotBlank() }?.number())
@@ -216,7 +256,7 @@ private fun recipePage(
     ) {
         if (editing) FeedLink(if (mix) "Изменить состав" else "Изменить продукт", selectProducts)
         if (belowUsed) ErrorText("Уже израсходовано ${used.pretty()} ${checkNotNull(source).suffix.unitText()}. Увеличьте количество.")
-        if (mix) FeedField("Название смеси", name) { name = it }
+        if (mix) FeedField("Название смеси", name) { mixName = it }
         if (changed) ErrorText("Остатки или стоимость изменились. Проверьте состав ещё раз.")
         if (mix) {
             FeedSegments("Проценты", "Вручную", !split.percent, canChange = needsConversion == null) { manual ->
@@ -226,12 +266,7 @@ private fun recipePage(
                 FeedField("Общий вес партии", split.total, suffix = "кг", numeric = true) { split = split.resize(it) }
             }
         }
-        val gap = when {
-            mix -> 10.dp
-            convertSingle -> 14.dp
-            else -> 24.dp
-        }
-        Column(verticalArrangement = Arrangement.spacedBy(gap)) {
+        Column(verticalArrangement = Arrangement.spacedBy(if (mix) 10.dp else 14.dp)) {
             if (mix) Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween) {
                 Heading("Состав")
@@ -241,9 +276,6 @@ private fun recipePage(
                 val key = input.key
                 val row = byKey[key]
                 val suffix = key.suffix.unitText()
-                val value = input.amount
-                val shortage = value - (row?.available ?: 0.0)
-                val available = row?.let { "${it.available.pretty()} $suffix" } ?: "Нет на складе"
                 val field = split.fields.getValue(key)
                 if (mix) {
                     val cost = remember(recipe, row, input, ui.currency) {
@@ -254,7 +286,7 @@ private fun recipePage(
                     androidx.compose.runtime.key(key, split.percent) {
                         MixIngredientCard(
                             input, row, cost, currency,
-                            stockLabel = row?.let { "Остаток ${it.stockSubtitle(ui)}" } ?: available,
+                            stockLabel = row?.let { "Остаток ${it.stockSubtitle(ui)}" } ?: "Нет на складе",
                             field = field, percent = split.percent, weight = weights[key].orEmpty(),
                             onWeightChange = {
                                 weights = weights + (key to it)
@@ -262,47 +294,22 @@ private fun recipePage(
                             }
                         ) { split = split.edit(key, it) }
                     }
-                } else if (convertSingle) {
-                    SingleProductConversion(
-                        input, row?.available, row?.stockSubtitle(ui) ?: available, recipe?.quantity,
-                        field, weights[key].orEmpty(),
-                        onAmountChange = { split = split.edit(key, it) },
-                        onWeightChange = { weights = weights + (key to it) },
-                        onRename = if (name == key.title) ({ rename = !rename }) else null,
-                        editing = editing
-                    ) {
-                        if (rename || name != key.title) FeedField("Название корма", name) { name = it }
-                    }
                 } else {
-                    val allowSelection = editing || FeedMath.kg(key.suffix) != 1.0
-                    FeedCard(onClick = selectProducts.takeIf { allowSelection }, padding = 10.dp) {
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                            FeedTile(key.kind())
-                            Column(Modifier.weight(1f)) {
-                                Text(key.title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                                Text(row?.stockSubtitle(ui) ?: available, style = MaterialTheme.typography.bodySmall, color = FeedMuted)
-                            }
-                            if (name == key.title) IconButton(onClick = { rename = !rename }) {
-                                Icon(Icons.Outlined.Edit, "Переименовать корм", Modifier.size(17.dp), tint = FeedGreen)
-                            }
-                            if (allowSelection) Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight,
-                                null, Modifier.size(17.dp), tint = FeedMuted)
-                        }
-                    }
-                    if (rename || name != key.title) FeedField("Название корма", name) { name = it }
-                    FeedField("Количество на корм", field, suffix = suffix, numeric = true, error = shortage > 1e-10) {
+                    val allowSelection = !convertSingle && (editing || FeedMath.kg(key.suffix) != 1.0)
+                    FeedRow(
+                        key.kind(), key.title, row?.purchaseSubtitle(ui, dateSeparator = "\n").orEmpty(),
+                        value = row?.let { "${it.available.stockAmount()} $suffix" } ?: "Нет на складе",
+                        detail = row?.purchaseTotal(ui).orEmpty(),
+                        tile = { ProductTile(key.kind()) }, onClick = selectProducts.takeIf { allowSelection }
+                    )
+                    FeedField("Количество на корм", field, suffix = suffix, numeric = true,
+                        error = input.amount > (row?.available ?: 0.0) + 1e-10) {
                         split = split.edit(key, it)
                     }
-                    if (row == null) return@forEach
-                    if (recipe != null && recipe.suffix != key.suffix) {
-                        FeedPair("Общий вес", "${recipe.quantity.pretty()} ${recipe.suffix.unitText()}")
+                    if (convertSingle) SingleProductMass(suffix, weights[key].orEmpty(), missingWeight != null) {
+                        weights = weights + (key to it)
                     }
-                    RecipePanel {
-                        FeedPair("Доступно", available)
-                        FeedPair("На корм", "${value.pretty()} $suffix")
-                        HorizontalDivider(color = FeedLine)
-                        FeedPair("Останется", "${(-shortage).coerceAtLeast(0.0).pretty()} $suffix", FeedGreen)
-                    }
+                    SingleProductSummary(input, recipe, currency, convertSingle, editing)
                 }
             }
         }
@@ -321,17 +328,9 @@ private fun recipePage(
             else ErrorText("Укажите положительную долю каждого продукта.")
         }
         if (recipe != null) {
-            val unit = recipe.suffix.unitText()
-            val price = "${(recipe.cost / recipe.quantity).cash()} $currency/$unit"
-            when {
-                mix -> MixSummary(recipe, currency, price, split.fields.takeIf { split.percent })
-                keys.single().origin == ProductOrigin.ADD -> if (!convertSingle && !editing) {
-                    FeedNote("Корм из своего хозяйства. На животных распределится только количество.")
-                }
-                else -> {
-                    FeedPair("Стоимость корма", "${recipe.cost.cash()} $currency", FeedGreen)
-                    Text("${recipe.quantity.pretty()} $unit × $price", color = FeedMuted, style = MaterialTheme.typography.bodySmall)
-                }
+            if (mix) MixSummary(recipe, currency, split.fields.takeIf { split.percent })
+            else if (keys.single().origin == ProductOrigin.ADD && !convertSingle && !editing) {
+                FeedNote("Корм из своего хозяйства. На животных распределится только количество.")
             }
         } else if (split.valid() && missingWeight == null) {
             val short = inputs.firstOrNull { it.amount > (byKey[it.key]?.available ?: 0.0) + 1e-10 }
@@ -355,7 +354,7 @@ private fun recipePage(
 }
 
 @Composable
-private fun RecipePanel(content: @Composable ColumnScope.() -> Unit) {
+internal fun RecipePanel(content: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxWidth().background(FeedFieldBg, RoundedCornerShape(14.dp)).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp), content = content)
 }
@@ -382,9 +381,10 @@ internal fun FeedCompositionBar(quantities: List<Double>) {
 }
 
 @Composable
-private fun MixSummary(recipe: FeedRecipe, currency: String, price: String, shares: Map<FeedKey, String>?) {
+private fun MixSummary(recipe: FeedRecipe, currency: String, shares: Map<FeedKey, String>?) {
     val amounts = recipe.parts.groupBy { it.key }.mapValues { (_, parts) -> parts.sumOf { it.quantity } }
     val unit = recipe.suffix.unitText()
+    val price = "${(recipe.cost / recipe.quantity).cash()} $currency/$unit"
     RecipePanel {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically) {
@@ -404,7 +404,7 @@ private fun MixSummary(recipe: FeedRecipe, currency: String, price: String, shar
                             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Spacer(Modifier.size(8.dp).background(color, RoundedCornerShape(8.dp)))
                             val percent = shares?.get(key)?.number() ?: (value / recipe.quantity * 100)
-                            Text("${key.receiptTitle()}  ${percent.percentText()}% - ${value.pretty()} $unit",
+                            Text("${key.title}  ${percent.percentText()}% - ${value.pretty()} $unit",
                                 style = MaterialTheme.typography.labelMedium)
                         }
                     }

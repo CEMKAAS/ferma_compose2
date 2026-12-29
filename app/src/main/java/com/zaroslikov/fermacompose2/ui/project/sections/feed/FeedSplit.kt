@@ -51,6 +51,12 @@ internal data class FeedSplit<K>(
             preserved = null, ratios = null)
     }
 
+    fun without(key: K) = copy(
+        fields = fields - key,
+        preserved = preserved?.minus(key),
+        ratios = ratios?.minus(key)
+    )
+
     fun resize(value: String) = copy(total = value, preserved = null)
 
     fun equalShares(): FeedSplit<K> {
