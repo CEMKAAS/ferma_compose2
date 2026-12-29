@@ -1,0 +1,302 @@
+{
+  "utc": "2026-12-29T15:18:17.144+00:00",
+  "past": 14404,
+  "past_sha256": "f5582436baf973d9d538a5207bf08d308160ef90baef3f442f7a0484e6836443",
+  "fresh": 2750,
+  "stats": {
+    "short_context_exact": 42,
+    "last_exact": 4,
+    "short_context_masked": 44,
+    "last_masked": 4,
+    "template_context": 2,
+    "template_last": 5,
+    "near_last": 14
+  },
+  "flags": [
+    {
+      "kind": "last_exact",
+      "earlier": "dev2-020",
+      "author": "train2",
+      "line": 12,
+      "uid": "train2-009",
+      "similarity": null
+    },
+    {
+      "kind": "last_exact",
+      "earlier": "dev2-020",
+      "author": "train2",
+      "line": 15,
+      "uid": "train2-011",
+      "similarity": null
+    },
+    {
+      "kind": "last_exact",
+      "earlier": "dev1-114",
+      "author": "train5",
+      "line": 256,
+      "uid": "train5-194",
+      "similarity": null
+    },
+    {
+      "kind": "last_exact",
+      "earlier": "dev2-141",
+      "author": "train5",
+      "line": 341,
+      "uid": "train5-254",
+      "similarity": null
+    },
+    {
+      "kind": "last_masked",
+      "earlier": "dev2-020",
+      "author": "train2",
+      "line": 12,
+      "uid": "train2-009",
+      "similarity": null
+    },
+    {
+      "kind": "last_masked",
+      "earlier": "dev2-020",
+      "author": "train2",
+      "line": 15,
+      "uid": "train2-011",
+      "similarity": null
+    },
+    {
+      "kind": "last_masked",
+      "earlier": "dev1-114",
+      "author": "train5",
+      "line": 256,
+      "uid": "train5-194",
+      "similarity": null
+    },
+    {
+      "kind": "last_masked",
+      "earlier": "dev2-141",
+      "author": "train5",
+      "line": 341,
+      "uid": "train5-254",
+      "similarity": null
+    },
+    {
+      "kind": "template_context",
+      "earlier": "dev1-046",
+      "author": "train1",
+      "line": 2,
+      "uid": "train1-001",
+      "similarity": null
+    },
+    {
+      "kind": "template_last",
+      "earlier": "old/ru-239",
+      "author": "train1",
+      "line": 136,
+      "uid": "train1-106",
+      "similarity": null
+    },
+    {
+      "kind": "template_context",
+      "earlier": "slots/source/test3.txt/2",
+      "author": "train1",
+      "line": 261,
+      "uid": "train1-205",
+      "similarity": null
+    },
+    {
+      "kind": "template_last",
+      "earlier": "dev2-020",
+      "author": "train2",
+      "line": 12,
+      "uid": "train2-009",
+      "similarity": null
+    },
+    {
+      "kind": "template_last",
+      "earlier": "dev2-020",
+      "author": "train2",
+      "line": 15,
+      "uid": "train2-011",
+      "similarity": null
+    },
+    {
+      "kind": "template_last",
+      "earlier": "slots/source/train6.txt/381",
+      "author": "train5",
+      "line": 4,
+      "uid": "train5-003",
+      "similarity": null
+    },
+    {
+      "kind": "template_last",
+      "earlier": "slots/source/train6.txt/381",
+      "author": "train5",
+      "line": 7,
+      "uid": "train5-005",
+      "similarity": null
+    },
+    {
+      "kind": "near_last",
+      "earlier": "dev2-020",
+      "author": "train2",
+      "line": 12,
+      "uid": "train2-009",
+      "similarity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "near_last",
+      "earlier": "dev2-023",
+      "author": "train2",
+      "line": 12,
+      "uid": "train2-009",
+      "similarity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "near_last",
+      "earlier": "dev2-020",
+      "author": "train2",
+      "line": 15,
+      "uid": "train2-011",
+      "similarity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "near_last",
+      "earlier": "dev2-023",
+      "author": "train2",
+      "line": 15,
+      "uid": "train2-011",
+      "similarity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "near_last",
+      "earlier": "slots/source/test4.txt/215",
+      "author": "train5",
+      "line": 131,
+      "uid": "train5-098",
+      "similarity": [
+        0.8,
+        0.6333
+      ]
+    },
+    {
+      "kind": "near_last",
+      "earlier": "dev1-114",
+      "author": "train5",
+      "line": 256,
+      "uid": "train5-194",
+      "similarity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "near_last",
+      "earlier": "train1-229",
+      "author": "train5",
+      "line": 280,
+      "uid": "train5-212",
+      "similarity": [
+        0.8571,
+        0.6341
+      ]
+    },
+    {
+      "kind": "near_last",
+      "earlier": "slots/source/train7.txt/395",
+      "author": "train5",
+      "line": 337,
+      "uid": "train5-251",
+      "similarity": [
+        1.0,
+        0.7419
+      ]
+    },
+    {
+      "kind": "near_last",
+      "earlier": "dev2-141",
+      "author": "train5",
+      "line": 341,
+      "uid": "train5-254",
+      "similarity": [
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "near_last",
+      "earlier": "train5-159",
+      "author": "main1",
+      "line": 4,
+      "uid": "main1-003",
+      "similarity": [
+        0.8,
+        0.6522
+      ]
+    },
+    {
+      "kind": "near_last",
+      "earlier": "train1-203",
+      "author": "main1",
+      "line": 68,
+      "uid": "main1-049",
+      "similarity": [
+        0.0,
+        0.8261
+      ]
+    },
+    {
+      "kind": "near_last",
+      "earlier": "train1-246",
+      "author": "main1",
+      "line": 203,
+      "uid": "main1-142",
+      "similarity": [
+        0.0,
+        1.0
+      ]
+    },
+    {
+      "kind": "near_last",
+      "earlier": "train5-250",
+      "author": "main1",
+      "line": 243,
+      "uid": "main1-170",
+      "similarity": [
+        0.8333,
+        0.7692
+      ]
+    },
+    {
+      "kind": "near_last",
+      "earlier": "train3-234",
+      "author": "main1",
+      "line": 338,
+      "uid": "main1-237",
+      "similarity": [
+        0.0,
+        1.0
+      ]
+    }
+  ],
+  "source_sha256": {
+    "build/dialogue135/main/source/main1.txt": "57f9b6a8a950a5d4161779a9645eba49c62c89e710e39dcacdd6e07fa40658ab",
+    "docs/assistant/finetune/dialogue_v2/source/dev1.txt": "3afbb90ee3b628520f3147c3db90dd73193b51c1242c77c9c751cf6bd6235879",
+    "docs/assistant/finetune/dialogue_v2/source/dev2.txt": "b518f51249cd014a71a11046beb5af4af5c3ea176bf6a3e24975c1625a7f0b11",
+    "docs/assistant/finetune/dialogue_v2/source/train1.txt": "8f614fc7b56cdba918136a28186322bc2c420377bae198de832aa07b223f9dc3",
+    "docs/assistant/finetune/dialogue_v2/source/train2.txt": "db0da24008c699aea43ebade141c9224f66f370bf22b1e8ca72648cf0aa20b1c",
+    "docs/assistant/finetune/dialogue_v2/source/train3.txt": "878ef7637ce5f23779afea2357bc0ef8cc3d6897c1f69133df74f4b97b584b5d",
+    "docs/assistant/finetune/dialogue_v2/source/train4.txt": "cabb9a1a0a90a1d5f4f0c1b90242c235309bd37c6a4175540b564ec408634f31",
+    "docs/assistant/finetune/dialogue_v2/source/train5.txt": "cb629476e09eccf7e8566e6e482588c73f886d713e5ecfd5da14b511649e78be"
+  },
+  "warnings": []
+}

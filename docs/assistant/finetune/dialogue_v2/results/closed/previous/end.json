@@ -1,0 +1,95 @@
+{
+  "utc": "2026-12-29T17:35:07.780+00:00",
+  "seconds": 266.875,
+  "kind": "previous",
+  "pauses": [
+    {
+      "phase": "decode",
+      "at": "decode:5",
+      "reasons": [
+        "temperature"
+      ],
+      "start_clock": 103125.968,
+      "initial": [
+        103125.687,
+        80.6,
+        1584.0,
+        3777.32421875
+      ],
+      "final": [
+        103126.515,
+        73.3,
+        1584.0,
+        3810.8125
+      ],
+      "seconds": 0.5470000000059372
+    },
+    {
+      "phase": "decode",
+      "at": 954,
+      "reasons": [
+        "temperature"
+      ],
+      "start_clock": 103130.687,
+      "initial": [
+        103130.609,
+        81.0,
+        1584.0,
+        3867.47265625
+      ],
+      "final": [
+        103131.468,
+        73.3,
+        1584.0,
+        3877.08203125
+      ],
+      "seconds": 0.7809999999881256
+    },
+    {
+      "phase": "decode",
+      "at": "decode:5",
+      "reasons": [
+        "temperature"
+      ],
+      "start_clock": 103137.89,
+      "initial": [
+        103137.593,
+        80.8,
+        1584.0,
+        3887.63671875
+      ],
+      "final": [
+        103138.406,
+        73.5,
+        1584.0,
+        3879.67578125
+      ],
+      "seconds": 0.5160000000032596
+    }
+  ],
+  "resources": {
+    "phases": {
+      "init": 1,
+      "imports": 4,
+      "load": 77,
+      "decode": 570
+    },
+    "samples": 652,
+    "peak_C": 81.0,
+    "max_gap_s": 1.391,
+    "max_used_MiB": 6423.0,
+    "free_min_MiB": 1584.0,
+    "available_min_MiB": 2860.88,
+    "peak_process_MiB": 1932.67
+  },
+  "base": 1881825088,
+  "trainable": 0,
+  "lora": 7864320,
+  "base_load_s": 23.547,
+  "n": 1000,
+  "inputs_sha256": "b1a5b97ef1c8de936a081ee21417942916be130b1dc8ad9252684a31fe2495e8",
+  "intents_sha256": "2149defdd1d417ffa32f94cdf6e996e3eaa763d91022fca8208e851a3b4f3fb9",
+  "answers_sha256": "7787a2b76d3bf767951a925f9440ad72220db34ff7d8e1876ab3befaa71fc5c1",
+  "peak_allocated_MiB": 4042.13,
+  "peak_reserved_MiB": 4774.0
+}

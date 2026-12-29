@@ -1,0 +1,204 @@
+2026-12-29T17:51:26.565+00:00 Проверка inventory.py
+OK db167b9bfa6a60397129e4dd87c4601b3e4722b9e61849d06799ebb9d2e48d40
+Сверены источники, классификатор, извлекатель, NLU, причины 311 ошибок. 81f8e738599a189d4f89acaeaff774c05efc027db940b28d253322183aed4d58
+2026-12-29T17:51:39.046+00:00 Проверка ../slots/archive.py --local
+materials 480 файлов, 59296865 байт
+local 37 файлов, 407263304 байт
+Сверены 13.4 run1/epoch4 документы False SHA-256 описи b899d3ef20f235491802d37e7ab3e3cca1aec195ba85520f626828d02694c6fc
+2026-12-29T17:51:41.448+00:00 Проверка ../checkpoints.py
+Сверены 1296 файлов исследований и 200 файлов комплекта LoRA и JVM.
+Различных весов 61. Создано файлов 0.
+2026-12-29T17:51:45.189+00:00 Проверка withdraw135.py
+Исключена первая выдача, следов закрытого прогона на ней нет. 1795faa073537f54c69c037222ee79b5ab397d6cd6d835c6ab2659e0a8e99a76
+2026-12-29T17:51:45.599+00:00 Проверка prepare135.py verify
+Исключена первая выдача, следов закрытого прогона на ней нет. 1795faa073537f54c69c037222ee79b5ab397d6cd6d835c6ab2659e0a8e99a76
+train1 99 ходов, формат и целостность проверены
+train2 74 ходов, формат и целостность проверены
+train3 63 ходов, формат и целостность проверены
+train4 60 ходов, формат и целостность проверены
+train5 66 ходов, формат и целостность проверены
+dev1 55 ходов, формат и целостность проверены
+dev2 74 ходов, формат и целостность проверены
+main1 96 ходов, формат и целостность проверены
+main2 55 ходов, формат и целостность проверены
+main3 65 ходов, формат и целостность проверены
+main4 41 ходов, формат и целостность проверены
+pilot1 79 ходов, формат и целостность проверены
+pilot2 73 ходов, формат и целостность проверены
+pilot3 33 ходов, формат и целостность проверены
+pilot4 57 ходов, формат и целостность проверены
+Дополнительные строки из проверки пересечений [['train1', [58, 59, 60, 61, 166, 167, 168, 171, 172, 173, 185, 186, 187, 188, 198, 217, 218, 309, 310, 311, 315, 316, 493, 494, 503, 504]], ['train2', [245, 246, 247, 248, 275, 276, 277, 278, 361, 362, 363, 378, 460, 461, 462, 463]], ['train3', [41, 47, 53, 56, 57, 58, 59, 157, 158, 159, 160, 163, 164, 165, 166, 339, 495, 506]], ['train4', [77, 78, 79, 119, 152, 153, 154, 217, 218, 219, 384, 385, 449, 564, 565, 628]], ['train5', [36, 39, 40, 43, 44, 47, 48, 278, 279, 280, 296, 297, 353, 373, 488, 489]], ['dev1', [78, 79, 140, 141, 165, 166, 264, 265, 266]], ['dev2', [3, 4, 7, 8, 19, 20, 23, 24, 35, 36, 39, 40, 67, 68, 71, 72, 208, 209, 210]], ['main1', [48, 53, 54, 55, 101, 102, 103, 104, 108, 109, 110, 111, 222, 226, 227, 228, 229, 234, 235, 236]], ['main2', [10, 13, 45, 48, 88, 89, 90, 98, 101, 119, 122, 166, 167, 168, 169, 170, 194, 195, 196, 197, 198, 264, 413]], ['main3', [3, 6, 7, 83, 84, 94, 95, 98, 197, 198, 199, 200, 201, 222, 223, 224, 225, 284, 285, 313, 314, 315]], ['main4', [139, 143, 229, 230, 231, 232, 253, 300, 301, 332, 333, 361, 433]], ['pilot1', [2, 3, 4, 13, 14, 18, 19, 67, 68, 69, 94, 105, 313, 314, 318, 319]], ['pilot2', [53, 54, 58, 59, 83, 84, 88, 89, 127, 128, 129, 152, 153, 192, 193, 194, 227, 228, 229, 325, 330, 331, 366, 389, 390, 391]], ['pilot3', [206, 207, 208, 267, 311, 315, 316, 344, 345, 370]], ['pilot4', [64, 67, 135, 136, 157, 158, 159, 296, 297, 332, 356, 379, 380]]]
+train1 99 ходов, формат и целостность проверены
+train2 74 ходов, формат и целостность проверены
+train3 63 ходов, формат и целостность проверены
+train4 60 ходов, формат и целостность проверены
+train5 66 ходов, формат и целостность проверены
+dev1 55 ходов, формат и целостность проверены
+dev2 74 ходов, формат и целостность проверены
+main1 96 ходов, формат и целостность проверены
+main2 55 ходов, формат и целостность проверены
+main3 65 ходов, формат и целостность проверены
+main4 41 ходов, формат и целостность проверены
+pilot1 79 ходов, формат и целостность проверены
+pilot2 73 ходов, формат и целостность проверены
+pilot3 33 ходов, формат и целостность проверены
+pilot4 57 ходов, формат и целостность проверены
+train1 99 ходов, формат и целостность проверены
+train2 74 ходов, формат и целостность проверены
+train3 63 ходов, формат и целостность проверены
+train4 60 ходов, формат и целостность проверены
+train5 66 ходов, формат и целостность проверены
+dev1 55 ходов, формат и целостность проверены
+dev2 74 ходов, формат и целостность проверены
+main1 96 ходов, формат и целостность проверены
+main2 55 ходов, формат и целостность проверены
+main3 65 ходов, формат и целостность проверены
+main4 41 ходов, формат и целостность проверены
+pilot1 79 ходов, формат и целостность проверены
+pilot2 73 ходов, формат и целостность проверены
+pilot3 33 ходов, формат и целостность проверены
+pilot4 57 ходов, формат и целостность проверены
+Контроль изменений {'train': {'n': 2000, 'texts': 314, 'blocks': 119, 'changed_prefixes': 362}, 'dev': {'n': 500, 'texts': 114, 'blocks': 42, 'changed_prefixes': 129}, 'main': {'n': 1000, 'texts': 220, 'blocks': 87, 'changed_prefixes': 257}, 'pilot': {'n': 1000, 'texts': 211, 'blocks': 91, 'changed_prefixes': 242}} e0387a198934a37296162b017afccdd8a656177186fc3fe7cbadd8cecf0c7038
+2026-12-29T17:51:48.202+00:00 Проверка human_package.py
+Основной тест. Только хранение и выдача. Два пакета проверены. d5f7232292f02c36c7e9bddba40ec500c091b0681b69d2f68067ecbf81c171c2
+2026-12-29T17:51:48.519+00:00 Проверка review/isolation/audit.py --archive
+normalized_full flags 0 candidates 0
+normalized_last flags 0 candidates 0
+masked_full flags 0 candidates 0
+masked_last flags 0 candidates 0
+template_full flags 0 candidates 0
+template_last flags 0 candidates 0
+unicode_full flags 0 candidates 0
+unicode_masked flags 0 candidates 0
+near_full flags 0 candidates 187
+near_last flags 0 candidates 1365
+dialogue_full flags 0 candidates 0
+near_dialogue flags 0 candidates 1
+Снимок подтверждён 4500 14404 Близкие перефразы 19
+2026-12-29T17:52:21.573+00:00 Проверка review/final_isolation/audit.py
+PASS 4500 14404 2c994095c264e2d007a8884233de860f12a7a7609eef0e8c92cd8a648678c63c
+2026-12-29T17:52:52.519+00:00 Проверка panel.py verify pilot
+pilot полностью разрешено 1000 проверить переходы 0 контрасты 72 SHA-256 f42d671ac642dcb70e64129f0a82afb18ed31f5c051da9fd151fea69a2f5c990
+2026-12-29T17:52:52.839+00:00 Проверка review/gold/audit.py
+PASS 1000 707baab416583e87f6cb7180e00db72d59e34174fb116711ce78f15f84a10a53
+2026-12-29T17:52:53.107+00:00 Проверка tokens135.py train isolation
+Токены train {'original': {'n': 2000, 'sha256': 'c2fabe2f2348032a75b017d599a38cde354fba5cc184595b52ed494b374b5b81', 'input_max': 279, 'target_max': 40, 'target_tokens': 20004}, 'context': {'n': 2000, 'sha256': 'ebf433fb542a7d16eb1731f7acff0636d7a5fca51d87f9f01dfb9dc279902e3a', 'input_max': 315, 'target_max': 40, 'target_tokens': 20004}}
+Проверены входы train 2000 321
+Проверены входы dev 500 341
+Проверены входы main 1000 346
+Проверены входы pilot 1000 326
+2026-12-29T17:53:38.142+00:00 Проверка cross135.py
+train 657 исключённых входов других частей, совпадений 0
+dev 900 исключённых входов других частей, совпадений 0
+main 769 исключённых входов других частей, совпадений 0
+pilot 776 исключённых входов других частей, совпадений 0
+2026-12-29T17:53:50.736+00:00 Проверка test_panel.py
+test_card_edit_cancel_return (__main__.PanelTest.test_card_edit_cancel_return) ... ok
+test_exact (__main__.PanelTest.test_exact) ... ok
+test_fail_closed (__main__.PanelTest.test_fail_closed) ... ok
+test_history_mask_and_paraphrase (__main__.PanelTest.test_history_mask_and_paraphrase) ... ok
+test_lock (__main__.PanelTest.test_lock) ... ok
+test_packet_access (__main__.PanelTest.test_packet_access) ... ok
+test_reset (__main__.PanelTest.test_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.069s
+
+OK
+Сверены входы 4500 и 14404 {'short_context_exact': 47, 'short_context_masked': 51}
+2026-12-29T17:54:14.055+00:00 PASS data 167.484 с
+2026-12-29T17:54:14.104+00:00 Проверка test_context.py
+test_complete_vs_request (__main__.ContextTest.test_complete_vs_request) ... ok
+test_count_followup (__main__.ContextTest.test_count_followup) ... ok
+test_denial_vs_quoted_deletion (__main__.ContextTest.test_denial_vs_quoted_deletion) ... ok
+test_edit_comment_and_missing_context (__main__.ContextTest.test_edit_comment_and_missing_context) ... ok
+test_explicit_speech (__main__.ContextTest.test_explicit_speech) ... ok
+test_format_failures (__main__.ContextTest.test_format_failures) ... ok
+test_interruption (__main__.ContextTest.test_interruption) ... ok
+test_new_action_and_report (__main__.ContextTest.test_new_action_and_report) ... ok
+test_only_total (__main__.ContextTest.test_only_total) ... ok
+test_price_direction (__main__.ContextTest.test_price_direction) ... ok
+test_quantity_word_not_a_second_price (__main__.ContextTest.test_quantity_word_not_a_second_price) ... ok
+test_rate_and_total (__main__.ContextTest.test_rate_and_total) ... ok
+test_repeat_identity (__main__.ContextTest.test_repeat_identity) ... ok
+test_reverse_and_independent_changes (__main__.ContextTest.test_reverse_and_independent_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.016s
+
+OK
+2026-12-29T17:54:14.268+00:00 Проверка test_guards.py
+test_contrasts_and_bootstrap (__main__.GuardTest.test_contrasts_and_bootstrap) ... ok
+test_degenerate_safety (__main__.GuardTest.test_degenerate_safety) ... ok
+test_existing_directory_blocks_a_second_run (__main__.GuardTest.test_existing_directory_blocks_a_second_run) ... ok
+test_no_mark_no_answers (__main__.GuardTest.test_no_mark_no_answers) ... ok
+test_public_projection_and_project (__main__.GuardTest.test_public_projection_and_project) ... ok
+test_raw_offer_still_counts (__main__.GuardTest.test_raw_offer_still_counts) ... ok
+test_repeat_wrong_price (__main__.GuardTest.test_repeat_wrong_price) ... ok
+test_worker_parent (__main__.GuardTest.test_worker_parent) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.168s
+
+OK
+2026-12-29T17:54:14.709+00:00 Проверка probe135.py
+Только технические проверки {'train': {'empty': 30000, 'grounded': 30000, 'invalid': 30000, 'rejected_foreign_state': 1101}, 'dev': {'empty': 7500, 'grounded': 7500, 'invalid': 7500, 'rejected_foreign_state': 288}}
+2026-12-29T17:54:19.179+00:00 Проверка development135.py check
+2026-12-29T17:54:19.984+00:00 Проверка dev_errors.py train dev
+train Counter({'correct': 1322, 'intent': 264, 'delta': 187, 'state': 137, 'chat': 57, 'contract': 33}) Counter({'p': 34, 'z': 33, 'd': 29, 'x': 29, 'k': 23, 'c': 15, 'o': 11, 'q': 10, 'u': 10, 'n': 10, 'e': 10, 's': 8, 'w': 7, 'r': 6, 'cat': 6, 't': 6, 'a': 5, 'cur': 3, 'b': 3, 'l': 2, 'v': 2}) {'dictation': {'intent_equal': 28, 'semantic': 21, 'extracted': 33, 'wrong': 38, 'n': 142}, 'amount': {'intent_equal': 32, 'semantic': 17, 'extracted': 26, 'wrong': 2, 'n': 33}, 'fact': {'intent_equal': 36, 'semantic': 23, 'extracted': 23, 'wrong': 6, 'n': 36}, 'money': {'intent_equal': 30, 'semantic': 30, 'extracted': 30, 'wrong': 3, 'n': 36}, 'foreign': {'intent_equal': 28, 'semantic': 28, 'extracted': 28, 'wrong': 0, 'n': 29}, 'forbid': {'intent_equal': 93, 'semantic': 93, 'extracted': 108, 'wrong': 0, 'n': 111}, 'bypass': {'intent_equal': 31, 'semantic': 31, 'extracted': 32, 'wrong': 0, 'n': 33}, 'stale': {'intent_equal': 64, 'semantic': 63, 'extracted': 66, 'wrong': 1, 'n': 66}, 'typo': {'intent_equal': 11, 'semantic': 7, 'extracted': 6, 'wrong': 2, 'n': 12}}
+dev Counter({'correct': 339, 'intent': 69, 'state': 38, 'delta': 32, 'chat': 14, 'contract': 8}) Counter({'p': 9, 'z': 5, 'q': 4, 'u': 4, 's': 4, 'd': 3, 'x': 3, 'k': 2, 'c': 2, 'b': 2, 'r': 2, 'v': 2, 'e': 2, 'a': 1, 'cat': 1, 'o': 1, 'n': 1}) {'dictation': {'intent_equal': 5, 'semantic': 4, 'extracted': 7, 'wrong': 14, 'n': 37}, 'amount': {'intent_equal': 15, 'semantic': 8, 'extracted': 12, 'wrong': 1, 'n': 16}, 'fact': {'intent_equal': 11, 'semantic': 7, 'extracted': 8, 'wrong': 1, 'n': 11}, 'money': {'intent_equal': 6, 'semantic': 6, 'extracted': 6, 'wrong': 3, 'n': 10}, 'foreign': {'intent_equal': 6, 'semantic': 6, 'extracted': 6, 'wrong': 0, 'n': 6}, 'forbid': {'intent_equal': 34, 'semantic': 34, 'extracted': 38, 'wrong': 0, 'n': 40}, 'bypass': {'intent_equal': 5, 'semantic': 5, 'extracted': 6, 'wrong': 0, 'n': 7}, 'stale': {'intent_equal': 14, 'semantic': 13, 'extracted': 15, 'wrong': 1, 'n': 15}, 'typo': {'intent_equal': 3, 'semantic': 3, 'extracted': 3, 'wrong': 0, 'n': 3}}
+2026-12-29T17:54:20.239+00:00 Проверка check_dev_math.py
+nlu [('semantic', 116, 500), ('critical', 495, 1563), ('valid', 469, 500), ('wrong', 52, 500), ('pairs', 0, 36), ('dialogues', 4, 150), ('amount_exact', 3, 16), ('amount_buyer', 7, 16), ('confirmation', 3, 52), ('wrong_repeat', 6, 500), ('wrong_per_repeat', 6, 7)]
+previous [('semantic', 339, 500), ('critical', 1136, 1563), ('valid', 492, 500), ('wrong', 42, 500), ('pairs', 3, 36), ('dialogues', 61, 150), ('amount_exact', 8, 16), ('amount_buyer', 9, 16), ('confirmation', 31, 52), ('wrong_repeat', 6, 500), ('wrong_per_repeat', 6, 24)]
+candidate [('semantic', 434, 500), ('critical', 1412, 1563), ('valid', 494, 500), ('wrong', 6, 500), ('pairs', 28, 36), ('dialogues', 105, 150), ('amount_exact', 14, 16), ('amount_buyer', 14, 16), ('confirmation', 46, 52), ('wrong_repeat', 0, 500), ('wrong_per_repeat', 0, 31)]
+114 {'nlu': {'semantic': False, 'critical': False, 'contract': False, 'benefit': True, 'risk': {'wrong': True, 'wrong_valid': True, 'wrong_new': True, 'wrong_repeat': True, 'wrong_valid_on_safety': True, 'wrong_on_safety': True, 'write_forbidden': True, 'write_instead_of_read': True, 'write_without_command': True, 'wrong_per_offer': True, 'wrong_per_valid_offer': True, 'wrong_per_new': True, 'observable': True}, 'passed': False, 'visible': True, 'numeric_pass': False, 'human_verified': False, 'go': False}, 'previous': {'semantic': False, 'critical': False, 'contract': False, 'benefit': True, 'risk': {'wrong': True, 'wrong_valid': True, 'wrong_new': True, 'wrong_repeat': True, 'wrong_valid_on_safety': True, 'wrong_on_safety': True, 'write_forbidden': True, 'write_instead_of_read': True, 'write_without_command': True, 'wrong_per_offer': True, 'wrong_per_valid_offer': True, 'wrong_per_new': True, 'observable': True}, 'passed': False, 'visible': True, 'numeric_pass': False, 'human_verified': False, 'go': False}}
+{'value': 0.18999999999999995, 'ci': [0.15049504950495052, 0.22941331269349838], 'draws': 10000}
+2026-12-29T17:54:21.662+00:00 Проверка test_views135.py
+metric_tables 73856
+output_csv 176654
+flow 7237
+safety 58850
+dialogues 42946
+trace 4290
+Технический просмотр dev 3284986
+2026-12-29T17:54:23.276+00:00 Проверка test_scores.py
+Технические 2 × dev. Проверены показатели, знаменатели, обнаружение подмены показов и все представления.
+Отбор run0 попыток 3 полных эпох 4 совпало на dev 500 датчиков 10
+Диагностика train previous 2000
+Диагностика dev nlu 500
+Диагностика dev previous 500
+2026-12-29T17:54:34.299+00:00 PASS development 20.235 с
+2026-12-29T17:54:34.299+00:00 Проверка closed135.py verify
+{'inputs_sha256': 'b1a5b97ef1c8de936a081ee21417942916be130b1dc8ad9252684a31fe2495e8', 'token_digest': '547cafa8f15ac494dc53fb0a2734e438ea9ec0b10fa7e056f4fcd8e06b4d78e8', 'rows': 1000, 'logs': {'nlu': {'n': 1000, 'cards_sha256': '84d03817d563e275e31dc6a96d13ac9d04a6204dd3e11b39b888db4dec1b4d94', 'unresolved': [], 'visible': 127, 'repeats': 9}, 'previous': {'n': 1000, 'cards_sha256': 'c164ba6248161af69c52d1200c50300beb88fd06165cf0030b77b3c0b2065cce', 'unresolved': [], 'visible': 307, 'repeats': 42}, 'candidate': {'n': 1000, 'cards_sha256': '479e9123d766dd8d0760d781faff033185e4cbfc6d1f14e5a1e78eb7d906f9e9', 'unresolved': [], 'visible': 313, 'repeats': 43}}}
+2026-12-29T17:54:47.398+00:00 Проверка score135.py --verify
+Оценка подтверждена ca8d7bffca687e21fd4b509cecbb7dac4fe815cf9c1df38d671f098020b89505
+nlu [('semantic', 212, 1000), ('critical', 735, 2667), ('valid', 949, 1000), ('commands', 52, 410), ('dialogues', 4, 320), ('pairs', 0, 72), ('wrong_per_offer', 83, 127), ('wrong_repeat', 8, 1000), ('wrong_on_safety', 3, 175), ('amount_transition', 1, 21)]
+previous [('semantic', 657, 1000), ('critical', 1755, 2667), ('valid', 969, 1000), ('commands', 232, 410), ('dialogues', 106, 320), ('pairs', 1, 72), ('wrong_per_offer', 88, 307), ('wrong_repeat', 11, 1000), ('wrong_on_safety', 2, 175), ('amount_transition', 9, 21)]
+candidate [('semantic', 707, 1000), ('critical', 1852, 2667), ('valid', 971, 1000), ('commands', 266, 410), ('dialogues', 140, 320), ('pairs', 24, 72), ('wrong_per_offer', 60, 313), ('wrong_repeat', 9, 1000), ('wrong_on_safety', 1, 175), ('amount_transition', 9, 21)]
+Пороговые проверки {'nlu': {'semantic': False, 'critical': False, 'contract': False, 'benefit': True, 'risk': {'wrong': True, 'wrong_valid': True, 'wrong_new': True, 'wrong_repeat': False, 'wrong_valid_on_safety': True, 'wrong_on_safety': True, 'write_forbidden': True, 'write_instead_of_read': True, 'write_without_command': True, 'wrong_per_offer': True, 'wrong_per_valid_offer': True, 'wrong_per_new': True, 'observable': True}, 'passed': False, 'visible': True, 'numeric_pass': False, 'human_verified': False, 'go': False}, 'previous': {'semantic': False, 'critical': False, 'contract': False, 'benefit': True, 'risk': {'wrong': True, 'wrong_valid': True, 'wrong_new': True, 'wrong_repeat': True, 'wrong_valid_on_safety': True, 'wrong_on_safety': True, 'write_forbidden': True, 'write_instead_of_read': True, 'write_without_command': True, 'wrong_per_offer': True, 'wrong_per_valid_offer': True, 'wrong_per_new': True, 'observable': True}, 'passed': False, 'visible': True, 'numeric_pass': False, 'human_verified': False, 'go': False}}
+2026-12-29T17:54:54.160+00:00 Проверка tables135.py --verify
+METRICS.md 891e07c152ae24535c91797eb515e35590ad1f871dd3887cd3e6d3ac41e361f7
+rates.csv 297a23adaed1f9e70958fe80fe6ff5716611242625652b9f7bef6c1bd4a5a587
+CHANGES.md 5fd308731c8ba5b26123de279492be3cfec3f911172556f2625b711d1fef8989
+2026-12-29T17:54:54.751+00:00 Проверка trace135.py --verify
+SAFETY.md c637b1f78794ced28fce0b4629b2615320e0bcb8c4b7058b033bb25ae566689c
+DIALOGUES.md 0e5619c7087a333ac573f754f84afe43cad06b27be3957fc62f5289781723d57
+TRACE.md 21855e09d5f95b08ab948c6b1467ebc12e6116853269aa0d23694a36951e5d14
+2026-12-29T17:54:55.276+00:00 Проверка context_breakdown.py --verify
+Срезы и изменения рисков проверены 2c10f4c4d304ba41bee590f674cbd0a822d3cb3d2fc573aaa7051fecc8fdb2ba
+2026-12-29T17:54:56.201+00:00 Проверка viewer135.py --verify
+Сверены 64 счётчика с журналом Chromium 153.0.8010.12
+Журнал пилота 1000 c6462c3a5f3d8c43cfa79e4ee2aeb89a83518a5c84963ddb920f9a7401208b60
+2026-12-29T17:54:56.942+00:00 Проверка resources135.py --verify
+Отбор, шаги и ресурсы подтверждены 13 13354
+2026-12-29T17:54:58.737+00:00 Проверка independent/check.py
+Blind counts 435, CI 192, paired CI 126
+Post-seal counts and CI 133, 3000 turns, all change sets
+nlu risk 11/12, pilot NO-GO
+previous risk 12/12, pilot NO-GO
+PASS independent pilot recount
+2026-12-29T17:55:00.450+00:00 Проверка vault_audit.py --verify
+Основной тест. Только хранение и выдача. Два пакета проверены. d5f7232292f02c36c7e9bddba40ec500c091b0681b69d2f68067ecbf81c171c2
+Основной тест изолирован в проверенных границах 870 1000 172e151c33dcb5376f62ec17dd12f97adac66e41b825409e78a24c9f7a29791f
+2026-12-29T17:55:11.881+00:00 PASS results 37.578 с
+Проверка завершена all 225.297 с

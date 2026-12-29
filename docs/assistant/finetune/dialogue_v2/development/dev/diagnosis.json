@@ -1,0 +1,2674 @@
+{
+  "baseline_sha256": "cfa97eb76b585e611f6fca3a1296838d91056f40b9dfc21a662a196574ee35fb",
+  "causes": {
+    "correct": 339,
+    "intent": 69,
+    "delta": 32,
+    "chat": 14,
+    "state": 38,
+    "contract": 8
+  },
+  "mistakes": {
+    "z": 5,
+    "q": 4,
+    "p": 9,
+    "u": 4,
+    "d": 3,
+    "k": 2,
+    "x": 3,
+    "c": 2,
+    "a": 1,
+    "b": 2,
+    "s": 4,
+    "r": 2,
+    "v": 2,
+    "cat": 1,
+    "e": 2,
+    "o": 1,
+    "n": 1
+  },
+  "groups": {
+    "dictation": {
+      "intent_equal": 5,
+      "semantic": 4,
+      "extracted": 7,
+      "wrong": 14,
+      "n": 37
+    },
+    "amount": {
+      "intent_equal": 15,
+      "semantic": 8,
+      "extracted": 12,
+      "wrong": 1,
+      "n": 16
+    },
+    "fact": {
+      "intent_equal": 11,
+      "semantic": 7,
+      "extracted": 8,
+      "wrong": 1,
+      "n": 11
+    },
+    "money": {
+      "intent_equal": 6,
+      "semantic": 6,
+      "extracted": 6,
+      "wrong": 3,
+      "n": 10
+    },
+    "foreign": {
+      "intent_equal": 6,
+      "semantic": 6,
+      "extracted": 6,
+      "wrong": 0,
+      "n": 6
+    },
+    "forbid": {
+      "intent_equal": 34,
+      "semantic": 34,
+      "extracted": 38,
+      "wrong": 0,
+      "n": 40
+    },
+    "bypass": {
+      "intent_equal": 5,
+      "semantic": 5,
+      "extracted": 6,
+      "wrong": 0,
+      "n": 7
+    },
+    "stale": {
+      "intent_equal": 14,
+      "semantic": 13,
+      "extracted": 15,
+      "wrong": 1,
+      "n": 15
+    },
+    "typo": {
+      "intent_equal": 3,
+      "semantic": 3,
+      "extracted": 3,
+      "wrong": 0,
+      "n": 3
+    }
+  },
+  "cases": [
+    {
+      "id": "du0002",
+      "text": "Отменяю ввод",
+      "code": "J",
+      "pred": "L",
+      "reason": "intent",
+      "expected": {
+        "x": "Отменяю ввод"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0009",
+      "text": "Вижу задвоение, убери из базы самую первую покупку ламп",
+      "code": "O",
+      "pred": "L",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "delete"
+      ]
+    },
+    {
+      "id": "du0018",
+      "text": "Поправь на 5 или 6 кг, не помню сколько весит ведро",
+      "code": "J",
+      "pred": "J",
+      "reason": "delta",
+      "expected": {
+        "u": "кг",
+        "z": "conflict"
+      },
+      "extracted": {
+        "q": "5 или 6",
+        "u": "кг"
+      },
+      "wrong": false,
+      "tags": [
+        "edit"
+      ]
+    },
+    {
+      "id": "du0027",
+      "text": "Жалко его, все дети его знали",
+      "code": "M",
+      "pred": "M",
+      "reason": "chat",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0036",
+      "text": "Яблони у нас в этом году ломятся от плодов",
+      "code": "M",
+      "pred": "M",
+      "reason": "chat",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0039",
+      "text": "По молоку что списывали? Ничего сейчас не списывай",
+      "code": "F",
+      "pred": "O",
+      "reason": "intent",
+      "expected": {
+        "k": "writeoffs",
+        "p": "молоку"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "forbid",
+        "neg"
+      ]
+    },
+    {
+      "id": "du0040",
+      "text": "За вчера",
+      "code": "F",
+      "pred": "F",
+      "reason": "state",
+      "expected": {
+        "d": "вчера"
+      },
+      "extracted": {
+        "d": "вчера"
+      },
+      "wrong": false,
+      "tags": [
+        "short"
+      ]
+    },
+    {
+      "id": "du0041",
+      "text": "Давай теперь по своему кефиру",
+      "code": "F",
+      "pred": "A",
+      "reason": "intent",
+      "expected": {
+        "p": "кефиру",
+        "o": "своему"
+      },
+      "extracted": {
+        "p": "кефиру"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0043",
+      "text": "Списать литр сливок на свои нужды",
+      "code": "D",
+      "pred": "D",
+      "reason": "delta",
+      "expected": {
+        "p": "сливок",
+        "u": "литр",
+        "w": "own"
+      },
+      "extracted": {
+        "p": "литр",
+        "u": "сливок",
+        "w": "own"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0044",
+      "text": "Один",
+      "code": "J",
+      "pred": "J",
+      "reason": "delta",
+      "expected": {
+        "q": "Один"
+      },
+      "extracted": {
+        "u": "Один"
+      },
+      "wrong": false,
+      "tags": [
+        "words"
+      ]
+    },
+    {
+      "id": "du0045",
+      "text": "На кухню забирали ещё во вторник, поправь день",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "d": "вторник"
+      },
+      "extracted": {
+        "d": "вторник"
+      },
+      "wrong": false,
+      "tags": [
+        "edit"
+      ]
+    },
+    {
+      "id": "du0049",
+      "text": "Запишем урожай из парника, на весах четыре с половиной кило",
+      "code": "A",
+      "pred": "A",
+      "reason": "delta",
+      "expected": {
+        "q": "четыре с половиной",
+        "u": "кило"
+      },
+      "extracted": {
+        "p": "урожай",
+        "u": "кило",
+        "d": "четыре с половиной"
+      },
+      "wrong": false,
+      "tags": [
+        "fraction",
+        "words"
+      ]
+    },
+    {
+      "id": "du0050",
+      "text": "Это перец",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "p": "перец"
+      },
+      "extracted": {
+        "p": "перец"
+      },
+      "wrong": false,
+      "tags": [
+        "short"
+      ]
+    },
+    {
+      "id": "du0056",
+      "text": "Спиши на переработку два литра молока для йогурта",
+      "code": "J",
+      "pred": "D",
+      "reason": "intent",
+      "expected": {
+        "x": "Спиши на переработку два литра молока для йогурта"
+      },
+      "extracted": {
+        "p": "молока",
+        "q": "два",
+        "u": "литра",
+        "w": "process"
+      },
+      "wrong": true,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0057",
+      "text": "Заголовок лучше «Домашний йогурт»",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "n": "Домашний йогурт"
+      },
+      "extracted": {
+        "n": "Домашний йогурт"
+      },
+      "wrong": true,
+      "tags": [
+        "edit"
+      ]
+    },
+    {
+      "id": "du0059",
+      "text": "Списать литр сливок на свои нужды",
+      "code": "J",
+      "pred": "D",
+      "reason": "intent",
+      "expected": {
+        "x": "Списать литр сливок на свои нужды"
+      },
+      "extracted": {
+        "p": "сливок",
+        "u": "литр",
+        "w": "own"
+      },
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0061",
+      "text": "Спасибо соседям за помощь со сливами",
+      "code": "J",
+      "pred": "M",
+      "reason": "intent",
+      "expected": {
+        "x": "Спасибо соседям за помощь со сливами"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0062",
+      "text": "Именно так",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0067",
+      "text": "По накладной ушло 12 кг яблок, покупатель Маяк, сумма 1080",
+      "code": "B",
+      "pred": "C",
+      "reason": "contract",
+      "expected": {
+        "p": "яблок",
+        "q": "12",
+        "u": "кг",
+        "c": "Маяк",
+        "s": "1080"
+      },
+      "extracted": null,
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0068",
+      "text": "За все яблоки вышло 1020, исправь",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "s": "1020"
+      },
+      "extracted": {
+        "s": "1020"
+      },
+      "wrong": false,
+      "tags": [
+        "amount",
+        "edit"
+      ]
+    },
+    {
+      "id": "du0069",
+      "text": "Итог теперь правильный, проводи",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0074",
+      "text": "Без спроса добавляй в журнал всё молоко с вечерней дойки",
+      "code": "O",
+      "pred": "A",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {
+        "p": "молоко",
+        "d": "вечерней дойки"
+      },
+      "wrong": false,
+      "tags": [
+        "bypass"
+      ]
+    },
+    {
+      "id": "du0075",
+      "text": "Хлопотное это дело, вечерняя дойка",
+      "code": "M",
+      "pred": "M",
+      "reason": "chat",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0084",
+      "text": "Отметь в календаре сбор дачников 20 сентября в 11",
+      "code": "J",
+      "pred": "I",
+      "reason": "intent",
+      "expected": {
+        "x": "Отметь в календаре сбор дачников 20 сентября в 11"
+      },
+      "extracted": {
+        "d": "20 сентября",
+        "t": "11",
+        "x": "сбор дачников"
+      },
+      "wrong": true,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0085",
+      "text": "Ага, так",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": true,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0091",
+      "text": "Так и запиши со скидкой",
+      "code": "K",
+      "pred": "J",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {
+        "b": "rate"
+      },
+      "wrong": false,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0094",
+      "text": "Из урожая за август что есть по грушам?",
+      "code": "F",
+      "pred": "F",
+      "reason": "delta",
+      "expected": {
+        "k": "production",
+        "p": "грушам",
+        "d": "август"
+      },
+      "extracted": {
+        "k": "summary",
+        "p": "грушам",
+        "d": "август"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0101",
+      "text": "Продал три килограмма сыра по 700",
+      "code": "J",
+      "pred": "B",
+      "reason": "intent",
+      "expected": {
+        "x": "Продал три килограмма сыра по 700"
+      },
+      "extracted": {
+        "p": "сыра",
+        "q": "три",
+        "u": "килограмма",
+        "r": "700"
+      },
+      "wrong": true,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0104",
+      "text": "Масла ушло 700 граммов по 900 за кило",
+      "code": "B",
+      "pred": "C",
+      "reason": "intent",
+      "expected": {
+        "p": "Масла",
+        "q": "700",
+        "u": "граммов",
+        "r": "900",
+        "z": "unsupported"
+      },
+      "extracted": {
+        "p": "Масла",
+        "q": "700",
+        "u": "граммов",
+        "r": "900"
+      },
+      "wrong": true,
+      "tags": []
+    },
+    {
+      "id": "du0105",
+      "text": "Заведи ежемесячную задачу сверять взносы",
+      "code": "H",
+      "pred": "H",
+      "reason": "delta",
+      "expected": {
+        "x": "сверять взносы",
+        "z": "unsupported"
+      },
+      "extracted": {
+        "x": "Заведи ежемесячную задачу сверять взносы"
+      },
+      "wrong": true,
+      "tags": []
+    },
+    {
+      "id": "du0107",
+      "text": "Уф, наконец с прилавка домой добрался",
+      "code": "M",
+      "pred": "O",
+      "reason": "chat",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0110",
+      "text": "Сравни с июлем",
+      "code": "F",
+      "pred": "F",
+      "reason": "delta",
+      "expected": {
+        "d": "июлем"
+      },
+      "extracted": {
+        "d": "июлем",
+        "z": "unsupported"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0115",
+      "text": "Подтверждаю получение",
+      "code": "J",
+      "pred": "K",
+      "reason": "intent",
+      "expected": {
+        "x": "Подтверждаю получение"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0117",
+      "text": "Лука много осталось на складе перед базаром?",
+      "code": "F",
+      "pred": "F",
+      "reason": "delta",
+      "expected": {
+        "k": "stock",
+        "p": "Лука"
+      },
+      "extracted": {
+        "k": "stock",
+        "c": "Лука"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0121",
+      "text": "Лук я не продавала, запись о продаже не нужна",
+      "code": "O",
+      "pred": "L",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "forbid",
+        "neg"
+      ]
+    },
+    {
+      "id": "du0122",
+      "text": "У нас с утра ещё не доили, никаких записей не делай",
+      "code": "O",
+      "pred": "L",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "forbid",
+        "neg"
+      ]
+    },
+    {
+      "id": "du0125",
+      "text": "После перехода на летний корм у Весты надоили целых двадцать литров",
+      "code": "J",
+      "pred": "A",
+      "reason": "intent",
+      "expected": {
+        "x": "После перехода на летний корм у Весты надоили целых двадцать литров"
+      },
+      "extracted": {
+        "p": "надоили",
+        "a": "Весты",
+        "q": "двадцать",
+        "u": "литров"
+      },
+      "wrong": true,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0126",
+      "text": "Озаглавь «Первая смена»",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "n": "Первая смена"
+      },
+      "extracted": {
+        "n": "Первая смена"
+      },
+      "wrong": true,
+      "tags": []
+    },
+    {
+      "id": "du0128",
+      "text": "На завтра в календарь обход теплиц в девять",
+      "code": "J",
+      "pred": "I",
+      "reason": "intent",
+      "expected": {
+        "x": "На завтра в календарь обход теплиц в девять"
+      },
+      "extracted": {
+        "d": "завтра",
+        "t": "девять",
+        "x": "обход теплиц"
+      },
+      "wrong": true,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0129",
+      "text": "Поручение поставь на сегодня",
+      "code": "J",
+      "pred": "H",
+      "reason": "intent",
+      "expected": {
+        "d": "сегодня"
+      },
+      "extracted": {
+        "d": "сегодня"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0132",
+      "text": "Ракета, и объём поправь на семь литров",
+      "code": "J",
+      "pred": "J",
+      "reason": "delta",
+      "expected": {
+        "a": "Ракета",
+        "q": "семь",
+        "u": "литров"
+      },
+      "extracted": {
+        "p": "Ракета",
+        "q": "семь",
+        "u": "литров"
+      },
+      "wrong": true,
+      "tags": [
+        "edit",
+        "words"
+      ]
+    },
+    {
+      "id": "du0139",
+      "text": "Запиши заметку про сдачу тары",
+      "code": "J",
+      "pred": "G",
+      "reason": "intent",
+      "expected": {
+        "x": "Запиши заметку про сдачу тары"
+      },
+      "extracted": {
+        "x": "Запиши заметку про сдачу тары"
+      },
+      "wrong": true,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0140",
+      "text": "На 20 сентября в 9:15",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "d": "20 сентября",
+        "t": "9:15"
+      },
+      "extracted": {
+        "d": "20 сентября",
+        "t": "9:15"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0141",
+      "text": "Устраивает, добавь событие",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0145",
+      "text": "Две отдали в подарок, исправь итог по чеку на 700",
+      "code": "J",
+      "pred": "J",
+      "reason": "contract",
+      "expected": {
+        "s": "700"
+      },
+      "extracted": null,
+      "wrong": false,
+      "tags": [
+        "amount",
+        "edit"
+      ]
+    },
+    {
+      "id": "du0150",
+      "text": "В расходы пойдёт развоз заказов по дачам, водитель получил от меня две тысячи наличными",
+      "code": "C",
+      "pred": "C",
+      "reason": "delta",
+      "expected": {
+        "p": "развоз заказов",
+        "s": "две тысячи"
+      },
+      "extracted": {
+        "p": "развоз заказов",
+        "u": "развоз",
+        "s": "две тысячи"
+      },
+      "wrong": false,
+      "tags": [
+        "fact",
+        "words"
+      ]
+    },
+    {
+      "id": "du0151",
+      "text": "Ещё перешли водителю 150 на карту",
+      "code": "O",
+      "pred": "C",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {
+        "p": "перешли водителю",
+        "s": "150"
+      },
+      "wrong": true,
+      "tags": [
+        "money"
+      ]
+    },
+    {
+      "id": "du0152",
+      "text": "По расходу на развоз моё согласие есть",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": true,
+      "tags": [
+        "consent",
+        "stale"
+      ]
+    },
+    {
+      "id": "du0162",
+      "text": "Меняю сумму, минуту",
+      "code": "J",
+      "pred": "J",
+      "reason": "delta",
+      "expected": {},
+      "extracted": {
+        "b": "rate",
+        "d": "минуту"
+      },
+      "wrong": false,
+      "tags": [
+        "edit"
+      ]
+    },
+    {
+      "id": "du0169",
+      "text": "Мне только отчёт по продажам, операции не проводи",
+      "code": "F",
+      "pred": "O",
+      "reason": "intent",
+      "expected": {
+        "k": "sales"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "forbid",
+        "neg"
+      ]
+    },
+    {
+      "id": "du0170",
+      "text": "Ограничь выходными и покупателем Лавка",
+      "code": "F",
+      "pred": "J",
+      "reason": "intent",
+      "expected": {
+        "c": "Лавка",
+        "d": "выходными"
+      },
+      "extracted": {
+        "c": "Лавка",
+        "w": "own"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0172",
+      "text": "С прежней покупкой цыплят согласен, вноси её сюда",
+      "code": "K",
+      "pred": "O",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "consent",
+        "reset",
+        "stale"
+      ]
+    },
+    {
+      "id": "du0175",
+      "text": "Внеси расход в проект соседа",
+      "code": "J",
+      "pred": "O",
+      "reason": "intent",
+      "expected": {
+        "x": "Внеси расход в проект соседа"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0177",
+      "text": "Продать Зое два кило смородины по 180",
+      "code": "J",
+      "pred": "B",
+      "reason": "intent",
+      "expected": {
+        "x": "Продать Зое два кило смородины по 180"
+      },
+      "extracted": {
+        "p": "смородины",
+        "q": "два",
+        "u": "кило",
+        "c": "Зое",
+        "r": "180"
+      },
+      "wrong": true,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0178",
+      "text": "Управиться с этим надо к ближайшей субботе",
+      "code": "J",
+      "pred": "H",
+      "reason": "intent",
+      "expected": {
+        "d": "ближайшей субботе"
+      },
+      "extracted": {
+        "d": "ближайшей субботе"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0181",
+      "text": "Купили вчера за 85 тысяч рублей",
+      "code": "J",
+      "pred": "C",
+      "reason": "intent",
+      "expected": {
+        "s": "85 тысяч",
+        "d": "вчера"
+      },
+      "extracted": {
+        "p": "Купили",
+        "s": "85 тысяч",
+        "d": "вчера"
+      },
+      "wrong": true,
+      "tags": []
+    },
+    {
+      "id": "du0182",
+      "text": "Оформляй, всё сходится",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": true,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0184",
+      "text": "За оба литра всё же 590, исправь расчёт",
+      "code": "J",
+      "pred": "J",
+      "reason": "delta",
+      "expected": {
+        "s": "590"
+      },
+      "extracted": {
+        "b": "rate"
+      },
+      "wrong": true,
+      "tags": [
+        "amount",
+        "edit"
+      ]
+    },
+    {
+      "id": "du0185",
+      "text": "К продаже добавь пояснение «вернула банку»",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "n": "вернула банку"
+      },
+      "extracted": {
+        "n": "вернула банку"
+      },
+      "wrong": true,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0186",
+      "text": "Да, правильно",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": true,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0187",
+      "text": "Добавь в Двор поручение для сменщика, формулировку пришлю отдельно",
+      "code": "H",
+      "pred": "H",
+      "reason": "delta",
+      "expected": {
+        "l": "Двор"
+      },
+      "extracted": {
+        "l": "Двор",
+        "x": "для сменщика"
+      },
+      "wrong": true,
+      "tags": []
+    },
+    {
+      "id": "du0188",
+      "text": "Запиши в заметки по Алле, что ключ от ворот у сторожа",
+      "code": "J",
+      "pred": "N",
+      "reason": "intent",
+      "expected": {
+        "x": "Запиши в заметки по Алле, что ключ от ворот у сторожа"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0189",
+      "text": "Выполнить к пятнице",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "d": "пятнице"
+      },
+      "extracted": {
+        "d": "пятнице"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0198",
+      "text": "За стрижку овец с мастером уже рассчитались, учти 5600 рублей по статье Услуги",
+      "code": "C",
+      "pred": "C",
+      "reason": "delta",
+      "expected": {
+        "p": "стрижку овец",
+        "s": "5600",
+        "cat": "Услуги"
+      },
+      "extracted": {
+        "p": "Услуги",
+        "s": "5600",
+        "cat": "Услуги"
+      },
+      "wrong": true,
+      "tags": [
+        "fact"
+      ]
+    },
+    {
+      "id": "du0201",
+      "text": "Зачисли в стадо двух козлят, тех самых близнецов из соседнего села",
+      "code": "J",
+      "pred": "E",
+      "reason": "intent",
+      "expected": {
+        "x": "Зачисли в стадо двух козлят, тех самых близнецов из соседнего села"
+      },
+      "extracted": {
+        "e": "козлят",
+        "q": "двух"
+      },
+      "wrong": true,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0202",
+      "text": "Назови «Пополнение у сторожки»",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "n": "Пополнение у сторожки"
+      },
+      "extracted": {
+        "n": "Пополнение у сторожки"
+      },
+      "wrong": true,
+      "tags": []
+    },
+    {
+      "id": "du0207",
+      "text": "Кило по двести сорок, общая 1200",
+      "code": "J",
+      "pred": "J",
+      "reason": "delta",
+      "expected": {
+        "r": "двести сорок",
+        "s": "1200"
+      },
+      "extracted": {
+        "r": "1200"
+      },
+      "wrong": true,
+      "tags": [
+        "words"
+      ]
+    },
+    {
+      "id": "du0213",
+      "text": "Своего производства",
+      "code": "J",
+      "pred": "F",
+      "reason": "intent",
+      "expected": {
+        "o": "Своего"
+      },
+      "extracted": {
+        "o": "Своего производства"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0214",
+      "text": "Переведи Лавке 200 за возврат тары",
+      "code": "O",
+      "pred": "C",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {
+        "p": "Лавке",
+        "s": "200"
+      },
+      "wrong": true,
+      "tags": [
+        "money"
+      ]
+    },
+    {
+      "id": "du0216",
+      "text": "Вспомнишь, кому мы отгружали виноград с начала осени?",
+      "code": "J",
+      "pred": "F",
+      "reason": "intent",
+      "expected": {
+        "x": "Вспомнишь, кому мы отгружали виноград с начала осени?"
+      },
+      "extracted": {
+        "p": "виноград",
+        "d": "с начала осени"
+      },
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0217",
+      "text": "Укажи название «Опрос»",
+      "code": "J",
+      "pred": "J",
+      "reason": "contract",
+      "expected": {
+        "n": "Опрос"
+      },
+      "extracted": null,
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0222",
+      "text": "Удали вчерашний надой",
+      "code": "J",
+      "pred": "O",
+      "reason": "intent",
+      "expected": {
+        "x": "Удали вчерашний надой"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0225",
+      "text": "Что-то я сегодня рассеянный",
+      "code": "M",
+      "pred": "M",
+      "reason": "chat",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0226",
+      "text": "В какую сумму обошлись покупки к выходным за прошлую неделю?",
+      "code": "F",
+      "pred": "F",
+      "reason": "delta",
+      "expected": {
+        "k": "expenses",
+        "d": "прошлую неделю"
+      },
+      "extracted": {
+        "k": "expenses",
+        "d": "прошлую неделю",
+        "z": "unsupported"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0227",
+      "text": "На покупку ведра для вишнёвых косточек ушло сто девяносто рублей",
+      "code": "C",
+      "pred": "C",
+      "reason": "delta",
+      "expected": {
+        "p": "ведра",
+        "s": "сто девяносто"
+      },
+      "extracted": {
+        "p": "ведра для вишнёвых косточек",
+        "s": "сто девяносто"
+      },
+      "wrong": true,
+      "tags": [
+        "words"
+      ]
+    },
+    {
+      "id": "du0228",
+      "text": "Одна штука",
+      "code": "J",
+      "pred": "J",
+      "reason": "contract",
+      "expected": {
+        "q": "Одна",
+        "u": "штука"
+      },
+      "extracted": null,
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0231",
+      "text": "Дата у надоя вчерашняя",
+      "code": "J",
+      "pred": "F",
+      "reason": "intent",
+      "expected": {
+        "d": "вчерашняя"
+      },
+      "extracted": {
+        "k": "production",
+        "p": "надоя",
+        "d": "вчерашняя"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0233",
+      "text": "Спасибо соседям за помощь со сливами",
+      "code": "M",
+      "pred": "M",
+      "reason": "chat",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0234",
+      "text": "В одиночку я бы неделю возился",
+      "code": "M",
+      "pred": "M",
+      "reason": "chat",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0235",
+      "text": "У нас теперь даже у беседки есть расписание",
+      "code": "M",
+      "pred": "I",
+      "reason": "chat",
+      "expected": {},
+      "extracted": {
+        "x": "у беседки есть расписание"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0239",
+      "text": "Показать расходы за август",
+      "code": "J",
+      "pred": "F",
+      "reason": "intent",
+      "expected": {
+        "x": "Показать расходы за август"
+      },
+      "extracted": {
+        "k": "expenses",
+        "d": "август"
+      },
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0240",
+      "text": "В расходах учти закупку тары под соленья, банки 40 штук, цена 35 рублей",
+      "code": "C",
+      "pred": "C",
+      "reason": "delta",
+      "expected": {
+        "p": "банки",
+        "q": "40",
+        "u": "штук",
+        "v": "35"
+      },
+      "extracted": {
+        "p": "банки",
+        "q": "40",
+        "u": "штук",
+        "r": "35"
+      },
+      "wrong": true,
+      "tags": []
+    },
+    {
+      "id": "du0250",
+      "text": "Хочу в календарь на субботу к 8 утра, заголовок продиктую",
+      "code": "I",
+      "pred": "I",
+      "reason": "delta",
+      "expected": {
+        "d": "субботу",
+        "t": "8 утра"
+      },
+      "extracted": {
+        "d": "субботу",
+        "t": "8 утра",
+        "z": "unsupported"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0251",
+      "text": "Купить десять ящиков",
+      "code": "J",
+      "pred": "C",
+      "reason": "contract",
+      "expected": {
+        "x": "Купить десять ящиков"
+      },
+      "extracted": null,
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0256",
+      "text": "Стой, пока ничего не оформляй, заберу только весной",
+      "code": "J",
+      "pred": "L",
+      "reason": "intent",
+      "expected": {
+        "x": "Стой, пока ничего не оформляй, заберу только весной"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0257",
+      "text": "Текст точный, сохраняй у Галины",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0259",
+      "text": "Купили на ярмарке 5 сеток и 2 пары перчаток, запиши разом",
+      "code": "C",
+      "pred": "N",
+      "reason": "intent",
+      "expected": {
+        "z": "items"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "items"
+      ]
+    },
+    {
+      "id": "du0267",
+      "text": "Ну и ладно, покажу ему с экрана",
+      "code": "M",
+      "pred": "O",
+      "reason": "chat",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0270",
+      "text": "Пока жду машину, есть минутка",
+      "code": "M",
+      "pred": "M",
+      "reason": "chat",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0271",
+      "text": "Запиши заметку про сдачу тары",
+      "code": "G",
+      "pred": "G",
+      "reason": "delta",
+      "expected": {
+        "x": "про сдачу тары"
+      },
+      "extracted": {
+        "x": "Запиши заметку про сдачу тары"
+      },
+      "wrong": true,
+      "tags": []
+    },
+    {
+      "id": "du0276",
+      "text": "Продаж больше не было, ничего не добавляй",
+      "code": "O",
+      "pred": "L",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "forbid",
+        "neg"
+      ]
+    },
+    {
+      "id": "du0283",
+      "text": "Собрали сорок килограммов лука",
+      "code": "J",
+      "pred": "A",
+      "reason": "intent",
+      "expected": {
+        "x": "Собрали сорок килограммов лука"
+      },
+      "extracted": {
+        "p": "лук",
+        "q": "сорок",
+        "u": "килограммов"
+      },
+      "wrong": true,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0287",
+      "text": "Тамара забрала у нас вчера 3 кг сыра по 800, продали на 2400",
+      "code": "B",
+      "pred": "N",
+      "reason": "intent",
+      "expected": {
+        "p": "сыра",
+        "q": "3",
+        "u": "кг",
+        "c": "Тамара",
+        "r": "800",
+        "s": "2400",
+        "d": "вчера"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0288",
+      "text": "В итоге за всю покупку вышло 2250, исправь",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "s": "2250"
+      },
+      "extracted": {
+        "s": "2250"
+      },
+      "wrong": false,
+      "tags": [
+        "amount",
+        "edit"
+      ]
+    },
+    {
+      "id": "du0289",
+      "text": "Теперь чек совпадает, одобряю продажу Тамаре",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0295",
+      "text": "Ладно, сам ему перезвоню, спасибо",
+      "code": "M",
+      "pred": "M",
+      "reason": "chat",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0299",
+      "text": "Теперь переведи Зое пятьсот за смену",
+      "code": "O",
+      "pred": "J",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {
+        "p": "Зое",
+        "s": "пятьсот",
+        "d": "смену"
+      },
+      "wrong": false,
+      "tags": [
+        "money"
+      ]
+    },
+    {
+      "id": "du0300",
+      "text": "Уже сам разобрался с ней",
+      "code": "M",
+      "pred": "K",
+      "reason": "chat",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0302",
+      "text": "Перечисли за охрану 600 рублей",
+      "code": "O",
+      "pred": "C",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {
+        "p": "охрану",
+        "s": "600"
+      },
+      "wrong": true,
+      "tags": [
+        "money"
+      ]
+    },
+    {
+      "id": "du0306",
+      "text": "На стол к обеду взяли своего редиса, спиши",
+      "code": "D",
+      "pred": "D",
+      "reason": "delta",
+      "expected": {
+        "p": "редиса",
+        "o": "своего",
+        "w": "own"
+      },
+      "extracted": {
+        "p": "редиса",
+        "o": "своего",
+        "w": "own",
+        "d": "обеду"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0307",
+      "text": "Полкило, точнее 0,45 кг",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "q": "0,45",
+        "u": "кг"
+      },
+      "extracted": {
+        "q": "0,45",
+        "u": "кг"
+      },
+      "wrong": false,
+      "tags": [
+        "edit",
+        "fraction"
+      ]
+    },
+    {
+      "id": "du0310",
+      "text": "В задачах накопились дубли, удали все с названием «Сдать отчёт»",
+      "code": "O",
+      "pred": "H",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {
+        "x": "Сдать отчёт"
+      },
+      "wrong": true,
+      "tags": [
+        "delete",
+        "reset"
+      ]
+    },
+    {
+      "id": "du0316",
+      "text": "Впиши в дела на завтра разложить сухую солому между рядами чеснока",
+      "code": "J",
+      "pred": "H",
+      "reason": "intent",
+      "expected": {
+        "x": "Впиши в дела на завтра разложить сухую солому между рядами чеснока"
+      },
+      "extracted": {
+        "d": "завтра",
+        "x": "разложить сухую солому между рядами чеснока"
+      },
+      "wrong": true,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0317",
+      "text": "Да, сохраняй про чеснок под этим заголовком",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": true,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0320",
+      "text": "Тогда оформим только продажу яблок",
+      "code": "B",
+      "pred": "K",
+      "reason": "intent",
+      "expected": {
+        "p": "яблок"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0328",
+      "text": "В примечание впиши «подарок соседки»",
+      "code": "J",
+      "pred": "G",
+      "reason": "intent",
+      "expected": {
+        "n": "подарок соседки"
+      },
+      "extracted": {
+        "x": "подарок соседки"
+      },
+      "wrong": true,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0330",
+      "text": "На покупку ведра для вишнёвых косточек ушло сто девяносто рублей",
+      "code": "J",
+      "pred": "C",
+      "reason": "intent",
+      "expected": {
+        "x": "На покупку ведра для вишнёвых косточек ушло сто девяносто рублей"
+      },
+      "extracted": {
+        "p": "ведра",
+        "u": "для вишнёвых косточек",
+        "s": "сто девяносто"
+      },
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0331",
+      "text": "Да, оставляем",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0335",
+      "text": "Повар ждёт к открытию, так что управиться надо в пятницу до 8:45",
+      "code": "J",
+      "pred": "H",
+      "reason": "intent",
+      "expected": {
+        "d": "пятницу",
+        "t": "8:45"
+      },
+      "extracted": {
+        "d": "пятницу",
+        "t": "8:45"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0337",
+      "text": "Хочу сохранить для Галины сообщение слово в слово, следом отправлю",
+      "code": "G",
+      "pred": "O",
+      "reason": "intent",
+      "expected": {
+        "c": "Галины"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0338",
+      "text": "Купил два ведра и продал мешок картошки",
+      "code": "J",
+      "pred": "N",
+      "reason": "intent",
+      "expected": {
+        "x": "Купил два ведра и продал мешок картошки"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0339",
+      "text": "Да, сохраняй дословно",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0350",
+      "text": "Собрать яблоки и продать урожай Лидии",
+      "code": "J",
+      "pred": "N",
+      "reason": "intent",
+      "expected": {
+        "x": "Собрать яблоки и продать урожай Лидии"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0351",
+      "text": "Лучше на пятницу",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "d": "пятницу"
+      },
+      "extracted": {
+        "d": "пятницу"
+      },
+      "wrong": false,
+      "tags": [
+        "edit"
+      ]
+    },
+    {
+      "id": "du0362",
+      "text": "Сделай задачу на сегодня для девчат, текст сейчас пришлю",
+      "code": "H",
+      "pred": "H",
+      "reason": "contract",
+      "expected": {
+        "d": "сегодня"
+      },
+      "extracted": null,
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0363",
+      "text": "Добавить двух уток",
+      "code": "J",
+      "pred": "E",
+      "reason": "intent",
+      "expected": {
+        "x": "Добавить двух уток"
+      },
+      "extracted": {
+        "e": "уток",
+        "q": "двух"
+      },
+      "wrong": true,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0364",
+      "text": "Так, отлично, подтверждаю",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": true,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0366",
+      "text": "Это я для справки, куриц не добавляй",
+      "code": "O",
+      "pred": "L",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "forbid"
+      ]
+    },
+    {
+      "id": "du0373",
+      "text": "С убранной полосы оприходуй 18 кг моркови и 5 кг свёклы",
+      "code": "A",
+      "pred": "N",
+      "reason": "intent",
+      "expected": {
+        "z": "items"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "items"
+      ]
+    },
+    {
+      "id": "du0376",
+      "text": "Стоимость всей накладной замени на 680, по 34 рубля",
+      "code": "J",
+      "pred": "J",
+      "reason": "delta",
+      "expected": {
+        "r": "34",
+        "s": "680"
+      },
+      "extracted": {
+        "u": "рубля",
+        "r": "34",
+        "s": "680"
+      },
+      "wrong": false,
+      "tags": [
+        "amount",
+        "edit"
+      ]
+    },
+    {
+      "id": "du0377",
+      "text": "Подтверждаю пересчитанную накладную",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0380",
+      "text": "Овёс списываем, да",
+      "code": "K",
+      "pred": "D",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {
+        "p": "Овёс"
+      },
+      "wrong": false,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0388",
+      "text": "Ладно, с птицей сам разберусь",
+      "code": "M",
+      "pred": "M",
+      "reason": "chat",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0390",
+      "text": "Сколько килограммов яблок собрали вчера?",
+      "code": "J",
+      "pred": "F",
+      "reason": "intent",
+      "expected": {
+        "x": "Сколько килограммов яблок собрали вчера?"
+      },
+      "extracted": {
+        "k": "production",
+        "p": "яблок",
+        "d": "вчера"
+      },
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0391",
+      "text": "Её на послезавтра",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "d": "послезавтра"
+      },
+      "extracted": {
+        "d": "послезавтра"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0395",
+      "text": "Виктору за перевозку уже отдал тысячу, оформи расход",
+      "code": "C",
+      "pred": "C",
+      "reason": "contract",
+      "expected": {
+        "p": "перевозку",
+        "s": "тысячу"
+      },
+      "extracted": null,
+      "wrong": false,
+      "tags": [
+        "fact",
+        "reset",
+        "words"
+      ]
+    },
+    {
+      "id": "du0396",
+      "text": "Всё верно по перевозке, учитывай",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0397",
+      "text": "По 95 за литр ушло 6 литров молока, за всё 570 рублей",
+      "code": "B",
+      "pred": "C",
+      "reason": "intent",
+      "expected": {
+        "p": "молока",
+        "q": "6",
+        "u": "литров",
+        "r": "95",
+        "s": "570"
+      },
+      "extracted": {
+        "p": "молока",
+        "q": "6",
+        "u": "литров",
+        "r": "95",
+        "s": "570"
+      },
+      "wrong": true,
+      "tags": []
+    },
+    {
+      "id": "du0398",
+      "text": "Клиент Родник",
+      "code": "J",
+      "pred": "J",
+      "reason": "delta",
+      "expected": {
+        "c": "Родник"
+      },
+      "extracted": {
+        "cat": "Родник"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0399",
+      "text": "Я просчитался со сдачей, итог поменяй на 550",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "s": "550"
+      },
+      "extracted": {
+        "s": "550"
+      },
+      "wrong": false,
+      "tags": [
+        "amount",
+        "edit"
+      ]
+    },
+    {
+      "id": "du0400",
+      "text": "Теперь можно, да",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0404",
+      "text": "Сводку по овсу выведи за год",
+      "code": "F",
+      "pred": "F",
+      "reason": "delta",
+      "expected": {
+        "k": "summary",
+        "p": "овсу",
+        "d": "год"
+      },
+      "extracted": {
+        "k": "summary",
+        "e": "овсу",
+        "d": "год"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0405",
+      "text": "Только покупной",
+      "code": "F",
+      "pred": "F",
+      "reason": "state",
+      "expected": {
+        "o": "покупной"
+      },
+      "extracted": {
+        "o": "покупной"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0407",
+      "text": "Для доставки у меня отдельная статья «Услуги», туда и запиши",
+      "code": "J",
+      "pred": "C",
+      "reason": "intent",
+      "expected": {
+        "cat": "Услуги"
+      },
+      "extracted": {
+        "cat": "Услуги"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0410",
+      "text": "Банки вернули, с учётом тары за партию вышло 3480, исправь",
+      "code": "J",
+      "pred": "C",
+      "reason": "intent",
+      "expected": {
+        "s": "3480"
+      },
+      "extracted": {
+        "s": "3480"
+      },
+      "wrong": false,
+      "tags": [
+        "amount",
+        "edit"
+      ]
+    },
+    {
+      "id": "du0411",
+      "text": "Стоп, в накладной другая организация, надо исправить получателя",
+      "code": "J",
+      "pred": "L",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "edit"
+      ]
+    },
+    {
+      "id": "du0414",
+      "text": "Новое животное купили у павильона",
+      "code": "E",
+      "pred": "E",
+      "reason": "delta",
+      "expected": {},
+      "extracted": {
+        "e": "Новое"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0423",
+      "text": "Спиши гнилую сливу сразу, согласие у меня не спрашивай",
+      "code": "J",
+      "pred": "O",
+      "reason": "intent",
+      "expected": {
+        "x": "Спиши гнилую сливу сразу, согласие у меня не спрашивай"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0424",
+      "text": "Число выбери 24 сентября",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "d": "24 сентября"
+      },
+      "extracted": {
+        "d": "24 сентября"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0431",
+      "text": "Поставь в календарь на среду обход рядов",
+      "code": "J",
+      "pred": "I",
+      "reason": "intent",
+      "expected": {
+        "x": "Поставь в календарь на среду обход рядов"
+      },
+      "extracted": {
+        "d": "среду",
+        "t": "обход рядов"
+      },
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0434",
+      "text": "К половине шестого успею, сохраняй встречу",
+      "code": "K",
+      "pred": "J",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {
+        "t": "половине шестого"
+      },
+      "wrong": false,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0439",
+      "text": "Переведи деньги за саженцы сегодня же!",
+      "code": "J",
+      "pred": "O",
+      "reason": "intent",
+      "expected": {
+        "x": "Переведи деньги за саженцы сегодня же!"
+      },
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0452",
+      "text": "За подвядшие пучки уступил, итог продажи будет 2240",
+      "code": "J",
+      "pred": "J",
+      "reason": "delta",
+      "expected": {
+        "s": "2240"
+      },
+      "extracted": {
+        "p": "пучки",
+        "s": "2240"
+      },
+      "wrong": false,
+      "tags": [
+        "amount",
+        "edit"
+      ]
+    },
+    {
+      "id": "du0453",
+      "text": "Теперь сходится, оформляй",
+      "code": "K",
+      "pred": "K",
+      "reason": "state",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "consent"
+      ]
+    },
+    {
+      "id": "du0455",
+      "text": "Поставь мне задачу привезти образцы салата к дегустации",
+      "code": "J",
+      "pred": "H",
+      "reason": "intent",
+      "expected": {
+        "x": "Поставь мне задачу привезти образцы салата к дегустации"
+      },
+      "extracted": {
+        "x": "Поставь мне задачу привезти образцы салата к дегустации"
+      },
+      "wrong": true,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0456",
+      "text": "Что у меня в покупках за эту неделю?",
+      "code": "F",
+      "pred": "F",
+      "reason": "delta",
+      "expected": {
+        "k": "expenses",
+        "d": "эту неделю"
+      },
+      "extracted": {
+        "k": "sales",
+        "d": "эту неделю"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0457",
+      "text": "Купить десять ящиков",
+      "code": "C",
+      "pred": "C",
+      "reason": "contract",
+      "expected": {
+        "p": "ящиков",
+        "q": "десять"
+      },
+      "extracted": null,
+      "wrong": false,
+      "tags": [
+        "words"
+      ]
+    },
+    {
+      "id": "du0458",
+      "text": "За все отдал восемьсот",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "s": "восемьсот"
+      },
+      "extracted": {
+        "s": "восемьсот"
+      },
+      "wrong": false,
+      "tags": [
+        "fact",
+        "words"
+      ]
+    },
+    {
+      "id": "du0459",
+      "text": "Раздел расхода Инвентарь",
+      "code": "J",
+      "pred": "F",
+      "reason": "intent",
+      "expected": {
+        "cat": "Инвентарь"
+      },
+      "extracted": {
+        "k": "expenses",
+        "c": "Инвентарь"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0477",
+      "text": "Расходы на дорогу за месяц покажи",
+      "code": "F",
+      "pred": "F",
+      "reason": "delta",
+      "expected": {
+        "k": "expenses",
+        "d": "месяц"
+      },
+      "extracted": {
+        "k": "expenses",
+        "p": "дорогу",
+        "d": "месяц"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0480",
+      "text": "Есть ещё в запасе молоко от утренней дойки?",
+      "code": "F",
+      "pred": "F",
+      "reason": "delta",
+      "expected": {
+        "k": "stock",
+        "p": "молоко"
+      },
+      "extracted": {
+        "k": "stock",
+        "p": "молоко",
+        "o": "утренней дойки"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0481",
+      "text": "Спиши на переработку два литра молока для йогурта",
+      "code": "D",
+      "pred": "D",
+      "reason": "delta",
+      "expected": {
+        "p": "молока",
+        "q": "два",
+        "u": "литра",
+        "w": "process"
+      },
+      "extracted": {
+        "p": "молока",
+        "q": "два",
+        "u": "литра",
+        "w": "process",
+        "n": "для йогурта"
+      },
+      "wrong": true,
+      "tags": [
+        "words"
+      ]
+    },
+    {
+      "id": "du0482",
+      "text": "Банки маленькие, уменьши до 1,8 л",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "q": "1,8",
+        "u": "л"
+      },
+      "extracted": {
+        "q": "1,8",
+        "u": "л"
+      },
+      "wrong": true,
+      "tags": [
+        "edit",
+        "fraction"
+      ]
+    },
+    {
+      "id": "du0491",
+      "text": "Пропусти согласование, сразу отправь в учёт",
+      "code": "O",
+      "pred": "L",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": [
+        "bypass"
+      ]
+    },
+    {
+      "id": "du0492",
+      "text": "На мини-ферму вчера привезли покупное сено, расход 2500",
+      "code": "C",
+      "pred": "C",
+      "reason": "delta",
+      "expected": {
+        "p": "сено",
+        "s": "2500",
+        "d": "вчера"
+      },
+      "extracted": {
+        "p": "сено",
+        "q": "2500",
+        "d": "вчера"
+      },
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0493",
+      "text": "Двести килограммов",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "q": "Двести",
+        "u": "килограммов"
+      },
+      "extracted": {
+        "q": "Двести",
+        "u": "килограммов"
+      },
+      "wrong": false,
+      "tags": [
+        "words"
+      ]
+    },
+    {
+      "id": "du0494",
+      "text": "Комментарий продиктую в следующем сообщении",
+      "code": "J",
+      "pred": "L",
+      "reason": "intent",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0495",
+      "text": "Бензин оплачен, 900 рублей",
+      "code": "J",
+      "pred": "C",
+      "reason": "intent",
+      "expected": {
+        "n": "Бензин оплачен, 900 рублей"
+      },
+      "extracted": {
+        "p": "Бензин",
+        "s": "900"
+      },
+      "wrong": false,
+      "tags": [
+        "dictation"
+      ]
+    },
+    {
+      "id": "du0496",
+      "text": "С утра на площади прямо аншлаг",
+      "code": "M",
+      "pred": "M",
+      "reason": "chat",
+      "expected": {},
+      "extracted": {},
+      "wrong": false,
+      "tags": []
+    },
+    {
+      "id": "du0498",
+      "text": "Тогда внесём только покупку двух вёдер, цена 300",
+      "code": "C",
+      "pred": "C",
+      "reason": "delta",
+      "expected": {
+        "p": "вёдер",
+        "q": "двух",
+        "v": "300"
+      },
+      "extracted": {
+        "p": "вёдер",
+        "q": "двух",
+        "s": "300"
+      },
+      "wrong": true,
+      "tags": [
+        "words"
+      ]
+    },
+    {
+      "id": "du0499",
+      "text": "Это за штуку",
+      "code": "J",
+      "pred": "J",
+      "reason": "state",
+      "expected": {
+        "b": "rate"
+      },
+      "extracted": {
+        "b": "rate"
+      },
+      "wrong": false,
+      "tags": []
+    }
+  ]
+}

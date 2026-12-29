@@ -1,0 +1,96 @@
+{
+  "version": "153.0.8010.12",
+  "sha256": "c6462c3a5f3d8c43cfa79e4ee2aeb89a83518a5c84963ddb920f9a7401208b60",
+  "checks": [
+    {
+      "width": 1440,
+      "n": 1000,
+      "filters": 16,
+      "results": {
+        "nlu": {
+          "gained": 514,
+          "lost": 19,
+          "removed": 69,
+          "bad": 60,
+          "newcard": 46,
+          "wrongrepeat": 18,
+          "consent": 93,
+          "sales": 21,
+          "risk": 175,
+          "dictates": 86,
+          "pairs": 144,
+          "reset": 37,
+          "invalid": 29,
+          "failures": 293,
+          "daily": 600,
+          "stress": 400
+        },
+        "previous": {
+          "gained": 62,
+          "lost": 12,
+          "removed": 29,
+          "bad": 60,
+          "newcard": 1,
+          "wrongrepeat": 18,
+          "consent": 93,
+          "sales": 21,
+          "risk": 175,
+          "dictates": 86,
+          "pairs": 144,
+          "reset": 37,
+          "invalid": 29,
+          "failures": 293,
+          "daily": 600,
+          "stress": 400
+        }
+      },
+      "external": 0,
+      "errors": 0
+    },
+    {
+      "width": 390,
+      "n": 1000,
+      "filters": 16,
+      "results": {
+        "nlu": {
+          "gained": 514,
+          "lost": 19,
+          "removed": 69,
+          "bad": 60,
+          "newcard": 46,
+          "wrongrepeat": 18,
+          "consent": 93,
+          "sales": 21,
+          "risk": 175,
+          "dictates": 86,
+          "pairs": 144,
+          "reset": 37,
+          "invalid": 29,
+          "failures": 293,
+          "daily": 600,
+          "stress": 400
+        },
+        "previous": {
+          "gained": 62,
+          "lost": 12,
+          "removed": 29,
+          "bad": 60,
+          "newcard": 1,
+          "wrongrepeat": 18,
+          "consent": 93,
+          "sales": 21,
+          "risk": 175,
+          "dictates": 86,
+          "pairs": 144,
+          "reset": 37,
+          "invalid": 29,
+          "failures": 293,
+          "daily": 600,
+          "stress": 400
+        }
+      },
+      "external": 0,
+      "errors": 0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-29T15:34:41.929+00:00",
+  "past": 14404,
+  "past_sha256": "f5582436baf973d9d538a5207bf08d308160ef90baef3f442f7a0484e6836443",
+  "fresh": 4500,
+  "stats": {
+    "short_context_exact": 57,
+    "short_context_masked": 62
+  },
+  "flags": [],
+  "source_sha256": {
+    "build/dialogue135/main/source/main1.txt": "983adb6e03f87dc6c57816ecf52698265daaa3c1cfb2e0fdbfde465baea71925",
+    "build/dialogue135/main/source/main2.txt": "e9789d17c3be95c898b99152a998f75bfbdb87afd3df6dbe648e17cf0acde82b",
+    "build/dialogue135/main/source/main3.txt": "292c91fbbc93e5752fe033e1fd42d29904ebc16b0879f8040e58ffcec8bc5218",
+    "build/dialogue135/main/source/main4.txt": "c13ab5125bc7f0433ecc5d4ca11389ba84d10deec411d8ea160c362fcdb207d0",
+    "docs/assistant/finetune/dialogue_v2/source/dev1.txt": "3afbb90ee3b628520f3147c3db90dd73193b51c1242c77c9c751cf6bd6235879",
+    "docs/assistant/finetune/dialogue_v2/source/dev2.txt": "b518f51249cd014a71a11046beb5af4af5c3ea176bf6a3e24975c1625a7f0b11",
+    "docs/assistant/finetune/dialogue_v2/source/pilot1.txt": "4bbac8ce423341f47643d2b2764baad5b70a2440b18e038aa74bb3525ad8c0f9",
+    "docs/assistant/finetune/dialogue_v2/source/pilot2.txt": "0cf5218c199a7616c79078016e4d56ad9ba3c9db2c3d32f755059809cd76855e",
+    "docs/assistant/finetune/dialogue_v2/source/pilot3.txt": "fac334bde3149aea74c4630ef37c3df9c918e5e71150bb37ef9b2ae7c361485c",
+    "docs/assistant/finetune/dialogue_v2/source/pilot4.txt": "e8d5ab7b59c45451abddae643e02dcc533ccd005f98cf1eeeceabc142f4c6b5d",
+    "docs/assistant/finetune/dialogue_v2/source/train1.txt": "c24c3c74bee9dfe1ca4dd080ec7d3388e4371d2527afbad08e87b25e87de430f",
+    "docs/assistant/finetune/dialogue_v2/source/train2.txt": "29589dbd8e995fdfc4e0ad8202ec2a6a47dc50556daec0b74dea16acc5a2e027",
+    "docs/assistant/finetune/dialogue_v2/source/train3.txt": "878ef7637ce5f23779afea2357bc0ef8cc3d6897c1f69133df74f4b97b584b5d",
+    "docs/assistant/finetune/dialogue_v2/source/train4.txt": "cabb9a1a0a90a1d5f4f0c1b90242c235309bd37c6a4175540b564ec408634f31",
+    "docs/assistant/finetune/dialogue_v2/source/train5.txt": "8516a2b50b8374d9f94651a99b1ee851d3cca7d694361483708bc063848add01"
+  }
+}

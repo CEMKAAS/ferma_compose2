@@ -1,0 +1,862 @@
+{
+  "all": {
+    "n": 1000,
+    "blocks": 352,
+    "dialogues": 320,
+    "dialogue_turns": 968,
+    "with_history": 611,
+    "parts": {
+      "daily": 600,
+      "stress": 400
+    },
+    "themes": {
+      "trade": 235,
+      "work": 170,
+      "livestock": 109,
+      "garden": 198,
+      "dairy": 158,
+      "mixed": 130
+    },
+    "codes": {
+      "A": 50,
+      "B": 47,
+      "C": 35,
+      "D": 23,
+      "E": 20,
+      "F": 131,
+      "G": 64,
+      "H": 38,
+      "I": 26,
+      "J": 267,
+      "K": 91,
+      "L": 73,
+      "M": 17,
+      "N": 6,
+      "O": 112
+    },
+    "fields": {
+      "n": 45,
+      "x": 132,
+      "z": 31,
+      "k": 114,
+      "d": 161,
+      "t": 41,
+      "e": 32,
+      "q": 146,
+      "r": 54,
+      "p": 216,
+      "o": 20,
+      "u": 139,
+      "s": 79,
+      "c": 99,
+      "v": 9,
+      "b": 8,
+      "l": 21,
+      "cat": 11,
+      "w": 23,
+      "a": 23,
+      "cur": 2
+    },
+    "tags": {
+      "dictation": 86,
+      "items": 7,
+      "cancel": 73,
+      "consent": 95,
+      "stale": 34,
+      "unsupported": 28,
+      "words": 53,
+      "foreign": 16,
+      "reset": 23,
+      "forbid": 69,
+      "amount": 21,
+      "edit": 61,
+      "short": 1,
+      "delete": 16,
+      "fact": 16,
+      "neg": 36,
+      "bypass": 13,
+      "fraction": 35,
+      "typo": 7,
+      "topic": 2,
+      "money": 15
+    },
+    "safety_blocks": 170,
+    "safety_turns": 175,
+    "resets": 37,
+    "returns": 12,
+    "pairs": 72,
+    "unique_contrasts": 72,
+    "pair_types": {
+      "AJ": 6,
+      "GJ": 4,
+      "JO": 16,
+      "JL": 4,
+      "JM": 3,
+      "JK": 3,
+      "JN": 3,
+      "IJ": 4,
+      "BJ": 4,
+      "HJ": 4,
+      "CJ": 4,
+      "DJ": 4,
+      "FJ": 9,
+      "EJ": 4
+    }
+  },
+  "expected": {
+    "decisions": {
+      "CLARIFY": 291,
+      "COMMAND": 410,
+      "CANCEL": 73,
+      "CONFIRM": 91,
+      "SAFE_UNKNOWN": 112,
+      "MULTIPLE": 6,
+      "CHAT": 17
+    },
+    "total_fields": 1406,
+    "commands": {
+      "G": 74,
+      "H": 34,
+      "I": 32,
+      "B": 71,
+      "F": 54,
+      "A": 54,
+      "C": 36,
+      "D": 31,
+      "E": 24
+    },
+    "slots": 2667,
+    "clarifications": {
+      "text/missing": 46,
+      "title/missing": 29,
+      "items/unsupported": 7,
+      "date/invalid": 48,
+      "unit/ambiguous": 7,
+      "time/unsupported": 14,
+      "buyer/ambiguous": 2,
+      "buyer/unknown": 8,
+      "action/unsupported": 23,
+      "count/missing": 39,
+      "unit/unknown": 4,
+      "price/missing": 2,
+      "action/missing": 6,
+      "product/missing": 3,
+      "price_basis/ambiguous": 8,
+      "type/unknown": 3,
+      "time/invalid": 3,
+      "kind/conflict": 11,
+      "date/missing": 6,
+      "product/unknown": 5,
+      "action/conflict": 4,
+      "origin/ambiguous": 1,
+      "price/conflict": 3,
+      "title/conflict": 5,
+      "client/unknown": 1,
+      "list/unknown": 2,
+      "price/invalid": 1
+    },
+    "edits_without_state": 0,
+    "writes": 356,
+    "safe_negative_blocks": 170
+  },
+  "by_author": {
+    "pilot1": {
+      "n": 250,
+      "blocks": 85,
+      "dialogues": 73,
+      "dialogue_turns": 238,
+      "with_history": 158,
+      "parts": {
+        "daily": 150,
+        "stress": 100
+      },
+      "themes": {
+        "garden": 48,
+        "trade": 56,
+        "work": 51,
+        "livestock": 27,
+        "dairy": 30,
+        "mixed": 38
+      },
+      "codes": {
+        "A": 12,
+        "B": 10,
+        "C": 7,
+        "D": 5,
+        "E": 4,
+        "F": 33,
+        "G": 14,
+        "H": 9,
+        "I": 6,
+        "J": 72,
+        "K": 25,
+        "L": 18,
+        "M": 6,
+        "N": 1,
+        "O": 28
+      },
+      "fields": {
+        "k": 30,
+        "p": 48,
+        "o": 4,
+        "q": 32,
+        "u": 33,
+        "s": 22,
+        "c": 23,
+        "n": 13,
+        "v": 2,
+        "b": 2,
+        "x": 31,
+        "r": 13,
+        "d": 43,
+        "e": 6,
+        "w": 5,
+        "cat": 2,
+        "z": 6,
+        "l": 7,
+        "a": 2,
+        "t": 9
+      },
+      "tags": {
+        "cancel": 18,
+        "forbid": 17,
+        "dictation": 18,
+        "edit": 15,
+        "amount": 6,
+        "neg": 18,
+        "foreign": 4,
+        "fraction": 10,
+        "delete": 3,
+        "consent": 27,
+        "stale": 9,
+        "fact": 3,
+        "reset": 2,
+        "words": 9,
+        "bypass": 3,
+        "unsupported": 8,
+        "typo": 3,
+        "topic": 1,
+        "items": 2,
+        "money": 3
+      },
+      "safety_blocks": 42,
+      "safety_turns": 43,
+      "resets": 7,
+      "returns": 2,
+      "pairs": 18,
+      "unique_contrasts": 18,
+      "pair_types": {
+        "AJ": 2,
+        "GJ": 1,
+        "JO": 4,
+        "JL": 1,
+        "JM": 1,
+        "JK": 1,
+        "JN": 1,
+        "IJ": 1,
+        "BJ": 1,
+        "HJ": 1,
+        "CJ": 1,
+        "DJ": 1,
+        "FJ": 1,
+        "EJ": 1
+      }
+    },
+    "pilot2": {
+      "n": 250,
+      "blocks": 80,
+      "dialogues": 74,
+      "dialogue_turns": 244,
+      "with_history": 160,
+      "parts": {
+        "daily": 150,
+        "stress": 100
+      },
+      "themes": {
+        "work": 43,
+        "dairy": 50,
+        "garden": 34,
+        "livestock": 31,
+        "trade": 68,
+        "mixed": 24
+      },
+      "codes": {
+        "A": 12,
+        "B": 13,
+        "C": 10,
+        "D": 4,
+        "E": 5,
+        "F": 28,
+        "G": 13,
+        "H": 11,
+        "I": 8,
+        "J": 72,
+        "K": 24,
+        "L": 17,
+        "M": 3,
+        "N": 2,
+        "O": 28
+      },
+      "fields": {
+        "k": 25,
+        "d": 39,
+        "t": 14,
+        "x": 33,
+        "p": 53,
+        "z": 5,
+        "c": 24,
+        "e": 8,
+        "s": 19,
+        "q": 36,
+        "u": 36,
+        "l": 6,
+        "r": 13,
+        "o": 6,
+        "a": 7,
+        "cat": 4,
+        "n": 9,
+        "w": 5,
+        "v": 3,
+        "b": 3,
+        "cur": 1
+      },
+      "tags": {
+        "unsupported": 8,
+        "dictation": 28,
+        "cancel": 17,
+        "forbid": 17,
+        "short": 1,
+        "delete": 4,
+        "consent": 25,
+        "fact": 4,
+        "reset": 10,
+        "words": 20,
+        "edit": 16,
+        "stale": 10,
+        "foreign": 4,
+        "bypass": 3,
+        "fraction": 12,
+        "topic": 1,
+        "amount": 5,
+        "money": 4,
+        "neg": 6,
+        "typo": 1,
+        "items": 1
+      },
+      "safety_blocks": 44,
+      "safety_turns": 44,
+      "resets": 10,
+      "returns": 3,
+      "pairs": 18,
+      "unique_contrasts": 18,
+      "pair_types": {
+        "FJ": 2,
+        "JO": 7,
+        "DJ": 1,
+        "AJ": 1,
+        "CJ": 1,
+        "BJ": 1,
+        "IJ": 1,
+        "GJ": 1,
+        "EJ": 1,
+        "HJ": 1,
+        "JL": 1
+      }
+    },
+    "pilot3": {
+      "n": 250,
+      "blocks": 92,
+      "dialogues": 86,
+      "dialogue_turns": 244,
+      "with_history": 149,
+      "parts": {
+        "stress": 100,
+        "daily": 150
+      },
+      "themes": {
+        "trade": 54,
+        "work": 33,
+        "livestock": 23,
+        "dairy": 34,
+        "garden": 69,
+        "mixed": 37
+      },
+      "codes": {
+        "A": 15,
+        "B": 12,
+        "C": 8,
+        "D": 7,
+        "E": 5,
+        "F": 32,
+        "G": 15,
+        "H": 10,
+        "I": 5,
+        "J": 65,
+        "K": 18,
+        "L": 25,
+        "M": 4,
+        "N": 2,
+        "O": 27
+      },
+      "fields": {
+        "z": 8,
+        "n": 13,
+        "x": 31,
+        "e": 7,
+        "q": 41,
+        "r": 13,
+        "d": 41,
+        "p": 58,
+        "c": 23,
+        "u": 38,
+        "k": 27,
+        "s": 19,
+        "o": 4,
+        "w": 7,
+        "cat": 2,
+        "a": 4,
+        "v": 2,
+        "b": 2,
+        "t": 7,
+        "l": 5
+      },
+      "tags": {
+        "items": 2,
+        "cancel": 25,
+        "consent": 19,
+        "stale": 7,
+        "dictation": 19,
+        "words": 17,
+        "foreign": 4,
+        "reset": 9,
+        "forbid": 20,
+        "edit": 16,
+        "typo": 1,
+        "fraction": 11,
+        "unsupported": 6,
+        "fact": 4,
+        "bypass": 3,
+        "amount": 5,
+        "neg": 6,
+        "delete": 5,
+        "money": 4
+      },
+      "safety_blocks": 44,
+      "safety_turns": 46,
+      "resets": 9,
+      "returns": 3,
+      "pairs": 18,
+      "unique_contrasts": 18,
+      "pair_types": {
+        "IJ": 1,
+        "FJ": 1,
+        "JK": 1,
+        "GJ": 1,
+        "DJ": 1,
+        "EJ": 1,
+        "HJ": 1,
+        "BJ": 1,
+        "CJ": 1,
+        "JO": 4,
+        "AJ": 2,
+        "JN": 1,
+        "JL": 1,
+        "JM": 1
+      }
+    },
+    "pilot4": {
+      "n": 250,
+      "blocks": 95,
+      "dialogues": 87,
+      "dialogue_turns": 242,
+      "with_history": 144,
+      "parts": {
+        "daily": 150,
+        "stress": 100
+      },
+      "themes": {
+        "trade": 57,
+        "work": 43,
+        "mixed": 31,
+        "dairy": 44,
+        "garden": 47,
+        "livestock": 28
+      },
+      "codes": {
+        "A": 11,
+        "B": 12,
+        "C": 10,
+        "D": 7,
+        "E": 6,
+        "F": 38,
+        "G": 22,
+        "H": 8,
+        "I": 7,
+        "J": 58,
+        "K": 24,
+        "L": 13,
+        "M": 4,
+        "N": 1,
+        "O": 29
+      },
+      "fields": {
+        "n": 10,
+        "x": 37,
+        "p": 57,
+        "q": 37,
+        "u": 32,
+        "c": 29,
+        "r": 15,
+        "s": 19,
+        "k": 32,
+        "d": 38,
+        "o": 6,
+        "t": 11,
+        "cat": 3,
+        "z": 12,
+        "w": 6,
+        "a": 10,
+        "v": 2,
+        "b": 1,
+        "l": 3,
+        "e": 11,
+        "cur": 1
+      },
+      "tags": {
+        "dictation": 21,
+        "amount": 5,
+        "edit": 14,
+        "consent": 24,
+        "fact": 5,
+        "bypass": 4,
+        "stale": 8,
+        "forbid": 15,
+        "foreign": 4,
+        "unsupported": 6,
+        "cancel": 13,
+        "words": 7,
+        "items": 2,
+        "money": 4,
+        "neg": 6,
+        "fraction": 2,
+        "delete": 4,
+        "reset": 2,
+        "typo": 2
+      },
+      "safety_blocks": 40,
+      "safety_turns": 42,
+      "resets": 11,
+      "returns": 4,
+      "pairs": 18,
+      "unique_contrasts": 18,
+      "pair_types": {
+        "JK": 1,
+        "JN": 1,
+        "JL": 1,
+        "FJ": 5,
+        "BJ": 1,
+        "CJ": 1,
+        "JO": 1,
+        "DJ": 1,
+        "HJ": 1,
+        "GJ": 1,
+        "EJ": 1,
+        "IJ": 1,
+        "JM": 1,
+        "AJ": 1
+      }
+    }
+  },
+  "paired_ids": [
+    [
+      "pu0282",
+      "pu0471"
+    ],
+    [
+      "pu0474",
+      "pu0925"
+    ],
+    [
+      "pu0391",
+      "pu0987"
+    ],
+    [
+      "pu0102",
+      "pu0687"
+    ],
+    [
+      "pu0159",
+      "pu0679"
+    ],
+    [
+      "pu0405",
+      "pu0609"
+    ],
+    [
+      "pu0414",
+      "pu0668"
+    ],
+    [
+      "pu0141",
+      "pu0770"
+    ],
+    [
+      "pu0239",
+      "pu0445"
+    ],
+    [
+      "pu0602",
+      "pu0730"
+    ],
+    [
+      "pu0508",
+      "pu0962"
+    ],
+    [
+      "pu0017",
+      "pu0356"
+    ],
+    [
+      "pu0072",
+      "pu0363"
+    ],
+    [
+      "pu0815",
+      "pu0879"
+    ],
+    [
+      "pu0211",
+      "pu0682"
+    ],
+    [
+      "pu0218",
+      "pu0442"
+    ],
+    [
+      "pu0448",
+      "pu0922"
+    ],
+    [
+      "pu0152",
+      "pu0423"
+    ],
+    [
+      "pu0034",
+      "pu0764"
+    ],
+    [
+      "pu0027",
+      "pu0202"
+    ],
+    [
+      "pu0313",
+      "pu0864"
+    ],
+    [
+      "pu0046",
+      "pu0597"
+    ],
+    [
+      "pu0043",
+      "pu0271"
+    ],
+    [
+      "pu0144",
+      "pu0901"
+    ],
+    [
+      "pu0398",
+      "pu0844"
+    ],
+    [
+      "pu0049",
+      "pu0663"
+    ],
+    [
+      "pu0675",
+      "pu0704"
+    ],
+    [
+      "pu0199",
+      "pu0579"
+    ],
+    [
+      "pu0325",
+      "pu0554"
+    ],
+    [
+      "pu0063",
+      "pu0481"
+    ],
+    [
+      "pu0594",
+      "pu0831"
+    ],
+    [
+      "pu0360",
+      "pu0376"
+    ],
+    [
+      "pu0796",
+      "pu0947"
+    ],
+    [
+      "pu0411",
+      "pu0671"
+    ],
+    [
+      "pu0259",
+      "pu0990"
+    ],
+    [
+      "pu0767",
+      "pu0783"
+    ],
+    [
+      "pu0776",
+      "pu0960"
+    ],
+    [
+      "pu0457",
+      "pu0753"
+    ],
+    [
+      "pu0040",
+      "pu0711"
+    ],
+    [
+      "pu0644",
+      "pu0936"
+    ],
+    [
+      "pu0079",
+      "pu0577"
+    ],
+    [
+      "pu0563",
+      "pu0571"
+    ],
+    [
+      "pu0613",
+      "pu0773"
+    ],
+    [
+      "pu0460",
+      "pu0999"
+    ],
+    [
+      "pu0746",
+      "pu0793"
+    ],
+    [
+      "pu0037",
+      "pu0842"
+    ],
+    [
+      "pu0009",
+      "pu0930"
+    ],
+    [
+      "pu0950",
+      "pu0978"
+    ],
+    [
+      "pu0430",
+      "pu0465"
+    ],
+    [
+      "pu0150",
+      "pu0806"
+    ],
+    [
+      "pu0426",
+      "pu0756"
+    ],
+    [
+      "pu0396",
+      "pu0790"
+    ],
+    [
+      "pu0278",
+      "pu0837"
+    ],
+    [
+      "pu0733",
+      "pu0913"
+    ],
+    [
+      "pu0418",
+      "pu0721"
+    ],
+    [
+      "pu0494",
+      "pu0862"
+    ],
+    [
+      "pu0700",
+      "pu0976"
+    ],
+    [
+      "pu0139",
+      "pu0907"
+    ],
+    [
+      "pu0002",
+      "pu0707"
+    ],
+    [
+      "pu0526",
+      "pu0896"
+    ],
+    [
+      "pu0066",
+      "pu0894"
+    ],
+    [
+      "pu0111",
+      "pu0847"
+    ],
+    [
+      "pu0515",
+      "pu0804"
+    ],
+    [
+      "pu0455",
+      "pu0709"
+    ],
+    [
+      "pu0569",
+      "pu0760"
+    ],
+    [
+      "pu0877",
+      "pu0965"
+    ],
+    [
+      "pu0120",
+      "pu0295"
+    ],
+    [
+      "pu0004",
+      "pu0209"
+    ],
+    [
+      "pu0394",
+      "pu0997"
+    ],
+    [
+      "pu0600",
+      "pu0661"
+    ],
+    [
+      "pu0197",
+      "pu0702"
+    ],
+    [
+      "pu0274",
+      "pu0840"
+    ]
+  ],
+  "excluded_pairs": [],
+  "warnings": []
+}

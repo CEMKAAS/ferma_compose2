@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-29T16:16:25.345+00:00",
+  "split": "train",
+  "sha256": {
+    "docs/assistant/finetune/dialogue_v2/baseline.py": "9c061f0a2a50721eb793c9bc7035389d6978e5635cb0c2fa12a0ee505d024fbc",
+    "docs/assistant/finetune/dialogue_v2/common135.py": "363617d3c5fd4da50d72e000c4588d25ca94d0d477bab0ad9b76008c18c5e62a",
+    "docs/assistant/finetune/dialogue_v2/corpus.py": "8b5420c4595a40fb5737cc103e0e1b51984a5a14ee52d2d0434ed1bbfddd250c",
+    "docs/assistant/finetune/dialogue_v2/data/gold_train.jsonl": "ef28dfc51164b95f4a11aa579635c50b963cfbc2ac95add9cefd49157bc6cfa0",
+    "docs/assistant/finetune/dialogue_v2/data/stats_train.json": "4088335981f189e081bc63af943dc1ff5a067026eca5e64f9ca5e5917024fb55",
+    "docs/assistant/finetune/dialogue_v2/data/train.jsonl": "5dc0882662e9528e157272fef0db7668300a90f57e246108592ef2435c4dd11c",
+    "docs/assistant/finetune/dialogue_v2/host135.py": "562b3234e16562d21823f1e7118d3868e85efe4c074684643f59cca84e35c3a9",
+    "docs/assistant/finetune/dialogue_v2/inventory.json": "81f8e738599a189d4f89acaeaff774c05efc027db940b28d253322183aed4d58",
+    "docs/assistant/finetune/dialogue_v2/profile.json": "0e33343659481051b8e1055a04a7eb04eefc04feec755e153e7964b179066a45",
+    "docs/assistant/finetune/dialogue_v2/registration.json": "374ee3ab940688149095adbf39f4019d676796d9229f45378a3b0943eec481ec",
+    "docs/assistant/finetune/dialogue_v2/source/train1.txt": "25877b8be38653daa47e93d5eda62d114f88a5cc745873fd43bb8f4ecd4a4a1f",
+    "docs/assistant/finetune/dialogue_v2/source/train2.txt": "f7149510f398bdb4e72ba1cae8fabfae02dca4a2c5872758fbca1bef5d7a35b9",
+    "docs/assistant/finetune/dialogue_v2/source/train3.txt": "12a506aae8554892216db6ebfcea62bf2a6e1a8027e41c21e8043fd9dd007ad9",
+    "docs/assistant/finetune/dialogue_v2/source/train4.txt": "ff8b9e23f77ad99627eed0cd53de570c6640005e15141b69e15e67d293b50434",
+    "docs/assistant/finetune/dialogue_v2/source/train5.txt": "fbbaa67ee01fec79b0c5610988f7eb39d79b0445a72633861267f506882ea9f1"
+  }
+}

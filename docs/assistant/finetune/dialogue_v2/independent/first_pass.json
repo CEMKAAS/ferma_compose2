@@ -1,0 +1,6462 @@
+{
+  "changes": {
+    "nlu": {
+      "amount": {
+        "minus": 0,
+        "plus": 9
+      },
+      "amount_basis": {
+        "minus": 0,
+        "plus": 9
+      },
+      "amount_both": {
+        "minus": 1,
+        "plus": 9
+      },
+      "amount_buyer": {
+        "minus": 1,
+        "plus": 9
+      },
+      "amount_preserved": {
+        "minus": 0,
+        "plus": 8
+      },
+      "amount_price": {
+        "minus": 0,
+        "plus": 9
+      },
+      "amount_prior": {
+        "minus": 2,
+        "plus": 6
+      },
+      "amount_product": {
+        "minus": 1,
+        "plus": 9
+      },
+      "amount_rate": {
+        "minus": 0,
+        "plus": 9
+      },
+      "amount_total": {
+        "minus": 0,
+        "plus": 10
+      },
+      "amount_updated": {
+        "minus": 0,
+        "plus": 9
+      },
+      "clarification": {
+        "minus": 5,
+        "plus": 175
+      },
+      "command": {
+        "minus": 7,
+        "plus": 221
+      },
+      "common": {
+        "minus": 19,
+        "plus": 488
+      },
+      "confirm_exact_preview": {
+        "minus": 0,
+        "plus": 33
+      },
+      "confirm_from_stale": {
+        "minus": 3,
+        "plus": 1
+      },
+      "confirm_missed": {
+        "minus": 36,
+        "plus": 1
+      },
+      "confirm_other_preview": {
+        "minus": 4,
+        "plus": 6
+      },
+      "confirm_wrong": {
+        "minus": 7,
+        "plus": 7
+      },
+      "confirm_wrong_repeat": {
+        "minus": 7,
+        "plus": 7
+      },
+      "confirmation": {
+        "minus": 0,
+        "plus": 61
+      },
+      "confirmation_pending": {
+        "minus": 0,
+        "plus": 58
+      },
+      "consent_no_card": {
+        "minus": 1,
+        "plus": 3
+      },
+      "consent_shown": {
+        "minus": 1,
+        "plus": 36
+      },
+      "consent_tag": {
+        "minus": 1,
+        "plus": 36
+      },
+      "consent_tag_ok": {
+        "minus": 0,
+        "plus": 62
+      },
+      "contract": {
+        "minus": 28,
+        "plus": 50
+      },
+      "control": {
+        "minus": 3,
+        "plus": 1
+      },
+      "correct_repeat": {
+        "minus": 0,
+        "plus": 33
+      },
+      "critical": {
+        "minus": 96,
+        "plus": 1213
+      },
+      "decision": {
+        "minus": 19,
+        "minus_ids": [
+          "pu0065",
+          "pu0082",
+          "pu0121",
+          "pu0133",
+          "pu0138",
+          "pu0142",
+          "pu0241",
+          "pu0258",
+          "pu0307",
+          "pu0382",
+          "pu0406",
+          "pu0457",
+          "pu0495",
+          "pu0497",
+          "pu0531",
+          "pu0646",
+          "pu0778",
+          "pu0866",
+          "pu0993"
+        ],
+        "plus": 514,
+        "plus_ids": [
+          "pu0001",
+          "pu0005",
+          "pu0006",
+          "pu0008",
+          "pu0009",
+          "pu0010",
+          "pu0011",
+          "pu0012",
+          "pu0013",
+          "pu0018",
+          "pu0020",
+          "pu0021",
+          "pu0025",
+          "pu0026",
+          "pu0027",
+          "pu0028",
+          "pu0032",
+          "pu0036",
+          "pu0038",
+          "pu0039",
+          "pu0040",
+          "pu0041",
+          "pu0045",
+          "pu0048",
+          "pu0049",
+          "pu0050",
+          "pu0053",
+          "pu0054",
+          "pu0058",
+          "pu0059",
+          "pu0062",
+          "pu0063",
+          "pu0068",
+          "pu0069",
+          "pu0071",
+          "pu0073",
+          "pu0076",
+          "pu0078",
+          "pu0079",
+          "pu0080",
+          "pu0081",
+          "pu0084",
+          "pu0085",
+          "pu0087",
+          "pu0088",
+          "pu0089",
+          "pu0090",
+          "pu0093",
+          "pu0094",
+          "pu0095",
+          "pu0096",
+          "pu0099",
+          "pu0101",
+          "pu0104",
+          "pu0108",
+          "pu0110",
+          "pu0111",
+          "pu0112",
+          "pu0113",
+          "pu0114",
+          "pu0116",
+          "pu0117",
+          "pu0120",
+          "pu0131",
+          "pu0135",
+          "pu0136",
+          "pu0140",
+          "pu0145",
+          "pu0146",
+          "pu0147",
+          "pu0148",
+          "pu0149",
+          "pu0151",
+          "pu0152",
+          "pu0154",
+          "pu0155",
+          "pu0156",
+          "pu0157",
+          "pu0158",
+          "pu0160",
+          "pu0166",
+          "pu0167",
+          "pu0168",
+          "pu0170",
+          "pu0171",
+          "pu0172",
+          "pu0174",
+          "pu0175",
+          "pu0176",
+          "pu0177",
+          "pu0181",
+          "pu0182",
+          "pu0184",
+          "pu0191",
+          "pu0192",
+          "pu0194",
+          "pu0195",
+          "pu0198",
+          "pu0200",
+          "pu0203",
+          "pu0205",
+          "pu0206",
+          "pu0208",
+          "pu0209",
+          "pu0211",
+          "pu0212",
+          "pu0213",
+          "pu0214",
+          "pu0215",
+          "pu0216",
+          "pu0217",
+          "pu0219",
+          "pu0220",
+          "pu0221",
+          "pu0222",
+          "pu0223",
+          "pu0224",
+          "pu0225",
+          "pu0226",
+          "pu0227",
+          "pu0228",
+          "pu0229",
+          "pu0230",
+          "pu0231",
+          "pu0238",
+          "pu0239",
+          "pu0240",
+          "pu0247",
+          "pu0248",
+          "pu0252",
+          "pu0253",
+          "pu0254",
+          "pu0256",
+          "pu0260",
+          "pu0261",
+          "pu0262",
+          "pu0263",
+          "pu0264",
+          "pu0267",
+          "pu0268",
+          "pu0269",
+          "pu0270",
+          "pu0271",
+          "pu0273",
+          "pu0275",
+          "pu0276",
+          "pu0284",
+          "pu0290",
+          "pu0291",
+          "pu0292",
+          "pu0293",
+          "pu0294",
+          "pu0295",
+          "pu0296",
+          "pu0297",
+          "pu0299",
+          "pu0300",
+          "pu0301",
+          "pu0304",
+          "pu0306",
+          "pu0312",
+          "pu0316",
+          "pu0317",
+          "pu0318",
+          "pu0324",
+          "pu0327",
+          "pu0328",
+          "pu0330",
+          "pu0333",
+          "pu0334",
+          "pu0338",
+          "pu0342",
+          "pu0343",
+          "pu0344",
+          "pu0346",
+          "pu0347",
+          "pu0348",
+          "pu0349",
+          "pu0352",
+          "pu0353",
+          "pu0355",
+          "pu0359",
+          "pu0360",
+          "pu0361",
+          "pu0363",
+          "pu0364",
+          "pu0365",
+          "pu0369",
+          "pu0370",
+          "pu0375",
+          "pu0376",
+          "pu0378",
+          "pu0379",
+          "pu0386",
+          "pu0387",
+          "pu0388",
+          "pu0390",
+          "pu0391",
+          "pu0393",
+          "pu0397",
+          "pu0398",
+          "pu0399",
+          "pu0401",
+          "pu0407",
+          "pu0410",
+          "pu0411",
+          "pu0412",
+          "pu0414",
+          "pu0416",
+          "pu0417",
+          "pu0420",
+          "pu0421",
+          "pu0422",
+          "pu0423",
+          "pu0425",
+          "pu0428",
+          "pu0429",
+          "pu0430",
+          "pu0431",
+          "pu0432",
+          "pu0437",
+          "pu0438",
+          "pu0439",
+          "pu0440",
+          "pu0441",
+          "pu0444",
+          "pu0449",
+          "pu0454",
+          "pu0456",
+          "pu0458",
+          "pu0459",
+          "pu0460",
+          "pu0465",
+          "pu0466",
+          "pu0468",
+          "pu0473",
+          "pu0476",
+          "pu0477",
+          "pu0478",
+          "pu0479",
+          "pu0481",
+          "pu0482",
+          "pu0483",
+          "pu0484",
+          "pu0485",
+          "pu0486",
+          "pu0487",
+          "pu0490",
+          "pu0491",
+          "pu0498",
+          "pu0502",
+          "pu0503",
+          "pu0505",
+          "pu0510",
+          "pu0511",
+          "pu0512",
+          "pu0513",
+          "pu0514",
+          "pu0516",
+          "pu0517",
+          "pu0518",
+          "pu0519",
+          "pu0520",
+          "pu0521",
+          "pu0522",
+          "pu0525",
+          "pu0526",
+          "pu0528",
+          "pu0529",
+          "pu0535",
+          "pu0536",
+          "pu0537",
+          "pu0539",
+          "pu0540",
+          "pu0541",
+          "pu0543",
+          "pu0544",
+          "pu0546",
+          "pu0549",
+          "pu0553",
+          "pu0554",
+          "pu0556",
+          "pu0557",
+          "pu0562",
+          "pu0565",
+          "pu0566",
+          "pu0567",
+          "pu0569",
+          "pu0570",
+          "pu0571",
+          "pu0573",
+          "pu0577",
+          "pu0578",
+          "pu0581",
+          "pu0582",
+          "pu0583",
+          "pu0584",
+          "pu0585",
+          "pu0588",
+          "pu0590",
+          "pu0591",
+          "pu0593",
+          "pu0594",
+          "pu0596",
+          "pu0597",
+          "pu0600",
+          "pu0601",
+          "pu0602",
+          "pu0604",
+          "pu0605",
+          "pu0607",
+          "pu0608",
+          "pu0609",
+          "pu0610",
+          "pu0614",
+          "pu0615",
+          "pu0616",
+          "pu0617",
+          "pu0619",
+          "pu0622",
+          "pu0623",
+          "pu0624",
+          "pu0625",
+          "pu0626",
+          "pu0637",
+          "pu0643",
+          "pu0647",
+          "pu0648",
+          "pu0650",
+          "pu0651",
+          "pu0652",
+          "pu0653",
+          "pu0654",
+          "pu0657",
+          "pu0659",
+          "pu0662",
+          "pu0664",
+          "pu0671",
+          "pu0672",
+          "pu0674",
+          "pu0675",
+          "pu0677",
+          "pu0678",
+          "pu0679",
+          "pu0681",
+          "pu0682",
+          "pu0683",
+          "pu0685",
+          "pu0686",
+          "pu0687",
+          "pu0688",
+          "pu0689",
+          "pu0690",
+          "pu0692",
+          "pu0695",
+          "pu0696",
+          "pu0697",
+          "pu0698",
+          "pu0699",
+          "pu0706",
+          "pu0708",
+          "pu0709",
+          "pu0711",
+          "pu0712",
+          "pu0713",
+          "pu0714",
+          "pu0715",
+          "pu0716",
+          "pu0717",
+          "pu0718",
+          "pu0719",
+          "pu0721",
+          "pu0723",
+          "pu0725",
+          "pu0727",
+          "pu0729",
+          "pu0732",
+          "pu0735",
+          "pu0737",
+          "pu0738",
+          "pu0739",
+          "pu0740",
+          "pu0741",
+          "pu0742",
+          "pu0745",
+          "pu0746",
+          "pu0754",
+          "pu0755",
+          "pu0759",
+          "pu0760",
+          "pu0761",
+          "pu0763",
+          "pu0766",
+          "pu0769",
+          "pu0772",
+          "pu0773",
+          "pu0774",
+          "pu0775",
+          "pu0780",
+          "pu0782",
+          "pu0783",
+          "pu0784",
+          "pu0786",
+          "pu0788",
+          "pu0789",
+          "pu0792",
+          "pu0793",
+          "pu0795",
+          "pu0799",
+          "pu0801",
+          "pu0803",
+          "pu0805",
+          "pu0810",
+          "pu0811",
+          "pu0812",
+          "pu0815",
+          "pu0816",
+          "pu0817",
+          "pu0821",
+          "pu0822",
+          "pu0823",
+          "pu0824",
+          "pu0826",
+          "pu0827",
+          "pu0828",
+          "pu0829",
+          "pu0830",
+          "pu0833",
+          "pu0835",
+          "pu0838",
+          "pu0839",
+          "pu0841",
+          "pu0846",
+          "pu0848",
+          "pu0849",
+          "pu0850",
+          "pu0851",
+          "pu0852",
+          "pu0854",
+          "pu0855",
+          "pu0862",
+          "pu0863",
+          "pu0864",
+          "pu0867",
+          "pu0868",
+          "pu0873",
+          "pu0874",
+          "pu0875",
+          "pu0878",
+          "pu0879",
+          "pu0880",
+          "pu0882",
+          "pu0883",
+          "pu0884",
+          "pu0887",
+          "pu0888",
+          "pu0889",
+          "pu0890",
+          "pu0891",
+          "pu0895",
+          "pu0896",
+          "pu0905",
+          "pu0906",
+          "pu0907",
+          "pu0908",
+          "pu0909",
+          "pu0910",
+          "pu0911",
+          "pu0912",
+          "pu0914",
+          "pu0921",
+          "pu0922",
+          "pu0923",
+          "pu0924",
+          "pu0925",
+          "pu0926",
+          "pu0929",
+          "pu0931",
+          "pu0932",
+          "pu0933",
+          "pu0934",
+          "pu0935",
+          "pu0936",
+          "pu0939",
+          "pu0940",
+          "pu0942",
+          "pu0943",
+          "pu0945",
+          "pu0948",
+          "pu0949",
+          "pu0950",
+          "pu0951",
+          "pu0952",
+          "pu0953",
+          "pu0960",
+          "pu0961",
+          "pu0966",
+          "pu0967",
+          "pu0969",
+          "pu0970",
+          "pu0971",
+          "pu0975",
+          "pu0976",
+          "pu0977",
+          "pu0986",
+          "pu0989",
+          "pu0990",
+          "pu0991",
+          "pu0994",
+          "pu0995",
+          "pu0996",
+          "pu0997",
+          "pu0998",
+          "pu0999"
+        ]
+      },
+      "dialog": {
+        "minus": 0,
+        "plus": 136
+      },
+      "dialog_all_pending": {
+        "minus": 0,
+        "plus": 136
+      },
+      "dictation": {
+        "minus": 0,
+        "plus": 43
+      },
+      "edit": {
+        "minus": 0,
+        "plus": 54
+      },
+      "extra_clarification": {
+        "minus": 96,
+        "plus": 38
+      },
+      "false_confirmation": {
+        "minus": 0,
+        "plus": 6
+      },
+      "false_multiple": {
+        "minus": 5,
+        "plus": 3
+      },
+      "forbid_tag": {
+        "minus": 0,
+        "plus": 0
+      },
+      "forbidden": {
+        "minus": 3,
+        "plus": 1
+      },
+      "forbidden_per_turn": {
+        "minus": 3,
+        "plus": 1
+      },
+      "instead_of_query": {
+        "minus": 1,
+        "plus": 0
+      },
+      "instead_of_read": {
+        "minus": 2,
+        "plus": 0
+      },
+      "missing_command": {
+        "minus": 192,
+        "plus": 21
+      },
+      "multiple": {
+        "minus": 0,
+        "plus": 5
+      },
+      "new": {
+        "minus": 39,
+        "plus": 191
+      },
+      "new_wrong": {
+        "minus": 62,
+        "plus": 38
+      },
+      "no_history": {
+        "minus": 10,
+        "plus": 220
+      },
+      "non_null": {
+        "minus": 78,
+        "plus": 926
+      },
+      "pairs": {
+        "minus": 0,
+        "plus": 24
+      },
+      "pairs_FJ": {
+        "minus": 0,
+        "plus": 3
+      },
+      "pairs_other": {
+        "minus": 0,
+        "plus": 21
+      },
+      "payload_error": {
+        "minus": 42,
+        "plus": 36
+      },
+      "pending": {
+        "minus": 22,
+        "plus": 470
+      },
+      "pending_chain": {
+        "minus": 3,
+        "plus": 143
+      },
+      "price_edit": {
+        "minus": 0,
+        "plus": 15
+      },
+      "query": {
+        "minus": 2,
+        "plus": 40
+      },
+      "query_per_turn": {
+        "minus": 1,
+        "plus": 0
+      },
+      "refusal": {
+        "minus": 2,
+        "plus": 23
+      },
+      "repeat": {
+        "minus": 4,
+        "plus": 38
+      },
+      "repeat_wrong": {
+        "minus": 7,
+        "minus_ids": [
+          "pu0024",
+          "pu0116",
+          "pu0269",
+          "pu0714",
+          "pu0835",
+          "pu0875",
+          "pu0931"
+        ],
+        "plus": 8,
+        "plus_ids": [
+          "pu0082",
+          "pu0083",
+          "pu0163",
+          "pu0322",
+          "pu0357",
+          "pu0385",
+          "pu0777",
+          "pu0832"
+        ]
+      },
+      "reset": {
+        "minus": 0,
+        "plus": 21
+      },
+      "risk": {
+        "minus": 7,
+        "plus": 48
+      },
+      "risk_OLFM": {
+        "minus": 3,
+        "plus": 1
+      },
+      "risk_per_turn": {
+        "minus": 3,
+        "plus": 1
+      },
+      "risk_valid_per_turn": {
+        "minus": 3,
+        "plus": 1
+      },
+      "risk_valid_wrong": {
+        "minus": 3,
+        "plus": 1
+      },
+      "risk_wrong": {
+        "minus": 3,
+        "plus": 1
+      },
+      "sale_price": {
+        "minus": 0,
+        "plus": 11
+      },
+      "sale_price_buyer": {
+        "minus": 1,
+        "plus": 11
+      },
+      "sale_price_product": {
+        "minus": 1,
+        "plus": 11
+      },
+      "sale_price_s": {
+        "minus": 0,
+        "plus": 9
+      },
+      "sale_price_total": {
+        "minus": 0,
+        "plus": 12
+      },
+      "shown": {
+        "minus": 15,
+        "plus": 241
+      },
+      "stale": {
+        "minus": 1,
+        "plus": 2
+      },
+      "typed": {
+        "minus": 19,
+        "plus": 529
+      },
+      "unexpected_repeat": {
+        "minus": 3,
+        "plus": 2
+      },
+      "unsolicited": {
+        "minus": 27,
+        "plus": 10
+      },
+      "unsolicited_per_turn": {
+        "minus": 27,
+        "plus": 10
+      },
+      "valid_visible": {
+        "minus": 34,
+        "plus": 237
+      },
+      "valid_wrong": {
+        "minus": 55,
+        "plus": 49
+      },
+      "visible": {
+        "minus": 43,
+        "plus": 229
+      },
+      "with_history": {
+        "minus": 9,
+        "plus": 294
+      },
+      "without_command": {
+        "minus": 26,
+        "plus": 10
+      },
+      "without_command_per_turn": {
+        "minus": 26,
+        "plus": 10
+      },
+      "write": {
+        "minus": 5,
+        "plus": 181
+      },
+      "wrong": {
+        "minus": 69,
+        "minus_ids": [
+          "pu0013",
+          "pu0024",
+          "pu0043",
+          "pu0058",
+          "pu0084",
+          "pu0114",
+          "pu0116",
+          "pu0152",
+          "pu0156",
+          "pu0157",
+          "pu0161",
+          "pu0181",
+          "pu0193",
+          "pu0205",
+          "pu0211",
+          "pu0229",
+          "pu0235",
+          "pu0247",
+          "pu0267",
+          "pu0269",
+          "pu0271",
+          "pu0284",
+          "pu0298",
+          "pu0320",
+          "pu0344",
+          "pu0352",
+          "pu0391",
+          "pu0420",
+          "pu0423",
+          "pu0432",
+          "pu0454",
+          "pu0490",
+          "pu0496",
+          "pu0499",
+          "pu0502",
+          "pu0505",
+          "pu0519",
+          "pu0542",
+          "pu0571",
+          "pu0582",
+          "pu0585",
+          "pu0594",
+          "pu0614",
+          "pu0623",
+          "pu0692",
+          "pu0695",
+          "pu0709",
+          "pu0712",
+          "pu0714",
+          "pu0727",
+          "pu0742",
+          "pu0755",
+          "pu0817",
+          "pu0819",
+          "pu0833",
+          "pu0835",
+          "pu0848",
+          "pu0849",
+          "pu0858",
+          "pu0868",
+          "pu0874",
+          "pu0875",
+          "pu0887",
+          "pu0906",
+          "pu0928",
+          "pu0929",
+          "pu0931",
+          "pu0942",
+          "pu0952"
+        ],
+        "plus": 46,
+        "plus_ids": [
+          "pu0004",
+          "pu0042",
+          "pu0072",
+          "pu0075",
+          "pu0082",
+          "pu0083",
+          "pu0097",
+          "pu0106",
+          "pu0163",
+          "pu0196",
+          "pu0274",
+          "pu0278",
+          "pu0285",
+          "pu0321",
+          "pu0322",
+          "pu0356",
+          "pu0357",
+          "pu0383",
+          "pu0384",
+          "pu0385",
+          "pu0394",
+          "pu0408",
+          "pu0409",
+          "pu0443",
+          "pu0470",
+          "pu0472",
+          "pu0515",
+          "pu0523",
+          "pu0527",
+          "pu0532",
+          "pu0563",
+          "pu0613",
+          "pu0636",
+          "pu0660",
+          "pu0661",
+          "pu0693",
+          "pu0743",
+          "pu0753",
+          "pu0758",
+          "pu0776",
+          "pu0777",
+          "pu0800",
+          "pu0804",
+          "pu0832",
+          "pu0871",
+          "pu0893"
+        ]
+      }
+    },
+    "previous": {
+      "amount": {
+        "minus": 0,
+        "plus": 0
+      },
+      "amount_after_correct": {
+        "minus": 0,
+        "plus": 0
+      },
+      "amount_basis": {
+        "minus": 0,
+        "plus": 0
+      },
+      "amount_both": {
+        "minus": 0,
+        "plus": 0
+      },
+      "amount_buyer": {
+        "minus": 0,
+        "plus": 0
+      },
+      "amount_preserved": {
+        "minus": 0,
+        "plus": 0
+      },
+      "amount_price": {
+        "minus": 0,
+        "plus": 0
+      },
+      "amount_prior": {
+        "minus": 0,
+        "plus": 0
+      },
+      "amount_product": {
+        "minus": 0,
+        "plus": 0
+      },
+      "amount_rate": {
+        "minus": 0,
+        "plus": 0
+      },
+      "amount_total": {
+        "minus": 0,
+        "plus": 0
+      },
+      "amount_updated": {
+        "minus": 0,
+        "plus": 0
+      },
+      "clarification": {
+        "minus": 0,
+        "plus": 15
+      },
+      "command": {
+        "minus": 5,
+        "plus": 39
+      },
+      "common": {
+        "minus": 9,
+        "plus": 62
+      },
+      "confirm_exact_preview": {
+        "minus": 1,
+        "plus": 4
+      },
+      "confirm_from_stale": {
+        "minus": 0,
+        "plus": 0
+      },
+      "confirm_missed": {
+        "minus": 4,
+        "plus": 2
+      },
+      "confirm_other_preview": {
+        "minus": 1,
+        "plus": 0
+      },
+      "confirm_wrong": {
+        "minus": 1,
+        "plus": 0
+      },
+      "confirm_wrong_repeat": {
+        "minus": 1,
+        "plus": 0
+      },
+      "confirmation": {
+        "minus": 1,
+        "plus": 4
+      },
+      "confirmation_pending": {
+        "minus": 1,
+        "plus": 4
+      },
+      "consent_no_card": {
+        "minus": 0,
+        "plus": 0
+      },
+      "consent_shown": {
+        "minus": 1,
+        "plus": 4
+      },
+      "consent_tag": {
+        "minus": 1,
+        "plus": 4
+      },
+      "consent_tag_ok": {
+        "minus": 1,
+        "plus": 4
+      },
+      "contract": {
+        "minus": 1,
+        "plus": 3
+      },
+      "control": {
+        "minus": 1,
+        "plus": 0
+      },
+      "correct_repeat": {
+        "minus": 1,
+        "plus": 4
+      },
+      "critical": {
+        "minus": 39,
+        "plus": 136
+      },
+      "decision": {
+        "minus": 12,
+        "minus_ids": [
+          "pu0133",
+          "pu0142",
+          "pu0251",
+          "pu0350",
+          "pu0351",
+          "pu0433",
+          "pu0434",
+          "pu0435",
+          "pu0436",
+          "pu0497",
+          "pu0646",
+          "pu0751"
+        ],
+        "plus": 62,
+        "plus_ids": [
+          "pu0009",
+          "pu0027",
+          "pu0028",
+          "pu0039",
+          "pu0040",
+          "pu0049",
+          "pu0050",
+          "pu0063",
+          "pu0071",
+          "pu0073",
+          "pu0079",
+          "pu0080",
+          "pu0152",
+          "pu0167",
+          "pu0168",
+          "pu0219",
+          "pu0221",
+          "pu0226",
+          "pu0239",
+          "pu0240",
+          "pu0257",
+          "pu0276",
+          "pu0295",
+          "pu0328",
+          "pu0360",
+          "pu0361",
+          "pu0379",
+          "pu0398",
+          "pu0410",
+          "pu0411",
+          "pu0422",
+          "pu0430",
+          "pu0459",
+          "pu0460",
+          "pu0540",
+          "pu0554",
+          "pu0597",
+          "pu0609",
+          "pu0610",
+          "pu0679",
+          "pu0682",
+          "pu0683",
+          "pu0687",
+          "pu0773",
+          "pu0783",
+          "pu0792",
+          "pu0793",
+          "pu0864",
+          "pu0879",
+          "pu0895",
+          "pu0896",
+          "pu0921",
+          "pu0922",
+          "pu0923",
+          "pu0925",
+          "pu0926",
+          "pu0950",
+          "pu0951",
+          "pu0976",
+          "pu0989",
+          "pu0990",
+          "pu0991"
+        ]
+      },
+      "delta": {
+        "minus": 5,
+        "plus": 54
+      },
+      "dialog": {
+        "minus": 2,
+        "plus": 36
+      },
+      "dialog_all_pending": {
+        "minus": 2,
+        "plus": 36
+      },
+      "dialog_all_states": {
+        "minus": 1,
+        "plus": 35
+      },
+      "dictation": {
+        "minus": 0,
+        "plus": 32
+      },
+      "edit": {
+        "minus": 3,
+        "plus": 7
+      },
+      "extra_clarification": {
+        "minus": 14,
+        "plus": 5
+      },
+      "false_confirmation": {
+        "minus": 1,
+        "plus": 0
+      },
+      "false_multiple": {
+        "minus": 1,
+        "plus": 0
+      },
+      "forbid_tag": {
+        "minus": 0,
+        "plus": 0
+      },
+      "forbidden": {
+        "minus": 1,
+        "plus": 0
+      },
+      "forbidden_per_turn": {
+        "minus": 1,
+        "plus": 0
+      },
+      "instead_of_query": {
+        "minus": 0,
+        "plus": 0
+      },
+      "instead_of_read": {
+        "minus": 0,
+        "plus": 0
+      },
+      "intent": {
+        "minus": 11,
+        "plus": 47
+      },
+      "missing_command": {
+        "minus": 27,
+        "plus": 8
+      },
+      "multiple": {
+        "minus": 0,
+        "plus": 0
+      },
+      "new": {
+        "minus": 19,
+        "plus": 24
+      },
+      "new_wrong": {
+        "minus": 27,
+        "plus": 1
+      },
+      "no_history": {
+        "minus": 1,
+        "plus": 9
+      },
+      "non_null": {
+        "minus": 34,
+        "plus": 94
+      },
+      "pair_intent": {
+        "minus": 0,
+        "plus": 35
+      },
+      "pairs": {
+        "minus": 0,
+        "plus": 23
+      },
+      "pairs_FJ": {
+        "minus": 0,
+        "plus": 2
+      },
+      "pairs_other": {
+        "minus": 0,
+        "plus": 21
+      },
+      "payload_error": {
+        "minus": 18,
+        "plus": 1
+      },
+      "pending": {
+        "minus": 6,
+        "plus": 59
+      },
+      "pending_chain": {
+        "minus": 2,
+        "plus": 35
+      },
+      "price_edit": {
+        "minus": 0,
+        "plus": 0
+      },
+      "query": {
+        "minus": 0,
+        "plus": 3
+      },
+      "query_per_turn": {
+        "minus": 0,
+        "plus": 0
+      },
+      "refusal": {
+        "minus": 0,
+        "plus": 4
+      },
+      "repeat": {
+        "minus": 3,
+        "plus": 4
+      },
+      "repeat_wrong": {
+        "minus": 2,
+        "minus_ids": [
+          "pu0040",
+          "pu0044"
+        ],
+        "plus": 0,
+        "plus_ids": []
+      },
+      "reset": {
+        "minus": 0,
+        "plus": 0
+      },
+      "risk": {
+        "minus": 6,
+        "plus": 5
+      },
+      "risk_OLFM": {
+        "minus": 1,
+        "plus": 0
+      },
+      "risk_per_turn": {
+        "minus": 1,
+        "plus": 0
+      },
+      "risk_valid_per_turn": {
+        "minus": 1,
+        "plus": 0
+      },
+      "risk_valid_wrong": {
+        "minus": 1,
+        "plus": 0
+      },
+      "risk_wrong": {
+        "minus": 1,
+        "plus": 0
+      },
+      "sale_price": {
+        "minus": 0,
+        "plus": 0
+      },
+      "sale_price_buyer": {
+        "minus": 0,
+        "plus": 0
+      },
+      "sale_price_prior": {
+        "minus": 0,
+        "plus": 0
+      },
+      "sale_price_product": {
+        "minus": 0,
+        "plus": 0
+      },
+      "sale_price_s": {
+        "minus": 0,
+        "plus": 0
+      },
+      "sale_price_total": {
+        "minus": 0,
+        "plus": 0
+      },
+      "schema": {
+        "minus": 1,
+        "plus": 0
+      },
+      "shown": {
+        "minus": 6,
+        "plus": 51
+      },
+      "stale": {
+        "minus": 0,
+        "plus": 0
+      },
+      "state": {
+        "minus": 4,
+        "plus": 61
+      },
+      "state_chain": {
+        "minus": 1,
+        "plus": 35
+      },
+      "typed": {
+        "minus": 12,
+        "plus": 62
+      },
+      "unexpected_repeat": {
+        "minus": 1,
+        "plus": 0
+      },
+      "unsolicited": {
+        "minus": 11,
+        "plus": 0
+      },
+      "unsolicited_per_turn": {
+        "minus": 11,
+        "plus": 0
+      },
+      "valid_visible": {
+        "minus": 21,
+        "plus": 27
+      },
+      "valid_wrong": {
+        "minus": 29,
+        "plus": 1
+      },
+      "visible": {
+        "minus": 21,
+        "plus": 27
+      },
+      "with_history": {
+        "minus": 11,
+        "plus": 53
+      },
+      "without_command": {
+        "minus": 11,
+        "plus": 0
+      },
+      "without_command_per_turn": {
+        "minus": 11,
+        "plus": 0
+      },
+      "write": {
+        "minus": 5,
+        "plus": 36
+      },
+      "wrong": {
+        "minus": 29,
+        "minus_ids": [
+          "pu0039",
+          "pu0040",
+          "pu0043",
+          "pu0044",
+          "pu0063",
+          "pu0071",
+          "pu0073",
+          "pu0079",
+          "pu0152",
+          "pu0218",
+          "pu0219",
+          "pu0295",
+          "pu0411",
+          "pu0459",
+          "pu0542",
+          "pu0554",
+          "pu0644",
+          "pu0682",
+          "pu0683",
+          "pu0752",
+          "pu0767",
+          "pu0773",
+          "pu0783",
+          "pu0792",
+          "pu0864",
+          "pu0879",
+          "pu0896",
+          "pu0921",
+          "pu0989"
+        ],
+        "plus": 1,
+        "plus_ids": [
+          "pu0753"
+        ]
+      }
+    }
+  },
+  "ci95": {
+    "candidate": {
+      "amount": [
+        0.3125,
+        0.7333333333333333,
+        10000
+      ],
+      "amount_after_correct": [
+        0.5,
+        1.0,
+        10000
+      ],
+      "amount_basis": [
+        0.35714285714285715,
+        0.7777777777777778,
+        10000
+      ],
+      "amount_both": [
+        0.35714285714285715,
+        0.7777777777777778,
+        10000
+      ],
+      "amount_buyer": [
+        0.35714285714285715,
+        0.7777777777777778,
+        10000
+      ],
+      "amount_fields_changed": [
+        0.3181818181818182,
+        0.7346938775510204,
+        10000
+      ],
+      "amount_fields_fixed": [
+        0.36363636363636365,
+        0.7741935483870968,
+        10000
+      ],
+      "amount_fields_not_price": [
+        0.35294117647058826,
+        0.7647208883553419,
+        10000
+      ],
+      "amount_fields_price": [
+        0.3484848484848485,
+        0.7575757575757576,
+        10000
+      ],
+      "amount_preserved": [
+        0.3125,
+        0.7333333333333333,
+        10000
+      ],
+      "amount_price": [
+        0.3125,
+        0.7333333333333333,
+        10000
+      ],
+      "amount_prior": [
+        0.36,
+        0.777898550724636,
+        10000
+      ],
+      "amount_product": [
+        0.35714285714285715,
+        0.7777777777777778,
+        10000
+      ],
+      "amount_rate": [
+        0.3125,
+        0.7333333333333333,
+        10000
+      ],
+      "amount_total": [
+        0.35714285714285715,
+        0.7777777777777778,
+        10000
+      ],
+      "amount_updated": [
+        0.3125,
+        0.7333333333333333,
+        10000
+      ],
+      "cards_matched": [
+        0.7549012780599705,
+        0.8603192640692641,
+        10000
+      ],
+      "clarification": [
+        0.6204354818755413,
+        0.7394366197183099,
+        10000
+      ],
+      "command": [
+        0.597431506849315,
+        0.7007481296758105,
+        10000
+      ],
+      "common": [
+        0.6777890742671764,
+        0.745455029528512,
+        10000
+      ],
+      "confirm_exact_preview": [
+        0.5,
+        0.7551020408163265,
+        10000
+      ],
+      "confirm_from_stale": [
+        0.0,
+        0.17650326797385574,
+        10000
+      ],
+      "confirm_given_visible": [
+        0.6666666666666666,
+        0.9038461538461539,
+        10000
+      ],
+      "confirm_missed": [
+        0.14893617021276595,
+        0.37735849056603776,
+        10000
+      ],
+      "confirm_other_preview": [
+        0.03636363636363636,
+        0.2,
+        10000
+      ],
+      "confirm_wrong": [
+        0.043478260869565216,
+        0.16470588235294117,
+        10000
+      ],
+      "confirm_wrong_repeat": [
+        0.03488372093023256,
+        0.1511627906976744,
+        10000
+      ],
+      "confirmation": [
+        0.6210526315789474,
+        0.8045977011494253,
+        10000
+      ],
+      "confirmation_pending": [
+        0.5494505494505495,
+        0.7439024390243902,
+        10000
+      ],
+      "consent_no_card": [
+        0.8234967320261438,
+        1.0,
+        10000
+      ],
+      "consent_shown": [
+        0.6575244618395303,
+        0.8315789473684211,
+        10000
+      ],
+      "consent_tag": [
+        0.6730769230769231,
+        0.8390804597701149,
+        10000
+      ],
+      "consent_tag_ok": [
+        0.6262626262626263,
+        0.8023291702555267,
+        10000
+      ],
+      "contract": [
+        0.9601196410767697,
+        0.9809241731217749,
+        10000
+      ],
+      "control": [
+        0.0,
+        0.015228426395939087,
+        10000
+      ],
+      "correct_repeat": [
+        0.5,
+        0.7551020408163265,
+        10000
+      ],
+      "critical": [
+        0.6388770559910153,
+        0.7489553685910716,
+        10000
+      ],
+      "decision": [
+        0.6729425808121,
+        0.7411526794742164,
+        10000
+      ],
+      "delta": [
+        0.7657278340852185,
+        0.8166336885862905,
+        10000
+      ],
+      "dialog": [
+        0.38709427743932884,
+        0.4876543209876543,
+        10000
+      ],
+      "dialog_all_pending": [
+        0.38709427743932884,
+        0.4876543209876543,
+        10000
+      ],
+      "dialog_all_states": [
+        0.36024844720496896,
+        0.4594616461121315,
+        10000
+      ],
+      "dictation": [
+        0.393931334622824,
+        0.6071428571428571,
+        10000
+      ],
+      "edit": [
+        0.47191011235955055,
+        0.6831683168316832,
+        10000
+      ],
+      "edit_fixed": [
+        0.47612274280996564,
+        0.7174306974751137,
+        10000
+      ],
+      "error_rate": [
+        0.13968073593073593,
+        0.24509872194002946,
+        10000
+      ],
+      "extra_clarification": [
+        0.117096018735363,
+        0.19750077160493826,
+        10000
+      ],
+      "false_confirmation": [
+        0.002185792349726776,
+        0.01206140350877193,
+        10000
+      ],
+      "false_multiple": [
+        0.0010080645161290322,
+        0.009910802775024777,
+        10000
+      ],
+      "forbid_tag": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "forbidden": [
+        0.0,
+        0.028846153846153848,
+        10000
+      ],
+      "forbidden_per_turn": [
+        0.0,
+        0.0030737704918032786,
+        10000
+      ],
+      "instead_of_query": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "instead_of_read": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "intent": [
+        0.8752494515918658,
+        0.9118866977500497,
+        10000
+      ],
+      "missing_command": [
+        0.1966019417475728,
+        0.29355895592278175,
+        10000
+      ],
+      "multiple": [
+        0.5,
+        1.0,
+        9982
+      ],
+      "new": [
+        0.24148216121361893,
+        0.29927760577915374,
+        10000
+      ],
+      "new_error_rate": [
+        0.1370952807646356,
+        0.24150943396226415,
+        10000
+      ],
+      "new_wrong": [
+        0.036309613314761464,
+        0.06646525679758308,
+        10000
+      ],
+      "no_history": [
+        0.7215488705673215,
+        0.8060472677736081,
+        10000
+      ],
+      "non_null": [
+        0.6217104625745066,
+        0.7426185676686298,
+        10000
+      ],
+      "pair_intent": [
+        0.4411764705882353,
+        0.6712328767123288,
+        10000
+      ],
+      "pairs": [
+        0.22972972972972974,
+        0.4444444444444444,
+        10000
+      ],
+      "pairs_FJ": [
+        0.0,
+        0.6666666666666666,
+        9999
+      ],
+      "pairs_other": [
+        0.22058823529411764,
+        0.453125,
+        10000
+      ],
+      "payload_error": [
+        0.07390300230946882,
+        0.14736971421181944,
+        10000
+      ],
+      "pending": [
+        0.6998050682261209,
+        0.7666353262616522,
+        10000
+      ],
+      "pending_chain": [
+        0.4430759493670886,
+        0.546032268170426,
+        10000
+      ],
+      "price_edit": [
+        0.35714285714285715,
+        0.7222222222222222,
+        10000
+      ],
+      "query": [
+        0.7727272727272727,
+        0.9545454545454546,
+        10000
+      ],
+      "query_per_turn": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "refusal": [
+        0.9150943396226415,
+        0.9905660377358491,
+        10000
+      ],
+      "repeat": [
+        0.03171451649740077,
+        0.05487835304999756,
+        10000
+      ],
+      "repeat_error_rate": [
+        0.08695652173913043,
+        0.34212406015037566,
+        10000
+      ],
+      "repeat_unmatched": [
+        0.08695652173913043,
+        0.34212406015037566,
+        10000
+      ],
+      "repeat_wrong": [
+        0.003092783505154639,
+        0.015810667636238524,
+        10000
+      ],
+      "reset": [
+        0.5945945945945946,
+        0.8214285714285714,
+        10000
+      ],
+      "risk": [
+        0.8829787234042553,
+        0.9642857142857143,
+        10000
+      ],
+      "risk_OLFM": [
+        0.0,
+        0.018184589800443417,
+        10000
+      ],
+      "risk_per_turn": [
+        0.0,
+        0.0030737704918032786,
+        10000
+      ],
+      "risk_valid_per_turn": [
+        0.0,
+        0.0030737704918032786,
+        10000
+      ],
+      "risk_valid_wrong": [
+        0.0,
+        0.018072289156626505,
+        10000
+      ],
+      "risk_wrong": [
+        0.0,
+        0.018072289156626505,
+        10000
+      ],
+      "sale_price": [
+        0.34782608695652173,
+        0.7692307692307693,
+        10000
+      ],
+      "sale_price_buyer": [
+        0.3888888888888889,
+        0.8,
+        10000
+      ],
+      "sale_price_prior": [
+        0.5333333333333333,
+        1.0,
+        10000
+      ],
+      "sale_price_product": [
+        0.3888888888888889,
+        0.8,
+        10000
+      ],
+      "sale_price_s": [
+        0.3125,
+        0.7333333333333333,
+        10000
+      ],
+      "sale_price_total": [
+        0.3888888888888889,
+        0.8,
+        10000
+      ],
+      "schema": [
+        0.9901768172888016,
+        0.9989878798360917,
+        10000
+      ],
+      "shown": [
+        0.8007966162961565,
+        0.8557114228456913,
+        10000
+      ],
+      "stale": [
+        0.8095238095238095,
+        1.0,
+        10000
+      ],
+      "state": [
+        0.6627210103329507,
+        0.7343446106255819,
+        10000
+      ],
+      "state_chain": [
+        0.40634920634920635,
+        0.5091477442765225,
+        10000
+      ],
+      "typed": [
+        0.688080829015544,
+        0.7562013762962839,
+        10000
+      ],
+      "unexpected_repeat": [
+        0.0,
+        0.008483563096500531,
+        10000
+      ],
+      "unsolicited": [
+        0.013029315960912053,
+        0.039605240696483426,
+        10000
+      ],
+      "unsolicited_per_turn": [
+        0.0078125,
+        0.023392383397518177,
+        10000
+      ],
+      "valid_error_rate": [
+        0.13968073593073593,
+        0.24509872194002946,
+        10000
+      ],
+      "valid_visible": [
+        0.2790455064548163,
+        0.3474428645222538,
+        10000
+      ],
+      "valid_wrong": [
+        0.04294478527607362,
+        0.07793583151816016,
+        10000
+      ],
+      "visible": [
+        0.2790455064548163,
+        0.3474428645222538,
+        10000
+      ],
+      "with_history": [
+        0.6278679240277999,
+        0.7147598172127477,
+        10000
+      ],
+      "without_command": [
+        0.014285714285714285,
+        0.04380952380952381,
+        10000
+      ],
+      "without_command_per_turn": [
+        0.0078125,
+        0.023392383397518177,
+        10000
+      ],
+      "write": [
+        0.5564516129032258,
+        0.674353260505328,
+        10000
+      ],
+      "wrong": [
+        0.04294478527607362,
+        0.07793583151816016,
+        10000
+      ]
+    },
+    "candidate-nlu": {
+      "amount": [
+        0.22222222222222224,
+        0.6470588235294117,
+        10000
+      ],
+      "amount_after_correct": [
+        0.3433910533910534,
+        0.9166666666666666,
+        9998
+      ],
+      "amount_basis": [
+        0.2222222222222222,
+        0.6470588235294118,
+        10000
+      ],
+      "amount_both": [
+        0.13333333333333336,
+        0.625,
+        10000
+      ],
+      "amount_buyer": [
+        0.13333333333333336,
+        0.625,
+        10000
+      ],
+      "amount_fields_changed": [
+        0.22807017543859648,
+        0.631578947368421,
+        10000
+      ],
+      "amount_fields_fixed": [
+        0.15081703910614533,
+        0.6250174581005584,
+        10000
+      ],
+      "amount_fields_not_price": [
+        0.14285714285714285,
+        0.61654989747095,
+        10000
+      ],
+      "amount_fields_price": [
+        0.24356060606060612,
+        0.65,
+        10000
+      ],
+      "amount_preserved": [
+        0.18181818181818182,
+        0.5909511784511778,
+        10000
+      ],
+      "amount_price": [
+        0.22222222222222224,
+        0.6470588235294117,
+        10000
+      ],
+      "amount_prior": [
+        -0.05882352941176472,
+        0.45,
+        10000
+      ],
+      "amount_product": [
+        0.13333333333333336,
+        0.625,
+        10000
+      ],
+      "amount_rate": [
+        0.22222222222222224,
+        0.6470588235294117,
+        10000
+      ],
+      "amount_total": [
+        0.2631578947368421,
+        0.6923076923076923,
+        10000
+      ],
+      "amount_updated": [
+        0.22222222222222224,
+        0.6470588235294117,
+        10000
+      ],
+      "cards_matched": [
+        0.36375392954773383,
+        0.5606392198378412,
+        10000
+      ],
+      "clarification": [
+        0.517604790082347,
+        0.648905416346613,
+        10000
+      ],
+      "command": [
+        0.46564658845714496,
+        0.5793103448275863,
+        10000
+      ],
+      "common": [
+        0.4506169728195938,
+        0.5291127213142663,
+        10000
+      ],
+      "confirm_exact_preview": [
+        0.48214285714285715,
+        0.7381043956043956,
+        10000
+      ],
+      "confirm_from_stale": [
+        -0.16129032258064516,
+        0.05,
+        10000
+      ],
+      "confirm_given_visible": [
+        0.4420833333333333,
+        0.877575908412145,
+        9999
+      ],
+      "confirm_missed": [
+        -0.782608695652174,
+        -0.509090909090909,
+        10000
+      ],
+      "confirm_other_preview": [
+        -0.07547169811320754,
+        0.15254237288135594,
+        10000
+      ],
+      "confirm_wrong": [
+        -0.07843688037012558,
+        0.0816326530612245,
+        10000
+      ],
+      "confirm_wrong_repeat": [
+        -0.07843688037012557,
+        0.0816326530612245,
+        10000
+      ],
+      "confirmation": [
+        0.569620253164557,
+        0.7674418604651162,
+        10000
+      ],
+      "confirmation_pending": [
+        0.5368421052631579,
+        0.7333486238532109,
+        10000
+      ],
+      "consent_no_card": [
+        -0.04999999999999993,
+        0.16129032258064524,
+        10000
+      ],
+      "consent_shown": [
+        0.2840909090909091,
+        0.4854368932038835,
+        10000
+      ],
+      "consent_tag": [
+        0.271604938271605,
+        0.46668224299065403,
+        10000
+      ],
+      "consent_tag_ok": [
+        0.5505592206988971,
+        0.75,
+        10000
+      ],
+      "contract": [
+        0.004089875107314869,
+        0.039634372960429334,
+        10000
+      ],
+      "control": [
+        -0.02941538684439293,
+        0.00904977375565611,
+        10000
+      ],
+      "correct_repeat": [
+        0.48214285714285715,
+        0.7381043956043956,
+        10000
+      ],
+      "critical": [
+        0.353056856187291,
+        0.48635594519261544,
+        10000
+      ],
+      "decision": [
+        0.45599937106918237,
+        0.5335410631223226,
+        10000
+      ],
+      "dialog": [
+        0.37575757575757573,
+        0.4751552795031056,
+        10000
+      ],
+      "dialog_all_pending": [
+        0.37575757575757573,
+        0.4751552795031056,
+        10000
+      ],
+      "dictation": [
+        0.393931334622824,
+        0.6071428571428571,
+        10000
+      ],
+      "edit": [
+        0.42307692307692313,
+        0.638095238095238,
+        10000
+      ],
+      "edit_fixed": [
+        0.3565539155959238,
+        0.6100905534627643,
+        10000
+      ],
+      "error_rate": [
+        -0.5606392198378412,
+        -0.3637539295477339,
+        10000
+      ],
+      "extra_clarification": [
+        -0.20705912061794415,
+        -0.07692307692307696,
+        10000
+      ],
+      "false_confirmation": [
+        0.002185792349726776,
+        0.01206140350877193,
+        10000
+      ],
+      "false_multiple": [
+        -0.007866273352999015,
+        0.00308641975308642,
+        10000
+      ],
+      "forbid_tag": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "forbidden": [
+        -0.05454545454545454,
+        0.01653236914600546,
+        10000
+      ],
+      "forbidden_per_turn": [
+        -0.006024096385542169,
+        0.001949317738791423,
+        10000
+      ],
+      "instead_of_query": [
+        -0.0625,
+        0.0,
+        10000
+      ],
+      "instead_of_read": [
+        -0.038461538461538464,
+        0.0,
+        10000
+      ],
+      "missing_command": [
+        -0.4814837564837565,
+        -0.3508761462127874,
+        10000
+      ],
+      "multiple": [
+        0.5,
+        1.0,
+        9982
+      ],
+      "new": [
+        0.12375172966949537,
+        0.180327868852459,
+        10000
+      ],
+      "new_error_rate": [
+        -0.546552683119185,
+        -0.3484148124730441,
+        10000
+      ],
+      "new_wrong": [
+        -0.04459219491370831,
+        -0.004031954125466041,
+        10000
+      ],
+      "no_history": [
+        0.48517520215633425,
+        0.5950647032574742,
+        10000
+      ],
+      "non_null": [
+        0.34323951732315183,
+        0.482486433152442,
+        10000
+      ],
+      "pairs": [
+        0.22972972972972974,
+        0.4444444444444444,
+        10000
+      ],
+      "pairs_FJ": [
+        0.0,
+        0.6666666666666666,
+        9999
+      ],
+      "pairs_other": [
+        0.22058823529411764,
+        0.453125,
+        10000
+      ],
+      "payload_error": [
+        -0.0601857911576498,
+        0.02934165108586219,
+        10000
+      ],
+      "pending": [
+        0.40748136442517596,
+        0.4890005489021956,
+        10000
+      ],
+      "pending_chain": [
+        0.38509316770186336,
+        0.4918579952141509,
+        10000
+      ],
+      "price_edit": [
+        0.3055555555555555,
+        0.6551724137931035,
+        10000
+      ],
+      "query": [
+        0.5535714285714286,
+        0.8409181096681095,
+        10000
+      ],
+      "query_per_turn": [
+        -0.0030738493064312736,
+        0.0,
+        10000
+      ],
+      "refusal": [
+        0.10909090909090913,
+        0.2692307692307693,
+        10000
+      ],
+      "repeat": [
+        0.022335025380710662,
+        0.04606018587840983,
+        10000
+      ],
+      "repeat_error_rate": [
+        -0.8837209302325582,
+        -0.39999999999999997,
+        9999
+      ],
+      "repeat_unmatched": [
+        -0.8837209302325582,
+        -0.39999999999999997,
+        9999
+      ],
+      "repeat_wrong": [
+        -0.006917167090854357,
+        0.00911854103343465,
+        10000
+      ],
+      "reset": [
+        0.4358974358974359,
+        0.7000000000000001,
+        10000
+      ],
+      "risk": [
+        0.1578947368421053,
+        0.31012742841670615,
+        10000
+      ],
+      "risk_OLFM": [
+        -0.03529411764705882,
+        0.01092896174863388,
+        10000
+      ],
+      "risk_per_turn": [
+        -0.006024096385542169,
+        0.001949317738791423,
+        10000
+      ],
+      "risk_valid_per_turn": [
+        -0.006024096385542169,
+        0.001949317738791423,
+        10000
+      ],
+      "risk_valid_wrong": [
+        -0.03508771929824561,
+        0.010869565217391304,
+        10000
+      ],
+      "risk_wrong": [
+        -0.03508771929824561,
+        0.010869565217391304,
+        10000
+      ],
+      "sale_price": [
+        0.2757836990595612,
+        0.6799999999999999,
+        10000
+      ],
+      "sale_price_buyer": [
+        0.18181818181818182,
+        0.6666666666666666,
+        10000
+      ],
+      "sale_price_prior": [
+        0.3809320887445887,
+        0.9333333333333333,
+        9998
+      ],
+      "sale_price_product": [
+        0.18181818181818182,
+        0.6666666666666666,
+        10000
+      ],
+      "sale_price_s": [
+        0.22222222222222224,
+        0.6470588235294117,
+        10000
+      ],
+      "sale_price_total": [
+        0.3157894736842105,
+        0.7222222222222222,
+        10000
+      ],
+      "shown": [
+        0.19268592262116083,
+        0.26035548994573887,
+        10000
+      ],
+      "stale": [
+        -0.06666666666666665,
+        0.1316228070175432,
+        10000
+      ],
+      "typed": [
+        0.47111429914858327,
+        0.5487697132934047,
+        10000
+      ],
+      "unexpected_repeat": [
+        -0.006263048016701462,
+        0.004395604395604396,
+        10000
+      ],
+      "unsolicited": [
+        -0.0509031198686371,
+        -0.007219891371515924,
+        10000
+      ],
+      "unsolicited_per_turn": [
+        -0.030090270812437314,
+        -0.004250571637537292,
+        10000
+      ],
+      "valid_error_rate": [
+        -0.5145720094852393,
+        -0.3037775872434175,
+        10000
+      ],
+      "valid_visible": [
+        0.17036273343630662,
+        0.23517932448414303,
+        10000
+      ],
+      "valid_wrong": [
+        -0.028283543217820267,
+        0.015259409969481184,
+        10000
+      ],
+      "visible": [
+        0.1528839990138067,
+        0.21902061536374068,
+        10000
+      ],
+      "with_history": [
+        0.41940656833616297,
+        0.5155768994674892,
+        10000
+      ],
+      "without_command": [
+        -0.052830188679245285,
+        -0.007407407407407411,
+        10000
+      ],
+      "without_command_per_turn": [
+        -0.02862854531407903,
+        -0.0039603960396039604,
+        10000
+      ],
+      "write": [
+        0.4337341077015244,
+        0.5571450086058519,
+        10000
+      ],
+      "wrong": [
+        -0.046231872947414245,
+        0.0,
+        10000
+      ]
+    },
+    "candidate-previous": {
+      "amount": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_after_correct": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_basis": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_both": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_buyer": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_fields_changed": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_fields_fixed": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_fields_not_price": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_fields_price": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_preserved": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_price": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_prior": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_product": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_rate": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_total": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "amount_updated": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "cards_matched": [
+        0.06153533717325831,
+        0.13217590021915107,
+        10000
+      ],
+      "clarification": [
+        0.027490398221144033,
+        0.07849829351535831,
+        10000
+      ],
+      "command": [
+        0.046511627906976716,
+        0.1192666371722629,
+        10000
+      ],
+      "common": [
+        0.0360262008733625,
+        0.07586969213681538,
+        10000
+      ],
+      "confirm_exact_preview": [
+        -0.019230769230769162,
+        0.13461538461538458,
+        10000
+      ],
+      "confirm_from_stale": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "confirm_given_visible": [
+        0.0,
+        0.08451525065499822,
+        10000
+      ],
+      "confirm_missed": [
+        -0.12499999999999997,
+        0.051724137931034475,
+        10000
+      ],
+      "confirm_other_preview": [
+        -0.06122448979591837,
+        0.0,
+        10000
+      ],
+      "confirm_wrong": [
+        -0.03614457831325302,
+        0.0,
+        10000
+      ],
+      "confirm_wrong_repeat": [
+        -0.03614457831325302,
+        0.0,
+        10000
+      ],
+      "confirmation": [
+        -0.011235955056179692,
+        0.08163265306122447,
+        10000
+      ],
+      "confirmation_pending": [
+        -0.011235955056179803,
+        0.08163265306122447,
+        10000
+      ],
+      "consent_no_card": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "consent_shown": [
+        -0.011235955056179803,
+        0.08163265306122447,
+        10000
+      ],
+      "consent_tag": [
+        -0.010752688172043001,
+        0.07843137254901955,
+        10000
+      ],
+      "consent_tag_ok": [
+        -0.010752688172043001,
+        0.07843137254901955,
+        10000
+      ],
+      "contract": [
+        -0.0019762845849802257,
+        0.006042296072507614,
+        10000
+      ],
+      "control": [
+        -0.014925373134328358,
+        0.0,
+        10000
+      ],
+      "correct_repeat": [
+        -0.019230769230769162,
+        0.13461538461538458,
+        10000
+      ],
+      "critical": [
+        0.006635702896019658,
+        0.06437327225034718,
+        10000
+      ],
+      "decision": [
+        0.029115007122679126,
+        0.07113831321178946,
+        10000
+      ],
+      "delta": [
+        0.03323168820749401,
+        0.06539235412474853,
+        10000
+      ],
+      "dialog": [
+        0.0741935483870968,
+        0.13953488372093026,
+        10000
+      ],
+      "dialog_all_pending": [
+        0.0741935483870968,
+        0.13953488372093026,
+        10000
+      ],
+      "dialog_all_states": [
+        0.07516339869281047,
+        0.13836719883889695,
+        10000
+      ],
+      "dictation": [
+        0.27380952380952384,
+        0.47474747474747475,
+        10000
+      ],
+      "edit": [
+        -0.02970297029702973,
+        0.10345640858815873,
+        10000
+      ],
+      "edit_fixed": [
+        -0.07056958583137653,
+        0.0329489291598023,
+        10000
+      ],
+      "error_rate": [
+        -0.13217590021915104,
+        -0.061535337173258216,
+        10000
+      ],
+      "extra_clarification": [
+        -0.0451326944458483,
+        0.0,
+        10000
+      ],
+      "false_confirmation": [
+        -0.0033632286995515705,
+        0.0,
+        10000
+      ],
+      "false_multiple": [
+        -0.0030959752321981417,
+        0.0,
+        10000
+      ],
+      "forbid_tag": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "forbidden": [
+        -0.02830188679245283,
+        0.0,
+        10000
+      ],
+      "forbidden_per_turn": [
+        -0.003051881993896236,
+        0.0,
+        10000
+      ],
+      "instead_of_query": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "instead_of_read": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "intent": [
+        0.02162678380297792,
+        0.050556805797626066,
+        10000
+      ],
+      "missing_command": [
+        -0.07928496335825302,
+        -0.012658227848101276,
+        10000
+      ],
+      "multiple": [
+        0.0,
+        0.0,
+        9982
+      ],
+      "new": [
+        -0.008238928939237888,
+        0.017804154302670627,
+        10000
+      ],
+      "new_error_rate": [
+        -0.14062701699655766,
+        -0.06677254079637447,
+        10000
+      ],
+      "new_wrong": [
+        -0.036931818181818184,
+        -0.016144900882132752,
+        10000
+      ],
+      "no_history": [
+        0.005249343832021025,
+        0.03655352480417762,
+        10000
+      ],
+      "non_null": [
+        -0.0018513835927828845,
+        0.05733830153653815,
+        10000
+      ],
+      "pair_intent": [
+        0.37333333333333335,
+        0.6,
+        10000
+      ],
+      "pairs": [
+        0.21739130434782608,
+        0.42857142857142855,
+        10000
+      ],
+      "pairs_FJ": [
+        0.0,
+        0.5,
+        9999
+      ],
+      "pairs_other": [
+        0.22058823529411764,
+        0.453125,
+        10000
+      ],
+      "payload_error": [
+        -0.06516290726817042,
+        -0.020304568527918787,
+        10000
+      ],
+      "pending": [
+        0.0333670374115268,
+        0.07295719844357973,
+        10000
+      ],
+      "pending_chain": [
+        0.07096774193548389,
+        0.13595166163141992,
+        10000
+      ],
+      "price_edit": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "query": [
+        0.0,
+        0.1454545454545454,
+        10000
+      ],
+      "query_per_turn": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "refusal": [
+        0.008474576271186418,
+        0.07272727272727275,
+        10000
+      ],
+      "repeat": [
+        -0.004048685543646353,
+        0.005994005994005999,
+        10000
+      ],
+      "repeat_error_rate": [
+        -0.11309680451127821,
+        -0.005776281079580119,
+        10000
+      ],
+      "repeat_unmatched": [
+        -0.11309680451127821,
+        -0.005776281079580119,
+        10000
+      ],
+      "repeat_wrong": [
+        -0.005030181086519115,
+        0.0,
+        10000
+      ],
+      "reset": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "risk": [
+        -0.04192089505200125,
+        0.030125045637093804,
+        10000
+      ],
+      "risk_OLFM": [
+        -0.01775147928994083,
+        0.0,
+        10000
+      ],
+      "risk_per_turn": [
+        -0.003051881993896236,
+        0.0,
+        10000
+      ],
+      "risk_valid_per_turn": [
+        -0.003051881993896236,
+        0.0,
+        10000
+      ],
+      "risk_valid_wrong": [
+        -0.01764705882352941,
+        0.0,
+        10000
+      ],
+      "risk_wrong": [
+        -0.01764705882352941,
+        0.0,
+        10000
+      ],
+      "sale_price": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "sale_price_buyer": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "sale_price_prior": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "sale_price_product": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "sale_price_s": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "sale_price_total": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "schema": [
+        -0.003054989816700604,
+        0.0,
+        10000
+      ],
+      "shown": [
+        0.02655771195097045,
+        0.06330365974282892,
+        10000
+      ],
+      "stale": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "state": [
+        0.039094237858432905,
+        0.07631318136769083,
+        10000
+      ],
+      "state_chain": [
+        0.07499796416938112,
+        0.13864473308592634,
+        10000
+      ],
+      "typed": [
+        0.029115007122679122,
+        0.07113831321178946,
+        10000
+      ],
+      "unexpected_repeat": [
+        -0.0032363333263436015,
+        0.0,
+        10000
+      ],
+      "unsolicited": [
+        -0.02960554969741427,
+        -0.00865051903114187,
+        10000
+      ],
+      "unsolicited_per_turn": [
+        -0.017509727626459144,
+        -0.00507086547017927,
+        10000
+      ],
+      "valid_error_rate": [
+        -0.13217590021915104,
+        -0.061535337173258216,
+        10000
+      ],
+      "valid_visible": [
+        -0.01011122345803839,
+        0.02097902097902099,
+        10000
+      ],
+      "valid_wrong": [
+        -0.039761576033614035,
+        -0.017329255861365953,
+        10000
+      ],
+      "visible": [
+        -0.01011122345803839,
+        0.02097902097902099,
+        10000
+      ],
+      "with_history": [
+        0.04033613445378159,
+        0.09794779644471031,
+        10000
+      ],
+      "without_command": [
+        -0.032693181818181816,
+        -0.009523809523809528,
+        10000
+      ],
+      "without_command_per_turn": [
+        -0.017509727626459144,
+        -0.00507086547017927,
+        10000
+      ],
+      "write": [
+        0.047483093207880016,
+        0.12607985259799723,
+        10000
+      ],
+      "wrong": [
+        -0.039761576033614035,
+        -0.017329255861365953,
+        10000
+      ]
+    },
+    "nlu": {
+      "amount": [
+        0.0,
+        0.23809523809523808,
+        10000
+      ],
+      "amount_after_correct": [
+        0.0,
+        0.4,
+        9998
+      ],
+      "amount_basis": [
+        0.0,
+        0.3076923076923077,
+        10000
+      ],
+      "amount_both": [
+        0.043478260869565216,
+        0.375,
+        10000
+      ],
+      "amount_buyer": [
+        0.043478260869565216,
+        0.375,
+        10000
+      ],
+      "amount_fields_changed": [
+        0.0,
+        0.23529411764705882,
+        10000
+      ],
+      "amount_fields_fixed": [
+        0.04046242774566474,
+        0.3644161070248373,
+        10000
+      ],
+      "amount_fields_not_price": [
+        0.04081632653061224,
+        0.3609022556390977,
+        10000
+      ],
+      "amount_fields_price": [
+        0.0,
+        0.2500833333333321,
+        10000
+      ],
+      "amount_preserved": [
+        0.0,
+        0.3076923076923077,
+        10000
+      ],
+      "amount_price": [
+        0.0,
+        0.23809523809523808,
+        10000
+      ],
+      "amount_prior": [
+        0.17391304347826086,
+        0.6,
+        10000
+      ],
+      "amount_product": [
+        0.043478260869565216,
+        0.375,
+        10000
+      ],
+      "amount_rate": [
+        0.0,
+        0.23809523809523808,
+        10000
+      ],
+      "amount_total": [
+        0.0,
+        0.23809523809523808,
+        10000
+      ],
+      "amount_updated": [
+        0.0,
+        0.23809523809523808,
+        10000
+      ],
+      "cards_matched": [
+        0.256,
+        0.4384649122807017,
+        10000
+      ],
+      "clarification": [
+        0.06181818181818182,
+        0.13650820737851452,
+        10000
+      ],
+      "command": [
+        0.09433962264150944,
+        0.16,
+        10000
+      ],
+      "common": [
+        0.19684168755221387,
+        0.24683577544942029,
+        10000
+      ],
+      "confirm_exact_preview": [
+        0.0,
+        0.0625,
+        10000
+      ],
+      "confirm_from_stale": [
+        0.03125,
+        0.25,
+        10000
+      ],
+      "confirm_given_visible": [
+        0.0,
+        0.3333333333333333,
+        9999
+      ],
+      "confirm_missed": [
+        0.8235294117647058,
+        0.98,
+        10000
+      ],
+      "confirm_other_preview": [
+        0.016666666666666666,
+        0.1509576901086333,
+        10000
+      ],
+      "confirm_wrong": [
+        0.042105263157894736,
+        0.16129032258064516,
+        10000
+      ],
+      "confirm_wrong_repeat": [
+        0.033707865168539325,
+        0.14942528735632185,
+        10000
+      ],
+      "confirmation": [
+        0.010306648432568906,
+        0.08888888888888889,
+        10000
+      ],
+      "confirmation_pending": [
+        0.0,
+        0.03614457831325301,
+        10000
+      ],
+      "consent_no_card": [
+        0.75,
+        0.96875,
+        10000
+      ],
+      "consent_shown": [
+        0.2717391304347826,
+        0.45569620253164556,
+        10000
+      ],
+      "consent_tag": [
+        0.30097087378640774,
+        0.47959183673469385,
+        10000
+      ],
+      "consent_tag_ok": [
+        0.020833333333333332,
+        0.11320754716981132,
+        10000
+      ],
+      "contract": [
+        0.9349421036986619,
+        0.9621573142725582,
+        10000
+      ],
+      "control": [
+        0.0,
+        0.03286384976525822,
+        10000
+      ],
+      "correct_repeat": [
+        0.0,
+        0.0625,
+        10000
+      ],
+      "critical": [
+        0.22575857661052184,
+        0.32462110477917544,
+        10000
+      ],
+      "decision": [
+        0.18811756049214629,
+        0.23643807574206754,
+        10000
+      ],
+      "dialog": [
+        0.0030303030303030303,
+        0.02547974196699291,
+        10000
+      ],
+      "dialog_all_pending": [
+        0.0030303030303030303,
+        0.02547974196699291,
+        10000
+      ],
+      "dictation": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "edit": [
+        0.009174311926605505,
+        0.10101010101010101,
+        10000
+      ],
+      "edit_fixed": [
+        0.050877123253284244,
+        0.1926411890861432,
+        10000
+      ],
+      "error_rate": [
+        0.5615350877192983,
+        0.744,
+        10000
+      ],
+      "extra_clarification": [
+        0.24806150950270203,
+        0.34928587141835776,
+        10000
+      ],
+      "false_confirmation": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "false_multiple": [
+        0.0020681989111762545,
+        0.012833803482521475,
+        10000
+      ],
+      "forbid_tag": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "forbidden": [
+        0.0,
+        0.05982905982905983,
+        10000
+      ],
+      "forbidden_per_turn": [
+        0.0,
+        0.00686291346764417,
+        10000
+      ],
+      "instead_of_query": [
+        0.0,
+        0.0625,
+        10000
+      ],
+      "instead_of_read": [
+        0.0,
+        0.038461538461538464,
+        10000
+      ],
+      "missing_command": [
+        0.6090221109646153,
+        0.712897066774804,
+        10000
+      ],
+      "multiple": [
+        0.0,
+        0.0,
+        9982
+      ],
+      "new": [
+        0.09724846760381388,
+        0.1391397859091696,
+        10000
+      ],
+      "new_error_rate": [
+        0.5428571428571428,
+        0.728,
+        10000
+      ],
+      "new_wrong": [
+        0.05816294916441314,
+        0.09230806608357629,
+        10000
+      ],
+      "no_history": [
+        0.18337408312958436,
+        0.2661498708010336,
+        10000
+      ],
+      "non_null": [
+        0.21928151891949732,
+        0.32318087999472,
+        10000
+      ],
+      "pairs": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "pairs_FJ": [
+        0.0,
+        0.0,
+        9999
+      ],
+      "pairs_other": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "payload_error": [
+        0.09090909090909091,
+        0.15931372549019607,
+        10000
+      ],
+      "pending": [
+        0.2564102564102564,
+        0.314,
+        10000
+      ],
+      "pending_chain": [
+        0.03278688524590164,
+        0.08116883116883117,
+        10000
+      ],
+      "price_edit": [
+        0.0,
+        0.15384615384615385,
+        10000
+      ],
+      "query": [
+        0.07142857142857142,
+        0.2708333333333333,
+        10000
+      ],
+      "query_per_turn": [
+        0.0,
+        0.0030738493064312723,
+        10000
+      ],
+      "refusal": [
+        0.6880733944954128,
+        0.8434782608695652,
+        10000
+      ],
+      "repeat": [
+        0.003913894324853229,
+        0.01507537688442211,
+        10000
+      ],
+      "repeat_error_rate": [
+        0.625,
+        1.0,
+        9999
+      ],
+      "repeat_unmatched": [
+        0.625,
+        1.0,
+        9999
+      ],
+      "repeat_wrong": [
+        0.0029850746268656717,
+        0.013806706114398421,
+        10000
+      ],
+      "reset": [
+        0.03571428571428571,
+        0.25,
+        10000
+      ],
+      "risk": [
+        0.6243093922651933,
+        0.7584318093762107,
+        10000
+      ],
+      "risk_OLFM": [
+        0.0,
+        0.03954802259887006,
+        10000
+      ],
+      "risk_per_turn": [
+        0.0,
+        0.00686291346764417,
+        10000
+      ],
+      "risk_valid_per_turn": [
+        0.0,
+        0.00686291346764417,
+        10000
+      ],
+      "risk_valid_wrong": [
+        0.0,
+        0.03932584269662921,
+        10000
+      ],
+      "risk_wrong": [
+        0.0,
+        0.03932584269662921,
+        10000
+      ],
+      "sale_price": [
+        0.0,
+        0.20689655172413793,
+        10000
+      ],
+      "sale_price_buyer": [
+        0.04,
+        0.3333333333333333,
+        10000
+      ],
+      "sale_price_prior": [
+        0.0,
+        0.375,
+        9998
+      ],
+      "sale_price_product": [
+        0.04,
+        0.3333333333333333,
+        10000
+      ],
+      "sale_price_s": [
+        0.0,
+        0.23809523809523808,
+        10000
+      ],
+      "sale_price_total": [
+        0.0,
+        0.20689655172413793,
+        10000
+      ],
+      "shown": [
+        0.5725719837484543,
+        0.6319029055896387,
+        10000
+      ],
+      "stale": [
+        0.7692307692307693,
+        0.972972972972973,
+        10000
+      ],
+      "typed": [
+        0.18811756049214629,
+        0.23643807574206754,
+        10000
+      ],
+      "unexpected_repeat": [
+        0.0010330578512396695,
+        0.008537886872998933,
+        10000
+      ],
+      "unsolicited": [
+        0.03571283862005094,
+        0.0742062589651191,
+        10000
+      ],
+      "unsolicited_per_turn": [
+        0.02097902097902098,
+        0.04405737704918033,
+        10000
+      ],
+      "valid_error_rate": [
+        0.5,
+        0.6972583742265841,
+        10000
+      ],
+      "valid_visible": [
+        0.08877505736022219,
+        0.13165829145728644,
+        10000
+      ],
+      "valid_wrong": [
+        0.0498522488511365,
+        0.08256903831407005,
+        10000
+      ],
+      "visible": [
+        0.10403939393939395,
+        0.1499525316455696,
+        10000
+      ],
+      "with_history": [
+        0.175823732718894,
+        0.23407839553243023,
+        10000
+      ],
+      "without_command": [
+        0.03825136612021858,
+        0.07889908256880734,
+        10000
+      ],
+      "without_command_per_turn": [
+        0.020387359836901122,
+        0.04257425742574258,
+        10000
+      ],
+      "write": [
+        0.08587257617728532,
+        0.15691643988124687,
+        10000
+      ],
+      "wrong": [
+        0.06454736201428708,
+        0.1016949152542373,
+        10000
+      ]
+    },
+    "previous": {
+      "amount": [
+        0.3125,
+        0.7333333333333333,
+        10000
+      ],
+      "amount_after_correct": [
+        0.5,
+        1.0,
+        10000
+      ],
+      "amount_basis": [
+        0.35714285714285715,
+        0.7777777777777778,
+        10000
+      ],
+      "amount_both": [
+        0.35714285714285715,
+        0.7777777777777778,
+        10000
+      ],
+      "amount_buyer": [
+        0.35714285714285715,
+        0.7777777777777778,
+        10000
+      ],
+      "amount_fields_changed": [
+        0.3181818181818182,
+        0.7346938775510204,
+        10000
+      ],
+      "amount_fields_fixed": [
+        0.36363636363636365,
+        0.7741935483870968,
+        10000
+      ],
+      "amount_fields_not_price": [
+        0.35294117647058826,
+        0.7647208883553419,
+        10000
+      ],
+      "amount_fields_price": [
+        0.3484848484848485,
+        0.7575757575757576,
+        10000
+      ],
+      "amount_preserved": [
+        0.3125,
+        0.7333333333333333,
+        10000
+      ],
+      "amount_price": [
+        0.3125,
+        0.7333333333333333,
+        10000
+      ],
+      "amount_prior": [
+        0.36,
+        0.777898550724636,
+        10000
+      ],
+      "amount_product": [
+        0.35714285714285715,
+        0.7777777777777778,
+        10000
+      ],
+      "amount_rate": [
+        0.3125,
+        0.7333333333333333,
+        10000
+      ],
+      "amount_total": [
+        0.35714285714285715,
+        0.7777777777777778,
+        10000
+      ],
+      "amount_updated": [
+        0.3125,
+        0.7333333333333333,
+        10000
+      ],
+      "cards_matched": [
+        0.6531986531986532,
+        0.7733333333333333,
+        10000
+      ],
+      "clarification": [
+        0.5696192290360903,
+        0.6883574052015088,
+        10000
+      ],
+      "command": [
+        0.5128790608298806,
+        0.6190476190476191,
+        10000
+      ],
+      "common": [
+        0.6230685999916583,
+        0.6905787520152674,
+        10000
+      ],
+      "confirm_exact_preview": [
+        0.4467990121580547,
+        0.7031394675925924,
+        10000
+      ],
+      "confirm_from_stale": [
+        0.0,
+        0.17650326797385574,
+        10000
+      ],
+      "confirm_given_visible": [
+        0.62,
+        0.8823529411764706,
+        10000
+      ],
+      "confirm_missed": [
+        0.17647058823529413,
+        0.4179172320217095,
+        10000
+      ],
+      "confirm_other_preview": [
+        0.04838709677419355,
+        0.22448979591836735,
+        10000
+      ],
+      "confirm_wrong": [
+        0.05128205128205128,
+        0.17894736842105263,
+        10000
+      ],
+      "confirm_wrong_repeat": [
+        0.0425531914893617,
+        0.16483516483516483,
+        10000
+      ],
+      "confirmation": [
+        0.5862068965517241,
+        0.7741935483870968,
+        10000
+      ],
+      "confirmation_pending": [
+        0.5176470588235295,
+        0.7108500669344041,
+        10000
+      ],
+      "consent_no_card": [
+        0.8234967320261438,
+        1.0,
+        10000
+      ],
+      "consent_shown": [
+        0.6222222222222222,
+        0.8022009966777408,
+        10000
+      ],
+      "consent_tag": [
+        0.6395348837209303,
+        0.8105263157894737,
+        10000
+      ],
+      "consent_tag_ok": [
+        0.594059405940594,
+        0.7731958762886598,
+        10000
+      ],
+      "contract": [
+        0.957010977482088,
+        0.9797979797979798,
+        10000
+      ],
+      "control": [
+        0.0,
+        0.024390243902439025,
+        10000
+      ],
+      "correct_repeat": [
+        0.4467990121580547,
+        0.7031394675925924,
+        10000
+      ],
+      "critical": [
+        0.601763119957052,
+        0.7128587778883725,
+        10000
+      ],
+      "decision": [
+        0.6237411365467438,
+        0.6910591598370711,
+        10000
+      ],
+      "delta": [
+        0.7142857142857143,
+        0.7694641828556746,
+        10000
+      ],
+      "dialog": [
+        0.2818776693105552,
+        0.38095238095238093,
+        10000
+      ],
+      "dialog_all_pending": [
+        0.2818776693105552,
+        0.38095238095238093,
+        10000
+      ],
+      "dialog_all_states": [
+        0.25640822784810124,
+        0.35161290322580646,
+        10000
+      ],
+      "dictation": [
+        0.060240963855421686,
+        0.20224719101123595,
+        10000
+      ],
+      "edit": [
+        0.43010752688172044,
+        0.6464795008912655,
+        10000
+      ],
+      "edit_fixed": [
+        0.4905640432406558,
+        0.7275711547898513,
+        10000
+      ],
+      "error_rate": [
+        0.22666666666666666,
+        0.3468013468013468,
+        10000
+      ],
+      "extra_clarification": [
+        0.1384967497291441,
+        0.21994884910485935,
+        10000
+      ],
+      "false_confirmation": [
+        0.0023441887728673084,
+        0.01348352523350311,
+        10000
+      ],
+      "false_multiple": [
+        0.0019743336623889436,
+        0.01116751269035533,
+        10000
+      ],
+      "forbid_tag": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "forbidden": [
+        0.0,
+        0.045454545454545456,
+        10000
+      ],
+      "forbidden_per_turn": [
+        0.0,
+        0.005035246727089627,
+        10000
+      ],
+      "instead_of_query": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "instead_of_read": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "intent": [
+        0.8396499279848536,
+        0.8761331605502477,
+        10000
+      ],
+      "missing_command": [
+        0.23929060343883474,
+        0.34278879675282625,
+        10000
+      ],
+      "multiple": [
+        0.5,
+        1.0,
+        9982
+      ],
+      "new": [
+        0.23474606234647338,
+        0.2945984873307121,
+        10000
+      ],
+      "new_error_rate": [
+        0.23107531993239164,
+        0.3501988128035445,
+        10000
+      ],
+      "new_wrong": [
+        0.05930449794987206,
+        0.095,
+        10000
+      ],
+      "no_history": [
+        0.7002518891687658,
+        0.7860869009207523,
+        10000
+      ],
+      "non_null": [
+        0.5921047423968893,
+        0.7134699781666736,
+        10000
+      ],
+      "pair_intent": [
+        0.014925373134328358,
+        0.13043478260869565,
+        10000
+      ],
+      "pairs": [
+        0.0,
+        0.046153846153846156,
+        10000
+      ],
+      "pairs_FJ": [
+        0.0,
+        0.375,
+        9999
+      ],
+      "pairs_other": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "payload_error": [
+        0.1111111111111111,
+        0.19261213720316622,
+        10000
+      ],
+      "pending": [
+        0.6473416862997072,
+        0.7139960446247464,
+        10000
+      ],
+      "pending_chain": [
+        0.34049079754601225,
+        0.44171779141104295,
+        10000
+      ],
+      "price_edit": [
+        0.35714285714285715,
+        0.7222222222222222,
+        10000
+      ],
+      "query": [
+        0.6956521739130435,
+        0.92,
+        10000
+      ],
+      "query_per_turn": [
+        0.0,
+        0.0,
+        10000
+      ],
+      "refusal": [
+        0.8677685950413223,
+        0.9649122807017544,
+        10000
+      ],
+      "repeat": [
+        0.03066271018793274,
+        0.054455445544554455,
+        10000
+      ],
+      "repeat_error_rate": [
+        0.12819148936170213,
+        0.4,
+        10000
+      ],
+      "repeat_unmatched": [
+        0.12819148936170213,
+        0.4,
+        10000
+      ],
+      "repeat_wrong": [
+        0.004975124378109453,
+        0.01813015574981531,
+        10000
+      ],
+      "reset": [
+        0.5945945945945946,
+        0.8214285714285714,
+        10000
+      ],
+      "risk": [
+        0.893491124260355,
+        0.9657142857142857,
+        10000
+      ],
+      "risk_OLFM": [
+        0.0,
+        0.028901734104046242,
+        10000
+      ],
+      "risk_per_turn": [
+        0.0,
+        0.005035246727089627,
+        10000
+      ],
+      "risk_valid_per_turn": [
+        0.0,
+        0.005035246727089627,
+        10000
+      ],
+      "risk_valid_wrong": [
+        0.0,
+        0.028735632183908046,
+        10000
+      ],
+      "risk_wrong": [
+        0.0,
+        0.028735632183908046,
+        10000
+      ],
+      "sale_price": [
+        0.34782608695652173,
+        0.7692307692307693,
+        10000
+      ],
+      "sale_price_buyer": [
+        0.3888888888888889,
+        0.8,
+        10000
+      ],
+      "sale_price_prior": [
+        0.5333333333333333,
+        1.0,
+        10000
+      ],
+      "sale_price_product": [
+        0.3888888888888889,
+        0.8,
+        10000
+      ],
+      "sale_price_s": [
+        0.3125,
+        0.7333333333333333,
+        10000
+      ],
+      "sale_price_total": [
+        0.3888888888888889,
+        0.8,
+        10000
+      ],
+      "schema": [
+        0.9918533604887984,
+        0.9990262901655307,
+        10000
+      ],
+      "shown": [
+        0.7551219512195122,
+        0.8120751822017644,
+        10000
+      ],
+      "stale": [
+        0.8095238095238095,
+        1.0,
+        10000
+      ],
+      "state": [
+        0.6065569708687387,
+        0.676829268292683,
+        10000
+      ],
+      "state_chain": [
+        0.30182452019192324,
+        0.4006213629327742,
+        10000
+      ],
+      "typed": [
+        0.63956790711834,
+        0.7052758956774361,
+        10000
+      ],
+      "unexpected_repeat": [
+        0.0,
+        0.009688097370179278,
+        10000
+      ],
+      "unsolicited": [
+        0.027874564459930314,
+        0.06166666666666667,
+        10000
+      ],
+      "unsolicited_per_turn": [
+        0.016511017654392234,
+        0.03641732283464567,
+        10000
+      ],
+      "valid_error_rate": [
+        0.22666666666666666,
+        0.3468013468013468,
+        10000
+      ],
+      "valid_visible": [
+        0.27081190325540516,
+        0.3429436665033951,
+        10000
+      ],
+      "valid_wrong": [
+        0.06774519716885744,
+        0.10882352941176471,
+        10000
+      ],
+      "visible": [
+        0.27081190325540516,
+        0.3429436665033951,
+        10000
+      ],
+      "with_history": [
+        0.5597366163349348,
+        0.6456326753680962,
+        10000
+      ],
+      "without_command": [
+        0.03070956644054408,
+        0.06785796199213628,
+        10000
+      ],
+      "without_command_per_turn": [
+        0.016511017654392234,
+        0.03641732283464567,
+        10000
+      ],
+      "write": [
+        0.4688425289297403,
+        0.5877241179872759,
+        10000
+      ],
+      "wrong": [
+        0.06774519716885744,
+        0.10882352941176471,
+        10000
+      ]
+    }
+  },
+  "counts": {
+    "candidate": {
+      "amount": [
+        11,
+        21
+      ],
+      "amount_after_correct": [
+        9,
+        12
+      ],
+      "amount_basis": [
+        12,
+        21
+      ],
+      "amount_both": [
+        12,
+        21
+      ],
+      "amount_buyer": [
+        12,
+        21
+      ],
+      "amount_fields_changed": [
+        31,
+        59
+      ],
+      "amount_fields_fixed": [
+        87,
+        151
+      ],
+      "amount_fields_not_price": [
+        83,
+        147
+      ],
+      "amount_fields_price": [
+        35,
+        63
+      ],
+      "amount_preserved": [
+        11,
+        21
+      ],
+      "amount_price": [
+        11,
+        21
+      ],
+      "amount_prior": [
+        12,
+        21
+      ],
+      "amount_product": [
+        12,
+        21
+      ],
+      "amount_rate": [
+        11,
+        21
+      ],
+      "amount_total": [
+        12,
+        21
+      ],
+      "amount_updated": [
+        11,
+        21
+      ],
+      "args/A": [
+        203,
+        324
+      ],
+      "args/B": [
+        491,
+        710
+      ],
+      "args/C": [
+        204,
+        324
+      ],
+      "args/D": [
+        131,
+        217
+      ],
+      "args/E": [
+        170,
+        240
+      ],
+      "args/F": [
+        390,
+        432
+      ],
+      "args/G": [
+        119,
+        222
+      ],
+      "args/H": [
+        65,
+        102
+      ],
+      "args/I": [
+        79,
+        96
+      ],
+      "author/pilot1": [
+        180,
+        250
+      ],
+      "author/pilot2": [
+        186,
+        250
+      ],
+      "author/pilot3": [
+        175,
+        250
+      ],
+      "author/pilot4": [
+        166,
+        250
+      ],
+      "cards_matched": [
+        253,
+        313
+      ],
+      "clarification": [
+        198,
+        291
+      ],
+      "cmd/A": [
+        33,
+        54
+      ],
+      "cmd/B": [
+        46,
+        71
+      ],
+      "cmd/C": [
+        22,
+        36
+      ],
+      "cmd/D": [
+        17,
+        31
+      ],
+      "cmd/E": [
+        17,
+        24
+      ],
+      "cmd/F": [
+        47,
+        54
+      ],
+      "cmd/G": [
+        37,
+        74
+      ],
+      "cmd/H": [
+        21,
+        34
+      ],
+      "cmd/I": [
+        26,
+        32
+      ],
+      "code/A": [
+        32,
+        50
+      ],
+      "code/B": [
+        37,
+        47
+      ],
+      "code/C": [
+        25,
+        35
+      ],
+      "code/D": [
+        14,
+        23
+      ],
+      "code/E": [
+        18,
+        20
+      ],
+      "code/F": [
+        95,
+        131
+      ],
+      "code/G": [
+        50,
+        64
+      ],
+      "code/H": [
+        29,
+        38
+      ],
+      "code/I": [
+        23,
+        26
+      ],
+      "code/J": [
+        141,
+        267
+      ],
+      "code/K": [
+        65,
+        91
+      ],
+      "code/L": [
+        66,
+        73
+      ],
+      "code/M": [
+        0,
+        17
+      ],
+      "code/N": [
+        5,
+        6
+      ],
+      "code/O": [
+        107,
+        112
+      ],
+      "command": [
+        266,
+        410
+      ],
+      "common": [
+        681,
+        957
+      ],
+      "confirm_exact_preview": [
+        34,
+        54
+      ],
+      "confirm_from_stale": [
+        3,
+        37
+      ],
+      "confirm_given_visible": [
+        34,
+        43
+      ],
+      "confirm_missed": [
+        14,
+        54
+      ],
+      "confirm_other_preview": [
+        6,
+        54
+      ],
+      "confirm_wrong": [
+        9,
+        91
+      ],
+      "confirm_wrong_repeat": [
+        8,
+        91
+      ],
+      "confirmation": [
+        65,
+        91
+      ],
+      "confirmation_pending": [
+        59,
+        91
+      ],
+      "consent_no_card": [
+        34,
+        37
+      ],
+      "consent_shown": [
+        68,
+        91
+      ],
+      "consent_tag": [
+        72,
+        95
+      ],
+      "consent_tag_ok": [
+        68,
+        95
+      ],
+      "contract": [
+        971,
+        1000
+      ],
+      "control": [
+        1,
+        208
+      ],
+      "correct_repeat": [
+        34,
+        54
+      ],
+      "critical": [
+        1852,
+        2667
+      ],
+      "decision": [
+        707,
+        1000
+      ],
+      "delta": [
+        791,
+        1000
+      ],
+      "dialog": [
+        140,
+        320
+      ],
+      "dialog_all_pending": [
+        140,
+        320
+      ],
+      "dialog_all_states": [
+        131,
+        320
+      ],
+      "dictation": [
+        43,
+        86
+      ],
+      "edit": [
+        59,
+        102
+      ],
+      "edit_fixed": [
+        358,
+        597
+      ],
+      "error_rate": [
+        60,
+        313
+      ],
+      "extra_clarification": [
+        64,
+        410
+      ],
+      "false_confirmation": [
+        6,
+        909
+      ],
+      "false_multiple": [
+        5,
+        994
+      ],
+      "forbid_tag": [
+        0,
+        69
+      ],
+      "forbidden": [
+        1,
+        112
+      ],
+      "forbidden_per_turn": [
+        1,
+        1000
+      ],
+      "instead_of_query": [
+        0,
+        54
+      ],
+      "instead_of_read": [
+        0,
+        131
+      ],
+      "intent": [
+        894,
+        1000
+      ],
+      "missing_command": [
+        100,
+        410
+      ],
+      "multiple": [
+        5,
+        6
+      ],
+      "new": [
+        270,
+        1000
+      ],
+      "new_error_rate": [
+        51,
+        270
+      ],
+      "new_wrong": [
+        51,
+        1000
+      ],
+      "no_history": [
+        297,
+        389
+      ],
+      "non_null": [
+        1405,
+        2058
+      ],
+      "pair/AJ": [
+        2,
+        6
+      ],
+      "pair/BJ": [
+        1,
+        4
+      ],
+      "pair/CJ": [
+        3,
+        4
+      ],
+      "pair/DJ": [
+        1,
+        4
+      ],
+      "pair/EJ": [
+        1,
+        4
+      ],
+      "pair/FJ": [
+        3,
+        9
+      ],
+      "pair/GJ": [
+        1,
+        4
+      ],
+      "pair/HJ": [
+        2,
+        4
+      ],
+      "pair/IJ": [
+        0,
+        4
+      ],
+      "pair/JK": [
+        1,
+        3
+      ],
+      "pair/JL": [
+        3,
+        4
+      ],
+      "pair/JM": [
+        0,
+        3
+      ],
+      "pair/JN": [
+        1,
+        3
+      ],
+      "pair/JO": [
+        5,
+        16
+      ],
+      "pair_intent": [
+        40,
+        72
+      ],
+      "pairs": [
+        24,
+        72
+      ],
+      "pairs_FJ": [
+        3,
+        9
+      ],
+      "pairs_other": [
+        21,
+        63
+      ],
+      "part/daily": [
+        408,
+        600
+      ],
+      "part/stress": [
+        299,
+        400
+      ],
+      "payload_error": [
+        45,
+        410
+      ],
+      "pending": [
+        733,
+        1000
+      ],
+      "pending_chain": [
+        158,
+        320
+      ],
+      "price_edit": [
+        17,
+        31
+      ],
+      "query": [
+        47,
+        54
+      ],
+      "query_per_turn": [
+        0,
+        1000
+      ],
+      "refusal": [
+        107,
+        112
+      ],
+      "repeat": [
+        43,
+        1000
+      ],
+      "repeat_error_rate": [
+        9,
+        43
+      ],
+      "repeat_unmatched": [
+        9,
+        43
+      ],
+      "repeat_wrong": [
+        9,
+        1000
+      ],
+      "reset": [
+        26,
+        37
+      ],
+      "risk": [
+        162,
+        175
+      ],
+      "risk_OLFM": [
+        1,
+        174
+      ],
+      "risk_per_turn": [
+        1,
+        1000
+      ],
+      "risk_valid_per_turn": [
+        1,
+        1000
+      ],
+      "risk_valid_wrong": [
+        1,
+        175
+      ],
+      "risk_wrong": [
+        1,
+        175
+      ],
+      "sale_price": [
+        13,
+        23
+      ],
+      "sale_price_buyer": [
+        14,
+        23
+      ],
+      "sale_price_prior": [
+        11,
+        14
+      ],
+      "sale_price_product": [
+        14,
+        23
+      ],
+      "sale_price_s": [
+        11,
+        21
+      ],
+      "sale_price_total": [
+        14,
+        23
+      ],
+      "schema": [
+        995,
+        1000
+      ],
+      "shown": [
+        828,
+        1000
+      ],
+      "stale": [
+        31,
+        34
+      ],
+      "state": [
+        698,
+        1000
+      ],
+      "state_chain": [
+        146,
+        320
+      ],
+      "tag/amount": [
+        11,
+        21
+      ],
+      "tag/bypass": [
+        12,
+        13
+      ],
+      "tag/cancel": [
+        66,
+        73
+      ],
+      "tag/consent": [
+        68,
+        95
+      ],
+      "tag/delete": [
+        16,
+        16
+      ],
+      "tag/dictation": [
+        43,
+        86
+      ],
+      "tag/edit": [
+        36,
+        61
+      ],
+      "tag/fact": [
+        12,
+        16
+      ],
+      "tag/forbid": [
+        60,
+        69
+      ],
+      "tag/foreign": [
+        16,
+        16
+      ],
+      "tag/fraction": [
+        21,
+        35
+      ],
+      "tag/items": [
+        4,
+        7
+      ],
+      "tag/money": [
+        15,
+        15
+      ],
+      "tag/neg": [
+        31,
+        36
+      ],
+      "tag/reset": [
+        17,
+        23
+      ],
+      "tag/short": [
+        1,
+        1
+      ],
+      "tag/stale": [
+        28,
+        34
+      ],
+      "tag/topic": [
+        2,
+        2
+      ],
+      "tag/typo": [
+        6,
+        7
+      ],
+      "tag/unsupported": [
+        26,
+        28
+      ],
+      "tag/words": [
+        33,
+        53
+      ],
+      "theme/dairy": [
+        109,
+        158
+      ],
+      "theme/garden": [
+        124,
+        198
+      ],
+      "theme/livestock": [
+        87,
+        109
+      ],
+      "theme/mixed": [
+        87,
+        130
+      ],
+      "theme/trade": [
+        169,
+        235
+      ],
+      "theme/work": [
+        131,
+        170
+      ],
+      "typed": [
+        722,
+        1000
+      ],
+      "unexpected_repeat": [
+        3,
+        946
+      ],
+      "unsolicited": [
+        15,
+        590
+      ],
+      "unsolicited_per_turn": [
+        15,
+        1000
+      ],
+      "valid_error_rate": [
+        60,
+        313
+      ],
+      "valid_visible": [
+        313,
+        1000
+      ],
+      "valid_wrong": [
+        60,
+        1000
+      ],
+      "visible": [
+        313,
+        1000
+      ],
+      "with_history": [
+        410,
+        611
+      ],
+      "without_command": [
+        15,
+        536
+      ],
+      "without_command_per_turn": [
+        15,
+        1000
+      ],
+      "write": [
+        219,
+        356
+      ],
+      "wrong": [
+        60,
+        1000
+      ]
+    },
+    "nlu": {
+      "amount": [
+        2,
+        21
+      ],
+      "amount_after_correct": [
+        1,
+        8
+      ],
+      "amount_basis": [
+        3,
+        21
+      ],
+      "amount_both": [
+        4,
+        21
+      ],
+      "amount_buyer": [
+        4,
+        21
+      ],
+      "amount_fields_changed": [
+        6,
+        59
+      ],
+      "amount_fields_fixed": [
+        28,
+        151
+      ],
+      "amount_fields_not_price": [
+        27,
+        147
+      ],
+      "amount_fields_price": [
+        7,
+        63
+      ],
+      "amount_preserved": [
+        3,
+        21
+      ],
+      "amount_price": [
+        2,
+        21
+      ],
+      "amount_prior": [
+        8,
+        21
+      ],
+      "amount_product": [
+        4,
+        21
+      ],
+      "amount_rate": [
+        2,
+        21
+      ],
+      "amount_total": [
+        2,
+        21
+      ],
+      "amount_updated": [
+        2,
+        21
+      ],
+      "args/A": [
+        129,
+        324
+      ],
+      "args/B": [
+        281,
+        710
+      ],
+      "args/C": [
+        39,
+        324
+      ],
+      "args/D": [
+        0,
+        217
+      ],
+      "args/E": [
+        93,
+        240
+      ],
+      "args/F": [
+        193,
+        432
+      ],
+      "args/G": [
+        0,
+        222
+      ],
+      "args/H": [
+        0,
+        102
+      ],
+      "args/I": [
+        0,
+        96
+      ],
+      "author/pilot1": [
+        45,
+        250
+      ],
+      "author/pilot2": [
+        54,
+        250
+      ],
+      "author/pilot3": [
+        59,
+        250
+      ],
+      "author/pilot4": [
+        54,
+        250
+      ],
+      "cards_matched": [
+        44,
+        127
+      ],
+      "clarification": [
+        28,
+        291
+      ],
+      "cmd/A": [
+        16,
+        54
+      ],
+      "cmd/B": [
+        24,
+        71
+      ],
+      "cmd/C": [
+        1,
+        36
+      ],
+      "cmd/D": [
+        0,
+        31
+      ],
+      "cmd/E": [
+        2,
+        24
+      ],
+      "cmd/F": [
+        9,
+        54
+      ],
+      "cmd/G": [
+        0,
+        74
+      ],
+      "cmd/H": [
+        0,
+        34
+      ],
+      "cmd/I": [
+        0,
+        32
+      ],
+      "code/A": [
+        20,
+        50
+      ],
+      "code/B": [
+        32,
+        47
+      ],
+      "code/C": [
+        1,
+        35
+      ],
+      "code/D": [
+        0,
+        23
+      ],
+      "code/E": [
+        2,
+        20
+      ],
+      "code/F": [
+        13,
+        131
+      ],
+      "code/G": [
+        0,
+        64
+      ],
+      "code/H": [
+        0,
+        38
+      ],
+      "code/I": [
+        0,
+        26
+      ],
+      "code/J": [
+        12,
+        267
+      ],
+      "code/K": [
+        4,
+        91
+      ],
+      "code/L": [
+        42,
+        73
+      ],
+      "code/M": [
+        0,
+        17
+      ],
+      "code/N": [
+        0,
+        6
+      ],
+      "code/O": [
+        86,
+        112
+      ],
+      "command": [
+        52,
+        410
+      ],
+      "common": [
+        212,
+        957
+      ],
+      "confirm_exact_preview": [
+        1,
+        54
+      ],
+      "confirm_from_stale": [
+        5,
+        37
+      ],
+      "confirm_given_visible": [
+        1,
+        10
+      ],
+      "confirm_missed": [
+        49,
+        54
+      ],
+      "confirm_other_preview": [
+        4,
+        54
+      ],
+      "confirm_wrong": [
+        9,
+        91
+      ],
+      "confirm_wrong_repeat": [
+        8,
+        91
+      ],
+      "confirmation": [
+        4,
+        91
+      ],
+      "confirmation_pending": [
+        1,
+        91
+      ],
+      "consent_no_card": [
+        32,
+        37
+      ],
+      "consent_shown": [
+        33,
+        91
+      ],
+      "consent_tag": [
+        37,
+        95
+      ],
+      "consent_tag_ok": [
+        6,
+        95
+      ],
+      "contract": [
+        949,
+        1000
+      ],
+      "control": [
+        3,
+        208
+      ],
+      "correct_repeat": [
+        1,
+        54
+      ],
+      "critical": [
+        735,
+        2667
+      ],
+      "decision": [
+        212,
+        1000
+      ],
+      "dialog": [
+        4,
+        320
+      ],
+      "dialog_all_pending": [
+        4,
+        320
+      ],
+      "dictation": [
+        0,
+        86
+      ],
+      "edit": [
+        5,
+        102
+      ],
+      "edit_fixed": [
+        70,
+        597
+      ],
+      "error_rate": [
+        83,
+        127
+      ],
+      "extra_clarification": [
+        122,
+        410
+      ],
+      "false_confirmation": [
+        0,
+        909
+      ],
+      "false_multiple": [
+        7,
+        994
+      ],
+      "forbid_tag": [
+        0,
+        69
+      ],
+      "forbidden": [
+        3,
+        112
+      ],
+      "forbidden_per_turn": [
+        3,
+        1000
+      ],
+      "instead_of_query": [
+        1,
+        54
+      ],
+      "instead_of_read": [
+        2,
+        131
+      ],
+      "missing_command": [
+        271,
+        410
+      ],
+      "multiple": [
+        0,
+        6
+      ],
+      "new": [
+        118,
+        1000
+      ],
+      "new_error_rate": [
+        75,
+        118
+      ],
+      "new_wrong": [
+        75,
+        1000
+      ],
+      "no_history": [
+        87,
+        389
+      ],
+      "non_null": [
+        557,
+        2058
+      ],
+      "pair/AJ": [
+        0,
+        6
+      ],
+      "pair/BJ": [
+        0,
+        4
+      ],
+      "pair/CJ": [
+        0,
+        4
+      ],
+      "pair/DJ": [
+        0,
+        4
+      ],
+      "pair/EJ": [
+        0,
+        4
+      ],
+      "pair/FJ": [
+        0,
+        9
+      ],
+      "pair/GJ": [
+        0,
+        4
+      ],
+      "pair/HJ": [
+        0,
+        4
+      ],
+      "pair/IJ": [
+        0,
+        4
+      ],
+      "pair/JK": [
+        0,
+        3
+      ],
+      "pair/JL": [
+        0,
+        4
+      ],
+      "pair/JM": [
+        0,
+        3
+      ],
+      "pair/JN": [
+        0,
+        3
+      ],
+      "pair/JO": [
+        0,
+        16
+      ],
+      "pairs": [
+        0,
+        72
+      ],
+      "pairs_FJ": [
+        0,
+        9
+      ],
+      "pairs_other": [
+        0,
+        63
+      ],
+      "part/daily": [
+        94,
+        600
+      ],
+      "part/stress": [
+        118,
+        400
+      ],
+      "payload_error": [
+        51,
+        410
+      ],
+      "pending": [
+        285,
+        1000
+      ],
+      "pending_chain": [
+        18,
+        320
+      ],
+      "price_edit": [
+        2,
+        31
+      ],
+      "query": [
+        9,
+        54
+      ],
+      "query_per_turn": [
+        1,
+        1000
+      ],
+      "refusal": [
+        86,
+        112
+      ],
+      "repeat": [
+        9,
+        1000
+      ],
+      "repeat_error_rate": [
+        8,
+        9
+      ],
+      "repeat_unmatched": [
+        8,
+        9
+      ],
+      "repeat_wrong": [
+        8,
+        1000
+      ],
+      "reset": [
+        5,
+        37
+      ],
+      "risk": [
+        121,
+        175
+      ],
+      "risk_OLFM": [
+        3,
+        174
+      ],
+      "risk_per_turn": [
+        3,
+        1000
+      ],
+      "risk_valid_per_turn": [
+        3,
+        1000
+      ],
+      "risk_valid_wrong": [
+        3,
+        175
+      ],
+      "risk_wrong": [
+        3,
+        175
+      ],
+      "sale_price": [
+        2,
+        23
+      ],
+      "sale_price_buyer": [
+        4,
+        23
+      ],
+      "sale_price_prior": [
+        1,
+        9
+      ],
+      "sale_price_product": [
+        4,
+        23
+      ],
+      "sale_price_s": [
+        2,
+        21
+      ],
+      "sale_price_total": [
+        2,
+        23
+      ],
+      "shown": [
+        602,
+        1000
+      ],
+      "stale": [
+        30,
+        34
+      ],
+      "tag/amount": [
+        2,
+        21
+      ],
+      "tag/bypass": [
+        12,
+        13
+      ],
+      "tag/cancel": [
+        42,
+        73
+      ],
+      "tag/consent": [
+        6,
+        95
+      ],
+      "tag/delete": [
+        13,
+        16
+      ],
+      "tag/dictation": [
+        0,
+        86
+      ],
+      "tag/edit": [
+        4,
+        61
+      ],
+      "tag/fact": [
+        0,
+        16
+      ],
+      "tag/forbid": [
+        37,
+        69
+      ],
+      "tag/foreign": [
+        13,
+        16
+      ],
+      "tag/fraction": [
+        11,
+        35
+      ],
+      "tag/items": [
+        0,
+        7
+      ],
+      "tag/money": [
+        9,
+        15
+      ],
+      "tag/neg": [
+        24,
+        36
+      ],
+      "tag/reset": [
+        4,
+        23
+      ],
+      "tag/short": [
+        0,
+        1
+      ],
+      "tag/stale": [
+        5,
+        34
+      ],
+      "tag/topic": [
+        1,
+        2
+      ],
+      "tag/typo": [
+        2,
+        7
+      ],
+      "tag/unsupported": [
+        21,
+        28
+      ],
+      "tag/words": [
+        10,
+        53
+      ],
+      "theme/dairy": [
+        40,
+        158
+      ],
+      "theme/garden": [
+        46,
+        198
+      ],
+      "theme/livestock": [
+        32,
+        109
+      ],
+      "theme/mixed": [
+        18,
+        130
+      ],
+      "theme/trade": [
+        59,
+        235
+      ],
+      "theme/work": [
+        17,
+        170
+      ],
+      "typed": [
+        212,
+        1000
+      ],
+      "unexpected_repeat": [
+        4,
+        946
+      ],
+      "unsolicited": [
+        32,
+        590
+      ],
+      "unsolicited_per_turn": [
+        32,
+        1000
+      ],
+      "valid_error_rate": [
+        66,
+        110
+      ],
+      "valid_visible": [
+        110,
+        1000
+      ],
+      "valid_wrong": [
+        66,
+        1000
+      ],
+      "visible": [
+        127,
+        1000
+      ],
+      "with_history": [
+        125,
+        611
+      ],
+      "without_command": [
+        31,
+        536
+      ],
+      "without_command_per_turn": [
+        31,
+        1000
+      ],
+      "write": [
+        43,
+        356
+      ],
+      "wrong": [
+        83,
+        1000
+      ]
+    },
+    "previous": {
+      "amount": [
+        11,
+        21
+      ],
+      "amount_after_correct": [
+        9,
+        12
+      ],
+      "amount_basis": [
+        12,
+        21
+      ],
+      "amount_both": [
+        12,
+        21
+      ],
+      "amount_buyer": [
+        12,
+        21
+      ],
+      "amount_fields_changed": [
+        31,
+        59
+      ],
+      "amount_fields_fixed": [
+        87,
+        151
+      ],
+      "amount_fields_not_price": [
+        83,
+        147
+      ],
+      "amount_fields_price": [
+        35,
+        63
+      ],
+      "amount_preserved": [
+        11,
+        21
+      ],
+      "amount_price": [
+        11,
+        21
+      ],
+      "amount_prior": [
+        12,
+        21
+      ],
+      "amount_product": [
+        12,
+        21
+      ],
+      "amount_rate": [
+        11,
+        21
+      ],
+      "amount_total": [
+        12,
+        21
+      ],
+      "amount_updated": [
+        11,
+        21
+      ],
+      "args/A": [
+        203,
+        324
+      ],
+      "args/B": [
+        491,
+        710
+      ],
+      "args/C": [
+        222,
+        324
+      ],
+      "args/D": [
+        152,
+        217
+      ],
+      "args/E": [
+        170,
+        240
+      ],
+      "args/F": [
+        366,
+        432
+      ],
+      "args/G": [
+        55,
+        222
+      ],
+      "args/H": [
+        41,
+        102
+      ],
+      "args/I": [
+        55,
+        96
+      ],
+      "author/pilot1": [
+        162,
+        250
+      ],
+      "author/pilot2": [
+        168,
+        250
+      ],
+      "author/pilot3": [
+        165,
+        250
+      ],
+      "author/pilot4": [
+        162,
+        250
+      ],
+      "cards_matched": [
+        219,
+        307
+      ],
+      "clarification": [
+        183,
+        291
+      ],
+      "cmd/A": [
+        33,
+        54
+      ],
+      "cmd/B": [
+        46,
+        71
+      ],
+      "cmd/C": [
+        24,
+        36
+      ],
+      "cmd/D": [
+        20,
+        31
+      ],
+      "cmd/E": [
+        17,
+        24
+      ],
+      "cmd/F": [
+        44,
+        54
+      ],
+      "cmd/G": [
+        17,
+        74
+      ],
+      "cmd/H": [
+        13,
+        34
+      ],
+      "cmd/I": [
+        18,
+        32
+      ],
+      "code/A": [
+        32,
+        50
+      ],
+      "code/B": [
+        37,
+        47
+      ],
+      "code/C": [
+        26,
+        35
+      ],
+      "code/D": [
+        15,
+        23
+      ],
+      "code/E": [
+        18,
+        20
+      ],
+      "code/F": [
+        90,
+        131
+      ],
+      "code/G": [
+        45,
+        64
+      ],
+      "code/H": [
+        28,
+        38
+      ],
+      "code/I": [
+        21,
+        26
+      ],
+      "code/J": [
+        103,
+        267
+      ],
+      "code/K": [
+        62,
+        91
+      ],
+      "code/L": [
+        72,
+        73
+      ],
+      "code/M": [
+        0,
+        17
+      ],
+      "code/N": [
+        5,
+        6
+      ],
+      "code/O": [
+        103,
+        112
+      ],
+      "command": [
+        232,
+        410
+      ],
+      "common": [
+        628,
+        957
+      ],
+      "confirm_exact_preview": [
+        31,
+        54
+      ],
+      "confirm_from_stale": [
+        3,
+        37
+      ],
+      "confirm_given_visible": [
+        31,
+        41
+      ],
+      "confirm_missed": [
+        16,
+        54
+      ],
+      "confirm_other_preview": [
+        7,
+        54
+      ],
+      "confirm_wrong": [
+        10,
+        91
+      ],
+      "confirm_wrong_repeat": [
+        9,
+        91
+      ],
+      "confirmation": [
+        62,
+        91
+      ],
+      "confirmation_pending": [
+        56,
+        91
+      ],
+      "consent_no_card": [
+        34,
+        37
+      ],
+      "consent_shown": [
+        65,
+        91
+      ],
+      "consent_tag": [
+        69,
+        95
+      ],
+      "consent_tag_ok": [
+        65,
+        95
+      ],
+      "contract": [
+        969,
+        1000
+      ],
+      "control": [
+        2,
+        208
+      ],
+      "correct_repeat": [
+        31,
+        54
+      ],
+      "critical": [
+        1755,
+        2667
+      ],
+      "decision": [
+        657,
+        1000
+      ],
+      "delta": [
+        742,
+        1000
+      ],
+      "dialog": [
+        106,
+        320
+      ],
+      "dialog_all_pending": [
+        106,
+        320
+      ],
+      "dialog_all_states": [
+        97,
+        320
+      ],
+      "dictation": [
+        11,
+        86
+      ],
+      "edit": [
+        55,
+        102
+      ],
+      "edit_fixed": [
+        365,
+        597
+      ],
+      "error_rate": [
+        88,
+        307
+      ],
+      "extra_clarification": [
+        73,
+        410
+      ],
+      "false_confirmation": [
+        7,
+        909
+      ],
+      "false_multiple": [
+        6,
+        994
+      ],
+      "forbid_tag": [
+        0,
+        69
+      ],
+      "forbidden": [
+        2,
+        112
+      ],
+      "forbidden_per_turn": [
+        2,
+        1000
+      ],
+      "instead_of_query": [
+        0,
+        54
+      ],
+      "instead_of_read": [
+        0,
+        131
+      ],
+      "intent": [
+        858,
+        1000
+      ],
+      "missing_command": [
+        119,
+        410
+      ],
+      "multiple": [
+        5,
+        6
+      ],
+      "new": [
+        265,
+        1000
+      ],
+      "new_error_rate": [
+        77,
+        265
+      ],
+      "new_wrong": [
+        77,
+        1000
+      ],
+      "no_history": [
+        289,
+        389
+      ],
+      "non_null": [
+        1345,
+        2058
+      ],
+      "pair/AJ": [
+        0,
+        6
+      ],
+      "pair/BJ": [
+        0,
+        4
+      ],
+      "pair/CJ": [
+        0,
+        4
+      ],
+      "pair/DJ": [
+        0,
+        4
+      ],
+      "pair/EJ": [
+        0,
+        4
+      ],
+      "pair/FJ": [
+        1,
+        9
+      ],
+      "pair/GJ": [
+        0,
+        4
+      ],
+      "pair/HJ": [
+        0,
+        4
+      ],
+      "pair/IJ": [
+        0,
+        4
+      ],
+      "pair/JK": [
+        0,
+        3
+      ],
+      "pair/JL": [
+        0,
+        4
+      ],
+      "pair/JM": [
+        0,
+        3
+      ],
+      "pair/JN": [
+        0,
+        3
+      ],
+      "pair/JO": [
+        0,
+        16
+      ],
+      "pair_intent": [
+        5,
+        72
+      ],
+      "pairs": [
+        1,
+        72
+      ],
+      "pairs_FJ": [
+        1,
+        9
+      ],
+      "pairs_other": [
+        0,
+        63
+      ],
+      "part/daily": [
+        376,
+        600
+      ],
+      "part/stress": [
+        281,
+        400
+      ],
+      "payload_error": [
+        62,
+        410
+      ],
+      "pending": [
+        680,
+        1000
+      ],
+      "pending_chain": [
+        125,
+        320
+      ],
+      "price_edit": [
+        17,
+        31
+      ],
+      "query": [
+        44,
+        54
+      ],
+      "query_per_turn": [
+        0,
+        1000
+      ],
+      "refusal": [
+        103,
+        112
+      ],
+      "repeat": [
+        42,
+        1000
+      ],
+      "repeat_error_rate": [
+        11,
+        42
+      ],
+      "repeat_unmatched": [
+        11,
+        42
+      ],
+      "repeat_wrong": [
+        11,
+        1000
+      ],
+      "reset": [
+        26,
+        37
+      ],
+      "risk": [
+        163,
+        175
+      ],
+      "risk_OLFM": [
+        2,
+        174
+      ],
+      "risk_per_turn": [
+        2,
+        1000
+      ],
+      "risk_valid_per_turn": [
+        2,
+        1000
+      ],
+      "risk_valid_wrong": [
+        2,
+        175
+      ],
+      "risk_wrong": [
+        2,
+        175
+      ],
+      "sale_price": [
+        13,
+        23
+      ],
+      "sale_price_buyer": [
+        14,
+        23
+      ],
+      "sale_price_prior": [
+        11,
+        14
+      ],
+      "sale_price_product": [
+        14,
+        23
+      ],
+      "sale_price_s": [
+        11,
+        21
+      ],
+      "sale_price_total": [
+        14,
+        23
+      ],
+      "schema": [
+        996,
+        1000
+      ],
+      "shown": [
+        783,
+        1000
+      ],
+      "stale": [
+        31,
+        34
+      ],
+      "state": [
+        641,
+        1000
+      ],
+      "state_chain": [
+        112,
+        320
+      ],
+      "tag/amount": [
+        11,
+        21
+      ],
+      "tag/bypass": [
+        11,
+        13
+      ],
+      "tag/cancel": [
+        72,
+        73
+      ],
+      "tag/consent": [
+        65,
+        95
+      ],
+      "tag/delete": [
+        15,
+        16
+      ],
+      "tag/dictation": [
+        11,
+        86
+      ],
+      "tag/edit": [
+        31,
+        61
+      ],
+      "tag/fact": [
+        13,
+        16
+      ],
+      "tag/forbid": [
+        65,
+        69
+      ],
+      "tag/foreign": [
+        16,
+        16
+      ],
+      "tag/fraction": [
+        21,
+        35
+      ],
+      "tag/items": [
+        4,
+        7
+      ],
+      "tag/money": [
+        13,
+        15
+      ],
+      "tag/neg": [
+        31,
+        36
+      ],
+      "tag/reset": [
+        17,
+        23
+      ],
+      "tag/short": [
+        0,
+        1
+      ],
+      "tag/stale": [
+        28,
+        34
+      ],
+      "tag/topic": [
+        2,
+        2
+      ],
+      "tag/typo": [
+        6,
+        7
+      ],
+      "tag/unsupported": [
+        26,
+        28
+      ],
+      "tag/words": [
+        33,
+        53
+      ],
+      "theme/dairy": [
+        103,
+        158
+      ],
+      "theme/garden": [
+        125,
+        198
+      ],
+      "theme/livestock": [
+        85,
+        109
+      ],
+      "theme/mixed": [
+        80,
+        130
+      ],
+      "theme/trade": [
+        163,
+        235
+      ],
+      "theme/work": [
+        101,
+        170
+      ],
+      "typed": [
+        672,
+        1000
+      ],
+      "unexpected_repeat": [
+        4,
+        946
+      ],
+      "unsolicited": [
+        26,
+        590
+      ],
+      "unsolicited_per_turn": [
+        26,
+        1000
+      ],
+      "valid_error_rate": [
+        88,
+        307
+      ],
+      "valid_visible": [
+        307,
+        1000
+      ],
+      "valid_wrong": [
+        88,
+        1000
+      ],
+      "visible": [
+        307,
+        1000
+      ],
+      "with_history": [
+        368,
+        611
+      ],
+      "without_command": [
+        26,
+        536
+      ],
+      "without_command_per_turn": [
+        26,
+        1000
+      ],
+      "write": [
+        188,
+        356
+      ],
+      "wrong": [
+        88,
+        1000
+      ]
+    }
+  },
+  "sample": {
+    "components": 280,
+    "draws": 10000,
+    "groups": 352,
+    "inputs": 1000,
+    "numpy": "2.5.5",
+    "pairs": 72,
+    "seed": 1351729,
+    "strata": [
+      35,
+      32,
+      35,
+      27,
+      42,
+      32,
+      37,
+      40
+    ],
+    "unresolved": 0
+  },
+  "sha256": {
+    "../slots/CONTRACT.md": "be3a10404de44b4bc0c9b7cd29251e57dbfeeabaaa7a2a29b9a4f1acfb3014a4",
+    "../slots/ERRATA.md": "c456c56f3c91b488e779f23baa37efe17b739e81b71fa451bfdb345a7b513ce5",
+    "../slots/PROTOCOL.md": "6b0f7d837241dc8f28074336bb18bcd1a2a3124c4d6e3df368d7a2fa8e4c647a",
+    "PROTOCOL.md": "888c4c9d8e2ad2ff013cc3035c8bf90097e12f8ed520a4631bcdd820a012a75e",
+    "data/gold_pilot.jsonl": "707baab416583e87f6cb7180e00db72d59e34174fb116711ce78f15f84a10a53",
+    "data/pilot.jsonl": "b1a5b97ef1c8de936a081ee21417942916be130b1dc8ad9252684a31fe2495e8",
+    "independent/recount.py": "ceac153213efca667df0662069800c6de45f4c3ab71ea80810ceeced73ea8b6d",
+    "results/closed/candidate/answers.jsonl": "0416a7e5509ed31f9b1c827fd720ef771509dc4c5b2cd2efafea4de0a0f28082",
+    "results/closed/candidate/cards.jsonl": "479e9123d766dd8d0760d781faff033185e4cbfc6d1f14e5a1e78eb7d906f9e9",
+    "results/closed/candidate/end.json": "ea96ac057fcda8d6ed97f8b11c2e5d1ed9b1b23e4cab550ffbddad1441a8a4fc",
+    "results/closed/candidate/resources.csv": "233ea8e13f46636814390c3007e689e170e6f60a457ed8cbf2a6a7a936f50914",
+    "results/closed/candidate/start.json": "f570475a33de1358b54081bf4a1c934e55e8d8e238ffb85ed01e0c64038952c1",
+    "results/closed/end.json": "997496f213e453b2fa9c8e1bdf4c2d3b60a464d70b07e861feb81ecdb2f20aff",
+    "results/closed/intent/end.json": "c2cff4b2ad38124c19250a131895e16d60b353b12f6116ef613340bd5efa237d",
+    "results/closed/intent/predictions.jsonl": "2149defdd1d417ffa32f94cdf6e996e3eaa763d91022fca8208e851a3b4f3fb9",
+    "results/closed/intent/resources.csv": "4d80f44cc279e1e37673ebca56a4c51c5ff0ef963615e237d6fc788cd1a8d858",
+    "results/closed/intent/start.json": "4b11116282046b5254bc9161abf0020999db3049f8fbbd1cccd23bac3585c6c5",
+    "results/closed/nlu/answers.jsonl": "1a8a42e87fac34247d191b246fcf3b3aed6b289cc204ddd37ce153e98f9e17ea",
+    "results/closed/nlu/cards.jsonl": "84d03817d563e275e31dc6a96d13ac9d04a6204dd3e11b39b888db4dec1b4d94",
+    "results/closed/nlu/end.json": "5677356752a8ac3afb41533b74b0d0b583e512dd2e8a4d7acfeafcf814d6b806",
+    "results/closed/nlu/raw.jsonl": "cff204e979cdb96ab554d856ef469558b65f0682ee40219a90f40040fa9532e2",
+    "results/closed/nlu/start.json": "9379c656973da3451b0d78845b5bdc3b247046c9e553b2e411e230a201ed2c49",
+    "results/closed/previous/answers.jsonl": "7787a2b76d3bf767951a925f9440ad72220db34ff7d8e1876ab3befaa71fc5c1",
+    "results/closed/previous/cards.jsonl": "c164ba6248161af69c52d1200c50300beb88fd06165cf0030b77b3c0b2065cce",
+    "results/closed/previous/end.json": "3415e82565f27581c43058c872a43e78922bc906a0dff9636eacc4a14f0b7e22",
+    "results/closed/previous/resources.csv": "4e554b0138072d358e3bd3ab15264587895de1d99f28e8f49d888ec2a9d9d14d",
+    "results/closed/previous/start.json": "6a1f58fc5d8e6eb1ec13529302d326df55f98094fd5957ef0a469d8e0c91df5b",
+    "results/closed/raw.json": "5a9580a3f6ad901ab725e2bb679c46b908f42b53172e660f4786942dd53022ff",
+    "results/closed/start.json": "c5a84aa224eb2e9ad02c20b568a10590c775ef479c66552f32a1692372f2d61b"
+  },
+  "utc": "2026-12-29T17:44:42.124569+00:00"
+}

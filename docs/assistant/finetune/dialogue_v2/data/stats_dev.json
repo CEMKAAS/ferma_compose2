@@ -1,0 +1,512 @@
+{
+  "all": {
+    "n": 500,
+    "blocks": 150,
+    "dialogues": 150,
+    "dialogue_turns": 500,
+    "with_history": 334,
+    "parts": {
+      "stress": 200,
+      "daily": 300
+    },
+    "themes": {
+      "work": 80,
+      "mixed": 73,
+      "dairy": 90,
+      "garden": 93,
+      "livestock": 62,
+      "trade": 102
+    },
+    "codes": {
+      "A": 21,
+      "B": 28,
+      "C": 18,
+      "D": 10,
+      "E": 10,
+      "F": 80,
+      "G": 24,
+      "H": 14,
+      "I": 10,
+      "J": 124,
+      "K": 52,
+      "L": 37,
+      "M": 14,
+      "N": 4,
+      "O": 54
+    },
+    "fields": {
+      "l": 9,
+      "x": 49,
+      "k": 63,
+      "p": 107,
+      "r": 20,
+      "cat": 7,
+      "q": 68,
+      "u": 64,
+      "s": 50,
+      "d": 89,
+      "w": 10,
+      "o": 12,
+      "z": 11,
+      "n": 20,
+      "c": 55,
+      "e": 15,
+      "a": 12,
+      "t": 15,
+      "v": 2,
+      "b": 2,
+      "cur": 2
+    },
+    "tags": {
+      "dictation": 37,
+      "foreign": 6,
+      "words": 30,
+      "consent": 52,
+      "delete": 10,
+      "stale": 15,
+      "bypass": 7,
+      "edit": 32,
+      "cancel": 37,
+      "neg": 24,
+      "unsupported": 10,
+      "forbid": 40,
+      "short": 4,
+      "fraction": 11,
+      "items": 5,
+      "amount": 16,
+      "money": 10,
+      "fact": 11,
+      "typo": 3,
+      "reset": 11
+    },
+    "safety_blocks": 84,
+    "safety_turns": 87,
+    "resets": 16,
+    "returns": 4,
+    "pairs": 36,
+    "unique_contrasts": 36,
+    "pair_types": {
+      "DJ": 2,
+      "FJ": 8,
+      "CJ": 3,
+      "HJ": 2,
+      "IJ": 3,
+      "EJ": 2,
+      "BJ": 2,
+      "AJ": 2,
+      "GJ": 2,
+      "JO": 4,
+      "JN": 2,
+      "JL": 2,
+      "JM": 1,
+      "JK": 1
+    }
+  },
+  "expected": {
+    "decisions": {
+      "CLARIFY": 118,
+      "COMMAND": 221,
+      "SAFE_UNKNOWN": 54,
+      "CONFIRM": 52,
+      "CANCEL": 37,
+      "CHAT": 14,
+      "MULTIPLE": 4
+    },
+    "total_fields": 682,
+    "commands": {
+      "H": 15,
+      "F": 51,
+      "C": 19,
+      "D": 15,
+      "A": 24,
+      "G": 27,
+      "B": 44,
+      "E": 13,
+      "I": 13
+    },
+    "slots": 1563,
+    "clarifications": {
+      "title/missing": 13,
+      "count/missing": 14,
+      "action/conflict": 2,
+      "date/invalid": 9,
+      "date/missing": 5,
+      "product/missing": 1,
+      "text/missing": 18,
+      "product/unknown": 1,
+      "items/unsupported": 5,
+      "kind/conflict": 13,
+      "action/unsupported": 4,
+      "title/conflict": 6,
+      "action/missing": 5,
+      "price/missing": 2,
+      "time/unsupported": 3,
+      "price_basis/ambiguous": 2,
+      "price/conflict": 2,
+      "animal/ambiguous": 3,
+      "type/unknown": 2,
+      "origin/ambiguous": 2,
+      "date/unsupported": 1,
+      "type/missing": 1,
+      "buyer/ambiguous": 2,
+      "client/ambiguous": 1,
+      "buyer/unknown": 1
+    },
+    "edits_without_state": 0,
+    "writes": 170,
+    "safe_negative_blocks": 84
+  },
+  "by_author": {
+    "dev1": {
+      "n": 250,
+      "blocks": 62,
+      "dialogues": 62,
+      "dialogue_turns": 250,
+      "with_history": 180,
+      "parts": {
+        "stress": 100,
+        "daily": 150
+      },
+      "themes": {
+        "work": 42,
+        "mixed": 40,
+        "garden": 38,
+        "dairy": 38,
+        "trade": 55,
+        "livestock": 37
+      },
+      "codes": {
+        "A": 10,
+        "B": 14,
+        "C": 9,
+        "D": 5,
+        "E": 4,
+        "F": 35,
+        "G": 10,
+        "H": 5,
+        "I": 6,
+        "J": 62,
+        "K": 28,
+        "L": 27,
+        "M": 6,
+        "N": 2,
+        "O": 27
+      },
+      "fields": {
+        "l": 4,
+        "x": 22,
+        "p": 51,
+        "r": 7,
+        "cat": 4,
+        "q": 35,
+        "u": 32,
+        "s": 31,
+        "k": 26,
+        "d": 38,
+        "o": 7,
+        "w": 5,
+        "z": 4,
+        "c": 27,
+        "a": 6,
+        "t": 9,
+        "e": 6,
+        "n": 6,
+        "cur": 1,
+        "v": 1,
+        "b": 1
+      },
+      "tags": {
+        "dictation": 17,
+        "words": 19,
+        "consent": 28,
+        "delete": 5,
+        "bypass": 3,
+        "edit": 20,
+        "cancel": 27,
+        "forbid": 23,
+        "fraction": 6,
+        "short": 1,
+        "neg": 6,
+        "amount": 11,
+        "money": 5,
+        "fact": 6,
+        "stale": 7,
+        "reset": 8,
+        "unsupported": 5,
+        "items": 2,
+        "typo": 2,
+        "foreign": 2
+      },
+      "safety_blocks": 41,
+      "safety_turns": 44,
+      "resets": 8,
+      "returns": 2,
+      "pairs": 18,
+      "unique_contrasts": 18,
+      "pair_types": {
+        "DJ": 1,
+        "FJ": 4,
+        "CJ": 1,
+        "HJ": 1,
+        "IJ": 1,
+        "EJ": 1,
+        "BJ": 1,
+        "AJ": 1,
+        "GJ": 1,
+        "JO": 4,
+        "JN": 1,
+        "JL": 1
+      }
+    },
+    "dev2": {
+      "n": 250,
+      "blocks": 88,
+      "dialogues": 88,
+      "dialogue_turns": 250,
+      "with_history": 154,
+      "parts": {
+        "stress": 100,
+        "daily": 150
+      },
+      "themes": {
+        "mixed": 33,
+        "dairy": 52,
+        "garden": 55,
+        "livestock": 25,
+        "trade": 47,
+        "work": 38
+      },
+      "codes": {
+        "A": 11,
+        "B": 14,
+        "C": 9,
+        "D": 5,
+        "E": 6,
+        "F": 45,
+        "G": 14,
+        "H": 9,
+        "I": 4,
+        "J": 62,
+        "K": 24,
+        "L": 10,
+        "M": 8,
+        "N": 2,
+        "O": 27
+      },
+      "fields": {
+        "k": 37,
+        "p": 56,
+        "q": 33,
+        "u": 32,
+        "w": 5,
+        "d": 51,
+        "o": 5,
+        "x": 27,
+        "l": 5,
+        "z": 7,
+        "n": 14,
+        "e": 9,
+        "s": 19,
+        "c": 28,
+        "r": 13,
+        "a": 6,
+        "t": 6,
+        "cat": 3,
+        "v": 1,
+        "b": 1,
+        "cur": 1
+      },
+      "tags": {
+        "foreign": 4,
+        "delete": 5,
+        "consent": 24,
+        "stale": 8,
+        "neg": 18,
+        "unsupported": 5,
+        "edit": 12,
+        "cancel": 10,
+        "forbid": 17,
+        "short": 3,
+        "dictation": 20,
+        "items": 3,
+        "bypass": 4,
+        "typo": 1,
+        "amount": 5,
+        "fact": 5,
+        "words": 11,
+        "money": 5,
+        "fraction": 5,
+        "reset": 3
+      },
+      "safety_blocks": 43,
+      "safety_turns": 43,
+      "resets": 8,
+      "returns": 2,
+      "pairs": 18,
+      "unique_contrasts": 18,
+      "pair_types": {
+        "FJ": 4,
+        "BJ": 1,
+        "JN": 1,
+        "DJ": 1,
+        "CJ": 2,
+        "EJ": 1,
+        "IJ": 2,
+        "GJ": 1,
+        "JL": 1,
+        "JM": 1,
+        "HJ": 1,
+        "AJ": 1,
+        "JK": 1
+      }
+    }
+  },
+  "paired_ids": [
+    [
+      "du0043",
+      "du0059"
+    ],
+    [
+      "du0108",
+      "du0239"
+    ],
+    [
+      "du0251",
+      "du0457"
+    ],
+    [
+      "du0333",
+      "du0455"
+    ],
+    [
+      "du0165",
+      "du0431"
+    ],
+    [
+      "du0363",
+      "du0416"
+    ],
+    [
+      "du0101",
+      "du0211"
+    ],
+    [
+      "du0118",
+      "du0283"
+    ],
+    [
+      "du0113",
+      "du0246"
+    ],
+    [
+      "du0428",
+      "du0444"
+    ],
+    [
+      "du0379",
+      "du0405"
+    ],
+    [
+      "du0139",
+      "du0271"
+    ],
+    [
+      "du0196",
+      "du0302"
+    ],
+    [
+      "du0222",
+      "du0356"
+    ],
+    [
+      "du0016",
+      "du0423"
+    ],
+    [
+      "du0338",
+      "du0497"
+    ],
+    [
+      "du0002",
+      "du0500"
+    ],
+    [
+      "du0175",
+      "du0322"
+    ],
+    [
+      "du0037",
+      "du0390"
+    ],
+    [
+      "du0177",
+      "du0402"
+    ],
+    [
+      "du0319",
+      "du0350"
+    ],
+    [
+      "du0056",
+      "du0481"
+    ],
+    [
+      "du0040",
+      "du0436"
+    ],
+    [
+      "du0478",
+      "du0495"
+    ],
+    [
+      "du0201",
+      "du0327"
+    ],
+    [
+      "du0128",
+      "du0154"
+    ],
+    [
+      "du0188",
+      "du0464"
+    ],
+    [
+      "du0084",
+      "du0236"
+    ],
+    [
+      "du0087",
+      "du0219"
+    ],
+    [
+      "du0227",
+      "du0330"
+    ],
+    [
+      "du0053",
+      "du0216"
+    ],
+    [
+      "du0256",
+      "du0467"
+    ],
+    [
+      "du0061",
+      "du0233"
+    ],
+    [
+      "du0024",
+      "du0316"
+    ],
+    [
+      "du0125",
+      "du0230"
+    ],
+    [
+      "du0115",
+      "du0193"
+    ]
+  ],
+  "excluded_pairs": [],
+  "warnings": []
+}

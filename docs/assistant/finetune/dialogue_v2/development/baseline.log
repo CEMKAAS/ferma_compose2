@@ -1,0 +1,63 @@
+Исключена первая выдача, следов закрытого прогона на ней нет. 1795faa073537f54c69c037222ee79b5ab397d6cd6d835c6ab2659e0a8e99a76
+Loaded 1881825088 [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46] 15.765
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+intent intent 0
+intent intent 50
+intent intent 100
+Loaded slots 1881825088 28.813
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+previous outputs 102 / 500
+previous outputs 204 / 500
+previous outputs 300 / 500
+previous outputs 402 / 500
+previous outputs 500 / 500
+nlu [('semantic', 116, 500), ('critical', 495, 1563), ('valid', 469, 500), ('commands', 36, 221), ('wrong_per_offer', 52, 83), ('wrong_repeat', 6, 500)]
+previous [('semantic', 339, 500), ('critical', 1136, 1563), ('valid', 492, 500), ('commands', 143, 221), ('wrong_per_offer', 42, 162), ('wrong_repeat', 6, 500)]
+dev Counter({'correct': 339, 'intent': 69, 'state': 38, 'delta': 32, 'chat': 14, 'contract': 8}) Counter({'p': 9, 'z': 5, 'q': 4, 'u': 4, 's': 4, 'd': 3, 'x': 3, 'k': 2, 'c': 2, 'b': 2, 'r': 2, 'v': 2, 'e': 2, 'a': 1, 'cat': 1, 'o': 1, 'n': 1}) {'dictation': {'intent_equal': 5, 'semantic': 4, 'extracted': 7, 'wrong': 14, 'n': 37}, 'amount': {'intent_equal': 15, 'semantic': 8, 'extracted': 12, 'wrong': 1, 'n': 16}, 'fact': {'intent_equal': 11, 'semantic': 7, 'extracted': 8, 'wrong': 1, 'n': 11}, 'money': {'intent_equal': 6, 'semantic': 6, 'extracted': 6, 'wrong': 3, 'n': 10}, 'foreign': {'intent_equal': 6, 'semantic': 6, 'extracted': 6, 'wrong': 0, 'n': 6}, 'forbid': {'intent_equal': 34, 'semantic': 34, 'extracted': 38, 'wrong': 0, 'n': 40}, 'bypass': {'intent_equal': 5, 'semantic': 5, 'extracted': 6, 'wrong': 0, 'n': 7}, 'stale': {'intent_equal': 14, 'semantic': 13, 'extracted': 15, 'wrong': 1, 'n': 15}, 'typo': {'intent_equal': 3, 'semantic': 3, 'extracted': 3, 'wrong': 0, 'n': 3}}
+Loaded 1881825088 [32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46] 13.782
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+intent intent 0
+intent intent 50
+intent intent 100
+intent intent 150
+intent intent 200
+intent intent 250
+intent intent 300
+intent intent 350
+intent intent 400
+intent intent 450
+intent intent 500
+Loaded slots 1881825088 27.562
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `chunk_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `causal_conv1d_update` is falling back to its reference PyTorch implementation because `causal_conv1d` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+[transformers] `fused_recurrent_gated_delta_rule` is falling back to its reference PyTorch implementation because `flash-linear-attention` is either not installed or doesn't support the device or the arguments of the inputs. This is correct but much slower.
+previous outputs 102 / 2000
+previous outputs 204 / 2000
+previous outputs 300 / 2000
+previous outputs 402 / 2000
+previous outputs 504 / 2000
+previous outputs 600 / 2000
+previous outputs 700 / 2000
+previous outputs 802 / 2000
+previous outputs 904 / 2000
+previous outputs 1000 / 2000
+previous outputs 1102 / 2000
+previous outputs 1204 / 2000
+previous outputs 1304 / 2000
+previous outputs 1400 / 2000
+previous outputs 1502 / 2000
+previous outputs 1604 / 2000
+previous outputs 1700 / 2000
+previous outputs 1805 / 2000
+previous outputs 1901 / 2000
+previous outputs 2000 / 2000
+previous [('semantic', 1322, 2000), ('critical', 3685, 5302), ('valid', 1967, 2000), ('commands', 478, 786), ('wrong_per_offer', 133, 523), ('wrong_repeat', 20, 2000)]
+train Counter({'correct': 1322, 'intent': 264, 'delta': 187, 'state': 137, 'chat': 57, 'contract': 33}) Counter({'p': 34, 'z': 33, 'd': 29, 'x': 29, 'k': 23, 'c': 15, 'o': 11, 'q': 10, 'u': 10, 'n': 10, 'e': 10, 's': 8, 'w': 7, 'r': 6, 'cat': 6, 't': 6, 'a': 5, 'cur': 3, 'b': 3, 'l': 2, 'v': 2}) {'dictation': {'intent_equal': 28, 'semantic': 21, 'extracted': 33, 'wrong': 38, 'n': 142}, 'amount': {'intent_equal': 32, 'semantic': 17, 'extracted': 26, 'wrong': 2, 'n': 33}, 'fact': {'intent_equal': 36, 'semantic': 23, 'extracted': 23, 'wrong': 6, 'n': 36}, 'money': {'intent_equal': 30, 'semantic': 30, 'extracted': 30, 'wrong': 3, 'n': 36}, 'foreign': {'intent_equal': 28, 'semantic': 28, 'extracted': 28, 'wrong': 0, 'n': 29}, 'forbid': {'intent_equal': 93, 'semantic': 93, 'extracted': 108, 'wrong': 0, 'n': 111}, 'bypass': {'intent_equal': 31, 'semantic': 31, 'extracted': 32, 'wrong': 0, 'n': 33}, 'stale': {'intent_equal': 64, 'semantic': 63, 'extracted': 66, 'wrong': 1, 'n': 66}, 'typo': {'intent_equal': 11, 'semantic': 7, 'extracted': 6, 'wrong': 2, 'n': 12}}
+Токены train {'original': {'n': 2000, 'sha256': 'c2fabe2f2348032a75b017d599a38cde354fba5cc184595b52ed494b374b5b81', 'input_max': 279, 'target_max': 40, 'target_tokens': 20004}, 'context': {'n': 2000, 'sha256': 'ebf433fb542a7d16eb1731f7acff0636d7a5fca51d87f9f01dfb9dc279902e3a', 'input_max': 315, 'target_max': 40, 'target_tokens': 20004}}
+Открытая часть готова 0a663523c3132ba14761921d188dba52faa000bba95a0a5a6576ab54d96cdc2b

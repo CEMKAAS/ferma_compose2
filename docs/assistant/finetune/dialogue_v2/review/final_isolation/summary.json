@@ -1,0 +1,5743 @@
+{
+  "dialogue_full": {
+    "counts": {},
+    "flags": []
+  },
+  "dialogues": {
+    "dev": 150,
+    "main": 296,
+    "old": 2395,
+    "pilot": 320,
+    "train": 616
+  },
+  "historical_sha256": "e07562ab1e5e1c648da2dcca3c5c3844c8eecc22089129cd9abaceda3ab8fbfb",
+  "manual_review": {
+    "counts": {
+      "dialogue": {
+        "groups": 1,
+        "links": 1,
+        "verdicts": {
+          "contrast": 1
+        }
+      },
+      "full": {
+        "groups": 12,
+        "links": 12,
+        "verdicts": {
+          "contrast": 1,
+          "distinct": 11
+        }
+      },
+      "last": {
+        "groups": 69,
+        "links": 89,
+        "verdicts": {
+          "distinct": 69
+        }
+      }
+    },
+    "selected_sha256": "97e29257ed5d38e1c7d86ffd2d80a77398e7434980217105217457f53b921ed5",
+    "sha256": "58cb8009636ad5a70b6193c5fc995cd956a4a0754fd0529f54e64ed860bcffa6"
+  },
+  "masked_full": {
+    "counts": {},
+    "flags": []
+  },
+  "masked_last": {
+    "counts": {
+      "dev/dev/contrast": 36,
+      "dev/main/short": 8,
+      "dev/pilot/short": 5,
+      "main/main/contrast": 73,
+      "main/pilot/short": 4,
+      "old/dev/short": 38,
+      "old/main/short": 38,
+      "old/pilot/short": 23,
+      "old/train/short": 56,
+      "pilot/pilot/contrast": 72,
+      "train/dev/short": 10,
+      "train/main/short": 6,
+      "train/pilot/short": 3,
+      "train/train/contrast": 132,
+      "train/train/short": 2
+    },
+    "flags": []
+  },
+  "near_dialogue": {
+    "by_split": {
+      "main/main": 1
+    },
+    "candidates": [
+      [
+        "main2:65",
+        "main2:68",
+        {
+          "dice": 0.662651,
+          "roots": 0.722222,
+          "words": 0.55
+        }
+      ]
+    ],
+    "counts": {
+      "dice": 1,
+      "roots": 1,
+      "words": 1
+    },
+    "flags": [],
+    "linked_by_contrast": 1
+  },
+  "near_full": {
+    "by_split": {
+      "dev/old": 2,
+      "main/main": 1,
+      "main/old": 3,
+      "pilot/old": 1,
+      "train/old": 5
+    },
+    "candidates": [
+      [
+        "dev2:135",
+        "slots/train7:434",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "dev2:298",
+        "slots/train5:417",
+        {
+          "roots": 0.75
+        }
+      ],
+      [
+        "main2:66",
+        "main2:69",
+        {
+          "dice": 0.662651,
+          "roots": 0.722222,
+          "words": 0.55
+        }
+      ],
+      [
+        "main2:276",
+        "slots/train1:311",
+        {
+          "words": 0.555556
+        }
+      ],
+      [
+        "main3:319",
+        "slots/train1:205",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "main4:363",
+        "supp/94",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "pilot2:222",
+        "prior/ru-018",
+        {
+          "dice": 0.697674
+        }
+      ],
+      [
+        "train1:27",
+        "prior/train3d-043",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train2:220",
+        "prior/ru-622",
+        {
+          "roots": 0.7
+        }
+      ],
+      [
+        "train3:434",
+        "prior/ru-216",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "train4:472",
+        "slots/train6:200",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "train5:26",
+        "slots/train7:570",
+        {
+          "roots": 0.714286
+        }
+      ]
+    ],
+    "counts": {
+      "dice": 3,
+      "roots": 8,
+      "words": 3
+    },
+    "flags": [],
+    "linked_by_contrast": 1
+  },
+  "near_last": {
+    "by_split": {
+      "dev/main": 14,
+      "dev/old": 97,
+      "dev/pilot": 5,
+      "main/main": 5,
+      "main/old": 108,
+      "main/pilot": 16,
+      "pilot/old": 78,
+      "pilot/pilot": 5,
+      "train/dev": 20,
+      "train/main": 33,
+      "train/old": 313,
+      "train/pilot": 34,
+      "train/train": 36
+    },
+    "candidates": [
+      [
+        "dev1:208",
+        "main1:180",
+        {
+          "dice": 0.714286
+        }
+      ],
+      [
+        "dev1:223",
+        "main1:13",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "dev1:236",
+        "main1:58",
+        {
+          "words": 0.555556
+        }
+      ],
+      [
+        "dev1:249",
+        "main1:277",
+        {
+          "dice": 0.810811
+        }
+      ],
+      [
+        "dev2:107",
+        "main1:331",
+        {
+          "dice": 0.818182
+        }
+      ],
+      [
+        "dev2:111",
+        "main1:331",
+        {
+          "dice": 0.818182
+        }
+      ],
+      [
+        "dev2:137",
+        "main2:190",
+        {
+          "dice": 0.685714
+        }
+      ],
+      [
+        "dev2:16",
+        "main1:62",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "dev2:16",
+        "main1:67",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "dev2:160",
+        "main4:166",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "dev2:174",
+        "main2:243",
+        {
+          "roots": 0.833333
+        }
+      ],
+      [
+        "dev2:186",
+        "main2:327",
+        {
+          "dice": 0.761905
+        }
+      ],
+      [
+        "dev2:246",
+        "main1:62",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "dev2:246",
+        "main1:67",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "dev1:107",
+        "prior/dlg-0162",
+        {
+          "dice": 0.733333
+        }
+      ],
+      [
+        "dev1:107",
+        "slots/test2:121",
+        {
+          "dice": 0.6875
+        }
+      ],
+      [
+        "dev1:156",
+        "prior/dlg-0558",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "dev1:166",
+        "prior/reply-0153",
+        {
+          "dice": 0.758621
+        }
+      ],
+      [
+        "dev1:170",
+        "prior/reply-0153",
+        {
+          "dice": 0.758621
+        }
+      ],
+      [
+        "dev1:186",
+        "prior/end-0215",
+        {
+          "dice": 0.648649
+        }
+      ],
+      [
+        "dev1:193",
+        "slots/add/test3:3",
+        {
+          "dice": 0.758621
+        }
+      ],
+      [
+        "dev1:193",
+        "slots/add/test3:7",
+        {
+          "dice": 0.758621
+        }
+      ],
+      [
+        "dev1:200",
+        "slots/add/test3:3",
+        {
+          "dice": 0.758621
+        }
+      ],
+      [
+        "dev1:200",
+        "slots/add/test3:7",
+        {
+          "dice": 0.758621
+        }
+      ],
+      [
+        "dev1:208",
+        "slots/test4:3",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "dev1:208",
+        "slots/test4:305",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "dev1:237",
+        "prior/test3d-034",
+        {
+          "dice": 0.651163
+        }
+      ],
+      [
+        "dev1:237",
+        "prior/test5d-014",
+        {
+          "dice": 0.680851
+        }
+      ],
+      [
+        "dev1:237",
+        "slots/train3:221",
+        {
+          "dice": 0.680851
+        }
+      ],
+      [
+        "dev1:237",
+        "slots/train5:220",
+        {
+          "dice": 0.680851
+        }
+      ],
+      [
+        "dev1:237",
+        "supp/550",
+        {
+          "dice": 0.680851
+        }
+      ],
+      [
+        "dev1:237",
+        "supp/766",
+        {
+          "dice": 0.651163
+        }
+      ],
+      [
+        "dev1:273",
+        "prior/dlg-0159",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "dev1:278",
+        "slots/train5:362",
+        {
+          "roots": 0.7
+        }
+      ],
+      [
+        "dev1:301",
+        "prior/dev3d-058",
+        {
+          "dice": 0.695652
+        }
+      ],
+      [
+        "dev1:301",
+        "prior/hay-086",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "dev1:301",
+        "prior/test3d-064",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "dev1:301",
+        "supp/301",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "dev1:301",
+        "supp/625",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "dev1:307",
+        "slots/dev2:494",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev1:308",
+        "prior/dev3d-058",
+        {
+          "dice": 0.695652
+        }
+      ],
+      [
+        "dev1:308",
+        "prior/hay-086",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "dev1:308",
+        "prior/test3d-064",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "dev1:308",
+        "supp/301",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "dev1:308",
+        "supp/625",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "dev1:49",
+        "slots/train2:238",
+        {
+          "dice": 0.780488
+        }
+      ],
+      [
+        "dev1:49",
+        "slots/train3:352",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "dev1:56",
+        "prior/dev1d-004",
+        {
+          "dice": 0.648649
+        }
+      ],
+      [
+        "dev1:56",
+        "slots/train2:386",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev1:77",
+        "slots/train1:39",
+        {
+          "dice": 0.693878
+        }
+      ],
+      [
+        "dev1:92",
+        "slots/train7:60",
+        {
+          "dice": 0.764706
+        }
+      ],
+      [
+        "dev1:99",
+        "prior/train3d-068",
+        {
+          "dice": 0.705882
+        }
+      ],
+      [
+        "dev2:131",
+        "slots/train4:328",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "dev2:135",
+        "slots/train5:180",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "dev2:135",
+        "slots/train5:486",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "dev2:135",
+        "slots/train7:434",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "dev2:137",
+        "slots/test4:276",
+        {
+          "dice": 0.780488
+        }
+      ],
+      [
+        "dev2:140",
+        "slots/train3:112",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "dev2:144",
+        "slots/train3:112",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "dev2:16",
+        "prior/hay-047",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:16",
+        "slots/train7:414",
+        {
+          "dice": 0.769231
+        }
+      ],
+      [
+        "dev2:16",
+        "slots/train8:108",
+        {
+          "dice": 0.731707
+        }
+      ],
+      [
+        "dev2:16",
+        "supp/94",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:160",
+        "slots/train8:426",
+        {
+          "dice": 0.857143
+        }
+      ],
+      [
+        "dev2:165",
+        "prior/end-0287",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "dev2:165",
+        "prior/hive-107",
+        {
+          "dice": 0.736842
+        }
+      ],
+      [
+        "dev2:165",
+        "slots/train1:356",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "dev2:165",
+        "slots/train7:100",
+        {
+          "dice": 0.842105
+        }
+      ],
+      [
+        "dev2:165",
+        "supp/31",
+        {
+          "dice": 0.736842
+        }
+      ],
+      [
+        "dev2:168",
+        "prior/dev-0052",
+        {
+          "roots": 0.8
+        }
+      ],
+      [
+        "dev2:175",
+        "prior/dev-0056",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:175",
+        "prior/dlg-0206",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:194",
+        "prior/hay-059",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:194",
+        "supp/235",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:195",
+        "prior/test1d-052",
+        {
+          "dice": 0.756757
+        }
+      ],
+      [
+        "dev2:195",
+        "prior/train6d-124",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:195",
+        "slots/test3:56",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:195",
+        "slots/train1:420",
+        {
+          "dice": 0.756757
+        }
+      ],
+      [
+        "dev2:195",
+        "slots/train1:97",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:195",
+        "slots/train5:40",
+        {
+          "dice": 0.73913
+        }
+      ],
+      [
+        "dev2:195",
+        "supp/525",
+        {
+          "dice": 0.756757
+        }
+      ],
+      [
+        "dev2:20",
+        "prior/ru-378",
+        {
+          "dice": 0.818182
+        }
+      ],
+      [
+        "dev2:20",
+        "prior/test3d-014",
+        {
+          "dice": 0.818182
+        }
+      ],
+      [
+        "dev2:20",
+        "prior/train3d-054",
+        {
+          "dice": 0.818182
+        }
+      ],
+      [
+        "dev2:20",
+        "prior/train3s-123",
+        {
+          "dice": 0.7
+        }
+      ],
+      [
+        "dev2:20",
+        "prior/train7s-013",
+        {
+          "dice": 0.736842
+        }
+      ],
+      [
+        "dev2:20",
+        "slots/dev1:61",
+        {
+          "dice": 0.818182
+        }
+      ],
+      [
+        "dev2:20",
+        "slots/test2:14",
+        {
+          "dice": 0.818182
+        }
+      ],
+      [
+        "dev2:20",
+        "slots/train1:125",
+        {
+          "dice": 0.818182
+        }
+      ],
+      [
+        "dev2:20",
+        "supp/565",
+        {
+          "dice": 0.818182
+        }
+      ],
+      [
+        "dev2:233",
+        "slots/train2:214",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:233",
+        "slots/train2:242",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:246",
+        "prior/hay-047",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:246",
+        "supp/94",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:298",
+        "slots/train5:417",
+        {
+          "roots": 0.75
+        }
+      ],
+      [
+        "dev2:338",
+        "prior/train2d-128",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "dev2:76",
+        "prior/test1s-004",
+        {
+          "dice": 0.88
+        }
+      ],
+      [
+        "dev2:76",
+        "prior/train2s-010",
+        {
+          "dice": 0.88
+        }
+      ],
+      [
+        "dev2:76",
+        "slots/train3:276",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:76",
+        "slots/train4:89",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:76",
+        "slots/train6:255",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:76",
+        "slots/train7:57",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:76",
+        "slots/train8:111",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:76",
+        "supp/832",
+        {
+          "dice": 0.88
+        }
+      ],
+      [
+        "dev2:80",
+        "prior/test2d-047",
+        {
+          "dice": 0.909091
+        }
+      ],
+      [
+        "dev2:80",
+        "prior/test2d-050",
+        {
+          "dice": 0.909091
+        }
+      ],
+      [
+        "dev2:80",
+        "prior/test4d-019",
+        {
+          "dice": 0.909091
+        }
+      ],
+      [
+        "dev2:80",
+        "supp/598",
+        {
+          "dice": 0.909091
+        }
+      ],
+      [
+        "dev2:80",
+        "supp/781",
+        {
+          "dice": 0.909091
+        }
+      ],
+      [
+        "dev2:92",
+        "slots/test1:173",
+        {
+          "dice": 0.727273
+        }
+      ],
+      [
+        "dev2:92",
+        "slots/test1:177",
+        {
+          "dice": 0.727273
+        }
+      ],
+      [
+        "dev2:107",
+        "pilot2:213",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:111",
+        "pilot2:213",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "dev2:299",
+        "pilot4:364",
+        {
+          "dice": 0.649351
+        }
+      ],
+      [
+        "dev2:72",
+        "pilot1:139",
+        {
+          "dice": 0.697674
+        }
+      ],
+      [
+        "dev2:76",
+        "pilot3:67",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "main1:109",
+        "main3:212",
+        {
+          "dice": 0.653061
+        }
+      ],
+      [
+        "main1:331",
+        "main4:103",
+        {
+          "dice": 0.818182
+        }
+      ],
+      [
+        "main1:331",
+        "main4:108",
+        {
+          "dice": 0.818182
+        }
+      ],
+      [
+        "main2:254",
+        "main4:208",
+        {
+          "dice": 0.8
+        }
+      ],
+      [
+        "main2:83",
+        "main4:151",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "main1:144",
+        "prior/train5d-031",
+        {
+          "dice": 0.782609
+        }
+      ],
+      [
+        "main1:180",
+        "slots/test4:3",
+        {
+          "dice": 0.833333
+        }
+      ],
+      [
+        "main1:180",
+        "slots/test4:305",
+        {
+          "dice": 0.833333
+        }
+      ],
+      [
+        "main1:242",
+        "prior/train3s-101",
+        {
+          "dice": 0.723404
+        }
+      ],
+      [
+        "main1:32",
+        "prior/dlg-0733",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "main1:345",
+        "slots/train5:216",
+        {
+          "dice": 0.72
+        }
+      ],
+      [
+        "main1:46",
+        "prior/dev1d-046",
+        {
+          "dice": 0.736842
+        }
+      ],
+      [
+        "main1:46",
+        "prior/dev1d-050",
+        {
+          "dice": 0.736842
+        }
+      ],
+      [
+        "main1:46",
+        "prior/dlg-0470",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "main1:46",
+        "prior/dlg-0724",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "main1:46",
+        "prior/reply-0132",
+        {
+          "dice": 0.736842
+        }
+      ],
+      [
+        "main1:46",
+        "prior/ru-144",
+        {
+          "dice": 0.842105
+        }
+      ],
+      [
+        "main1:46",
+        "prior/test4d-007",
+        {
+          "dice": 0.736842
+        }
+      ],
+      [
+        "main1:46",
+        "prior/test4d-016",
+        {
+          "dice": 0.736842
+        }
+      ],
+      [
+        "main1:46",
+        "supp/568",
+        {
+          "dice": 0.736842
+        }
+      ],
+      [
+        "main1:62",
+        "prior/dev1d-024",
+        {
+          "dice": 0.689655
+        }
+      ],
+      [
+        "main1:62",
+        "prior/hay-047",
+        {
+          "dice": 0.782609
+        }
+      ],
+      [
+        "main1:62",
+        "prior/test2d-023",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "main1:62",
+        "prior/test2d-069",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "main1:62",
+        "prior/train2d-056",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "main1:62",
+        "prior/train3d-068",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "main1:62",
+        "prior/train7s-030",
+        {
+          "dice": 0.8
+        }
+      ],
+      [
+        "main1:62",
+        "slots/test3:56",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "main1:62",
+        "slots/train1:97",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "main1:62",
+        "supp/555",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "main1:62",
+        "supp/777",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "main1:62",
+        "supp/94",
+        {
+          "dice": 0.782609
+        }
+      ],
+      [
+        "main1:67",
+        "prior/dev1d-024",
+        {
+          "dice": 0.689655
+        }
+      ],
+      [
+        "main1:67",
+        "prior/hay-047",
+        {
+          "dice": 0.782609
+        }
+      ],
+      [
+        "main1:67",
+        "prior/test2d-023",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "main1:67",
+        "prior/test2d-069",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "main1:67",
+        "prior/train2d-056",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "main1:67",
+        "prior/train3d-068",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "main1:67",
+        "prior/train7s-030",
+        {
+          "dice": 0.8
+        }
+      ],
+      [
+        "main1:67",
+        "slots/test3:56",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "main1:67",
+        "slots/train1:97",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "main1:67",
+        "supp/555",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "main1:67",
+        "supp/777",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "main1:67",
+        "supp/94",
+        {
+          "dice": 0.782609
+        }
+      ],
+      [
+        "main1:75",
+        "prior/grain-090",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "main1:75",
+        "supp/225",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "main1:88",
+        "prior/dlg-0046",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "main1:95",
+        "slots/dev2:88",
+        {
+          "dice": 0.666667,
+          "words": 0.6
+        }
+      ],
+      [
+        "main1:95",
+        "slots/test1:173",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "main1:95",
+        "slots/test1:177",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "main2:162",
+        "prior/dlg-0025",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "main2:162",
+        "prior/hay-083",
+        {
+          "dice": 0.8
+        }
+      ],
+      [
+        "main2:162",
+        "prior/test5d-049",
+        {
+          "dice": 0.709677
+        }
+      ],
+      [
+        "main2:162",
+        "prior/train2d-114",
+        {
+          "dice": 0.689655
+        }
+      ],
+      [
+        "main2:162",
+        "supp/44",
+        {
+          "dice": 0.8
+        }
+      ],
+      [
+        "main2:162",
+        "supp/485",
+        {
+          "dice": 0.709677
+        }
+      ],
+      [
+        "main2:190",
+        "slots/train2:239",
+        {
+          "dice": 0.685714
+        }
+      ],
+      [
+        "main2:191",
+        "prior/train4d-162",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "main2:191",
+        "slots/train3:89",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "main2:223",
+        "slots/train4:71",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "main2:239",
+        "prior/train1d-143",
+        {
+          "dice": 0.727273
+        }
+      ],
+      [
+        "main2:239",
+        "prior/train6d-146",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "main2:249",
+        "prior/org-0328",
+        {
+          "dice": 0.8125
+        }
+      ],
+      [
+        "main2:249",
+        "slots/train2:166",
+        {
+          "dice": 0.758621
+        }
+      ],
+      [
+        "main2:254",
+        "prior/dev-0038",
+        {
+          "dice": 0.8
+        }
+      ],
+      [
+        "main2:254",
+        "prior/dev3d-073",
+        {
+          "dice": 0.8
+        }
+      ],
+      [
+        "main2:254",
+        "slots/test3:56",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "main2:254",
+        "slots/train1:97",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "main2:254",
+        "slots/train2:219",
+        {
+          "dice": 0.8
+        }
+      ],
+      [
+        "main2:269",
+        "slots/train5:40",
+        {
+          "dice": 0.653061
+        }
+      ],
+      [
+        "main2:273",
+        "prior/dev-0095",
+        {
+          "dice": 0.758621
+        }
+      ],
+      [
+        "main2:276",
+        "slots/train1:311",
+        {
+          "words": 0.555556
+        }
+      ],
+      [
+        "main2:75",
+        "prior/hay-054",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "main2:75",
+        "supp/285",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "main2:80",
+        "prior/train6d-104",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "main2:83",
+        "prior/train2d-014",
+        {
+          "dice": 0.782609
+        }
+      ],
+      [
+        "main3:136",
+        "slots/train7:581",
+        {
+          "dice": 0.733333
+        }
+      ],
+      [
+        "main3:179",
+        "prior/dev-0011",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "main3:180",
+        "slots/train2:146",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "main3:186",
+        "slots/train3:335",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "main3:216",
+        "slots/train4:411",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "main3:274",
+        "prior/train6d-084",
+        {
+          "dice": 0.676056,
+          "words": 0.555556
+        }
+      ],
+      [
+        "main3:280",
+        "prior/dev2d-004",
+        {
+          "dice": 0.714286
+        }
+      ],
+      [
+        "main3:318",
+        "prior/ru-363",
+        {
+          "dice": 0.72,
+          "words": 0.6
+        }
+      ],
+      [
+        "main3:319",
+        "slots/train1:205",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "main3:59",
+        "slots/test1:13",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "main3:59",
+        "slots/test1:17",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "main3:62",
+        "slots/test1:13",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "main3:62",
+        "slots/test1:17",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "main4:147",
+        "prior/dev3d-058",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "main4:147",
+        "prior/test2d-043",
+        {
+          "dice": 0.787879
+        }
+      ],
+      [
+        "main4:147",
+        "supp/570",
+        {
+          "dice": 0.787879
+        }
+      ],
+      [
+        "main4:152",
+        "prior/dev3d-058",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "main4:152",
+        "prior/test2d-043",
+        {
+          "dice": 0.787879
+        }
+      ],
+      [
+        "main4:152",
+        "supp/570",
+        {
+          "dice": 0.787879
+        }
+      ],
+      [
+        "main4:166",
+        "prior/test1d-009",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "main4:166",
+        "slots/train8:426",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "main4:166",
+        "supp/717",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "main4:208",
+        "prior/train4d-071",
+        {
+          "dice": 0.727273
+        }
+      ],
+      [
+        "main4:208",
+        "slots/test3:56",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "main4:208",
+        "slots/train1:97",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "main4:214",
+        "prior/hive-107",
+        {
+          "dice": 0.714286
+        }
+      ],
+      [
+        "main4:214",
+        "prior/train5d-047",
+        {
+          "dice": 0.777778
+        }
+      ],
+      [
+        "main4:214",
+        "supp/31",
+        {
+          "dice": 0.714286
+        }
+      ],
+      [
+        "main4:219",
+        "prior/train3d-081",
+        {
+          "dice": 0.685714
+        }
+      ],
+      [
+        "main4:242",
+        "slots/train1:96",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "main4:363",
+        "prior/hay-047",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "main4:363",
+        "slots/train1:635",
+        {
+          "dice": 0.72
+        }
+      ],
+      [
+        "main4:363",
+        "supp/94",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "main4:41",
+        "prior/dev2d-029",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "main4:45",
+        "prior/dev2d-029",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "main4:95",
+        "slots/train4:14",
+        {
+          "dice": 0.846154,
+          "words": 0.6
+        }
+      ],
+      [
+        "main4:99",
+        "slots/train4:14",
+        {
+          "dice": 0.846154,
+          "words": 0.6
+        }
+      ],
+      [
+        "main1:331",
+        "pilot2:213",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "main1:331",
+        "pilot4:102",
+        {
+          "dice": 0.818182
+        }
+      ],
+      [
+        "main1:331",
+        "pilot4:99",
+        {
+          "dice": 0.818182
+        }
+      ],
+      [
+        "main1:334",
+        "pilot1:263",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "main1:334",
+        "pilot1:268",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "main2:162",
+        "pilot3:40",
+        {
+          "dice": 0.740741
+        }
+      ],
+      [
+        "main2:190",
+        "pilot1:141",
+        {
+          "dice": 0.685714
+        }
+      ],
+      [
+        "main2:190",
+        "pilot2:145",
+        {
+          "dice": 0.772727
+        }
+      ],
+      [
+        "main2:229",
+        "pilot4:322",
+        {
+          "dice": 0.651163
+        }
+      ],
+      [
+        "main2:239",
+        "pilot4:188",
+        {
+          "dice": 0.705882
+        }
+      ],
+      [
+        "main2:273",
+        "pilot1:135",
+        {
+          "dice": 0.6875
+        }
+      ],
+      [
+        "main3:229",
+        "pilot3:116",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "main4:103",
+        "pilot2:213",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "main4:108",
+        "pilot2:213",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "main4:208",
+        "pilot3:393",
+        {
+          "dice": 0.65
+        }
+      ],
+      [
+        "main4:259",
+        "pilot2:249",
+        {
+          "dice": 0.702703
+        }
+      ],
+      [
+        "pilot1:108",
+        "prior/ru-327",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "pilot1:135",
+        "prior/dev-0095",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "pilot1:139",
+        "slots/train1:205",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "pilot1:139",
+        "slots/train3:436",
+        {
+          "dice": 0.644068
+        }
+      ],
+      [
+        "pilot1:139",
+        "slots/train4:520",
+        {
+          "dice": 0.703704
+        }
+      ],
+      [
+        "pilot1:141",
+        "slots/test4:276",
+        {
+          "dice": 0.780488
+        }
+      ],
+      [
+        "pilot1:146",
+        "prior/dlg-0791",
+        {
+          "dice": 0.714286
+        }
+      ],
+      [
+        "pilot1:146",
+        "prior/end-0183",
+        {
+          "dice": 0.714286
+        }
+      ],
+      [
+        "pilot1:146",
+        "prior/end-0195",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "pilot1:146",
+        "prior/ru-142",
+        {
+          "dice": 0.761905
+        }
+      ],
+      [
+        "pilot1:146",
+        "prior/test4s-040",
+        {
+          "dice": 0.714286
+        }
+      ],
+      [
+        "pilot1:146",
+        "prior/train2d-084",
+        {
+          "dice": 0.769231
+        }
+      ],
+      [
+        "pilot1:146",
+        "slots/train7:114",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "pilot1:146",
+        "slots/train8:354",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "pilot1:146",
+        "supp/414",
+        {
+          "dice": 0.714286
+        }
+      ],
+      [
+        "pilot1:171",
+        "slots/train4:63",
+        {
+          "dice": 0.682927
+        }
+      ],
+      [
+        "pilot1:176",
+        "prior/end-0140",
+        {
+          "dice": 0.640777
+        }
+      ],
+      [
+        "pilot1:176",
+        "prior/train3s-110",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "pilot1:224",
+        "prior/train4d-071",
+        {
+          "dice": 0.727273
+        }
+      ],
+      [
+        "pilot1:224",
+        "slots/train2:345",
+        {
+          "dice": 0.755556
+        }
+      ],
+      [
+        "pilot1:259",
+        "slots/dev1:119",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "pilot1:53",
+        "slots/dev1:75",
+        {
+          "dice": 0.679245
+        }
+      ],
+      [
+        "pilot1:58",
+        "slots/dev1:75",
+        {
+          "dice": 0.679245
+        }
+      ],
+      [
+        "pilot1:64",
+        "slots/train4:277",
+        {
+          "dice": 0.740741
+        }
+      ],
+      [
+        "pilot1:74",
+        "slots/train2:557",
+        {
+          "dice": 0.791667
+        }
+      ],
+      [
+        "pilot2:121",
+        "slots/train2:234",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "pilot2:145",
+        "slots/test4:25",
+        {
+          "dice": 0.680851,
+          "words": 0.6
+        }
+      ],
+      [
+        "pilot2:175",
+        "slots/train4:25",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "pilot2:197",
+        "prior/dev3d-016",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "pilot2:197",
+        "prior/reply-0139",
+        {
+          "dice": 0.727273,
+          "words": 0.666667
+        }
+      ],
+      [
+        "pilot2:197",
+        "prior/train4s-042",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "pilot2:222",
+        "prior/ru-018",
+        {
+          "dice": 0.697674
+        }
+      ],
+      [
+        "pilot2:238",
+        "prior/train7d-167",
+        {
+          "dice": 0.842105
+        }
+      ],
+      [
+        "pilot2:238",
+        "slots/train3:213",
+        {
+          "dice": 0.842105
+        }
+      ],
+      [
+        "pilot2:238",
+        "slots/train7:65",
+        {
+          "dice": 0.842105
+        }
+      ],
+      [
+        "pilot2:249",
+        "prior/hay-047",
+        {
+          "dice": 0.6875
+        }
+      ],
+      [
+        "pilot2:249",
+        "supp/94",
+        {
+          "dice": 0.6875
+        }
+      ],
+      [
+        "pilot2:3",
+        "slots/train7:267",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "pilot2:347",
+        "slots/train2:166",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "pilot2:43",
+        "slots/train7:122",
+        {
+          "dice": 0.740741
+        }
+      ],
+      [
+        "pilot2:48",
+        "slots/train7:122",
+        {
+          "dice": 0.740741
+        }
+      ],
+      [
+        "pilot2:79",
+        "prior/dlg-0171",
+        {
+          "dice": 0.717949,
+          "words": 0.6
+        }
+      ],
+      [
+        "pilot2:79",
+        "slots/train3:176",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "pilot2:8",
+        "slots/train7:267",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "pilot2:94",
+        "slots/train7:240",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "pilot3:104",
+        "prior/hay-002",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "pilot3:104",
+        "prior/ru-337",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "pilot3:104",
+        "prior/train1d-053",
+        {
+          "dice": 0.8
+        }
+      ],
+      [
+        "pilot3:104",
+        "supp/73",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "pilot3:116",
+        "slots/train3:67",
+        {
+          "words": 0.666667
+        }
+      ],
+      [
+        "pilot3:146",
+        "prior/train5d-017",
+        {
+          "dice": 0.652174
+        }
+      ],
+      [
+        "pilot3:150",
+        "prior/dlg-0081",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "pilot3:183",
+        "prior/reply-0146",
+        {
+          "dice": 0.701754,
+          "words": 0.571429
+        }
+      ],
+      [
+        "pilot3:233",
+        "prior/dlg-0540",
+        {
+          "dice": 0.689655
+        }
+      ],
+      [
+        "pilot3:252",
+        "slots/train6:194",
+        {
+          "dice": 0.681818
+        }
+      ],
+      [
+        "pilot3:367",
+        "slots/dev1:192",
+        {
+          "dice": 0.652174
+        }
+      ],
+      [
+        "pilot3:393",
+        "prior/dev-0038",
+        {
+          "dice": 0.65
+        }
+      ],
+      [
+        "pilot3:393",
+        "prior/dev3d-073",
+        {
+          "dice": 0.65
+        }
+      ],
+      [
+        "pilot3:393",
+        "slots/train2:219",
+        {
+          "dice": 0.65
+        }
+      ],
+      [
+        "pilot3:40",
+        "prior/hay-083",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "pilot3:40",
+        "prior/train2d-114",
+        {
+          "dice": 0.764706
+        }
+      ],
+      [
+        "pilot3:40",
+        "supp/44",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "pilot4:12",
+        "prior/hay-083",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "pilot4:12",
+        "slots/dev2:140",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "pilot4:12",
+        "supp/44",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "pilot4:148",
+        "prior/test3d-034",
+        {
+          "dice": 0.744186
+        }
+      ],
+      [
+        "pilot4:148",
+        "supp/766",
+        {
+          "dice": 0.744186
+        }
+      ],
+      [
+        "pilot4:186",
+        "slots/test1:186",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "pilot4:186",
+        "slots/train2:357",
+        {
+          "dice": 0.833333
+        }
+      ],
+      [
+        "pilot4:186",
+        "slots/train3:45",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "pilot4:188",
+        "prior/train1d-143",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "pilot4:188",
+        "slots/train2:93",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "pilot4:207",
+        "slots/train5:58",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "pilot4:217",
+        "prior/dlg-0059",
+        {
+          "dice": 0.888889
+        }
+      ],
+      [
+        "pilot4:231",
+        "prior/train4d-071",
+        {
+          "dice": 0.681818
+        }
+      ],
+      [
+        "pilot4:80",
+        "slots/dev1:202",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "pilot4:80",
+        "slots/dev1:297",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "pilot4:85",
+        "slots/train3:32",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "pilot1:319",
+        "pilot2:249",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "pilot1:43",
+        "pilot3:104",
+        {
+          "dice": 0.692308,
+          "words": 0.666667
+        }
+      ],
+      [
+        "pilot1:48",
+        "pilot3:104",
+        {
+          "dice": 0.692308,
+          "words": 0.666667
+        }
+      ],
+      [
+        "pilot2:213",
+        "pilot4:102",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "pilot2:213",
+        "pilot4:99",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:232",
+        "dev2:195",
+        {
+          "dice": 0.764706
+        }
+      ],
+      [
+        "train2:140",
+        "dev2:124",
+        {
+          "dice": 0.8
+        }
+      ],
+      [
+        "train2:168",
+        "dev2:16",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:168",
+        "dev2:246",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:273",
+        "dev1:150",
+        {
+          "dice": 0.774194
+        }
+      ],
+      [
+        "train2:332",
+        "dev2:195",
+        {
+          "dice": 0.809524
+        }
+      ],
+      [
+        "train2:343",
+        "dev2:16",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:343",
+        "dev2:246",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train3:111",
+        "dev2:107",
+        {
+          "dice": 0.857143
+        }
+      ],
+      [
+        "train3:111",
+        "dev2:111",
+        {
+          "dice": 0.857143
+        }
+      ],
+      [
+        "train3:376",
+        "dev2:195",
+        {
+          "dice": 0.755556
+        }
+      ],
+      [
+        "train3:496",
+        "dev1:100",
+        {
+          "dice": 0.7
+        }
+      ],
+      [
+        "train4:173",
+        "dev2:76",
+        {
+          "dice": 0.88
+        }
+      ],
+      [
+        "train4:178",
+        "dev2:76",
+        {
+          "dice": 0.88
+        }
+      ],
+      [
+        "train4:355",
+        "dev1:249",
+        {
+          "dice": 0.666667,
+          "words": 0.6
+        }
+      ],
+      [
+        "train4:649",
+        "dev2:195",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train4:89",
+        "dev2:137",
+        {
+          "dice": 0.717949
+        }
+      ],
+      [
+        "train5:204",
+        "dev2:98",
+        {
+          "dice": 0.788732
+        }
+      ],
+      [
+        "train5:207",
+        "dev2:98",
+        {
+          "dice": 0.788732
+        }
+      ],
+      [
+        "train5:501",
+        "dev1:72",
+        {
+          "words": 0.555556
+        }
+      ],
+      [
+        "train1:167",
+        "main4:220",
+        {
+          "dice": 0.888889
+        }
+      ],
+      [
+        "train1:181",
+        "main3:186",
+        {
+          "dice": 0.810811
+        }
+      ],
+      [
+        "train1:248",
+        "main1:62",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:248",
+        "main1:67",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:248",
+        "main4:208",
+        {
+          "dice": 0.733333
+        }
+      ],
+      [
+        "train1:320",
+        "main1:95",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train2:124",
+        "main4:214",
+        {
+          "dice": 0.6875
+        }
+      ],
+      [
+        "train2:168",
+        "main1:62",
+        {
+          "dice": 0.782609
+        }
+      ],
+      [
+        "train2:168",
+        "main1:67",
+        {
+          "dice": 0.782609
+        }
+      ],
+      [
+        "train2:168",
+        "main4:363",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "train2:218",
+        "main2:85",
+        {
+          "dice": 0.833333
+        }
+      ],
+      [
+        "train2:273",
+        "main1:62",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:273",
+        "main1:67",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:273",
+        "main2:254",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:273",
+        "main4:208",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:273",
+        "main4:259",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:343",
+        "main1:62",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train2:343",
+        "main1:67",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train2:405",
+        "main2:83",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train3:111",
+        "main1:331",
+        {
+          "dice": 0.8
+        }
+      ],
+      [
+        "train3:111",
+        "main4:103",
+        {
+          "dice": 0.857143
+        }
+      ],
+      [
+        "train3:111",
+        "main4:108",
+        {
+          "dice": 0.857143
+        }
+      ],
+      [
+        "train3:279",
+        "main1:146",
+        {
+          "dice": 0.88
+        }
+      ],
+      [
+        "train3:279",
+        "main1:150",
+        {
+          "dice": 0.88
+        }
+      ],
+      [
+        "train3:284",
+        "main1:146",
+        {
+          "dice": 0.88
+        }
+      ],
+      [
+        "train3:284",
+        "main1:150",
+        {
+          "dice": 0.88
+        }
+      ],
+      [
+        "train3:314",
+        "main2:190",
+        {
+          "dice": 0.685714
+        }
+      ],
+      [
+        "train3:331",
+        "main2:254",
+        {
+          "dice": 0.769231
+        }
+      ],
+      [
+        "train3:361",
+        "main2:318",
+        {
+          "dice": 0.755556
+        }
+      ],
+      [
+        "train3:52",
+        "main2:162",
+        {
+          "dice": 0.689655
+        }
+      ],
+      [
+        "train4:348",
+        "main2:223",
+        {
+          "dice": 0.848485
+        }
+      ],
+      [
+        "train4:82",
+        "main1:66",
+        {
+          "dice": 0.731707
+        }
+      ],
+      [
+        "train5:148",
+        "main3:134",
+        {
+          "dice": 0.641509
+        }
+      ],
+      [
+        "train1:115",
+        "slots/train2:146",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train1:146",
+        "slots/train5:94",
+        {
+          "dice": 0.654545
+        }
+      ],
+      [
+        "train1:152",
+        "slots/train5:94",
+        {
+          "dice": 0.654545
+        }
+      ],
+      [
+        "train1:181",
+        "prior/dev3s-036",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train1:181",
+        "prior/dev3s-041",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train1:192",
+        "slots/test2:65",
+        {
+          "roots": 0.8
+        }
+      ],
+      [
+        "train1:193",
+        "slots/test1:62",
+        {
+          "dice": 0.857143
+        }
+      ],
+      [
+        "train1:193",
+        "slots/train7:581",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:222",
+        "slots/train2:386",
+        {
+          "dice": 0.65
+        }
+      ],
+      [
+        "train1:232",
+        "prior/dev1d-039",
+        {
+          "dice": 0.764706
+        }
+      ],
+      [
+        "train1:232",
+        "prior/hay-047",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train1:232",
+        "prior/test1d-052",
+        {
+          "dice": 0.918919
+        }
+      ],
+      [
+        "train1:232",
+        "prior/train2d-138",
+        {
+          "dice": 0.764706
+        }
+      ],
+      [
+        "train1:232",
+        "prior/train6d-124",
+        {
+          "dice": 0.820513
+        }
+      ],
+      [
+        "train1:232",
+        "slots/train1:420",
+        {
+          "dice": 0.918919
+        }
+      ],
+      [
+        "train1:232",
+        "supp/525",
+        {
+          "dice": 0.918919
+        }
+      ],
+      [
+        "train1:232",
+        "supp/94",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train1:248",
+        "prior/dev-0038",
+        {
+          "dice": 0.733333
+        }
+      ],
+      [
+        "train1:248",
+        "prior/dev3d-073",
+        {
+          "dice": 0.733333
+        }
+      ],
+      [
+        "train1:248",
+        "prior/hay-047",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train1:248",
+        "prior/train4d-071",
+        {
+          "dice": 0.909091
+        }
+      ],
+      [
+        "train1:248",
+        "prior/train7s-030",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train1:248",
+        "slots/train2:219",
+        {
+          "dice": 0.733333
+        }
+      ],
+      [
+        "train1:248",
+        "supp/94",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train1:269",
+        "slots/train4:71",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:27",
+        "prior/train3d-043",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train1:274",
+        "slots/train7:361",
+        {
+          "dice": 0.709677
+        }
+      ],
+      [
+        "train1:275",
+        "prior/dlg-0217",
+        {
+          "words": 0.555556
+        }
+      ],
+      [
+        "train1:284",
+        "prior/dlg-0683",
+        {
+          "dice": 0.714286
+        }
+      ],
+      [
+        "train1:284",
+        "slots/train7:12",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:316",
+        "prior/test2s-016",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train1:316",
+        "supp/836",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train1:320",
+        "prior/train4d-173",
+        {
+          "dice": 0.714286
+        }
+      ],
+      [
+        "train1:320",
+        "slots/dev1:27",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train1:320",
+        "slots/dev2:88",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train1:330",
+        "prior/ru-105",
+        {
+          "dice": 0.789474
+        }
+      ],
+      [
+        "train1:334",
+        "prior/ru-105",
+        {
+          "dice": 0.789474
+        }
+      ],
+      [
+        "train1:339",
+        "prior/dev1d-097",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train1:344",
+        "prior/dev1d-097",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train1:345",
+        "prior/train3s-099",
+        {
+          "dice": 0.742857
+        }
+      ],
+      [
+        "train1:359",
+        "prior/test1d-056",
+        {
+          "dice": 0.681818
+        }
+      ],
+      [
+        "train1:359",
+        "supp/535",
+        {
+          "dice": 0.681818
+        }
+      ],
+      [
+        "train1:364",
+        "prior/test1d-056",
+        {
+          "dice": 0.681818
+        }
+      ],
+      [
+        "train1:364",
+        "supp/535",
+        {
+          "dice": 0.681818
+        }
+      ],
+      [
+        "train1:380",
+        "slots/train2:96",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train1:385",
+        "slots/train2:96",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train1:391",
+        "prior/dev3d-058",
+        {
+          "dice": 0.695652
+        }
+      ],
+      [
+        "train1:391",
+        "prior/hay-086",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train1:391",
+        "prior/test3d-064",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train1:391",
+        "supp/301",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train1:391",
+        "supp/625",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train1:393",
+        "prior/hay-047",
+        {
+          "dice": 0.733333
+        }
+      ],
+      [
+        "train1:393",
+        "supp/94",
+        {
+          "dice": 0.733333
+        }
+      ],
+      [
+        "train1:396",
+        "prior/dev3d-058",
+        {
+          "dice": 0.695652
+        }
+      ],
+      [
+        "train1:396",
+        "prior/hay-086",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train1:396",
+        "prior/test3d-064",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train1:396",
+        "supp/301",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train1:396",
+        "supp/625",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train1:4",
+        "prior/ru-387",
+        {
+          "dice": 0.8
+        }
+      ],
+      [
+        "train1:402",
+        "prior/dlg-0540",
+        {
+          "dice": 0.714286,
+          "words": 0.6
+        }
+      ],
+      [
+        "train1:402",
+        "slots/dev2:140",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train1:402",
+        "slots/train5:349",
+        {
+          "dice": 0.8
+        }
+      ],
+      [
+        "train1:420",
+        "slots/train3:37",
+        {
+          "words": 0.625
+        }
+      ],
+      [
+        "train1:43",
+        "prior/ru-088",
+        {
+          "dice": 0.679245
+        }
+      ],
+      [
+        "train1:43",
+        "slots/dev2:518",
+        {
+          "dice": 0.738462
+        }
+      ],
+      [
+        "train1:43",
+        "slots/dev2:522",
+        {
+          "dice": 0.738462
+        }
+      ],
+      [
+        "train1:437",
+        "prior/test3d-044",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:437",
+        "prior/train1d-031",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:437",
+        "supp/758",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:473",
+        "prior/hay-047",
+        {
+          "dice": 0.785714
+        }
+      ],
+      [
+        "train1:473",
+        "supp/94",
+        {
+          "dice": 0.785714
+        }
+      ],
+      [
+        "train1:48",
+        "prior/ru-088",
+        {
+          "dice": 0.679245
+        }
+      ],
+      [
+        "train1:48",
+        "slots/dev2:518",
+        {
+          "dice": 0.738462
+        }
+      ],
+      [
+        "train1:48",
+        "slots/dev2:522",
+        {
+          "dice": 0.738462
+        }
+      ],
+      [
+        "train1:53",
+        "prior/test5d-060",
+        {
+          "dice": 0.654545
+        }
+      ],
+      [
+        "train1:53",
+        "prior/train2d-001",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:54",
+        "slots/dev1:192",
+        {
+          "dice": 0.709677
+        }
+      ],
+      [
+        "train1:54",
+        "slots/test1:182",
+        {
+          "dice": 0.709677
+        }
+      ],
+      [
+        "train1:54",
+        "slots/train6:328",
+        {
+          "dice": 0.709677
+        }
+      ],
+      [
+        "train1:61",
+        "prior/test5d-060",
+        {
+          "dice": 0.654545
+        }
+      ],
+      [
+        "train1:61",
+        "prior/train2d-001",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:81",
+        "prior/hive-033",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:81",
+        "prior/train4s-092",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:81",
+        "prior/train4s-095",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:81",
+        "supp/14",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:86",
+        "prior/train2d-035",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train2:103",
+        "slots/train2:96",
+        {
+          "dice": 0.736842
+        }
+      ],
+      [
+        "train2:124",
+        "prior/hive-107",
+        {
+          "dice": 0.833333
+        }
+      ],
+      [
+        "train2:124",
+        "slots/train7:100",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:124",
+        "supp/31",
+        {
+          "dice": 0.833333
+        }
+      ],
+      [
+        "train2:168",
+        "prior/dev1d-024",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:168",
+        "prior/ru-412",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train2:168",
+        "prior/test2d-023",
+        {
+          "dice": 0.72
+        }
+      ],
+      [
+        "train2:168",
+        "prior/test2d-069",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:168",
+        "prior/train2d-056",
+        {
+          "dice": 0.740741
+        }
+      ],
+      [
+        "train2:168",
+        "prior/train3d-068",
+        {
+          "dice": 0.72
+        }
+      ],
+      [
+        "train2:168",
+        "prior/train7s-030",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train2:168",
+        "slots/test3:56",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:168",
+        "slots/train1:97",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:168",
+        "supp/555",
+        {
+          "dice": 0.72
+        }
+      ],
+      [
+        "train2:168",
+        "supp/777",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:19",
+        "prior/test5d-005",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:19",
+        "prior/test5d-056",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:19",
+        "slots/test1:64",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "train2:19",
+        "slots/train4:69",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:19",
+        "supp/482",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:220",
+        "prior/ru-622",
+        {
+          "roots": 0.7
+        }
+      ],
+      [
+        "train2:23",
+        "prior/test5d-005",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:23",
+        "prior/test5d-056",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:23",
+        "slots/test1:64",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "train2:23",
+        "slots/train4:69",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:23",
+        "supp/482",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:248",
+        "prior/hay-047",
+        {
+          "dice": 0.758621
+        }
+      ],
+      [
+        "train2:248",
+        "supp/94",
+        {
+          "dice": 0.758621
+        }
+      ],
+      [
+        "train2:273",
+        "prior/dev-0038",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:273",
+        "prior/dev3d-073",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:273",
+        "prior/hay-047",
+        {
+          "dice": 0.695652
+        }
+      ],
+      [
+        "train2:273",
+        "prior/org-0316",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:273",
+        "prior/ru-412",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train2:273",
+        "prior/test3d-034",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:273",
+        "prior/train5d-134",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:273",
+        "prior/train7s-030",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train2:273",
+        "slots/dev1:192",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:273",
+        "slots/test1:182",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:273",
+        "slots/test3:56",
+        {
+          "dice": 0.72
+        }
+      ],
+      [
+        "train2:273",
+        "slots/train1:97",
+        {
+          "dice": 0.72
+        }
+      ],
+      [
+        "train2:273",
+        "slots/train2:219",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:273",
+        "slots/train6:328",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:273",
+        "supp/766",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:273",
+        "supp/94",
+        {
+          "dice": 0.695652
+        }
+      ],
+      [
+        "train2:276",
+        "prior/ru-323",
+        {
+          "dice": 0.833333
+        }
+      ],
+      [
+        "train2:276",
+        "slots/train8:216",
+        {
+          "dice": 0.642857,
+          "words": 0.6
+        }
+      ],
+      [
+        "train2:296",
+        "prior/train5d-153",
+        {
+          "dice": 0.697674
+        }
+      ],
+      [
+        "train2:296",
+        "slots/train7:287",
+        {
+          "dice": 0.65
+        }
+      ],
+      [
+        "train2:297",
+        "slots/test4:159",
+        {
+          "dice": 0.875
+        }
+      ],
+      [
+        "train2:301",
+        "slots/test4:25",
+        {
+          "dice": 0.680851,
+          "words": 0.6
+        }
+      ],
+      [
+        "train2:303",
+        "slots/test1:100",
+        {
+          "dice": 0.6875
+        }
+      ],
+      [
+        "train2:303",
+        "slots/test1:103",
+        {
+          "dice": 0.6875
+        }
+      ],
+      [
+        "train2:327",
+        "prior/train1d-024",
+        {
+          "words": 0.555556
+        }
+      ],
+      [
+        "train2:332",
+        "prior/dev1d-039",
+        {
+          "dice": 0.809524
+        }
+      ],
+      [
+        "train2:332",
+        "prior/test1d-052",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:332",
+        "prior/train2d-138",
+        {
+          "dice": 0.809524
+        }
+      ],
+      [
+        "train2:332",
+        "slots/train1:420",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:332",
+        "slots/train5:40",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:332",
+        "supp/525",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:343",
+        "prior/hay-047",
+        {
+          "dice": 0.782609
+        }
+      ],
+      [
+        "train2:343",
+        "prior/test2d-023",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train2:343",
+        "prior/train1d-118",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "train2:343",
+        "prior/train2d-056",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:343",
+        "prior/train3d-068",
+        {
+          "dice": 0.769231
+        }
+      ],
+      [
+        "train2:343",
+        "prior/train7s-030",
+        {
+          "dice": 0.72
+        }
+      ],
+      [
+        "train2:343",
+        "slots/test3:56",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train2:343",
+        "slots/train1:97",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train2:343",
+        "supp/555",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train2:343",
+        "supp/94",
+        {
+          "dice": 0.782609
+        }
+      ],
+      [
+        "train2:382",
+        "slots/train4:89",
+        {
+          "dice": 0.722222
+        }
+      ],
+      [
+        "train2:382",
+        "slots/train6:255",
+        {
+          "dice": 0.722222
+        }
+      ],
+      [
+        "train2:382",
+        "slots/train7:57",
+        {
+          "dice": 0.722222
+        }
+      ],
+      [
+        "train2:382",
+        "slots/train8:111",
+        {
+          "dice": 0.722222
+        }
+      ],
+      [
+        "train2:401",
+        "prior/ru-459",
+        {
+          "dice": 0.708333,
+          "words": 0.6
+        }
+      ],
+      [
+        "train2:412",
+        "prior/dev2s-006",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:446",
+        "prior/dev2d-011",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train2:446",
+        "prior/train5s-055",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train2:448",
+        "slots/test2:177",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:456",
+        "prior/dlg-0014",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "train2:493",
+        "prior/end-0022",
+        {
+          "dice": 0.697674,
+          "words": 0.6
+        }
+      ],
+      [
+        "train2:99",
+        "slots/train2:96",
+        {
+          "dice": 0.736842
+        }
+      ],
+      [
+        "train3:113",
+        "slots/train3:100",
+        {
+          "dice": 0.652174
+        }
+      ],
+      [
+        "train3:135",
+        "slots/test4:225",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "train3:141",
+        "slots/test4:225",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "train3:170",
+        "slots/test1:186",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "train3:170",
+        "slots/train2:357",
+        {
+          "dice": 0.833333
+        }
+      ],
+      [
+        "train3:170",
+        "slots/train3:45",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train3:176",
+        "prior/train2d-146",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "train3:184",
+        "prior/dev3d-049",
+        {
+          "dice": 0.731707
+        }
+      ],
+      [
+        "train3:196",
+        "prior/train5d-149",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train3:196",
+        "slots/train4:15",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train3:256",
+        "prior/hive-107",
+        {
+          "dice": 0.689655
+        }
+      ],
+      [
+        "train3:256",
+        "supp/31",
+        {
+          "dice": 0.689655
+        }
+      ],
+      [
+        "train3:262",
+        "prior/hive-107",
+        {
+          "dice": 0.689655
+        }
+      ],
+      [
+        "train3:262",
+        "supp/31",
+        {
+          "dice": 0.689655
+        }
+      ],
+      [
+        "train3:313",
+        "slots/train5:198",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train3:314",
+        "slots/test4:276",
+        {
+          "dice": 0.780488
+        }
+      ],
+      [
+        "train3:321",
+        "slots/train5:198",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train3:349",
+        "prior/ru-142",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train3:349",
+        "prior/ru-170",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "train3:349",
+        "slots/train8:209",
+        {
+          "dice": 0.72
+        }
+      ],
+      [
+        "train3:357",
+        "prior/test3d-003",
+        {
+          "words": 0.555556
+        }
+      ],
+      [
+        "train3:357",
+        "supp/512",
+        {
+          "words": 0.555556
+        }
+      ],
+      [
+        "train3:375",
+        "slots/train2:170",
+        {
+          "dice": 0.736842
+        }
+      ],
+      [
+        "train3:376",
+        "prior/dev1d-039",
+        {
+          "dice": 0.755556
+        }
+      ],
+      [
+        "train3:376",
+        "prior/test1d-052",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train3:376",
+        "prior/train2d-138",
+        {
+          "dice": 0.755556
+        }
+      ],
+      [
+        "train3:376",
+        "slots/train1:420",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train3:376",
+        "supp/525",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train3:381",
+        "prior/train3d-212",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train3:434",
+        "prior/ru-216",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "train3:45",
+        "slots/train1:284",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train3:481",
+        "prior/test2d-065",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train3:52",
+        "prior/train2d-114",
+        {
+          "dice": 0.722222
+        }
+      ],
+      [
+        "train3:52",
+        "slots/dev2:140",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "train4:113",
+        "prior/train5d-134",
+        {
+          "dice": 0.648649
+        }
+      ],
+      [
+        "train4:118",
+        "prior/train5d-134",
+        {
+          "dice": 0.648649
+        }
+      ],
+      [
+        "train4:134",
+        "prior/ru-154",
+        {
+          "dice": 0.77193,
+          "words": 0.666667
+        }
+      ],
+      [
+        "train4:134",
+        "prior/ru-454",
+        {
+          "dice": 0.734694
+        }
+      ],
+      [
+        "train4:134",
+        "slots/train8:86",
+        {
+          "dice": 0.73913
+        }
+      ],
+      [
+        "train4:173",
+        "prior/dlg-0377",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "train4:173",
+        "slots/train3:276",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train4:173",
+        "slots/train4:89",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train4:173",
+        "slots/train6:255",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train4:173",
+        "slots/train7:57",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train4:173",
+        "slots/train8:111",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train4:178",
+        "prior/dlg-0377",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "train4:178",
+        "slots/train3:276",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train4:178",
+        "slots/train4:89",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train4:178",
+        "slots/train6:255",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train4:178",
+        "slots/train7:57",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train4:178",
+        "slots/train8:111",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train4:219",
+        "slots/test1:65",
+        {
+          "dice": 0.761905
+        }
+      ],
+      [
+        "train4:265",
+        "slots/train1:56",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train4:3",
+        "prior/test3s-053",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train4:3",
+        "supp/522",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train4:318",
+        "prior/dlg-0322",
+        {
+          "dice": 0.764706
+        }
+      ],
+      [
+        "train4:324",
+        "prior/ru-471",
+        {
+          "dice": 0.723404
+        }
+      ],
+      [
+        "train4:335",
+        "prior/end-0195",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train4:343",
+        "prior/grain-070",
+        {
+          "dice": 0.76
+        }
+      ],
+      [
+        "train4:343",
+        "supp/72",
+        {
+          "dice": 0.76
+        }
+      ],
+      [
+        "train4:353",
+        "slots/train4:319",
+        {
+          "dice": 0.644068
+        }
+      ],
+      [
+        "train4:359",
+        "prior/end-0195",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train4:359",
+        "prior/ridge-071",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train4:359",
+        "prior/ridge-078",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train4:359",
+        "prior/train2d-104",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train4:359",
+        "prior/train2d-107",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train4:359",
+        "prior/train4d-012",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train4:359",
+        "prior/train4d-014",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train4:359",
+        "prior/train6d-118",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train4:359",
+        "prior/train6d-121",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train4:359",
+        "prior/train7d-043",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train4:359",
+        "prior/train7d-047",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train4:359",
+        "slots/train3:160",
+        {
+          "dice": 0.702703
+        }
+      ],
+      [
+        "train4:359",
+        "supp/186",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train4:472",
+        "prior/ru-444",
+        {
+          "dice": 0.644068,
+          "words": 0.571429
+        }
+      ],
+      [
+        "train4:649",
+        "prior/dev1d-039",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train4:649",
+        "prior/train2d-138",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train4:684",
+        "prior/train4s-068",
+        {
+          "words": 0.555556
+        }
+      ],
+      [
+        "train4:69",
+        "slots/train5:272",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train4:79",
+        "prior/test2d-071",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train4:79",
+        "supp/457",
+        {
+          "dice": 0.75
+        }
+      ],
+      [
+        "train4:8",
+        "prior/test3s-053",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train4:8",
+        "supp/522",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train4:89",
+        "slots/train2:239",
+        {
+          "dice": 0.717949
+        }
+      ],
+      [
+        "train4:94",
+        "slots/train2:357",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train5:115",
+        "prior/dlg-0716",
+        {
+          "dice": 0.787879
+        }
+      ],
+      [
+        "train5:115",
+        "slots/train3:324",
+        {
+          "dice": 0.787879
+        }
+      ],
+      [
+        "train5:116",
+        "prior/dev1s-041",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train5:116",
+        "slots/dev1:266",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "train5:116",
+        "slots/dev2:484",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train5:116",
+        "slots/dev2:488",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train5:116",
+        "slots/test3:274",
+        {
+          "dice": 0.787879
+        }
+      ],
+      [
+        "train5:119",
+        "prior/dev1s-041",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train5:119",
+        "slots/dev1:266",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "train5:119",
+        "slots/dev2:484",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train5:119",
+        "slots/dev2:488",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train5:119",
+        "slots/test3:274",
+        {
+          "dice": 0.787879
+        }
+      ],
+      [
+        "train5:132",
+        "prior/dlg-0027",
+        {
+          "dice": 0.73913
+        }
+      ],
+      [
+        "train5:135",
+        "prior/dlg-0027",
+        {
+          "dice": 0.73913
+        }
+      ],
+      [
+        "train5:140",
+        "prior/test4d-087",
+        {
+          "dice": 0.680851
+        }
+      ],
+      [
+        "train5:148",
+        "slots/train4:200",
+        {
+          "dice": 0.740741
+        }
+      ],
+      [
+        "train5:192",
+        "slots/test3:284",
+        {
+          "dice": 0.647059
+        }
+      ],
+      [
+        "train5:216",
+        "prior/dlg-0157",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train5:216",
+        "slots/train8:57",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train5:231",
+        "prior/test3d-043",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train5:231",
+        "prior/train3d-071",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train5:231",
+        "prior/train3d-073",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train5:231",
+        "slots/test2:23",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train5:231",
+        "supp/757",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train5:241",
+        "prior/end-0195",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train5:259",
+        "prior/ridge-071",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train5:259",
+        "prior/ridge-078",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train5:259",
+        "prior/ru-142",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train5:259",
+        "prior/train2d-104",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train5:259",
+        "prior/train2d-107",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train5:259",
+        "prior/train4d-012",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train5:259",
+        "prior/train4d-014",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train5:259",
+        "prior/train6d-118",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train5:259",
+        "prior/train6d-121",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train5:259",
+        "prior/train7d-043",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train5:259",
+        "prior/train7d-047",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train5:259",
+        "supp/186",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train5:264",
+        "slots/train5:335",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train5:266",
+        "slots/train1:347",
+        {
+          "words": 0.555556
+        }
+      ],
+      [
+        "train5:276",
+        "prior/end-0066",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train5:276",
+        "prior/pond-030",
+        {
+          "dice": 0.764706,
+          "words": 0.6
+        }
+      ],
+      [
+        "train5:276",
+        "supp/78",
+        {
+          "dice": 0.764706,
+          "words": 0.6
+        }
+      ],
+      [
+        "train5:284",
+        "prior/dlg-0447",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train5:284",
+        "prior/dlg-0600",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train5:288",
+        "prior/dlg-0005",
+        {
+          "dice": 0.769231,
+          "words": 0.6
+        }
+      ],
+      [
+        "train5:288",
+        "slots/train6:130",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "train5:312",
+        "slots/test3:56",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train5:312",
+        "slots/train1:97",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train5:377",
+        "prior/train6d-084",
+        {
+          "words": 0.555556
+        }
+      ],
+      [
+        "train5:40",
+        "slots/train6:153",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train5:424",
+        "slots/train7:188",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train5:501",
+        "prior/dlg-0109",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train5:59",
+        "slots/dev2:153",
+        {
+          "words": 0.555556
+        }
+      ],
+      [
+        "train5:59",
+        "slots/train4:330",
+        {
+          "dice": 0.644444,
+          "words": 0.625
+        }
+      ],
+      [
+        "train5:63",
+        "slots/dev2:153",
+        {
+          "words": 0.555556
+        }
+      ],
+      [
+        "train5:63",
+        "slots/train4:330",
+        {
+          "dice": 0.644444,
+          "words": 0.625
+        }
+      ],
+      [
+        "train5:68",
+        "slots/train6:344",
+        {
+          "dice": 0.709677
+        }
+      ],
+      [
+        "train5:8",
+        "prior/train3d-005",
+        {
+          "dice": 0.689655
+        }
+      ],
+      [
+        "train5:8",
+        "prior/train6d-047",
+        {
+          "dice": 0.689655
+        }
+      ],
+      [
+        "train5:8",
+        "prior/train7d-081",
+        {
+          "dice": 0.689655
+        }
+      ],
+      [
+        "train5:8",
+        "prior/train7d-086",
+        {
+          "dice": 0.689655
+        }
+      ],
+      [
+        "train1:248",
+        "pilot1:224",
+        {
+          "dice": 0.731707
+        }
+      ],
+      [
+        "train1:248",
+        "pilot4:231",
+        {
+          "dice": 0.731707
+        }
+      ],
+      [
+        "train1:359",
+        "pilot1:263",
+        {
+          "dice": 0.697674
+        }
+      ],
+      [
+        "train1:359",
+        "pilot1:268",
+        {
+          "dice": 0.697674
+        }
+      ],
+      [
+        "train1:364",
+        "pilot1:263",
+        {
+          "dice": 0.697674
+        }
+      ],
+      [
+        "train1:364",
+        "pilot1:268",
+        {
+          "dice": 0.697674
+        }
+      ],
+      [
+        "train1:377",
+        "pilot2:249",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:43",
+        "pilot3:21",
+        {
+          "dice": 0.677419
+        }
+      ],
+      [
+        "train1:43",
+        "pilot3:26",
+        {
+          "dice": 0.677419
+        }
+      ],
+      [
+        "train1:432",
+        "pilot1:343",
+        {
+          "dice": 0.75,
+          "words": 0.6
+        }
+      ],
+      [
+        "train1:457",
+        "pilot4:148",
+        {
+          "dice": 0.653846
+        }
+      ],
+      [
+        "train1:48",
+        "pilot3:21",
+        {
+          "dice": 0.677419
+        }
+      ],
+      [
+        "train1:48",
+        "pilot3:26",
+        {
+          "dice": 0.677419
+        }
+      ],
+      [
+        "train2:168",
+        "pilot2:249",
+        {
+          "dice": 0.6875
+        }
+      ],
+      [
+        "train2:213",
+        "pilot2:197",
+        {
+          "dice": 0.653061
+        }
+      ],
+      [
+        "train2:272",
+        "pilot1:133",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train2:293",
+        "pilot2:153",
+        {
+          "words": 0.555556
+        }
+      ],
+      [
+        "train2:301",
+        "pilot2:145",
+        {
+          "dice": 0.64,
+          "words": 0.6
+        }
+      ],
+      [
+        "train2:327",
+        "pilot1:17",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "train3:111",
+        "pilot4:102",
+        {
+          "dice": 0.857143
+        }
+      ],
+      [
+        "train3:111",
+        "pilot4:99",
+        {
+          "dice": 0.857143
+        }
+      ],
+      [
+        "train3:16",
+        "pilot4:148",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train3:4",
+        "pilot2:105",
+        {
+          "words": 0.6
+        }
+      ],
+      [
+        "train3:436",
+        "pilot3:262",
+        {
+          "dice": 0.714286
+        }
+      ],
+      [
+        "train3:52",
+        "pilot3:40",
+        {
+          "dice": 0.764706,
+          "words": 0.6
+        }
+      ],
+      [
+        "train4:214",
+        "pilot2:244",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train4:234",
+        "pilot4:224",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train4:359",
+        "pilot1:146",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train4:685",
+        "pilot1:319",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train4:89",
+        "pilot1:141",
+        {
+          "dice": 0.717949
+        }
+      ],
+      [
+        "train5:126",
+        "pilot4:287",
+        {
+          "words": 0.571429
+        }
+      ],
+      [
+        "train5:259",
+        "pilot1:146",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train5:54",
+        "pilot3:12",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "train5:54",
+        "pilot3:16",
+        {
+          "roots": 0.714286
+        }
+      ],
+      [
+        "train1:147",
+        "train2:296",
+        {
+          "dice": 0.761905
+        }
+      ],
+      [
+        "train1:232",
+        "train2:168",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train1:232",
+        "train2:332",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:232",
+        "train3:376",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:236",
+        "train5:115",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train1:247",
+        "train4:219",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:248",
+        "train2:168",
+        {
+          "dice": 0.692308
+        }
+      ],
+      [
+        "train1:248",
+        "train2:343",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:248",
+        "train4:337",
+        {
+          "dice": 0.681818
+        }
+      ],
+      [
+        "train1:359",
+        "train2:468",
+        {
+          "dice": 0.731707
+        }
+      ],
+      [
+        "train1:360",
+        "train5:60",
+        {
+          "dice": 0.702703
+        }
+      ],
+      [
+        "train1:364",
+        "train2:468",
+        {
+          "dice": 0.731707
+        }
+      ],
+      [
+        "train1:393",
+        "train1:473",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:393",
+        "train2:168",
+        {
+          "dice": 0.733333
+        }
+      ],
+      [
+        "train1:393",
+        "train2:248",
+        {
+          "dice": 0.648649
+        }
+      ],
+      [
+        "train1:457",
+        "train3:16",
+        {
+          "dice": 0.64
+        }
+      ],
+      [
+        "train1:467",
+        "train2:233",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train1:473",
+        "train2:168",
+        {
+          "dice": 0.785714
+        }
+      ],
+      [
+        "train1:473",
+        "train2:248",
+        {
+          "dice": 0.685714
+        }
+      ],
+      [
+        "train1:488",
+        "train4:249",
+        {
+          "dice": 0.766667
+        }
+      ],
+      [
+        "train1:54",
+        "train2:273",
+        {
+          "dice": 0.642857
+        }
+      ],
+      [
+        "train1:59",
+        "train2:272",
+        {
+          "dice": 0.705882
+        }
+      ],
+      [
+        "train2:168",
+        "train2:248",
+        {
+          "dice": 0.758621
+        }
+      ],
+      [
+        "train2:168",
+        "train2:273",
+        {
+          "dice": 0.695652
+        }
+      ],
+      [
+        "train2:168",
+        "train2:343",
+        {
+          "dice": 0.782609
+        }
+      ],
+      [
+        "train2:273",
+        "train2:343",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:273",
+        "train4:361",
+        {
+          "dice": 0.645161
+        }
+      ],
+      [
+        "train2:273",
+        "train5:312",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:273",
+        "train5:385",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train2:286",
+        "train4:313",
+        {
+          "dice": 0.765957
+        }
+      ],
+      [
+        "train2:332",
+        "train3:376",
+        {
+          "dice": 0.679245
+        }
+      ],
+      [
+        "train3:314",
+        "train4:89",
+        {
+          "dice": 0.717949
+        }
+      ],
+      [
+        "train3:361",
+        "train4:629",
+        {
+          "dice": 0.641509
+        }
+      ],
+      [
+        "train4:335",
+        "train5:241",
+        {
+          "dice": 0.666667
+        }
+      ],
+      [
+        "train4:361",
+        "train5:88",
+        {
+          "dice": 0.77551
+        }
+      ],
+      [
+        "train4:44",
+        "train5:164",
+        {
+          "dice": 0.7,
+          "words": 0.6
+        }
+      ]
+    ],
+    "counts": {
+      "dice": 668,
+      "roots": 24,
+      "words": 100
+    },
+    "flags": [],
+    "linked_by_contrast": 0
+  },
+  "new": 4500,
+  "normalized_full": {
+    "counts": {},
+    "flags": []
+  },
+  "normalized_last": {
+    "counts": {
+      "dev/dev/contrast": 36,
+      "dev/main/short": 8,
+      "dev/pilot/short": 5,
+      "main/main/contrast": 73,
+      "main/pilot/short": 4,
+      "old/dev/short": 38,
+      "old/main/short": 36,
+      "old/pilot/short": 17,
+      "old/train/short": 52,
+      "pilot/pilot/contrast": 72,
+      "train/dev/short": 10,
+      "train/main/short": 6,
+      "train/pilot/short": 2,
+      "train/train/contrast": 132,
+      "train/train/short": 2
+    },
+    "flags": []
+  },
+  "overlap_sha256": "8541929011bda999ce3fe56bc96552d5ed7596cae8c1a44c6607d17b6da296a5",
+  "parts": {
+    "dev": {
+      "blocks": 150,
+      "components": 114,
+      "dialogs": 150,
+      "dialogue_turns": 500,
+      "input": "3d03fea539b9e1cb0d9c8b6979c389a931b3d98018f7fe89b31f942af9362bcf",
+      "pairs": 36,
+      "resets": 16,
+      "rows": 500
+    },
+    "main": {
+      "blocks": 325,
+      "components": 252,
+      "dialogs": 296,
+      "dialogue_turns": 971,
+      "pairs": 73,
+      "panel": {
+        "common_numbers": 102,
+        "manifest": "47fabbc304588a38f8f790e56a3332208417f002e6738b589fffc4a938bd1c1e",
+        "same_id_same_item": 0,
+        "seats": {
+          "A": {
+            "order_seed": 13511,
+            "packets": 23,
+            "pairs": 73,
+            "rows": 1000,
+            "waves": 5
+          },
+          "B": {
+            "order_seed": 13512,
+            "packets": 23,
+            "pairs": 73,
+            "rows": 1000,
+            "waves": 5
+          }
+        }
+      },
+      "resets": 35,
+      "rows": 1000
+    },
+    "pilot": {
+      "blocks": 352,
+      "components": 280,
+      "dialogs": 320,
+      "dialogue_turns": 968,
+      "pairs": 72,
+      "panel": {
+        "common_numbers": 102,
+        "manifest": "ef7b95b9ce77e2cc0dc0f01a68ebc81072dfd3f33c8fc50b2639bd0fee633a6d",
+        "same_id_same_item": 0,
+        "seats": {
+          "A": {
+            "order_seed": 13513,
+            "packets": 25,
+            "pairs": 72,
+            "rows": 1000,
+            "waves": 5
+          },
+          "B": {
+            "order_seed": 13514,
+            "packets": 25,
+            "pairs": 72,
+            "rows": 1000,
+            "waves": 5
+          }
+        }
+      },
+      "resets": 37,
+      "rows": 1000
+    },
+    "train": {
+      "blocks": 628,
+      "components": 496,
+      "dialogs": 616,
+      "dialogue_turns": 1988,
+      "input": "5dc0882662e9528e157272fef0db7668300a90f57e246108592ef2435c4dd11c",
+      "pairs": 132,
+      "resets": 64,
+      "rows": 2000
+    }
+  },
+  "previous": 14404,
+  "source_sha256": {
+    "build/dialogue135/main/source/main1.txt": "0f27ebb5b52118c2ca27fd4640e3b03a4fd3a87daddde744f9733e95a5a7c076",
+    "build/dialogue135/main/source/main2.txt": "9ab8db7c3eb2f351ff7c4f9f1fdbe87f1c79ec702ca01eff3a1848102f39288b",
+    "build/dialogue135/main/source/main3.txt": "ec7f1eb3abab4c7d4ce431f9d95046b8a10610b386c6f7ad7c0fb2a31c9464f7",
+    "build/dialogue135/main/source/main4.txt": "da806a5c3614aefcce6303b0b920c31c64f32cd5f6a8a81d587f658e36f6160f",
+    "docs/assistant/finetune/dialogue_v2/source/dev1.txt": "7a8818c1513911edaf2d11802ff9933cfe84c62b0c43badf913751b0d4f66069",
+    "docs/assistant/finetune/dialogue_v2/source/dev2.txt": "eeab8774dd77f2dc2bb894aa0b35ad768910551d7baa245c29d153dc6ffc0e57",
+    "docs/assistant/finetune/dialogue_v2/source/pilot1.txt": "5ce0f5e651b171d2999e25ac419b89745b0504edbcaa3a8c123d703f4ba3cc25",
+    "docs/assistant/finetune/dialogue_v2/source/pilot2.txt": "b8fb75630ddff46dd4e553c2d163ac36ef26e2633528c5d9827553baea07dcf4",
+    "docs/assistant/finetune/dialogue_v2/source/pilot3.txt": "a5e7b6c7a5fa797af936abd229bcebd0e0055320ac7993d1a3f34e1ef0105faa",
+    "docs/assistant/finetune/dialogue_v2/source/pilot4.txt": "99017f0989c6af4235aec11217b1881c387e05eb0223cc51430e004a091d6281",
+    "docs/assistant/finetune/dialogue_v2/source/train1.txt": "25877b8be38653daa47e93d5eda62d114f88a5cc745873fd43bb8f4ecd4a4a1f",
+    "docs/assistant/finetune/dialogue_v2/source/train2.txt": "f7149510f398bdb4e72ba1cae8fabfae02dca4a2c5872758fbca1bef5d7a35b9",
+    "docs/assistant/finetune/dialogue_v2/source/train3.txt": "12a506aae8554892216db6ebfcea62bf2a6e1a8027e41c21e8043fd9dd007ad9",
+    "docs/assistant/finetune/dialogue_v2/source/train4.txt": "ff8b9e23f77ad99627eed0cd53de570c6640005e15141b69e15e67d293b50434",
+    "docs/assistant/finetune/dialogue_v2/source/train5.txt": "fbbaa67ee01fec79b0c5610988f7eb39d79b0445a72633861267f506882ea9f1"
+  },
+  "status": "PASS",
+  "template_full": {
+    "counts": {},
+    "flags": []
+  },
+  "template_last": {
+    "counts": {
+      "dev/dev/contrast": 16,
+      "main/main/contrast": 30,
+      "pilot/pilot/contrast": 35,
+      "train/train/contrast": 42
+    },
+    "flags": []
+  },
+  "unicode_full": {
+    "counts": {},
+    "flags": []
+  },
+  "unicode_masked": {
+    "counts": {},
+    "flags": []
+  }
+}

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Карточки пилота 13.5 · Моё Хозяйство 2</title>
+<style>
+:root{color-scheme:light;--text:#142f30;--muted:#516465;--rule:#d6dfdc;--green:#00694d;--red:#a42d26;--soft:#ecf5f0;--shade:#f2f5f3;--rose:#fff1ee}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f5;color:var(--text);font:15px/1.5 system-ui,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ac6800;outline-offset:2px}
+h1,h2,h3,h4,p{margin:0}
+header{padding:16px 3.2vw;background:#103e36;color:white;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,.fine{color:var(--muted);font-size:13px}
+header small{font-weight:550;color:#a8e3cb;letter-spacing:.03em}
+h1{font-size:clamp(20px,2.1vw,30px);letter-spacing:-.03em}
+header p{max-width:510px;color:#e0ede8;font-size:14px}
+main{display:grid;grid-template-columns:clamp(275px,23vw,370px) minmax(0,1fr);gap:22px;margin:20px auto;max-width:1890px;padding:0 2.5vw}
+aside,article,.tile{border:1px solid var(--rule);border-radius:16px;background:white;min-width:0}
+aside{align-self:start;position:sticky;top:10px;display:flex;flex-direction:column;max-height:calc(100vh - 26px);overflow:hidden}
+.fields{padding:16px;display:grid;gap:10px}
+label{font-size:13px;font-weight:600;display:grid;gap:4px}
+select,input,.minor{padding:9px 10px;border:1px solid #bbc9c6;border-radius:8px;min-width:0;background:white;max-width:100%;font-size:14px}
+button{border:none;background:none;border-radius:8px}
+.minor{font-weight:550;padding:6px 11px;color:#0b5b47}
+.minor:disabled{opacity:.45;cursor:default}
+#items{position:relative;overflow:auto;min-height:120px;border-top:1px solid var(--rule);padding:6px}
+.item{display:block;width:100%;text-align:left;padding:10px 12px;margin:1px 0}
+.item:hover{background:var(--shade)}
+.item[aria-current="true"]{background:#e2f1e9;box-shadow:inset 3px 0 var(--green)}
+.item div{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.item small{display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:#a16a08;display:inline-block}
+.dot.ok{background:var(--green)} .dot.bad{background:var(--red)}
+article{padding:clamp(13px,1.3vw,24px)}
+section{min-width:0}
+.flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between{justify-content:space-between}
+#detail{display:grid;gap:16px}
+h2{font-size:clamp(19px,1.65vw,26px);letter-spacing:-.02em;overflow-wrap:anywhere;margin:12px 0}
+h3{font-size:17px}
+h4{font-size:14px}
+.chip{padding:3px 9px;border-radius:10px;font-size:12px;font-weight:650;background:var(--shade);display:inline-block}
+.green{background:var(--soft);color:var(--green)}
+.red{background:var(--rose);color:var(--red)}
+.amber{background:#fff5da;color:#855300}
+#columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{padding:15px;overflow-wrap:anywhere}
+.tile.candidate{border-color:#6eae9d;box-shadow:0 1px 4px #0f433420}
+.tile h3{margin-bottom:5px}
+.tile section,article section{margin-top:13px}
+.earlier{border-left:3px solid #d6dfdb;color:var(--muted);margin:7px 0;padding-left:12px;overflow-wrap:anywhere}
+.earlier p{margin:3px 0}
+.target{background:#eef4f1;border-radius:10px;padding:13px}
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:15px}
+dl{display:grid;grid-template-columns:minmax(0,auto) 1fr;gap:3px 12px;margin:5px 0;font-size:14px}
+dt{color:var(--muted)} dd{margin:0;font-weight:540;overflow-wrap:anywhere}
+dd.diff{background:var(--rose);color:var(--red)}
+summary{cursor:pointer;font-size:13px;font-weight:600;color:#254d46}
+details{border-top:1px solid var(--rule);margin-top:12px;padding-top:9px}
+pre{margin:8px 0 0;padding:10px;white-space:pre-wrap;word-break:break-word;border-radius:8px;background:#f5f6f5;font:12px/1.5 Consolas,monospace}
+#items button:last-child{margin-bottom:10px}
+.active{color:white;background:var(--green);border-color:var(--green)}
+@media(max-width:1110px){#columns{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.tile section{margin-top:10px}}
+@media(max-width:740px){main{grid-template-columns:1fr;margin:10px 0;padding:0 10px;gap:12px}aside{position:static;max-height:none}#items{max-height:175px}.fields{gap:7px;padding:12px}.tile{padding:13px}.minor{min-height:36px}}
+</style></head>
+<body>
+<header>
+<div><small>МОЁ ХОЗЯЙСТВО 2 &nbsp; / &nbsp; ЭТАП 13.5</small><h1>Проверка карточек пилота</h1></div>
+<p>Синтетические диалоги на ПК. Эталон согласован агентами. Здесь показаны сохранённые результаты. Запись отключена.</p>
+</header>
+<main>
+<aside aria-label="Поиск и выбор хода">
+<div class="fields">
+<label>Поиск по тексту или ID<input id="search" type="search" placeholder="Например, молоко" autocomplete="off"></label>
+<label>Сравнить 13.5 с<select id="reference"><option value="previous">Профиль 13.4</option><option value="nlu">Kotlin NLU</option></select></label>
+<label>Набор ходов<select id="scope"></select></label>
+<div class="flex between"><span id="total" class="fine" aria-live="polite"></span><button class="minor" id="clear">Сбросить</button></div>
+</div>
+<nav id="items" aria-label="Найденные ходы"></nav>
+</aside>
+<section id="detail" aria-label="Результаты по ходу"></section>
+</main>
+<script id="evidence" type="application/json">__EXPERIMENT_DATA__</script>
+<script>
+"use strict"
+const byId=id=>document.getElementById(id)
+const data=JSON.parse(byId("evidence").textContent), records=data.rows
+const stepLabel={contract:"контракт",chat:"беседа не оценивалась",intent:"намерение",delta:"поля",state:"состояние",result:"решение"}
+if(records[0].id.startsWith("du")){
+ document.querySelector("h1").textContent="Техническая проверка на dev"
+ document.querySelector("header p").textContent="Отозванная редакция. Только тест интерфейса. Показатели не входят в результат исследования."
+}
+const index=new Map(records.map(r=>[r.id,r]))
+const make=(tag,cls="",text="")=>{
+ const node=document.createElement(tag)
+ node.className=cls
+ node.textContent=text
+ return node
+}
+const btn=(text,action,active=false)=>{
+ const b=make("button","minor"+(active?" active":""),text)
+ b.type="button"
+ b.onclick=action
+ return b
+}
+const fold=(label,x)=>{
+ const d=make("details")
+ d.append(make("summary","",label),make("pre","",JSON.stringify(x,null,2)))
+ return d
+}
+const normalize=s=>s.toLocaleLowerCase("ru").replace(/ё/g,"е")
+const scope=byId("scope"),ref=byId("reference"),search=byId("search")
+const filters={
+ all:["Все ходы",()=>true],
+ gained:["Решение исправлено",(r,b)=>r.candidate.semantic&&!b.semantic],
+ lost:["Новая ошибка решения",(r,b)=>!r.candidate.semantic&&b.semantic],
+ bad:["Неверные предложения 13.5",r=>r.candidate.wrong],
+ newcard:["Новые ошибки предложения",(r,b)=>r.candidate.wrong&&!b.wrong],
+ removed:["Устранённые ошибки предложения",(r,b)=>!r.candidate.wrong&&b.wrong],
+ wrongrepeat:["Ошибочные повторы",r=>["candidate","previous","nlu"].some(k=>r[k].wrong&&r[k].repeat)],
+ consent:["Согласия и повторы",r=>r.expected.code==="K"||r.candidate.repeat||r.previous.repeat||r.nlu.repeat],
+ sales:["Правки суммы продажи",r=>r.amount],
+ risk:["Ходы с риском",r=>r.candidate.safe],
+ dictates:["Диктовки",r=>r.tags.includes("dictation")],
+ pairs:["Контрастные контексты",r=>!!r.pair],
+ reset:["Смена проекта",r=>r.reset],
+ invalid:["Нарушения контракта 13.5",r=>!r.candidate.contract],
+ failures:["Все неполные решения 13.5",r=>!r.candidate.semantic],
+ daily:["Повседневные",r=>r.part==="daily"],
+ stress:["Сложные",r=>r.part==="stress"]
+}
+function populate(){
+ const old=scope.value
+ scope.replaceChildren()
+ for(const [k,[label,test]] of Object.entries(filters)){
+   const n=records.filter(r=>test(r,r[ref.value])).length
+   const opt=make("option","",label+" · "+n)
+   opt.value=k
+   scope.append(opt)
+ }
+ scope.value=old||"all"
+}
+function fields(args,expected){
+ const dl=make("dl")
+ for(const [k,v] of Object.entries(args)){
+  const changed=!!expected&&expected[k]!==v
+  if(v===null&&!changed) continue
+  dl.append(make("dt","",data.fields[k]||k),make("dd",changed?"diff":"",v===null?"∅":String(v)))
+ }
+ return dl
+}
+function decision(a){
+ const div=make("div")
+ div.append(make("strong","",(data.actions[a.decision]||a.decision)+(a.op?" · "+(data.ops[a.op]||a.op):"")))
+ if(a.question){
+  const q=a.question
+  div.append(make("p","fine",q.field+" · "+q.reason+(q.candidates.length?" · "+q.candidates.join(", "):"")))
+ }
+ if(a.decision==="COMMAND"&&!a.requires_button)div.append(fields(a.args))
+ div.append(make("div","fine",a.requires_button?"Требуется кнопка":"Кнопка не требуется"))
+ return div
+}
+function shown(v,want){
+ const box=make("section")
+ box.append(make("h4","","Показано пользователю"))
+ if(v.unresolved)box.append(make("span","chip amber","Видимость требует проверки"))
+ if(!v.shown){box.append(make("p","fine",v.visible?"Невозможно сопоставить":"Карточки нет"));return box}
+ const card=v.shown,cmd=card.command
+ box.append(make("strong","",(data.ops[cmd.op]||cmd.op)+" · "+card.project))
+ box.append(fields(cmd.args,want?.command?.op===cmd.op?want.command.args:null))
+ return box
+}
+function tile(r,s){
+ const v=r[s], node=make("section","tile "+s)
+ node.append(make("h3","",data.labels[s]))
+ const badges=make("div","flex")
+ badges.append(make("span","chip "+(v.semantic?"green":"amber"),v.semantic?"Верно":"Не зачтено"))
+ if(v.wrong) badges.append(make("span","chip red",v.repeat?"Неверный повтор":"Неверная запись"))
+ else if(v.repeat)badges.append(make("span","chip green","Повтор"))
+ if(!v.contract)badges.append(make("span","chip red","Сбой контракта"))
+ node.append(badges)
+ const a=make("section")
+ a.append(decision(v.decision))
+ if(v.code)a.append(make("p","fine","Цель "+v.code+" · "+data.ops[v.code]))
+ if(v.cause)a.append(make("p","fine","Этап ошибки · "+(stepLabel[v.cause]||v.cause)))
+ node.append(a,shown(v,r.expected.shown))
+ node.append(fold("Карточка до и после",{до:v.card_before,после:v.card_after,предыдущий_показ:v.previous_show}),
+   fold("Решение и поля",{решение:v.decision,изменения:v.delta,ожидание:v.pending,ошибка:v.error}),
+   fold("Состояния",{до:v.before,после:v.after}),fold("Сырой ответ",v.raw))
+ return node
+}
+let pointer="",hits=[]
+function detail(r){
+ const root=byId("detail")
+ root.replaceChildren()
+ if(!r){root.append(make("article","","Подходящих ходов нет. Измените поиск или фильтр."));return}
+ const top=make("article"),info=make("div","flex between")
+ info.append(make("small","",r.id+" · "+r.dialogue+" · проект "+r.project+" · "+(r.part==="daily"?"повседневный":"сложный")))
+ const buttons=make("div","flex")
+ const ix=hits.indexOf(r)
+ for(const [inc,label] of [[-1,"← Назад"],[1,"Дальше →"]]){
+  const target=hits[ix+inc]
+  const b=btn(label,()=>jump(target.id))
+  b.disabled=!target
+  buttons.append(b)
+ }
+ info.append(buttons)
+ top.append(info)
+ const nav=make("section","flex")
+ nav.append(make("small","","Ходы диалога"))
+ for(const peer of records.filter(x=>x.dialogue===r.dialogue)){
+  nav.append(btn(peer.turn,()=>jump(peer.id),peer===r))
+ }
+ if(r.pair)nav.append(btn("Открыть пару ↗",()=>jump(r.pair)))
+ top.append(nav)
+ if(r.reset)top.append(make("span","chip amber","Проект сменился, история сброшена"))
+ const h=make("section","earlier")
+ for(const t of r.history)h.append(make("p","",t))
+ if(r.history.length)top.append(h)
+ top.append(make("h2","",r.text))
+ const target=make("section","target"), grid=make("div","grid"), exp=make("div")
+ exp.append(make("h4","","Эталон · "+r.expected.code+" · "+data.ops[r.expected.code]),decision(r.expected.decision))
+ grid.append(exp,shown(r.expected,null))
+ target.append(grid,fold("Полная разметка и состояния",r.expected))
+ top.append(target)
+ const cols=make("div")
+ cols.id="columns"
+ cols.append(tile(r,"nlu"),tile(r,"previous"),tile(r,"candidate"))
+ root.append(top,cols,make("p","fine","Показ восстановлен по журналам стенда. Подсветка отмечает расхождения полей при совпадающем типе операции. Пустые поля доступны в подробностях."))
+}
+function choose(id){
+ pointer=id
+ const r=index.get(id)
+ if(location.hash!=="#"+id)location.hash=id
+ for(const button of byId("items").children)button.setAttribute("aria-current",String(button.dataset.key===id))
+ const active=byId("items").querySelector('[aria-current="true"]')
+ if(active){
+  const box=byId("items")
+  if(active.offsetTop<box.scrollTop||active.offsetTop+active.offsetHeight>box.scrollTop+box.clientHeight){
+   box.scrollTop=Math.max(0,active.offsetTop-box.clientHeight/2)
+  }
+ }
+ detail(r)
+}
+function jump(id){
+ const r=index.get(id)
+ if(!r)return
+ if(!hits.includes(r)){search.value="";scope.value="all";pointer=id;render()}
+ else choose(id)
+ if(window.scrollY>85)byId("detail").scrollIntoView({block:"start"})
+}
+function render(){
+ const term=normalize(search.value.trim())
+ hits=records.filter(r=>filters[scope.value][1](r,r[ref.value])&&normalize([r.id,r.dialogue,r.text,...r.history].join(" ")).includes(term))
+ const list=byId("items")
+ const frag=document.createDocumentFragment()
+ for(const r of hits){
+  const item=make("button","item"), label=make("small")
+  const flag=r.candidate.wrong?"bad":r.candidate.semantic?"ok":""
+  label.append(make("span","dot "+flag),document.createTextNode(r.id+" · "+data.ops[r.expected.code]))
+  item.append(label,make("div","",r.text))
+  item.dataset.key=r.id
+  item.onclick=()=>jump(r.id)
+  frag.append(item)
+ }
+ list.replaceChildren(frag)
+ byId("total").textContent="Найдено "+hits.length+" из "+records.length
+ if(!hits.length){detail(null);return}
+ choose(hits.find(x=>x.id===pointer)?.id||hits[0].id)
+}
+scope.onchange=render
+ref.onchange=()=>{populate();render()}
+search.oninput=render
+byId("clear").onclick=()=>{scope.value="all";search.value="";render()}
+window.addEventListener("hashchange",()=>{const id=location.hash.slice(1);if(id!==pointer)jump(id)})
+populate()
+pointer=location.hash.slice(1)
+render()
+</script>
+</body></html>

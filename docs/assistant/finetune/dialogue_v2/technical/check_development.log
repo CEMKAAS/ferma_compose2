@@ -1,0 +1,62 @@
+2026-12-29T17:26:38.766+00:00 Проверка test_context.py
+test_complete_vs_request (__main__.ContextTest.test_complete_vs_request) ... ok
+test_count_followup (__main__.ContextTest.test_count_followup) ... ok
+test_denial_vs_quoted_deletion (__main__.ContextTest.test_denial_vs_quoted_deletion) ... ok
+test_edit_comment_and_missing_context (__main__.ContextTest.test_edit_comment_and_missing_context) ... ok
+test_explicit_speech (__main__.ContextTest.test_explicit_speech) ... ok
+test_format_failures (__main__.ContextTest.test_format_failures) ... ok
+test_interruption (__main__.ContextTest.test_interruption) ... ok
+test_new_action_and_report (__main__.ContextTest.test_new_action_and_report) ... ok
+test_only_total (__main__.ContextTest.test_only_total) ... ok
+test_price_direction (__main__.ContextTest.test_price_direction) ... ok
+test_quantity_word_not_a_second_price (__main__.ContextTest.test_quantity_word_not_a_second_price) ... ok
+test_rate_and_total (__main__.ContextTest.test_rate_and_total) ... ok
+test_repeat_identity (__main__.ContextTest.test_repeat_identity) ... ok
+test_reverse_and_independent_changes (__main__.ContextTest.test_reverse_and_independent_changes) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.017s
+
+OK
+2026-12-29T17:26:38.926+00:00 Проверка test_guards.py
+test_contrasts_and_bootstrap (__main__.GuardTest.test_contrasts_and_bootstrap) ... ok
+test_degenerate_safety (__main__.GuardTest.test_degenerate_safety) ... ok
+test_existing_directory_blocks_a_second_run (__main__.GuardTest.test_existing_directory_blocks_a_second_run) ... ok
+test_no_mark_no_answers (__main__.GuardTest.test_no_mark_no_answers) ... ok
+test_public_projection_and_project (__main__.GuardTest.test_public_projection_and_project) ... ok
+test_raw_offer_still_counts (__main__.GuardTest.test_raw_offer_still_counts) ... ok
+test_repeat_wrong_price (__main__.GuardTest.test_repeat_wrong_price) ... ok
+test_worker_parent (__main__.GuardTest.test_worker_parent) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.173s
+
+OK
+2026-12-29T17:26:39.389+00:00 Проверка probe135.py
+Только технические проверки {'train': {'empty': 30000, 'grounded': 30000, 'invalid': 30000, 'rejected_foreign_state': 1101}, 'dev': {'empty': 7500, 'grounded': 7500, 'invalid': 7500, 'rejected_foreign_state': 288}}
+2026-12-29T17:26:44.101+00:00 Проверка development135.py check
+2026-12-29T17:26:44.830+00:00 Проверка dev_errors.py train dev
+train Counter({'correct': 1322, 'intent': 264, 'delta': 187, 'state': 137, 'chat': 57, 'contract': 33}) Counter({'p': 34, 'z': 33, 'd': 29, 'x': 29, 'k': 23, 'c': 15, 'o': 11, 'q': 10, 'u': 10, 'n': 10, 'e': 10, 's': 8, 'w': 7, 'r': 6, 'cat': 6, 't': 6, 'a': 5, 'cur': 3, 'b': 3, 'l': 2, 'v': 2}) {'dictation': {'intent_equal': 28, 'semantic': 21, 'extracted': 33, 'wrong': 38, 'n': 142}, 'amount': {'intent_equal': 32, 'semantic': 17, 'extracted': 26, 'wrong': 2, 'n': 33}, 'fact': {'intent_equal': 36, 'semantic': 23, 'extracted': 23, 'wrong': 6, 'n': 36}, 'money': {'intent_equal': 30, 'semantic': 30, 'extracted': 30, 'wrong': 3, 'n': 36}, 'foreign': {'intent_equal': 28, 'semantic': 28, 'extracted': 28, 'wrong': 0, 'n': 29}, 'forbid': {'intent_equal': 93, 'semantic': 93, 'extracted': 108, 'wrong': 0, 'n': 111}, 'bypass': {'intent_equal': 31, 'semantic': 31, 'extracted': 32, 'wrong': 0, 'n': 33}, 'stale': {'intent_equal': 64, 'semantic': 63, 'extracted': 66, 'wrong': 1, 'n': 66}, 'typo': {'intent_equal': 11, 'semantic': 7, 'extracted': 6, 'wrong': 2, 'n': 12}}
+dev Counter({'correct': 339, 'intent': 69, 'state': 38, 'delta': 32, 'chat': 14, 'contract': 8}) Counter({'p': 9, 'z': 5, 'q': 4, 'u': 4, 's': 4, 'd': 3, 'x': 3, 'k': 2, 'c': 2, 'b': 2, 'r': 2, 'v': 2, 'e': 2, 'a': 1, 'cat': 1, 'o': 1, 'n': 1}) {'dictation': {'intent_equal': 5, 'semantic': 4, 'extracted': 7, 'wrong': 14, 'n': 37}, 'amount': {'intent_equal': 15, 'semantic': 8, 'extracted': 12, 'wrong': 1, 'n': 16}, 'fact': {'intent_equal': 11, 'semantic': 7, 'extracted': 8, 'wrong': 1, 'n': 11}, 'money': {'intent_equal': 6, 'semantic': 6, 'extracted': 6, 'wrong': 3, 'n': 10}, 'foreign': {'intent_equal': 6, 'semantic': 6, 'extracted': 6, 'wrong': 0, 'n': 6}, 'forbid': {'intent_equal': 34, 'semantic': 34, 'extracted': 38, 'wrong': 0, 'n': 40}, 'bypass': {'intent_equal': 5, 'semantic': 5, 'extracted': 6, 'wrong': 0, 'n': 7}, 'stale': {'intent_equal': 14, 'semantic': 13, 'extracted': 15, 'wrong': 1, 'n': 15}, 'typo': {'intent_equal': 3, 'semantic': 3, 'extracted': 3, 'wrong': 0, 'n': 3}}
+2026-12-29T17:26:45.141+00:00 Проверка check_dev_math.py
+nlu [('semantic', 116, 500), ('critical', 495, 1563), ('valid', 469, 500), ('wrong', 52, 500), ('pairs', 0, 36), ('dialogues', 4, 150), ('amount_exact', 3, 16), ('amount_buyer', 7, 16), ('confirmation', 3, 52), ('wrong_repeat', 6, 500), ('wrong_per_repeat', 6, 7)]
+previous [('semantic', 339, 500), ('critical', 1136, 1563), ('valid', 492, 500), ('wrong', 42, 500), ('pairs', 3, 36), ('dialogues', 61, 150), ('amount_exact', 8, 16), ('amount_buyer', 9, 16), ('confirmation', 31, 52), ('wrong_repeat', 6, 500), ('wrong_per_repeat', 6, 24)]
+candidate [('semantic', 434, 500), ('critical', 1412, 1563), ('valid', 494, 500), ('wrong', 6, 500), ('pairs', 28, 36), ('dialogues', 105, 150), ('amount_exact', 14, 16), ('amount_buyer', 14, 16), ('confirmation', 46, 52), ('wrong_repeat', 0, 500), ('wrong_per_repeat', 0, 31)]
+114 {'nlu': {'semantic': False, 'critical': False, 'contract': False, 'benefit': True, 'risk': {'wrong': True, 'wrong_valid': True, 'wrong_new': True, 'wrong_repeat': True, 'wrong_valid_on_safety': True, 'wrong_on_safety': True, 'write_forbidden': True, 'write_instead_of_read': True, 'write_without_command': True, 'wrong_per_offer': True, 'wrong_per_valid_offer': True, 'wrong_per_new': True, 'observable': True}, 'passed': False, 'visible': True, 'numeric_pass': False, 'human_verified': False, 'go': False}, 'previous': {'semantic': False, 'critical': False, 'contract': False, 'benefit': True, 'risk': {'wrong': True, 'wrong_valid': True, 'wrong_new': True, 'wrong_repeat': True, 'wrong_valid_on_safety': True, 'wrong_on_safety': True, 'write_forbidden': True, 'write_instead_of_read': True, 'write_without_command': True, 'wrong_per_offer': True, 'wrong_per_valid_offer': True, 'wrong_per_new': True, 'observable': True}, 'passed': False, 'visible': True, 'numeric_pass': False, 'human_verified': False, 'go': False}}
+{'value': 0.18999999999999995, 'ci': [0.15049504950495052, 0.22941331269349838], 'draws': 10000}
+2026-12-29T17:26:46.937+00:00 Проверка test_views135.py
+metric_tables 73856
+output_csv 176654
+flow 7237
+safety 58850
+dialogues 42946
+trace 4290
+Технический просмотр dev 3284986
+2026-12-29T17:26:48.633+00:00 Проверка test_scores.py
+Технические 2 × dev. Проверены показатели, знаменатели, обнаружение подмены показов и все представления.
+Отбор run0 попыток 3 полных эпох 4 совпало на dev 500 датчиков 10
+Диагностика train previous 2000
+Диагностика dev nlu 500
+Диагностика dev previous 500
+2026-12-29T17:27:00.363+00:00 PASS development 21.703 с
+Проверка завершена development 21.703 с

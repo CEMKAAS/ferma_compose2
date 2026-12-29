@@ -1,0 +1,11 @@
+{
+  "n": 1000,
+  "checked_turns": 870,
+  "match": "UTF-8 literal or JSON string, >=4 words and >=24 characters",
+  "public_matches": {},
+  "package_copies": 0,
+  "originals": 55,
+  "ignored_files": 138,
+  "package_index": "d5f7232292f02c36c7e9bddba40ec500c091b0681b69d2f68067ecbf81c171c2",
+  "source_sha256": "27ed515330ee686299d03e5087fcd7216161e75ccc16264c5fccaffca470418c"
+}

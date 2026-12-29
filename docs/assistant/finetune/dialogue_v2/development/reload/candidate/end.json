@@ -1,0 +1,84 @@
+{
+  "utc": "2026-12-29T17:26:17.273+00:00",
+  "seconds": 158.04699999999139,
+  "kind": "reload_candidate",
+  "pauses": [],
+  "resources": {
+    "phases": {
+      "init": 1,
+      "imports": 4,
+      "load": 72,
+      "cache_check": 10,
+      "decode135": 300
+    },
+    "samples": 387,
+    "peak_C": 79.0,
+    "max_gap_s": 1.391,
+    "max_used_MiB": 7021.0,
+    "free_min_MiB": 986.0,
+    "available_min_MiB": 2474.94,
+    "peak_process_MiB": 1932.95
+  },
+  "base": 1881825088,
+  "trainable": 0,
+  "lora": 7864320,
+  "base_load_s": 21.453,
+  "adapter_sha256": "da8bca16768acf266886d3763f67db9ac2cd4f6e1d3d310c4429dd7cfb406025",
+  "cache_check": [
+    {
+      "step": 0,
+      "length": 205,
+      "minimum_cosine": 0.9999998807907104,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 1,
+      "length": 206,
+      "minimum_cosine": 0.9999973773956299,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 2,
+      "length": 207,
+      "minimum_cosine": 0.9999979734420776,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 3,
+      "length": 208,
+      "minimum_cosine": 0.9999991655349731,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 4,
+      "length": 209,
+      "minimum_cosine": 0.9999976754188538,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    },
+    {
+      "step": 5,
+      "length": 210,
+      "minimum_cosine": 0.9999974966049194,
+      "greedy_equal": 3,
+      "n": 3,
+      "max_regret": 0.0
+    }
+  ],
+  "n": 500,
+  "inputs_sha256": "3d03fea539b9e1cb0d9c8b6979c389a931b3d98018f7fe89b31f942af9362bcf",
+  "intents_sha256": "70c4bdf82205113dcf9865483fac79a287e10cb20111069e8d6235258ef1377c",
+  "answers_sha256": "35c9bdb55dbe27de99946cec5cba62fb025b46aca81c28e355b01ac404fa9f78",
+  "context_prompt": false,
+  "peak_allocated_MiB": 4008.11,
+  "peak_reserved_MiB": 4558.0
+}

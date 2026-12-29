@@ -1,0 +1,80 @@
+{
+  "previous": 14404,
+  "previous_distinct": 14404,
+  "new": {
+    "train": {
+      "n": 2000,
+      "digest": "744d0fe5ca592a1e656cdad409b4fce83c3f1a984e16e70398b01c9f5b7ba07f",
+      "max_intent": 321
+    },
+    "dev": {
+      "n": 500,
+      "digest": "143eae3a7ca6498335d56d6b052319538c2cb09e92a179235cc801928b3931e2",
+      "max_intent": 341,
+      "maxima": {
+        "A": 274,
+        "B": 313,
+        "C": 307,
+        "D": 284,
+        "E": 307,
+        "F": 302,
+        "G": 265,
+        "H": 262,
+        "I": 258,
+        "J": 385,
+        "K": 210,
+        "L": 211,
+        "M": 210,
+        "N": 211,
+        "O": 211,
+        "JA": 278,
+        "JB": 317,
+        "JC": 311,
+        "JD": 287,
+        "JE": 311,
+        "JG": 269,
+        "JH": 266,
+        "JI": 262
+      },
+      "state_allowance": 101
+    },
+    "main": {
+      "n": 1000,
+      "digest": "253c05352866217910c00ed299edbfb3a330af9f28f7609f8b1fde5d8d5760ab",
+      "max_intent": 346
+    },
+    "pilot": {
+      "n": 1000,
+      "digest": "547cafa8f15ac494dc53fb0a2734e438ea9ec0b10fa7e056f4fcd8e06b4d78e8",
+      "max_intent": 326,
+      "maxima": {
+        "A": 259,
+        "B": 298,
+        "C": 292,
+        "D": 269,
+        "E": 292,
+        "F": 287,
+        "G": 250,
+        "H": 247,
+        "I": 243,
+        "J": 370,
+        "K": 195,
+        "L": 196,
+        "M": 195,
+        "N": 196,
+        "O": 196,
+        "JA": 263,
+        "JB": 302,
+        "JC": 296,
+        "JD": 272,
+        "JE": 296,
+        "JG": 254,
+        "JH": 251,
+        "JI": 247
+      },
+      "state_allowance": 101
+    }
+  },
+  "total_distinct": 18904,
+  "collisions": 0
+}
