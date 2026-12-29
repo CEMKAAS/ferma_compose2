@@ -17,10 +17,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.repository.*
 import com.zaroslikov.fermacompose2.supportFun.toDrawRes
+import java.time.LocalDateTime
 
 internal fun headLabel(count: Long) = "$count " + count.plural("голова", "головы", "голов")
 
@@ -86,7 +86,7 @@ private fun SummaryIcon(kind: FeedKind, wheat: Boolean, iconRes: Int? = null) {
 @Composable
 internal fun FeedBatchSummary(
     kind: FeedKind, title: String, detail: String, amount: String = "", iconRes: Int? = null,
-    smallDetail: Boolean = false, unitPrice: String? = null,
+    smallDetail: Boolean = false,
     onEdit: (() -> Unit)? = null, content: @Composable ColumnScope.() -> Unit = {}
 ) {
     val stackPrice = LocalDensity.current.fontScale >= 1.5f
@@ -94,8 +94,6 @@ internal fun FeedBatchSummary(
     fun Price() {
         Text(amount, color = kind.tint, style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold, textAlign = TextAlign.End)
-        if (unitPrice != null) Text(unitPrice, color = kind.tint,
-            style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.End)
     }
     Column(Modifier.fillMaxWidth().background(kind.surface, FeedShape).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -135,8 +133,31 @@ private fun FeedKey.debitLabel(rows: List<FeedIngredient>, batchUnit: Suffix): S
     return "$source → ${rows.sumOf { it.quantity }.pretty()} ${batchUnit.unitText()}"
 }
 
+private data class ReviewServings(val count: String, val weight: String, val price: String?)
+
+private fun FeedBatch.reviewServings(serving: Double, schedule: FeedScheduleDraft?): ReviewServings {
+    val plan = schedule?.takeIf { it.otherAmounts != null }?.plan(emptyList(), serving, paused = false)
+    val smallest = plan?.slots?.minOfOrNull { it.quantity } ?: serving
+    val largest = plan?.slots?.maxOfOrNull { it.quantity } ?: serving
+    val count = if (plan == null || smallest == largest) servingCount(remaining, serving) else {
+        // The last full serving depends on which slot comes next.
+        val next = FeedMath.next(plan, LocalDateTime.now())
+        copy(plan = plan, next = next?.toString()).fullServings()?.servingLabel() ?: "—"
+    }
+    fun range(format: (Double) -> String): String {
+        val low = format(smallest)
+        val high = format(largest)
+        return if (low == high) low else "$low–$high"
+    }
+    val price = if (remainingCost > 0 && remaining > 0)
+        range { FeedMath.proportion(remainingCost, it, remaining).cash() } else null
+    return ReviewServings(count, range { it.pretty() }, price)
+}
+
 @Composable
-private fun ReviewIngredients(batch: FeedBatch, supply: String?, creating: Boolean, edit: () -> Unit) {
+private fun ReviewIngredients(
+    batch: FeedBatch, supply: String?, servings: ReviewServings?, creating: Boolean, edit: () -> Unit
+) {
     val unit = batch.suffix.unitText()
     val currency = batch.currency.unitText()
     val parts = batch.ingredients.groupBy { it.input.key }
@@ -150,19 +171,34 @@ private fun ReviewIngredients(batch: FeedBatch, supply: String?, creating: Boole
     }
     val cardKind = product?.kind() ?: FeedKind.Mix
     val price = if (product == null && batch.remaining > 0 && amount.isNotEmpty())
-        "${(batch.remainingCost / batch.remaining).cash()} $currency/$unit" else null
+        "${FeedMath.proportion(batch.remainingCost, 1.0, batch.remaining).cash()} $currency/$unit" else null
     val detail = if (creating) supply else price
     FeedBatchSummary(cardKind, batch.name, if (detail != null) "$quantity  ·  $detail" else quantity,
-        amount = amount, smallDetail = !creating, unitPrice = if (creating) price else null,
+        amount = if (creating) "" else amount, smallDetail = !creating,
         onEdit = if (product != null) edit else null) {
-        if (product == null) {
-            if (parts.isNotEmpty()) FeedCompositionBar(parts.values.map { rows -> rows.sumOf { it.quantity } })
-        } else if (product.title != batch.name || product.suffix != batch.suffix) {
-            FeedPair(product.title, product.debitLabel(batch.ingredients, batch.suffix))
+        if (product == null && parts.isNotEmpty()) {
+            FeedCompositionBar(parts.values.map { rows -> rows.sumOf { it.quantity } })
+        }
+        val converted = product?.takeIf { it.suffix != batch.suffix }
+        if (creating && (converted != null || servings != null || amount.isNotEmpty())) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                if (converted != null) FeedPair("Пересчёт", converted.debitLabel(batch.ingredients, batch.suffix))
+                if (servings != null) {
+                    FeedPair("Количество порций", servings.count)
+                    FeedPair("Одна порция", "${servings.weight} $unit")
+                }
+                if (amount.isNotEmpty()) FeedPair("Стоимость партии", amount)
+                if (price != null) FeedPair("Цена за единицу", price)
+                if (servings?.price != null) FeedPair("Цена за порцию", "${servings.price} $currency")
+            }
         }
     }
-    if (!creating || product != null) return
-    EditableHeading("Спишется со склада сразу", edit)
+    if (!creating) return
+    if (product != null) {
+        FeedNote("Продукт останется в резерве до закрытия партии.")
+        return
+    }
+    EditableHeading("В резерв на складе", edit)
     parts.entries.forEachIndexed { index, (key, rows) ->
         val price = rows.sumOf { it.cost }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
@@ -170,7 +206,7 @@ private fun ReviewIngredients(batch: FeedBatch, supply: String?, creating: Boole
             Box(Modifier.size(26.dp).background(ingredientColor(index), CircleShape), contentAlignment = Alignment.Center) {
                 Icon(painterResource(key.origin.toDrawRes()), key.source(), Modifier.size(17.dp), tint = Color.White)
             }
-            Text(key.title, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
+            Text(key.receiptTitle(), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium)
             val debit = key.debitLabel(rows, batch.suffix)
             val cost = if (price > 0) "${price.cash()} $currency" else ""
             val separateCost = cost.isNotEmpty() && key.suffix != batch.suffix
@@ -194,19 +230,18 @@ internal fun PortionReview(
 ) {
     val unit = batch.suffix.unitText()
     val currency = batch.currency.unitText()
-    val supply = when {
-        !creating || selected.isEmpty() -> null
-        schedule == null -> servingCount(batch.remaining, sum)
-        else -> rememberFeedForecast(schedule, sum, batch.remaining)?.feedingDays?.let { days ->
+    val servings = if (creating && selected.isNotEmpty()) batch.reviewServings(sum, schedule) else null
+    val supply = if (servings != null && schedule != null) {
+        rememberFeedForecast(schedule, sum, batch.remaining)?.feedingDays?.let { days ->
             days.feedingDaysLabel() + if (schedule.byWeekday || schedule.interval != "1") " кормления" else ""
         }
-    }
-    ReviewIngredients(batch, supply, creating, editRecipe)
+    } else null
+    ReviewIngredients(batch, supply, servings, creating, editRecipe)
     val single = selected.singleOrNull()
     EditableHeading("Кому и сколько", editRecipients)
     if (selected.isEmpty()) Text("Без получателей")
     if (single != null) FeedRecipientRow(single)
-    else selected.forEach { animal ->
+    else FeedRecipientsCard(selected) { _, animal ->
         val cost = charges[animal.id]?.takeIf { batch.remainingCost > 0 }?.let { "${it.cash()} $currency" }
         ServingRecipient(animal, amounts.getValue(animal.id), sum, unit, cost, single = false)
     }
@@ -220,7 +255,4 @@ internal fun PortionReview(
         if (schedule != null && batch.plan?.paused == true) FeedNote("Расписание останется на паузе.")
         if (!creating && single != null && schedule == null) FeedPair("Запас корма", servingCount(batch.remaining, sum))
     }
-    if (creating) FeedNote(if (batch.ingredients.all { it.input.key.origin == ProductOrigin.ADD })
-        "При создании партии сырьё спишется один раз. При выдаче учтётся только количество корма."
-        else "При создании партии сырьё спишется один раз. Расходы животных обновятся при выдаче корма.")
 }

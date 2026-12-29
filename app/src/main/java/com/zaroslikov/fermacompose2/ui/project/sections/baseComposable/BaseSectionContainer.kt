@@ -510,12 +510,14 @@ fun DetailSectionBottomSheet(
     animal: String? = null,
     note: String,
     statusWriteOff: Boolean? = null,
+    isFeedWriteOff: Boolean = false,
     /** Сырьё, из которого товар получен переработкой. */
     recyclingRaw: String? = null,
     iconColor: Color,
     boxColor: Color,
     colors: List<Color>,
     food: Food? = null,
+    purchaseFeedLabel: String? = null,
     animalId: Long? = null,
     animalVaccinationId: Long? = null,
     animalCountId: Long? = null,
@@ -539,12 +541,22 @@ fun DetailSectionBottomSheet(
             AnimalWarningCard()
         if (animalId != null)
             KillAnimalWarningCard()
+        purchaseFeedLabel?.let {
+            ValueStandardCard(
+                titleRes = R.string.purchase_feed_link,
+                value = it,
+                iconRes = R.drawable.feed_bowl,
+                iconColor = iconColor,
+                boxColor = boxColor
+            )
+        }
 
         statusWriteOff?.let { status ->
-            val (iconRes, valueString) = if (status)
-                R.drawable.baseline_cottage_24 to R.string.ration_button_own_needs
-            else
-                DesingR.drawable.baseline_delete_24 to R.string.ration_button_disposal
+            val (iconRes, valueString) = when {
+                isFeedWriteOff -> R.drawable.feed_bowl to R.string.write_off_type_feed
+                status -> R.drawable.baseline_cottage_24 to R.string.ration_button_own_needs
+                else -> DesingR.drawable.baseline_delete_24 to R.string.ration_button_disposal
+            }
             ValueStandardCard(
                 titleRes = R.string.detail_card_status_write_off,
                 value = stringResource(valueString),
@@ -585,13 +597,15 @@ fun DetailSectionBottomSheet(
                 boxColor = boxColor
             )
         }
-        ValueStandardCard(
-            titleRes = R.string.detail_card_category,
-            value = category ?: stringResource(R.string.support_text_no_category),
-            iconRes = DesingR.drawable.icon_list,
-            iconColor = iconColor,
-            boxColor = boxColor
-        )
+        if (!isFeedWriteOff) {
+            ValueStandardCard(
+                titleRes = R.string.detail_card_category,
+                value = category ?: stringResource(R.string.support_text_no_category),
+                iconRes = DesingR.drawable.icon_list,
+                iconColor = iconColor,
+                boxColor = boxColor
+            )
+        }
         productOrigin?.let {
             ValueStandardCard(
                 titleRes = R.string.detail_card_product_category,

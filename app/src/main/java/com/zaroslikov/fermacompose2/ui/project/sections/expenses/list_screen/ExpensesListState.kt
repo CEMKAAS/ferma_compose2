@@ -23,6 +23,7 @@ import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.fermacompose2.supportFun.dateToday
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BrieflyItem
+import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.PurchaseFeedLink
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.BottomSheetState
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.TemplateState
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.TemplatesState
@@ -142,7 +143,8 @@ data class ExpensesTableUi(
     val animalVaccinationId: Long? = null,
     val animalCountId: Long? = null,
     val food: Food? = null,
-    val typeProduct: TypeProduct? = null
+    val typeProduct: TypeProduct? = null,
+    val feedLink: PurchaseFeedLink? = null
 )
 
 data class Food(

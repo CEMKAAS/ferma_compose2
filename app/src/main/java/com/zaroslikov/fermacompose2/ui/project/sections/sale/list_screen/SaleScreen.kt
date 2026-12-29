@@ -15,7 +15,7 @@ import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.DomainSaleTable
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.supportUi.TypeProduct
-import com.zaroslikov.fermacompose2.base.intent.QrCodeIntent
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.StockReservationWarning
 import com.zaroslikov.fermacompose2.base.intent.TemplateIntent
 import com.zaroslikov.desing.theme.blue_1
 import com.zaroslikov.desing.theme.blue_3
@@ -153,12 +153,10 @@ fun SaleScreen(
                         viewModel.onIntent(SaleListIntent.OpenTemplateBottomSheetClick(false))
                     },
                     onInsertClick = { viewModel.onIntent(SaleListIntent.Insert) },
-                    onInsertAndScannerAgain = {
-                        viewModel.onIntent(SaleListIntent.Insert)
-                        viewModel.onQrCodeIntent(QrCodeIntent.OpenScannerQrCodeBottomSheetClick(true))
-                    }
+                    onInsertAndScannerAgain = { viewModel.insertSale(scanAgain = true) }
                 )
         })
+    StockReservationWarning(viewModel.stockEntry)
 }
 
 @Composable

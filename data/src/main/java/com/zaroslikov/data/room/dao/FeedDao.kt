@@ -38,6 +38,19 @@ interface FeedDao {
     suspend fun receipts(projectId: Long, legacyId: Long?): List<FeedReceipt>
 
     @Query("""
+        SELECT e.* FROM expenses_table e WHERE e.idPT=:project AND e.is_food=0
+        AND EXISTS (SELECT 1 FROM feed_ingredient i JOIN feed_batch b ON i.batchId=b.id
+                    WHERE i.origin=1 AND i.sourceId=e._id AND b.projectId=:project AND b.legacyId IS NULL)
+    """)
+    suspend fun linkedPurchases(project: Long): List<ExpensesTable>
+
+    @Query("""
+        UPDATE feed_ingredient SET sourceId=:reserved WHERE origin=1 AND sourceId=:source
+          AND batchId IN (SELECT id FROM feed_batch WHERE projectId=:project AND legacyId IS NULL)
+    """)
+    suspend fun relinkPurchase(project: Long, source: Long, reserved: Long)
+
+    @Query("""
         SELECT title, count_suffix AS suffix, product_origin AS origin, SUM(count) AS amount
         FROM (
             SELECT title,count_suffix,product_origin,count FROM sale_table
@@ -55,6 +68,10 @@ interface FeedDao {
         SELECT a.id, a.name, a.food_day AS daily, a.food_day_suffix AS suffix,
                a.herd_id AS herdId, h.name AS herdName, a.type, a.is_group AS isGroup,
                a.breed, a.sex, a.image_path AS imagePath, a.icon AS currentIcon,
+               a.is_group=0 AND a.sex=0 AND EXISTS (
+                   SELECT 1 FROM animal_pregnancy_table p
+                   WHERE p.animal_id=a.id AND p.idPT=a.idPT AND p.status=0
+               ) AS pregnant,
                CASE WHEN a.is_group=0 THEN 1 ELSE COALESCE(o.own_count,0) END AS heads
         FROM animal_table a LEFT JOIN own o ON o.animal_id=a.id
         LEFT JOIN animal_herd_table h ON h.id=a.herd_id AND h.idPT=a.idPT
@@ -78,6 +95,35 @@ interface FeedDao {
     @Insert
     suspend fun writeOff(row: WriteOffTable): Long
 
+    @Update
+    suspend fun updateFeedWriteOff(row: WriteOffTable): Int
+
+    @Query("UPDATE feed_ingredient SET writeOffId=:movement WHERE id=:ingredient")
+    suspend fun linkWriteOff(ingredient: Long, movement: Long?)
+
+    // Older releases wrote a transfer at preparation. Only inspect rows explicitly
+    // linked to an ingredient, including after import of a backup from that version.
+    @Query("""
+        SELECT DISTINCT b.* FROM feed_batch b JOIN feed_ingredient i ON i.batchId=b.id
+        JOIN write_off_table w ON w._id=i.writeOffId AND w.idPT=b.projectId
+        WHERE w.category='На корм' AND w.note='Приготовлено — ' || b.name
+        UNION ALL
+        SELECT b.* FROM feed_batch b
+        WHERE b.legacyId IS NOT NULL AND NOT EXISTS (
+            SELECT 1 FROM feed_ingredient i WHERE i.batchId=b.id AND i.writeOffId IS NOT NULL
+        ) AND EXISTS (
+            SELECT 1 FROM feed_consumption c WHERE c.batchId=b.id GROUP BY c.batchId
+            HAVING SUM(c.quantity) >= b.quantity-1e-10 AND MIN(c.disposal)=0
+        )
+    """)
+    suspend fun earlyTransfers(): List<FeedBatchTable>
+
+    @Query("""
+        UPDATE write_off_table SET status=0 WHERE status=1 AND _id IN
+          (SELECT writeOffId FROM feed_consumption WHERE disposal=1 AND writeOffId IS NOT NULL)
+    """)
+    suspend fun correctDisposalStatus()
+
     @Query("SELECT * FROM feed_ingredient WHERE batchId=:batchId ORDER BY id")
     suspend fun components(batchId: Long): List<FeedIngredientTable>
 
@@ -90,12 +136,6 @@ interface FeedDao {
             AND NOT EXISTS(SELECT 1 FROM feed_consumption WHERE writeOffId=:id)
     """)
     suspend fun deleteDetachedWriteOff(projectId: Long, id: Long): Int
-
-    @Query("""
-        UPDATE write_off_table SET note=:note WHERE idPT=:projectId AND _id IN
-            (SELECT writeOffId FROM feed_ingredient WHERE batchId=:batchId)
-    """)
-    suspend fun renamePreparation(projectId: Long, batchId: Long, note: String)
 
     @Query("""
         UPDATE write_off_table SET title=:name WHERE idPT=:projectId AND _id IN
@@ -207,5 +247,5 @@ data class FeedUsage(val title: String, val suffix: Suffix, val origin: ProductO
 data class FeedRecipient(val id: Long, val name: String, val daily: Double, val suffix: Suffix,
                          val heads: Int, val herdId: Long?, val herdName: String?,
                          val type: String, val isGroup: Boolean, val breed: String?, val sex: Boolean,
-                         val imagePath: String?, val currentIcon: AppIcon?)
+                         val imagePath: String?, val currentIcon: AppIcon?, val pregnant: Boolean)
 data class FeedUsageTotal(val quantity: Double, val cost: Double)

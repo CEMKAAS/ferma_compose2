@@ -81,6 +81,14 @@ class FeedJournalTest {
         assertFalse(batch.missingIngredient(emptySet()))
     }
 
+    @Test fun anotherPurchaseOfTheSameProductCanReplaceTheReservedReceipt() {
+        val oats = FeedKey("Овёс", ProductOrigin.EXPENSES, Suffix.KILOGRAM, sourceId = 15)
+        val mix = batch.copy(ingredients = listOf(FeedIngredient(FeedInput(oats, 1.0), 1.0, 25.0)))
+        val free = FeedStock(oats.copy(sourceId = 7), 3.0, listOf(FeedLot(7, 3.0, 120.0, 0.0, Suffix.RUBLE)))
+        assertFalse(mix.missingIngredient(listOf(free).availableIngredients()))
+        assertTrue(mix.missingIngredient(setOf(oats.copy(origin = ProductOrigin.ADD, sourceId = null))))
+    }
+
     @Test fun journalOrdersAutomaticFeedingsByScheduledDayEvenWhenRecordedLater() {
         val automatic = event.copy(actual = "2026-12-21T08:39", planned = "2026-12-20T23:00")
         val late = event.copy(actual = "2026-12-21T08:39", planned = "2026-12-21T07:30")

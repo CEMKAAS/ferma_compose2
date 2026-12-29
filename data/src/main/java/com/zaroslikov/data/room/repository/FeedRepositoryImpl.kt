@@ -23,7 +23,7 @@ class FeedRepositoryImpl @Inject constructor(private val db: AppDatabase) : Feed
     override fun observe(projectId: Long): Flow<FeedState> = db.invalidationTracker.createFlow(
         "feed_batch", "feed_ingredient", "feed_plan", "feed_consumption", "feed_share",
         "add_table", "expenses_table", "ExpensesAnimalTable", "sale_table", "write_off_table",
-        "animal_table", "animal_herd_table", "animal_count_table"
+        "animal_table", "animal_herd_table", "animal_count_table", "animal_pregnancy_table"
     ).conflate().map { db.withTransaction { dao.state(projectId) } }.distinctUntilChanged()
 
     override suspend fun prepare(
@@ -43,9 +43,7 @@ class FeedRepositoryImpl @Inject constructor(private val db: AppDatabase) : Feed
     }
 
     private suspend fun reserve(batch: FeedBatchTable, recipe: FeedRecipe) {
-        val date = LocalDateTime.parse(batch.created)
-        // A larger recipe can draw both a reserved and a free portion of the same receipt.
-        // Keep their exact prices but write just one transfer per receipt.
+        // The ingredient link reserves stock. A final movement exists only after closure.
         for (parts in recipe.parts.groupBy { it.key to it.sourceId }.values) {
             val part = if (parts.size == 1) parts.single() else parts.first().copy(
                 amount = parts.sumOf { it.amount.toBigDecimal() }.toDouble(),
@@ -53,16 +51,11 @@ class FeedRepositoryImpl @Inject constructor(private val db: AppDatabase) : Feed
                 cost = parts.sumOf { it.cost.toBigDecimal() }.toDouble(),
                 allocated = parts.sumOf { it.allocated.toBigDecimal() }.toDouble()
             )
-            val writeOff = dao.writeOff(WriteOffTable(
-                title = part.key.title, count = part.amount, countSuffix = part.key.suffix,
-                price = null, priceAll = null, priceSuffix = batch.currency, category = "На корм",
-                productOrigin = part.key.origin, day = date.dayOfMonth, month = date.monthValue,
-                year = date.year, status = false, note = "Приготовлено — ${batch.name}", idPT = batch.projectId
-            ))
-            dao.insert(FeedIngredientTable(batchId = batch.id, writeOffId = writeOff, sourceId = part.sourceId,
+            dao.insert(FeedIngredientTable(batchId = batch.id, writeOffId = null, sourceId = part.sourceId,
                 title = part.key.title, origin = part.key.origin, suffix = part.key.suffix,
                 amount = part.amount, quantity = part.quantity, cost = part.cost, allocated = part.allocated))
         }
+        db.splitFeedPurchases(batch.projectId)
     }
 
     private suspend fun editable(projectId: Long, id: Long): FeedBatchTable {
@@ -94,7 +87,7 @@ class FeedRepositoryImpl @Inject constructor(private val db: AppDatabase) : Feed
         if (inputs.isNotEmpty() && previous.size == inputs.size && previous.toSet() == inputs.toSet()) {
             if (title != batch.name) {
                 dao.updateBatch(batch.copy(name = title))
-                dao.renamePreparation(projectId, batchId, "Приготовлено — $title")
+                dao.syncFeedWriteOffs(batch.copy(name = title))
                 dao.renameDisposals(projectId, batchId, title)
             }
             return@withTransaction
@@ -113,10 +106,14 @@ class FeedRepositoryImpl @Inject constructor(private val db: AppDatabase) : Feed
         reserve(updated, recipe)
         if (batch.name != updated.name) dao.renameDisposals(projectId, batchId, updated.name)
         dao.repriceRecipe(updated, batch, original.sumOf { it.allocated })
+        dao.syncFeedWriteOffs(updated)
     }
 
     override suspend fun cancel(projectId: Long, batchId: Long) = db.withTransaction {
         release(editable(projectId, batchId), deleting = true)
+        // A pre-reservation receipt can be shared by several older batches.
+        // Unlock the cancelled share even if another batch still holds its own.
+        db.splitFeedPurchases(projectId)
     }
 
     private suspend fun release(batch: FeedBatchTable, deleting: Boolean) {
@@ -172,7 +169,9 @@ class FeedRepositoryImpl @Inject constructor(private val db: AppDatabase) : Feed
     override suspend fun editServing(
         projectId: Long, batchId: Long, eventId: Long, portions: List<FeedPortion>
     ) = db.withTransaction {
-        dao.correctServing(editable(projectId, batchId), eventId, portions)
+        val batch = editable(projectId, batchId)
+        dao.correctServing(batch, eventId, portions)
+        dao.syncFeedWriteOffs(batch)
     }
 
     override suspend fun dispose(projectId: Long, batchId: Long, quantity: Double) = db.withTransaction {
@@ -187,7 +186,13 @@ class FeedRepositoryImpl @Inject constructor(private val db: AppDatabase) : Feed
     override suspend fun refresh() = refreshAt(LocalDateTime.now())
 
     internal suspend fun refreshAt(now: LocalDateTime) {
-        db.withTransaction { dao.migrateLegacy(db.expensesDao(), now) }
+        db.withTransaction {
+            dao.migrateLegacy(db.expensesDao(), now)
+            val early = dao.earlyTransfers()
+            early.map { it.projectId }.distinct().forEach { db.splitFeedPurchases(it) }
+            early.forEach { dao.syncFeedWriteOffs(it) }
+            dao.correctDisposalStatus()
+        }
         // Each occurrence commits its receipt and advances the cursor together.
         // A killed worker can continue from the first unprocessed occurrence.
         while (db.withTransaction { processFirst(now) }) { /* next due occurrence */ }

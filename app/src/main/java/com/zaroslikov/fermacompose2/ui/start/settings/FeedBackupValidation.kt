@@ -7,11 +7,13 @@ import kotlinx.serialization.json.Json
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
+import kotlin.math.abs
 
 // Проверяем до замены проектов. Ошибка при восстановлении таблиц уже не вернёт старые данные.
 internal fun BackupData.validateFeed(json: Json) {
     val batches = feed.batches.associateBy { it.id }
     val events = feed.consumptions.associateBy { it.id }
+    val byBatch = feed.consumptions.groupBy { it.batchId }
     require(batches.size == feed.batches.size && events.size == feed.consumptions.size)
     require(feed.ingredients.distinctBy { it.id }.size == feed.ingredients.size)
     require(feed.plans.distinctBy { it.batchId }.size == feed.plans.size)
@@ -24,9 +26,18 @@ internal fun BackupData.validateFeed(json: Json) {
     val legacy = mutableSetOf<Long>()
     val usedMovements = mutableSetOf<Long>()
     val tokens = mutableSetOf<Pair<Long, String>>()
+    val servedAtClosure = mutableMapOf<Long, java.math.BigDecimal>()
+    val withDisposal = mutableSetOf<Long>()
 
     batches.values.forEach { batch ->
         require(batch.id > 0 && batch.projectId in projects && batch.quantity > 0 && batch.cost >= 0)
+        val entries = byBatch[batch.id].orEmpty()
+        val used = entries.sumOf { it.quantity }
+        require(used <= batch.quantity + 1e-10)
+        if (entries.any { it.disposal }) withDisposal += batch.id
+        if (batch.quantity - used <= 1e-10 && entries.any { !it.disposal }) {
+            servedAtClosure[batch.id] = entries.filterNot { it.disposal }.sumOf { it.quantity.toBigDecimal() }
+        }
         LocalDateTime.parse(batch.created)
         batch.legacyId?.let { id ->
             val source = purchases.getValue(id)
@@ -44,16 +55,31 @@ internal fun BackupData.validateFeed(json: Json) {
         }
         require(project == batch.projectId)
         if (batch.legacyId != null) {
-            require(part.origin == ProductOrigin.EXPENSES && source == batch.legacyId && part.writeOffId == null)
-        } else {
-            val id = requireNotNull(part.writeOffId)
+            require(part.origin == ProductOrigin.EXPENSES && source == batch.legacyId)
+        }
+        val id = part.writeOffId
+        val served = servedAtClosure[batch.id]
+        if (id != null) {
             val row = movements.getValue(id)
             require(usedMovements.add(id) && row.idPT == project && row.productOrigin == part.origin)
+            require(row.title == part.title && row.countSuffix == part.suffix && row.count > 0 &&
+                row.category == "На корм" && !row.status && row.price == null && row.priceAll == null &&
+                row.recyclingId == null && row.animalCountId == null)
+            val expected = when (row.note) {
+                "Приготовлено — ${batch.name}" -> part.amount // older backup, converted by refresh()
+                "На корм — ${batch.name}" -> FeedMath.servedAmount(part.amount, batch.quantity,
+                    requireNotNull(served), batch.id in withDisposal)
+                else -> error("Недопустимое списание корма")
+            }
+            require(abs(row.count - expected) <= 1e-10)
+        } else if (batch.legacyId == null) {
+            require(served == null)
         }
     }
     require(feed.ingredients.map { it.batchId }.toSet() == batches.keys)
     events.values.forEach { event ->
-        val project = batches.getValue(event.batchId).projectId
+        val batch = batches.getValue(event.batchId)
+        val project = batch.projectId
         LocalDateTime.parse(event.actual)
         require(event.id > 0 && event.quantity > 0 && tokens.add(event.batchId to event.token))
         require(event.token.substringAfter(':', "").isNotBlank())
@@ -61,7 +87,11 @@ internal fun BackupData.validateFeed(json: Json) {
             event.disposal -> {
                 val id = requireNotNull(event.writeOffId)
                 require(event.planned == null && event.token.startsWith("dispose:"))
-                require(usedMovements.add(id) && movements.getValue(id).idPT == project)
+                val row = movements.getValue(id)
+                require(usedMovements.add(id) && row.idPT == project)
+                require(row.category == "Утилизация корма" && row.productOrigin == null &&
+                    row.title == batch.name && row.countSuffix == batch.suffix && row.count == event.quantity &&
+                    row.recyclingId == null && row.animalCountId == null && row.price == null && row.priceAll == null)
             }
             event.planned != null -> {
                 val time = LocalDateTime.parse(event.planned)

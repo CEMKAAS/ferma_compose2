@@ -77,6 +77,7 @@ import com.zaroslikov.desing.theme.error_base
 import com.zaroslikov.desing.theme.ghostly_white
 import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_2
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.theme.grey_2
@@ -183,9 +184,9 @@ fun WarehouseScreen(
             WarehouseCards(
                 layout = layout,
                 counts = recordCounts.counts + mapOf(
-                    WarehouseCard.PRODUCTION to state.productList.count { it.countOfWarehouse == CountOfWarehouse.Have },
+                    WarehouseCard.PRODUCTION to state.productList.count { it.visibleByDefault },
                     WarehouseCard.FEED to state.foodList.size,
-                    WarehouseCard.GOODS to state.expensesList.count { it.countOfWarehouse == CountOfWarehouse.Have }
+                    WarehouseCard.GOODS to state.expensesList.count { it.visibleByDefault }
                 ),
                 tasksToday = recordCounts.tasksToday,
                 editing = editing,
@@ -407,7 +408,7 @@ private fun BalanceList(
     onShowAll: (Boolean) -> Unit,
     onItemClick: ((WarehouseItem) -> Unit)? = null
 ) {
-    val inStock = remember(items) { items.filter { it.countOfWarehouse == CountOfWarehouse.Have } }
+    val inStock = remember(items) { items.filter { it.visibleByDefault } }
     val visibleItems = if (showAll) items else inStock
     Column(Modifier.fillMaxWidth()) {
         Row(
@@ -479,21 +480,44 @@ private fun WarehouseBalanceRow(item: WarehouseItem, onClick: (() -> Unit)?) {
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(
-            item.title,
-            modifier = Modifier.weight(1.6f),
-            style = MaterialTheme.typography.bodyMedium,
-            color = textColor,
-            fontWeight = FontWeight.Medium
-        )
-        Text(
-            "${item.count.formatNumber()} ${stringResource(item.suffix.toResId())}",
-            modifier = Modifier.weight(1f),
-            style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.End,
-            color = textColor
-        )
+        val unit = stringResource(item.suffix.toResId())
+        Column(Modifier.weight(1.8f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(
+                item.title,
+                style = MaterialTheme.typography.bodyMedium,
+                color = textColor,
+                fontWeight = FontWeight.Medium
+            )
+            item.receipt?.let { receipt ->
+                Text(
+                    stringResource(R.string.warehouse_purchase_receipt, receipt.id, receipt.date,
+                        receipt.cost.formatNumber(), stringResource(receipt.currency.toResId())),
+                    style = MaterialTheme.typography.bodySmall, color = textColor
+                )
+            }
+            if (item.reserved > 0) {
+                Text(
+                    stringResource(R.string.warehouse_feed_reserved, item.reserved.formatNumber(), unit),
+                    style = MaterialTheme.typography.labelMedium, color = green_2
+                )
+            } else if (item.receipt?.feedLink == PurchaseFeedLink.CLOSED) {
+                Text(stringResource(R.string.purchase_feed_closed),
+                    style = MaterialTheme.typography.bodySmall, color = textColor)
+            }
+        }
+        Column(Modifier.weight(1f), horizontalAlignment = Alignment.End) {
+            if (item.reserved > 0 || item.receipt != null) {
+                Text(stringResource(R.string.warehouse_balance_free),
+                    style = MaterialTheme.typography.bodySmall, color = textColor)
+            }
+            Text(
+                "${item.count.formatNumber()} $unit",
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.End,
+                color = textColor
+            )
+        }
     }
 }
 

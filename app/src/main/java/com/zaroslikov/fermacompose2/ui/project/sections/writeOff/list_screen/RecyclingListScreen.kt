@@ -28,6 +28,7 @@ import com.zaroslikov.desing.components.CircularProgress
 import com.zaroslikov.desing.components.EmptyBookmark
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingMinuteRefresh
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.StockReservationWarning
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingProductsBrief
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingRawLine
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseSectionSummary
@@ -92,6 +93,7 @@ internal fun RecyclingListScreen(
         }
         WriteOffEntrySheets(state, viewModel::onIntent, viewModel::onTemplateIntent)
     }
+    StockReservationWarning(viewModel.stockEntry)
 }
 
 @Composable

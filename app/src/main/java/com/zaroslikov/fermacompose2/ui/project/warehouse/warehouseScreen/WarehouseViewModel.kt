@@ -8,6 +8,7 @@ import androidx.lifecycle.viewModelScope
 import com.zaroslikov.domain.models.dto.shared.DomainTitleCountSuffix
 import com.zaroslikov.domain.models.enums.WarehouseCard
 import com.zaroslikov.domain.models.table.DomainSettings
+import com.zaroslikov.domain.repository.ExpensesRepository
 import com.zaroslikov.domain.repository.FeedRepository
 import com.zaroslikov.domain.repository.NoteRepository
 import com.zaroslikov.domain.repository.ProjectRepository
@@ -28,6 +29,8 @@ import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.Warehou
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseReduce
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseState
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.calculateWarehouseFeed
+import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.calculateWarehousePurchases
+import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.withProductionReservations
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.warehouseCalendarDates
 import com.zaroslikov.fermacompose2.utils.ResourceProvider
 import com.zaroslikov.todo.domain.repository.TodoTaskRepository
@@ -56,6 +59,7 @@ internal data class WarehouseRecordCounts(
 class WarehouseViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
     private val warehouseRepository: WarehouseRepository,
+    private val expensesRepository: ExpensesRepository,
     private val feedRepository: FeedRepository,
     private val settingsRepository: SettingsRepository,
     private val resourceProvider: ResourceProvider,
@@ -123,12 +127,13 @@ class WarehouseViewModel @Inject constructor(
                 warehouseRepository.getCurrentBalanceWarehouse(itemId),
                 feedRepository.observe(itemId),
                 warehouseRepository.getCurrentExpensesWarehouse(itemId),
+                expensesRepository.getAllExpensesItems(itemId),
                 settingsRepository.getSettings(itemId),
-            ) { products, feed, expenses, settings ->
+            ) { products, feed, expenses, receipts, settings ->
                 LoadDataWarehouse(
-                    productList = build(products, settings),
+                    productList = build(products, settings).withProductionReservations(feed.batches, settings),
                     feed = calculateWarehouseFeed(feed.batches),
-                    expensesList = build(expenses, settings),
+                    expensesList = calculateWarehousePurchases(receipts, feed, build(expenses, settings), settings),
                     settings = settings,
                 )
             }.collect { newState ->

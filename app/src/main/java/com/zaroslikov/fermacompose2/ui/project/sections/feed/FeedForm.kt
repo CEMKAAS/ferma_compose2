@@ -51,7 +51,6 @@ internal class FeedFormPage(
     val order: Int, val title: String, val subtitle: String, val back: String, val next: String,
     val enabled: Boolean, val onBack: () -> Unit, val onNext: () -> Unit, val gap: Dp = 14.dp,
     val warning: String? = null,
-    val snackbarHost: @Composable () -> Unit = {},
     val content: @Composable ColumnScope.() -> Unit
 )
 
@@ -75,7 +74,7 @@ internal fun FeedWizard(
                     }
                 }
                 FeedFooter(item.back, item.next, item.enabled, vm.busy, item.onBack, item.onNext)
-            }, item.gap, item.snackbarHost, showHeader = !showCreationProgress) {
+            }, item.gap, showHeader = !showCreationProgress) {
                 vm.error?.let { ErrorText(it) }
                 item.content(this)
             }
@@ -124,7 +123,8 @@ private fun CreationHeader(current: State<FeedFormPage>, busy: Boolean, close: (
                     Text(page.title, style = MaterialTheme.typography.titleLarge, fontSize = 19.sp,
                         lineHeight = 26.sp, fontWeight = FontWeight.ExtraBold)
                     Text(page.subtitle, style = MaterialTheme.typography.bodySmall, fontSize = 13.sp,
-                        lineHeight = 20.sp, color = FeedMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        lineHeight = 20.sp, color = FeedMuted, maxLines = if (page.order == CreationPageCount - 1) 2 else 1,
+                        overflow = TextOverflow.Ellipsis)
                 }
             }
             Column(horizontalAlignment = Alignment.End) {
@@ -206,17 +206,14 @@ private fun FeedSheetFrame(
 @Composable
 private fun FeedSheetContent(
     title: String, subtitle: String, busy: Boolean, close: () -> Unit,
-    footer: @Composable () -> Unit, gap: Dp, snackbarHost: @Composable () -> Unit = {},
+    footer: @Composable () -> Unit, gap: Dp,
     showHeader: Boolean = true, compactHeader: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     Column(Modifier.fillMaxSize()) {
         if (showHeader) FeedSheetHeader(title, subtitle, busy, close, compactHeader)
-        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
-            Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
-                verticalArrangement = Arrangement.spacedBy(gap), content = content)
-            snackbarHost()
-        }
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(gap), content = content)
         footer()
     }
 }

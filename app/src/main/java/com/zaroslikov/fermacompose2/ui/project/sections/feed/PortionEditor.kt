@@ -112,7 +112,6 @@ internal fun portionPage(
     val daily = if (different) schedule.slotsFor(sum).sumOf { it.quantity } else sum * count
     val kg = FeedMath.kg(batch.suffix)
     val title = selected.recipientTitle()
-    val singleProduct = batch.ingredients.map { it.input.key }.distinct().singleOrNull()
 
     fun editSplit(value: FeedSplit<Long>) {
         dailyNorm = null
@@ -133,10 +132,11 @@ internal fun portionPage(
     }
 
     @Composable
-    fun recipients() {
-        selected.forEach { a ->
+    fun recipients(showHeadCount: Boolean = false) {
+        FeedRecipientsCard(selected) { _, a ->
             ServingRecipient(a, amounts.getValue(a.id), sum, unit,
-                charges[a.id]?.takeIf { showCost }?.let { "${it.cash()} $currency" }, single != null)
+                charges[a.id]?.takeIf { showCost }?.let { "${it.cash()} $currency" }, single != null,
+                showHeadCount = showHeadCount)
         }
     }
 
@@ -290,7 +290,7 @@ internal fun portionPage(
                         }
                     }
                 }
-                selected.forEachIndexed { index, a ->
+                FeedRecipientsCard(selected, dividerStart = 0.dp, padding = 10.dp) { index, a ->
                     val amount = amounts.getValue(a.id)
                     val share = portionRatio(amount, sum)
                     val dailyAmount = if (different) daily * share else amount * count
@@ -300,7 +300,7 @@ internal fun portionPage(
                         else normDeviation(dailyAmount, batch.suffix, a.dailyKg)
                     val color = if (deviation <= .15f) lerp(FeedGreen, FeedOrange, deviation / .15f)
                         else lerp(FeedOrange, FeedKind.Error.tint, (deviation - .15f) / .85f)
-                    FeedCard(padding = 10.dp, gap = 6.dp) {
+                    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             RecipientTile(a)
                             Column(Modifier.weight(1f)) {
@@ -392,8 +392,7 @@ internal fun portionPage(
                 }
             }
             Step.Review -> FeedFormPage(order, if (onCreate != null) "Проверка партии" else "Проверка кормления",
-                if (singleProduct != null && onCreate != null) "Один продукт  ·  ${singleProduct.source()}"
-                else "Сверьте состав и получателей", "Назад", if (onCreate != null) "Создать корм" else "Сохранить",
+                "Сверьте состав и получателей", "Назад", if (onCreate != null) "Создать корм" else "Сохранить",
                 ready && (skip || valid && issue == null),
                 { step = if (skip) Step.Choose else Step.Schedule }, {
                     val result = if (skip) null else currentPlan()
@@ -405,7 +404,7 @@ internal fun portionPage(
             }
             Step.Give -> FeedFormPage(order,
                 if (event != null) "Редактирование выдачи" else "Выдача корма",
-                if (event != null) "${(event.planned ?: event.actual).displayDate()}  ·  ${batch.name}" else "${batch.name}  ·  Вручную",
+                if (event != null) "${(event.planned ?: event.actual).displayDate()}  ·  ${batch.name}" else "",
                 if (directGive) "Отмена" else "Назад", if (event != null) "Сохранить" else "Покормить ${sum.pretty()} $unit",
                 ready && valid && (event == null || amounts != event.shares.associate { it.animalId to it.quantity }),
                 { if (directGive) onBack() else step = if (single != null) Step.Choose else Step.Split },
@@ -432,18 +431,16 @@ internal fun portionPage(
                 else FeedPair(if (event != null) "Остаток после правки" else "После выдачи",
                     "${(available - sum).coerceAtLeast(0.0).pretty()} $unit", FeedGreen)
                 HorizontalDivider(color = FeedLine)
-                EditableHeading("Получатели") {
+                val heading = if (event == null) "Получатели - ${headLabel(selected.sumOf { it.heads.toLong() })}"
+                    else "Получатели"
+                EditableHeading(heading) {
                     beforeRecipients = ServingSnapshot(split, dailyNorm)
                     query = ""
                     step = Step.Choose
                 }
-                recipients()
+                recipients(showHeadCount = event == null)
                 if (event != null) {
                     FeedNote("Изменится только эта выдача. Нового списания со склада не будет.")
-                } else {
-                    if (selected.size > 1) FeedLink("Изменить распределение") { step = Step.Split }
-                    FeedNote("Со склада уже списано сырьё. Уменьшится только остаток готового корма." +
-                        if (plan?.automatic == true) " Разовая выдача не отменяет расписание." else "")
                 }
             }
         }

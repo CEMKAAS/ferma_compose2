@@ -273,6 +273,7 @@ fun DetailProductCardNew(
     priceSuffix: Suffix = Suffix.PIECES,
     category: String? = null,
     statusWriteOff: Boolean? = null,
+    isFeedWriteOff: Boolean = false,
     /** Сырьё переработки: вместо причины списания — «Переработка → продукция». */
     recyclingTitle: String? = null,
     /** Кратко о продукции переработки после даты; тогда вместо «Переработка → …» — «В переработку». */
@@ -288,6 +289,7 @@ fun DetailProductCardNew(
     year: Int,
     buyer: String? = null,
     food: Food? = null,
+    purchaseFeedLabel: String? = null,
     typeProduct: TypeProduct? = null,
     animalVaccinationId: Long? = null,
     animalCountId: Long? = null,
@@ -336,11 +338,20 @@ fun DetailProductCardNew(
                     )
             }
             recyclingSource?.invoke()
+            purchaseFeedLabel?.let {
+                IconAndTextNew(iconRes = R.drawable.feed_bowl, valueString = it, iconColor = green_shamrock)
+            }
             if (recyclingTitle != null)
                 IconAndTextNew(
                     iconRes = R.drawable.baseline_autorenew_24,
                     valueString = if (recyclingContent != null) stringResource(R.string.write_off_type_recycling)
                     else stringResource(R.string.recycling_label, recyclingTitle),
+                    iconColor = green_shamrock,
+                )
+            else if (isFeedWriteOff)
+                IconAndTextNew(
+                    iconRes = R.drawable.feed_bowl,
+                    valueString = stringResource(R.string.write_off_type_feed),
                     iconColor = green_shamrock,
                 )
             else statusWriteOff?.let { status ->
@@ -361,7 +372,7 @@ fun DetailProductCardNew(
                     iconColor = color
                 )
             }
-            category?.let {
+            category?.takeUnless { isFeedWriteOff }?.let {
                 IconAndTextNew(
                     iconRes = R.drawable.baseline_format_list_bulleted_24,
                     valueString = it,

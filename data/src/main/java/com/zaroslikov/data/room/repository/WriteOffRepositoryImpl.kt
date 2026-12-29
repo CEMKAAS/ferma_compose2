@@ -18,6 +18,7 @@ import com.zaroslikov.domain.models.dto.write_off.BrieflyWriteOffDomain
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.DomainWriteOffTable
 import com.zaroslikov.domain.repository.WriteOffRepository
+import com.zaroslikov.domain.repository.WriteOffJournal
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
@@ -26,6 +27,14 @@ import kotlin.collections.map
 class WriteOffRepositoryImpl @Inject constructor(private val writeOffDao: WriteOffDao) :
     WriteOffRepository {
     override suspend fun isFeedLinked(id: Long) = writeOffDao.isFeedLinked(id)
+
+    override fun observeJournal(projectId: Long) = writeOffDao.observeJournal(projectId).map { rows ->
+        WriteOffJournal(
+            items = rows.map { it.item.toDomainMap() },
+            feedIds = rows.mapNotNullTo(mutableSetOf()) { if (it.forFeed) it.item.id else null },
+            feedDisposalIds = rows.mapNotNullTo(mutableSetOf()) { if (it.feedDisposal) it.item.id else null }
+        )
+    }
 
     override fun getAllWriteOffTableForExport(): Flow<List<DomainWriteOffTable>> {
         return writeOffDao.getAllWriteOffTableForExport().map { it -> it.map { it.toDomainMap() } }

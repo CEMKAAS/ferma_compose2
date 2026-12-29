@@ -18,7 +18,7 @@ import com.zaroslikov.domain.models.enums.Suffix
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-interface SaleDao {
+interface SaleDao : FeedReservationDao {
 
     @Query("SELECT * from sale_table")
     fun getAllSaleTableForExport(): Flow<List<SaleTable>>
@@ -99,11 +99,23 @@ interface SaleDao {
     @Query("SELECT buyer from sale_table Where idPT=:id AND buyer IS NOT NULL GROUP BY buyer")
     fun getItemsBuyerSaleList(id: Long): Flow<List<String>>
 
+    @Transaction
+    suspend fun insertSale(item: SaleTable) {
+        insertSaleRow(item)
+        checkFeedReservation(item)
+    }
+
+    @Transaction
+    suspend fun updateSale(item: SaleTable) {
+        updateSaleRow(item)
+        checkFeedReservation(item)
+    }
+
     @Insert(onConflict = OnConflictStrategy.Companion.IGNORE)
-    suspend fun insertSale(item: SaleTable)
+    suspend fun insertSaleRow(item: SaleTable)
 
     @Update
-    suspend fun updateSale(item: SaleTable)
+    suspend fun updateSaleRow(item: SaleTable)
 
     @Query("DELETE FROM sale_table WHERE _id = :id")
     suspend fun deleteSaleById(id: Long)

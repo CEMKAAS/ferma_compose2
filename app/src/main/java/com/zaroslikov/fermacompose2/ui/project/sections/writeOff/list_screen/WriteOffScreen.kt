@@ -3,8 +3,10 @@ package com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen
 import android.app.Activity
 import android.util.Log
 import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -15,7 +17,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -32,7 +37,8 @@ import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.supportUi.TypeProduct
 import com.zaroslikov.domain.models.table.DomainWriteOffTable
-import com.zaroslikov.fermacompose2.base.intent.QrCodeIntent
+import com.zaroslikov.domain.repository.WriteOffJournal
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.StockReservationWarning
 import com.zaroslikov.fermacompose2.base.intent.TemplateIntent
 import com.zaroslikov.fermacompose2.supportFun.dateBuilder
 import com.zaroslikov.fermacompose2.ui.elements.BrieflyCountCardNew
@@ -90,7 +96,6 @@ fun WriteOffScreen(
     val colors = state.ui.colors
     val primeColor = violet_1
     val priceSuffix = state.settings.currencySuffix
-    val writeOffBoolean = state.isNotProduction
     val iconRes = state.ui.iconRes
 
     val eventFlow = viewModel.navigation
@@ -113,42 +118,9 @@ fun WriteOffScreen(
         content = { innerPadding ->
 
             WriteOffContainer(
-                modifier = Modifier
-                    .modifierScreenLazy(innerPadding),
-
-                details = state.mainList.isGroupMode,
-                itemList = state.mainList.items,
-                brieflyList = state.mainList.brieflyItems,
-                searchList = state.searchState.searchResults,
-                searchBrieflyList = state.searchState.searchBrieflyResults,
-
-                isArchive = state.isArchive,
-                onDetailsCardClick = {
-                    viewModel.onIntent(
-                        WriteOffListIntent.OpenBottomSheetDetail(
-                            it
-                        )
-                    )
-                },
-                onEditClick = {
-                    viewModel.onIntent(
-                        WriteOffListIntent.OpenBottomSheetEntry(true, it)
-                    )
-                },
-                onDeleteClick = { viewModel.onIntent(WriteOffListIntent.OpenBottomSheetDelete(it)) },
-                onDetailsClick = {
-                    viewModel.onIntent(
-                        WriteOffListIntent.LoadDataForDetailNomenclatura(it)
-                    )
-                },
-                color = primeColor,
-                priceSuffix = priceSuffix,
-                iconRes = iconRes,
-                writeOffBoolean = writeOffBoolean,
-                recyclingItems = state.recyclingItems,
-                onRecyclingClick = {
-                    viewModel.onIntent(WriteOffListIntent.OpenRecyclingDetail(it))
-                }
+                modifier = Modifier.modifierScreenLazy(innerPadding),
+                state = state,
+                onIntent = viewModel::onIntent
             )
             WriteOffEntrySheets(state, viewModel::onIntent, viewModel::onTemplateIntent)
             if (state.bottomSheetState.isOpenGroup)
@@ -157,6 +129,7 @@ fun WriteOffScreen(
                     color = primeColor,
                     state = state.detailNomenclatura.detail,
                     list = state.detailNomenclatura.productItems,
+                    journal = state.journal,
                     recyclingTitles = state.recyclingItems.associate { it.recycling.id to it.title },
                     priceSuffix = priceSuffix,
                     isArchive = state.isArchive,
@@ -173,6 +146,7 @@ fun WriteOffScreen(
             if (state.bottomSheetState.isOpenDetail)
                 WriteOffDetailBottomSheet(
                     state = state.productDetail,
+                    journal = state.journal,
                     colors = colors,
                     isArchive = state.isArchive,
                     onIntent = viewModel::onIntent,
@@ -198,14 +172,10 @@ fun WriteOffScreen(
                         viewModel.onIntent(WriteOffListIntent.OpenTemplateBottomSheetClick(false))
                     },
                     onInsertClick = { viewModel.onIntent(WriteOffListIntent.Insert) },
-                    onInsertAndScannerAgain = {
-                        viewModel.onIntent(WriteOffListIntent.Insert)
-                        viewModel.onQrCodeIntent(
-                            QrCodeIntent.OpenScannerQrCodeBottomSheetClick(true)
-                        )
-                    }
+                    onInsertAndScannerAgain = { viewModel.insertWriteOff(scanAgain = true) }
                 )
         })
+    StockReservationWarning(viewModel.stockEntry)
 }
 
 @Composable
@@ -271,6 +241,7 @@ internal fun WriteOffEntrySheets(
 @Composable
 private fun WriteOffDetailBottomSheet(
     state: DomainWriteOffTable?,
+    journal: WriteOffJournal,
     colors: List<Color>,
     isArchive: Boolean,
     onIntent: (WriteOffListIntent) -> Unit,
@@ -291,11 +262,12 @@ private fun WriteOffDetailBottomSheet(
             date = date,
             note = state.note,
             statusWriteOff = state.status,
+            isFeedWriteOff = state.id in journal.feedIds,
             animalCountId = state.animalCountId,
             iconColor = violet_1,
             boxColor = Color(0xFFFAF5FF),
             colors = colors,
-            isArchive = isArchive,
+            isArchive = isArchive || journal.isFeedLinked(state.id),
             onUpdateClick = { onIntent(WriteOffListIntent.OpenBottomSheetEntry(true, state.id)) },
             onDeleteClick = { onIntent(WriteOffListIntent.OpenBottomSheetDelete(state.id)) },
             onDismissRequest = { onIntent(WriteOffListIntent.OpenBottomSheetDetail(null)) }
@@ -374,42 +346,51 @@ private fun RecyclingRawCards(
 }
 
 @Composable
-private fun WriteOffContainer(
-    modifier: Modifier = Modifier,
-    @StringRes iconRes: Int,
-    color: Color,
-    details: Boolean,
-    priceSuffix: Suffix,
-    isArchive: Boolean,
-    itemList: List<DomainWriteOffTable>,
-    searchList: List<DomainWriteOffTable>,
-    brieflyList: List<BrieflyItem>,
-    searchBrieflyList: List<BrieflyItem>,
-    onEditClick: (Long) -> Unit,
-    onDeleteClick: (Long) -> Unit,
-    onDetailsClick: (String) -> Unit,
-    onDetailsCardClick: (Long) -> Unit,
-    writeOffBoolean: Boolean,
-    recyclingItems: List<RecyclingItem>,
-    onRecyclingClick: (Long) -> Unit
+internal fun WriteOffContainer(
+    state: WriteOffListState,
+    onIntent: (WriteOffListIntent) -> Unit,
+    modifier: Modifier = Modifier
 ) {
-    val recyclingById = recyclingItems.associateBy { it.recycling.id }
+    val recyclingById = state.recyclingItems.associateBy { it.recycling.id }
+    val journal = state.journal
+    val feedOnly = state.feedOnly
+    val iconRes = state.ui.iconRes
+    val color = violet_1
     InventoryBody(
         modifier = modifier,
-        details = details,
-        itemList = itemList,
-        searchList = searchList,
-        brieflyList = brieflyList, searchBrieflyList = searchBrieflyList,
-        detailCard = { index, item ->
+        details = state.mainList.isGroupMode,
+        itemList = state.mainList.items,
+        searchList = state.searchState.searchResults,
+        brieflyList = state.mainList.brieflyItems,
+        searchBrieflyList = state.searchState.searchBrieflyResults,
+        header = {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FilterChip(
+                    selected = !feedOnly,
+                    onClick = { onIntent(WriteOffListIntent.FeedOnly(false)) },
+                    label = { Text(stringResource(R.string.write_off_filter_all)) }
+                )
+                FilterChip(
+                    selected = feedOnly,
+                    onClick = { onIntent(WriteOffListIntent.FeedOnly(true)) },
+                    leadingIcon = {
+                        Icon(painterResource(R.drawable.feed_bowl), null, Modifier.size(18.dp))
+                    },
+                    label = { Text(stringResource(R.string.write_off_type_feed)) }
+                )
+            }
+        },
+        detailCard = { _, item ->
             val recycling = item.recyclingId?.let { recyclingById[it] }
             DetailProductCardNew(
                 title = item.title,
                 count = item.count,
                 suffix = item.countSuffix,
                 price = item.priceAll ?: item.price,
-                priceSuffix = priceSuffix,
+                priceSuffix = state.settings.currencySuffix,
                 productOrigin = item.productOrigin,
                 statusWriteOff = item.status,
+                isFeedWriteOff = item.id in journal.feedIds,
                 recyclingTitle = recycling?.title,
                 recyclingContent = recycling?.let { { RecyclingProductsBrief(it) } },
                 category = item.category,
@@ -420,14 +401,14 @@ private fun WriteOffContainer(
                 year = item.year,
                 typeProduct = item.animalCountId?.let { TypeProduct.ANIMAL },
                 animalCountId = item.animalCountId,
-                isArchive = isArchive,
+                isArchive = state.isArchive || journal.isFeedLinked(item.id),
                 // Сырьё переработки открывает детали всей партии: статус, «Готово сейчас», удаление
                 onClick = {
-                    if (recycling != null) onRecyclingClick(recycling.recycling.id)
-                    else onDetailsCardClick(item.id)
+                    if (recycling != null) onIntent(WriteOffListIntent.OpenRecyclingDetail(recycling.recycling.id))
+                    else onIntent(WriteOffListIntent.OpenBottomSheetDetail(item.id))
                 },
-                onEditClick = { onEditClick(item.id) },
-                onDeleteClick = { onDeleteClick(item.id) },
+                onEditClick = { onIntent(WriteOffListIntent.OpenBottomSheetEntry(true, item.id)) },
+                onDeleteClick = { onIntent(WriteOffListIntent.OpenBottomSheetDelete(item.id)) },
             )
         },
         brieflyCard = { item ->
@@ -443,17 +424,21 @@ private fun WriteOffContainer(
                 rowCount = item.rowCount,
                 icon = iconRes,
                 colorSecondary = violet_3,
-                onClick = { onDetailsClick(item.title) })
+                onClick = { onIntent(WriteOffListIntent.LoadDataForDetailNomenclatura(item.title)) })
         },
-        detailEmptyState = EmptyState(
+        detailEmptyState = if (feedOnly) EmptyState(
+            title = R.string.write_off_feed_empty,
+            message = R.string.write_off_feed_empty_message,
+            icon = R.drawable.feed_bowl
+        ) else EmptyState(
             title = R.string.message_no_data_title_write_off,
             message = R.string.message_no_data_message_write_off,
-            support = if (writeOffBoolean) null else R.string.message_no_data_message_write_off_support,
+            support = if (state.isNotProduction) null else R.string.message_no_data_message_write_off_support,
             icon = iconRes
         ),
         iconColor = violet_1,
         backgroundColor = violet_3,
-        isArchive = isArchive
+        isArchive = state.isArchive
     )
 }
 
@@ -462,6 +447,7 @@ private fun WriteOffContainer(
 private fun BrieflyBottomSheetWriteOff(
     @DrawableRes iconRes: Int,
     list: List<DomainWriteOffTable>,
+    journal: WriteOffJournal,
     recyclingTitles: Map<Long, String>,
     state: BrieflyItem?,
     color: Color,
@@ -490,6 +476,7 @@ private fun BrieflyBottomSheetWriteOff(
                     price = product.priceAll ?: product.price,
                     category = product.category,
                     statusWriteOff = product.status,
+                    isFeedWriteOff = product.id in journal.feedIds,
                     recyclingTitle = product.recyclingId?.let { recyclingTitles[it] },
                     note = product.note,
                     color = color,
@@ -498,7 +485,7 @@ private fun BrieflyBottomSheetWriteOff(
                     year = product.year,
                     priceSuffix = priceSuffix,
                     animalCountId = product.animalCountId,
-                    isArchive = isArchive,
+                    isArchive = isArchive || journal.isFeedLinked(product.id),
                     onDeleteClick = { onDeleteClick(product.id) },
                     onEditClick = { onEditClick(product.id) }
                 )

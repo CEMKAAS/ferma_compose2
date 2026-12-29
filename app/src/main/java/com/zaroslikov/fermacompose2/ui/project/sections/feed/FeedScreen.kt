@@ -16,13 +16,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.zaroslikov.desing.theme.nunitoWithWeights
-import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.repository.*
 
 private enum class StockFilter { Available, Short, NoStock }
@@ -69,8 +67,9 @@ private fun FeedContent(ui: FeedUi, vm: FeedViewModel) {
     var historyBatch by rememberSaveable { mutableStateOf<Long?>(null) }
     val historyState = rememberSaveableStateHolder()
     val animals = remember(ui.state.animals) { ui.state.animals.associateBy { it.id } }
+    val herdSizes = remember(animals) { animals.values.mapNotNull { it.herdId }.groupingBy { it }.eachCount() }
     val batches = ui.state.batches
-    val stockKeys = remember(ui.state.stock) { ui.state.stock.mapTo(mutableSetOf()) { it.key } }
+    val stockKeys = remember(ui.state.stock) { ui.state.stock.availableIngredients() }
     val hasFilters = automatic != null || state != null
     val visible = remember(ui.state, search, automatic, state) {
         batches.filter { batch ->
@@ -121,7 +120,7 @@ private fun FeedContent(ui: FeedUi, vm: FeedViewModel) {
                     }
                 }
                 items(visible, key = { it.id }) { batch ->
-                    FeedStockCard(batch, animals) { vm.open(FeedAction.DETAILS, batch) }
+                    FeedStockCard(batch, animals, herdSizes) { vm.open(FeedAction.DETAILS, batch) }
                 }
             }
             if (!ui.archived) {
@@ -182,68 +181,6 @@ private fun FeedContent(ui: FeedUi, vm: FeedViewModel) {
                 else -> FeedDetails(batch, animals, ui.archived, vm) { openHistory(batch.id) }
             }
         }
-    }
-}
-
-@Composable
-private fun FeedStockCard(batch: FeedBatch, animals: Map<Long, FeedAnimal>, onClick: () -> Unit) {
-    val plan = batch.plan
-    val recipients = batch.recipients(animals)
-    val unit = batch.suffix.unitText()
-    val sources = batch.ingredients.map { it.input.key }.distinct()
-    val kind = when (sources.singleOrNull()?.origin) {
-        ProductOrigin.ADD -> FeedKind.Own
-        ProductOrigin.EXPENSES -> FeedKind.Buy
-        else -> FeedKind.Mix
-    }
-    val byTime = plan?.automatic == true
-    val subtitle = when {
-        sources.size > 1 -> sources.joinToString(" и ") { it.title }
-        !byTime && recipients.isNotEmpty() -> "${recipients.recipientTitle()}  ·  Вручную"
-        byTime -> sources.firstOrNull()?.title ?: "По расписанию"
-        else -> "${sources.firstOrNull()?.title ?: "Готовый корм"}  ·  Вручную"
-    }
-    val showPlan = byTime || sources.size > 1 && recipients.isNotEmpty()
-    FeedCard(onClick = onClick, padding = 14.dp, gap = 10.dp) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            FeedTile(kind, wheat = true)
-            Column(Modifier.weight(1f)) {
-                Heading(batch.name)
-                Text(subtitle, style = MaterialTheme.typography.bodySmall, color = FeedMuted)
-            }
-            Column(Modifier.widthIn(max = 125.dp), horizontalAlignment = Alignment.End) {
-                Text("${batch.remaining.pretty()} $unit", style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.ExtraBold, fontSize = 17.sp, textAlign = TextAlign.End)
-                if (batch.remaining != batch.quantity || byTime) Text("из ${batch.quantity.pretty()} $unit",
-                    style = MaterialTheme.typography.bodySmall, color = FeedMuted, textAlign = TextAlign.End)
-            }
-        }
-        FeedBar((batch.remaining / batch.quantity).toFloat())
-        if (showPlan) {
-            val heads = recipients.sumOf { it.heads.toLong() }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Outlined.Pets, null, Modifier.size(16.dp), tint = FeedGreen)
-                val label = if (heads == 0L) "Получатели недоступны" else
-                    "${recipients.recipientTitle()}  ·  ${headLabel(heads)}"
-                Text(label, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.SemiBold)
-            }
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Icon(Icons.Outlined.Schedule, null, Modifier.size(16.dp), tint = FeedKind.Time.tint)
-                val times = when {
-                    !byTime -> "Вручную"
-                    plan.paused -> "На паузе"
-                    batch.next == null -> "Расписание завершено"
-                    else -> plan.slots.joinToString(if (plan.slots.size == 2) " и " else ", ") { it.time }
-                }
-                Text(times, Modifier.weight(1f), color = FeedMuted, style = MaterialTheme.typography.bodyMedium)
-                batch.fullServings()?.let {
-                    Text(it.servingLabel(), color = FeedGreen, style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold)
-                }
-            }
-        }
-        val warning = batch.warning ?: if (batch.shortOnFeed()) "Не хватает на порцию" else null
-        warning?.let { ErrorText(it) }
     }
 }
 

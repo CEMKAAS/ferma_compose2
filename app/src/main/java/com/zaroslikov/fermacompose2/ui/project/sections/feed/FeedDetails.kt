@@ -79,7 +79,7 @@ internal fun FeedDetails(
                 last?.disposal == true -> "Утилизировано ${last.quantity.pretty()} $unit."
                 last != null -> null
                 batch.legacyId != null -> "Корм перенесён из покупок."
-                else -> "Партия создана. Сырьё списано со склада. " +
+                else -> "Сырьё в резерве до окончания партии. " +
                     if (batch.next != null) "Выдача начнётся по расписанию." else "Корм пока не выдавался."
             }
             if (note != null) FeedNote(note, icon = Icons.Outlined.Check)
@@ -113,7 +113,7 @@ private fun RecipientList(
         }
         if (onEdit != null) FeedLink("Изменить", onEdit)
     }
-    parts.forEachIndexed { index, part ->
+    FeedRecipientsCard(parts) { index, part ->
         val cost = costs?.get(index)?.takeIf { it > 0 }?.let { "${it.cash()} $currency" }
         ServingRecipient(animals[part.animalId], sizes[index], amount, unit, cost, single = parts.size == 1,
             showGroupSize = true)

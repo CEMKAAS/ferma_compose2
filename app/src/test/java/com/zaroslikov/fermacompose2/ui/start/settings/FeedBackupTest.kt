@@ -3,6 +3,7 @@ package com.zaroslikov.fermacompose2.ui.start.settings
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.DomainExpensesTable
 import com.zaroslikov.domain.models.table.DomainProjectTable
+import com.zaroslikov.domain.models.table.DomainWriteOffTable
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.FeedBackup
 import com.zaroslikov.domain.models.table.FeedBatchRecord
@@ -39,6 +40,51 @@ class FeedBackupTest {
             projectTable = listOf(DomainProjectTable(id = 2)),
             expensesTable = listOf(DomainExpensesTable(id = 9, category = null, isFood = true, idPT = 2))
         )
+    }
+
+    @Test
+    fun anOpenReservationHasNoWriteOffButAClosedServingNeedsOne() {
+        val source = sample()
+        val batch = source.feed.batches.single().copy(legacyId = null)
+        val reservation = source.copy(
+            expensesTable = listOf(source.expensesTable.single().copy(isFood = false, count = 2.0)),
+            feed = source.feed.copy(batches = listOf(batch))
+        )
+        assertEquals(reservation, BackupParser.parse(Json.encodeToString(reservation)))
+        val invalid = reservation.copy(feed = reservation.feed.copy(
+            consumptions = listOf(reservation.feed.consumptions.single().copy(quantity = 2.0))))
+        assertTrue(runCatching { BackupParser.parse(Json.encodeToString(invalid)) }.isFailure)
+    }
+
+    @Test
+    fun onlyARealFeedTransferCanBeLinkedToAReservation() {
+        val source = sample()
+        val original = source.feed
+        val part = original.ingredients.single().copy(writeOffId = 12L)
+        val batch = original.batches.single().copy(legacyId = null)
+        val movement = DomainWriteOffTable(id = 12, title = part.title, count = 2.0,
+            countSuffix = part.suffix, productOrigin = part.origin, category = "На корм",
+            day = 19, month = 12, year = 2026, status = false, note = "Приготовлено — Сено", idPT = 2)
+        val older = source.copy(
+            expensesTable = listOf(source.expensesTable.single().copy(isFood = false, count = 2.0)),
+            writeOff = listOf(movement),
+            feed = original.copy(ingredients = listOf(part), batches = listOf(batch))
+        )
+        fun roundTrip(data: BackupData) = BackupParser.parse(Json.encodeToString(data))
+        assertEquals(older, roundTrip(older))
+        val collision = older.copy(writeOff = listOf(movement.copy(note = "Вручную")))
+        assertTrue(runCatching { roundTrip(collision) }.isFailure)
+        val scrap = movement.copy(id = 13, count = 1.0, note = "Утилизация корма",
+            category = "Утилизация корма", productOrigin = null)
+        val served = movement.copy(note = "На корм — Сено", count = 1.0)
+        val closure = older.copy(writeOff = listOf(served, scrap), feed = older.feed.copy(
+            consumptions = original.consumptions + FeedConsumptionRecord(7, 1, "dispose:1", null,
+                time, 1.0, 7.5, true, 13)))
+        assertEquals(closure, roundTrip(closure))
+        for (invalid in listOf(
+            closure.copy(writeOff = listOf(served.copy(count = 2.0), scrap)),
+            closure.copy(writeOff = listOf(served, scrap.copy(productOrigin = ProductOrigin.EXPENSES)))
+        )) assertTrue(runCatching { roundTrip(invalid) }.isFailure)
     }
 
     @Test

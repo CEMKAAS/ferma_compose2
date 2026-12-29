@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -171,20 +172,7 @@ internal fun FeedRow(
         toggleableState = androidx.compose.ui.state.ToggleableState(checked)
     }
     FeedCard(modifier, onClick) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            tile()
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-                if (subtitle.isNotBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = FeedMuted)
-            }
-            if (value.isNotEmpty() || detail.isNotEmpty()) {
-                Column(Modifier.widthIn(max = 112.dp), horizontalAlignment = Alignment.End) {
-                    Text(value, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.End)
-                    if (detail.isNotEmpty()) Text(detail, color = FeedMuted,
-                        style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.End)
-                }
-            }
+        FeedRowContent(title, subtitle, value, detail, tile) {
             if (checked != null) {
                 val shape = RoundedCornerShape(5.dp)
                 Box(Modifier.size(20.dp).background(if (checked) FeedInk else Color.White, shape)
@@ -198,14 +186,37 @@ internal fun FeedRow(
 }
 
 @Composable
+internal fun FeedRowContent(
+    title: String, subtitle: String, value: String, detail: String,
+    tile: @Composable () -> Unit, trailing: @Composable () -> Unit = {}
+) {
+    Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        tile()
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(title, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+            if (subtitle.isNotBlank()) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = FeedMuted)
+        }
+        if (value.isNotEmpty() || detail.isNotEmpty()) {
+            Column(Modifier.widthIn(max = 112.dp), horizontalAlignment = Alignment.End) {
+                Text(value, style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, textAlign = TextAlign.End)
+                if (detail.isNotEmpty()) Text(detail, color = FeedMuted,
+                    style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.End)
+            }
+        }
+        trailing()
+    }
+}
+
+@Composable
 internal fun FeedBar(progress: Float, color: Color = Color(0xFF0BA878), modifier: Modifier = Modifier,
-                     track: Color = Color(0xFFECECEC)) {
+                     track: Color = Color(0xFFECECEC), brush: Brush = SolidColor(color)) {
     val ratio = progress.coerceIn(0f, 1f)
     val rail = RoundedCornerShape(50)
     Box(modifier.fillMaxWidth().height(6.dp).background(track, rail).semantics {
         progressBarRangeInfo = ProgressBarRangeInfo(ratio, 0f..1f)
     }) {
-        Box(Modifier.fillMaxHeight().fillMaxWidth(ratio).background(color, rail))
+        Box(Modifier.fillMaxHeight().fillMaxWidth(ratio).background(brush, rail))
     }
 }
 
