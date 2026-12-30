@@ -7,12 +7,13 @@ import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.list.suffixWeightList
 import com.zaroslikov.fermacompose2.base.reduce.BaseReducer
 import com.zaroslikov.fermacompose2.supportFun.convertWeight
-import com.zaroslikov.fermacompose2.supportFun.isAnimalCountZero
 import com.zaroslikov.fermacompose2.supportFun.isSlash
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble2
-import com.zaroslikov.fermacompose2.supportFun.formatNumber
-import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.WriteOffListIntent
+import com.zaroslikov.desing.components.feature.calculatedTotal
+import com.zaroslikov.desing.components.feature.isPriceAmount
+import com.zaroslikov.desing.components.feature.isPositiveQuantity
+import com.zaroslikov.fermacompose2.supportFun.toConvertDb
 
 
 class AnimalCountReduce : BaseReducer<AnimalCountState, AnimalCountIntent>() {
@@ -36,17 +37,13 @@ class AnimalCountReduce : BaseReducer<AnimalCountState, AnimalCountIntent>() {
 
             // Update Count Animal
             is AnimalCountIntent.CountChanged -> state.updateCountActionAnimal(intent.value)
-                .updatePriceAllActionAnimal().updateValid().let { state ->
+                .updatePriceAll().updateValid().let { state ->
                     if (state.currentProduct.version == AnimalCountVersion.KILL)
                         state.updateTotalWeight() else state
                 }
 
             is AnimalCountIntent.PriceChanged ->
-                state.updatePriceActionAnimal(intent.value).updatePriceAllActionAnimal()
-                    .updateValid()
-
-            is AnimalCountIntent.AutoPriceClicked ->
-                state.updateAutoPriceActionAnimal(intent.value).updatePriceAllActionAnimal()
+                state.updatePrice(intent.value, intent.perUnit).updatePriceAll().updateValid()
 
             is AnimalCountIntent.FemalesCountChanged ->
                 state.copy(currentProduct = state.currentProduct.copy(femalesCount = intent.value)).updateValid()
@@ -97,12 +94,16 @@ class AnimalCountReduce : BaseReducer<AnimalCountState, AnimalCountIntent>() {
         val count = currentProduct.count
         val price = currentProduct.price
 
+        val validPrice = price.isPriceAmount() &&
+                (!currentProduct.isAutoCalculate || currentProduct.priceAll.isPriceAmount())
         val baseValid = when (version) {
             AnimalCountVersion.SALE, AnimalCountVersion.EXPENSES ->
-                count.isNotBlank() && price.isNotBlank() && !isAnimalCountZero(count)/* isErrorCountZero*/
+                count.isPositiveQuantity() && validPrice
 
-            AnimalCountVersion.KILL, AnimalCountVersion.WRITE_OFF, AnimalCountVersion.ADD, AnimalCountVersion.INCUBATOR ->
-                count.isNotBlank() && !isAnimalCountZero(count)
+            AnimalCountVersion.WRITE_OFF, AnimalCountVersion.INCUBATOR ->
+                count.isPositiveQuantity() && (price.isBlank() || validPrice)
+
+            AnimalCountVersion.KILL, AnimalCountVersion.ADD -> count.isPositiveQuantity()
 
             AnimalCountVersion.TRANSFER_IN, AnimalCountVersion.TRANSFER_OUT,
             AnimalCountVersion.HERD_JOIN, AnimalCountVersion.HERD_LEAVE -> false
@@ -159,33 +160,29 @@ class AnimalCountReduce : BaseReducer<AnimalCountState, AnimalCountIntent>() {
     private fun AnimalCountState.updateCountActionAnimal(countAnimal: String): AnimalCountState {
         return copy(
             currentProduct = currentProduct.copy(
-                count = countAnimal,
+                count = if (countAnimal.isPositiveQuantity()) countAnimal.toConvertDb() else countAnimal,
                 error = currentProduct.error.copy(
                     isErrorCount = countAnimal.isBlank(),
-                    isErrorCountZero = isAnimalCountZero(countAnimal)
+                    isErrorCountZero = countAnimal.isNotBlank() && !countAnimal.isPositiveQuantity()
                 )
             )
         )
     }
 
-    private fun AnimalCountState.updatePriceActionAnimal(price: String): AnimalCountState {
-        return copy(
-            currentProduct = currentProduct.copy(
-                price = price,
-                error = currentProduct.error.copy(
-                    isErrorPrice = price.isBlank()
-                )
-            )
+    private fun AnimalCountState.updatePrice(price: String, perUnit: Boolean) = copy(
+        currentProduct = currentProduct.copy(
+            price = price,
+            isAutoCalculate = perUnit,
+            error = currentProduct.error.copy(isErrorPrice = !price.isPriceAmount())
         )
-    }
+    )
 
-    private fun AnimalCountState.updateAutoPriceActionAnimal(isAutoPrice: Boolean): AnimalCountState {
-        return copy(
-            currentProduct = currentProduct.copy(
-                isAutoCalculate = isAutoPrice
-            )
+    private fun AnimalCountState.updatePriceAll() = copy(
+        currentProduct = currentProduct.copy(
+            priceAll = if (currentProduct.isAutoCalculate)
+                calculatedTotal(currentProduct.price, currentProduct.count) else ""
         )
-    }
+    )
 
     private fun AnimalCountState.updateDateActionAnimal(date: String): AnimalCountState {
         return copy(
@@ -203,17 +200,6 @@ class AnimalCountReduce : BaseReducer<AnimalCountState, AnimalCountIntent>() {
         )
     }
 
-    private fun AnimalCountState.updatePriceAllActionAnimal(): AnimalCountState {
-        return copy(
-            currentProduct = currentProduct.copy(
-                priceAll = if (currentProduct.isAutoCalculate) (currentProduct.price.toConvertZeroDouble() *
-                        currentProduct.count.toConvertZeroDouble()).formatNumber()
-                else "0"
-            )
-        )
-    }
-
-    // Sale Count Animal
     private fun AnimalCountState.updateBuyerSale(buyer: String): AnimalCountState {
         return copy(
             currentProduct = currentProduct.copy(
@@ -407,7 +393,7 @@ class AnimalCountReduce : BaseReducer<AnimalCountState, AnimalCountIntent>() {
     }
 
     private fun AnimalCountState.updateTotalWeight(): AnimalCountState {
-        val countAnimal = currentProduct.count.toConvertZeroDouble2()
+        val countAnimal = currentProduct.count.toDoubleOrNull() ?: 0.0
         val weightAnimal = weight
 
         val (weight, weightSuffix) = weightAnimal?.let {

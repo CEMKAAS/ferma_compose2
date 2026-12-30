@@ -11,13 +11,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.components.feature.FermaFieldPair
 import com.zaroslikov.domain.repository.FeedInput
 import com.zaroslikov.domain.repository.FeedMath
 import com.zaroslikov.domain.repository.FeedStock
@@ -51,9 +48,14 @@ internal fun MixIngredientCard(
     val restore = previous?.takeIf { !percent && short && it.number() <= available }
     val suffix = if (percent) "%" else unit
     val amountField: @Composable () -> Unit = {
-        FeedInputBox(field, "Значение, $suffix", Modifier.onFocusChanged {
+        val label = when {
+            !needsWeight -> ""
+            percent -> "Доля"
+            else -> "Количество"
+        }
+        FeedField(label, field, Modifier.onFocusChanged {
             if (canRestore) previous = field
-        }, suffix, numeric = true, error = short, inline = true) { new ->
+        }, suffix, numeric = true, error = short, inputDescription = "Значение, $suffix") { new ->
             if (previous == null && canRestore) previous = field
             change(new)
         }
@@ -87,31 +89,17 @@ internal fun MixIngredientCard(
             }
         }
         if (needsWeight) {
-            val massLabel = "Масса 1 $unit"
-            Row(Modifier.fillMaxWidth().padding(horizontal = if (percent) 0.dp else 2.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                val amountColumn: @Composable () -> Unit = {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        IngredientLabel(if (percent) "Доля" else "Количество")
-                        amountField()
-                    }
-                }
-                if (!percent) amountColumn()
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    IngredientLabel(massLabel, missingWeight)
-                    FeedInputBox(weight, massLabel, Modifier, "кг", numeric = true,
-                        inline = true, required = missingWeight, onChange = onWeightChange)
-                }
-                if (percent) amountColumn()
+            val amountColumn: @Composable (Modifier) -> Unit = { modifier ->
+                Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) { amountField() }
             }
+            val massField: @Composable (Modifier) -> Unit = { modifier ->
+                FeedField("Масса 1 $unit", weight, modifier, "кг", numeric = true,
+                    required = missingWeight, onChange = onWeightChange)
+            }
+            FermaFieldPair(
+                first = if (percent) massField else amountColumn,
+                second = if (percent) amountColumn else massField
+            )
         }
     }
-}
-
-@Composable
-internal fun IngredientLabel(label: String, required: Boolean = false) {
-    Text(buildAnnotatedString {
-        append(label)
-        if (required) withStyle(SpanStyle(color = FeedOrange)) { append(" *") }
-    }, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, fontSize = 13.sp)
 }

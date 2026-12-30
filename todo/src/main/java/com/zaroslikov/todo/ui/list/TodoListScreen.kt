@@ -24,7 +24,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -50,6 +49,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.todo.ui.base.TodoSnackbarHost
 import com.zaroslikov.todo.ui.base.showTodoMessage
 import androidx.compose.material3.SnackbarHostState
@@ -78,7 +78,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -104,7 +103,6 @@ import com.zaroslikov.desing.components.feature.FermaFab
 import com.zaroslikov.desing.components.feature.FermaTopBar
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.grey_2
@@ -758,51 +756,29 @@ private fun TodoSearchField(
 ) {
     val focusManager = LocalFocusManager.current
     val label = stringResource(R.string.todo_list_search_hint)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .background(gray_6),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            imageVector = Icons.Rounded.Search,
-            contentDescription = null,
-            tint = gray_7,
-            modifier = Modifier
-                .padding(start = 10.dp)
-                .size(20.dp)
-
-        )
-        BasicTextField(
-            value = query,
-            onValueChange = onQueryChange,
-            singleLine = true,
-            textStyle = text_16.copy(color = black_2),
-            cursorBrush = SolidColor(accent),
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-            keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
-            modifier = Modifier
-                .weight(1f)
-                .padding(horizontal = 6.dp)
-                .semantics { contentDescription = label },
-            decorationBox = { innerField ->
-                Box(Modifier.padding(vertical = 12.dp)) {
-                    if (query.isEmpty()) Text(text = label, style = text_16, color = gray_7)
-                    innerField()
+    FermaTextField(
+        value = query,
+        onValueChange = onQueryChange,
+        label = "",
+        placeholder = label,
+        leadingIcon = Icons.Rounded.Search,
+        search = true,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        keyboardActions = KeyboardActions(onSearch = { focusManager.clearFocus() }),
+        modifier = Modifier.semantics { contentDescription = label },
+        trailingIcon = if (query.isEmpty()) null else {
+            {
+                IconButton(onClick = { onQueryChange("") }) {
+                    Icon(
+                        imageVector = Icons.Rounded.Clear,
+                        contentDescription = stringResource(R.string.todo_clear),
+                        tint = accent,
+                        modifier = Modifier.size(20.dp)
+                    )
                 }
             }
-        )
-        if (query.isNotEmpty())
-            IconButton(onClick = { onQueryChange("") }) {
-                Icon(
-                    imageVector = Icons.Rounded.Clear,
-                    contentDescription = stringResource(R.string.todo_clear),
-                    tint = gray_7,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
-    }
+        }
+    )
 }
 
 /** Активные фильтры строкой маленьких чипов; тап снимает фильтр. */

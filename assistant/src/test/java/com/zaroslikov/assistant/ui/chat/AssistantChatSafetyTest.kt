@@ -976,13 +976,33 @@ class AssistantChatSafetyTest {
         val original = requireNotNull(say("Купил 3 кур по 0,1 рубля"))
         onIntent(EditCard(original))
         val form = requireNotNull(state.value.editForm)
-        assertEquals("0,3", form.price)
+        assertTrue(form.priceIsPerUnit)
+        assertEquals("0,1", form.price)
         onIntent(EditFormChanged(form.copy(note = "Доставка")))
         onIntent(EditFormSaved)
         val updated = state.value.messages.last().action!!
         assertNotEquals(original, state.value.pendingMessageId)
         assertEquals("Доставка", requireNotNull(updated.command).note)
         assertEquals(0.1, (updated.command as ParsedCommand.AddAnimal).purchaseRate!!, 0.0)
+        assertEquals(0.3, (updated.command as ParsedCommand.AddAnimal).priceTotal!!, 1e-12)
+        assertTrue(writes.isEmpty())
+    }
+
+    @Test fun animalPriceEditsKeepTheLastManualSide() = chat {
+        val original = requireNotNull(say("Купил 3 кур по 10 рублей"))
+        onIntent(EditCard(original))
+        val form = requireNotNull(state.value.editForm)
+        onIntent(EditFormChanged(form.copy(count = "5", price = "12,5", priceIsPerUnit = true)))
+        onIntent(EditFormSaved)
+        val animal = state.value.messages.last().action!!.command as ParsedCommand.AddAnimal
+        assertEquals(62.5, animal.priceTotal!!, 0.0)
+        assertEquals(12.5, animal.purchaseRate!!, 0.0)
+        onIntent(EditCard(requireNotNull(state.value.pendingMessageId)))
+        onIntent(EditFormChanged(requireNotNull(state.value.editForm).copy(price = "100", priceIsPerUnit = false)))
+        onIntent(EditFormSaved)
+        val edited = state.value.messages.last().action!!.command as ParsedCommand.AddAnimal
+        assertEquals(100.0, edited.priceTotal!!, 0.0)
+        assertNull(edited.purchaseRate)
         assertTrue(writes.isEmpty())
     }
 

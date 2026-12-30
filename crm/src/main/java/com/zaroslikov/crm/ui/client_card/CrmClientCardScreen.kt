@@ -91,6 +91,7 @@ import com.zaroslikov.crm.util.openCrmContactResult
 import com.zaroslikov.crm.util.toCrmResId
 import com.zaroslikov.crm.util.toResId
 import com.zaroslikov.crm.util.today
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.components.feature.FermaConfirmDialog
 import com.zaroslikov.desing.components.feature.FermaIconCircle
@@ -740,6 +741,7 @@ private fun CrmInteractionSheet(
         Text(text = stringResource(R.string.crm_field_interaction_type), style = text_14, color = marengo)
         FermaSegmentedButtons(
             options = types.map { stringResource(it.toResId()) },
+            compact = true,
             selectedIndex = types.indexOf(draft.type),
             onSelect = { onIntent(CrmClientCardIntent.InteractionTypeChange(types[it])) }
         )
@@ -755,6 +757,7 @@ private fun CrmInteractionSheet(
             value = draft.note,
             onValueChange = { onIntent(CrmClientCardIntent.InteractionNoteChange(it)) },
             label = stringResource(R.string.crm_field_note),
+            placeholder = stringResource(DesingR.string.field_add_details),
             singleLine = false,
             minLines = 3,
             isError = draft.noteError,
@@ -780,6 +783,7 @@ private fun CrmClientTaskSheet(
             value = draft.title,
             onValueChange = { onIntent(CrmClientCardIntent.TaskTitleChange(it)) },
             label = stringResource(R.string.crm_field_task_title),
+            placeholder = stringResource(DesingR.string.field_enter_name),
             isError = draft.titleError,
             errorText = stringResource(R.string.crm_error_title_empty),
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
@@ -796,6 +800,7 @@ private fun CrmClientTaskSheet(
             value = draft.note,
             onValueChange = { onIntent(CrmClientCardIntent.TaskNoteChange(it)) },
             label = stringResource(R.string.crm_field_note),
+            placeholder = stringResource(DesingR.string.field_add_details),
             singleLine = false,
             minLines = 2,
             keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)

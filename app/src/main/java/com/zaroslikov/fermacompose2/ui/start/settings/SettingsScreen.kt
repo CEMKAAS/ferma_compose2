@@ -2,6 +2,9 @@
 
 package com.zaroslikov.fermacompose2.ui.start.settings
 
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardVariant
+import com.zaroslikov.desing.components.feature.FermaSwitch
 import android.Manifest
 import android.content.Context
 import android.content.Intent
@@ -23,7 +26,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -63,8 +65,6 @@ import com.zaroslikov.desing.theme.green_8
 import com.zaroslikov.desing.theme.green_9
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_17
-import com.zaroslikov.desing.theme.orang_18
-import com.zaroslikov.desing.theme.orang_4
 import com.zaroslikov.desing.theme.orang_5
 import com.zaroslikov.desing.theme.orang_6
 import com.zaroslikov.desing.theme.price_green_2
@@ -86,11 +86,6 @@ import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.fermacompose2.ui.navigation.EventFile
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
-import com.zaroslikov.desing.theme.violet_3
-import com.zaroslikov.desing.theme.violet_5
-import com.zaroslikov.desing.theme.violet_6
-import com.zaroslikov.desing.theme.violet_8
-import com.zaroslikov.desing.theme.violet_9
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -201,7 +196,7 @@ private fun AppearanceCard() {
             color = blue_6,
             iconColor = blue_7
         ) {
-            Switch(
+            FermaSwitch(
                 checked = re,
                 onCheckedChange = { re = !re }
             )
@@ -239,7 +234,7 @@ private fun NotificationCard() {
             color = orang_5,
             iconColor = orang_6
         ) {
-            Switch(
+            FermaSwitch(
                 checked = enabled,
                 onCheckedChange = {
                     if (enabled) {
@@ -325,16 +320,10 @@ private fun DataManagementCard(
 
 @Composable
 private fun DataStorageCard() {
-    WarningCard(
-        colorBackground = violet_3,
-        colorBorder = violet_5,
-        colorIcon = violet_6,
-        colorIconBackground = violet_8,
-        colorTitle = violet_9,
-        colorText = violet_6,
-        icon = R.drawable.outline_database_24,
-        title = R.string.settings_screen_data_storage,
-        text = R.string.settings_screen_data_storage_text
+    FermaCard(
+        title = stringResource(R.string.settings_screen_data_storage),
+        description = stringResource(R.string.settings_screen_data_storage_text),
+        variant = FermaCardVariant.Warning
     )
 }
 
@@ -491,15 +480,10 @@ fun ImportWarning(
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            WarningCard(
-                colorBackground = orang_4,
-                colorBorder = orang_5,
-                colorIcon = orang_18,
-                colorTitle = orang_18,
-                colorText = orang_6,
-                icon = R.drawable.outline_info_24,
-                title = R.string.settings_screen_import_data_title,
-                text = R.string.settings_screen_import_data_text
+            FermaCard(
+                title = stringResource(R.string.settings_screen_import_data_title),
+                description = stringResource(R.string.settings_screen_import_data_text),
+                variant = FermaCardVariant.Warning
             )
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp)

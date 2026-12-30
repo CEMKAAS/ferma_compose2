@@ -44,6 +44,8 @@ import com.zaroslikov.domain.models.enums.AppIcon
 import com.zaroslikov.domain.models.table.DomainProjectTable
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.TopAppBarStart2
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardVariant
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.error_base
@@ -60,7 +62,6 @@ import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_15
 import com.zaroslikov.desing.theme.orang_17
-import com.zaroslikov.desing.theme.orang_18
 import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.desing.theme.orang_3
 import com.zaroslikov.desing.theme.orang_4
@@ -576,15 +577,10 @@ private fun WarningArchiveBottomSheet(
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            WarningCard(
-                colorBackground = orang_4,
-                colorBorder = orang_5,
-                colorIcon = orang_18,
-                colorTitle = orang_18,
-                colorText = orang_6,
-                icon = R.drawable.outline_info_24,
-                title = R.string.start_screen_archive_incubator_title,
-                text = R.string.start_screen_archive_incubator_text
+            FermaCard(
+                title = stringResource(R.string.start_screen_archive_incubator_title),
+                description = stringResource(R.string.start_screen_archive_incubator_text),
+                variant = FermaCardVariant.Warning
             )
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp)

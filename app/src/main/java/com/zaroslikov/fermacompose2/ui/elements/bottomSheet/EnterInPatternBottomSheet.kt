@@ -30,7 +30,6 @@ import com.zaroslikov.fermacompose2.base.state.BaseProductState
 import com.zaroslikov.desing.components.BaseBottomSheet
 import com.zaroslikov.desing.components.CloseButton
 import com.zaroslikov.desing.components.GradientButton
-import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedPriceInputNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextAnimalNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextBuyerNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCategoryNew

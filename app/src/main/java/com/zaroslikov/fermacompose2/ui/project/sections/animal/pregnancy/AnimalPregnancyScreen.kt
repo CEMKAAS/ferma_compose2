@@ -68,6 +68,8 @@ import com.zaroslikov.domain.models.enums.PregnancyStatus
 import com.zaroslikov.domain.models.table.DomainAnimalPregnancy
 import com.zaroslikov.domain.models.table.DomainAnimalPregnancyNote
 import com.zaroslikov.fermacompose2.R
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardVariant
 import com.zaroslikov.desing.theme.animal_1
 import com.zaroslikov.desing.theme.animal_2
 import com.zaroslikov.desing.theme.blue_1
@@ -786,25 +788,11 @@ private const val NOTE_COLLAPSED_LINES = 3
 
 @Composable
 private fun InfoBanner(text: String) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = orang_3),
-        shape = RoundedCornerShape(14.dp)
-    ) {
-        Row(
-            modifier = Modifier.padding(12.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Icon(
-                painterResource(R.drawable.outline_info_24),
-                contentDescription = null,
-                tint = orang_9,
-                modifier = Modifier.size(18.dp)
-            )
-            Text(text = text, style = text_12, color = dark)
-        }
-    }
+    FermaCard(
+        title = null,
+        description = text,
+        variant = FermaCardVariant.Warning
+    )
 }
 
 /** Как [AnimalParameter], но заголовок — готовая строка, значение переносится. */

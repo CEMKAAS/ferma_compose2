@@ -6,6 +6,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -16,7 +17,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -43,7 +43,6 @@ import com.zaroslikov.assistant.speech.AssistantVoice
 import com.zaroslikov.assistant.speech.VoiceSettings
 import com.zaroslikov.assistant.data.packs.InstalledPack
 import com.zaroslikov.assistant.data.packs.PackSource
-import com.zaroslikov.assistant.ui.components.AssistantCard
 import com.zaroslikov.assistant.ui.components.AssistantConfirmDialog
 import com.zaroslikov.assistant.ui.theme.assistant_accent_light
 import com.zaroslikov.assistant.ui.theme.black_2
@@ -53,6 +52,9 @@ import com.zaroslikov.assistant.ui.theme.textBold_16
 import com.zaroslikov.assistant.ui.theme.textBold_20
 import com.zaroslikov.assistant.ui.theme.text_14
 import com.zaroslikov.assistant.ui.theme.white
+import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaTextField
 
 @Composable
 internal fun PacksDialog(onDismiss: () -> Unit, viewModel: PacksViewModel = hiltViewModel()) {
@@ -144,7 +146,14 @@ internal fun PacksDialog(onDismiss: () -> Unit, viewModel: PacksViewModel = hilt
 
 @Composable
 private fun InstalledCard(pack: InstalledPack, enabled: Boolean, remove: () -> Unit, rollback: () -> Unit) {
-    AssistantCard(containerColor = assistant_accent_light, elevation = 0.dp) {
+    FermaCard(
+        containerColor = assistant_accent_light,
+        padding = PaddingValues(16.dp),
+        elevation = 0.dp,
+        shape = RoundedCornerShape(14.dp),
+        border = null,
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
         Text(pack.packId, style = textBold_16, color = black_2)
         if (pack.packId.startsWith("demo-")) {
             Text(stringResource(R.string.assistant_demo_only), style = text_14)
@@ -175,13 +184,12 @@ private fun DownloadForm(enabled: Boolean, download: (String) -> Unit) {
     } else {
         val address = url.orEmpty().trim()
         val valid = address.startsWith("https://", ignoreCase = true) && address.length > 8
-        OutlinedTextField(
+        FermaTextField(
             value = url.orEmpty(),
             onValueChange = { url = it },
-            label = { Text(stringResource(R.string.assistant_pack_url)) },
-            enabled = enabled,
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
+            label = stringResource(R.string.assistant_pack_url),
+            placeholder = stringResource(DesingR.string.field_url_hint),
+            enabled = enabled
         )
         Row {
             TextButton(onClick = { url = null }, enabled = enabled) {

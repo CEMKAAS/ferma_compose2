@@ -68,6 +68,8 @@
     <string name="assistant_edit_price">Цена</string>
     <string name="assistant_edit_price_per_unit">За единицу</string>
     <string name="assistant_edit_price_total">Сумма</string>
+    <string name="assistant_sale_amount">Сумма продажи</string>
+    <string name="assistant_animal_amount">Сумма покупки</string>
     <string name="assistant_edit_buyer">Покупатель</string>
     <string name="assistant_edit_category">Категория</string>
     <string name="assistant_edit_animal_name">Кличка</string>

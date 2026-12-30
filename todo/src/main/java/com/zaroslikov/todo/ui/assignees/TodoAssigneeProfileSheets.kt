@@ -1,16 +1,12 @@
 package com.zaroslikov.todo.ui.assignees
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DateRange
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -22,7 +18,6 @@ import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -30,8 +25,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -39,7 +32,9 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.components.feature.FermaFieldIcon
 import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.components.feature.formatFieldDate
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.error_base
 import com.zaroslikov.desing.theme.gray_7
@@ -155,6 +150,7 @@ internal fun TodoAssigneeFormSheet(
             value = profile.firstName,
             onValueChange = { updateProfile(profile.copy(firstName = it)) },
             label = stringResource(R.string.todo_assignee_first_name),
+            placeholder = stringResource(DesingR.string.field_enter_first_name),
             readOnly = isSaving,
             keyboardOptions = nameKeyboard
         )
@@ -162,6 +158,7 @@ internal fun TodoAssigneeFormSheet(
             value = profile.lastName,
             onValueChange = { updateProfile(profile.copy(lastName = it)) },
             label = stringResource(R.string.todo_assignee_last_name),
+            placeholder = stringResource(DesingR.string.field_enter_last_name),
             readOnly = isSaving,
             keyboardOptions = nameKeyboard
         )
@@ -169,43 +166,33 @@ internal fun TodoAssigneeFormSheet(
             value = profile.middleName,
             onValueChange = { updateProfile(profile.copy(middleName = it)) },
             label = stringResource(R.string.todo_assignee_middle_name),
+            placeholder = stringResource(DesingR.string.field_enter_middle_name),
             readOnly = isSaving,
             keyboardOptions = nameKeyboard
         )
         val birthdayLabel = stringResource(R.string.todo_assignee_birthday_choose)
-        val birthday = isoToDisplay(profile.birthday)
+        val birthday = formatFieldDate(profile.birthday)
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Box(
-                Modifier
-                    .weight(1f)
-                    .clickable(
-                        enabled = !isSaving,
-                        role = Role.Button,
-                        indication = null,
-                        interactionSource = remember { MutableInteractionSource() }
-                    ) {
-                        focusManager.clearFocus()
-                        showBirthdayPicker = true
-                    }
-                    .semantics {
-                        contentDescription = birthdayLabel
-                        if (birthday.isNotEmpty()) stateDescription = birthday
-                    }
-            ) {
-                FermaTextField(
-                    value = birthday,
-                    onValueChange = {},
-                    label = stringResource(R.string.todo_assignee_birthday),
-                    modifier = Modifier.clearAndSetSemantics {},
-                    readOnly = true,
-                    enabled = false,
-                    trailingIcon = { Icon(Icons.Rounded.DateRange, contentDescription = null) }
-                )
-            }
+            FermaTextField(
+                value = birthday,
+                onValueChange = {},
+                label = stringResource(R.string.todo_assignee_birthday),
+                placeholder = birthdayLabel,
+                fieldIcon = FermaFieldIcon.Date,
+                enabled = !isSaving,
+                modifier = Modifier.weight(1f).semantics {
+                    contentDescription = birthdayLabel
+                    if (birthday.isNotEmpty()) stateDescription = birthday
+                },
+                onClick = {
+                    focusManager.clearFocus()
+                    showBirthdayPicker = true
+                }
+            )
             if (birthday.isNotEmpty()) {
                 IconButton(onClick = { updateProfile(profile.copy(birthday = "")) }, enabled = !isSaving) {
                     Icon(
@@ -240,12 +227,14 @@ internal fun TodoAssigneeFormSheet(
             value = profile.address,
             onValueChange = { updateProfile(profile.copy(address = it)) },
             label = stringResource(R.string.todo_assignee_address),
+            placeholder = stringResource(DesingR.string.field_enter_address),
             readOnly = isSaving
         )
         FermaTextField(
             value = profile.description,
             onValueChange = { updateProfile(profile.copy(description = it)) },
             label = stringResource(R.string.todo_assignee_description),
+            placeholder = stringResource(DesingR.string.field_add_details),
             singleLine = false,
             minLines = 3,
             readOnly = isSaving

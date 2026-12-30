@@ -12,6 +12,8 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.components.feature.FermaFieldPair
+import com.zaroslikov.desing.components.feature.FermaSearchField
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.repository.*
 import java.util.UUID
@@ -204,7 +206,7 @@ internal fun portionPage(
                         finishRecipients()
                     } else step = Step.Split
                 }) {
-                FeedSearch(query, "Кличка, вид или группа") { query = it }
+                FermaSearchField(query, { query = it }, "Кличка, вид или группа")
                 if (editRecipients) FeedNote("При изменении списка корм распределится поровну на каждую голову. Общая порция останется прежней.")
                 if (unavailable.isNotEmpty()) {
                     ErrorText("Недоступных получателей — ${unavailable.size}")
@@ -254,18 +256,19 @@ internal fun portionPage(
                     finishRecipients()
                 }, gap = 9.dp) {
                 PortionRecipientsHeader(selected)
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                FermaFieldPair(first = { modifier ->
                     if (split.percent) {
-                        FeedField("За одну выдачу", split.total, Modifier.weight(1f), suffix = unit, numeric = true,
+                        FeedField("За одну выдачу", split.total, modifier, suffix = unit, numeric = true,
                             inputDescription = "Количество за одну выдачу") { editSplit(split.resize(it)) }
                     } else {
-                        PortionValue("За одну выдачу", "${sum.pretty()} $unit", Modifier.weight(1f))
+                        PortionValue("За одну выдачу", "${sum.pretty()} $unit", modifier)
                     }
+                }, second = { modifier ->
                     val period = if (auto && (schedule.byWeekday || schedule.interval != "1"))
                         "В день кормления" else "В сутки на группу"
                     PortionValue(period, "${daily.pretty()} $unit",
-                        Modifier.weight(1f), edit = if (!manual && ready && valid) { { step = Step.Schedule } } else null)
-                }
+                        modifier, edit = if (!manual && ready && valid) { { step = Step.Schedule } } else null)
+                })
                 normControl()
                 if (selected.size > 1) {
                     var previous by remember(split.percent) { mutableStateOf<FeedSplit<Long>?>(null) }

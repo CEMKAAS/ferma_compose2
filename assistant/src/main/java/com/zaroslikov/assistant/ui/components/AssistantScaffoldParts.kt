@@ -6,13 +6,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.automirrored.rounded.HelpOutline
@@ -22,8 +18,6 @@ import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -37,7 +31,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -56,8 +49,7 @@ import com.zaroslikov.assistant.ui.theme.text_12
 import com.zaroslikov.assistant.ui.theme.text_14
 import com.zaroslikov.assistant.ui.theme.text_16
 import com.zaroslikov.assistant.ui.theme.white
-
-private val CardShape = RoundedCornerShape(14.dp)
+import com.zaroslikov.desing.components.feature.FermaCard
 
 /**
  * Верхняя панель помощника: заголовок с подзаголовком по центру, «назад» слева,
@@ -187,31 +179,17 @@ fun AssistantMenu(
     }
 }
 
-/** Белая карточка в стиле `CardFieldNew` из :app (как `CrmCard`). */
+/** Карточка ответа с интервалом между блоками данных и действиями. */
 @Composable
 fun AssistantCard(
     modifier: Modifier = Modifier,
-    containerColor: Color = white,
-    padding: PaddingValues = PaddingValues(16.dp),
-    elevation: Dp = 5.dp,
-    verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(10.dp),
     content: @Composable ColumnScope.() -> Unit
 ) {
-    Card(
+    FermaCard(
         modifier = modifier,
-        shape = CardShape,
-        colors = CardDefaults.cardColors(containerColor = containerColor),
-        elevation = CardDefaults.cardElevation(defaultElevation = elevation)
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(padding),
-            verticalArrangement = verticalArrangement
-        ) {
-            content()
-        }
-    }
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+        content = content
+    )
 }
 
 /** Круглый аватар помощника со «звёздочками» ИИ. */

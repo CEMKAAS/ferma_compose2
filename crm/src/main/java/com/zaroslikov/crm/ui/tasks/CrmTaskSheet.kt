@@ -3,8 +3,6 @@ package com.zaroslikov.crm.ui.tasks
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenuItem
@@ -12,7 +10,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenu
 import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -27,6 +24,8 @@ import com.zaroslikov.crm.domain.model.DomainCrmClient
 import com.zaroslikov.crm.ui.components.CrmBottomSheet
 import com.zaroslikov.crm.ui.components.CrmDatePickerField
 import com.zaroslikov.crm.util.today
+import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.components.feature.FermaFieldIcon
 import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.green_6
@@ -66,6 +65,7 @@ fun CrmTaskSheet(
                 titleError = false
             },
             label = stringResource(R.string.crm_field_task_title),
+            placeholder = stringResource(DesingR.string.field_enter_name),
             isError = titleError,
             errorText = stringResource(R.string.crm_error_title_empty)
         )
@@ -81,8 +81,7 @@ fun CrmTaskSheet(
                 onValueChange = {},
                 label = stringResource(R.string.crm_field_client),
                 readOnly = true,
-                leadingIcon = Icons.Rounded.Person,
-                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+                fieldIcon = FermaFieldIcon.Dropdown,
                 modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
             )
             ExposedDropdownMenu(
@@ -114,6 +113,7 @@ fun CrmTaskSheet(
             value = note,
             onValueChange = { note = it },
             label = stringResource(R.string.crm_note),
+            placeholder = stringResource(DesingR.string.field_add_details),
             singleLine = false,
             minLines = 3
         )

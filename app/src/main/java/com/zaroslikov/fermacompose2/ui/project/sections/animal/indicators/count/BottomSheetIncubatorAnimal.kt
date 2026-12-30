@@ -4,15 +4,11 @@ package com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.count
 
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.remember
-import androidx.compose.ui.focus.FocusRequester
 import com.zaroslikov.domain.models.enums.Suffix
-import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toDrawRes
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedPriceInputNew
+import com.zaroslikov.fermacompose2.ui.elements.TextField.PriceFields
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCountAnimalNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
@@ -26,12 +22,6 @@ fun BottomSheetIncubatorAnimal(
     currencyPrice: Suffix,
     onIntent: (AnimalCountIntent) -> Unit
 ) {
-    val focusRequester =
-        remember { FocusRequester() } // ✅ нужно помнить, иначе при recomposition фокус сбрасывается
-    // ✅ Важно: просим фокус, когда bottom sheet появился
-    LaunchedEffect(Unit) {
-        focusRequester.requestFocus()
-    }
     EntryIndicationBottomSheet(
         iconRes = state.version.toDrawRes(),
         titleRes = state.version.toResId(),
@@ -63,23 +53,14 @@ fun BottomSheetIncubatorAnimal(
             suffix = countSuffix,
             countAnimal = countAllAnimal,
         )
-        OutlinedPriceInputNew(
+        PriceFields(
             price = state.price,
-            onPriceChange = {
-                onIntent(AnimalCountIntent.PriceChanged(it))
-            },
-            isAutoCalculate = state.isAutoCalculate,
-            onAutoCalculate = {
-                onIntent(AnimalCountIntent.AutoPriceClicked(it))
-            },
-            isManyCount = true,
             count = state.count,
-            countSuffix = state.suffix,
+            countSuffix = countSuffix,
             priceAll = state.priceAll,
             priceSuffix = currencyPrice,
-            supportTextRes = R.string.support_text_price_animals,
-            supportTextResAutoCal = R.string.support_text_price_one_animals,
-            tooltipTextResAutoCal = R.string.tooltip_auto_calculate_animal,
+            isAutoPrice = state.isAutoCalculate,
+            onPriceChange = { value, perUnit -> onIntent(AnimalCountIntent.PriceChanged(value, perUnit)) }
         )
         OutlinedTextDateNew(
             value = state.date,

@@ -18,18 +18,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.domain.models.DomainAnimalTable.DomainAnimalWithCount
 import com.zaroslikov.domain.models.enums.AppIcon
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.DomainAnimalHerd
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.desing.components.BaseBottomSheet
 import com.zaroslikov.desing.components.BorderCard
-import com.zaroslikov.desing.components.ButtonForGroupButtons
 import com.zaroslikov.desing.components.CustomCheckbox
 import com.zaroslikov.desing.components.GradientButton
 import com.zaroslikov.fermacompose2.ui.elements.TextField.AnimalNameOutlinedTextNew
@@ -38,9 +37,7 @@ import com.zaroslikov.desing.components.BaseOutlinedTextNew
 import com.zaroslikov.desing.components.keyboardOptionsNext
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.text_16
-import com.zaroslikov.desing.components.GroupButton
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.IconAnimal
-import com.zaroslikov.desing.theme.white
 
 /** Животное или обезличенная группа, которых можно объединить в сборную группу. */
 data class MergeCandidate(
@@ -164,26 +161,15 @@ fun MergeAnimalsBottomSheet(
         }
 
         if (!state.isAddOnly && state.groups.isNotEmpty())
-            GroupButton(modifier = Modifier.fillMaxWidth()) {
-                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                    val (newText, newBack) = if (state.isNewGroup) white to colors.last()
-                    else marengo to gray_6
-                    val (oldText, oldBack) = if (!state.isNewGroup) white to colors.last()
-                    else marengo to gray_6
-                    ButtonForGroupButtons(
-                        modifier = Modifier.weight(1f),
-                        text = R.string.animal_group_merge_new,
-                        backgroundColor = newBack,
-                        textColor = newText
-                    ) { onModeChanged(true) }
-                    ButtonForGroupButtons(
-                        modifier = Modifier.weight(1f),
-                        text = R.string.animal_group_merge_existing,
-                        backgroundColor = oldBack,
-                        textColor = oldText
-                    ) { onModeChanged(false) }
-                }
-            }
+            FermaSegmentedButtons(
+                options = listOf(
+                    stringResource(R.string.animal_group_merge_new),
+                    stringResource(R.string.animal_group_merge_existing)
+                ),
+                selectedIndex = if (state.isNewGroup) 0 else 1,
+                onSelect = { onModeChanged(it == 0) },
+                compact = true
+            )
 
         if (!state.isAddOnly) {
             if (state.isNewGroup || state.groups.isEmpty()) {
@@ -212,7 +198,7 @@ fun MergeAnimalsBottomSheet(
                                 intResSup = R.string.animal_group_merge_support,
                                 keyboardOptions = keyboardOptionsNext(),
                                 readOnly = true,
-                                isMore = chosenName.isBlank()
+                                showDropdown = true
                             )
                         }
                     ) { _, group, closeMenu ->

@@ -4,7 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.SpanStyle
@@ -30,8 +31,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.components.feature.FermaJournalHeader
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.fermacompose2.R
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.journalDate
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.journalDayGap
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.journalDayItems
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.journalItemMotion
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.rememberJournalDays
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.blue_16
 import com.zaroslikov.desing.theme.ghostly_white
@@ -78,27 +85,28 @@ internal fun RecyclingJournal(
     var completed by rememberSaveable { mutableStateOf(false) }
     var filters by rememberSaveable { mutableStateOf(false) }
     val visible = remember(items, search, completed) { items.filter { it.matchesJournal(search, completed) } }
+    val days = rememberJournalDays(
+        visible,
+        filterKey = if (completed || search.isNotBlank()) search to completed else null,
+        key = { it.recycling.id }
+    ) { with(it.recycling) { journalDate(year, month, day) } }
     val empty = items.isEmpty() && search.isBlank() && !completed
+    val listState = key(search, completed, visible.isEmpty()) { rememberLazyListState() }
 
     Box(Modifier.fillMaxSize().background(Color.White)) {
         Column(Modifier.fillMaxSize()) {
-            if (!empty) {
-                Row(
-                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    ProcessingSearch(search, { search = it }, "Поиск по сырью и продукции", Modifier.weight(1f))
-                    val shape = RoundedCornerShape(14.dp)
-                    IconButton(
-                        onClick = { filters = true },
-                        modifier = Modifier.size(48.dp)
-                            .background(if (completed) ProcessingMint else ghostly_white, shape)
-                            .border(1.dp, if (completed) ProcessingGreen else grey_2, shape)
-                    ) {
-                        Icon(Icons.Outlined.Tune, "Фильтр", tint = if (completed) ProcessingGreen else black_2)
-                    }
-                }
+            FermaJournalHeader(
+                listState = listState,
+                title = stringResource(R.string.recycling_detail_title),
+                query = search,
+                onQueryChange = { search = it },
+                searchPlaceholder = "Поиск по сырью и продукции",
+                actionDescription = "Фильтр",
+                onActionClick = { filters = true },
+                actionContainerColor = if (completed) ProcessingMint else ghostly_white,
+                actionContentColor = if (completed) ProcessingGreen else black_2
+            ) {
+                Icon(Icons.Outlined.Tune, null, Modifier.size(22.dp))
             }
             if (visible.isEmpty()) {
                 Column(
@@ -139,8 +147,10 @@ internal fun RecyclingJournal(
             } else {
                 key(search, completed) {
                     LazyColumn(
+                        state = listState,
+                        modifier = Modifier.fillMaxHeight(),
                         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 86.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        verticalArrangement = Arrangement.spacedBy(journalDayGap)
                     ) {
                         if (search.isNotBlank()) {
                             item {
@@ -148,12 +158,12 @@ internal fun RecyclingJournal(
                                     fontWeight = FontWeight.Bold)
                             }
                         }
-                        items(visible, key = { it.recycling.id }) { batch ->
+                        journalDayItems(days, cardSpacing = 10.dp) { _, _, batch ->
                             JournalBatch(batch, completed) { onOpen(batch.recycling.id) }
                         }
                         if (search.isNotBlank()) {
-                            item {
-                                TextButton({ search = "" }, Modifier.fillMaxWidth()) {
+                            item(key = "reset-search") {
+                                TextButton({ search = "" }, journalItemMotion().fillMaxWidth()) {
                                     Text("Сбросить поиск", color = ProcessingGreen)
                                 }
                             }

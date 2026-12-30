@@ -31,6 +31,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.gray_7
@@ -108,6 +109,7 @@ fun TodoTitleColorSheet(
             value = if (form.titleEditable) form.title else lockedTitle,
             onValueChange = onTitleChange,
             label = stringResource(R.string.todo_field_title),
+            placeholder = stringResource(DesingR.string.field_enter_name),
             readOnly = !form.titleEditable,
             isError = form.titleError,
             errorText = stringResource(R.string.todo_error_title_empty)

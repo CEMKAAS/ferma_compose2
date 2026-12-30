@@ -18,14 +18,15 @@ data class ActionEditForm(
     val unitSuffix: com.zaroslikov.domain.models.enums.Suffix = com.zaroslikov.domain.models.enums.Suffix.PIECES,
     val unitLabel: String = "",
     val price: String = "",
-    /** Для продажи/расхода: true — [price] это цена за единицу, false — сумма. */
+    /** true — [price] это цена за единицу, false — сумма. */
     val priceIsPerUnit: Boolean = true,
     val buyer: String = "",
     val category: String = "",
     val animalName: String = "",
     val animalType: String = "",
     val date: String = "",
-    val note: String = ""
+    val note: String = "",
+    val currencyLabel: String? = null
 )
 
 private val editDateFormat = DateTimeFormatter.ofPattern("dd.MM.uuuu").withResolverStyle(ResolverStyle.STRICT)

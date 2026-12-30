@@ -234,7 +234,6 @@ private fun CurrentBalance(
     val positiveMount = currentBalanceMount > 0
     val currencySuffix = " ${stringResource(suffix.toResId())}"
     BigColorCard(
-        glowColor = blue_11,
         colors = listOf(blue_10, blue_11, blue_12),
         borderStroke = BorderStroke(1.dp, Color.Black),
         onDetailClick = onDetailClick

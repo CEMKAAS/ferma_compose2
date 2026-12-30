@@ -181,7 +181,7 @@ private fun SireDropdown(
                     ?: editingSireName.orEmpty(),
                 onValueChange = { },
                 readOnly = true,
-                leadingIconRes = R.drawable.baseline_male_24,
+                showDropdown = true,
                 labelIntRes = R.string.pregnancy_sire_choose,
                 intResSup = R.string.pregnancy_sire,
                 isError = isSireError,

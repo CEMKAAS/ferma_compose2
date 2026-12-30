@@ -1,5 +1,8 @@
 package com.zaroslikov.todo.ui.task_details
 
+import com.zaroslikov.desing.components.feature.FermaSwitch
+import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.components.feature.FermaFieldIcon
 import com.zaroslikov.todo.ui.components.TodoTaskListLabel
 import com.zaroslikov.todo.ui.components.animateTodoTextSize
 import androidx.compose.animation.AnimatedVisibility
@@ -33,7 +36,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material.icons.rounded.ChatBubbleOutline
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
@@ -44,16 +46,10 @@ import androidx.compose.material.icons.rounded.Flag
 import androidx.compose.material.icons.rounded.Label
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.Repeat
-import com.zaroslikov.todo.domain.model.TodoRepeatPeriod
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Timelapse
-import androidx.compose.material.icons.rounded.UnfoldMore
 import androidx.compose.material.icons.rounded.ViewAgenda
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
@@ -65,8 +61,6 @@ import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.PlainTooltip
@@ -110,7 +104,6 @@ import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.blue_4
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.grey_2
@@ -146,8 +139,6 @@ import com.zaroslikov.todo.ui.components.icon
 import com.zaroslikov.todo.ui.components.titleRes
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collect
-import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.orang_9
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.text_14
@@ -182,7 +173,7 @@ internal fun ColumnScope.TodoTaskDetailsContent(
         tomorrow = stringResource(R.string.todo_list_tomorrow),
         yesterday = stringResource(R.string.todo_list_yesterday)
     )
-    TodoTextGroup(state = state, accent = accent, onIntent = onIntent)
+    TodoTextGroup(state = state, onIntent = onIntent)
     TodoDueGroup(data = data, accent = accent, labels = labels, onIntent = onIntent)
     TodoParametersGroup(data = data, onIntent = onIntent)
     TodoAssigneesGroup(state = state, accent = accent, onIntent = onIntent)
@@ -205,32 +196,32 @@ internal fun ColumnScope.TodoTaskDetailsContent(
 @Composable
 private fun TodoTextGroup(
     state: TodoTaskDetailsState,
-    accent: Color,
     onIntent: (TodoTaskDetailsIntent) -> Unit
 ) {
     val focusManager = LocalFocusManager.current
     Column(Modifier.animateTodoTextSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        TodoDetailsField(
+        FermaTextField(
             value = state.title,
             onValueChange = { onIntent(TodoTaskDetailsIntent.TitleChange(it)) },
-            placeholder = stringResource(R.string.todo_field_title),
-            accent = accent,
-            onFocusLost = { onIntent(TodoTaskDetailsIntent.CommitText) },
+            label = stringResource(R.string.todo_field_title),
+            placeholder = stringResource(DesingR.string.field_enter_name),
             singleLine = false,
-            minLines = 1,
-            imeAction = ImeAction.Done,
-            onImeAction = { focusManager.clearFocus() },
-            modifier = Modifier
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.Sentences,
+                imeAction = ImeAction.Done
+            ),
+            keyboardActions = KeyboardActions(onDone = { focusManager.clearFocus() }),
+            modifier = Modifier.onTextFocusLost { onIntent(TodoTaskDetailsIntent.CommitText) }
         )
-        TodoDetailsField(
+        FermaTextField(
             value = state.note,
             onValueChange = { onIntent(TodoTaskDetailsIntent.NoteChange(it)) },
-            placeholder = stringResource(R.string.todo_field_note),
-            accent = accent,
-            onFocusLost = { onIntent(TodoTaskDetailsIntent.CommitText) },
+            label = stringResource(R.string.todo_field_note),
+            placeholder = stringResource(DesingR.string.field_add_details),
             singleLine = false,
-            style = DETAILS_TEXT.copy(fontSize = 15.sp, lineHeight = 20.sp),
-            modifier = Modifier
+            minLines = 2,
+            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
+            modifier = Modifier.onTextFocusLost { onIntent(TodoTaskDetailsIntent.CommitText) }
         )
     }
 }
@@ -247,10 +238,9 @@ internal fun TodoDueGroup(
     var showDate by remember { mutableStateOf(false) }
     var showTime by remember { mutableStateOf(false) }
     TodoSectionLabel(text = stringResource(R.string.todo_due))
-    TodoDetailsGroup {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         TodoSwitchRow(
-            icon = Icons.Rounded.CalendarMonth,
-            iconColor = red_7,
+            icon = FermaFieldIcon.Date,
             title = stringResource(R.string.todo_due_date),
             value = task.dueDate?.let { dueToSmartDisplay(it, null, labels) },
             checked = task.dueDate != null,
@@ -258,10 +248,8 @@ internal fun TodoDueGroup(
             onCheckedChange = { on -> onIntent(TodoTaskDetailsIntent.SetDueDate(if (on) todoToday() else null)) },
             onValueClick = { showDate = true }
         )
-        TodoGroupDivider()
         TodoSwitchRow(
-            icon = Icons.Rounded.Schedule,
-            iconColor = blue_4,
+            icon = FermaFieldIcon.Time,
             title = stringResource(R.string.todo_due_time),
             value = task.dueTime,
             checked = task.dueTime != null,
@@ -274,16 +262,20 @@ internal fun TodoDueGroup(
             onValueClick = { showTime = true }
         )
         if (task.dueDate != null) {
-            TodoGroupDivider()
-            TodoPropertyRow(
-                icon = Icons.Rounded.Repeat, iconColor = accent,
-                title = stringResource(R.string.todo_repeat),
+            FermaTextField(
+                label = stringResource(R.string.todo_repeat),
+                value = stringResource(task.repeatPeriod.titleRes()),
+                onValueChange = {},
+                fieldIcon = FermaFieldIcon.Dropdown,
                 onClick = { onIntent(TodoTaskDetailsIntent.OpenRepeatSheet) }
-            ) {
-                Text(stringResource(task.repeatPeriod.titleRes()), style = text_16, color = black_2)
-                task.repeatEndDate?.let {
-                    Text(stringResource(R.string.todo_repeat_until, com.zaroslikov.todo.util.isoToDisplay(it)), style = text_14, color = gray_7)
-                }
+            )
+            task.repeatEndDate?.let {
+                Text(
+                    text = stringResource(R.string.todo_repeat_until, com.zaroslikov.todo.util.isoToDisplay(it)),
+                    style = text_14,
+                    color = gray_7,
+                    modifier = Modifier.padding(horizontal = 12.dp)
+                )
             }
         }
     }
@@ -312,13 +304,11 @@ private fun TodoParametersGroup(
     val status = data.item.status
     val priority = data.task.priority
     TodoSectionLabel(text = stringResource(R.string.todo_details_parameters))
-    TodoDetailsGroup {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         TodoTaskListRow(data, onIntent)
         if (!data.isSubtask && (data.sections.isNotEmpty() || data.task.sectionId != null)) {
-            TodoGroupDivider()
             TodoSectionRow(data = data, accent = todoColor(data.listColorIndex), onIntent = onIntent)
         }
-        TodoGroupDivider()
         TodoMenuRow(
             icon = Icons.Rounded.Timelapse,
             iconColor = status?.color() ?: gray_7,
@@ -338,7 +328,6 @@ private fun TodoParametersGroup(
                 )
             }
         }
-        TodoGroupDivider()
         TodoMenuRow(
             icon = Icons.Rounded.Flag,
             iconColor = orang_9,
@@ -357,7 +346,6 @@ private fun TodoParametersGroup(
                 )
             }
         }
-        TodoGroupDivider()
         TodoTagsRow(data = data, onIntent = onIntent)
     }
 }
@@ -371,8 +359,7 @@ internal fun TodoTaskListRow(data: TodoTaskDetailsData, onIntent: (TodoTaskDetai
             icon = Icons.Rounded.ViewAgenda,
             iconColor = accent,
             title = stringResource(R.string.todo_list_title),
-            onClick = null,
-            showIndicator = false
+            onClick = null
         ) { Text(text = data.listTitle, style = text_16, color = accent) }
     } else {
         TodoMenuRow(
@@ -449,8 +436,7 @@ private fun TodoTagsRow(
         icon = Icons.Rounded.Label,
         iconColor = green_shamrock,
         title = stringResource(R.string.todo_tags_title),
-        onClick = openTags,
-        showIndicator = false
+        onClick = openTags
     ) {
         if (data.item.tags.isEmpty())
             Text(stringResource(R.string.todo_tags_not_specified), style = text_16, color = gray_7)
@@ -732,15 +718,16 @@ private fun TodoSubtasksGroup(
         }
     }
     val text = state.quickSubtask
-    TodoDetailsField(
+    FermaTextField(
         value = text,
         onValueChange = { onIntent(TodoTaskDetailsIntent.QuickSubtaskChange(it)) },
+        label = "",
         placeholder = stringResource(R.string.todo_card_subtask_quick),
-        accent = accent,
-        usePlaceholder = true,
-        imeAction = ImeAction.Done,
-        onImeAction = { onIntent(TodoTaskDetailsIntent.AddQuickSubtask) },
-        modifier = Modifier.fillMaxWidth(),
+        keyboardOptions = KeyboardOptions(
+            capitalization = KeyboardCapitalization.Sentences,
+            imeAction = ImeAction.Done
+        ),
+        keyboardActions = KeyboardActions(onDone = { onIntent(TodoTaskDetailsIntent.AddQuickSubtask) }),
         trailingIcon = {
             AnimatedVisibility(
                 visible = text.isNotBlank(),
@@ -925,14 +912,13 @@ private fun TodoCommentsGroup(
         }
     }
     val text = state.commentText
-    TodoDetailsField(
+    FermaTextField(
         value = text,
         onValueChange = { onIntent(TodoTaskDetailsIntent.CommentTextChange(it)) },
-        placeholder = stringResource(R.string.todo_card_comment_hint),
-        accent = accent,
+        label = stringResource(R.string.todo_card_comment_hint),
+        placeholder = stringResource(DesingR.string.field_enter_comment),
         singleLine = false,
-        minLines = 1,
-        modifier = Modifier.fillMaxWidth(),
+        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
         trailingIcon = {
             AnimatedVisibility(
                 visible = text.isNotBlank(),
@@ -1178,6 +1164,7 @@ internal fun TodoCommentEditSheet(
             value = draft.text,
             onValueChange = { onIntent(TodoTaskDetailsIntent.EditCommentTextChange(it)) },
             label = stringResource(R.string.todo_card_comment_hint),
+            placeholder = stringResource(DesingR.string.field_enter_comment),
             singleLine = false,
             minLines = 3,
             isError = draft.textError != null,
@@ -1247,8 +1234,7 @@ private fun TodoRowIcon(icon: ImageVector, color: Color) {
 /** Строка с переключателем; тап по включённой строке открывает выбор [value]. */
 @Composable
 private fun TodoSwitchRow(
-    icon: ImageVector,
-    iconColor: Color,
+    icon: FermaFieldIcon,
     title: String,
     value: String?,
     checked: Boolean,
@@ -1258,38 +1244,25 @@ private fun TodoSwitchRow(
     enabled: Boolean = true
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(enabled = enabled) { if (checked) onValueClick() else onCheckedChange(true) }
-            .heightIn(min = 56.dp)
-            .padding(start = 14.dp, end = 12.dp, top = 6.dp, bottom = 6.dp),
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        TodoRowIcon(icon = icon, color = if (enabled) iconColor else gray_8)
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(start = 14.dp)
-        ) {
-            Text(text = title, style = DETAILS_TEXT, color = if (enabled) black_2 else gray_7)
-            if (checked && value != null)
-                Text(text = value, style = DETAILS_META.copy(fontSize = 14.sp), color = accent)
-        }
-        Switch(
+        FermaTextField(
+            value = value.orEmpty(),
+            onValueChange = {},
+            label = if (checked) title else "",
+            placeholder = if (checked) null else title,
+            fieldIcon = icon,
+            enabled = enabled,
+            modifier = Modifier.weight(1f),
+            onClick = { if (checked) onValueClick() else onCheckedChange(true) }
+        )
+        FermaSwitch(
             checked = checked,
             onCheckedChange = onCheckedChange,
             enabled = enabled,
-            colors = SwitchDefaults.colors(
-                checkedThumbColor = white,
-                checkedTrackColor = accent,
-                checkedBorderColor = accent,
-                uncheckedThumbColor = gray_7,
-                uncheckedTrackColor = gray_6,
-                uncheckedBorderColor = gray_6,
-                disabledUncheckedThumbColor = white,
-                disabledUncheckedTrackColor = gray_6.copy(alpha = 0.5f),
-                disabledUncheckedBorderColor = gray_6.copy(alpha = 0.5f)
-            )
+            accent = accent
         )
     }
 }
@@ -1309,9 +1282,15 @@ private fun TodoMenuRow(
     var rowWidthPx by remember { mutableIntStateOf(0) }
     val anchorModifier = if (matchRowWidth) Modifier.onSizeChanged { rowWidthPx = it.width } else Modifier
     Box(anchorModifier) {
-        TodoPropertyRow(icon, iconColor, title, onClick = { expanded = true }) {
-            Text(text = value, style = text_16, color = valueColor)
-        }
+        FermaTextField(
+            value = value,
+            onValueChange = {},
+            label = title,
+            textColor = valueColor,
+            fieldIcon = FermaFieldIcon.Dropdown,
+            leadingContent = { Icon(icon, contentDescription = null, tint = iconColor, modifier = Modifier.size(20.dp)) },
+            onClick = { expanded = true }
+        )
         DropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
@@ -1323,41 +1302,32 @@ private fun TodoMenuRow(
     }
 }
 
-/** Общая раскладка строки свойства: подпись, значение и индикатор выбора. */
+/** Свойство без выпадающего списка, например теги задачи. */
 @Composable
 private fun TodoPropertyRow(
     icon: ImageVector,
     iconColor: Color,
     title: String,
     onClick: (() -> Unit)?,
-    showIndicator: Boolean = true,
     valueContent: @Composable () -> Unit
 ) {
     Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
-                .heightIn(min = 52.dp)
-                .padding(start = 14.dp, end = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .heightIn(min = 52.dp)
+            .padding(start = 14.dp, end = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        TodoRowIcon(icon = icon, color = iconColor)
+        Column(
+            modifier = Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            TodoRowIcon(icon = icon, color = iconColor)
-            Column(
-                modifier = Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 10.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Text(text = title, style = text_14, color = gray_7)
-                valueContent()
-            }
-            if (showIndicator) Icon(
-                imageVector = Icons.Rounded.UnfoldMore,
-                contentDescription = null,
-                tint = gray_7,
-                modifier = Modifier
-                    .padding(start = 4.dp)
-                    .size(18.dp)
-            )
+            Text(text = title, style = text_14, color = gray_7)
+            valueContent()
         }
+    }
 }
 
 @Composable
@@ -1393,56 +1363,15 @@ private fun TodoActionRow(text: String, accent: Color, onClick: () -> Unit) {
     }
 }
 
-/**
- * Поле с постоянной подписью. [onFocusLost] — потеря фокуса после того, как поле
- * его получало (сохранение черновика).
- */
+/** Сохраняем черновик только после реальной потери фокуса. */
 @Composable
-private fun TodoDetailsField(
-    value: String,
-    onValueChange: (String) -> Unit,
-    placeholder: String,
-    accent: Color,
-    modifier: Modifier = Modifier,
-    onFocusLost: () -> Unit = {},
-    singleLine: Boolean = true,
-    minLines: Int = 2,
-    style: TextStyle = DETAILS_TEXT,
-    imeAction: ImeAction = ImeAction.Default,
-    onImeAction: () -> Unit = {},
-    trailingIcon: (@Composable () -> Unit)? = null,
-    usePlaceholder: Boolean = false
-) {
+private fun Modifier.onTextFocusLost(onFocusLost: () -> Unit): Modifier {
     var wasFocused by remember { mutableStateOf(false) }
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        singleLine = singleLine,
-        minLines = if (singleLine) 1 else minLines,
-        textStyle = style.copy(color = black_2),
-        label = if (usePlaceholder) null else {
-            { Text(text = placeholder, style = text_14) }
-        },
-        placeholder = if (usePlaceholder) {
-            { Text(text = placeholder, style = text_14) }
-        } else null,
-        trailingIcon = trailingIcon,
-        shape = RoundedCornerShape(12.dp),
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = accent, unfocusedBorderColor = gray_8,
-            focusedLabelColor = accent, unfocusedLabelColor = gray_7,
-            cursorColor = accent, focusedContainerColor = white, unfocusedContainerColor = white
-        ),
-        keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences, imeAction = imeAction),
-        keyboardActions = KeyboardActions(onDone = { onImeAction() }),
-        modifier = modifier
-            .fillMaxWidth()
-            .onFocusChanged {
-                if (it.isFocused) wasFocused = true
-                else if (wasFocused) {
-                    wasFocused = false
-                    onFocusLost()
-                }
-            }
-    )
+    return onFocusChanged {
+        if (it.isFocused) wasFocused = true
+        else if (wasFocused) {
+            wasFocused = false
+            onFocusLost()
+        }
+    }
 }

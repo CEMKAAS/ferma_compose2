@@ -22,8 +22,7 @@ sealed class AnimalVaccinationIntent : BaseIntent {
 
     data class VaccinationChanged(val value: String) : AnimalVaccinationIntent()
     data class CountChanged(val value: String) : AnimalVaccinationIntent()
-    data class PriceChanged(val value: String) : AnimalVaccinationIntent()
-    data class AutoPriceClicked(val value: Boolean) : AnimalVaccinationIntent()
+    data class PriceChanged(val value: String, val perUnit: Boolean) : AnimalVaccinationIntent()
     data class DateClicked(val value: String) : AnimalVaccinationIntent()
     data class DateFactoryClicked(val value: Boolean) : AnimalVaccinationIntent()
     data class DateNextClicked(val value: String) : AnimalVaccinationIntent()

@@ -2,11 +2,7 @@ package com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.sp
@@ -49,13 +45,8 @@ fun EnterInPatternBottomSheet(
         onInsertClick = onInsertClick,
     ) {
 
-        val focusRequester =
-            remember { FocusRequester() } // ✅ нужно помнить, иначе при recomposition фокус сбрасывается
-        // ✅ Важно: просим фокус, когда bottom sheet появился
-        LaunchedEffect(Unit) {
-            focusRequester.requestFocus()
-        }
-        var focusAssigned by rememberSaveable { mutableStateOf(false) }
+        val focusRequester = remember { FocusRequester() }
+        var focusAssigned = false
         fun takeFocusRequester(): FocusRequester? =
             if (!focusAssigned) {
                 focusAssigned = true
@@ -95,7 +86,7 @@ fun EnterInPatternBottomSheet(
                 onSuffixChange = { onIntent(AddListIntent.SuffixClicked(it)) },
                 isError = errors.isErrorCount,
                 intResSup = R.string.support_text_count_product,
-                focusRequester = takeFocusRequester(), fontSize = fontSize
+                focusRequester = if (template.isCount) takeFocusRequester() else null, fontSize = fontSize
             )
         if (template.isCategory)
             OutlinedTextCategoryNew(
@@ -125,5 +116,6 @@ fun EnterInPatternBottomSheet(
                 onValueChange = { onIntent(AddListIntent.NoteChanged(it)) },
                 focusRequester = takeFocusRequester(), fontSize = fontSize
             )
+        if (focusAssigned) LaunchedEffect(focusRequester) { focusRequester.requestFocus() }
     }
 }

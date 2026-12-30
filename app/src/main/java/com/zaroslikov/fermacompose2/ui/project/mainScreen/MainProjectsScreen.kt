@@ -1,45 +1,37 @@
 package com.zaroslikov.fermacompose2.ui.project.mainScreen
 
-import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavController
 import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.compose.rememberNavController
 import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.zaroslikov.desing.components.feature.FermaBottomBar
+import com.zaroslikov.desing.components.feature.FermaBottomBarItem
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toDrawRes
 import com.zaroslikov.fermacompose2.supportFun.toNav
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.ui.elements.BottomBarButton
-import com.zaroslikov.fermacompose2.ui.incubator_project.main_screen.MainIncubatorDestination
+import com.zaroslikov.fermacompose2.ui.finance.FinanceDestination
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.navigation.ProjectNavHost
 import com.zaroslikov.fermacompose2.ui.project.sections.workspace.HomeDestination
@@ -63,15 +55,18 @@ fun MainProjectScreen(
     val projectNavController = rememberNavController()
 
     val startDestination = if (ioOpenTemplate) Destination.MAGAZINE else Destination.WAREHOUSE
-    var selectedDestination by rememberSaveable { mutableIntStateOf(startDestination.ordinal) }
+    var selectedDestination by rememberSaveable { mutableStateOf(startDestination) }
     // Экран внутри проекта (доска продукции) может спрятать нижний бар — режим «на весь экран»
     val hideBottomBar = remember { mutableStateOf(false) }
     val entry by projectNavController.currentBackStackEntryAsState()
     val selectedTab = when (entry?.destination?.route) {
-        HomeDestination.routeWithArgs -> Destination.MAGAZINE.ordinal
-        WarehouseDestination.routeWithArgs -> Destination.WAREHOUSE.ordinal
+        HomeDestination.routeWithArgs -> Destination.MAGAZINE
+        WarehouseDestination.routeWithArgs -> Destination.WAREHOUSE
+        FinanceDestination.routeWithArgs -> Destination.FINANCE
         else -> selectedDestination
     }
+    // После «Назад» вложенные экраны должны наследовать вкладку открывшегося раздела.
+    LaunchedEffect(selectedTab) { selectedDestination = selectedTab }
 
     fun selectDestination(destination: Destination) {
         projectNavController.navigate(route = destination.toNav(itemPT)) {
@@ -81,7 +76,7 @@ fun MainProjectScreen(
             launchSingleTop = true
             restoreState = true
         }
-        selectedDestination = destination.ordinal
+        selectedDestination = destination
     }
 
     Scaffold(
@@ -92,29 +87,16 @@ fun MainProjectScreen(
                 enter = expandVertically(expandFrom = Alignment.Top) + fadeIn(),
                 exit = shrinkVertically(shrinkTowards = Alignment.Top) + fadeOut()
             ) {
-            Column {
-                HorizontalDivider(thickness = 1.dp, color = gray_6)
-                NavigationBar(
-                    windowInsets = WindowInsets(0)
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceAround
-                    ) {
-                        Destination.entries.forEach { destination ->
-                            BottomBarButton(
-                                destination = destination.ordinal,
-                                index = selectedTab,
-                                onClick = { selectDestination(destination) },
-                                colors = destination.toColorList(),
-                                drawableRes = destination.toDrawRes(),
-                                stringRes = destination.toResId()
-                            )
-                        }
+                FermaBottomBar {
+                    Destination.entries.forEach { destination ->
+                        FermaBottomBarItem(
+                            selected = destination == selectedTab,
+                            iconRes = destination.toDrawRes(),
+                            label = stringResource(destination.toResId()),
+                            onClick = { selectDestination(destination) }
+                        )
                     }
                 }
-            }
             }
         }
     ) { contentPadding ->

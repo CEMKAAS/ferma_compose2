@@ -32,7 +32,6 @@ import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.base.viewModel.EntryNewViewModel2
 import com.zaroslikov.fermacompose2.supportFun.YandexMetricRepository
 import com.zaroslikov.fermacompose2.supportFun.toConvertDbDouble
-import com.zaroslikov.fermacompose2.supportFun.toConvertZero
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
@@ -202,6 +201,7 @@ class AnimalCountViewModel @Inject constructor(
 
                     val baseState = CountItem(
                         version = version,
+                        suffix = getState().countAnimalSuffix,
                         itemIdPT = itemIdPT,
                         buyerList = buyerDeferred.await(),
                         titleList = titleDeferred.await(),
@@ -365,16 +365,16 @@ class AnimalCountViewModel @Inject constructor(
             mainAction = {
                 animalCountRepository.updateAnimalCountTable(domainAnimalCount())
                 val expensesId = getState().currentProduct.tableId
-                val isNotPrice = getState().currentProduct.price.isBlank()
+                val hasPrice = getState().currentProduct.price.isNotBlank()
 
                 when {
-                    expensesId == null && isNotPrice ->
+                    expensesId == null && hasPrice ->
                         expensesRepository.insertExpenses(domainExpenses())
 
-                    expensesId != null && !isNotPrice ->
+                    expensesId != null && hasPrice ->
                         expensesRepository.updateExpenses(domainExpenses())
 
-                    expensesId != null && isNotPrice ->
+                    expensesId != null && !hasPrice ->
                         expensesRepository.deleteExpensesById(expensesId)
                 }
             }
@@ -463,8 +463,8 @@ class AnimalCountViewModel @Inject constructor(
         val choiceAnimal = id?.let { getState().countList.find { it.id == id } }
 
         val countAll = getState().countAnimal?.toDoubleOrNull()?.roundToInt() ?: 0
-        val count = choiceAnimal?.count?.toConvertZero() ?: currentProduct.count.toConvertZero()
-        val countOld = currentProduct.oldCount.toConvertZero()
+        val count = (choiceAnimal?.count ?: currentProduct.count).toConvertZeroDouble().roundToInt()
+        val countOld = currentProduct.oldCount.toConvertZeroDouble().roundToInt()
         val version = choiceAnimal?.version ?: currentProduct.version
 
         val isErrorMinus = if (countAll >= 0) when (transaction) {
@@ -650,7 +650,7 @@ class AnimalCountViewModel @Inject constructor(
             priceAll = domain.priceAll?.formatNumber() ?: "",
             isAutoCalculate = domain.priceAll != null,
             buyer = domain.buyer ?: "",
-            tableId = domain.tableId ?: 0,
+            tableId = domain.tableId,
             itemIdPT = domain.idPT ?: 0,
             writeOffStatus = domain.writeOffStatus ?: false,
             isEntry = false,
@@ -742,7 +742,7 @@ class AnimalCountViewModel @Inject constructor(
             month = dateList[1].toInt(),
             year = dateList[2].toInt(),
             price = state.price.toConvertZeroDouble(),
-            priceAll = if (state.isAutoCalculate) state.priceAll.toConvertDbDouble() else null,
+            priceAll = if (state.isAutoCalculate && state.price.isNotBlank()) state.priceAll.toConvertDbDouble() else null,
             priceSuffix = getState().settings.currencySuffix,
             countSuffix = state.suffix,
             category = resourceProvider.getString(R.string.animal_card_screen_add_category_expenses),

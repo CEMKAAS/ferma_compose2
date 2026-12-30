@@ -30,10 +30,7 @@ import com.zaroslikov.fermacompose2.base.viewModel.BaseViewModel
 import com.zaroslikov.fermacompose2.data.worker.WorkManagerRepository
 import com.zaroslikov.fermacompose2.supportFun.currentTime
 import com.zaroslikov.fermacompose2.supportFun.dateToday
-import com.zaroslikov.fermacompose2.supportFun.toConvertDbDouble
 import com.zaroslikov.fermacompose2.supportFun.toConvertDbInt
-import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDbInt
-import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.fermacompose2.supportFun.toAnimalIcon
 import com.zaroslikov.fermacompose2.utils.ResourceProvider
@@ -187,7 +184,7 @@ class BookmarkViewModel @Inject constructor(
             BookmarkIntent.CompleteIncubatorClick -> completeIncubatorClick()
             is BookmarkIntent.NameProjectChanged -> updateNewNameProject(intent.value)
             is BookmarkIntent.ChicksBredChanged -> updateChicksBred(intent.value)
-            is BookmarkIntent.ChicksPriceChanged -> updateChicksPrice(intent.value)
+            is BookmarkIntent.ChicksPriceChanged -> updateChicksPrice(intent.value, intent.perUnit)
 
             //EarlyCompleteParameter
             BookmarkIntent.EarlyCompleteIncubatorClick -> earlyCompleteIncubator()
@@ -537,10 +534,9 @@ class BookmarkViewModel @Inject constructor(
         val allEgg = getState().domainBookmark.count
         val currentEgg = getState().currentEgg
         val rejectedEgg = getState().domainBookmark.rejectedCount
-        val chicksBredInt = chicksBred.toConvertZeroDbInt()
+        val chicksBredInt = if (chicksBred.isEmpty()) 0 else chicksBred.toIntOrNull()?.takeIf { it >= 0 } ?: return
 
-        val fraction = (chicksBred.toConvertZeroDouble() / allEgg.toDouble())
-            .coerceIn(0.0, 1.0)
+        val fraction = if (allEgg > 0) (chicksBredInt / allEgg.toDouble()).coerceIn(0.0, 1.0) else 0.0
 
         val isErrorCompleted = chicksBredInt > currentEgg
         val rejectedEggCompleted =
@@ -565,11 +561,12 @@ class BookmarkViewModel @Inject constructor(
         }
     }
 
-    private fun updateChicksPrice(chicksPrice: String) {
+    private fun updateChicksPrice(chicksPrice: String, perUnit: Boolean) {
         updateState { state ->
             state.copy(
                 completeState = state.completeState.copy(
                     chicksPrice = chicksPrice,
+                    pricePerChick = perUnit,
                 )
             )
         }
@@ -698,8 +695,7 @@ class BookmarkViewModel @Inject constructor(
         note: String? = null,
         isEarlyCompletionStatus: Boolean = false
     ) {
-        val chicksPrice = if (getState().completeState.chicksPrice.isBlank()) null
-        else getState().completeState.chicksPrice.toConvertDbDouble()
+        val chicksPrice = if (isEarlyCompletionStatus) null else getState().completeState.chickPriceForArchive()
 
         val rejectedCount = if (isEarlyCompletionStatus) getState().domainBookmark.count
         else getState().completeState.rejectedEggCompleted
@@ -892,7 +888,7 @@ sealed class BookmarkIntent() : BaseIntent {
     //CompleteIncubation
     data class OpenCompleteIncubationBottomSheetClick(val value: Boolean) : BookmarkIntent()
     data class ChicksBredChanged(val value: String) : BookmarkIntent()
-    data class ChicksPriceChanged(val value: String) : BookmarkIntent()
+    data class ChicksPriceChanged(val value: String, val perUnit: Boolean) : BookmarkIntent()
     data class ChoiceProjectModeClick(val value: Boolean) : BookmarkIntent()
     data class IndexChoiceProjectClick(val value: Long) : BookmarkIntent()
     data class NameProjectChanged(val value: String) : BookmarkIntent()

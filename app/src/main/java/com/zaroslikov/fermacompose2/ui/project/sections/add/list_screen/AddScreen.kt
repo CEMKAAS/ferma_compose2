@@ -4,6 +4,7 @@ package com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen
 
 import com.zaroslikov.domain.repository.FeedState
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -14,21 +15,17 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.dto.add.DomainAddItemDto2
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.supportUi.TypeProduct
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardVariant
 import com.zaroslikov.desing.theme.alabaster
 import com.zaroslikov.fermacompose2.base.intent.QrCodeIntent
 import com.zaroslikov.fermacompose2.base.intent.TemplateIntent
-import com.zaroslikov.desing.theme.green_11
-import com.zaroslikov.desing.theme.green_8
-import com.zaroslikov.desing.theme.green_9
 import com.zaroslikov.desing.theme.green_g_1
 import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.price_green
-import com.zaroslikov.desing.theme.price_green_2
 import com.zaroslikov.fermacompose2.supportFun.dateBuilder
 import com.zaroslikov.fermacompose2.ui.elements.BrieflyCountCardNew
 import com.zaroslikov.fermacompose2.ui.elements.DetailProductCardNew
@@ -42,16 +39,17 @@ import com.zaroslikov.fermacompose2.ui.elements.WarehouseCountCard
 import com.zaroslikov.desing.components.modifierScreenLazy
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.WarningDeleteBottomSheet
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
-import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedSwitch
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextTemplate
+import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.TemplateEditorPicker
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.TemplateCard
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
-import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BrieflyBottomSheetUniversal
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BrieflyItem
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.DetailSectionBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.EmptyState
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.InventoryBody
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.journalDate
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.rememberJournalDays
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.EntryBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BaseSectionScreen
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingDeleteBottomSheet
@@ -90,14 +88,16 @@ fun AddScreen(
         }
     }
     BaseSectionScreen(
+        page = Page.ADD,
         state = state,
         onGroupModeClick = { viewModel.onIntent(AddListIntent.GroupClicked(it)) },
         onSearchChanged = { viewModel.onIntent(AddListIntent.SearchChanged(it)) },
         onAddProductClick = { viewModel.onIntent(AddListIntent.OpenBottomSheetEntry(it)) },
         onQrCodeIntent = viewModel::onQrCodeIntent,
         onTemplateIntent = viewModel::onTemplateIntent,
-        content = { innerPadding ->
+        content = { innerPadding, listState ->
             AddContainer2(
+                listState = listState,
                 feed = feed,
                 modifier = Modifier
                     .modifierScreenLazy(innerPadding),
@@ -344,6 +344,7 @@ fun WarningDeleteTemplateBottomSheet(
 @Composable
 fun AddContainer2(
     modifier: Modifier = Modifier,
+    listState: LazyListState,
     @DrawableRes iconRes: Int,
     details: Boolean,
     isArchive: Boolean,
@@ -374,9 +375,13 @@ fun AddContainer2(
         }.sortedByDescending { it.created }
     }
     InventoryBody(
+        listState = listState,
         modifier = modifier,
         itemList = itemList,
         searchList = searchList,
+        journalDays = rememberJournalDays(searchList, query.ifBlank { null }, key = { it.id }) {
+            journalDate(it.year, it.month, it.day)
+        },
         brieflyList = recyclingGroups + brieflyList,
         searchBrieflyList = recyclingGroups.filter { it.title.lowercase().contains(query) } +
                 searchBrieflyList,
@@ -507,6 +512,7 @@ fun AddEntryBottomSheet(
     val product = state.product
     val errors = state.errors
     val isTemplate = state.template.isTemplate
+    val canChooseAnimal = !product.hasIndicators && !product.isRecycled && state.pickList.animals.isNotEmpty()
 
     EntryBottomSheet(
         titleEntryRes = if (isTemplate) R.string.template_title_entry else R.string.add_screen_title_entry,
@@ -536,116 +542,95 @@ fun AddEntryBottomSheet(
     ) {
         if (!product.isEntry && isTemplate)
             WarningCard2()
-        if (isTemplate)
+        if (isTemplate) {
             OutlinedTextTemplate(
                 value = state.template.name,
                 onValueChange = { onIntent(AddListIntent.NameTemplateChanged(it)) },
                 isError = errors.isErrorNameTemplate,
             )
-        OutlinedTextTitleAddNew(
-            value = product.title,
-            onValueChange = { onIntent(AddListIntent.TitleChanged(it)) },
-            onValueChangeSuffix = { onIntent(AddListIntent.TitleAndSuffix(it)) },
-            titleList = state.pickList.titles,
-            isErrorTitle = errors.isErrorTitle,
-            isErrorSlash = errors.isErrorSlash,
-            drawableRes = R.drawable.icon_add_product,
-
-            isShowSwitch = isTemplate,
-            checked = template.isTitle,
-            isNecessarily = !isTemplate || !template.isTitle,
-            onCheckedChange = { onIntent(AddListIntent.TitleTemplateChanged(it)) },
-        )
+            TemplateEditorPicker(
+                fields = template,
+                titleRes = R.string.template_ask_on_add,
+                onTitleChange = { onIntent(AddListIntent.TitleTemplateChanged(it)) },
+                onCountChange = { onIntent(AddListIntent.CountTemplateChanged(it)) },
+                onSuffixChange = { onIntent(AddListIntent.SuffixTemplateClicked(it)) },
+                onCategoryChange = { onIntent(AddListIntent.CategoryTemplateChanged(it)) },
+                onDateChange = { onIntent(AddListIntent.DateTemplateChanged(it)) },
+                onNoteChange = { onIntent(AddListIntent.NoteTemplateChanged(it)) },
+                onMultiProjectChange = { onIntent(AddListIntent.MultiProjectTemplateChanged(it)) },
+                onAnimalChange = if (canChooseAnimal) {
+                    { checked -> onIntent(AddListIntent.AnimalTemplateChanged(checked)) }
+                } else null,
+            )
+        }
+        if (!isTemplate || !template.isTitle) {
+            OutlinedTextTitleAddNew(
+                value = product.title,
+                onValueChange = { onIntent(AddListIntent.TitleChanged(it)) },
+                onValueChangeSuffix = { onIntent(AddListIntent.TitleAndSuffix(it)) },
+                titleList = state.pickList.titles,
+                isErrorTitle = errors.isErrorTitle,
+                isErrorSlash = errors.isErrorSlash,
+                drawableRes = R.drawable.icon_add_product,
+                isNecessarily = !isTemplate || !template.isTitle
+            )
+        }
         OutlinedTextCountNew(
-            value = product.count,
+            value = if (isTemplate && template.isCount) null else product.count,
             onValueChange = {
                 onIntent(AddListIntent.CountChanged(it))
             },
-            suffix = product.countSuffix,
+            suffix = if (isTemplate && template.isSuffix) null else product.countSuffix,
             onSuffixChange = { onIntent(AddListIntent.SuffixClicked(it)) },
             isError = errors.isErrorCount,
             intResSup = R.string.support_text_count_product,
-            isNecessarily = !isTemplate || !template.isCount,
-
-            isShowSwitchForValue = isTemplate,
-            checkedForValue = template.isCount,
-            onCheckedForValueChange = { onIntent(AddListIntent.CountTemplateChanged(it)) },
-
-            isShowSwitchForSuffix = isTemplate,
-            checkedForSuffix = template.isSuffix,
-            onCheckedForSuffixChange = { onIntent(AddListIntent.SuffixTemplateClicked(it)) },
-
-            )
+            isNecessarily = !isTemplate || !template.isCount
+        )
         if (!product.hasIndicators && !isTemplate)
             WarehouseCountCard(
                 title = product.title,
                 warehouseList = state.pickList.warehouseList
             )
-        OutlinedTextCategoryNew(
-            value = product.category,
-            onValueChange = { onIntent(AddListIntent.CategoryChanged(it)) },
-            titleList = state.pickList.categories,
-            isShowSwitch = isTemplate,
-            checked = template.isCategory,
-            onCheckedChange = { onIntent(AddListIntent.CategoryTemplateChanged(it)) },
-        )
+        if (!isTemplate || !template.isCategory) {
+            OutlinedTextCategoryNew(
+                value = product.category,
+                onValueChange = { onIntent(AddListIntent.CategoryChanged(it)) },
+                titleList = state.pickList.categories
+            )
+        }
         if (!product.hasIndicators && !isTemplate)
             OutlinedTextDateNew(
                 value = product.date,
                 onValueChange = { onIntent(AddListIntent.Date(it)) }
             )
-        if (isTemplate)
-            OutlinedSwitch(
-                checked = template.isDate,
-                onCheckedChange = { onIntent(AddListIntent.DateTemplateChanged(it)) },
-                leadingIconRes = DesingR.drawable.baseline_calendar_month_24,
-                labelIntRes = R.string.outlined_text_current_date,
-                supportingText = R.string.support_text_current_date,
-            )
+
         // Товару из переработки животное не указывается — он получен из сырья
-        if (!product.hasIndicators && !product.isRecycled && state.pickList.animals.isNotEmpty())
+        if (canChooseAnimal && (!isTemplate || !template.isAnimal))
             OutlinedTextAnimalNew(
                 value = product.animalName,
                 onValueChange = { onIntent(AddListIntent.Animal(it)) },
                 selectedAnimalIndex = product.selectedAnimalIndex,
                 onClickClear = { onIntent(AddListIntent.AnimalClear(it)) },
                 animalList = state.pickList.animals,
-                enabledChecked = !template.isMultiProjectTemplate,
-                isShowSwitch = isTemplate,
-                checked = template.isAnimal,
-                onCheckedChange = { onIntent(AddListIntent.AnimalTemplateChanged(it)) },
             )
-        OutlinedTextNoteNew(
-            value = product.note,
-            onValueChange = { onIntent(AddListIntent.NoteChanged(it)) },
-            isShowSwitch = isTemplate,
-            checked = template.isNote,
-            onCheckedChange = { onIntent(AddListIntent.NoteTemplateChanged(it)) },
-        )
-        if (isTemplate)
-            OutlinedSwitch(
-                checked = template.isMultiProjectTemplate,
-                onCheckedChange = { onIntent(AddListIntent.MultiProjectTemplateChanged(it)) },
-                supportingText = R.string.support_text_multi_project_template_add
+        if (!isTemplate || !template.isNote) {
+            OutlinedTextNoteNew(
+                value = product.note,
+                onValueChange = { onIntent(AddListIntent.NoteChanged(it)) }
             )
+        }
     }
 }
 
 @Composable
 fun WarningCard2() {
-    WarningCard(
-        colorBackground = price_green_2,
-        colorBorder = green_11,
-        colorIcon = price_green,
-        colorIconBackground = green_8,
-        colorTitle = green_9,
-        colorText = green_9,
-        icon = R.drawable.outline_qr_code_24,
-        title = R.string.warning_qr_code_card_title,
-        text = R.string.warning_qr_code_card_title_support
+    FermaCard(
+        title = stringResource(R.string.warning_qr_code_card_title),
+        description = stringResource(R.string.warning_qr_code_card_title_support),
+        variant = FermaCardVariant.Warning
     )
 }
 
 enum class Page {
-    WRITE_OFF, SALE, ADD, EXPENSES, FEED, RECYCLING, ANIMAL
+    WRITE_OFF, RECYCLING, SALE, ADD, EXPENSES, FEED, ANIMAL
 }

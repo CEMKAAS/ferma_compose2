@@ -28,6 +28,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.components.feature.FermaSearchField
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.repository.*
 import java.time.format.DateTimeFormatter
@@ -159,7 +160,7 @@ private fun recipePage(
         val valid = missing.isEmpty() && keys.isNotEmpty()
         return FeedFormPage(0, if (editing) "Изменить корм" else "Добавить корм", "Выбор продукции", "Отмена", "Далее",
             valid && !ui.archived, onCancelEdit ?: { vm.open() }, { selecting = false }, gap = 6.dp) {
-            FeedSearch(search, "Поиск по остаткам") { search = it }
+            FermaSearchField(search, { search = it }, "Поиск по остаткам")
             if (missing.isNotEmpty()) FeedNote("Выберите замену для недоступных ингредиентов или снимите их с выбора.")
             missing.forEach { key ->
                 FeedRow(key.kind(), key.title, "Нет на складе", checked = true) { select(split.without(key)) }

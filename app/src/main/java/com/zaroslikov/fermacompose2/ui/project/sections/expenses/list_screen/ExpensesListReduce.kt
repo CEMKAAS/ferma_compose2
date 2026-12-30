@@ -12,7 +12,9 @@ import com.zaroslikov.fermacompose2.base.reduce.SectionReducer
 import com.zaroslikov.fermacompose2.supportFun.isSlash
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.supportFun.formatNumber
+import com.zaroslikov.desing.components.feature.calculatedTotal
+import com.zaroslikov.desing.components.feature.isPositiveQuantity
+import com.zaroslikov.desing.components.feature.isPriceAmount
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeWarningType
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.QrCodeData
@@ -50,7 +52,6 @@ class ExpensesListReduce(private val resourceProvider: ResourceProvider) :
 
             is ExpensesListIntent.CountChanged -> {
                 var new = state.updateCount(intent.value)
-                if (new.currentProduct.product.isAutoPrice) new = new.updatePriceAll()
                 if (new.currentProduct.pickList.animalList2.fastAny { it.ps })
                     new = new.helperSlider()
 
@@ -60,15 +61,8 @@ class ExpensesListReduce(private val resourceProvider: ResourceProvider) :
             is ExpensesListIntent.SuffixClicked -> state.updateCountSuffix(intent.value)
 
             is ExpensesListIntent.PriceChanged -> {
-                val new = state.updatePrice(intent.value).updatePriceAll()
-                if (state.currentProduct.pickList.animalList2.fastAny { it.ps }
-                ) new.helperSlider() else new
-            }
-
-            is ExpensesListIntent.AutoPriceClicked -> {
-                val new = state.updateAutoPrice(intent.value).updatePriceAll()
-                if (state.currentProduct.pickList.animalList2.fastAny { it.ps }
-                ) new.helperSlider() else new
+                val new = state.updatePrice(intent.value, intent.perUnit)
+                if (new.currentProduct.pickList.animalList2.fastAny { it.ps }) new.helperSlider() else new
             }
 
             is ExpensesListIntent.CategoryChanged -> state.updateCategory(intent.value)
@@ -309,9 +303,9 @@ class ExpensesListReduce(private val resourceProvider: ResourceProvider) :
             currentProduct = currentProduct.copy(
                 product = currentProduct.product.copy(
                     count = count
-                ),
+                ).withPriceTotal(),
                 errors = currentProduct.errors.copy(
-                    isErrorCount = count.isBlank()
+                    isErrorCount = !count.isPositiveQuantity()
                 )
             )
         )
@@ -321,44 +315,18 @@ class ExpensesListReduce(private val resourceProvider: ResourceProvider) :
         currentProduct = currentProduct.copy(product = currentProduct.product.copy(countSuffix = suffix))
     )
 
-    private fun ExpensesListState.updatePrice(price: String): ExpensesListState {
+    private fun ExpensesListState.updatePrice(price: String, perUnit: Boolean): ExpensesListState {
         return copy(
             currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    price = price,
-
-                    ),
-                errors = currentProduct.errors.copy(
-                    isErrorPrice = price.isBlank()
-                )
+                product = currentProduct.product.copy(price = price, isAutoPrice = perUnit).withPriceTotal(),
+                errors = currentProduct.errors.copy(isErrorPrice = !price.isPriceAmount())
             )
         )
     }
 
-
-    private fun ExpensesListState.updateAutoPrice(isAutoCalculate: Boolean): ExpensesListState {
-        return this.copy(
-            currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    isAutoPrice = isAutoCalculate
-                )
-            )
-        )
-    }
-
-
-    private fun ExpensesListState.updatePriceAll(): ExpensesListState {
-        val price = this.currentProduct.product.price.toConvertZeroDouble()
-        val count = this.currentProduct.product.count.toConvertZeroDouble()
-        return this.copy(
-            currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    priceAll = (price * count).formatNumber()
-                )
-            )
-        )
-    }
-
+    private fun ExpensesProduct.withPriceTotal() = copy(
+        priceAll = if (isAutoPrice) calculatedTotal(price, count) else ""
+    )
 
     private fun ExpensesListState.updateCategory(category: String): ExpensesListState {
         return this.copy(
@@ -618,16 +586,19 @@ class ExpensesListReduce(private val resourceProvider: ResourceProvider) :
         val template = currentProduct.template
         val activeField = template.activeField
 
-        val baseValid = product.title.isNotBlank() && !product.title.isSlash()
-                && product.count.isNotBlank() && product.price.isNotBlank()
+        val deferredCount = template.isTemplate && activeField.isCount
+        val validCount = deferredCount || product.count.isPositiveQuantity()
+        val validPrice = (template.isTemplate && activeField.isPrice) ||
+                (product.price.isPriceAmount() &&
+                        (!product.isAutoPrice || deferredCount || product.priceAll.isPriceAmount()))
+        val baseValid = product.title.isNotBlank() && !product.title.isSlash() && validCount && validPrice
 
         val hasAnyError =
             when {
                 template.isTemplate -> template.name.isNotBlank() &&
                         (activeField.isTitle || product.title.isNotBlank()
                                 || !product.title.isSlash()) &&
-                        (activeField.isCount || product.count.isNotBlank()) &&
-                        (activeField.isPrice || product.price.isNotBlank())
+                        validCount && validPrice
 
                 else -> baseValid
             }

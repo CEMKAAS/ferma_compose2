@@ -2,10 +2,12 @@ package com.zaroslikov.fermacompose2.ui.project.sections.recycling
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.platform.app.InstrumentationRegistry
@@ -15,6 +17,8 @@ import com.zaroslikov.domain.models.table.DomainRecycling
 import com.zaroslikov.domain.models.table.DomainRecyclingProduct
 import com.zaroslikov.domain.models.table.DomainWriteOffTable
 import com.zaroslikov.desing.theme.FermaCompose2Theme
+import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.Page
+import com.zaroslikov.fermacompose2.ui.project.sections.workspace.JournalSectionTabs
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
@@ -93,6 +97,36 @@ class RecyclingJournalUiTest {
         compose.onNode(card).performClick()
     }
 
+    @Test fun journalShowsSevenSectionsAndOnlyTheCurrentTitle() {
+        var target: Page? = null
+        content {
+            Column {
+                JournalSectionTabs(Page.RECYCLING.ordinal) { target = Page.entries[it] }
+                RecyclingJournal(active, false, {}, {}, {})
+            }
+        }
+        val labels = listOf("Списания", "Переработка", "Продажи", "Продукция", "Покупки", "Корм", "Животные")
+        val icons = labels.map { label ->
+            val tab = compose.onNodeWithContentDescription(label).assertIsDisplayed()
+            if (label == "Переработка") {
+                tab.assertIsSelected()
+                compose.onNodeWithText(label).assertIsDisplayed()
+            } else {
+                tab.assertIsNotSelected()
+                compose.onNodeWithText(label).assertDoesNotExist()
+            }
+            tab.getUnclippedBoundsInRoot()
+        }
+        icons.zipWithNext().forEach { (left, right) ->
+            assertEquals(left.top, right.top)
+            assertTrue(left.right <= right.left)
+        }
+        compose.onNodeWithText("Творог").assertIsDisplayed()
+        capture("journal-tabs")
+        compose.onNodeWithContentDescription("Продажи").performClick()
+        compose.runOnIdle { assertEquals(Page.SALE, target) }
+    }
+
     @Test fun journalSeparatesProductsAndOpensOneBatch() {
         var selected = 0L
         content { RecyclingJournal(listOf(threeProducts(false)), false, { selected = it }, {}, {}) }
@@ -109,12 +143,51 @@ class RecyclingJournalUiTest {
         compose.runOnIdle { assertEquals(34L, selected) }
     }
 
+    private fun showLongJournal(): SemanticsNodeInteraction {
+        val items = List(40) { batch(it + 1L, "Творог №${it + 1}") }
+        content { RecyclingJournal(items, false, {}, {}, {}) }
+        return compose.onNode(hasScrollToIndexAction()).performScrollToIndex(20)
+    }
+
+    @Test fun scrollingTowardStartShowsPassiveSearchOnlyWhileAwayFromTop() {
+        val list = showLongJournal()
+        val field = compose.onNode(hasSetTextAction())
+        field.assertDoesNotExist()
+        list.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -300f) }
+        field.assertIsDisplayed().assertIsNotFocused()
+        compose.onNodeWithContentDescription("Закрыть поиск").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Фильтр").assertIsDisplayed()
+        capture("journal-scroll-search")
+        list.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, 300f) }
+        field.assertDoesNotExist()
+        compose.onNodeWithText("Переработка").assertIsDisplayed()
+        list.performScrollToIndex(1)
+        list.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -10000f) }
+        compose.onNodeWithText("Творог №1").assertIsDisplayed()
+        field.assertDoesNotExist()
+        compose.onNodeWithText("Переработка").assertIsDisplayed()
+    }
+
+    @Test fun tappingPassiveSearchAllowsEditingAndClosing() {
+        val list = showLongJournal()
+        list.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -300f) }
+        compose.onNode(hasSetTextAction()).performClick().assertIsFocused().performTextInput("№37")
+        compose.onNodeWithText("Творог №37").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Закрыть поиск").performClick()
+        compose.onNode(hasSetTextAction()).assertDoesNotExist()
+        compose.onNodeWithText("Переработка").assertIsDisplayed()
+    }
+
     @Test fun journalSearchIncludesHiddenIngredientsAndOpensTheMatchedBatch() {
         var selected = 0L
         content { RecyclingJournal(active + completed, false, { selected = it }, {}, {}) }
         compose.onNodeWithText("Творог").assertIsDisplayed()
         compose.onNodeWithText("Масло").assertDoesNotExist()
+        compose.onNodeWithText("Переработка").assertIsDisplayed()
+        compose.onNode(hasSetTextAction()).assertDoesNotExist()
         capture("journal")
+        compose.onNodeWithContentDescription("Поиск").performClick()
+        capture("journal-open-search")
         compose.onNode(hasSetTextAction()).performTextInput("малин")
         compose.onNodeWithText("Найдена одна партия").assertIsDisplayed()
         compose.onNodeWithText("Творог").assertDoesNotExist()
@@ -123,6 +196,8 @@ class RecyclingJournalUiTest {
         compose.runOnIdle { assertEquals(30L, selected) }
         compose.onNodeWithText("Сбросить поиск").performClick()
         compose.onNodeWithText("Творог").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Закрыть поиск").performClick()
+        compose.onNodeWithText("Переработка").assertIsDisplayed()
     }
 
     @Test fun filtersUseMatchingCountsAndExposeHistory() {
@@ -160,6 +235,7 @@ class RecyclingJournalUiTest {
     @Test fun emptyJournalOpensCreation() {
         var created = false
         content { RecyclingJournal(emptyList(), false, {}, { created = true }, {}) }
+        compose.onNodeWithText("Переработка").assertIsDisplayed()
         compose.onNodeWithText("Пока нет партий").assertIsDisplayed()
         capture("journal-empty")
         compose.onNodeWithText("Добавить переработку").performClick()

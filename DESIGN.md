@@ -9,6 +9,18 @@
 - Use `com.zaroslikov.desing.R` for shared dimensions, icons and strings. In a file that also uses its own resources, import it as `DesingR`.
 - Pass display values, resource IDs and callbacks into shared components. Keep entity mappings, persisted color indices, navigation and screen-specific state in the consuming module.
 
+## Карточки
+
+Общая основа находится в `:desing`, в `components/feature/FermaCards.kt`. Для заголовка и пояснения используйте `FermaCard(title, description, variant = …)`. Для подсказки без заголовка передайте `title = null`. У карточки со сложным содержимым есть вариант `FermaCard(variant = …) { … }`. Передавайте `onClick` только при наличии действия.
+
+| Вариант | Назначение | Оформление |
+| --- | --- | --- |
+| `FermaCardVariant.Base` | Обычная карточка, используется по умолчанию | Белый фон, тонкая рамка, лёгкая тень |
+| `FermaCardVariant.Gradient` | Ключевые показатели и сводки | Зелёный градиент, белый текст |
+| `FermaCardVariant.Warning` | Предупреждение или пояснение | Светло-оранжевый фон, тёмно-оранжевый текст |
+
+Параметры задаёт `FermaCardDefaults`. Радиус и внутренний отступ равны 20 dp. В текстовой карточке заголовок 16 sp и пояснение 14 sp разделены интервалом 4 dp. Высота растёт с содержимым. Для компактных списков допускаются свои отступы. Смысловые цвета категорий, отметки типов записей, ошибки, перетаскиваемые плитки и другие специализированные элементы остаются в модулях функций.
+
 ## Source of truth
 
 Active, 2026-11-04. Scope: task details (`todo/ui/task_details`) and its link/comment sheets. This contract does not redesign the remaining task screens.

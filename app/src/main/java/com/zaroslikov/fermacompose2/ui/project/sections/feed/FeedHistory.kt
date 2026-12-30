@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.components.feature.FermaSearchField
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.repository.FeedAnimal
 import com.zaroslikov.domain.repository.FeedBatch
@@ -40,7 +41,7 @@ internal fun FeedHistory(
     }
     FeedPage("История корма", onBack) {
         LazyColumn(state = listState, contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(18.dp)) {
-            item { FeedSearch(search, "Поиск по корму или животному") { search = it } }
+            item { FermaSearchField(search, { search = it }, "Поиск по корму или животному") }
             if (days.isEmpty()) item {
                 Text(if (search.isBlank()) "Здесь появятся приготовленные партии и выдачи." else "Ничего не найдено",
                     color = FeedMuted)

@@ -26,8 +26,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -78,6 +80,8 @@ import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.desing.components.BaseBottomSheet
 import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardDefaults
 import com.zaroslikov.desing.components.GradientButton
 import com.zaroslikov.desing.components.IconTransaction2
 import com.zaroslikov.desing.components.MessageNoData2
@@ -104,8 +108,9 @@ import com.zaroslikov.desing.theme.violet_9
 import com.zaroslikov.desing.theme.white
 
 @Composable
-fun <T, B> InventoryBody(
+internal fun <T, B> InventoryBody(
     modifier: Modifier = Modifier,
+    listState: LazyListState? = null,
     details: Boolean,
     itemList: List<T>,
     searchList: List<T>,
@@ -125,6 +130,7 @@ fun <T, B> InventoryBody(
     // Значение зависит от высоты FAB конкретного экрана, поэтому задаётся вызывающим;
     // дефолт сохраняет прежнее поведение.
     bottomContentPadding: Dp = 8.dp,
+    journalDays: JournalDays<T>? = null,
     /** Первым элементом списка — например, блок «В переработке» списаний и «Продукции». */
     header: (@Composable () -> Unit)? = null
 ) {
@@ -139,9 +145,11 @@ fun <T, B> InventoryBody(
     if (currentListIsNotEmpty) {
         if (currentList.isNotEmpty())
             InventoryList(
+                listState = listState,
                 modifier = modifier,
                 details = details,
                 itemList = searchList,
+                journalDays = journalDays,
                 brieflyList = searchBrieflyList,
                 detailCard = detailCard,
                 brieflyCard = brieflyCard,
@@ -214,9 +222,11 @@ data class EmptyState(
 
 @Composable
 private fun <T, B> InventoryList(
+    listState: LazyListState?,
     modifier: Modifier = Modifier,
     details: Boolean,
     itemList: List<T>,
+    journalDays: JournalDays<T>?,
     brieflyList: List<B>,
     detailCard: @Composable (Int, T) -> Unit,
     brieflyCard: @Composable (B) -> Unit,
@@ -224,7 +234,8 @@ private fun <T, B> InventoryList(
     header: (@Composable () -> Unit)? = null,
 ) {
     AnimatedContent(
-        targetState = details,
+        targetState = details to listState,
+        contentKey = { it.first },
         transitionSpec = {
 
             val enter = fadeIn(
@@ -251,23 +262,31 @@ private fun <T, B> InventoryList(
             enter togetherWith exit
         },
         label = ""
-    ) { targetDetails ->
-
+    ) { (targetDetails, targetListState) ->
+        val byDay = targetDetails && journalDays != null
         LazyColumn(
-            modifier = modifier,
-            contentPadding = PaddingValues(top = 8.dp, bottom = bottomContentPadding),
-            verticalArrangement = Arrangement.spacedBy(16.dp)
+            state = targetListState ?: rememberLazyListState(),
+            modifier = if (byDay) modifier.fillMaxHeight() else modifier,
+            contentPadding = PaddingValues(
+                top = if (byDay && header == null) journalDayGap else 8.dp,
+                bottom = bottomContentPadding
+            ),
+            verticalArrangement = Arrangement.spacedBy(if (byDay) journalDayGap else 16.dp)
         ) {
             header?.let { item(key = "header") { it() } }
             if (targetDetails) {
-                itemsIndexed(itemList) { index, item ->
+                val row: @Composable (Int, Int, T) -> Unit = { index, lastIndex, item ->
                     Column(
                         verticalArrangement = Arrangement.spacedBy(16.dp)
                     ) {
                         detailCard(index, item)
-                        if (shouldShowAd(index = index, lastIndex = itemList.lastIndex)) AdsCard()
+                        if (shouldShowAd(index = index, lastIndex = lastIndex)) AdsCard()
                     }
-
+                }
+                if (journalDays != null) {
+                    journalDayItems(journalDays, cardSpacing = 16.dp, content = row)
+                } else {
+                    itemsIndexed(itemList) { index, item -> row(index, itemList.lastIndex, item) }
                 }
             } else {
                 itemsIndexed(brieflyList) { index, item ->
@@ -978,12 +997,7 @@ fun ValueStandardCard(
     iconColor: Color,
     boxColor: Color
 ) {
-    BorderCard(
-        borderColor = grey_2,
-        containerColor = white,
-        shape = RoundedCornerShape(16.dp),
-        padding = PaddingValues(17.dp)
-    ) {
+    FermaCard {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -996,8 +1010,8 @@ fun ValueStandardCard(
             Column(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Text(stringResource(titleRes), color = gray_7, style = text_12)
-                Text(value, color = black_2, style = text_16)
+                Text(stringResource(titleRes), style = FermaCardDefaults.titleStyle)
+                Text(value, color = FermaCardDefaults.descriptionColor, style = FermaCardDefaults.descriptionStyle)
             }
         }
     }

@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -63,6 +62,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.components.feature.FermaInlineTextField
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.gray_8
@@ -416,7 +416,7 @@ fun TodoInlineTitleField(
         focusRequester.requestFocus()
         keyboard?.show()
     }
-    BasicTextField(
+    FermaInlineTextField(
         value = value,
         onValueChange = {
             value = it

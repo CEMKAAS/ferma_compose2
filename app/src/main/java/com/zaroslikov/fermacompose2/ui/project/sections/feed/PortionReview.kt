@@ -1,7 +1,6 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.feed
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -17,6 +16,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.repository.*
 import com.zaroslikov.fermacompose2.supportFun.toDrawRes
@@ -32,15 +32,18 @@ internal fun servingCount(remaining: Double, quantity: Double): String {
 
 @Composable
 internal fun PortionValue(label: String, value: String, modifier: Modifier, edit: (() -> Unit)? = null) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, fontSize = 13.sp)
-        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).background(FeedFieldBg, FeedShape)
-            .then(if (edit != null) Modifier.clickable(onClick = edit) else Modifier)
-            .padding(horizontal = 13.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(value, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-            if (edit != null) Icon(Icons.Outlined.Edit, "Изменить режим выдачи", Modifier.size(17.dp), tint = FeedGreen)
+    FermaTextField(
+        value = value,
+        onValueChange = {},
+        label = label,
+        modifier = modifier,
+        readOnly = true,
+        singleLineLabel = false,
+        onClick = edit,
+        trailingIcon = if (edit == null) null else {
+            { Icon(Icons.Outlined.Edit, "Изменить режим выдачи", Modifier.padding(end = 11.dp).size(18.dp), tint = FeedGreen) }
         }
-    }
+    )
 }
 
 @Composable

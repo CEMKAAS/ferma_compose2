@@ -36,8 +36,7 @@ sealed class AnimalCountIntent : BaseIntent {
     data class MalesCountChanged(val value: String) : AnimalCountIntent()
     data class DateClicked(val value: String) : AnimalCountIntent()
     data class NoteChanged(val value: String) : AnimalCountIntent()
-    data class PriceChanged(val value: String) : AnimalCountIntent()
-    data class AutoPriceClicked(val value: Boolean) : AnimalCountIntent()
+    data class PriceChanged(val value: String, val perUnit: Boolean) : AnimalCountIntent()
 
     //Insert Update Delete
     data class DeleteCountPressed(val value: Long) : AnimalCountIntent()

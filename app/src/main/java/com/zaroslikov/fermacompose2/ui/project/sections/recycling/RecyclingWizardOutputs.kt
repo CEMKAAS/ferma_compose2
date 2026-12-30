@@ -1,27 +1,23 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.recycling
 
-import androidx.compose.foundation.background
+import com.zaroslikov.desing.components.feature.FermaSwitch
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.components.feature.FermaFieldPair
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import java.time.LocalDateTime
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.ui.semantics.Role
 
 @Composable
 internal fun WizardOutputs(
@@ -75,7 +71,7 @@ private fun OutputCard(
                     Icon(Icons.Outlined.Close, "Удалить продукт ${output.title}", Modifier.size(18.dp), tint = marengo)
                 }
             }
-            ProcessingPair(1.3f, first = { modifier ->
+            FermaFieldPair(1.3f, first = { modifier ->
                 ProcessingField(output.count, { update(output.withCount(it)) }, "Количество", modifier)
             }, second = { modifier ->
                 ProcessingUnit(output.unit, { update(output.withUnit(it)) }, modifier, output.title)
@@ -86,36 +82,18 @@ private fun OutputCard(
             }, verticalAlignment = Alignment.CenterVertically) {
                 Text("Будет готово позже", Modifier.weight(1f), color = black_2,
                     fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                Switch(output.delayed, null, colors = SwitchDefaults.colors(checkedTrackColor = black_2,
-                    checkedThumbColor = Color.White, uncheckedTrackColor = grey_2, uncheckedBorderColor = grey_2))
+                FermaSwitch(output.delayed, null, accent = black_2)
             }
             if (output.delayed) {
-                Box(Modifier.fillMaxWidth().selectableGroup().background(ghostly_white, RoundedCornerShape(14.dp))
-                    .padding(4.dp)) {
-                    val mode: @Composable (Modifier, Boolean, String) -> Unit = { modifier, relative, text ->
-                        val chosen = output.relative == relative
-                        Box(modifier.selectable(chosen, role = Role.RadioButton) {
-                            update(output.copy(relative = relative, deadline = output.deadline ?: start.plusHours(1)))
-                        }.background(if (chosen) Color.White else Color.Transparent, RoundedCornerShape(12.dp))
-                            .heightIn(min = 40.dp).padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
-                            Text(text, color = if (chosen) black_2 else marengo, fontWeight = FontWeight.SemiBold,
-                                fontSize = 13.sp)
-                        }
+                FermaSegmentedButtons(
+                    options = listOf("Через время", "Дата и время"),
+                    selectedIndex = if (output.relative) 0 else 1,
+                    onSelect = { index ->
+                        update(output.copy(relative = index == 0, deadline = output.deadline ?: start.plusHours(1)))
                     }
-                    if (processingCompact()) {
-                        Column {
-                            mode(Modifier.fillMaxWidth(), true, "Через время")
-                            mode(Modifier.fillMaxWidth(), false, "Дата и время")
-                        }
-                    } else {
-                        Row {
-                            mode(Modifier.weight(1f), true, "Через время")
-                            mode(Modifier.weight(1f), false, "Дата и время")
-                        }
-                    }
-                }
+                )
                 if (output.relative) {
-                    ProcessingPair(first = { modifier ->
+                    FermaFieldPair(first = { modifier ->
                         ProcessingField(output.hours, { if (it.all(Char::isDigit)) update(output.copy(hours = it)) },
                             "Часы", modifier, placeholder = "0")
                     }, second = { modifier ->

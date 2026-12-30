@@ -6,6 +6,7 @@ import com.zaroslikov.domain.models.dto.shared.DomainCountSuffix
 import com.zaroslikov.domain.models.dto.shared.DomainTitleSuffixCategory
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
+import com.zaroslikov.domain.models.list.suffixAllList
 import com.zaroslikov.domain.models.list.suffixPiecesList
 import com.zaroslikov.domain.models.table.DomainSettings
 import com.zaroslikov.domain.models.table.DomainWriteOffTable
@@ -21,6 +22,7 @@ import com.zaroslikov.fermacompose2.base.state.SearchState
 import com.zaroslikov.fermacompose2.base.state.SectionState
 import com.zaroslikov.fermacompose2.base.state.UiState
 import com.zaroslikov.fermacompose2.supportFun.dateToday
+import com.zaroslikov.fermacompose2.supportFun.toSuffixList
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BrieflyItem
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.BottomSheetState
@@ -144,6 +146,21 @@ data class WriteOffPickList(
     /** Продукция, в которую можно переработать сырьё. */
     val productTitles: List<TitleAndSuffixDomain> = emptyList(),
 ) : BasePickList
+
+internal fun WriteOffPickList.templateUnits(
+    title: String?,
+    origin: ProductOrigin?,
+    fixedUnit: Suffix?
+): List<Suffix> {
+    if (fixedUnit != null) return fixedUnit.toSuffixList().distinct()
+    // У старых шаблонов без источника сохраняем все размерности одноимённых товаров.
+    return titles
+        .filter { it.title == title && (origin == null || it.productOrigin == origin) }
+        .map { it.suffix }
+        .ifEmpty { suffixAllList }
+        .flatMap { it.toSuffixList() }
+        .distinct()
+}
 
 data class WriteOffError(
     val isErrorNameTemplate: Boolean = false,

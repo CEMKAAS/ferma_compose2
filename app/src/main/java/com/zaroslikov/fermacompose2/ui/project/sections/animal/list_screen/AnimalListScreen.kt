@@ -1,8 +1,6 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen
 
-import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -10,15 +8,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
@@ -30,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -42,15 +39,14 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.rememberAsyncImagePainter
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.animal.breed.DomainAnimalBreed
 import com.zaroslikov.domain.models.enums.AnimalSpecies
@@ -78,11 +74,9 @@ import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_g_3
 import com.zaroslikov.desing.theme.green_g_4
 import com.zaroslikov.desing.theme.grey
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.animalCard.ArchivePregnancyDialog
-import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.desing.components.BorderCard
 import com.zaroslikov.desing.components.CardClips
 import com.zaroslikov.desing.components.CardFieldNew
@@ -93,20 +87,19 @@ import com.zaroslikov.desing.components.NeonGlowFab
 import com.zaroslikov.fermacompose2.ui.elements.TextField.AnimalNameOutlinedTextNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextAnimalBreedNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.DropdownMenuEdit
-import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedPriceInputNew
+import com.zaroslikov.fermacompose2.ui.elements.TextField.PriceFields
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextAnimalTypeNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCountNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextSexNew
 import com.zaroslikov.fermacompose2.ui.elements.TopAppBarNavigationNew
+import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.Page
 import com.zaroslikov.desing.components.modifierScreenLazy
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
-import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.WarningDeleteBottomSheet
-import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.EmptyState
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.InventoryBody
@@ -134,6 +127,7 @@ fun AnimalListScreen(
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior()
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val listState = key(state.isArchive) { rememberLazyListState() }
     val colors = listOf(animal_1, animal_2)
     val primeColor = animal_2
 
@@ -141,9 +135,10 @@ fun AnimalListScreen(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBarNavigationNew(
+                listState = listState,
+                page = Page.ANIMAL,
                 value = state.textSearch,
-                isGroup = state.isArchive,
-                isAnimal = true,
+                showDetails = state.isArchive,
                 onValueChange = { viewModel.onIntent(AnimalListIntent.SearchChanged(it)) },
                 onClick = { viewModel.onIntent(AnimalListIntent.ArchiveClicked(it)) },
                 scrollBehavior = scrollBehavior,
@@ -170,6 +165,7 @@ fun AnimalListScreen(
             )
         else
             AnimalContainer(
+                listState = listState,
                 modifier = Modifier
                     .modifierScreenLazy(innerPadding),
                 itemList = state.list,
@@ -276,14 +272,13 @@ internal fun AnimalEntryBottomSheet(
         titleEntryRes = R.string.animal_entry_screen_title_entry,
         titleEditRes = R.string.animal_entry_screen_title_edit
     ) {
-        GroupCard(
-            titleRes = R.string.animal_entry_screen_animal,
-            iconOneRes = R.drawable.baseline_pets_24,
-            iconTwoRes = R.drawable.baseline_spoke_24,
-            textOneRes = R.string.ration_button_one,
-            textTwoRes = R.string.ration_button_many,
-            isSecondValue = state.isAnimalGroup,
-            onClick = { onIntent(AnimalListIntent.AnimalGroupClicked(it)) },
+        FermaSegmentedButtons(
+            options = listOf(
+                stringResource(R.string.ration_button_one),
+                stringResource(R.string.ration_button_many)
+            ),
+            selectedIndex = if (state.isAnimalGroup) 1 else 0,
+            onSelect = { onIntent(AnimalListIntent.AnimalGroupClicked(it == 1)) }
         )
         AnimalNameOutlinedTextNew(
             value = state.title,
@@ -341,23 +336,16 @@ internal fun AnimalEntryBottomSheet(
                     onIntent(AnimalListIntent.SexClicked(it))
                 },
             )
-        OutlinedPriceInputNew(
+        PriceFields(
             price = state.price,
-            onPriceChange = {
-                onIntent(AnimalListIntent.PriceChanged(it))
-            },
-            isAutoCalculate = state.isAutoPrice,
-            onAutoCalculate = {
-                onIntent(AnimalListIntent.AutoPriceClicked(it))
-            },
-            isManyCount = state.isAnimalGroup,
             count = state.count,
             countSuffix = state.countSuffix,
             priceAll = state.priceAll,
             priceSuffix = priceSuffix,
-            supportTextRes = if (state.isAnimalGroup) R.string.support_text_type_animals else R.string.support_text_price_animal,
-            supportTextResAutoCal = R.string.support_text_price_animal,
-            tooltipTextResAutoCal = R.string.tooltip_auto_calculate_animal,
+            totalLabelRes = if (state.isAnimalGroup) R.string.purchase_amount else R.string.outlined_text_price,
+            showUnitPrice = state.isAnimalGroup,
+            isAutoPrice = state.isAutoPrice,
+            onPriceChange = { value, perUnit -> onIntent(AnimalListIntent.PriceChanged(value, perUnit)) }
         )
         OutlinedTextDateNew(
             value = state.dateBorn,
@@ -408,6 +396,7 @@ internal fun AnimalEntryBottomSheet(
 @Composable
 private fun AnimalContainer(
     modifier: Modifier = Modifier,
+    listState: LazyListState,
     color: Color,
     details: Boolean,
     isArchiveProject: Boolean,
@@ -422,6 +411,7 @@ private fun AnimalContainer(
     onGroupClick: (Long) -> Unit,
 ) {
     InventoryBody(
+        listState = listState,
         modifier = modifier,
         details = details,
         itemList = itemList,
@@ -720,108 +710,6 @@ fun IconAnimal(
         )
     }
 }
-
-@Composable
-fun GroupCard(
-    @StringRes titleRes: Int,
-    @DrawableRes iconOneRes: Int,
-    @DrawableRes iconTwoRes: Int,
-    @StringRes textOneRes: Int,
-    @StringRes textTwoRes: Int,
-    isSecondValue: Boolean,
-    onClick: (Boolean) -> Unit
-) {
-    BorderCard(
-        modifier = Modifier.fillMaxWidth(),
-        padding = PaddingValues(18.dp),
-        shape = RoundedCornerShape(16.dp),
-        borderColor = green_g_4,
-        containerColor = green_g_3
-    ) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Text(
-                text = stringResource(titleRes),
-                style = text_16
-            )
-            Row(
-                modifier = Modifier.height(IntrinsicSize.Min),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                TypeAnimalCard(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    title = textOneRes,
-                    icon = iconOneRes,
-                    isAnimalGroup = !isSecondValue,
-                    onClick = { onClick(!isSecondValue) }
-                )
-                TypeAnimalCard(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight(),
-                    title = textTwoRes,
-                    icon = iconTwoRes,
-                    isAnimalGroup = isSecondValue,
-                    onClick = { onClick(!isSecondValue) }
-                )
-            }
-        }
-    }
-}
-
-@Composable
-fun TypeAnimalCard(
-    modifier: Modifier = Modifier,
-    onClick: () -> Unit,
-    @StringRes title: Int,
-    @DrawableRes icon: Int,
-    isAnimalGroup: Boolean
-) {
-    val colors = if (isAnimalGroup) Triple(animal_1, Color.White, animal_1)
-    else Triple(Color.White, dark, grey_2)
-
-    val shape = RoundedCornerShape(14.dp)
-    Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .clickable { onClick() },
-        shape = shape,
-        colors = CardDefaults.cardColors(
-            containerColor = colors.first
-        ),
-        border = BorderStroke(
-            width = 1.dp,
-            color = colors.third
-        )
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(10.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Icon(
-                painterResource(icon),
-                contentDescription = null,
-                tint = colors.second
-            )
-            Text(
-                text = stringResource(title),
-                style = text_14,
-                color = colors.second,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth()
-            )
-        }
-    }
-}
-
 
 /** Две FAB (объединение + добавление) не должны перекрывать последнюю карточку. */
 private val TWO_FAB_BOTTOM_PADDING = 140.dp

@@ -81,7 +81,8 @@ import com.zaroslikov.desing.components.EmptyBookmark
 import com.zaroslikov.desing.components.GradientButton
 import com.zaroslikov.desing.components.IconTransaction2
 import com.zaroslikov.desing.components.NeonGlowFab
-import com.zaroslikov.desing.components.BaseOutlinedTextNew3
+import com.zaroslikov.desing.components.BaseOutlinedTextNew
+import com.zaroslikov.desing.components.keyboardOptionsNextNumber
 import com.zaroslikov.desing.components.TopAppBarBack
 import com.zaroslikov.desing.components.modifierScreen
 import com.zaroslikov.desing.theme.text_12
@@ -218,6 +219,8 @@ fun BookmarkScreen(
                 enabledTwo = state.completeState.isEnabledCompleteButtonTwo,
                 onIntent = viewModel::onIntent,
                 chicksPrice = state.completeState.chicksPrice,
+                pricePerChick = state.completeState.pricePerChick,
+                chicksTotal = state.completeState.chicksTotal,
                 currencySuffix = state.currencySuffix
             )
         if (state.isOpenEarlyCompleteIncubationBottomSheet)
@@ -313,7 +316,6 @@ private fun MainCard(
     note: String
 ) {
     BigColorCard(
-        glowColor = orang_15,
         colors = listOf(orang_9, orang_15),
     ) {
         Row(
@@ -648,11 +650,12 @@ private fun CurrentParameter(
                 )
                 Text(stringResource(titleRes), style = text_14, color = marengo)
             }
-            BaseOutlinedTextNew3(
+            BaseOutlinedTextNew(
                 value = value,
                 onValueChange = onValueChange,
                 intResSup = R.string.is_empty,
-                dividerColor = iconBackgroundColor,
+                maxLength = 5,
+                keyboardOptions = keyboardOptionsNextNumber(),
                 readOnly = isAuto
             )
             Text(
@@ -671,7 +674,6 @@ private fun OvoscopCard(
     onClick: () -> Unit
 ) {
     BigColorCard(
-        glowColor = violet_14,
         colors = listOf(violet_13, violet_14),
         padding = PaddingValues(20.dp)
     ) {

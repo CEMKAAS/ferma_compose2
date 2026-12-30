@@ -1,22 +1,9 @@
 package com.zaroslikov.assistant.ui.components
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExposedDropdownMenu
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
-import com.zaroslikov.assistant.nlu.Units
-import com.zaroslikov.domain.models.enums.Suffix
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -26,45 +13,55 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenu
+import androidx.compose.material3.ExposedDropdownMenuAnchorType
+import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SheetValue
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.assistant.R
 import com.zaroslikov.assistant.nlu.ParsedCommand
+import com.zaroslikov.assistant.nlu.Units
 import com.zaroslikov.assistant.ui.chat.ActionEditForm
 import com.zaroslikov.assistant.ui.chat.parsedDate
-import com.zaroslikov.assistant.util.toInputDouble
 import com.zaroslikov.assistant.ui.theme.black_2
-import com.zaroslikov.assistant.ui.theme.error_base
 import com.zaroslikov.assistant.ui.theme.gray_6
 import com.zaroslikov.assistant.ui.theme.gray_7
-import com.zaroslikov.assistant.ui.theme.gray_8
 import com.zaroslikov.assistant.ui.theme.green_6
-import com.zaroslikov.assistant.ui.theme.green_8
-import com.zaroslikov.assistant.ui.theme.green_shamrock
-import com.zaroslikov.assistant.ui.theme.marengo
 import com.zaroslikov.assistant.ui.theme.textBold_16
 import com.zaroslikov.assistant.ui.theme.textBold_20
-import com.zaroslikov.assistant.ui.theme.text_14
 import com.zaroslikov.assistant.ui.theme.text_16
 import com.zaroslikov.assistant.ui.theme.white
+import com.zaroslikov.assistant.util.toInputDouble
+import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.components.FermaDatePickerDialog
+import com.zaroslikov.desing.components.feature.FermaFieldIcon
+import com.zaroslikov.desing.components.feature.FermaFieldIconButton
+import com.zaroslikov.desing.components.feature.FermaFieldPair
+import com.zaroslikov.desing.components.feature.FermaPriceFields
+import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.domain.models.enums.Suffix
 
 /** Ошибка числового поля: пусто и обязательно → «Заполните поле», не число → «Введите число». */
-private enum class FieldError { EMPTY, NUMBER, DATE }
+private enum class FieldError(@StringRes val message: Int) {
+    EMPTY(R.string.assistant_edit_error_empty),
+    NUMBER(R.string.assistant_edit_error_number),
+    DATE(R.string.assistant_edit_date_hint)
+}
 
 private fun numberError(value: String, required: Boolean): FieldError? {
     if (value.isBlank()) return if (required) FieldError.EMPTY else null
@@ -98,6 +95,14 @@ fun ActionEditSheet(
         enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
     )
     val command = form.command
+    var showCalendar by remember(form.messageId) { mutableStateOf(false) }
+    if (showCalendar) {
+        FermaDatePickerDialog(
+            value = form.date,
+            onDismissRequest = { showCalendar = false },
+            onDateSelected = { onChange(form.copy(date = it)) }
+        )
+    }
 
     // Ошибки по полям; null — поле в порядке или не показывается для этой команды
     val titleError = if (command is ParsedCommand.AddAnimal) null else textError(form.title)
@@ -124,6 +129,7 @@ fun ActionEditSheet(
         sheetState = sheetState,
         containerColor = white
     ) {
+        val focusManager = LocalFocusManager.current
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -135,98 +141,118 @@ fun ActionEditSheet(
         ) {
             Text(text = stringResource(R.string.assistant_edit_title), style = textBold_20, color = black_2)
 
+            val sentenceKeyboard = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
             if (command is ParsedCommand.AddAnimal) {
-                EditTextField(
+                FermaTextField(
                     value = form.animalType,
                     onValueChange = { onChange(form.copy(animalType = it)) },
                     label = stringResource(R.string.assistant_edit_animal_type),
-                    error = animalTypeError
+                    placeholder = stringResource(DesingR.string.field_enter_animal_type),
+                    singleLineLabel = false,
+                    isError = animalTypeError != null,
+                    errorText = animalTypeError?.let { stringResource(it.message) },
+                    keyboardOptions = sentenceKeyboard
                 )
-                EditTextField(
+                FermaTextField(
                     value = form.animalName,
                     onValueChange = { onChange(form.copy(animalName = it)) },
                     label = stringResource(R.string.assistant_edit_animal_name),
-                    error = animalNameError
+                    placeholder = stringResource(DesingR.string.field_enter_animal_name),
+                    singleLineLabel = false,
+                    isError = animalNameError != null,
+                    errorText = animalNameError?.let { stringResource(it.message) },
+                    keyboardOptions = sentenceKeyboard
                 )
-                EditTextField(
+                FermaTextField(
                     value = form.count,
                     onValueChange = { onChange(form.copy(count = it)) },
                     label = stringResource(R.string.assistant_edit_count),
-                    error = countError,
-                    keyboardType = KeyboardType.Number
+                    placeholder = stringResource(DesingR.string.field_number_hint),
+                    singleLineLabel = false,
+                    isError = countError != null,
+                    errorText = countError?.let { stringResource(it.message) },
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)
                 )
-                EditTextField(
-                    value = form.price,
-                    onValueChange = { onChange(form.copy(price = it)) },
-                    label = stringResource(R.string.assistant_edit_animal_price),
-                    error = priceError,
-                    keyboardType = KeyboardType.Decimal
-                )
+                EditPriceFields(form, priceError, onChange)
             } else {
-                EditTextField(
+                FermaTextField(
                     value = form.title,
                     onValueChange = { onChange(form.copy(title = it)) },
                     label = stringResource(R.string.assistant_edit_name),
-                    error = titleError
+                    placeholder = stringResource(DesingR.string.field_enter_name),
+                    isError = titleError != null,
+                    errorText = titleError?.let { stringResource(it.message) },
+                    keyboardOptions = sentenceKeyboard
                 )
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.Top
-                ) {
-                    EditTextField(
-                        value = form.count,
-                        onValueChange = { onChange(form.copy(count = it)) },
-                        label = stringResource(R.string.assistant_edit_count),
-                        error = countError,
-                        keyboardType = KeyboardType.Decimal,
-                        modifier = Modifier.weight(1f)
-                    )
-                    UnitDropdown(
-                        selected = form.unitSuffix,
-                        onSelect = { onChange(form.copy(unitSuffix = it, unitLabel = Units.label(it))) },
-                        modifier = Modifier.width(132.dp)
-                    )
-                }
+                FermaFieldPair(
+                    firstWeight = 1.25f,
+                    first = { modifier ->
+                        FermaTextField(
+                            value = form.count,
+                            onValueChange = { onChange(form.copy(count = it)) },
+                            label = stringResource(R.string.assistant_edit_count),
+                            placeholder = stringResource(DesingR.string.field_number_hint),
+                            singleLineLabel = false,
+                            isError = countError != null,
+                            errorText = countError?.let { stringResource(it.message) },
+                            modifier = modifier,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)
+                        )
+                    },
+                    second = { modifier ->
+                        UnitDropdown(
+                            selected = form.unitSuffix,
+                            onSelect = { onChange(form.copy(unitSuffix = it, unitLabel = Units.label(it))) },
+                            modifier = modifier
+                        )
+                    }
+                )
                 if (command is ParsedCommand.AddSale || command is ParsedCommand.AddExpense) {
-                    EditTextField(
-                        value = form.price,
-                        onValueChange = { onChange(form.copy(price = it)) },
-                        label = stringResource(R.string.assistant_edit_price),
-                        error = priceError,
-                        keyboardType = KeyboardType.Decimal
-                    )
-                    PriceModeToggle(
-                        perUnit = form.priceIsPerUnit,
-                        onChange = { onChange(form.copy(priceIsPerUnit = it)) }
-                    )
+                    EditPriceFields(form, priceError, onChange)
                 }
                 if (command is ParsedCommand.AddSale)
-                    EditTextField(
+                    FermaTextField(
                         value = form.buyer,
                         onValueChange = { onChange(form.copy(buyer = it)) },
-                        label = stringResource(R.string.assistant_edit_buyer)
+                        label = stringResource(R.string.assistant_edit_buyer),
+                        placeholder = stringResource(DesingR.string.field_enter_buyer),
+                        singleLineLabel = false,
+                        keyboardOptions = sentenceKeyboard
                     )
                 if (command is ParsedCommand.AddExpense)
-                    EditTextField(
+                    FermaTextField(
                         value = form.category,
                         onValueChange = { onChange(form.copy(category = it)) },
-                        label = stringResource(R.string.assistant_edit_category)
+                        label = stringResource(R.string.assistant_edit_category),
+                        placeholder = stringResource(DesingR.string.field_enter_category),
+                        singleLineLabel = false,
+                        keyboardOptions = sentenceKeyboard
                     )
             }
 
-            EditTextField(
+            FermaTextField(
                 value = form.date,
                 onValueChange = { onChange(form.copy(date = it)) },
                 label = stringResource(R.string.assistant_edit_date),
                 placeholder = stringResource(R.string.assistant_edit_date_hint),
-                error = dateError
+                trailingIcon = {
+                    FermaFieldIconButton(FermaFieldIcon.Date, stringResource(DesingR.string.field_open_calendar)) {
+                        focusManager.clearFocus()
+                        showCalendar = true
+                    }
+                },
+                isError = dateError != null,
+                errorText = dateError?.let { stringResource(it.message) },
+                keyboardOptions = sentenceKeyboard
             )
-            EditTextField(
+            FermaTextField(
                 value = form.note,
                 onValueChange = { onChange(form.copy(note = it)) },
                 label = stringResource(R.string.assistant_edit_note),
-                singleLine = false
+                placeholder = stringResource(DesingR.string.field_add_details),
+                singleLine = false,
+                minLines = 2,
+                keyboardOptions = sentenceKeyboard
             )
 
             Button(
@@ -250,92 +276,24 @@ fun ActionEditSheet(
     }
 }
 
-/** Переключатель «За единицу / Сумма» для цены продажи и расхода. */
 @Composable
-private fun PriceModeToggle(perUnit: Boolean, onChange: (Boolean) -> Unit) {
-    val options = listOf(
-        stringResource(R.string.assistant_edit_price_per_unit),
-        stringResource(R.string.assistant_edit_price_total)
-    )
-    val selectedIndex = if (perUnit) 0 else 1
-    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-        options.forEachIndexed { index, option ->
-            SegmentedButton(
-                selected = index == selectedIndex,
-                onClick = { onChange(index == 0) },
-                shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
-                colors = SegmentedButtonDefaults.colors(
-                    activeContainerColor = green_8,
-                    activeContentColor = green_shamrock,
-                    activeBorderColor = green_6,
-                    inactiveContainerColor = white,
-                    inactiveContentColor = marengo,
-                    inactiveBorderColor = gray_8
-                ),
-                label = {
-                    Text(
-                        text = option,
-                        style = text_14,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            )
-        }
-    }
-}
-
-/** Поле шторки с подписью, текстом ошибки под полем и необязательным суффиксом единицы. */
-@Composable
-private fun EditTextField(
-    value: String,
-    onValueChange: (String) -> Unit,
-    label: String,
-    error: FieldError? = null,
-    keyboardType: KeyboardType = KeyboardType.Text,
-    suffix: String = "",
-    placeholder: String? = null,
-    singleLine: Boolean = true,
-    modifier: Modifier = Modifier.fillMaxWidth()
-) {
-    val errorText = when (error) {
-        FieldError.DATE -> stringResource(R.string.assistant_edit_date_hint)
-        FieldError.EMPTY -> stringResource(R.string.assistant_edit_error_empty)
-        FieldError.NUMBER -> stringResource(R.string.assistant_edit_error_number)
-        null -> null
-    }
-    OutlinedTextField(
-        value = value,
-        onValueChange = onValueChange,
-        modifier = modifier,
-        label = { Text(text = label) },
-        placeholder = placeholder?.let { { Text(text = it, color = gray_7) } },
-        suffix = if (suffix.isNotBlank()) {
-            { Text(text = suffix, style = text_16, color = gray_7) }
-        } else null,
-        isError = errorText != null,
-        supportingText = errorText?.let { { Text(text = it) } },
-        singleLine = singleLine,
-        minLines = if (singleLine) 1 else 2,
-        textStyle = text_16,
-        keyboardOptions = KeyboardOptions(
-            capitalization = if (keyboardType == KeyboardType.Text)
-                KeyboardCapitalization.Sentences else KeyboardCapitalization.None,
-            keyboardType = keyboardType
-        ),
-        shape = RoundedCornerShape(12.dp),
-        colors = OutlinedTextFieldDefaults.colors(
-            focusedBorderColor = green_6,
-            unfocusedBorderColor = gray_8,
-            focusedLabelColor = green_shamrock,
-            cursorColor = green_shamrock,
-            errorBorderColor = error_base,
-            errorLabelColor = error_base,
-            errorSupportingTextColor = error_base,
-            focusedContainerColor = white,
-            unfocusedContainerColor = white,
-            errorContainerColor = white
-        )
+private fun EditPriceFields(form: ActionEditForm, error: FieldError?, onChange: (ActionEditForm) -> Unit) {
+    val unit = if (form.command is ParsedCommand.AddAnimal) Suffix.HEADS else form.unitSuffix
+    FermaPriceFields(
+        price = form.price,
+        isPerUnit = form.priceIsPerUnit,
+        count = form.count,
+        totalLabel = stringResource(when (form.command) {
+            is ParsedCommand.AddSale -> R.string.assistant_sale_amount
+            is ParsedCommand.AddAnimal -> R.string.assistant_animal_amount
+            else -> R.string.assistant_edit_price_total
+        }),
+        unitLabel = if (unit == Suffix.HEADS) stringResource(DesingR.string.price_per_head)
+            else stringResource(DesingR.string.price_per_unit, Units.label(unit)),
+        onPriceChange = { value, perUnit -> onChange(form.copy(price = value, priceIsPerUnit = perUnit)) },
+        currency = form.currencyLabel,
+        errorText = error?.let { stringResource(it.message) },
+        maxFractionDigits = 64
     )
 }
 
@@ -359,23 +317,13 @@ private fun UnitDropdown(
         onExpandedChange = { expanded = it },
         modifier = modifier
     ) {
-        OutlinedTextField(
+        FermaTextField(
             value = Units.label(selected),
             onValueChange = {},
             readOnly = true,
-            singleLine = true,
-            label = { Text(text = stringResource(R.string.assistant_edit_unit)) },
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            textStyle = text_16,
-            modifier = Modifier
-                .fillMaxWidth()
-                .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable, enabled = true),
-            colors = OutlinedTextFieldDefaults.colors(
-                focusedBorderColor = green_6,
-                unfocusedBorderColor = gray_8,
-                focusedTextColor = black_2,
-                unfocusedTextColor = black_2
-            )
+            label = stringResource(R.string.assistant_edit_unit),
+            fieldIcon = FermaFieldIcon.Dropdown,
+            modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
         )
         ExposedDropdownMenu(
             expanded = expanded,

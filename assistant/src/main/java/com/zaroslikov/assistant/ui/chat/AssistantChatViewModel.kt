@@ -588,12 +588,12 @@ class AssistantChatViewModel @Inject constructor(
             is ParsedCommand.AddAnimal -> ActionEditForm(
                 messageId, c,
                 animalName = c.name.orEmpty(), animalType = c.type.orEmpty(), count = c.count.toString(), unitLabel = "гол",
-                price = ((prepared as? PendingAction.Farm)?.value?.change as? FarmChange.Animal)?.total?.toDouble()?.assistantFormat().orEmpty(),
-                priceIsPerUnit = false,
+                price = (c.purchaseRate ?: c.priceTotal)?.assistantFormat().orEmpty(),
+                priceIsPerUnit = c.purchaseRate != null,
                 date = RuDates.display(c.date), note = c.note.orEmpty()
             )
         }
-        sendIntent(AssistantChatIntent.EditFormChanged(form))
+        sendIntent(AssistantChatIntent.EditFormChanged(form.copy(currencyLabel = ctx?.currency?.let(Units::label))))
     }
 
     private fun saveEdit(form: ActionEditForm) {
@@ -654,8 +654,9 @@ class AssistantChatViewModel @Inject constructor(
 
             is ParsedCommand.AddAnimal -> {
                 val type = form.animalType.trim()
-                val previous = (prepared as? PendingAction.Farm)?.value?.change as? FarmChange.Animal ?: return
+                if ((prepared as? PendingAction.Farm)?.value?.change !is FarmChange.Animal) return
                 val heads = form.count.trim().toInt()
+                val rate = price?.takeIf { form.priceIsPerUnit }
                 c.copy(
                     name = form.animalName.trim().ifEmpty { null },
                     type = type,
@@ -664,8 +665,8 @@ class AssistantChatViewModel @Inject constructor(
                     sex = AnimalSpecies.sexOf(type) ?: c.sex,
                     count = heads,
                     date = date,
-                    priceTotal = price,
-                    purchaseRate = c.purchaseRate?.takeIf { heads == previous.count && price == previous.total?.toDouble() },
+                    priceTotal = rate?.times(heads) ?: price,
+                    purchaseRate = rate,
                     note = note
                 )
             }

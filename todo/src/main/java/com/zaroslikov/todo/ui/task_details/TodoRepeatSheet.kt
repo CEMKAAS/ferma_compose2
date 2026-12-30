@@ -1,5 +1,6 @@
 package com.zaroslikov.todo.ui.task_details
 
+import com.zaroslikov.desing.components.feature.FermaSwitch
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
@@ -11,8 +12,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.components.feature.FermaFieldIcon
+import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.components.feature.formatFieldDate
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.error_base
 import com.zaroslikov.desing.theme.gray_7
@@ -21,13 +27,11 @@ import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.text_16
-import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.TodoRepeatPeriod
 import com.zaroslikov.todo.ui.components.TodoBottomSheet
 import com.zaroslikov.todo.ui.components.TodoDatePickerDialog
 import com.zaroslikov.todo.ui.components.titleRes
-import com.zaroslikov.todo.util.isoToDisplay
 
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
@@ -71,14 +75,21 @@ internal fun TodoRepeatSheet(draft: TodoRepeatDraft, dueDate: String, onIntent: 
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.todo_repeat_forever), style = text_16, color = black_2,
                     modifier = Modifier.weight(1f))
-                Switch(checked = draft.endDate == null,
+                FermaSwitch(checked = draft.endDate == null,
                     onCheckedChange = { onIntent(TodoTaskDetailsIntent.RepeatEndChange(if (it) null else dueDate)) },
-                    colors = SwitchDefaults.colors(checkedThumbColor = white, checkedTrackColor = green_shamrock))
+                    accent = green_shamrock)
             }
             if (draft.endDate != null) {
-                OutlinedButton(onClick = { showDate = true }, modifier = Modifier.fillMaxWidth()) {
-                    Text(isoToDisplay(draft.endDate), color = green_shamrock)
-                }
+                val endLabel = stringResource(R.string.todo_repeat_end)
+                FermaTextField(
+                    modifier = Modifier.semantics { contentDescription = endLabel },
+                    value = formatFieldDate(draft.endDate),
+                    onValueChange = {},
+                    label = stringResource(R.string.todo_due_date),
+                    fieldIcon = FermaFieldIcon.Date,
+                    isError = draft.hasError,
+                    onClick = { showDate = true }
+                )
             }
             if (draft.hasError) Text(stringResource(R.string.todo_repeat_error_end), color = error_base, style = text_14)
         }

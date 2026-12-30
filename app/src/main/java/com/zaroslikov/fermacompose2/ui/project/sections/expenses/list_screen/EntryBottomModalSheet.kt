@@ -4,7 +4,6 @@ import android.util.Log
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -31,6 +30,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardVariant
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
@@ -45,20 +47,17 @@ import com.zaroslikov.desing.theme.blue_8
 import com.zaroslikov.desing.theme.blue_9
 import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_11
 import com.zaroslikov.desing.theme.green_13
-import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_9
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.price_green_2
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.desing.components.BorderCard
-import com.zaroslikov.desing.components.ButtonForGroupButtons
-import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedCountInputNew
+import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCountNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedNumberNew
-import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedPriceInputNew
+import com.zaroslikov.fermacompose2.ui.elements.TextField.PriceFields
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCategoryNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
@@ -68,11 +67,9 @@ import com.zaroslikov.fermacompose2.ui.elements.WarehouseCountCard
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.desing.theme.text_18
-import com.zaroslikov.desing.components.GroupButton
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
-import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedSwitch
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextTemplate
-import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
+import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.TemplateEditorPicker
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.WarningCard2
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.EntryBottomSheet
 import com.zaroslikov.desing.theme.violet_1
@@ -121,108 +118,86 @@ fun ExpensesEntryBottomSheet(
     ) {
         if (!product.isEntry && isTemplate)
             WarningCard2()
-        if (isTemplate)
+        if (isTemplate) {
             OutlinedTextTemplate(
                 value = state.template.name,
                 onValueChange = { onIntent(ExpensesListIntent.NameTemplateChanged(it)) },
                 isError = errors.isErrorNameTemplate,
             )
-        OutlinedTextTitleAddNew(
-            value = product.title,
-            onValueChange = {
-                onIntent(ExpensesListIntent.TitleChanged(it))
-            },
-            onValueChangeSuffix = {
-                onIntent(ExpensesListIntent.TitleAndSuffixClicked(it.first, it.second))
-            },
-            titleList = state.pickList.titles,
-            isErrorTitle = errors.isErrorTitle,
-            isErrorSlash = errors.isErrorSlash,
-            readOnly = product.hasIndicators,
-            enable = !product.hasIndicators,
-            isBorderCard = true,
-            isNecessarily = !template.isTitle,
-            isShowSwitch = isTemplate,
-            checked = template.isTitle,
-            onCheckedChange = { onIntent(ExpensesListIntent.TitleTemplateChanged(it)) },
-        )
-        OutlinedCountInputNew(
-            count = product.count,
-            countSuffixList = product.suffixList,
-            onCountChange = { onIntent(ExpensesListIntent.CountChanged(it)) },
-            countSuffix = product.countSuffix,
+            TemplateEditorPicker(
+                fields = template,
+                titleRes = R.string.template_ask_on_purchase,
+                onTitleChange = { onIntent(ExpensesListIntent.TitleTemplateChanged(it)) },
+                onCountChange = { onIntent(ExpensesListIntent.CountTemplateChanged(it)) },
+                onSuffixChange = { onIntent(ExpensesListIntent.SuffixTemplateClicked(it)) },
+                onPriceChange = { onIntent(ExpensesListIntent.PriceTemplateClicked(it)) },
+                onCategoryChange = { onIntent(ExpensesListIntent.CategoryTemplateChanged(it)) },
+                onDateChange = { onIntent(ExpensesListIntent.DateTemplateChanged(it)) },
+                onNoteChange = { onIntent(ExpensesListIntent.NoteTemplateChanged(it)) },
+                onMultiProjectChange = { onIntent(ExpensesListIntent.MultiProjectTemplateChanged(it)) },
+            )
+        }
+        if (!isTemplate || !template.isTitle) {
+            OutlinedTextTitleAddNew(
+                value = product.title,
+                onValueChange = {
+                    onIntent(ExpensesListIntent.TitleChanged(it))
+                },
+                onValueChangeSuffix = {
+                    onIntent(ExpensesListIntent.TitleAndSuffixClicked(it.first, it.second))
+                },
+                titleList = state.pickList.titles,
+                isErrorTitle = errors.isErrorTitle,
+                isErrorSlash = errors.isErrorSlash,
+                readOnly = product.hasIndicators,
+                enable = !product.hasIndicators,
+                isNecessarily = !template.isTitle
+            )
+        }
+        OutlinedTextCountNew(
+            value = if (isTemplate && template.isCount) null else product.count,
+            onValueChange = { onIntent(ExpensesListIntent.CountChanged(it)) },
+            suffix = if (isTemplate && template.isSuffix) null else product.countSuffix,
+            suffixList = product.suffixList,
             onSuffixChange = { onIntent(ExpensesListIntent.SuffixClicked(it)) },
             enabled = !product.hasIndicators,
-            isAutoCalculate = false,
-            onAutoCalculate = {},
-            weight = "",
-            weightSuffix = Suffix.KILOGRAM,
-            weightAll = "",
-            weightAllSuffix = Suffix.KILOGRAM,
             isError = errors.isErrorCount,
-            isShowSwitchForValue = isTemplate,
-            checkedForValue = template.isCount,
-            onCheckedForValueChange = { onIntent(ExpensesListIntent.CountTemplateChanged(it)) },
-
-            isShowSwitchForSuffix = isTemplate,
-            checkedForSuffix = template.isSuffix,
-            onCheckedForSuffixChange = { onIntent(ExpensesListIntent.SuffixTemplateClicked(it)) },
+            isNecessarily = !isTemplate || !template.isCount
         )
         if (!product.hasIndicators && !isTemplate)
             WarehouseCountCard(
                 title = product.title,
                 warehouseList = state.pickList.warehouseList
             )
-        OutlinedPriceInputNew(
-            price = product.price,
-            onPriceChange = {
-                onIntent(ExpensesListIntent.PriceChanged(it))
-            },
-            isAutoCalculate = product.isAutoPrice,
-            onAutoCalculate = {
-                onIntent(ExpensesListIntent.AutoPriceClicked(it))
-            },
-            isManyCount = true,
-            isError = errors.isErrorPrice,
-            isNecessarily = !template.isPrice,
-            count = if (template.isCount) "" else product.count,
-            countSuffix = if (template.isSuffix) Suffix.NO else product.countSuffix,
-            priceAll =  if (template.isCount) "-" else product.priceAll,
-            priceSuffix = product.priceSuffix,
-            supportTextRes = R.string.support_text_price_expenses_all,
-            supportTextResAutoCal = R.string.support_text_price_expenses_one,
-            tooltipTextResAutoCal = R.string.expenses_entry_screen_auto_calculate,
-
-            isShowSwitch = isTemplate,
-            checked = template.isPrice,
-            onCheckedChange = { onIntent(ExpensesListIntent.PriceTemplateClicked(it)) },
-        )
-        OutlinedTextCategoryNew(
-            value = product.category,
-            onValueChange = {
-                onIntent(ExpensesListIntent.CategoryChanged(it))
-            },
-            titleList = state.pickList.categories,
-
-            isShowSwitch = isTemplate,
-            checked = template.isCategory,
-            onCheckedChange = { onIntent(ExpensesListIntent.CategoryTemplateChanged(it)) },
-        )
+        if (!isTemplate || !template.isPrice) {
+            PriceFields(
+                price = product.price,
+                priceAll = product.priceAll,
+                isAutoPrice = product.isAutoPrice,
+                count = if (template.isCount) "" else product.count,
+                countSuffix = if (template.isSuffix) Suffix.NO else product.countSuffix,
+                priceSuffix = product.priceSuffix,
+                totalLabelRes = R.string.purchase_amount,
+                isError = errors.isErrorPrice,
+                onPriceChange = { value, perUnit -> onIntent(ExpensesListIntent.PriceChanged(value, perUnit)) },
+                enabled = !template.isPrice
+            )
+        }
+        if (!isTemplate || !template.isCategory) {
+            OutlinedTextCategoryNew(
+                value = product.category,
+                onValueChange = {
+                    onIntent(ExpensesListIntent.CategoryChanged(it))
+                },
+                titleList = state.pickList.categories
+            )
+        }
         if (!product.hasIndicators && !isTemplate)
             OutlinedTextDateNew(
                 value = product.date,
                 onValueChange = {
                     onIntent(ExpensesListIntent.DateClicked(it))
                 }
-            )
-
-        if (isTemplate)
-            OutlinedSwitch(
-                checked = template.isDate,
-                onCheckedChange = { onIntent(ExpensesListIntent.DateTemplateChanged(it)) },
-                leadingIconRes = DesingR.drawable.baseline_calendar_month_24,
-                labelIntRes = R.string.outlined_text_current_date,
-                supportingText = R.string.support_text_current_date,
             )
         if (!product.hasIndicators && state.pickList.animalList2.isNotEmpty() && !isTemplate)
             AdditionalFunction(
@@ -248,20 +223,14 @@ fun ExpensesEntryBottomSheet(
                     )
                 }
             )
-        OutlinedTextNoteNew(
-            value = product.note,
-            onValueChange = {
-                onIntent(ExpensesListIntent.NoteChanged(it))
-            },
-            isShowSwitch = isTemplate,
-            checked = template.isNote,
-            onCheckedChange = { onIntent(ExpensesListIntent.NoteTemplateChanged(it)) },
-        )
-        if (isTemplate)
-            OutlinedSwitch(
-                checked = template.isMultiProjectTemplate,
-                onCheckedChange = { onIntent(ExpensesListIntent.MultiProjectTemplateChanged(it)) }
+        if (!isTemplate || !template.isNote) {
+            OutlinedTextNoteNew(
+                value = product.note,
+                onValueChange = {
+                    onIntent(ExpensesListIntent.NoteChanged(it))
+                }
             )
+        }
     }
 }
 
@@ -276,15 +245,10 @@ private fun AdditionalFunction(
     onSliderChange: (Pair<Long, Double>) -> Unit,
     onValueChange: (Pair<Long, String>) -> Unit
 ) {
-    WarningCard(
-        colorBackground = blue_3,
-        colorBorder = blue_9,
-        colorIcon = blue_1,
-        colorTitle = black_2,
-        colorText = marengo,
-        icon = R.drawable.baseline_pets_24,
-        title = R.string.expenses_screen_cost_allocation_title,
-        text = R.string.expenses_screen_cost_allocation_text
+    FermaCard(
+        title = stringResource(R.string.expenses_screen_cost_allocation_title),
+        description = stringResource(R.string.expenses_screen_cost_allocation_text),
+        variant = FermaCardVariant.Warning
     )
     ChoiceAnimalCard(
         animalList = animalList,
@@ -292,7 +256,7 @@ private fun AdditionalFunction(
     )
     if (animalList.any { it.ps }) {
         ChoiceMode(
-            isTemplatesPlan = isPercent,
+            isPercent = isPercent,
             onValueChange = onPercentClicked,
             onEquallyClick = onEquallyClick
         )
@@ -374,7 +338,7 @@ private fun ChoiceAnimalCard(
 
 @Composable
 private fun ChoiceMode(
-    isTemplatesPlan: Boolean,
+    isPercent: Boolean,
     onValueChange: (Boolean) -> Unit,
     onEquallyClick: () -> Unit
 ) {
@@ -385,38 +349,16 @@ private fun ChoiceMode(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            modifier = Modifier.weight(1f)
-        ) {
-            GroupButton {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    val (textColor, backgroundColor) =
-                        if (isTemplatesPlan) white to blue_4
-                        else marengo to gray_6
-
-                    val (textColorTwo, backgroundColorTwo) =
-                        if (!isTemplatesPlan) white to green_6
-                        else marengo to gray_6
-
-                    ButtonForGroupButtons(
-                        modifier = Modifier.weight(1f),
-                        text = R.string.expenses_screen_percents,
-                        backgroundColor = backgroundColor,
-                        textColor = textColor
-                    ) { onValueChange(!isTemplatesPlan) }
-
-                    ButtonForGroupButtons(
-                        modifier = Modifier.weight(1f),
-                        text = R.string.expenses_screen_by_hand,
-                        backgroundColor = backgroundColorTwo,
-                        textColor = textColorTwo
-                    ) { onValueChange(!isTemplatesPlan) }
-                }
-            }
-        }
+        FermaSegmentedButtons(
+            modifier = Modifier.weight(1f),
+            options = listOf(
+                stringResource(R.string.expenses_screen_percents),
+                stringResource(R.string.expenses_screen_by_hand)
+            ),
+            selectedIndex = if (isPercent) 0 else 1,
+            onSelect = { onValueChange(it == 0) },
+            compact = true
+        )
         BorderCard(
             modifier = Modifier.fillMaxHeight(),
             padding = PaddingValues(horizontal = 12.dp),

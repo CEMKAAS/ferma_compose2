@@ -43,8 +43,7 @@ sealed class ExpensesListIntent : BaseIntent {
     data class SuffixClicked(val value: Suffix) : ExpensesListIntent()
 
 
-    data class AutoPriceClicked(val value: Boolean) : ExpensesListIntent()
-    data class PriceChanged(val value: String) : ExpensesListIntent()
+    data class PriceChanged(val value: String, val perUnit: Boolean) : ExpensesListIntent()
 
     data class CategoryChanged(val value: String) : ExpensesListIntent()
     data class DateClicked(val value: String) : ExpensesListIntent()

@@ -141,7 +141,6 @@ fun CardFinanceNew(
 ) {
     BigColorCard(
         modifier = modifier,
-        glowColor = colors.first(),
         colors = colors,
         padding = PaddingValues(16.dp),
         onDetailClick = onClick,
@@ -872,7 +871,7 @@ fun WhiteTenCard(
             modifier = Modifier.padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Text(stringResource(titleRes), style = text_12, color = Color(0x70FFFFFF))
+            Text(stringResource(titleRes), style = text_12, color = white)
             Text(
                 "${value.formatNumber()} ${stringResource(suffix.toResId())}",
                 style = text_20,

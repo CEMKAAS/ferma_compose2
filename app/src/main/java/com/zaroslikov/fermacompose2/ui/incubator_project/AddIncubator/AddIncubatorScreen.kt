@@ -2,6 +2,7 @@
 
 package com.zaroslikov.fermacompose2.ui.incubator_project.AddIncubator
 
+import com.zaroslikov.desing.components.feature.FermaSwitch
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -314,7 +314,7 @@ private fun FunctionIncubatorSecondCard(
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            Switch(
+            FermaSwitch(
                 checked = checked,
                 onCheckedChange = { onCheckedChange(it) }
             )

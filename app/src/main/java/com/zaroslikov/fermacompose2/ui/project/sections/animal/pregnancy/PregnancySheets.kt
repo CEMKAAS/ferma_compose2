@@ -3,9 +3,6 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.animal.pregnancy
 
 import androidx.annotation.StringRes
-import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -25,9 +22,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.animal.pregnancy.LitterMode
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyDates
@@ -38,10 +34,7 @@ import com.zaroslikov.domain.models.table.DomainAnimalPregnancy
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.animal_1
 import com.zaroslikov.desing.theme.animal_2
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_9
 import com.zaroslikov.desing.theme.red_13
@@ -49,15 +42,14 @@ import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.desing.components.BaseBottomSheet
 import com.zaroslikov.desing.components.BorderButton
 import com.zaroslikov.desing.components.GradientButton
-import com.zaroslikov.desing.components.BaseExposedDropdownMenu
 import com.zaroslikov.desing.components.BaseOutlinedTextNew
+import com.zaroslikov.desing.components.feature.FermaFieldIcon
 import com.zaroslikov.fermacompose2.ui.elements.TextField.ExposedDropdownMenuEnum
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCountNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
-import com.zaroslikov.desing.components.GroupButtonWitchAnimate
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.TimePicker
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.WarningDeleteBottomSheet
 import java.time.LocalTime
@@ -320,7 +312,7 @@ private fun PregnancyInterruptSheet(
                     value = form.reason?.let { reason -> stringResource(reason.toResId()) }.orEmpty(),
                     onValueChange = { },
                     readOnly = true,
-                    leadingIconRes = R.drawable.outline_info_24,
+                    showDropdown = true,
                     labelIntRes = R.string.pregnancy_interrupt_reason,
                     intResSup = R.string.pregnancy_interrupt_title,
                     isNecessarily = true
@@ -502,10 +494,9 @@ private fun DayNoteTimeField(time: String, onTimeChange: (String) -> Unit) {
         onClick = { isPickerOpen = true },
         onClear = { onTimeChange("") },
         readOnly = true,
-        leadingIconRes = R.drawable.baseline_access_time_24,
+        fieldIcon = FermaFieldIcon.Time,
         labelIntRes = R.string.pregnancy_day_note_time,
         intResSup = R.string.pregnancy_day_note_time_hint,
-        isMore = if (time.isNotBlank()) false else null
     )
 }
 
@@ -576,41 +567,18 @@ internal fun ConfirmButton(text: String, enabled: Boolean, onClick: () -> Unit) 
     )
 }
 
-/** Сегментный переключатель на [GroupButtonWitchAnimate]. */
 @Composable
 internal fun ChoiceButtons(
     options: List<Int>,
     selectedIndex: Int,
     onSelect: (Int) -> Unit
 ) {
-    GroupButtonWitchAnimate(
-        modifier = Modifier.fillMaxWidth(),
-        itemCount = options.size,
+    FermaSegmentedButtons(
+        options = options.map { stringResource(it) },
         selectedIndex = selectedIndex,
-        paddingValues = PaddingValues(4.dp)
-    ) {
-        options.forEachIndexed { index, textRes ->
-            val textColor by animateColorAsState(
-                if (selectedIndex == index) black_2 else gray_7,
-                label = ""
-            )
-            Text(
-                text = stringResource(textRes),
-                style = text_14,
-                color = textColor,
-                fontWeight = if (selectedIndex == index) FontWeight.Medium else FontWeight.Normal,
-                textAlign = TextAlign.Center,
-                maxLines = 1,
-                modifier = Modifier
-                    .weight(1f)
-                    .clickable(
-                        indication = null,
-                        interactionSource = remember { MutableInteractionSource() }
-                    ) { onSelect(index) }
-                    .padding(PaddingValues(6.dp))
-            )
-        }
-    }
+        onSelect = onSelect,
+        compact = true
+    )
 }
 
 private const val PREVIEW_LIMIT = 10

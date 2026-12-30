@@ -509,6 +509,7 @@ class SaleViewModel @Inject constructor(
                     isPriceAll = domain.priceAll == null,
                     isSuffix = domain.countSuffix == null,
                     isCategory = domain.category == null,
+                    isDate = domain.isDate,
                     isBuyer = domain.buyer == null,
                     isNote = domain.note == null,
                     isMultiProjectTemplate = domain.isMultiProjectTemplate

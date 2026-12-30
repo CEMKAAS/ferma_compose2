@@ -21,7 +21,7 @@ import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.components.CircularProgress
 import com.zaroslikov.fermacompose2.ui.elements.DateFactoryCardNew
 import com.zaroslikov.desing.components.NeonGlowFab
-import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedPriceInputNew
+import com.zaroslikov.fermacompose2.ui.elements.TextField.PriceFields
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCountAnimalNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
@@ -237,25 +237,16 @@ private fun VaccinationBottomSheet(
             intRes = R.string.animal_vaccination_count_vaccination,
             intResSup = R.string.animal_vaccination_support_count_vaccination,
             countAnimal = state.countAnimalAll,
-            isErrorCountZero = state.error.isErrorCount,
+            isErrorCountZero = state.error.isErrorCountZero,
         )
-        OutlinedPriceInputNew(
+        PriceFields(
             price = state.price,
-            onPriceChange = {
-                onIntent(AnimalVaccinationIntent.PriceChanged(it))
-            },
-            isAutoCalculate = state.isAutoCalculate,
-            onAutoCalculate = {
-                onIntent(AnimalVaccinationIntent.AutoPriceClicked(it))
-            },
-            isManyCount = true,
             count = state.countVaccination,
             countSuffix = Suffix.PIECES,
             priceAll = state.priceAll,
             priceSuffix = currencyPriceSuffix,
-            supportTextRes = if (state.isAutoCalculate) R.string.animal_vaccination_price else R.string.animal_vaccination_price_all,
-            supportTextResAutoCal = R.string.animal_vaccination_price,
-            tooltipTextResAutoCal = R.string.animal_vaccination_auto_calculate_tool,
+            isAutoPrice = state.isAutoCalculate,
+            onPriceChange = { value, perUnit -> onIntent(AnimalVaccinationIntent.PriceChanged(value, perUnit)) }
         )
         OutlinedTextDateNew(
             value = state.date,

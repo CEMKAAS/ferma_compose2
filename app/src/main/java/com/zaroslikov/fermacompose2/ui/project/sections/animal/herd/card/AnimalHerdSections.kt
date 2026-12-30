@@ -490,7 +490,7 @@ fun AnimalHerdProductsByMember(
                         intResSup = R.string.animal_herd_product_choice_support,
                         keyboardOptions = keyboardOptionsNext(),
                         readOnly = true,
-                        isMore = true
+                        showDropdown = true
                     )
                 }
             ) { _, item, closeMenu ->

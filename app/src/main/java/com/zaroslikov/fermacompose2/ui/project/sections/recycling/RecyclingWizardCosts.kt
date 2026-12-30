@@ -11,6 +11,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -18,8 +19,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
+import com.zaroslikov.desing.components.feature.FermaFieldIcon
+import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.ghostly_white
 import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.red_1
@@ -75,8 +77,8 @@ internal fun WizardCosts(
                 )
                 if (expanded && editable) {
                     Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) {
-                        ProcessingPriceEditor(item.count, item.countSuffix, currency, estimate.price, estimate.total) { price, total ->
-                            update(draft.copy(estimates = draft.estimates + (rawKey to RawEstimate(price, total))))
+                        ProcessingPriceEditor(item.count, item.countSuffix, currency, estimate) { edited ->
+                            update(draft.copy(estimates = draft.estimates + (rawKey to edited)))
                         }
                     }
                 }
@@ -104,9 +106,9 @@ internal fun WizardCosts(
                 )
                 if (qty != null && expanded) {
                     Box(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp)) {
-                        ProcessingPriceEditor(qty, output.unit, currency, output.price, output.total) { price, total ->
+                        ProcessingPriceEditor(qty, output.unit, currency, output.estimate) { edited ->
                             update(draft.copy(outputs = draft.outputs.map {
-                                if (it.key == output.key) output.copy(price = price, total = total) else it
+                                if (it.key == output.key) output.withEstimate(edited) else it
                             }))
                         }
                     }
@@ -189,14 +191,14 @@ internal fun WizardReview(
     goTo: (Int) -> Unit
 ) {
     WizardHeading("Начало переработки")
-    Row(Modifier.fillMaxWidth().background(ghostly_white, RoundedCornerShape(12.dp)).clickable { goTo(2) }
-        .padding(12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text("Дата и время", fontSize = 12.sp, color = marengo)
-            Text(draft.start.format(reviewDate), color = black_2, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
-        }
-        Icon(Icons.Outlined.DateRange, "Изменить начало", Modifier.size(20.dp), tint = marengo)
-    }
+    FermaTextField(
+        value = draft.start.format(reviewDate),
+        onValueChange = {},
+        label = "Дата и время",
+        modifier = Modifier.semantics { contentDescription = "Изменить начало" },
+        fieldIcon = FermaFieldIcon.Date,
+        onClick = { goTo(2) }
+    )
     WizardHeading("Спишется со склада") { goTo(1) }
     val ingredients = draft.ingredients(stock, currency)
     ProcessingCard(Modifier.fillMaxWidth()) {
@@ -229,6 +231,6 @@ internal fun WizardReview(
     }
     WizardTotal(draft, ingredients.rawCost(), currency) { goTo(4) }
     ProcessingField(draft.note, { update(draft.copy(note = it)) }, "Примечание",
-        Modifier.fillMaxWidth().heightIn(min = 110.dp), placeholder = "Без примечания",
+        placeholder = "Без примечания",
         numeric = false, singleLine = false)
 }

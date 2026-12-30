@@ -3,27 +3,28 @@ package com.zaroslikov.fermacompose2.ui.project.sections.feed
 import android.app.DatePickerDialog
 import android.app.TimePickerDialog
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.components.feature.FermaFieldIcon
+import com.zaroslikov.desing.components.feature.FermaFieldPair
+import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.components.feature.formatFieldDate
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 import kotlinx.coroutines.delay
 
 internal val weekdaysRu = listOf("Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс")
@@ -48,33 +49,34 @@ private val FeedScheduleDraft.repeatLabel: String
     }
 
 @Composable
-private fun Selector(label: String, value: String, icon: ImageVector, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(12.dp)
-    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Text(label, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
-        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(shape).background(FeedFieldBg)
-            .border(1.dp, FeedOutline, shape).clickable(onClick = onClick).padding(horizontal = 12.dp),
-            verticalAlignment = Alignment.CenterVertically) {
-            Text(value, Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
-            Icon(icon, label, Modifier.size(18.dp), tint = FeedMuted)
-        }
-    }
+private fun Selector(
+    label: String, value: String, icon: FermaFieldIcon, modifier: Modifier = Modifier, onClick: () -> Unit
+) {
+    FermaTextField(
+        value = value,
+        onValueChange = {},
+        label = label,
+        modifier = modifier.semantics { contentDescription = label },
+        fieldIcon = icon,
+        singleLineLabel = false,
+        onClick = onClick
+    )
 }
 
 @Composable
 private fun DateChoice(label: String, date: LocalDate, change: (LocalDate) -> Unit) {
     val context = LocalContext.current
-    Selector(label, date.format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.forLanguageTag("ru"))), Icons.Outlined.CalendarToday) {
+    Selector(label, formatFieldDate(date), FermaFieldIcon.Date) {
         DatePickerDialog(context, { _, y, m, d -> change(LocalDate.of(y, m + 1, d)) },
             date.year, date.monthValue - 1, date.dayOfMonth).show()
     }
 }
 
 @Composable
-private fun ScheduleChoice(label: String, selected: String, choices: List<String>, change: (Int) -> Unit) {
+private fun ScheduleChoice(label: String, selected: String, choices: List<String>, modifier: Modifier, change: (Int) -> Unit) {
     var open by remember { mutableStateOf(false) }
-    Box {
-        Selector(label, selected, Icons.Outlined.KeyboardArrowDown) { open = true }
+    Box(modifier) {
+        Selector(label, selected, FermaFieldIcon.Dropdown) { open = true }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             choices.forEachIndexed { index, text ->
                 DropdownMenuItem(text = { Text(text, color = if (selected == text) FeedGreen else FeedInk) },
@@ -102,34 +104,31 @@ internal fun FeedScheduleFields(
     val times = draft.times
     val other = draft.otherAmounts
     var customInterval by remember { mutableStateOf(draft.repeatLabel == "Свой интервал") }
-    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Box(Modifier.weight(1.45f)) {
-            ScheduleChoice("Повторять", if (customInterval) "Свой интервал" else draft.repeatLabel,
-                listOf("Каждый день", "Через день", "По дням недели", "Свой интервал")) {
-                customInterval = it == 3
-                change(draft.copy(byWeekday = it == 2, interval = when (it) {
-                    0 -> "1"
-                    1 -> "2"
-                    2 -> draft.interval
-                    else -> ""
-                }))
-            }
+    FermaFieldPair(1.45f, first = { modifier ->
+        ScheduleChoice("Повторять", if (customInterval) "Свой интервал" else draft.repeatLabel,
+            listOf("Каждый день", "Через день", "По дням недели", "Свой интервал"), modifier) {
+            customInterval = it == 3
+            change(draft.copy(byWeekday = it == 2, interval = when (it) {
+                0 -> "1"
+                1 -> "2"
+                2 -> draft.interval
+                else -> ""
+            }))
         }
-        Box(Modifier.weight(1f)) {
-            val counts = 1..maxOf(24, times.size + 1).coerceAtMost(24 * 60)
-            ScheduleChoice("Раз в день", times.size.toString(), counts.map { it.toString() }) {
-                val count = it + 1
-                val result = times.take(count).toMutableList()
-                while (result.size < count) {
-                    var next = LocalTime.parse(result.last()).plusHours(if (result.size == 1) 10 else 4)
-                    while (next.toString() in result) next = next.plusMinutes(1)
-                    result.add(next.toString())
-                }
-                change(draft.copy(times = result, otherAmounts = if (other == null || count == 1) null
-                    else List(count - 1) { i -> other.getOrNull(i) ?: serving.exact() }))
+    }, second = { modifier ->
+        val counts = 1..maxOf(24, times.size + 1).coerceAtMost(24 * 60)
+        ScheduleChoice("Раз в день", times.size.toString(), counts.map { it.toString() }, modifier) {
+            val count = it + 1
+            val result = times.take(count).toMutableList()
+            while (result.size < count) {
+                var next = LocalTime.parse(result.last()).plusHours(if (result.size == 1) 10 else 4)
+                while (next.toString() in result) next = next.plusMinutes(1)
+                result.add(next.toString())
             }
+            change(draft.copy(times = result, otherAmounts = if (other == null || count == 1) null
+                else List(count - 1) { i -> other.getOrNull(i) ?: serving.exact() }))
         }
-    }
+    })
     if (draft.byWeekday) {
         Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             weekdaysRu.forEachIndexed { index, day ->
@@ -146,26 +145,25 @@ internal fun FeedScheduleFields(
     } else if (customInterval) {
         FeedField("Интервал в днях", draft.interval, numeric = true) { change(draft.copy(interval = it)) }
     }
-    times.indices.chunked(2).forEach { indices ->
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            indices.forEach { index ->
-                Box(Modifier.weight(1f)) {
-                    val label = when {
-                        times.size == 1 -> "Время"
-                        index == 0 -> "Первая порция"
-                        index == 1 -> "Вторая порция"
-                        index == 2 -> "Третья порция"
-                        else -> "Порция ${index + 1}"
-                    }
-                    Selector(label, times[index], Icons.Outlined.Schedule) {
-                        val time = LocalTime.parse(times[index])
-                        TimePickerDialog(context, { _, h, m ->
-                            change(draft.copy(times = times.toMutableList().apply { set(index, LocalTime.of(h, m).toString()) }))
-                        }, time.hour, time.minute, true).show()
-                    }
-                }
-            }
+    @Composable
+    fun TimeChoice(index: Int, modifier: Modifier = Modifier) {
+        val label = when {
+            times.size == 1 -> "Время"
+            index == 0 -> "Первая порция"
+            index == 1 -> "Вторая порция"
+            index == 2 -> "Третья порция"
+            else -> "Порция ${index + 1}"
         }
+        Selector(label, times[index], FermaFieldIcon.Time, modifier) {
+            val time = LocalTime.parse(times[index])
+            TimePickerDialog(context, { _, h, m ->
+                change(draft.copy(times = times.toMutableList().apply { set(index, LocalTime.of(h, m).toString()) }))
+            }, time.hour, time.minute, true).show()
+        }
+    }
+    for (index in times.indices step 2) {
+        if (index == times.lastIndex) TimeChoice(index)
+        else FermaFieldPair(first = { TimeChoice(index, it) }, second = { TimeChoice(index + 1, it) })
     }
     if (times.size > 1) {
         ScheduleToggle("Разные размеры порций", other != null) {

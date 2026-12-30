@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.components.feature.FermaFieldPair
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.DomainRecyclingProduct
 import com.zaroslikov.desing.theme.black_2
@@ -122,7 +123,7 @@ internal fun ReceiptForm(
                                     Icon(Icons.Outlined.Close, "Убрать из приёмки · ${row.title}", Modifier.size(18.dp))
                                 }
                             }
-                            ProcessingPair(1.4f, first = { modifier ->
+                            FermaFieldPair(1.4f, first = { modifier ->
                                 ProcessingField(row.count, { change(row.copy(count = it)) }, "Количество",
                                     modifier, description = "Количество · ${row.title}")
                             }, second = { modifier ->

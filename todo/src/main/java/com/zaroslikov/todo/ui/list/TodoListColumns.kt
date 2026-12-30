@@ -98,7 +98,7 @@ import com.zaroslikov.todo.util.TodoDayLabels
 
 private val COLUMN_WIDTH = 280.dp
 
-/** Как у [FermaCard]: пунктирная карточка новой задачи той же формы. */
+/** Единая форма карточек доски и пунктирной карточки новой задачи. */
 private val CARD_SHAPE = RoundedCornerShape(14.dp)
 private val COLUMN_TITLE_STYLE =
     TextStyle(fontSize = 17.sp, lineHeight = 22.sp, fontWeight = FontWeight.Bold)
@@ -760,6 +760,8 @@ private fun TodoTaskCardBody(
         modifier = Modifier.fillMaxWidth(),
         padding = PaddingValues(0.dp),
         elevation = 2.dp,
+        shape = CARD_SHAPE,
+        border = null,
         verticalArrangement = Arrangement.Top
     ) {
         // Анимируем всё содержимое внутри карточки, сохраняя её внешнюю тень.
@@ -947,6 +949,8 @@ private fun TodoNewCard(
         modifier = Modifier.fillMaxWidth(),
         padding = PaddingValues(start = 2.dp, end = 12.dp),
         elevation = 2.dp,
+        shape = CARD_SHAPE,
+        border = null,
         verticalArrangement = Arrangement.Top
     ) {
         Row(

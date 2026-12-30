@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.DatePickerState
 import androidx.compose.material3.DateRangePicker
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -18,14 +17,20 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.Text
+import androidx.compose.material3.getSelectedDate
+import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R
+import com.zaroslikov.desing.components.feature.parseFieldDate
+import com.zaroslikov.desing.components.feature.toFieldDateInput
+import com.zaroslikov.desing.components.feature.toPickerMillis
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.ghostly_white
@@ -36,40 +41,52 @@ import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.desing.theme.white
-import java.text.SimpleDateFormat
 import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
+import java.time.ZoneOffset
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DatePickerDialogSample(
-    datePickerState: DatePickerState,
-    dateToday: String,
+fun FermaDatePickerDialog(
+    value: String,
+    onDismissRequest: () -> Unit,
     onDateSelected: (String) -> Unit,
+    minDate: String? = null,
+    limitToToday: Boolean = false
 ) {
+    val selectableDates = remember(minDate, limitToToday) {
+        val minimum = minDate?.let(::parseFieldDate)
+        when {
+            minimum != null -> MinDateSelectableDates(minimum.toPickerMillis())
+            limitToToday -> PastOrPresentSelectableDates
+            else -> DatePickerDefaults.AllDates
+        }
+    }
+    val initialDate = remember(value) {
+        if (value.isBlank()) LocalDate.now()
+        else parseFieldDate(value)?.takeIf { it.year in DatePickerDefaults.YearRange }
+    }
+    val datePickerState = rememberDatePickerState(
+        initialSelectedDateMillis = initialDate?.toPickerMillis(),
+        selectableDates = selectableDates
+    )
     DatePickerDialog(
-        onDismissRequest = {
-            onDateSelected(dateToday)
-        },
+        onDismissRequest = onDismissRequest,
         confirmButton = {
-            Buttons(onDismissRequest = { onDateSelected(dateToday) }) {
-                val format = SimpleDateFormat("dd.MM.yyyy")
-                val formattedDate: String =
-                    datePickerState.selectedDateMillis?.let { format.format(it) } ?: dateToday
-                onDateSelected(formattedDate)
+            Buttons(onDismissRequest = onDismissRequest) {
+                datePickerState.getSelectedDate()?.let { onDateSelected(it.toFieldDateInput()) }
+                onDismissRequest()
             }
         }
     ) {
         DatePicker(
-            title = { Title(R.string.date_picker_title) { onDateSelected(dateToday) } },
+            title = { Title(R.string.date_picker_title, onDismissRequest) },
             state = datePickerState,
             dateFormatter = DatePickerDefaults.dateFormatter(),
             showModeToggle = false
         )
     }
 }
-
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -192,7 +209,7 @@ private fun Title(
 @OptIn(ExperimentalMaterial3Api::class)
 object PastOrPresentSelectableDates : SelectableDates {
     override fun isSelectableDate(utcTimeMillis: Long): Boolean {
-        return utcTimeMillis <= System.currentTimeMillis()
+        return utcTimeMillis <= LocalDate.now().toPickerMillis()
     }
 
     override fun isSelectableYear(year: Int): Boolean {
@@ -211,7 +228,7 @@ class MinDateSelectableDates(
     override fun isSelectableYear(year: Int): Boolean {
         // Можно ограничить и года (чтобы не проматывали слишком далеко назад)
         val minYear = Instant.ofEpochMilli(minDateMillis)
-            .atZone(ZoneId.systemDefault()).year
+            .atZone(ZoneOffset.UTC).year
         return year >= minYear
     }
 }

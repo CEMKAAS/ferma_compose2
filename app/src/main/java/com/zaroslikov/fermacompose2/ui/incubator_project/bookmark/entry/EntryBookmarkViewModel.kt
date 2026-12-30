@@ -20,7 +20,6 @@ import com.zaroslikov.fermacompose2.supportFun.YandexMetricRepository
 import com.zaroslikov.fermacompose2.supportFun.toConvertDbDouble
 import com.zaroslikov.fermacompose2.supportFun.toConvertDbInt
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDbInt
-import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
 import com.zaroslikov.fermacompose2.utils.ResourceProvider
@@ -57,8 +56,9 @@ class EntryBookmarkViewModel @Inject constructor(
             is EntryBookmarkIntent.BreedChanged -> updateBreed(intent.value)
             is EntryBookmarkIntent.CountChanged -> updateCount(intent.value)
             is EntryBookmarkIntent.RejectedCountChanged -> updateRejectedCount(intent.value)
-            is EntryBookmarkIntent.PriceChanged -> updatePrice(intent.value)
-            is EntryBookmarkIntent.AutoPriceClicked -> updateAutoPrice(intent.value)
+            is EntryBookmarkIntent.PriceChanged -> updateState {
+                it.copy(currentProduct = it.currentProduct.withPrice(intent.value, intent.perUnit))
+            }
             is EntryBookmarkIntent.DateClicked -> updateDate(intent.value)
             is EntryBookmarkIntent.TimeClicked -> updateTime(intent.value)
             is EntryBookmarkIntent.NoteChanged -> updateNote(intent.value)
@@ -178,17 +178,17 @@ class EntryBookmarkViewModel @Inject constructor(
     }
 
     private fun updateCount(count: String) {
+        if (count.isNotEmpty() && (count.any { !it.isDigit() } || count.toIntOrNull() == null)) return
         updateState { state ->
             state.copy(
-                currentProduct = state.currentProduct.copy(
-                    count = count,
+                currentProduct = state.currentProduct.withCount(count).copy(
                     error = state.currentProduct.error.copy(
-                        isErrorLargeCount = count.toConvertZeroDbInt() > state.currentProduct.incubatorCount
+                        isErrorLargeCount = count.toConvertZeroDbInt() > state.currentProduct.incubatorCount,
+                        isErrorRejectedCount = state.currentProduct.rejectedCount.toConvertZeroDbInt() > count.toConvertZeroDbInt()
                     )
                 )
             )
         }
-        updatePriceAll()
     }
 
     private fun updateRejectedCount(rejectedCount: String) {
@@ -199,39 +199,6 @@ class EntryBookmarkViewModel @Inject constructor(
                     error = state.currentProduct.error.copy(
                         isErrorRejectedCount = rejectedCount.toConvertZeroDbInt() > state.currentProduct.count.toConvertZeroDbInt()
                     )
-                )
-            )
-        }
-    }
-
-    private fun updatePrice(price: String) {
-        updateState { state ->
-            state.copy(
-                currentProduct = state.currentProduct.copy(
-                    price = price
-                )
-            )
-        }
-        updatePriceAll()
-    }
-
-    private fun updateAutoPrice(isAutoPrice: Boolean) {
-        updateState { state ->
-            state.copy(
-                currentProduct = state.currentProduct.copy(
-                    isAutoPrice = isAutoPrice
-                )
-            )
-        }
-        updatePriceAll()
-    }
-
-    private fun updatePriceAll() {
-        updateState {
-            it.copy(
-                currentProduct = it.currentProduct.copy(
-                    priceAll = if (it.currentProduct.isAutoPrice) (it.currentProduct.price.toConvertZeroDouble() * it.currentProduct.count.toConvertZeroDouble()).formatNumber()
-                    else "0"
                 )
             )
         }
@@ -882,8 +849,7 @@ sealed class EntryBookmarkIntent() : BaseIntent {
     data class BreedChanged(val value: String) : EntryBookmarkIntent()
     data class CountChanged(val value: String) : EntryBookmarkIntent()
     data class RejectedCountChanged(val value: String) : EntryBookmarkIntent()
-    data class PriceChanged(val value: String) : EntryBookmarkIntent()
-    data class AutoPriceClicked(val value: Boolean) : EntryBookmarkIntent()
+    data class PriceChanged(val value: String, val perUnit: Boolean) : EntryBookmarkIntent()
     data class DateClicked(val value: String) : EntryBookmarkIntent()
     data class TimeClicked(val value: String) : EntryBookmarkIntent()
     data class NoteChanged(val value: String) : EntryBookmarkIntent()

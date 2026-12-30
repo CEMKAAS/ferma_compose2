@@ -2,17 +2,13 @@ package com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedPriceInputNew
+import com.zaroslikov.fermacompose2.ui.elements.TextField.PriceFields
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextBuyerNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCategoryNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCountNew
@@ -37,6 +33,7 @@ fun WriteOffEnterInPatternBottomSheet(
 ) {
     val template = state.template.activeField
     val product = state.product
+    val showFixedPrice = template.isCount && !template.isPrice && product.price.isNotBlank() && product.price != "0"
     val errors = state.errors
     val isAllFieldsHidden =
         template.isTitle && template.isCount && template.isSuffix && template.isPrice &&
@@ -50,13 +47,8 @@ fun WriteOffEnterInPatternBottomSheet(
         onInsertAndScannerAgain = onInsertAndScannerAgain,
         onInsertClick = onInsertClick,
     ) {
-        val focusRequester =
-            remember { FocusRequester() } // ✅ нужно помнить, иначе при recomposition фокус сбрасывается
-        // ✅ Важно: просим фокус, когда bottom sheet появился
-        LaunchedEffect(Unit) {
-            focusRequester.requestFocus()
-        }
-        var focusAssigned by rememberSaveable { mutableStateOf(false) }
+        val focusRequester = remember { FocusRequester() }
+        var focusAssigned = false
         fun takeFocusRequester(): FocusRequester? =
             if (!focusAssigned) {
                 focusAssigned = true
@@ -68,8 +60,8 @@ fun WriteOffEnterInPatternBottomSheet(
                 title = if (template.isTitle) null else product.title,
                 count = if (template.isCount) null else product.count,
                 countSuffix = if (template.isSuffix) null else product.countSuffix,
-                price = if (template.isPrice || product.price == "0") null else product.price,
-                priceAll = if (template.isPriceAll) null else product.priceAll,
+                price = if (template.isPrice || showFixedPrice || product.price == "0") null else product.price,
+                priceAll = if (template.isPriceAll || showFixedPrice) null else product.priceAll,
                 priceSuffix = product.priceSuffix,
                 category = if (template.isCategory) null else product.category,
                 note = if (template.isNote || product.note.isBlank()) null else product.note,
@@ -113,28 +105,22 @@ fun WriteOffEnterInPatternBottomSheet(
                 suffix = if (template.isSuffix) product.countSuffix else null,
                 onSuffixChange = { onIntent(WriteOffListIntent.SuffixClicked(it)) },
                 isError = errors.isErrorCount,
+                intResError = R.string.price_quantity_error,
                 intResSup = R.string.support_text_count_product_write_off,
-                focusRequester = takeFocusRequester(), fontSize = fontSize
+                focusRequester = if (template.isCount) takeFocusRequester() else null, fontSize = fontSize
             )
-        if (template.isPrice)
-            OutlinedPriceInputNew(
+        if (template.isPrice || showFixedPrice)
+            PriceFields(
+                readOnly = showFixedPrice,
                 price = product.price,
-                onPriceChange = {
-                    onIntent(WriteOffListIntent.PriceChanged(it))
-                },
-                isAutoCalculate = product.isAutoPrice,
-                onAutoCalculate = {
-                    onIntent(WriteOffListIntent.AutoPriceClicked(it))
-                },
-                isManyCount = true,
+                priceAll = product.priceAll,
+                isAutoPrice = product.isAutoPrice,
                 count = product.count,
                 countSuffix = product.countSuffix,
-                priceAll = product.priceAll,
                 priceSuffix = product.priceSuffix,
-                supportTextRes = R.string.support_text_price_write_off_all,
-                supportTextResAutoCal = R.string.support_text_price_write_off_one,
-                tooltipTextResAutoCal = R.string.expenses_entry_screen_auto_calculate,
-                focusRequester = takeFocusRequester(), fontSize = fontSize
+                totalLabelRes = R.string.write_off_amount,
+                onPriceChange = { value, perUnit -> onIntent(WriteOffListIntent.PriceChanged(value, perUnit)) },
+                focusRequester = if (showFixedPrice) null else takeFocusRequester()
             )
         if (template.isCategory)
             OutlinedTextCategoryNew(
@@ -157,5 +143,6 @@ fun WriteOffEnterInPatternBottomSheet(
                 onValueChange = { onIntent(WriteOffListIntent.NoteChanged(it)) },
                 focusRequester = takeFocusRequester(), fontSize = fontSize
             )
+        if (focusAssigned) LaunchedEffect(focusRequester) { focusRequester.requestFocus() }
     }
 }

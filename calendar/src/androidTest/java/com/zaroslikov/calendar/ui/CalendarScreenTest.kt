@@ -41,6 +41,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.unit.dp
@@ -534,6 +535,30 @@ class CalendarScreenTest {
         compose.onNode(hasSetTextAction() and hasText(draft.title)).assertIsDisplayed()
         compose.onNodeWithText("Отмена").performClick()
         compose.onNodeWithText("Изменить событие").assertDoesNotExist()
+    }
+
+    @Test
+    fun timeInputAcceptsAnEveningTimeAndCanReturnToAllDay() {
+        var draft by mutableStateOf(CalendarDraft("Полив", today, time = LocalTime.of(9, 15)))
+        compose.setContent {
+            MaterialTheme {
+                CalendarDialogs(CalendarState(today = today, overlay = CalendarOverlay.Edit(draft))) {
+                    if (it is CalendarIntent.UpdateDraft) draft = it.draft
+                }
+            }
+        }
+        sheetText("Время").performScrollTo().performClick()
+        compose.onNode(hasSetTextAction() and hasText("09")).performTextReplacement("18")
+        compose.onNode(hasSetTextAction() and hasText("15")).performTextReplacement("99")
+        compose.onNodeWithText("ОК").assertIsNotEnabled()
+        compose.runOnIdle { assertEquals(LocalTime.of(9, 15), draft.time) }
+        compose.onNode(hasSetTextAction() and hasText("99")).performTextReplacement("35")
+        compose.onNodeWithText("ОК").assertIsEnabled().performClick()
+        compose.runOnIdle { assertEquals(LocalTime.of(18, 35), draft.time) }
+        sheetText("18:35").performScrollTo().performClick()
+        compose.onNodeWithText("Весь день").performClick()
+        sheetText("Весь день").performScrollTo().assertIsDisplayed()
+        compose.runOnIdle { assertEquals(null, draft.time) }
     }
 
     @Test

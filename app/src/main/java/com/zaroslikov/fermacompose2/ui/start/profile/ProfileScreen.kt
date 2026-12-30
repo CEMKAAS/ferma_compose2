@@ -35,6 +35,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardVariant
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.blue_13
 import com.zaroslikov.desing.theme.blue_14
@@ -50,9 +52,7 @@ import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.theme.grey_3
 import com.zaroslikov.desing.theme.orang_17
 import com.zaroslikov.desing.theme.orang_18
-import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.desing.theme.orang_4
-import com.zaroslikov.desing.theme.orang_5
 import com.zaroslikov.desing.theme.orang_6
 import com.zaroslikov.desing.theme.orang_8
 import com.zaroslikov.desing.theme.price_green_2
@@ -73,7 +73,6 @@ import com.zaroslikov.desing.theme.text_24
 import com.zaroslikov.desing.theme.text_30
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
-import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
 
 object ProfileDestination : NavigationDestination {
     override val route = "profile_screen"
@@ -156,16 +155,10 @@ private fun ProfileContainer(
 
 @Composable
 private fun WarningCard() {
-    WarningCard(
-        colorBackground = orang_4,
-        colorBorder = orang_5,
-        colorIcon = orang_2,
-        colorIconBackground = orang_8,
-        colorTitle = orang_18,
-        colorText = orang_6,
-        icon = R.drawable.outline_info_24,
-        title = R.string.profile_screen_warning_title,
-        text = R.string.profile_screen_warning_text
+    FermaCard(
+        title = stringResource(R.string.profile_screen_warning_title),
+        description = stringResource(R.string.profile_screen_warning_text),
+        variant = FermaCardVariant.Warning
     )
 }
 

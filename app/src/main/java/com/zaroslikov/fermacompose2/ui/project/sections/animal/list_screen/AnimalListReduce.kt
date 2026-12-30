@@ -6,8 +6,10 @@ import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.base.reduce.BaseReducer
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.group.isSexSplitExceeding
 import com.zaroslikov.fermacompose2.supportFun.formatDateToLong
-import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
-import com.zaroslikov.fermacompose2.supportFun.formatNumber
+import com.zaroslikov.fermacompose2.supportFun.toConvertDb
+import com.zaroslikov.desing.components.feature.calculatedTotal
+import com.zaroslikov.desing.components.feature.isPriceAmount
+import com.zaroslikov.desing.components.feature.isPositiveQuantity
 import com.zaroslikov.fermacompose2.utils.ResourceProvider
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.group.MergeGroupState
 
@@ -47,9 +49,8 @@ class AnimalListReduce(private val resourceProvider: ResourceProvider) :
                 state.copy(currentProduct = state.currentProduct.copy(malesCount = intent.value)).updateValid()
 
             is AnimalListIntent.SuffixClicked -> state.updateSuffix(intent.value)
-            is AnimalListIntent.PriceChanged -> state.updatePrice(intent.value).updatePriceAll()
-            is AnimalListIntent.AutoPriceClicked ->
-                state.updateIsAutoPrice(intent.value).updatePriceAll()
+            is AnimalListIntent.PriceChanged ->
+                state.updatePrice(intent.value, intent.perUnit).updatePriceAll().updateValid()
 
             is AnimalListIntent.DateClicked -> state.updateDate(intent.value)
             is AnimalListIntent.DateFactoryClicked -> state.updateIsDateFactory(intent.value)
@@ -86,7 +87,9 @@ class AnimalListReduce(private val resourceProvider: ResourceProvider) :
     private fun AnimalListState.updateValid(): AnimalListState {
         val title = currentProduct.title.isNotBlank()
         val type = currentProduct.type.isNotBlank()
-        val count = currentProduct.count.isNotBlank()
+        val count = currentProduct.count.isPositiveQuantity()
+        val validPrice = currentProduct.price.isBlank() || (currentProduct.price.isPriceAmount() &&
+                (!currentProduct.isAutoPrice || currentProduct.priceAll.isPriceAmount()))
         // Самок и самцов не больше, чем голов в группе
         val isErrorSexCount = currentProduct.isAnimalGroup && isSexSplitExceeding(
             total = currentProduct.count.replace(',', '.').toDoubleOrNull() ?: 0.0,
@@ -100,7 +103,7 @@ class AnimalListReduce(private val resourceProvider: ResourceProvider) :
         }
         return copy(
             currentProduct = currentProduct.copy(
-                hasAnyError = baseValid,
+                hasAnyError = baseValid && validPrice,
                 error = currentProduct.error.copy(isErrorSexCount = isErrorSexCount)
             )
         )
@@ -172,6 +175,8 @@ class AnimalListReduce(private val resourceProvider: ResourceProvider) :
         return copy(
             currentProduct = currentProduct.copy(
                 isAnimalGroup = isGroup,
+                isAutoPrice = isGroup && currentProduct.isAutoPrice,
+                priceAll = if (isGroup) currentProduct.priceAll else "",
                 type = AnimalSpecies.adaptType(currentProduct.type, isGroup, currentProduct.sex)
             )
         )
@@ -213,9 +218,9 @@ class AnimalListReduce(private val resourceProvider: ResourceProvider) :
     private fun AnimalListState.updateCount(count: String): AnimalListState {
         return copy(
             currentProduct = currentProduct.copy(
-                count = count,
+                count = if (count.isPositiveQuantity()) count.toConvertDb() else count,
                 error = currentProduct.error.copy(
-                    isErrorCount = count.isBlank()
+                    isErrorCount = !count.isPositiveQuantity()
                 )
             )
         )
@@ -229,31 +234,19 @@ class AnimalListReduce(private val resourceProvider: ResourceProvider) :
         )
     }
 
-    private fun AnimalListState.updatePrice(price: String): AnimalListState {
-        return copy(
-            currentProduct = currentProduct.copy(
-                price = price
-            )
+    private fun AnimalListState.updatePrice(price: String, perUnit: Boolean) = copy(
+        currentProduct = currentProduct.copy(
+            price = price,
+            isAutoPrice = perUnit
         )
-    }
+    )
 
-    private fun AnimalListState.updateIsAutoPrice(isAutoPrice: Boolean): AnimalListState {
-        return copy(
-            currentProduct = currentProduct.copy(
-                isAutoPrice = isAutoPrice
-            )
+    private fun AnimalListState.updatePriceAll() = copy(
+        currentProduct = currentProduct.copy(
+            priceAll = if (currentProduct.isAutoPrice)
+                calculatedTotal(currentProduct.price, currentProduct.count) else ""
         )
-    }
-
-    private fun AnimalListState.updatePriceAll(): AnimalListState {
-        val price = currentProduct.price.toConvertZeroDouble()
-        val count = currentProduct.count.toConvertZeroDouble()
-        return copy(
-            currentProduct = currentProduct.copy(
-                priceAll = if (currentProduct.isAutoPrice) (price * count).formatNumber() else "0"
-            )
-        )
-    }
+    )
 
     private fun AnimalListState.updateDate(date: String): AnimalListState {
         return copy(

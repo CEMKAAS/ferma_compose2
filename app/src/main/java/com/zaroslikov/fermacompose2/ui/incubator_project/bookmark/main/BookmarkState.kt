@@ -1,5 +1,6 @@
 package com.zaroslikov.fermacompose2.ui.incubator_project.bookmark.main
 
+import com.zaroslikov.desing.components.feature.calculatedTotal
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.DomainBookmark
 import com.zaroslikov.domain.models.table.DomainProjectTable
@@ -55,6 +56,7 @@ data class BookmarkState(
 data class CompleteState(
     val chicksBred: String = "",
     val chicksPrice: String = "",
+    val pricePerChick: Boolean = true,
     val precentCompleted: Double = 0.0,
     val precentFloatCompleted: Float = 0f,
     val rejectedEggCompleted: Int = 0,
@@ -66,7 +68,17 @@ data class CompleteState(
     val isErrorCompleted: Boolean = false,
     val isEnabledCompleteButton: Boolean = false,
     val isEnabledCompleteButtonTwo: Boolean = true
-)
+) {
+    val chicksTotal: String
+        get() = if (pricePerChick) calculatedTotal(chicksPrice, chicksBred) else ""
+
+    // В архиве хранится только цена птенца. Округление для экрана не переносим в расчёт.
+    fun chickPriceForArchive(): Double? {
+        val count = chicksBred.toIntOrNull()?.takeIf { it > 0 } ?: return null
+        val price = chicksPrice.replace(',', '.').toDoubleOrNull()?.takeIf { it.isFinite() } ?: return null
+        return if (pricePerChick) price else price / count
+    }
+}
 
 data class OvoscopyState(
     val isLantern: Boolean = false,

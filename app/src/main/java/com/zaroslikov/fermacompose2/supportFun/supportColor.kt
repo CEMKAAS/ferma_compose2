@@ -15,12 +15,10 @@ import com.zaroslikov.desing.theme.blue_12
 import com.zaroslikov.desing.theme.blue_13
 import com.zaroslikov.desing.theme.blue_17
 import com.zaroslikov.desing.theme.blue_2
-import com.zaroslikov.desing.theme.blue_21
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.blue_4
 import com.zaroslikov.desing.theme.error_base
 import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.green_5
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_7
 import com.zaroslikov.desing.theme.green_8
@@ -49,9 +47,6 @@ import com.zaroslikov.desing.theme.red_4
 import com.zaroslikov.desing.theme.red_5
 import com.zaroslikov.desing.theme.red_6
 import com.zaroslikov.desing.theme.red_7
-import com.zaroslikov.fermacompose2.ui.incubator_project.main_screen.DestinationIncubator
-import com.zaroslikov.fermacompose2.ui.project.mainScreen.Destination
-import com.zaroslikov.fermacompose2.ui.project.mainScreen.Destination.*
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.Page
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.ProcessingPurple
 import com.zaroslikov.desing.theme.violet_1
@@ -125,23 +120,6 @@ fun Suffix.toColorList(): Color {
         else -> gray_6
     }
 }
-
-fun Destination.toColorList(): List<Color> {
-    return when (this) {
-        MAGAZINE -> listOf(green_5, green_shamrock)
-        WAREHOUSE -> listOf(blue_21, blue_4)
-        FINANCE -> listOf(blue_11, blue_12)
-    }
-}
-
-fun DestinationIncubator.toColorList(): List<Color> {
-    return when (this) {
-        DestinationIncubator.JOURNAL -> listOf(blue_21, blue_4)
-        DestinationIncubator.BOOKMARK -> listOf(orang_9, orang_15)
-        DestinationIncubator.FINANCE -> listOf(green_6, green_shamrock)
-    }
-}
-
 
 fun ProductOrigin.toColorFinance(): Color {
     return when (this) {

@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -36,6 +35,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.components.feature.FermaInlineTextField
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.TodoPriority
@@ -109,7 +109,7 @@ fun TodoTaskTextEditor(
                     requestNoteFocus = false
                 }
             }
-            BasicTextField(
+            FermaInlineTextField(
                 value = note,
                 onValueChange = onNoteChange,
                 readOnly = readOnly,
@@ -119,16 +119,7 @@ fun TodoTaskTextEditor(
                 modifier = Modifier
                     .fillMaxWidth()
                     .focusRequester(noteFocus),
-                decorationBox = { inner ->
-                    androidx.compose.foundation.layout.Box {
-                        if (note.isEmpty()) Text(
-                            text = stringResource(R.string.todo_add_note),
-                            style = noteTextStyle,
-                            color = gray_7
-                        )
-                        inner()
-                    }
-                }
+                placeholder = stringResource(R.string.todo_add_note)
             )
         } else {
             Text(

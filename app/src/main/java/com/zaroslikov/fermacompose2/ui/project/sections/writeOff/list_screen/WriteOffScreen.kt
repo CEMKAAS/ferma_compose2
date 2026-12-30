@@ -1,38 +1,23 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen
 
-import android.app.Activity
 import android.util.Log
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.yandex.mobile.ads.common.AdError
-import com.yandex.mobile.ads.common.AdRequest
-import com.yandex.mobile.ads.common.ImpressionData
-import com.yandex.mobile.ads.compose.rememberRewardedAdLoader
-import com.yandex.mobile.ads.rewarded.Reward
-import com.yandex.mobile.ads.rewarded.RewardedAd
-import com.yandex.mobile.ads.rewarded.RewardedAdEventListener
-import com.yandex.mobile.ads.rewarded.RewardedAdLoadResult
-import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.supportUi.TypeProduct
@@ -43,7 +28,7 @@ import com.zaroslikov.fermacompose2.base.intent.TemplateIntent
 import com.zaroslikov.fermacompose2.supportFun.dateBuilder
 import com.zaroslikov.fermacompose2.ui.elements.BrieflyCountCardNew
 import com.zaroslikov.fermacompose2.ui.elements.DetailProductCardNew
-import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedPriceInputNew
+import com.zaroslikov.fermacompose2.ui.elements.TextField.PriceFields
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCountNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
@@ -53,9 +38,9 @@ import com.zaroslikov.fermacompose2.ui.elements.WarehouseCountCard
 import com.zaroslikov.desing.components.modifierScreenLazy
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.WarningDeleteBottomSheet
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
-import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedSwitch
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCategoryNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextTemplate
+import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.TemplateEditorPicker
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BrieflyBottomSheetUniversal
@@ -63,8 +48,11 @@ import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BrieflyIt
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.DetailSectionBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.EmptyState
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.InventoryBody
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.journalDate
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.rememberJournalDays
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.WarningCard2
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.EntryBottomSheet
+import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.Page
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BaseSectionScreen
 import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.violet_3
@@ -111,15 +99,17 @@ fun WriteOffScreen(
     }
 
     BaseSectionScreen(
+        page = Page.WRITE_OFF,
         state = state,
         onGroupModeClick = { viewModel.onIntent(WriteOffListIntent.GroupClicked(it)) },
         onSearchChanged = { viewModel.onIntent(WriteOffListIntent.SearchChanged(it)) },
         onAddProductClick = { viewModel.onIntent(WriteOffListIntent.OpenBottomSheetEntry(it)) },
         onQrCodeIntent = viewModel::onQrCodeIntent,
         onTemplateIntent = viewModel::onTemplateIntent,
-        content = { innerPadding ->
+        content = { innerPadding, listState ->
 
             WriteOffContainer(
+                listState = listState,
                 modifier = Modifier.modifierScreenLazy(innerPadding),
                 state = state,
                 onIntent = viewModel::onIntent
@@ -366,36 +356,37 @@ private fun RecyclingRawCards(
 internal fun WriteOffContainer(
     state: WriteOffListState,
     onIntent: (WriteOffListIntent) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    listState: LazyListState? = null
 ) {
     val recyclingById = state.recyclingItems.associateBy { it.recycling.id }
     val journal = state.journal
     val feedOnly = state.feedOnly
+    val query = state.searchState.searchQuery
     val iconRes = state.ui.iconRes
     val color = violet_1
     InventoryBody(
+        listState = listState,
         modifier = modifier,
         details = state.mainList.isGroupMode,
         itemList = state.mainList.items,
         searchList = state.searchState.searchResults,
+        journalDays = rememberJournalDays(
+            state.searchState.searchResults,
+            filterKey = if (feedOnly || query.isNotBlank()) query to feedOnly else null,
+            key = { it.id }
+        ) { journalDate(it.year, it.month, it.day) },
         brieflyList = state.mainList.brieflyItems,
         searchBrieflyList = state.searchState.searchBrieflyResults,
         header = {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = !feedOnly,
-                    onClick = { onIntent(WriteOffListIntent.FeedOnly(false)) },
-                    label = { Text(stringResource(R.string.write_off_filter_all)) }
-                )
-                FilterChip(
-                    selected = feedOnly,
-                    onClick = { onIntent(WriteOffListIntent.FeedOnly(true)) },
-                    leadingIcon = {
-                        Icon(painterResource(R.drawable.feed_bowl), null, Modifier.size(18.dp))
-                    },
-                    label = { Text(stringResource(R.string.write_off_type_feed)) }
-                )
-            }
+            FermaSegmentedButtons(
+                options = listOf(
+                    stringResource(R.string.write_off_filter_all),
+                    stringResource(R.string.write_off_type_feed)
+                ),
+                selectedIndex = if (feedOnly) 1 else 0,
+                onSelect = { onIntent(WriteOffListIntent.FeedOnly(it == 1)) }
+            )
         },
         detailCard = { _, item ->
             val recycling = item.recyclingId?.let { recyclingById[it] }
@@ -513,7 +504,7 @@ private fun BrieflyBottomSheetWriteOff(
 
 
 @Composable
-private fun WriteOffEntryBottomSheet(
+internal fun WriteOffEntryBottomSheet(
     colors: List<Color>,
     state: WriteOffProductState,
     onIntent: (WriteOffListIntent) -> Unit,
@@ -550,23 +541,35 @@ private fun WriteOffEntryBottomSheet(
     ) {
         if (!product.isEntry && isTemplate)
             WarningCard2()
-        if (isTemplate)
+        if (isTemplate) {
             OutlinedTextTemplate(
                 value = state.template.name,
                 onValueChange = { onIntent(WriteOffListIntent.NameTemplateChanged(it)) },
                 isError = errors.isErrorNameTemplate,
             )
+            TemplateEditorPicker(
+                fields = template,
+                titleRes = R.string.template_ask_on_write_off,
+                onTitleChange = { onIntent(WriteOffListIntent.TitleTemplateChanged(it)) },
+                onCountChange = { onIntent(WriteOffListIntent.CountTemplateChanged(it)) },
+                onSuffixChange = { onIntent(WriteOffListIntent.SuffixTemplateClicked(it)) },
+                onPriceChange = { onIntent(WriteOffListIntent.PriceTemplateClicked(it)) },
+                onCategoryChange = { onIntent(WriteOffListIntent.CategoryTemplateChanged(it)) },
+                onWriteOffStatusChange = { onIntent(WriteOffListIntent.WriteOffStatusClicked(it)) },
+                onDateChange = { onIntent(WriteOffListIntent.DateTemplateChanged(it)) },
+                onNoteChange = { onIntent(WriteOffListIntent.NoteTemplateChanged(it)) },
+                onMultiProjectChange = { onIntent(WriteOffListIntent.MultiProjectTemplateChanged(it)) },
+            )
+        }
         // Выбор переработки — только для новой записи: шаблоны и правка строки хранят одну строку
         // списания; при правке переработки тип не меняется, поле скрыто
         when {
+            isTemplate && template.isWriteOffStatus -> Unit
             product.isRecycling && !product.isEntry -> Unit
 
             isTemplate || !product.isEntry -> OutlinedWriteOffStatus(
                 value = product.status,
                 onValueChange = { onIntent(WriteOffListIntent.StatusClicked(it)) },
-                isShowSwitch = isTemplate,
-                checked = template.isWriteOffStatus,
-                onCheckedChange = { onIntent(WriteOffListIntent.WriteOffStatusClicked(it)) },
             )
 
             else -> OutlinedWriteOffType(
@@ -636,83 +639,65 @@ private fun WriteOffEntryBottomSheet(
         }
         Log.i("write_off", "hasIndicator = ${!product.hasIndicators} ")
         Log.i("write_off", "isTitle = ${!template.isTitle} ")
-        OutlinedTextTitleSaleNew(
-            value = product.title,
-            onValueChoice = {
-                onIntent(WriteOffListIntent.TitleAndSuffix(it.title, it.suffix, it.productOrigin))
-            },
-            productOrigin = product.productOrigin,
-            titleList = state.pickList.titles,
-            isErrorTitle = state.errors.isErrorTitle,
-            isErrorSlash = state.errors.isErrorSlash,
-            intResSup = R.string.support_text_price_write_product,
-            isMore = true,
-            readOnly = true,
-            enabled = !product.hasIndicators,
-            isNecessarily = !template.isTitle,
-            isShowSwitch = isTemplate,
-            checked = template.isTitle,
-            enabledChecked = !template.isMultiProjectTemplate,
-            onCheckedChange = { onIntent(WriteOffListIntent.TitleTemplateChanged(it)) },
-        )
+        if (!isTemplate || !template.isTitle) {
+            OutlinedTextTitleSaleNew(
+                value = product.title,
+                onValueChoice = {
+                    onIntent(WriteOffListIntent.TitleAndSuffix(it.title, it.suffix, it.productOrigin))
+                },
+                productOrigin = product.productOrigin,
+                titleList = state.pickList.titles,
+                isErrorTitle = state.errors.isErrorTitle,
+                isErrorSlash = state.errors.isErrorSlash,
+                intResSup = R.string.support_text_price_write_product,
+                isMore = true,
+                readOnly = true,
+                enabled = !product.hasIndicators,
+                isNecessarily = !template.isTitle
+            )
+        }
         OutlinedTextCountNew(
-            value = product.count,
+            value = if (isTemplate && template.isCount) null else product.count,
             onValueChange = {
                 onIntent(WriteOffListIntent.CountChanged(it))
             },
-            suffix = product.countSuffix,
+            suffix = if (isTemplate && template.isSuffix) null else product.countSuffix,
+            onSuffixChange = if (isTemplate) {
+                { suffix -> onIntent(WriteOffListIntent.SuffixClicked(suffix)) }
+            } else null,
             suffixList = state.pickList.suffixList,
             isError = state.errors.isErrorCount,
+            intResError = R.string.price_quantity_error,
             enabled = !product.hasIndicators,
             intResSup = R.string.support_text_count_product_write_off,
 
-            isNecessarily = !isTemplate || !template.isCount,
-
-            isShowSwitchForValue = isTemplate,
-            checkedForValue = template.isCount,
-            onCheckedForValueChange = { onIntent(WriteOffListIntent.CountTemplateChanged(it)) },
-
-            isShowSwitchForSuffix = isTemplate,
-            checkedForSuffix = template.isSuffix,
-            enabledCheckedForSuffix = !template.isTitle,
-            onCheckedForSuffixChange = { onIntent(WriteOffListIntent.SuffixTemplateClicked(it)) },
+            isNecessarily = !isTemplate || !template.isCount
         )
         if (!product.hasIndicators && !isTemplate)
             WarehouseCountCard(
                 title = product.title,
                 warehouseList = state.pickList.warehouseList
             )
-        OutlinedPriceInputNew(
-            price = product.price,
-            onPriceChange = {
-                onIntent(WriteOffListIntent.PriceChanged(it))
-            },
-            isAutoCalculate = product.isAutoPrice,
-            onAutoCalculate = {
-                onIntent(WriteOffListIntent.AutoPriceClicked(it))
-            },
-            isManyCount = true,
-            count = if (template.isCount) "" else product.count,
-            countSuffix = if (template.isSuffix) Suffix.NO else product.countSuffix,
-            priceAll = if (template.isCount) "-" else product.priceAll,
-            priceSuffix = product.priceSuffix,
-            supportTextRes = R.string.support_text_price_write_off_all,
-            supportTextResAutoCal = R.string.support_text_price_write_off_one,
-            tooltipTextResAutoCal = R.string.expenses_entry_screen_auto_calculate,
-
-            isShowSwitch = isTemplate,
-            checked = template.isPrice,
-            onCheckedChange = { onIntent(WriteOffListIntent.PriceTemplateClicked(it)) },
-        )
-        OutlinedTextCategoryNew(
-            value = product.category,
-            onValueChange = { onIntent(WriteOffListIntent.CategoryChanged(it)) },
-            titleList = state.pickList.categories,
-
-            isShowSwitch = isTemplate,
-            checked = template.isCategory,
-            onCheckedChange = { onIntent(WriteOffListIntent.CategoryTemplateChanged(it)) },
-        )
+        if (!isTemplate || !template.isPrice) {
+            PriceFields(
+                price = product.price,
+                priceAll = product.priceAll,
+                isAutoPrice = product.isAutoPrice,
+                count = if (template.isCount) "" else product.count,
+                countSuffix = if (template.isSuffix) Suffix.NO else product.countSuffix,
+                priceSuffix = product.priceSuffix,
+                totalLabelRes = R.string.write_off_amount,
+                onPriceChange = { value, perUnit -> onIntent(WriteOffListIntent.PriceChanged(value, perUnit)) },
+                enabled = !template.isPrice
+            )
+        }
+        if (!isTemplate || !template.isCategory) {
+            OutlinedTextCategoryNew(
+                value = product.category,
+                onValueChange = { onIntent(WriteOffListIntent.CategoryChanged(it)) },
+                titleList = state.pickList.categories
+            )
+        }
         if (!product.hasIndicators && !isTemplate)
             OutlinedTextDateNew(
                 value = product.date,
@@ -720,29 +705,14 @@ private fun WriteOffEntryBottomSheet(
                     onIntent(WriteOffListIntent.DateClicked(it))
                 }
             )
-        if (isTemplate)
-            OutlinedSwitch(
-                checked = template.isDate,
-                onCheckedChange = { onIntent(WriteOffListIntent.DateTemplateChanged(it)) },
-                leadingIconRes = DesingR.drawable.baseline_calendar_month_24,
-                labelIntRes = R.string.outlined_text_current_date,
-                supportingText = R.string.support_text_current_date,
+        if (!isTemplate || !template.isNote) {
+            OutlinedTextNoteNew(
+                value = product.note,
+                onValueChange = {
+                    onIntent(WriteOffListIntent.NoteChanged(it))
+                }
             )
-        OutlinedTextNoteNew(
-            value = product.note,
-            onValueChange = {
-                onIntent(WriteOffListIntent.NoteChanged(it))
-            },
-            isShowSwitch = isTemplate,
-            checked = template.isNote,
-            onCheckedChange = { onIntent(WriteOffListIntent.NoteTemplateChanged(it)) },
-        )
-        if (isTemplate)
-            OutlinedSwitch(
-                checked = template.isMultiProjectTemplate,
-                onCheckedChange = { onIntent(WriteOffListIntent.MultiProjectTemplateChanged(it)) },
-                supportingText = R.string.support_text_multi_project_template_write_off
-            )
+        }
     }
 }
 

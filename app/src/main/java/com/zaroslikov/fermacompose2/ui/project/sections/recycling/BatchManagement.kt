@@ -92,19 +92,21 @@ internal fun PriceForm(
                 ProcessingCard {
                     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         ProductLabel(p)
-                        ProcessingPriceEditor(p.count, p.countSuffix, currency, editor.price, editor.total) { price, total ->
-                            changes = changes + (p.id to RawEstimate(price, total))
+                        ProcessingPriceEditor(p.count, p.countSuffix, currency, editor) { edited ->
+                            changes = changes + (p.id to edited)
                         }
                     }
                 }
             }
             BatchTotal(batch.products.map { row ->
                 val p = row.product
-                changes[p.id]?.let { p.copy(unitPrice = it.price.processingValue()) } ?: p
+                changes[p.id]?.let { p.copy(unitPrice = it.unitPrice(p.count)) } ?: p
             }, currency, batch.ingredients.rawCost())
             if (products.size < batch.products.size) ProcessingHint("Остальные продукты можно оценить после приёмки.")
         }
-        ProcessingFooter("Сохранить", { save(changes.mapValues { it.value.price.processingValue() }) }, valid && !busy, onBack)
+        ProcessingFooter("Сохранить", {
+            save(products.filter { it.id in changes }.associate { it.id to changes.getValue(it.id).unitPrice(it.count) })
+        }, valid && !busy, onBack)
     }
 }
 

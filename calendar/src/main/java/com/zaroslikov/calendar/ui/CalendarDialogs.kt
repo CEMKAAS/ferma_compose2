@@ -14,10 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -27,22 +23,18 @@ import androidx.compose.material3.DatePickerState
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SelectableDates
 import androidx.compose.material3.SheetValue
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TimeInput
 import androidx.compose.material3.getSelectedDate
+import androidx.compose.material3.isInputValid
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -54,7 +46,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -65,6 +56,13 @@ import com.zaroslikov.calendar.R
 import com.zaroslikov.calendar.domain.CalendarCategory
 import com.zaroslikov.calendar.domain.CalendarEvent
 import com.zaroslikov.calendar.domain.CalendarRepeat
+import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.components.feature.FermaFieldIcon
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
+import com.zaroslikov.desing.components.feature.FermaSwitch
+import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.components.feature.FermaTimeInput
+import com.zaroslikov.desing.components.feature.formatFieldDate
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -185,7 +183,7 @@ private fun FiltersSheet(state: CalendarState, onIntent: (CalendarIntent) -> Uni
                         modifier = Modifier.weight(1f),
                         style = MaterialTheme.typography.bodyMedium,
                     )
-                    Switch(checked = checked, onCheckedChange = null, enabled = enabled)
+                    FermaSwitch(checked = checked, onCheckedChange = null, enabled = enabled)
                 }
             }
         }
@@ -307,25 +305,26 @@ private fun EventEditorSheet(
             focusManager.clearFocus()
             picker = next
         }
-        OutlinedTextField(
+        FermaTextField(
             value = draft.title,
             onValueChange = { onIntent(CalendarIntent.UpdateDraft(draft.copy(title = it))) },
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.calendar_event_title)) },
-            singleLine = true,
+            label = stringResource(R.string.calendar_event_title),
+            placeholder = stringResource(DesingR.string.field_enter_name),
             enabled = enabled,
         )
-        EditorValue(
+        FermaTextField(
             label = stringResource(R.string.calendar_event_date),
-            value = draft.date.calendarFullDate(),
-            icon = Icons.Outlined.CalendarMonth,
+            value = formatFieldDate(draft.date),
+            onValueChange = {},
+            fieldIcon = FermaFieldIcon.Date,
             enabled = enabled,
             onClick = { openPicker(EventPicker.DATE) },
         )
-        EditorValue(
+        FermaTextField(
             label = stringResource(R.string.calendar_event_time),
             value = calendarTimeLabel(draft.time),
-            icon = Icons.Outlined.Schedule,
+            onValueChange = {},
+            fieldIcon = FermaFieldIcon.Time,
             enabled = enabled,
             onClick = { openPicker(EventPicker.TIME) },
         )
@@ -337,38 +336,39 @@ private fun EventEditorSheet(
         }
         if (editor.showsRepeatEnd) {
             Text(stringResource(R.string.calendar_repeat_end), style = MaterialTheme.typography.labelLarge)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                FilterChip(
-                    selected = !editor.endsOnDate,
-                    enabled = enabled,
-                    onClick = { if (editor.endsOnDate) onIntent(CalendarIntent.ChangeEndMode(false)) },
-                    label = { Text(stringResource(R.string.calendar_repeat_never)) },
-                )
-                FilterChip(
-                    selected = editor.endsOnDate,
-                    enabled = enabled,
-                    onClick = { if (!editor.endsOnDate) onIntent(CalendarIntent.ChangeEndMode(true)) },
-                    label = { Text(stringResource(R.string.calendar_repeat_on_date)) },
-                )
-            }
+            FermaSegmentedButtons(
+                options = listOf(
+                    stringResource(R.string.calendar_repeat_never),
+                    stringResource(R.string.calendar_repeat_on_date),
+                ),
+                selectedIndex = if (editor.endsOnDate) 1 else 0,
+                onSelect = { index ->
+                    val endsOnDate = index == 1
+                    if (editor.endsOnDate != endsOnDate) onIntent(CalendarIntent.ChangeEndMode(endsOnDate))
+                },
+                enabled = enabled,
+            )
             if (editor.endsOnDate) {
-                EditorValue(
+                FermaTextField(
                     label = stringResource(R.string.calendar_repeat_end_date),
-                    value = draft.repeatUntil?.calendarFullDate() ?: stringResource(R.string.calendar_pick_date),
-                    icon = Icons.Outlined.CalendarMonth,
+                    value = draft.repeatUntil?.let { formatFieldDate(it) }.orEmpty(),
+                    onValueChange = {},
+                    placeholder = stringResource(R.string.calendar_pick_date),
+                    fieldIcon = FermaFieldIcon.Date,
                     enabled = enabled,
+                    isError = endError != null,
+                    errorText = endError?.let { stringResource(it) },
                     onClick = { openPicker(EventPicker.END) },
                 )
-                endError?.let {
-                    Text(stringResource(it), color = MaterialTheme.colorScheme.error)
-                }
             }
         }
-        OutlinedTextField(
+        FermaTextField(
             value = draft.note,
             onValueChange = { onIntent(CalendarIntent.UpdateDraft(draft.copy(note = it))) },
-            modifier = Modifier.fillMaxWidth(),
-            label = { Text(stringResource(R.string.calendar_event_note)) },
+            label = stringResource(R.string.calendar_event_note),
+            placeholder = stringResource(DesingR.string.field_add_details),
+            singleLine = false,
+            minLines = 2,
             maxLines = 5,
             enabled = enabled,
         )
@@ -403,10 +403,11 @@ private fun EventEditorSheet(
 private fun RepeatMenu(repeat: CalendarRepeat, enabled: Boolean, onClick: (CalendarRepeat) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
     Box {
-        EditorValue(
+        FermaTextField(
             label = stringResource(R.string.calendar_event_repeat),
             value = stringResource(repeat.label),
-            icon = Icons.Outlined.ExpandMore,
+            onValueChange = {},
+            fieldIcon = FermaFieldIcon.Dropdown,
             enabled = enabled,
             onClick = { expanded = true },
         )
@@ -421,17 +422,6 @@ private fun RepeatMenu(repeat: CalendarRepeat, enabled: Boolean, onClick: (Calen
                 )
             }
         }
-    }
-}
-
-@Composable
-private fun EditorValue(label: String, value: String, icon: ImageVector, enabled: Boolean, onClick: () -> Unit) {
-    OutlinedButton(onClick = onClick, enabled = enabled, modifier = Modifier.fillMaxWidth()) {
-        Column(Modifier.weight(1f)) {
-            Text(label, style = MaterialTheme.typography.labelSmall)
-            Text(value, style = MaterialTheme.typography.bodyMedium)
-        }
-        Icon(icon, null, Modifier.padding(start = 8.dp).size(20.dp))
     }
 }
 
@@ -487,9 +477,12 @@ private fun CalendarTimePicker(time: LocalTime?, dismiss: () -> Unit, onConfirm:
     AlertDialog(
         onDismissRequest = dismiss,
         title = { Text(stringResource(R.string.calendar_event_time)) },
-        text = { TimeInput(state = picker) },
+        text = { FermaTimeInput(state = picker) },
         confirmButton = {
-            TextButton(onClick = { onConfirm(LocalTime.of(picker.hour, picker.minute)) }) {
+            TextButton(
+                enabled = picker.isInputValid,
+                onClick = { onConfirm(LocalTime.of(picker.hour, picker.minute)) },
+            ) {
                 Text(stringResource(R.string.calendar_ok))
             }
         },

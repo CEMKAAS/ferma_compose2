@@ -10,7 +10,9 @@ import com.zaroslikov.fermacompose2.base.reduce.SectionReducer
 import com.zaroslikov.fermacompose2.supportFun.isSlash
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.supportFun.formatNumber
+import com.zaroslikov.desing.components.feature.calculatedTotal
+import com.zaroslikov.desing.components.feature.isPositiveQuantity
+import com.zaroslikov.desing.components.feature.isPriceAmount
 import com.zaroslikov.fermacompose2.supportFun.formatterTime
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
 import com.zaroslikov.fermacompose2.supportFun.toSuffixList
@@ -163,15 +165,12 @@ class WriteOffListReduce(
                     .updateValid()
 
             is WriteOffListIntent.CountChanged ->
-                state.updateCount(intent.value).updatePriceAll().updateValid()
+                state.updateCount(intent.value).updateValid()
 
             is WriteOffListIntent.SuffixClicked -> state.updateSuffix(intent.value)
 
             is WriteOffListIntent.PriceChanged ->
-                state.updatePrice(intent.value).updatePriceAll()
-
-            is WriteOffListIntent.AutoPriceClicked ->
-                state.updateIsAutoPrice(intent.value).updatePriceAll()
+                state.updatePrice(intent.value, intent.perUnit).updateValid()
 
             is WriteOffListIntent.CategoryChanged ->
                 state.updateCategory(intent.value)
@@ -197,7 +196,7 @@ class WriteOffListReduce(
             is WriteOffListIntent.CountTemplateChanged -> state.updateCountTemplate(intent.value)
                 .updateValid()
 
-            is WriteOffListIntent.PriceTemplateClicked -> state.updatePriceTemplate(intent.value)
+            is WriteOffListIntent.PriceTemplateClicked -> state.updatePriceTemplate(intent.value).updateValid()
             is WriteOffListIntent.SuffixTemplateClicked -> state.updateSuffixTemplate(intent.value)
             is WriteOffListIntent.CategoryTemplateChanged -> state.updateCategoryTemplate(intent.value)
             is WriteOffListIntent.DateTemplateChanged -> state.updateDateTemplate(intent.value)
@@ -304,18 +303,22 @@ class WriteOffListReduce(
     private fun WriteOffListState.updateValid(): WriteOffListState {
         val product = currentProduct.product
         val template = currentProduct.template
+        val deferredCount = template.isTemplate && template.activeField.isCount
+        val validPrice = product.price.isBlank() || (template.isTemplate && template.activeField.isPrice) ||
+                (product.price.isPriceAmount() &&
+                        (!product.isAutoPrice || deferredCount || product.priceAll.isPriceAmount()))
         val baseValid =
             when {
                 template.isTemplate -> template.name.isNotBlank() &&
                         (template.activeField.isTitle || product.title.isNotBlank()
                                 || !product.title.isSlash()) &&
-                        (template.activeField.isCount || product.count.isNotBlank())
+                        (deferredCount || product.count.isPositiveQuantity()) && validPrice
 
                 product.isRecycling -> product.isRecyclingValid()
 
                 else -> product.title.isNotBlank() &&
                         !product.title.isSlash() &&
-                        product.count.isNotBlank()
+                        product.count.isPositiveQuantity() && validPrice
 
             }
         return copy(
@@ -443,9 +446,9 @@ class WriteOffListReduce(
             currentProduct = currentProduct.copy(
                 product = currentProduct.product.copy(
                     count = count
-                ),
+                ).withPriceTotal(),
                 errors = currentProduct.errors.copy(
-                    isErrorCount = count.isBlank()
+                    isErrorCount = !count.isPositiveQuantity()
                 )
             )
         )
@@ -461,34 +464,17 @@ class WriteOffListReduce(
         )
     }
 
-    private fun WriteOffListState.updatePrice(price: String): WriteOffListState {
+    private fun WriteOffListState.updatePrice(price: String, perUnit: Boolean): WriteOffListState {
         return copy(
             currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(price = price)
+                product = currentProduct.product.copy(price = price, isAutoPrice = perUnit).withPriceTotal()
             )
         )
     }
 
-    private fun WriteOffListState.updateIsAutoPrice(isAutoPrice: Boolean): WriteOffListState {
-        return copy(
-            currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(isAutoPrice = isAutoPrice)
-            )
-        )
-    }
-
-    private fun WriteOffListState.updatePriceAll(): WriteOffListState {
-        return copy(
-            currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    priceAll = if (currentProduct.product.isAutoPrice) (
-                            currentProduct.product.price.toConvertZeroDouble() *
-                                    currentProduct.product.count.toConvertZeroDouble()).formatNumber()
-                    else "0"
-                )
-            )
-        )
-    }
+    private fun WriteOffProduct.withPriceTotal() = copy(
+        priceAll = if (isAutoPrice) calculatedTotal(price, count) else ""
+    )
 
     private fun WriteOffListState.updateCategory(category: String): WriteOffListState {
         return copy(

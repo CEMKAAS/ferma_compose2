@@ -44,17 +44,17 @@ import com.zaroslikov.desing.theme.ghostly_white
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_11
 import com.zaroslikov.desing.theme.green_4
-import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_9
 import com.zaroslikov.desing.theme.green_g_2
-import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.price_green
 import com.zaroslikov.desing.theme.price_green_2
 import com.zaroslikov.desing.theme.red_11
 import com.zaroslikov.desing.theme.red_14
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.desing.components.BigColorCard
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardDefaults
+import com.zaroslikov.desing.components.feature.FermaCardVariant
 import com.zaroslikov.desing.components.BorderCard
 import com.zaroslikov.desing.components.CardFieldNew
 import com.zaroslikov.desing.components.CircularProgress
@@ -172,9 +172,9 @@ private fun MainCard(
     priceSuffix: Suffix
 ) {
     val suffix = stringResource(priceSuffix.toResId())
-    BigColorCard(
-        glowColor = green_shamrock,
-        colors = listOf(green_6, green_shamrock),
+    FermaCard(
+        variant = FermaCardVariant.Gradient,
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -195,8 +195,7 @@ private fun MainCard(
                 ) {
                     Text(
                         stringResource(R.string.support_text_current_balance),
-                        style = text_14,
-                        color = white.copy(alpha = 0.7f)
+                        style = FermaCardDefaults.titleStyle
                     )
                     Text(
                         "${currentBalance.formatNumber()} $suffix",

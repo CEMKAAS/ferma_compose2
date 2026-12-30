@@ -2,6 +2,9 @@
 
 package com.zaroslikov.fermacompose2.ui.warehouse
 
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardVariant
+import com.zaroslikov.desing.components.feature.FermaSwitch
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -31,10 +34,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -44,9 +45,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -66,27 +64,19 @@ import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.ui.elements.icon.drawableRes
 import com.zaroslikov.desing.theme.black
 import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.blue_17
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.blue_4
-import com.zaroslikov.desing.theme.blue_8
 import com.zaroslikov.desing.theme.ghostly_white
 import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.gray_7
-import com.zaroslikov.desing.theme.green_10
 import com.zaroslikov.desing.theme.green_6
-import com.zaroslikov.desing.theme.green_g_4
 import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
-import com.zaroslikov.desing.theme.orang_10
 import com.zaroslikov.desing.theme.orang_20
 import com.zaroslikov.desing.theme.orang_21
 import com.zaroslikov.desing.theme.orang_4
-import com.zaroslikov.desing.theme.orang_6
 import com.zaroslikov.desing.theme.orang_9
-import com.zaroslikov.desing.theme.price_green
 import com.zaroslikov.desing.theme.price_green_2
-import com.zaroslikov.fermacompose2.supportFun.formatDateToLong
 import com.zaroslikov.fermacompose2.supportFun.toFullResId
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.desing.components.BorderCard
@@ -96,21 +86,18 @@ import com.zaroslikov.desing.components.CircularProgress
 import com.zaroslikov.desing.components.GradientButton
 import com.zaroslikov.fermacompose2.ui.elements.ProjectIcon
 import com.zaroslikov.desing.components.IconTransaction2
+import com.zaroslikov.desing.components.feature.FermaFieldIcon
+import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNew
-import com.zaroslikov.desing.components.TextMiniCard
 import com.zaroslikov.desing.components.TopAppBarBack
 import com.zaroslikov.desing.components.modifierScreen
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.desing.theme.text_20
-import com.zaroslikov.fermacompose2.supportFun.dateBuilder
-import com.zaroslikov.desing.components.DatePickerDialogSample
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.NotificationFun
-import com.zaroslikov.desing.components.PastOrPresentSelectableDates
 import com.zaroslikov.fermacompose2.ui.incubator_project.bookmark.entry.NotificationParameters
-import com.zaroslikov.fermacompose2.supportFun.monthToResString
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
-import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseEditScreen.WarehouseEditIntent
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseEditScreen.WarehouseEditState
 import com.zaroslikov.fermacompose2.ui.start.settings.SD
@@ -118,7 +105,6 @@ import com.zaroslikov.desing.theme.violet_3
 import com.zaroslikov.desing.theme.violet_4
 import com.zaroslikov.desing.theme.violet_5
 import com.zaroslikov.desing.theme.violet_6
-import com.zaroslikov.desing.theme.violet_7
 import com.zaroslikov.desing.theme.white
 import java.io.ByteArrayOutputStream
 import java.io.File
@@ -207,16 +193,10 @@ private fun WarehouseEditBody(
         CurrencySettingsCard(state.currentSettings.currencySuffix) {
             onIntent(WarehouseEditIntent.CurrencyClicked(it))
         }
-        WarningCard(
-            colorBackground = Color(0xFFF0FDF4),
-            colorBorder = Color(0xFFB9F8CF),
-            colorIcon = price_green,
-            colorIconBackground = Color(0xFFDCFCE7),
-            colorTitle = Color(0xFF008236),
-            colorText = Color(0xFF008236),
-            icon = DesingR.drawable.icon_info,
-            title = R.string.warehouse_edit_screen_warning_title,
-            text = R.string.warehouse_edit_screen_warning_text,
+        FermaCard(
+            title = stringResource(R.string.warehouse_edit_screen_warning_title),
+            description = stringResource(R.string.warehouse_edit_screen_warning_text),
+            variant = FermaCardVariant.Warning
         )
         UnitsMeasurementSettingsCard(
             currentWeight = state.currentSettings.weightSuffix,
@@ -340,58 +320,11 @@ private fun DateSettingsCard(
     date: String,
     onClick: (String) -> Unit
 ) {
-    var openDialog by remember { mutableStateOf(false) }
-
-    val dateList = date.split(".")
-    val dateText = dateBuilder(
-        dateList[0].toInt(), stringResource(monthToResString(dateList[1].toInt())),
-        dateList[2].toInt()
+    OutlinedTextDateNew(
+        value = date,
+        intRes = R.string.warehouse_edit_screen_project_creation_date,
+        onValueChange = onClick
     )
-
-    if (openDialog) {
-        val selectableDates = when {
-            /*minDate != null -> MinDateSelectableDates(formatDateToLong(minDate)) */
-            else -> PastOrPresentSelectableDates
-        }
-        val datePickerState = rememberDatePickerState(
-            selectableDates = selectableDates,
-            initialSelectedDateMillis = formatDateToLong(date)
-        )
-        DatePickerDialogSample(datePickerState, date) {
-            onClick(it)
-            openDialog = !openDialog
-        }
-    }
-    CardFieldNew(
-        onClick = { openDialog = !openDialog }
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            IconTransaction2(
-                icon = DesingR.drawable.baseline_calendar_month_24,
-                iconColor = green_10,
-                boxColor = green_g_4,
-                sizeCard = 36.dp
-            )
-            Column(
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Text(
-                    stringResource(R.string.warehouse_edit_screen_project_creation_date),
-                    style = text_16,
-                    color = black_2
-                )
-                Text(
-                    text = dateText,
-                    style = text_14,
-                    color = gray_7
-                )
-            }
-        }
-    }
 }
 
 @Composable
@@ -409,7 +342,7 @@ private fun NotificationCard(
                 color = orang_20,
                 iconColor = orang_21,
             ) {
-                Switch(
+                FermaSwitch(
                     checked = isShowNotification,
                     onCheckedChange = { onIntent(WarehouseEditIntent.ShowNotificationClicked(it)) }
                 )
@@ -442,83 +375,17 @@ private fun NotificationCard(
 @Composable
 fun CurrencySettingsCard(
     currentCurrency: Suffix,
-    baseColor: Color = blue_8,
-    secondColor: Color = blue_3,
     onClick: (Suffix) -> Unit
 ) {
-    var expanded by remember { mutableStateOf(false) }
-
-    CardFieldNew(
-        onClick = { expanded = !expanded }
-    ) {
-        Column {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        IconTransaction2(
-                            icon = R.drawable.icon_money,
-                            iconColor = baseColor,
-                            boxColor = secondColor,
-                            sizeCard = 36.dp
-                        )
-                        Column(
-                            verticalArrangement = Arrangement.spacedBy(2.dp),
-                        ) {
-                            Text(
-                                stringResource(R.string.warehouse_edit_screen_currency),
-                                style = text_16,
-                                color = black_2
-                            )
-                            Text(
-                                stringResource(currentCurrency.toFullResId()),
-                                style = text_14,
-                                color = gray_7
-                            )
-                        }
-                    }
-                    TextMiniCard(
-                        value = stringResource(currentCurrency.toResId()),
-                        textColor = baseColor,
-                        backgroundColor = secondColor
-                    )
-                }
-            }
-            AnimatedVisibility(
-                visible = expanded
-            ) {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    HorizontalDivider(
-                        modifier = Modifier.padding(bottom = 8.dp),
-                        thickness = 1.dp,
-                        color = gray_6
-                    )
-                    suffixCurrencyList.forEach {
-                        CurrencyCard(
-                            isDone = currentCurrency == it,
-                            suffix = it,
-                            backgroundColor = blue_3,
-                            borderColor = blue_4,
-                            isCurrency = true
-                        ) {
-                            onClick(it)
-                            expanded = !expanded
-                        }
-                    }
-                }
-            }
-        }
-    }
+    UnitsMeasurement(
+        titleRes = R.string.warehouse_edit_screen_currency,
+        currentSuffix = currentCurrency,
+        listSuffix = suffixCurrencyList,
+        backgroundColor = blue_3,
+        borderColor = blue_4,
+        isCurrency = true,
+        onClick = onClick
+    )
 }
 
 
@@ -625,8 +492,6 @@ private fun UnitsMeasurementSettingsCard(
                 listSuffix = suffixWeightList,
                 backgroundColor = orang_4,
                 borderColor = orang_9,
-                textColor = orang_6,
-                driverColor = orang_10,
                 onClick = onWeightClick
             )
             UnitsMeasurement(
@@ -635,8 +500,6 @@ private fun UnitsMeasurementSettingsCard(
                 listSuffix = suffixVolumeList,
                 backgroundColor = blue_3,
                 borderColor = blue_4,
-                textColor = blue_8,
-                driverColor = blue_17,
                 onClick = onVolumeClick
             )
             UnitsMeasurement(
@@ -645,8 +508,6 @@ private fun UnitsMeasurementSettingsCard(
                 listSuffix = suffixHeightList,
                 backgroundColor = violet_3,
                 borderColor = violet_4,
-                textColor = violet_6,
-                driverColor = violet_7,
                 onClick = onLinearClick
             )
         }
@@ -660,51 +521,20 @@ private fun UnitsMeasurement(
     listSuffix: List<Suffix>,
     backgroundColor: Color,
     borderColor: Color,
-    textColor: Color,
-    driverColor: Color,
+    isCurrency: Boolean = false,
     onClick: (Suffix) -> Unit
 ) {
     var expanded by remember { mutableStateOf(false) }
-    Column(
-        modifier = Modifier
-            .drawBehind {
-                val strokeWidth = 4.dp.toPx()
-                drawRect(
-                    color = driverColor,
-                    topLeft = Offset.Zero,
-                    size = Size(strokeWidth, size.height)
-                )
-            }
-            .padding(start = 16.dp),
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clickable { expanded = !expanded },
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(
-                verticalArrangement = Arrangement.spacedBy(2.dp),
-            ) {
-                Text(
-                    text = stringResource(titleRes),
-                    style = text_16,
-                    color = black_2
-                )
-                Text(
-                    text = stringResource(currentSuffix.toFullResId()) +
-                            " (${stringResource(currentSuffix.toResId())})",
-                    style = text_14,
-                    color = gray_7
-                )
-            }
-            TextMiniCard(
-                value = stringResource(currentSuffix.toResId()),
-                textColor = textColor,
-                backgroundColor = backgroundColor
-            )
-        }
+    Column {
+        FermaTextField(
+            label = stringResource(titleRes),
+            value = stringResource(currentSuffix.toFullResId()),
+            suffix = stringResource(currentSuffix.toResId()),
+            onValueChange = {},
+            fieldIcon = FermaFieldIcon.Dropdown,
+            onClick = { expanded = !expanded },
+            singleLineLabel = false
+        )
         AnimatedVisibility(
             visible = expanded
         ) {
@@ -718,7 +548,7 @@ private fun UnitsMeasurement(
                         suffix = suffix,
                         backgroundColor = backgroundColor,
                         borderColor = borderColor,
-                        isCurrency = false
+                        isCurrency = isCurrency
                     ) {
                         onClick(suffix)
                         expanded = false

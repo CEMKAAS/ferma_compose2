@@ -735,6 +735,9 @@ class WriteOffViewModel @Inject constructor(
                 projectId = if (isMultiProjectTemplate) _itemIdPT else domain.idPT,
                 isEntry = false,
             ),
+            pickList = pickList.copy(
+                suffixList = pickList.templateUnits(domain.title, domain.productOrigin, domain.countSuffix)
+            ),
             template = template.copy(
                 name = domain.nameTemplate,
                 isTemplate = false,

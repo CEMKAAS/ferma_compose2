@@ -61,6 +61,7 @@ import com.zaroslikov.desing.components.BaseBottomSheet
 import com.zaroslikov.desing.components.BorderCard
 import com.zaroslikov.desing.components.IconTransaction2
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedNumberNew
+import com.zaroslikov.fermacompose2.ui.elements.TextField.PriceFields
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
 import com.zaroslikov.desing.theme.textBold_28
@@ -79,6 +80,8 @@ import kotlin.collections.forEach
 fun CompleteIncubationBottomSheet(
     chicksBred: String,
     chicksPrice: String,
+    pricePerChick: Boolean,
+    chicksTotal: String,
     allEgg: Int,
     rejectedEgg: Int,
     nameBookmark: String,
@@ -204,13 +207,15 @@ fun CompleteIncubationBottomSheet(
                 isError = isErrorCompleted,
                 drawableRes = R.drawable.outline_check_circle_24
             )
-            OutlinedNumberNew(
-                value = chicksPrice,
-                onValueChange = { onIntent(BookmarkIntent.ChicksPriceChanged(it)) },
-                intRes = R.string.bookmark_screen_price_chick,
-                intResSup = R.string.bookmark_screen_support_price_chick,
-                drawableRes = R.drawable.icon_money,
-                suffix = currencySuffix
+            PriceFields(
+                price = chicksPrice,
+                priceAll = chicksTotal,
+                isAutoPrice = pricePerChick,
+                count = chicksBred,
+                countSuffix = Suffix.PIECES,
+                priceSuffix = currencySuffix,
+                unitLabelRes = R.string.bookmark_screen_price_chick,
+                onPriceChange = { value, perUnit -> onIntent(BookmarkIntent.ChicksPriceChanged(value, perUnit)) }
             )
             AnimatedVisibility(
                 modifier = Modifier.fillMaxWidth(),

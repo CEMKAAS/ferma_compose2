@@ -85,6 +85,43 @@ class RecyclingWizardTest {
         assertNull(output.withCount("").product(start).unitPrice)
     }
 
+    @Test fun smallUnitPriceStaysVisibleForBulkQuantities() {
+        val estimate = RawEstimate(total = "1", isPerUnit = false).withQuantity(1000.0)
+        assertEquals("0,001", estimate.price)
+        assertEquals("1", RawEstimate(price = estimate.price).withQuantity(1000.0).total)
+    }
+
+    @Test fun outputKeepsEnteredTotalAndSavesUnroundedUnitPrice() {
+        val estimate = RawEstimate(total = "100", isPerUnit = false).withQuantity(3.0)
+        val output = curd.copy(count = "3", unit = Suffix.KILOGRAM).withEstimate(estimate)
+        assertEquals("33,33", output.price)
+        assertEquals(100.0, output.amount!!, 0.0)
+        assertEquals(100.0 / 3, output.product(start).unitPrice!!, 0.0)
+        val empty = output.withCount("")
+        assertNull(empty.amount)
+        assertNull(empty.product(start).unitPrice)
+        val revised = empty.withCount("2,5")
+        assertEquals("40", revised.price)
+        assertEquals("100", revised.total)
+        assertTrue(revised.validPrice())
+        val perUnit = revised.withEstimate(RawEstimate(price = "5,5").withQuantity(2.5))
+        assertEquals("16,5", perUnit.withCount("3").total)
+        assertNull(perUnit.withEstimate(RawEstimate()).amount)
+    }
+
+    @Test fun rawEstimateKeepsManualTotalAcrossQuantityChanges() {
+        val stock = listOf(milk.copy(unitPrice = null))
+        val estimate = RawEstimate(total = "100,01", isPerUnit = false).withQuantity(6.0)
+        val form = draft.copy(estimates = mapOf(milk.key to estimate))
+        val revised = form.withRawCount(milk.key, "0").withRawCount(milk.key, "3")
+        assertTrue(revised.validFor(5, stock, start))
+        assertEquals("33,34", revised.estimates.getValue(milk.key).price)
+        val raw = revised.ingredients(stock, Suffix.RUBLE).single()
+        assertEquals(100.01, raw.priceAll!!, 0.0)
+        assertEquals(100.01 / 3, raw.price!!, 0.0)
+        assertEquals(180.0, revised.ingredients(listOf(milk), Suffix.RUBLE).single().priceAll!!, 0.0)
+    }
+
     @Test fun exactDecimalRemainderCanBeUsedWithoutExceedingStock() {
         val stock = listOf(milk.copy(count = 0.3 - 0.1))
         assertTrue(draft.withRawCount(milk.key, "0,2").validFor(2, stock, start))

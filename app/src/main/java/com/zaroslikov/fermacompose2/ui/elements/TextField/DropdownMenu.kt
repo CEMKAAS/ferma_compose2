@@ -225,12 +225,11 @@ fun ExposedDropdownMenuFilterDate(
     enableDropMenu: Boolean = true,
     content: @Composable (Pair<Modifier, Boolean>) -> Unit,
 ) {
-    BaseExposedDropdownMenu2(
-        title = stringResource(title.toResId()),
-        labelSelector = { "" },
+    BaseExposedDropdownMenu(
+        enabled = enableDropMenu,
         list = titleList,
         content = content
-    ) { index, item, closeMenu ->
+    ) { _, item, closeMenu ->
         val trailingIcon: @Composable (() -> Unit)? = if (item == title) {
             { Icon(Icons.Default.Done, contentDescription = null) }
         } else null

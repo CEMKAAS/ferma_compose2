@@ -19,13 +19,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.domain.repository.FeedBatch
 import com.zaroslikov.fermacompose2.ui.project.sections.feed.pretty
 import com.zaroslikov.fermacompose2.ui.project.sections.feed.money
 import com.zaroslikov.fermacompose2.ui.project.sections.feed.displayDate
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import androidx.compose.foundation.layout.Row
-import androidx.compose.material3.FilterChip
 import com.zaroslikov.fermacompose2.ui.project.finance.analysis.animalFeedLines
 import java.time.LocalDate
 
@@ -47,12 +46,12 @@ internal fun AnimalFeedCard(animalIds: Set<Long>, batches: List<FeedBatch>, herd
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(if (herd) "Кормление текущих участников" else "Кормление", style = MaterialTheme.typography.titleMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf(0, 7, 30).forEach { days ->
-                    FilterChip(selected = period == days, onClick = { period = days },
-                        label = { Text(if (days == 0) "Всё" else "$days дн.") })
-                }
-            }
+            val periods = listOf(0, 7, 30)
+            FermaSegmentedButtons(
+                options = periods.map { if (it == 0) "Всё" else "$it дн." },
+                selectedIndex = periods.indexOf(period),
+                onSelect = { period = periods[it] }
+            )
             if (lines.isEmpty()) Text("За этот период выдач нет")
             lines.groupBy { it.currency }.forEach { (currency, items) ->
                 val unit = stringResource(currency.toResId())

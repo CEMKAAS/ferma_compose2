@@ -40,19 +40,17 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.dto.add.TitleAndSuffixDomain
 import com.zaroslikov.domain.models.dto.shared.DomainTitleSuffixCategory
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_g_4
 import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_9
-import com.zaroslikov.desing.theme.white
 import com.zaroslikov.fermacompose2.supportFun.dateBuilder
 import com.zaroslikov.fermacompose2.supportFun.formatterTime
 import com.zaroslikov.fermacompose2.supportFun.isSlash
@@ -63,7 +61,6 @@ import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
 import com.zaroslikov.fermacompose2.supportFun.toSuffixList
 import com.zaroslikov.desing.components.BorderCard
-import com.zaroslikov.desing.components.ButtonForGroupButtons
 import com.zaroslikov.fermacompose2.ui.elements.CountColorCard
 import com.zaroslikov.desing.components.IconAndTextNew
 import com.zaroslikov.desing.components.IconDone
@@ -77,7 +74,6 @@ import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextTitleSaleN
 import com.zaroslikov.fermacompose2.ui.elements.TextField.TimeOutlinedTextFieldNew
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.textBold_16
-import com.zaroslikov.desing.components.GroupButton
 import java.time.LocalDateTime
 
 /** «Тип списания» с переработкой; в шаблонах и при правке остаётся прежний двухпозиционный список. */
@@ -121,7 +117,7 @@ fun OutlinedWriteOffType(
                 intResSup = R.string.support_text_write_off_type,
                 readOnly = true,
                 modifier = it.first,
-                isMore = true,
+                showDropdown = true,
                 keyboardOptions = keyboardOptionsNext()
             )
         }
@@ -557,23 +553,12 @@ private fun ReadyModeChoice(
     mode: RecyclingReadyMode,
     onModeChange: (RecyclingReadyMode) -> Unit
 ) {
-    GroupButton(modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(4.dp)
-        ) {
-            listOf(
-                RecyclingReadyMode.HOURS to R.string.recycling_ready_mode_hours,
-                RecyclingReadyMode.DATE_TIME to R.string.recycling_ready_mode_date_time
-            ).forEach { (item, textRes) ->
-                val isSelected = item == mode
-                ButtonForGroupButtons(
-                    modifier = Modifier.weight(1f),
-                    text = textRes,
-                    backgroundColor = if (isSelected) green_shamrock else gray_6,
-                    textColor = if (isSelected) white else marengo
-                ) { onModeChange(item) }
-            }
-        }
-    }
+    FermaSegmentedButtons(
+        options = listOf(
+            stringResource(R.string.recycling_ready_mode_hours),
+            stringResource(R.string.recycling_ready_mode_date_time)
+        ),
+        selectedIndex = if (mode == RecyclingReadyMode.HOURS) 0 else 1,
+        onSelect = { onModeChange(if (it == 0) RecyclingReadyMode.HOURS else RecyclingReadyMode.DATE_TIME) }
+    )
 }

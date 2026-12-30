@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -31,8 +30,6 @@ import androidx.compose.material.icons.rounded.Stop
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -55,14 +52,12 @@ import com.zaroslikov.assistant.ui.theme.assistant_accent_light
 import com.zaroslikov.assistant.ui.theme.assistant_mic_active
 import com.zaroslikov.assistant.ui.theme.black_2
 import com.zaroslikov.assistant.ui.theme.gray_6
-import com.zaroslikov.assistant.ui.theme.gray_7
 import com.zaroslikov.assistant.ui.theme.gray_8
 import com.zaroslikov.assistant.ui.theme.green_6
-import com.zaroslikov.assistant.ui.theme.green_shamrock
 import com.zaroslikov.assistant.ui.theme.textBold_14
 import com.zaroslikov.assistant.ui.theme.text_14
-import com.zaroslikov.assistant.ui.theme.text_16
 import com.zaroslikov.assistant.ui.theme.white
+import com.zaroslikov.desing.components.feature.FermaTextField
 
 /**
  * Нижняя панель ввода: поле сообщения, микрофон и «Отправить».
@@ -145,32 +140,22 @@ fun ChatInputBar(
                 verticalAlignment = Alignment.Bottom,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                OutlinedTextField(
+                FermaTextField(
                     value = value,
                     onValueChange = onValueChange,
                     modifier = Modifier.weight(1f),
                     enabled = enabled,
-                    placeholder = {
-                        Text(stringResource(if (speechAvailable) R.string.assistant_input_hint else R.string.assistant_text_hint), color = gray_7)
-                    },
-                    textStyle = text_16,
+                    label = "",
+                    placeholder = stringResource(
+                        if (speechAvailable) R.string.assistant_input_hint else R.string.assistant_text_hint
+                    ),
+                    singleLine = false,
                     maxLines = 4,
                     keyboardOptions = KeyboardOptions(
                         capitalization = KeyboardCapitalization.Sentences,
                         imeAction = ImeAction.Send
                     ),
-                    keyboardActions = KeyboardActions(onSend = { if (canSend) onSend() }),
-                    shape = RoundedCornerShape(24.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = green_6,
-                        unfocusedBorderColor = gray_8,
-                        cursorColor = green_shamrock,
-                        focusedTextColor = black_2,
-                        unfocusedTextColor = black_2,
-                        focusedContainerColor = white,
-                        unfocusedContainerColor = white,
-                        disabledContainerColor = gray_6
-                    )
+                    keyboardActions = KeyboardActions(onSend = { if (canSend) onSend() })
                 )
                 if (processing && !dialog.active) {
                     TextButton(onClick = onCancelVoice) { Text(stringResource(R.string.assistant_cancel)) }

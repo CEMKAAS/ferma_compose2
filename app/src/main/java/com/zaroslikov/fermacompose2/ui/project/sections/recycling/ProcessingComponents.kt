@@ -13,7 +13,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
@@ -27,17 +26,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.zaroslikov.domain.models.enums.ProductOrigin
+import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.blue_16
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.gray_7
-import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.red_1
 import com.zaroslikov.desing.theme.red_3
 import com.zaroslikov.desing.theme.white
+import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.fermacompose2.R
 
 internal val ProcessingGreen = Color(0xFF00755F)
@@ -55,26 +54,6 @@ internal fun rememberProcessingSheetState() = rememberBottomSheetState(
 @Composable
 internal fun processingCompact(): Boolean =
     LocalDensity.current.fontScale >= 1.4f || LocalConfiguration.current.screenHeightDp <= 480
-
-/** При крупном шрифте оставляем полную ширину для каждого поля. */
-@Composable
-internal fun ProcessingPair(
-    firstWeight: Float = 1f,
-    first: @Composable (Modifier) -> Unit,
-    second: @Composable (Modifier) -> Unit
-) {
-    if (processingCompact()) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            first(Modifier.fillMaxWidth())
-            second(Modifier.fillMaxWidth())
-        }
-    } else {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            first(Modifier.weight(firstWeight))
-            second(Modifier.weight(1f))
-        }
-    }
-}
 
 @Composable
 internal fun ProcessingHeader(
@@ -125,10 +104,9 @@ internal fun ProcessingCard(
     interaction: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape = RoundedCornerShape(16.dp)
-    Column(modifier.fillMaxWidth().shadow(3.dp, shape, ambientColor = gray_8, spotColor = gray_8)
-        .clip(shape).background(white).border(1.dp, grey_2, shape).then(interaction)
-        .then(if (onClick == null) Modifier else Modifier.clickable(onClick = onClick)), content = content)
+    FermaCard(modifier = modifier, padding = PaddingValues(0.dp), onClick = onClick) {
+        Column(Modifier.fillMaxWidth().then(interaction), content = content)
+    }
 }
 
 @Composable

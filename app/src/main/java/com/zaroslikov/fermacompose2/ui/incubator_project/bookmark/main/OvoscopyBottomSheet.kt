@@ -31,6 +31,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardVariant
 import com.zaroslikov.desing.theme.black_1
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.blue_1
@@ -44,10 +46,8 @@ import com.zaroslikov.desing.theme.green_11
 import com.zaroslikov.desing.theme.green_9
 import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
-import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.desing.theme.orang_4
 import com.zaroslikov.desing.theme.orang_5
-import com.zaroslikov.desing.theme.orang_6
 import com.zaroslikov.desing.theme.price_green
 import com.zaroslikov.desing.theme.price_green_2
 import com.zaroslikov.desing.theme.red_14
@@ -65,7 +65,6 @@ import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.desing.theme.text_20
 import com.zaroslikov.desing.theme.text_24
 import com.zaroslikov.desing.components.CircleShape
-import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
 import com.zaroslikov.desing.theme.violet_13
 import com.zaroslikov.desing.theme.violet_14
 import com.zaroslikov.desing.theme.violet_3
@@ -110,7 +109,6 @@ fun OvoscopBottomSheet(
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             BigColorCard(
-                glowColor = violet_14,
                 colors = listOf(violet_13, violet_14),
                 padding = PaddingValues(20.dp)
             ) {
@@ -168,16 +166,10 @@ fun OvoscopBottomSheet(
                     )
                 }
             }
-            WarningCard(
-                colorBackground = orang_4,
-                colorBorder = orang_5,
-                colorIcon = orang_2,
-                colorIconBackground = Color(0xFFFEF3C6),
-                colorTitle = Color(0xFF7B3306),
-                colorText = orang_6,
-                icon = R.drawable.icon_warning,
-                title = R.string.entry_bookmark_warning_title,
-                text = R.string.bookmark_screen_warning_text
+            FermaCard(
+                title = stringResource(R.string.entry_bookmark_warning_title),
+                description = stringResource(R.string.bookmark_screen_warning_text),
+                variant = FermaCardVariant.Warning
             )
             InfoCard(
                 colorBackground = blue_3,

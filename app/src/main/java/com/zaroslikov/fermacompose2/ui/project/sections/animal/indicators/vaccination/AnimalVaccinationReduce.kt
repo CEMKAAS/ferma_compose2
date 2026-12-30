@@ -1,9 +1,8 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.vaccination
 
 import com.zaroslikov.fermacompose2.base.reduce.BaseReducer
-import com.zaroslikov.fermacompose2.supportFun.isAnimalCountZero
-import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
-import com.zaroslikov.fermacompose2.supportFun.formatNumber
+import com.zaroslikov.desing.components.feature.calculatedTotal
+import com.zaroslikov.desing.components.feature.isPriceAmount
 
 
 class AnimalVaccinationReduce : BaseReducer<AnimalVaccinationState, AnimalVaccinationIntent>() {
@@ -28,10 +27,7 @@ class AnimalVaccinationReduce : BaseReducer<AnimalVaccinationState, AnimalVaccin
                 state.updateCount(intent.value).updatePriceAll().updateValid()
 
             is AnimalVaccinationIntent.PriceChanged ->
-                state.updatePrice(intent.value).updatePriceAll()
-
-            is AnimalVaccinationIntent.AutoPriceClicked ->
-                state.updateAutoPrice(intent.value).updatePriceAll()
+                state.updatePrice(intent.value, intent.perUnit).updatePriceAll().updateValid()
 
             is AnimalVaccinationIntent.DateClicked -> state.updateDate(intent.value)
             is AnimalVaccinationIntent.DateNextClicked -> state.updateDateNext(intent.value)
@@ -58,7 +54,9 @@ class AnimalVaccinationReduce : BaseReducer<AnimalVaccinationState, AnimalVaccin
 
     private fun AnimalVaccinationState.updateValid(): AnimalVaccinationState {
         val baseValid =
-            currentProduct.vaccination.isNotBlank() && currentProduct.countVaccination.isNotBlank()
+            currentProduct.vaccination.isNotBlank() && (currentProduct.countVaccination.toIntOrNull() ?: 0) > 0 &&
+                    (currentProduct.price.isBlank() || (currentProduct.price.isPriceAmount() &&
+                            (!currentProduct.isAutoCalculate || currentProduct.priceAll.isPriceAmount())))
         return copy(
             currentProduct = currentProduct.copy(
                 hasAnyError = baseValid
@@ -114,43 +112,30 @@ class AnimalVaccinationReduce : BaseReducer<AnimalVaccinationState, AnimalVaccin
     }
 
     private fun AnimalVaccinationState.updateCount(count: String): AnimalVaccinationState {
-        val isAnimalGroup = currentProduct.isAnimalGroup
         return copy(
             currentProduct = currentProduct.copy(
                 countVaccination = count,
                 error = currentProduct.error.copy(
-                    isErrorCount = if (isAnimalGroup) count.isBlank() else false,
-                    isErrorCountZero = if (isAnimalGroup) isAnimalCountZero( count) else false,
+                    isErrorCount = count.isBlank(),
+                    isErrorCountZero = count.isNotBlank() && (count.toIntOrNull() ?: 0) <= 0,
                 )
             )
         )
     }
 
-    private fun AnimalVaccinationState.updatePrice(price: String): AnimalVaccinationState {
-        return copy(
-            currentProduct = currentProduct.copy(
-                price = price
-            )
+    private fun AnimalVaccinationState.updatePrice(price: String, perUnit: Boolean) = copy(
+        currentProduct = currentProduct.copy(
+            price = price,
+            isAutoCalculate = perUnit
         )
-    }
+    )
 
-    private fun AnimalVaccinationState.updateAutoPrice(isAutoPrice: Boolean): AnimalVaccinationState {
-        return copy(
-            currentProduct = currentProduct.copy(
-                isAutoCalculate = isAutoPrice
-            )
+    private fun AnimalVaccinationState.updatePriceAll() = copy(
+        currentProduct = currentProduct.copy(
+            priceAll = if (currentProduct.isAutoCalculate)
+                calculatedTotal(currentProduct.price, currentProduct.countVaccination) else ""
         )
-    }
-
-    private fun AnimalVaccinationState.updatePriceAll(): AnimalVaccinationState {
-        return copy(
-            currentProduct = currentProduct.copy(
-                priceAll = if (currentProduct.isAutoCalculate)
-                    (currentProduct.price.toConvertZeroDouble() * currentProduct.countVaccination.toConvertZeroDouble()).formatNumber()
-                else "0"
-            )
-        )
-    }
+    )
 
     private fun AnimalVaccinationState.updateIsDateFactory(isDateFactory: Boolean): AnimalVaccinationState {
         return copy(

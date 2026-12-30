@@ -123,7 +123,7 @@
     <string name="outlined_text_suffix_full">Единица измерения</string>
     <string name="outlined_text_price_all">Общая стоимость</string>
     <string name="outlined_text_price_suffix">Валюта</string>
-    <string name="outlined_text_count">0</string>
+    <string name="outlined_text_count">Введите</string>
     <string name="outlined_text_status_write_off">Тип списания</string>
 
 
@@ -158,6 +158,8 @@
     // Search
     <string name="search_section">Поиск продукции...</string>
     <string name="search_section_animal">Поиск животных...</string>
+    <string name="journal_show_animal_archive">Показать архив животных</string>
+    <string name="journal_show_active_animals">Показать активных животных</string>
     <string name="search_section_search_nothing">Ничего нет</string>
     <string name="search_section_search_nothing_sup">Поиск не дал результатов</string>
     <string name="search_section_search_nothing_sup_2">Попробуйте написать по‑другому</string>
@@ -381,20 +383,20 @@
     <string name="support_text_add_animal_reason">Укажите причину добавления</string>
     <string name="support_text_write_off_animal_reason">Укажите причину списания</string>
 
-    <string name="support_text_product">Укажите или выберите товар</string>
+    <string name="support_text_product">Введите название</string>
     <string name="support_text_weight">Укажите вес</string>
     <string name="support_text_title">Укажите заголовок</string>
     <string name="support_text_count_warehouse_s">Сейчас на складе:</string>
-    <string name="support_text_category">Укажите или выберите категорию, к которой относится данный товар</string>
+    <string name="support_text_category">Выберите категорию</string>
     <string name="support_text_date">Выберите дату</string>
     <string name="support_text_notification">Выберите уведомление</string>
-    <string name="support_text_animal">Выберите животное, которое дало вам продукцию</string>
+    <string name="support_text_animal">Выберите животное</string>
     <string name="support_text_note">Здесь может содержаться важная информация</string>
     <string name="support_text_multi_project_template">Шаблон будет доступен во всех ваших проектах. После сканирования QR-кода необходимо выбрать проект, в который будет добавлена запись.</string>
     <string name="support_text_multi_project_template_add">Шаблон будет доступен во всех ваших проектах. Нельзя назначить животного. После сканирования QR-кода необходимо выбрать проект, в который будет добавлена запись.</string>
     <string name="support_text_multi_project_template_write_off">Шаблон будет доступен во всех ваших проектах. Нельзя назначить товар. После сканирования QR-кода необходимо выбрать проект, в который будет добавлена запись.</string>
     <string name="support_text_current_date">При активации шаблона нужно будет указать дату записи, иначе будет выбрана текущая дата</string>
-    <string name="support_text_buyer">Укажите или выберите имя покупателя.</string>
+    <string name="support_text_buyer">Выберите покупателя</string>
     <string name="support_text_choice_animal">Выберите животных для рассчета длительности корма:</string>
     <string name="support_text_no_animal">Нет животных</string>
     <string name="support_text_count_animals">Укажите количество животных</string>
@@ -927,6 +929,10 @@
     //Template
     <string name="template_title_entry">Добавить шаблон</string>
     <string name="template_title_edit">Редактировать шаблон</string>
+    <string name="template_ask_on_add">Спрашивать при добавлении</string>
+    <string name="template_ask_on_sale">Спрашивать при продаже</string>
+    <string name="template_ask_on_purchase">Спрашивать при покупке</string>
+    <string name="template_ask_on_write_off">Спрашивать при списании</string>
     <string name="label_template">Название шаблона</string>
 
 
@@ -936,6 +942,11 @@
 
     //Sale
     <string name="sale_screen_title_entry">Добавить продажу</string>
+    <string name="sale_amount">Сумма продажи</string>
+    <string name="purchase_amount">Сумма покупки</string>
+    <string name="write_off_amount">Сумма списания</string>
+    <string name="price_amount">Сумма</string>
+    <string name="price_quantity_error">Укажите количество больше нуля</string>
     <string name="sale_screen_title_edit">Редактировать продажу</string>
 
     //Expenses
@@ -980,7 +991,7 @@
     <string name="filter_date_week">Неделя</string>
     <string name="filter_date_month">Месяц</string>
     <string name="filter_date_year">Год</string>
-    <string name="filter_date_all_time">Все время</string>
+    <string name="filter_date_all_time">Всё время</string>
     <string name="filter_date_period">Свой период</string>
 
     //Error
@@ -1465,8 +1476,8 @@
     <string name="ration_button_own_needs">На собственные нужды</string>
     <string name="ration_button_disposal">"На утилизацию</string>
 
-    <string name="ration_button_one">Одно животное</string>
-    <string name="ration_button_many">Группа животных</string>
+    <string name="ration_button_one">Одна особь</string>
+    <string name="ration_button_many">Группа</string>
 
 
     //SnackBar

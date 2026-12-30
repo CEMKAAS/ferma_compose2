@@ -46,7 +46,7 @@ fun <T> BaseExposedDropdownMenu(
             content(
                 Pair(
                     Modifier
-                        .menuAnchor(type = type)
+                        .menuAnchor(type = type, enabled = enabled)
                         .fillMaxWidth(),
                     expanded
                 )
@@ -107,7 +107,7 @@ fun <T> BaseExposedDropdownMenu2(
             content(
                 Pair(
                     Modifier
-                        .menuAnchor(type = type)
+                        .menuAnchor(type = type, enabled = enableDropMenu && list.isNotEmpty())
                         .fillMaxWidth(),
                     expanded
                 )
@@ -129,7 +129,7 @@ fun <T> BaseExposedDropdownMenu2(
                             expanded = false
                             showAllOnOpen = false
                         }
-                        if (index != list.lastIndex)
+                        if (index != options.lastIndex)
                             HorizontalDivider(
                                 thickness = 1.dp,
                                 color = gray_5

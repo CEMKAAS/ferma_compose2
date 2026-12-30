@@ -7,12 +7,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -39,6 +41,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.dto.finance.DomainTransaction
 import com.zaroslikov.domain.models.enums.AppIcon
@@ -70,8 +73,9 @@ import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.fermacompose2.supportFun.toTransactionDrawRes
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
-import com.zaroslikov.desing.components.BigColorCard
-import com.zaroslikov.desing.components.ButtonForGroupButtons
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardDefaults
+import com.zaroslikov.desing.components.feature.FermaCardVariant
 import com.zaroslikov.desing.components.CardFieldNew
 import com.zaroslikov.desing.components.CardNewWithTitle
 import com.zaroslikov.desing.components.CategoryBorderCard
@@ -93,7 +97,6 @@ import com.zaroslikov.desing.theme.text_36
 import com.zaroslikov.desing.components.CircleShape
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.CustomLineChart
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.FilterDateElement
-import com.zaroslikov.desing.components.GroupButton
 import com.zaroslikov.desing.components.BaseSlider
 import com.zaroslikov.desing.components.DateRangePickerModal
 import com.zaroslikov.desing.components.SliderGradient
@@ -229,9 +232,9 @@ private fun AnalysisMainCard(
     priceSuffix: Suffix,
     onTraceBoardClick: () -> Unit
 ) {
-    BigColorCard(
-        glowColor = price_green,
-        colors = listOf(price_green, green_2),
+    FermaCard(
+        variant = FermaCardVariant.Gradient,
+        verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -244,8 +247,7 @@ private fun AnalysisMainCard(
             )
             Text(
                 text = stringResource(R.string.analysis_screen_total_produced),
-                style = text_14,
-                color = Color(0x80FFFFFF)
+                style = FermaCardDefaults.titleStyle
             )
         }
         Text(
@@ -848,23 +850,17 @@ private fun Chart(
                 .background(Color.White)
                 .padding(bottom = 20.dp)
         )
-        // Пять графиков в ширину не помещаются — кнопки по ширине подписи, ряд прокручивается
-        GroupButton(
+        // Равные сегменты по самой широкой подписи, на узком экране доступна прокрутка.
+        val charts = FinanceAnalysisEnum.entries
+        FermaSegmentedButtons(
             modifier = Modifier
                 .fillMaxWidth()
                 .horizontalScroll(rememberScrollState())
-        ) {
-            FinanceAnalysisEnum.entries.forEach {
-                val triple = if (it == charSelection) Triple(it.iconBackground, white, 1.dp)
-                else Triple(Color.Transparent, marengo, 0.dp)
-                ButtonForGroupButtons(
-                    text = it.titleButton,
-                    backgroundColor = triple.first,
-                    textColor = triple.second,
-                    shadowElevation = triple.third
-                ) { onClick(it) }
-            }
-        }
+                .width(IntrinsicSize.Max),
+            options = charts.map { stringResource(it.titleButton) },
+            selectedIndex = charSelection.ordinal,
+            onSelect = { onClick(charts[it]) }
+        )
     }
 }
 

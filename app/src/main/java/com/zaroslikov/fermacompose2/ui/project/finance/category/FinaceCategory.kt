@@ -439,7 +439,6 @@ private fun CurrentBalanceCard(
 ) {
     val currencySuffix = " ${stringResource(suffix.toResId())}"
     BigColorCard(
-        glowColor = colors.first(),
         colors = colors,
         padding = PaddingValues(if (!isGroup) 24.dp else 16.dp)
     ) {

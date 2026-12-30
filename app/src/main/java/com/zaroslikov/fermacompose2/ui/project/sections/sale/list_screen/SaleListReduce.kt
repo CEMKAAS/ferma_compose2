@@ -9,9 +9,10 @@ import com.zaroslikov.fermacompose2.base.intent.QrCodeIntent
 import com.zaroslikov.fermacompose2.base.intent.TemplateIntent
 import com.zaroslikov.fermacompose2.base.reduce.SectionReducer
 import com.zaroslikov.fermacompose2.supportFun.isSlash
-import com.zaroslikov.fermacompose2.supportFun.toConvertZeroDouble
+import com.zaroslikov.desing.components.feature.calculatedTotal
+import com.zaroslikov.desing.components.feature.isPositiveQuantity
+import com.zaroslikov.desing.components.feature.isPriceAmount
 import com.zaroslikov.fermacompose2.supportFun.toResId
-import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
 import com.zaroslikov.fermacompose2.supportFun.toSuffixList
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeWarningType
@@ -46,15 +47,12 @@ class SaleListReduce(
                     .updateValid()
 
             is SaleListIntent.CountChanged ->
-                state.updateCount(intent.value).updatePriceAll().updateValid()
+                state.updateCount(intent.value).updateValid()
 
             is SaleListIntent.SuffixClicked -> state.updateSuffix(intent.value)
             is SaleListIntent.RefreshWarehouseCount -> state.updateCountWarehouse(intent.value)
             is SaleListIntent.PriceChanged ->
-                state.updatePrice(intent.value).updatePriceAll().updateValid()
-
-            is SaleListIntent.AutoPriceClicked ->
-                state.updateIsAutoPrice(intent.value).updatePriceAll()
+                state.updatePrice(intent.value, intent.perUnit).updateValid()
 
             is SaleListIntent.CategoryChanged -> state.updateCategory(intent.value)
             is SaleListIntent.BuyerChanged -> state.updateBuyer(intent.value)
@@ -172,19 +170,22 @@ class SaleListReduce(
     private fun SaleListState.updateValid(): SaleListState {
         val product = currentProduct.product
         val template = currentProduct.template
+        val deferredCount = template.isTemplate && template.activeField.isCount
+        val validCount = deferredCount || product.count.isPositiveQuantity()
+        val validPrice = (template.isTemplate && template.activeField.isPrice) ||
+                (product.price.isPriceAmount() &&
+                        (!product.isAutoPrice || deferredCount || product.priceAll.isPriceAmount()))
 
         val baseValid =
             when {
                 template.isTemplate -> template.name.isNotBlank() &&
                         (template.activeField.isTitle || product.title.isNotBlank()
                                 || !product.title.isSlash()) &&
-                        (template.activeField.isCount || product.count.isNotBlank()) &&
-                        (template.activeField.isPrice || product.price.isNotBlank())
+                        validCount && validPrice
 
                 else -> product.title.isNotBlank() &&
                         !product.title.isSlash() &&
-                        product.count.isNotBlank() &&
-                        product.price.isNotBlank()
+                        validCount && validPrice
             }
 
         return copy(
@@ -234,49 +235,30 @@ class SaleListReduce(
     private fun SaleListState.updateCount(count: String): SaleListState {
         return copy(
             currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    count = count
-                ),
-                errors = currentProduct.errors.copy(isErrorCount = count.isBlank())
+                product = currentProduct.product.copy(count = count).withPriceTotal(),
+                errors = currentProduct.errors.copy(isErrorCount = !count.isPositiveQuantity())
             )
         )
     }
 
-    private fun SaleListState.updatePrice(price: String): SaleListState {
+    private fun SaleListState.updatePrice(price: String, perUnit: Boolean): SaleListState {
         return copy(
             currentProduct = currentProduct.copy(
                 product = currentProduct.product.copy(
-                    price = price
-                ),
+                    price = price,
+                    isAutoPrice = perUnit
+                ).withPriceTotal(),
                 errors = currentProduct.errors.copy(
-                    isErrorPrice = price.isBlank()
+                    isErrorPrice = !price.isPriceAmount()
                 )
             )
         )
     }
 
-    private fun SaleListState.updateIsAutoPrice(isAutoPrice: Boolean): SaleListState {
-        return copy(
-            currentProduct = currentProduct.copy(
-                product = currentProduct.product.copy(
-                    isAutoPrice = isAutoPrice
-                )
-            )
-        )
-    }
-
-    private fun SaleListState.updatePriceAll(): SaleListState {
-        val product = currentProduct.product
-        return copy(
-            currentProduct = currentProduct.copy(
-                product = product.copy(
-                    priceAll = if (product.isAutoPrice)
-                        (product.price.toConvertZeroDouble() * product.count.toConvertZeroDouble()).formatNumber()
-                    else "0"
-                ),
-            )
-        )
-    }
+    // В БД price хранит ручной ввод. Непустая priceAll означает ввод за единицу.
+    private fun SaleProduct.withPriceTotal() = copy(
+        priceAll = if (isAutoPrice) calculatedTotal(price, count) else ""
+    )
 
     private fun SaleListState.updateCountWarehouse(domainCountSuffix: List<DomainCountSuffix>): SaleListState {
         return copy(

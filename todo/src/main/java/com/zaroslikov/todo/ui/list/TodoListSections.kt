@@ -45,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.error_base
@@ -234,6 +235,7 @@ internal fun TodoSectionSheet(
             value = form.title,
             onValueChange = onTitleChange,
             label = stringResource(R.string.todo_field_title),
+            placeholder = stringResource(DesingR.string.field_enter_name),
             isError = form.titleError,
             errorText = stringResource(R.string.todo_error_title_empty)
         )

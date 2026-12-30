@@ -236,7 +236,7 @@ class AnimalVaccinationViewModel @Inject constructor(
         return copy(
             id = domain.id,
             vaccination = domain.vaccination,
-            countVaccination = domain.countVaccination.formatNumber(),
+            countVaccination = domain.countVaccination.formatNumber(false),
             date = domain.date,
             nextDate = domain.nextDate ?: dateTodayNextYear(),
             note = domain.note,

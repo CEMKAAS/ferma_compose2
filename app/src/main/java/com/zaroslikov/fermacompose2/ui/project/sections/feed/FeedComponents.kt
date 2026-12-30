@@ -4,10 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.InlineTextContent
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.appendInlineContent
@@ -20,7 +17,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
@@ -40,6 +36,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
+import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.supportFun.toResId
@@ -153,13 +152,13 @@ internal fun FeedCard(
     modifier: Modifier = Modifier, onClick: (() -> Unit)? = null,
     padding: Dp = 12.dp, gap: Dp = 8.dp, content: @Composable ColumnScope.() -> Unit
 ) {
-    Surface(modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp),
-        border = androidx.compose.foundation.BorderStroke(1.dp, FeedLine),
-        color = Color.White, contentColor = FeedInk, shadowElevation = 1.dp) {
-        Column(Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(
-            role = Role.Button, onClick = onClick) else Modifier).padding(padding),
-            verticalArrangement = Arrangement.spacedBy(gap), content = content)
-    }
+    FermaCard(
+        modifier = if (onClick == null) modifier else modifier.semantics { role = Role.Button },
+        padding = PaddingValues(padding),
+        verticalArrangement = Arrangement.spacedBy(gap),
+        onClick = onClick,
+        content = content
+    )
 }
 
 @Composable
@@ -223,96 +222,49 @@ internal fun FeedBar(progress: Float, color: Color = Color(0xFF0BA878), modifier
 @Composable
 internal fun FeedSegments(first: String, second: String, secondSelected: Boolean,
                           hasSelection: Boolean = true, canChange: Boolean = true, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().selectableGroup().background(Color(0xFFEDF2F2), FeedShape)
-        .padding(4.dp).height(IntrinsicSize.Min)) {
-        listOf(first, second).forEachIndexed { index, text ->
-            val selected = hasSelection && secondSelected == (index == 1)
-            Box(Modifier.weight(1f).fillMaxHeight().heightIn(min = 40.dp).clip(RoundedCornerShape(11.dp))
-                .background(if (selected) Color.White else Color.Transparent)
-                .selectable(selected, enabled = selected || canChange, role = Role.RadioButton) { onChange(index == 1) }
-                .padding(4.dp), Alignment.Center) {
-                Text(text, style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center,
-                    color = if (selected) FeedInk else if (canChange) FeedMuted else FeedMuted.copy(alpha = .65f),
-                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium)
-            }
-        }
+    val selected = when {
+        !hasSelection -> -1
+        secondSelected -> 1
+        else -> 0
     }
+    FermaSegmentedButtons(
+        options = listOf(first, second),
+        selectedIndex = selected,
+        optionEnabled = { canChange || it == selected },
+        onSelect = { onChange(it == 1) }
+    )
 }
 
 private val decimalInput = Regex("[0-9]*[.,]?[0-9]*")
 
 @Composable
-internal fun FeedSearch(value: String, placeholder: String, modifier: Modifier = Modifier, onChange: (String) -> Unit) =
-    FeedInputBox(value, placeholder, modifier, search = true, onChange = onChange)
-
-@Composable
 internal fun FeedField(
     label: String, value: String, modifier: Modifier = Modifier, suffix: String = "",
     numeric: Boolean = false, error: Boolean = false, inputDescription: String? = null,
-    textColor: Color = FeedInk, onChange: (String) -> Unit
+    required: Boolean = false, textColor: Color = Color.Unspecified, onChange: (String) -> Unit
 ) {
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        if (label.isNotBlank()) Text(label, color = FeedInk, style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold, fontSize = 13.sp)
-        FeedInputBox(value, inputDescription ?: label.ifBlank { "Значение, $suffix" }, Modifier, suffix,
-            numeric, error, inline = label.isBlank(), textColor = textColor, onChange = onChange)
-    }
-}
-
-@Composable
-internal fun FeedInputBox(
-    value: String, label: String, modifier: Modifier, suffix: String = "", numeric: Boolean = false,
-    error: Boolean = false, search: Boolean = false, inline: Boolean = false,
-    required: Boolean = false, textColor: Color = FeedInk, onChange: (String) -> Unit
-) {
-    var focus by remember { mutableStateOf(false) }
-    val border = when {
-        focus -> FeedGreen
-        inline -> Color.Transparent
-        error -> FeedKind.Error.tint
-        else -> FeedOutline
-    }
-    BasicTextField(
-        value, onValueChange = { text ->
+    FermaTextField(
+        value = value,
+        onValueChange = { text ->
             when {
                 !numeric -> onChange(text)
                 suffix == "%" -> if (text.isPercentInput()) onChange(text.replace('.', ','))
                 decimalInput.matches(text) -> onChange(text)
             }
         },
-        modifier = modifier.fillMaxWidth().onFocusChanged { focus = it.isFocused }
-            .semantics { contentDescription = label },
-        singleLine = true,
-        cursorBrush = SolidColor(FeedGreen),
-        textStyle = MaterialTheme.typography.bodyLarge.copy(color = if (error) FeedKind.Error.tint else textColor,
-            fontWeight = if (inline) FontWeight.Bold else FontWeight.Normal),
+        modifier = modifier.semantics {
+            contentDescription = inputDescription ?: label.ifBlank { "Значение, $suffix" }
+        },
+        label = if (required) "$label *" else label,
+        placeholder = when {
+            required || numeric -> stringResource(R.string.outlined_text_count)
+            else -> "Введите название"
+        },
+        suffix = suffix.ifBlank { null },
+        isError = error,
+        textColor = textColor,
+        singleLineLabel = false,
         keyboardOptions = KeyboardOptions(keyboardType = if (numeric) KeyboardType.Decimal else KeyboardType.Text,
-            imeAction = ImeAction.Done),
-        decorationBox = { input ->
-            Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)
-                .background(when {
-                    error -> FeedKind.Error.surface
-                    required -> Color(0xFFFFF5E7)
-                    else -> FeedFieldBg
-                }, FeedShape)
-                .border(1.dp, border, FeedShape).padding(horizontal = 13.dp),
-                horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (search) Icon(Icons.Outlined.Search, null, Modifier.size(20.dp), tint = FeedMuted)
-                Box(Modifier.weight(1f).padding(vertical = 9.dp)) {
-                    if (required && value.isEmpty()) Text("Введите", color = FeedOrange,
-                        style = MaterialTheme.typography.bodyMedium, maxLines = 1,
-                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                    if (search && value.isEmpty()) Text(label, color = FeedMuted,
-                        style = MaterialTheme.typography.bodyLarge, maxLines = 1,
-                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
-                    input()
-                }
-                if (suffix.isNotEmpty()) Text(suffix, style = MaterialTheme.typography.bodySmall,
-                    color = if (required) FeedOrange else FeedMuted)
-                if (search && value.isNotEmpty()) IconButton(onClick = { onChange("") }, modifier = Modifier.size(28.dp)) {
-                    Icon(Icons.Outlined.Close, "Очистить поиск", Modifier.size(18.dp), tint = FeedMuted)
-                }
-            }
-        }
+            imeAction = ImeAction.Done)
     )
 }

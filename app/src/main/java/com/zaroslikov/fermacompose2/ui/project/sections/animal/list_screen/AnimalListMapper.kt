@@ -118,7 +118,7 @@ internal fun AnimalEntryState2.toFirstCount(
 ): Pair<DomainAnimalCount, DomainExpensesTable?> {
     val dateFactory2 = if (isDateFactory) dateBorn else dateFactory
     val dateList = dateFactory2.split(".")
-    val countAnimal = count.ifBlank { "1" }
+    val countAnimal = if (isAnimalGroup) count else "1"
     val isPurchase = price.isNotBlank()
     return DomainAnimalCount(
         count = countAnimal,

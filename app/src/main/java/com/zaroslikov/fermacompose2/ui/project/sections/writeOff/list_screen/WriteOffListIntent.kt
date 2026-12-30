@@ -55,8 +55,7 @@ sealed class WriteOffListIntent : BaseIntent {
 
     data class SuffixClicked(val value: Suffix) : WriteOffListIntent()
     data class CountChanged(val value: String) : WriteOffListIntent()
-    data class PriceChanged(val value: String) : WriteOffListIntent()
-    data class AutoPriceClicked(val value: Boolean) : WriteOffListIntent()
+    data class PriceChanged(val value: String, val perUnit: Boolean) : WriteOffListIntent()
     data class CategoryChanged(val value: String) : WriteOffListIntent()
     data class DateClicked(val value: String) : WriteOffListIntent()
     data class NoteChanged(val value: String) : WriteOffListIntent()

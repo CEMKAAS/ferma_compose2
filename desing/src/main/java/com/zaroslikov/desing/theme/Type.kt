@@ -22,6 +22,10 @@ val nunitoWithWeights by lazy {
     )
 }
 
+internal val nunitoSemiBold by lazy {
+    FontFamily(Font(googleFont = GoogleFont("Nunito"), fontProvider = provider, weight = FontWeight.SemiBold))
+}
+
 val bodyFontFamily = FontFamily(
     Font(
         googleFont = GoogleFont("Nunito"),

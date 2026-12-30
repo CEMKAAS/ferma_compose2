@@ -72,7 +72,6 @@ import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.incubator_project.bookmark.entry.IconToggle
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.EntryIndicationBottomSheet
-import com.zaroslikov.desing.theme.white
 
 @Composable
 fun BottomSheetKillAnimal(
@@ -363,7 +362,6 @@ fun ProductCard(
                     isErrorTitle = state.currentProduct.error.isError,
                     isErrorSlash = state.currentProduct.error.isErrorSlash,
                     isBorderCard = false,
-                    colorTextField = white
                 )
                 OutlinedTextCountNew(
                     value = state.currentProduct.countProduct,
@@ -377,7 +375,6 @@ fun ProductCard(
                     isError = state.currentProduct.error.isErrorCount,
                     intResSup = R.string.support_text_count_product,
                     isBorderCard = false,
-                    colorTextField = white,
                 )
             }
             OutlinedCustomButton(

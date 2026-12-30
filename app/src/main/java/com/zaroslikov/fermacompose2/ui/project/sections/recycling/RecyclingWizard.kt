@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.components.feature.FermaSearchField
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.desing.theme.black_2
@@ -182,14 +183,14 @@ private fun ColumnScope.StockSelection(
     val filtered = remember(query, stock) { stock.filter { it.title.contains(query.trim(), true) } }
     val missing = raw.keys - stock.map { it.key }.toSet()
     val compact = processingCompact()
-    if (!compact) ProcessingSearch(query, { query = it }, "Поиск по остаткам", Modifier.fillMaxWidth().padding(16.dp))
+    if (!compact) FermaSearchField(query, { query = it }, "Поиск по остаткам", Modifier.fillMaxWidth().padding(16.dp))
     // В прокручиваемом списке поле поиска не должно терять фокус при вводе.
     key(if (compact) null else query) {
         LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             if (compact) {
                 item("header") { header() }
-                item("search") { ProcessingSearch(query, { query = it }, "Поиск по остаткам", Modifier.fillMaxWidth()) }
+                item("search") { FermaSearchField(query, { query = it }, "Поиск по остаткам") }
                 if (raw.isNotEmpty()) item("selection") { StockSummary(raw.size) { onRaw(emptyMap()) } }
             }
             if (missing.isNotEmpty()) item {

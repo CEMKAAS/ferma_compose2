@@ -4,52 +4,44 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardDefaults
+import com.zaroslikov.desing.components.feature.FermaCardSurface
 import com.zaroslikov.desing.theme.black
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_1
 import com.zaroslikov.desing.theme.green_g_2
 import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
-import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.desing.theme.white
 
 @Deprecated(
@@ -62,127 +54,66 @@ fun CardField(
     modifier: Modifier = Modifier,
     isError: Boolean = false,
     isNecessarily: Boolean = false,
-    padding: PaddingValues = PaddingValues(20.dp),
-    elevation: Dp = 2.dp,
-    shape: Shape = RoundedCornerShape(14.dp),
-    contentColumn: @Composable (ColumnScope.() -> Unit)
+    padding: PaddingValues = FermaCardDefaults.padding,
+    elevation: Dp = FermaCardDefaults.elevation,
+    shape: Shape = FermaCardDefaults.shape,
+    contentColumn: @Composable ColumnScope.() -> Unit
 ) {
     val border = when {
-        isError -> BorderStroke(width = 2.dp, color = MaterialTheme.colorScheme.error)
-        isNecessarily -> BorderStroke(width = 1.dp, color = MaterialTheme.colorScheme.primary)
-        else -> null
+        isError -> BorderStroke(2.dp, MaterialTheme.colorScheme.error)
+        isNecessarily -> BorderStroke(1.dp, MaterialTheme.colorScheme.primary)
+        else -> FermaCardDefaults.border
     }
-    Card(
+    FermaCard(
         modifier = modifier.padding(vertical = 6.dp),
         shape = shape,
-        elevation = CardDefaults.cardElevation(elevation),
-        colors = CardDefaults.cardColors(),
-        border = border
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(paddingValues = padding),
-        ) {
-            contentColumn()
-        }
-    }
+        elevation = elevation,
+        padding = padding,
+        border = border,
+        verticalArrangement = Arrangement.Top,
+        content = contentColumn
+    )
 }
 
-
+/** Цветная полоса обозначает тип записи и не зависит от возможности нажатия. */
 @Composable
 fun CardFieldNew(
     modifier: Modifier = Modifier,
     containerColor: Color = white,
     colors: List<Color>? = null,
-    padding: PaddingValues = PaddingValues(20.dp),
-    elevation: Dp = 5.dp,
-    shape: Shape = RoundedCornerShape(14.dp),
+    padding: PaddingValues = FermaCardDefaults.padding,
+    elevation: Dp = FermaCardDefaults.elevation,
+    shape: Shape = FermaCardDefaults.shape,
     onClick: (() -> Unit)? = null,
     contentColumn: @Composable ColumnScope.() -> Unit
 ) {
-    if (onClick != null)
-        Card(
-            onClick = { onClick() },
-            colors = CardDefaults.cardColors(
-                containerColor = containerColor
-            ),
-            shape = shape,
-            modifier = modifier,
-            elevation = CardDefaults.cardElevation(
-                defaultElevation = elevation
-            )
-        ) {
-            if (colors != null) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(IntrinsicSize.Min)
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .width(6.dp)
-                            .fillMaxHeight()
-                            .background(
-                                brush = Brush.verticalGradient(colors),
-                                shape = RoundedCornerShape(
-                                    topStart = 14.dp,
-                                    bottomStart = 14.dp
-                                )
-                            )
-                    )
-                    Column(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(padding)
-                    ) {
-                        contentColumn()
-                    }
-                }
-            } else
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(padding)
-                ) {
-                    contentColumn()
-                }
-        }
-    else
-        Card(
-            colors = CardDefaults.cardColors(
-                containerColor = containerColor
-            ),
-            shape = shape,
-            modifier = modifier,
-            elevation = CardDefaults.cardElevation( // Добавляем тень
-                defaultElevation = elevation
-            )
-        ) {
-            Box(
-                Modifier.then(
-                    colors?.let { colors ->
-                        val gradient = Brush.linearGradient(
-                            colorStops = arrayOf(
-                                0.0f to colors[0],
-                                0.7f to colors[0],
-                                1.0f to colors[1]
-                            )
-                        )
-                        Modifier.background(gradient, shape = shape)
-                    } ?: Modifier
-                )
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(padding)
-                ) {
-                    contentColumn()
-                }
-            }
-        }
+    FermaCardSurface(
+        modifier = modifier,
+        containerColor = containerColor,
+        border = if (containerColor == white) FermaCardDefaults.border else null,
+        shape = shape,
+        elevation = elevation,
+        onClick = onClick
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth()
+                .then(if (colors.isNullOrEmpty()) Modifier else Modifier.recordStripe(colors))
+                .padding(padding),
+            content = contentColumn
+        )
+    }
+}
 
+private fun Modifier.recordStripe(colors: List<Color>): Modifier {
+    val stripe = 6.dp
+    return drawWithCache {
+        val width = stripe.toPx()
+        val left = if (layoutDirection == LayoutDirection.Ltr) 0f else size.width - width
+        val brush = Brush.verticalGradient(if (colors.size == 1) colors + colors else colors)
+        onDrawBehind {
+            drawRect(brush, topLeft = Offset(left, 0f), size = Size(width, size.height))
+        }
+    }.padding(start = stripe)
 }
 
 @Composable
@@ -190,17 +121,12 @@ fun CardOutlined(
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit
 ) {
-    OutlinedCard(
+    BorderCard(
         modifier = modifier.padding(vertical = 6.dp),
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface,
-        ),
-        border = BorderStroke(3.dp, CardDefaults.cardColors().containerColor),
+        padding = PaddingValues(8.dp)
     ) {
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(8.dp),
+            modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
             content()
@@ -212,62 +138,29 @@ fun CardOutlined(
 fun BorderCard(
     modifier: Modifier = Modifier,
     containerColor: Color = white,
-    padding: PaddingValues = PaddingValues(20.dp),
-    shape: Shape = RoundedCornerShape(14.dp),
-    elevation: Dp = 0.dp,
-    borderWidth: Dp = 1.dp,
-    borderColor: Color = grey_2,
+    padding: PaddingValues = FermaCardDefaults.padding,
+    shape: Shape = FermaCardDefaults.shape,
+    elevation: Dp = if (shape == FermaCardDefaults.shape && containerColor == white) FermaCardDefaults.elevation else 0.dp,
+    borderWidth: Dp = FermaCardDefaults.border.width,
+    borderColor: Color = if (containerColor == white && shape == FermaCardDefaults.shape) FermaCardDefaults.borderColor else grey_2,
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    if (onClick != null)
-        Card(
-            modifier = modifier,
-            shape = shape,
-            colors = CardDefaults.cardColors(
-                containerColor = containerColor
-            ),
-            elevation = CardDefaults.cardElevation(
-                defaultElevation = elevation
-            ),
-            border = BorderStroke(
-                width = borderWidth,
-                color = borderColor
-            ), onClick = onClick
-        ) {
-            Column(
-                Modifier
-                    .padding(padding),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                content()
-            }
-        }
-    else
-        Card(
-            modifier = modifier,
-            shape = shape,
-            colors = CardDefaults.cardColors(
-                containerColor = containerColor
-            ),
-            elevation = CardDefaults.cardElevation(
-                defaultElevation = elevation
-            ),
-            border = BorderStroke(
-                width = borderWidth,
-                color = borderColor
-            ),
-        ) {
-            Column(
-                Modifier
-                    .padding(padding),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
-                content()
-            }
-        }
+    FermaCardSurface(
+        modifier = modifier,
+        containerColor = containerColor,
+        shape = shape,
+        elevation = elevation,
+        border = BorderStroke(borderWidth, borderColor),
+        onClick = onClick
+    ) {
+        Column(
+            modifier = Modifier.padding(padding),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            content = content
+        )
+    }
 }
-
 
 @Composable
 fun ColorCard(
@@ -381,55 +274,25 @@ fun GreenCard(
 @Composable
 fun BigColorCard(
     modifier: Modifier = Modifier,
-    glowColor: Color,
     colors: List<Color>,
-    padding: PaddingValues = PaddingValues(24.dp),
+    padding: PaddingValues = FermaCardDefaults.padding,
     verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(16.dp),
     borderStroke: BorderStroke? = null,
     onDetailClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val shape2 = RoundedCornerShape(14.dp)
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .graphicsLayer {
-                shadowElevation = 20f
-                shape = shape2
-                clip = false
-                ambientShadowColor = glowColor.copy(alpha = 0.8f)
-                spotShadowColor = glowColor.copy(alpha = 0.8f)
-            }
-            .then(
-                if (borderStroke != null) Modifier.border(borderStroke, shape2) else Modifier
-            )
-            .drawBehind {
-                val gradient = Brush.linearGradient(
-                    colors = colors,
-                    start = Offset(0f, 0f),
-                    end = Offset(size.width, size.height)
-                )
-                drawRoundRect(
-                    brush = gradient,
-                    cornerRadius = CornerRadius(14.dp.toPx())
-                )
-            }
-            .then(
-                if (onDetailClick != null)
-                    Modifier
-                        .clip(shape2)
-                        .clickable { onDetailClick() }
-                else Modifier
-            ),
-        contentAlignment = Alignment.CenterStart
+    FermaCardSurface(
+        modifier = modifier.fillMaxWidth(),
+        containerColor = colors.first(),
+        contentColor = white,
+        border = borderStroke,
+        onClick = onDetailClick
     ) {
         Column(
-            horizontalAlignment = Alignment.Start,
+            modifier = Modifier.fillMaxWidth().background(Brush.linearGradient(colors)).padding(padding),
             verticalArrangement = verticalArrangement,
-            modifier = Modifier.padding(padding)
-        ) {
-            content()
-        }
+            content = content
+        )
     }
 }
 
@@ -437,7 +300,7 @@ fun BigColorCard(
 fun CardNewWithTitle(
     @DrawableRes iconRes: Int? = null,
     @StringRes titleRes: Int,
-    textColor: Color = black_2,
+    textColor: Color = FermaCardDefaults.titleColor,
     verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(16.dp),
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -460,7 +323,7 @@ fun CardNewWithTitle(
                 }
                 Text(
                     stringResource(titleRes),
-                    style = text_16,
+                    style = FermaCardDefaults.titleStyle,
                     color = textColor
                 )
             }

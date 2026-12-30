@@ -1,6 +1,7 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.sale.list_screen
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -10,7 +11,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.DomainSaleTable
 import com.zaroslikov.domain.models.enums.Suffix
@@ -23,7 +23,7 @@ import com.zaroslikov.fermacompose2.supportFun.dateBuilder
 import com.zaroslikov.fermacompose2.ui.elements.BrieflyCountCardNew
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.elements.DetailProductCardNew
-import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedPriceInputNew
+import com.zaroslikov.fermacompose2.ui.elements.TextField.PriceFields
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextBuyerNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCategoryNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextCountNew
@@ -34,16 +34,19 @@ import com.zaroslikov.fermacompose2.ui.elements.WarehouseCountCard
 import com.zaroslikov.desing.components.modifierScreenLazy
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.WarningDeleteBottomSheet
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
-import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedSwitch
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextTemplate
+import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.TemplateEditorPicker
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BrieflyBottomSheetUniversal
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BrieflyItem
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.DetailSectionBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.EmptyState
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.InventoryBody
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.journalDate
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.rememberJournalDays
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.WarningCard2
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.EntryBottomSheet
+import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.Page
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BaseSectionScreen
 
 object SaleDestination : NavigationDestination {
@@ -75,14 +78,16 @@ fun SaleScreen(
     }
 
     BaseSectionScreen(
+        page = Page.SALE,
         state = state,
         onGroupModeClick = { viewModel.onIntent(SaleListIntent.GroupClicked(it)) },
         onSearchChanged = { viewModel.onIntent(SaleListIntent.SearchChanged(it)) },
         onAddProductClick = { viewModel.onIntent(SaleListIntent.OpenBottomSheetEntry(it)) },
         onQrCodeIntent = viewModel::onQrCodeIntent,
         onTemplateIntent = viewModel::onTemplateIntent,
-        content = { innerPadding ->
+        content = { innerPadding, listState ->
             SaleContainer(
+                listState = listState,
                 modifier = Modifier
                     .modifierScreenLazy(innerPadding),
                 iconRes = iconRes,
@@ -91,6 +96,7 @@ fun SaleScreen(
                 itemList = state.mainList.items,
                 brieflyList = state.mainList.brieflyItems,
                 searchList = state.searchState.searchResults,
+                searchQuery = state.searchState.searchQuery,
                 searchBrieflyList = state.searchState.searchBrieflyResults,
                 isArchive = state.isArchive,
                 onDetailsCardClick = { viewModel.onIntent(SaleListIntent.OpenBottomSheetDetail(it)) },
@@ -236,6 +242,7 @@ private fun WarningDeleteSaleBottomSheet(
 @Composable
 private fun SaleContainer(
     modifier: Modifier = Modifier,
+    listState: LazyListState,
     @DrawableRes iconRes: Int,
     details: Boolean,
     priceSuffix: Suffix,
@@ -243,6 +250,7 @@ private fun SaleContainer(
     isArchive: Boolean,
     itemList: List<DomainSaleTable>,
     searchList: List<DomainSaleTable>,
+    searchQuery: String,
     brieflyList: List<BrieflyItem>,
     searchBrieflyList: List<BrieflyItem>,
     onDetailsCardClick: (Long) -> Unit,
@@ -251,10 +259,14 @@ private fun SaleContainer(
     onDetailsClick: (String) -> Unit
 ) {
     InventoryBody(
+        listState = listState,
         modifier = modifier,
         details = details,
         itemList = itemList,
         searchList = searchList,
+        journalDays = rememberJournalDays(searchList, searchQuery.ifBlank { null }, key = { it.id }) {
+            journalDate(it.year, it.month, it.day)
+        },
         brieflyList = brieflyList, searchBrieflyList = searchBrieflyList,
         detailCard = { index, item ->
             DetailProductCardNew(
@@ -352,7 +364,7 @@ private fun BrieflyBottomSheetSale(
 }
 
 @Composable
-private fun SaleEntryBottomSheet(
+internal fun SaleEntryBottomSheet(
     colors: List<Color>,
     state: SaleProductState,
     onIntent: (SaleListIntent) -> Unit,
@@ -391,128 +403,97 @@ private fun SaleEntryBottomSheet(
     ) {
         if (!product.isEntry && isTemplate)
             WarningCard2()
-        if (isTemplate)
+        if (isTemplate) {
             OutlinedTextTemplate(
                 value = state.template.name,
                 onValueChange = { onIntent(SaleListIntent.NameTemplateChanged(it)) },
                 isError = errors.isErrorNameTemplate,
             )
-        OutlinedTextTitleSaleNew(
-            value = product.title,
-            onValueChange = {
-                onIntent(SaleListIntent.TitleChanged(it))
-            },
-            onValueChoice = {
-                onIntent(
-                    SaleListIntent.TitleAndSuffixClicked(
-                        it.title,
-                        it.suffix,
-                        it.productOrigin
-                    )
-                )
-            },
-            productOrigin = product.productOrigin,
-            titleList = state.pickList.titles,
-            isErrorTitle = errors.isErrorTitle,
-            isErrorSlash = errors.isErrorSlash,
-            readOnly = product.hasIndicators,
-            enabled = !product.hasIndicators,
-            isNecessarily = !template.isTitle,
-
-            isShowSwitch = isTemplate,
-            checked = template.isTitle,
-            onCheckedChange = { onIntent(SaleListIntent.TitleTemplateChanged(it)) },
-        )
+            TemplateEditorPicker(
+                fields = template,
+                titleRes = R.string.template_ask_on_sale,
+                onTitleChange = { onIntent(SaleListIntent.TitleTemplateChanged(it)) },
+                onCountChange = { onIntent(SaleListIntent.CountTemplateChanged(it)) },
+                onSuffixChange = { onIntent(SaleListIntent.SuffixTemplateClicked(it)) },
+                onPriceChange = { onIntent(SaleListIntent.PriceTemplateClicked(it)) },
+                onCategoryChange = { onIntent(SaleListIntent.CategoryTemplateChanged(it)) },
+                onBuyerChange = { onIntent(SaleListIntent.BuyerTemplateChanged(it)) },
+                onDateChange = { onIntent(SaleListIntent.DateTemplateChanged(it)) },
+                onNoteChange = { onIntent(SaleListIntent.NoteTemplateChanged(it)) },
+                onMultiProjectChange = { onIntent(SaleListIntent.MultiProjectTemplateChanged(it)) },
+            )
+        }
+        if (!isTemplate || !template.isTitle) {
+            OutlinedTextTitleSaleNew(
+                value = product.title,
+                onValueChange = { onIntent(SaleListIntent.TitleChanged(it)) },
+                onValueChoice = {
+                    onIntent(SaleListIntent.TitleAndSuffixClicked(it.title, it.suffix, it.productOrigin))
+                },
+                productOrigin = product.productOrigin,
+                titleList = state.pickList.titles,
+                isErrorTitle = errors.isErrorTitle,
+                isErrorSlash = errors.isErrorSlash,
+                readOnly = product.hasIndicators,
+                enabled = !product.hasIndicators,
+                isNecessarily = !template.isTitle
+            )
+        }
         OutlinedTextCountNew(
-            value = product.count,
-            onValueChange = {
-                onIntent(SaleListIntent.CountChanged(it))
-            },
-            suffix = product.countSuffix,
+            value = if (isTemplate && template.isCount) null else product.count,
+            onValueChange = { onIntent(SaleListIntent.CountChanged(it)) },
+            suffix = if (isTemplate && template.isSuffix) null else product.countSuffix,
             onSuffixChange = { onIntent(SaleListIntent.SuffixClicked(it)) },
             isError = errors.isErrorCount,
+            intResError = R.string.price_quantity_error,
             enabled = !product.hasIndicators,
             intResSup = R.string.support_text_count_product,
-
-            isNecessarily = !isTemplate || !template.isCount,
-
-            isShowSwitchForValue = isTemplate,
-            checkedForValue = template.isCount,
-            onCheckedForValueChange = { onIntent(SaleListIntent.CountTemplateChanged(it)) },
-
-            isShowSwitchForSuffix = isTemplate,
-            checkedForSuffix = template.isSuffix,
-            onCheckedForSuffixChange = { onIntent(SaleListIntent.SuffixTemplateClicked(it)) },
+            isNecessarily = !isTemplate || !template.isCount
         )
         if (!product.hasIndicators && !isTemplate)
             WarehouseCountCard(
                 title = product.title,
                 warehouseList = state.pickList.warehouseList
             )
-        OutlinedPriceInputNew(
-            price = product.price,
-            onPriceChange = {
-                onIntent(SaleListIntent.PriceChanged(it))
-            },
-            isAutoCalculate = product.isAutoPrice,
-            onAutoCalculate = {
-                onIntent(SaleListIntent.AutoPriceClicked(it))
-            },
-            isManyCount = true,
-            isError = errors.isErrorPrice,
-            isNecessarily = true,
-            count = if (template.isCount) "" else product.count,
-            countSuffix = if (template.isSuffix) Suffix.NO else product.countSuffix,
-            priceAll = if (template.isCount) "-" else product.priceAll,
-            priceSuffix = product.priceSuffix,
-
-            isShowSwitch = isTemplate,
-            checked = template.isPrice,
-            onCheckedChange = { onIntent(SaleListIntent.PriceTemplateClicked(it)) },
-        )
-        OutlinedTextCategoryNew(
-            value = product.category,
-            onValueChange = { onIntent(SaleListIntent.CategoryChanged(it)) },
-            titleList = state.pickList.categories,
-            isShowSwitch = isTemplate,
-            checked = template.isCategory,
-            onCheckedChange = { onIntent(SaleListIntent.CategoryTemplateChanged(it)) },
-        )
+        if (!isTemplate || !template.isPrice) {
+            PriceFields(
+                totalLabelRes = R.string.sale_amount,
+                price = product.price,
+                onPriceChange = { value, perUnit -> onIntent(SaleListIntent.PriceChanged(value, perUnit)) },
+                isAutoPrice = product.isAutoPrice,
+                isError = errors.isErrorPrice,
+                count = if (template.isCount) "" else product.count,
+                countSuffix = if (template.isSuffix) Suffix.NO else product.countSuffix,
+                priceAll = product.priceAll,
+                priceSuffix = product.priceSuffix,
+                enabled = !template.isPrice
+            )
+        }
+        if (!isTemplate || !template.isCategory) {
+            OutlinedTextCategoryNew(
+                value = product.category,
+                onValueChange = { onIntent(SaleListIntent.CategoryChanged(it)) },
+                titleList = state.pickList.categories
+            )
+        }
         if (!product.hasIndicators && !isTemplate)
             OutlinedTextDateNew(
                 value = product.date,
                 onValueChange = { onIntent(SaleListIntent.DateClicked(it)) }
             )
-        if (isTemplate)
-            OutlinedSwitch(
-                checked = template.isDate,
-                onCheckedChange = { onIntent(SaleListIntent.DateTemplateChanged(it)) },
-                leadingIconRes = DesingR.drawable.baseline_calendar_month_24,
-                labelIntRes = R.string.outlined_text_current_date,
-                supportingText = R.string.support_text_current_date,
-            )
-        OutlinedTextBuyerNew(
-            value = product.buyer,
-            onValueChange = {
-                onIntent(SaleListIntent.BuyerChanged(it))
-            },
-            list = state.pickList.buyers,
 
-            isShowSwitch = isTemplate,
-            checked = template.isBuyer,
-            onCheckedChange = { onIntent(SaleListIntent.BuyerTemplateChanged(it)) },
-        )
-        OutlinedTextNoteNew(
-            value = product.note,
-            onValueChange = { onIntent(SaleListIntent.NoteChanged(it)) },
-            isShowSwitch = isTemplate,
-            checked = template.isNote,
-            onCheckedChange = { onIntent(SaleListIntent.NoteTemplateChanged(it)) },
-        )
-        if (isTemplate)
-            OutlinedSwitch(
-                checked = template.isMultiProjectTemplate,
-                onCheckedChange = { onIntent(SaleListIntent.MultiProjectTemplateChanged(it)) }
+        if (!isTemplate || !template.isBuyer) {
+            OutlinedTextBuyerNew(
+                value = product.buyer,
+                onValueChange = { onIntent(SaleListIntent.BuyerChanged(it)) },
+                list = state.pickList.buyers
             )
+        }
+        if (!isTemplate || !template.isNote) {
+            OutlinedTextNoteNew(
+                value = product.note,
+                onValueChange = { onIntent(SaleListIntent.NoteChanged(it)) }
+            )
+        }
     }
 }

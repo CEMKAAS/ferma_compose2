@@ -43,6 +43,8 @@ import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.TypeEgg
 import com.zaroslikov.fermacompose2.R
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardVariant
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.blue_13
 import com.zaroslikov.desing.theme.blue_21
@@ -56,16 +58,13 @@ import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_7
 import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.orang_10
-import com.zaroslikov.desing.theme.orang_12
 import com.zaroslikov.desing.theme.orang_15
 import com.zaroslikov.desing.theme.orang_17
-import com.zaroslikov.desing.theme.orang_18
 import com.zaroslikov.desing.theme.orang_19
 import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.desing.theme.orang_20
 import com.zaroslikov.desing.theme.orang_21
 import com.zaroslikov.desing.theme.orang_4
-import com.zaroslikov.desing.theme.orang_6
 import com.zaroslikov.desing.theme.orang_8
 import com.zaroslikov.desing.theme.orang_9
 import com.zaroslikov.desing.theme.price_green
@@ -217,7 +216,6 @@ private fun MainCard(
     note: String
 ) {
     BigColorCard(
-        glowColor = blue_4,
         colors = listOf(blue_21, blue_4),
     ) {
         Column(
@@ -841,15 +839,10 @@ private fun ActivateBookmarkAlertDialog(
                 title = R.string.journal_screen_activate_bookmark_end,
                 text = R.string.journal_screen_activate_bookmark_end_sup,
             )
-            WarningCard(
-                colorBackground = orang_4,
-                colorBorder = orang_8,
-                colorIcon = orang_12,
-                colorTitle = orang_18,
-                colorText = orang_6,
-                icon = DesingR.drawable.baseline_calendar_month_24,
-                title = R.string.journal_screen_new_date,
-                text = R.string.journal_screen_new_date_sup
+            FermaCard(
+                title = stringResource(R.string.journal_screen_new_date),
+                description = stringResource(R.string.journal_screen_new_date_sup),
+                variant = FermaCardVariant.Warning
             )
         }
     }

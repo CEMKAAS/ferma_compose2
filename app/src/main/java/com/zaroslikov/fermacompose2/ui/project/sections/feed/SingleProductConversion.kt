@@ -25,8 +25,7 @@ private fun Double.summaryValue(): String {
 internal fun SingleProductMass(unit: String, weight: String, missing: Boolean, onChange: (String) -> Unit) {
     val label = "Масса 1 $unit"
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        IngredientLabel(label, required = missing)
-        FeedInputBox(weight, label, Modifier, "кг", numeric = true, required = missing, onChange = onChange)
+        FeedField(label, weight, suffix = "кг", numeric = true, required = missing, onChange = onChange)
         if (missing) Text("Укажите массу в килограммах.", color = FeedOrange, style = MaterialTheme.typography.bodySmall)
     }
 }

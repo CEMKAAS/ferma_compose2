@@ -27,8 +27,6 @@ import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.ButtonDefaults
@@ -64,6 +62,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
+import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.gray_8
@@ -107,10 +106,10 @@ internal fun TodoAssigneesGroup(
         )
         TodoAssignedNames(taskId = task.id, names = task.assignees, accent = accent, onIntent = onIntent)
         Box(Modifier.fillMaxWidth().onSizeChanged { fieldWidthPx = it.width }) {
-            OutlinedTextField(
+            FermaTextField(
                 value = state.assigneeName,
                 onValueChange = { onIntent(TodoTaskDetailsIntent.AssigneeNameChange(it)) },
-                label = { Text(stringResource(R.string.todo_assignee_name)) },
+                label = stringResource(R.string.todo_assignee_name),
                 trailingIcon = {
                     IconButton(onClick = { onIntent(TodoTaskDetailsIntent.AddAssignee) }, enabled = canAdd) {
                         Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.todo_assignee_add),
@@ -120,13 +119,6 @@ internal fun TodoAssigneesGroup(
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { if (canAdd) onIntent(TodoTaskDetailsIntent.AddAssignee) }),
-                textStyle = text_16,
-                shape = fieldShape,
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = accent, unfocusedBorderColor = gray_8,
-                    focusedLabelColor = accent, cursorColor = accent,
-                    focusedContainerColor = white, unfocusedContainerColor = white
-                ),
                 modifier = Modifier.fillMaxWidth()
                     .onGloballyPositioned { fieldFocus.boundsInWindow = it.boundsInWindow() }
                     .onFocusChanged {

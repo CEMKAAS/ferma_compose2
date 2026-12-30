@@ -20,7 +20,7 @@ import com.zaroslikov.desing.components.CardFieldNew
 import com.zaroslikov.desing.components.CardNewWithTitle
 import com.zaroslikov.desing.components.GradientButton
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedNumberNew
-import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedPriceInputNew
+import com.zaroslikov.fermacompose2.ui.elements.TextField.PriceFields
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDateNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDropdownMenuNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextDropdownMenuTypeEgg
@@ -128,25 +128,15 @@ private fun EntryValue(
                     suffix = Suffix.PIECES,
                     isBorderCard = false
                 )
-            OutlinedPriceInputNew(
+            PriceFields(
                 price = state.price,
-                onPriceChange = {
-                    onIntent(EntryBookmarkIntent.PriceChanged(it))
-                },
-                isAutoCalculate = state.isAutoPrice,
-                onAutoCalculate = {
-                    onIntent(EntryBookmarkIntent.AutoPriceClicked(it))
-                },
-                isManyCount = true,
-                leadingIconRes = null,
+                onPriceChange = { value, perUnit -> onIntent(EntryBookmarkIntent.PriceChanged(value, perUnit)) },
+                isAutoPrice = state.isAutoPrice,
                 count = state.count,
                 countSuffix = Suffix.PIECES,
                 priceAll = state.priceAll,
                 priceSuffix = state.currencySuffix,
-                supportTextRes = R.string.entry_bookmark_support_text_all_price,
-                supportTextResAutoCal = R.string.entry_bookmark_support_text_price,
-                tooltipTextResAutoCal = R.string.entry_bookmark_tooltip_auto_calculate_price,
-                isBorderCard = false,
+                unitLabelRes = R.string.entry_bookmark_price_egg
             )
             OutlinedTextDateNew(
                 value = state.startDate,

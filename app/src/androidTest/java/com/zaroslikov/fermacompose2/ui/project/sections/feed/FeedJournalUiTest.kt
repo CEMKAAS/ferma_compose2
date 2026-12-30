@@ -9,6 +9,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
@@ -1907,6 +1908,19 @@ class FeedJournalUiTest {
         next.assertIsEnabled()
     }
 
+    private fun assertIngredientFields(first: DpRect, second: DpRect) {
+        // FermaFieldPair учитывает доступную ширину внутри карточки с её отступами.
+        val available = second.right - first.left
+        if (available < 290.dp * compose.density.fontScale.coerceAtLeast(1f)) {
+            assertEquals(first.left, second.left)
+            assertEquals(first.right, second.right)
+            assertEquals(10f, (second.top - first.bottom).value, 1f)
+        } else {
+            assertEquals(first.top, second.top)
+            assertEquals(12f, (second.left - first.right).value, 1f)
+        }
+    }
+
     @Test fun manualMixRequiresMassForPiecesAndLiters() {
         runBlocking {
             addProduct("Тыква", 222.0, Suffix.PIECES)
@@ -1923,7 +1937,7 @@ class FeedJournalUiTest {
         assertProgress(33)
         val quantity = compose.onNodeWithContentDescription("Значение, шт.").getUnclippedBoundsInRoot()
         val weight = compose.onNodeWithContentDescription("Масса 1 шт.").getUnclippedBoundsInRoot()
-        assertTrue(quantity.right <= weight.left)
+        assertIngredientFields(quantity, weight)
         enter("Значение, шт.", "2")
         enter("Значение, л", "4")
         val kilograms = compose.onAllNodesWithContentDescription("Значение, кг")
@@ -2008,10 +2022,12 @@ class FeedJournalUiTest {
         shares[1].assert(accepted).performImeAction()
         compose.onNodeWithText("К животным").assertIsEnabled()
         mixTop()
-        val left = weight.getUnclippedBoundsInRoot()
-        val right = shares[0].getUnclippedBoundsInRoot()
-        assertTrue(left.right <= right.left)
-        assertTrue(left.right <= shares[1].getUnclippedBoundsInRoot().left)
+        val mass = weight.getUnclippedBoundsInRoot()
+        val share = shares[0].getUnclippedBoundsInRoot()
+        val nextShare = shares[1].getUnclippedBoundsInRoot()
+        assertIngredientFields(mass, share)
+        assertTrue(share.bottom <= nextShare.top)
+        if (mass.top == share.top) assertTrue(mass.right <= nextShare.left)
         compose.onNodeWithText("Доля").assertIsDisplayed()
         screen("K28-percent")
     }
@@ -2280,7 +2296,9 @@ class FeedJournalUiTest {
         screen("K12-filters")
         tap("Показать")
         tap("Сбросить фильтры")
-        enter("Поиск корма…", "Сено")
+        compose.onNodeWithText("Корм").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Поиск").performClick()
+        compose.onNodeWithContentDescription("Поиск корма…").performTextReplacement("Сено")
         compose.onNodeWithText("Ничего не найдено").assertIsDisplayed()
         compose.onNodeWithContentDescription("Очистить поиск").performClick()
         compose.onNodeWithText("Нет готового корма").assertIsDisplayed()

@@ -1,6 +1,7 @@
 package com.zaroslikov.fermacompose2.ui.incubator_project.bookmark.entry
 
 import com.zaroslikov.domain.models.enums.Suffix
+import com.zaroslikov.desing.components.feature.calculatedTotal
 import com.zaroslikov.domain.models.enums.TypeEgg
 import com.zaroslikov.domain.models.table.DomainBookmark
 import com.zaroslikov.fermacompose2.base.state.BaseError
@@ -52,9 +53,18 @@ data class EntryBookmark(
     override val hasAnyError: Boolean
         get() = error.hasAnyError
 
+    fun withPrice(value: String, perUnit: Boolean) = copy(
+        price = value,
+        isAutoPrice = perUnit,
+        priceAll = if (perUnit) calculatedTotal(value, count) else ""
+    )
+
+    fun withCount(value: String) = copy(count = value).withPrice(price, isAutoPrice)
+
     fun enabledButton(): Boolean {
         val isEnabled =
-            title.isNotBlank() && count.isNotBlank() && (count.toConvertZeroDbInt() <= incubatorCount) &&
+            title.isNotBlank() && count.toConvertZeroDbInt() in 1..incubatorCount &&
+                    (price.isBlank() || !isAutoPrice || priceAll.isNotBlank()) &&
                     (rejectedCount.toConvertZeroDbInt() <= count.toConvertZeroDbInt())
                     && !hasAnyError
         return isEnabled

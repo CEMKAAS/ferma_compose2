@@ -1,14 +1,8 @@
 package com.zaroslikov.crm.ui.components
 
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CalendarMonth
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberDatePickerState
@@ -20,17 +14,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.zaroslikov.crm.R
-import com.zaroslikov.crm.util.isoToDisplay
 import com.zaroslikov.crm.util.isoToMillis
 import com.zaroslikov.crm.util.millisToIso
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.components.feature.FermaFieldIcon
 import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.components.feature.formatFieldDate
 import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.marengo
 
 /**
- * Поле даты: только чтение, по тапу открывает `DatePickerDialog`.
- * [value] и результат [onValueChange] — `yyyy-MM-dd`, показывается `dd.MM.yyyy`.
+ * Нажатие открывает календарь. Для [value] и [onValueChange] используется формат ISO.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -44,29 +38,18 @@ fun CrmDatePickerField(
 ) {
     var showDialog by remember { mutableStateOf(false) }
 
-    Box(modifier = modifier.fillMaxWidth()) {
-        FermaTextField(
-            singleLineLabel = false,
-            value = if (value.isEmpty()) "" else isoToDisplay(value),
-            onValueChange = {},
-            label = label,
-            readOnly = true,
-            isError = isError,
-            errorText = errorText,
-            trailingIcon = {
-                Icon(
-                    imageVector = Icons.Rounded.CalendarMonth,
-                    contentDescription = stringResource(R.string.crm_select_date)
-                )
-            }
-        )
-        // Перехватываем тап поверх поля: readOnly-поле само по себе диалог не откроет
-        Box(
-            modifier = Modifier
-                .matchParentSize()
-                .clickable { showDialog = true }
-        )
-    }
+    FermaTextField(
+        modifier = modifier,
+        singleLineLabel = false,
+        value = formatFieldDate(value),
+        onValueChange = {},
+        label = label,
+        placeholder = stringResource(R.string.crm_select_date),
+        isError = isError,
+        errorText = errorText,
+        fieldIcon = FermaFieldIcon.Date,
+        onClick = { showDialog = true }
+    )
 
     if (showDialog) {
         val pickerState = rememberDatePickerState(initialSelectedDateMillis = isoToMillis(value))

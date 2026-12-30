@@ -6,11 +6,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -28,25 +31,30 @@ import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeCreateBottomSh
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrCodeWarningBottomSheet
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.QrScannerScreen
 import com.zaroslikov.fermacompose2.ui.elements.bottomSheet.TemplatesBottomSheet
+import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.Page
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.WarningDeleteTemplateBottomSheet
 
 @Composable
 fun BaseSectionScreen(
+    page: Page,
     state: SectionState,
     onGroupModeClick: (Boolean) -> Unit,
     onSearchChanged: (String) -> Unit,
     onAddProductClick: (Boolean) -> Unit,
     onQrCodeIntent: (QrCodeIntent) -> Unit,
     onTemplateIntent: (TemplateIntent) -> Unit,
-    content: @Composable (PaddingValues) -> Unit
+    content: @Composable (PaddingValues, LazyListState) -> Unit
 ) {
     val scrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
+    val listState = key(state.mainList.isGroupMode) { rememberLazyListState() }
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             TopAppBarNavigationNew(
+                listState = listState,
+                page = page,
                 value = state.searchState.searchQuery,
-                isGroup = state.mainList.isGroupMode,
+                showDetails = state.mainList.isGroupMode,
                 onValueChange = onSearchChanged,
                 onClick = onGroupModeClick,
                 scrollBehavior = scrollBehavior,
@@ -71,7 +79,7 @@ fun BaseSectionScreen(
             CircularProgress(
                 modifier = Modifier.padding(innerPadding),
             )
-        else content(innerPadding)
+        else content(innerPadding, listState)
 
         if (state.bottomSheetState.isOpenCreateQrCode)
             QrCodeCreateBottomSheet(

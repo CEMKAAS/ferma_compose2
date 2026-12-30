@@ -5,17 +5,13 @@ import android.content.Context
 import android.graphics.Canvas
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -55,12 +51,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.Bitmap
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardVariant
+import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.table.template.DomainTemplateTable
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_8
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.desing.components.BaseBottomSheet
@@ -68,9 +66,7 @@ import com.zaroslikov.desing.components.BorderCard
 import com.zaroslikov.desing.components.CloseButton
 import com.zaroslikov.desing.components.GradientButton
 import com.zaroslikov.desing.theme.text_12
-import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.text_16
-import com.zaroslikov.desing.components.GroupButtonWitchAnimate
 import kotlinx.coroutines.launch
 import androidx.core.graphics.createBitmap
 import com.yandex.mobile.ads.common.AdError
@@ -83,22 +79,11 @@ import com.yandex.mobile.ads.rewarded.RewardedAd
 import com.yandex.mobile.ads.rewarded.RewardedAdEventListener
 import com.yandex.mobile.ads.rewarded.RewardedAdLoadResult
 import com.zaroslikov.domain.models.enums.TemplateType
-import com.zaroslikov.desing.theme.dark
-import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.grey
-import com.zaroslikov.desing.theme.grey_2
-import com.zaroslikov.desing.theme.marengo
-import com.zaroslikov.desing.theme.orang_16
-import com.zaroslikov.desing.theme.orang_4
-import com.zaroslikov.desing.theme.orang_5
-import com.zaroslikov.desing.theme.orang_6
-import com.zaroslikov.desing.theme.orang_8
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.toastShort
 import com.zaroslikov.fermacompose2.ui.elements.сompositions.card.InfoPatternCard
-import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.QrCodeData
-import com.zaroslikov.desing.theme.white
 import io.appmetrica.analytics.AppMetrica
 
 
@@ -246,13 +231,11 @@ fun QrCodeCreateBottomSheet(
             modifier = Modifier.animateContentSize(),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            TabsWhichSlider(
+            FermaSegmentedButtons(
+                options = pages.map { stringResource(it.toResId()) },
                 selectedIndex = pagerState.currentPage,
-                onChoiceQrCodeTypeClick = {
-                    coroutineScope.launch {
-                        pagerState.animateScrollToPage(it.ordinal)
-                    }
-                }
+                onSelect = { page -> coroutineScope.launch { pagerState.animateScrollToPage(page) } },
+                compact = true
             )
             HorizontalPager(
                 state = pagerState,
@@ -267,7 +250,6 @@ fun QrCodeCreateBottomSheet(
                                 }
                                 drawLayer(miniGraphicsLayer)
                             },
-                            color = colors.first(),
                             title = qrCodeData?.template?.nameTemplate ?: "",
                             bitmap = qrCodeData?.qrCodeWithLogoBitmap,
                             currentTitleLocation = currentTitleLocation,
@@ -296,28 +278,22 @@ fun QrCodeCreateBottomSheet(
                 }
             }
             qrCodeData?.template?.templateType?.let {
-                WarningCard(
-                    colorBackground = ghostly_white,
-                    colorBorder = grey_2,
-                    colorIcon = dark,
-                    colorIconBackground = gray_6,
-                    colorText = marengo,
-                    icon = R.drawable.outline_lock_24,
-                    text = when (it) {
-                        TemplateType.SALE -> R.string.template_qr_code_bottom_sheet_security_support_sale
-                        TemplateType.EXPENSES -> R.string.template_qr_code_bottom_sheet_security_support_expenses
-                        else -> R.string.template_qr_code_bottom_sheet_security_support
-                    }
+                FermaCard(
+                    title = null,
+                    description = stringResource(
+                        when (it) {
+                            TemplateType.SALE -> R.string.template_qr_code_bottom_sheet_security_support_sale
+                            TemplateType.EXPENSES -> R.string.template_qr_code_bottom_sheet_security_support_expenses
+                            else -> R.string.template_qr_code_bottom_sheet_security_support
+                        }
+                    ),
+                    variant = FermaCardVariant.Warning
                 )
             }
-            WarningCard(
-                colorBackground = orang_4,
-                colorBorder = orang_8,
-                colorIcon = orang_6,
-                colorIconBackground = orang_5,
-                colorText = orang_16,
-                icon = R.drawable.baseline_favorite_24,
-                text = R.string.template_qr_code_bottom_sheet_ads_support
+            FermaCard(
+                title = null,
+                description = stringResource(R.string.template_qr_code_bottom_sheet_ads_support),
+                variant = FermaCardVariant.Warning
             )
         }
     }
@@ -411,7 +387,6 @@ private fun MiniQrCodeCard(
     modifier: Modifier = Modifier,
     title: String,
     bitmap: Bitmap?,
-    color: Color,
     currentTitleLocation: TitleLocation,
     isMultiProjectTemplate: Boolean,
     onClick: (TitleLocation) -> Unit
@@ -420,10 +395,12 @@ private fun MiniQrCodeCard(
     Column(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        GroupButton(
-            color = color,
-            currentTitleLocation
-        ) { onClick(it) }
+        FermaSegmentedButtons(
+            options = TitleLocation.entries.map { stringResource(it.toResId()) },
+            selectedIndex = currentTitleLocation.ordinal,
+            onSelect = { onClick(TitleLocation.entries[it]) },
+            compact = true
+        )
         BaseQrCodeCard(
             modifier = modifier
         ) {
@@ -517,81 +494,6 @@ private fun ButtonPanel(
                 .fillMaxHeight(),
             colors = colors
         )
-    }
-}
-
-@Composable
-private fun TabsWhichSlider(
-    selectedIndex: Int,
-    onChoiceQrCodeTypeClick: (QrCodeType) -> Unit
-) {
-    GroupButtonWitchAnimate(
-        modifier = Modifier.fillMaxWidth(),
-        itemCount = QrCodeType.entries.size,
-        selectedIndex = selectedIndex,
-        paddingValues = PaddingValues(4.dp)
-    ) {
-        QrCodeType.entries.forEach { qrCodeType ->
-            val textColor by animateColorAsState(
-                if (selectedIndex == qrCodeType.ordinal) black_2 else gray_7,
-                label = ""
-            )
-            Text(
-                text = stringResource(qrCodeType.toResId()),
-                style = text_14,
-                color = textColor,
-                fontWeight = if (selectedIndex == qrCodeType.ordinal) FontWeight.Medium else FontWeight.Normal,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .weight(1f)
-                    .clickable(
-                        indication = null, // ❗ отключаем ВСЕ эффекты
-                        interactionSource = remember { MutableInteractionSource() }
-                    ) {
-                        onChoiceQrCodeTypeClick(qrCodeType)
-                    }
-                    .padding(paddingValues = PaddingValues(6.dp))
-            )
-        }
-    }
-}
-
-
-@Composable
-private fun GroupButton(
-    color: Color,
-    currentTitleLocation: TitleLocation,
-    onClick: (TitleLocation) -> Unit
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-        TitleLocation.entries.forEach { titleLocation ->
-            val (containerColor, borderColor, textButton) =
-                if (currentTitleLocation == titleLocation) Triple(color, color, white)
-                else Triple(white, grey_2, gray_7)
-
-            BorderCard(
-                modifier = Modifier.weight(1f),
-                containerColor = containerColor,
-                padding = PaddingValues(6.dp),
-                shape = RoundedCornerShape(14.dp),
-                borderColor = borderColor,
-                onClick = { onClick(titleLocation) }
-            ) {
-                Text(
-                    stringResource(titleLocation.toResId()),
-                    style = text_12,
-                    fontWeight = FontWeight.Medium,
-                    lineHeight = 16.sp,
-                    color = textButton,
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.Center
-                )
-            }
-        }
     }
 }
 

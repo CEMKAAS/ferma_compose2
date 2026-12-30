@@ -46,7 +46,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.crm.R
 import com.zaroslikov.crm.ui.base.CrmUiEvent
 import com.zaroslikov.crm.ui.components.CrmBarChart
-import com.zaroslikov.crm.ui.components.CrmBigCard
 import com.zaroslikov.crm.ui.components.CrmHorizontalBar
 import com.zaroslikov.crm.ui.components.CrmKpiTile
 import com.zaroslikov.crm.ui.components.color
@@ -62,20 +61,18 @@ import com.zaroslikov.crm.util.monthShortRu
 import com.zaroslikov.crm.util.toCrmResId
 import com.zaroslikov.crm.util.toResId
 import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardDefaults
+import com.zaroslikov.desing.components.feature.FermaCardVariant
 import com.zaroslikov.desing.components.feature.FermaEmptyState
 import com.zaroslikov.desing.components.feature.FermaIconCircle
 import com.zaroslikov.desing.components.feature.FermaSectionTitle
 import com.zaroslikov.desing.components.feature.FermaTopBar
 import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.blue_10
-import com.zaroslikov.desing.theme.blue_11
-import com.zaroslikov.desing.theme.blue_12
 import com.zaroslikov.desing.theme.blue_4
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_7
 import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.orang_8
 import com.zaroslikov.desing.theme.orang_9
 import com.zaroslikov.desing.theme.purple
 import com.zaroslikov.desing.theme.red_7
@@ -165,16 +162,15 @@ private fun CrmDashboardBody(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         if (data.salesWithoutBuyer > 0)
-            FermaCard(containerColor = orang_8, elevation = 0.dp) {
+            FermaCard(variant = FermaCardVariant.Warning) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(imageVector = Icons.Rounded.Info, contentDescription = null, tint = orang_9)
+                    Icon(imageVector = Icons.Rounded.Info, contentDescription = null)
                     Text(
                         text = stringResource(R.string.crm_banner_sales_without_buyer, data.salesWithoutBuyer),
-                        style = text_14,
-                        color = black_2
+                        style = FermaCardDefaults.descriptionStyle
                     )
                 }
             }
@@ -305,17 +301,18 @@ private fun CrmDashboardBody(
 /** Градиентная карточка: выручка за месяц, динамика, клиенты и активные. */
 @Composable
 private fun CrmRevenueCard(data: CrmDashboardData, currency: String) {
-    CrmBigCard(glowColor = blue_10, colors = listOf(blue_11, blue_10, blue_12)) {
+    FermaCard(
+        variant = FermaCardVariant.Gradient,
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 text = stringResource(R.string.crm_revenue_month),
-                style = text_14,
-                color = white.copy(alpha = 0.7f)
+                style = FermaCardDefaults.titleStyle
             )
             Text(
                 text = data.revenueMonth.crmMoney(currency),
                 style = textBold_28,
-                color = white,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -337,14 +334,12 @@ private fun CrmRevenueCard(data: CrmDashboardData, currency: String) {
                             R.string.crm_revenue_dynamics,
                             (if (rounded > 0) "+" else "") + rounded.crmFormat() + "%"
                         ),
-                        style = text_12,
-                        color = white.copy(alpha = 0.85f)
+                        style = FermaCardDefaults.descriptionStyle
                     )
                 } else
                     Text(
                         text = stringResource(R.string.crm_revenue_dynamics_none),
-                        style = text_12,
-                        color = white.copy(alpha = 0.7f)
+                        style = FermaCardDefaults.descriptionStyle
                     )
             }
         }
@@ -358,8 +353,8 @@ private fun CrmRevenueCard(data: CrmDashboardData, currency: String) {
 @Composable
 private fun CrmBigCardStat(label: String, value: String) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-        Text(text = label, style = text_12, color = white.copy(alpha = 0.7f))
-        Text(text = value, style = textBold_20, color = white)
+        Text(text = label, style = text_12)
+        Text(text = value, style = textBold_20)
     }
 }
 

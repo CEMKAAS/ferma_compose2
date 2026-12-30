@@ -56,7 +56,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -97,6 +96,7 @@ import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.Anima
 import com.zaroslikov.desing.components.TopAppBarBack
 import com.zaroslikov.desing.components.CircularProgress
 import com.zaroslikov.desing.components.modifierScreen
+import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.textBold_16
@@ -631,7 +631,7 @@ private fun HerdMemberPicker(
             MemberRow(member = member) {
                 if (member.sex == null) {
                     val isError = state.isPickError(member)
-                    OutlinedTextField(
+                    FermaTextField(
                         modifier = Modifier.width(112.dp),
                         value = state.picks[member.id].orEmpty(),
                         onValueChange = { value ->
@@ -640,17 +640,13 @@ private fun HerdMemberPicker(
                             else { c -> c.isDigit() || c == '.' || c == ',' }
                             onIntent(AnimalHerdCountIntent.PickCountChanged(member.id, value.filter(allowed)))
                         },
-                        label = { Text(stringResource(R.string.animal_herd_pick_label), style = text_12) },
-                        supportingText = {
-                            Text(
-                                if (isError) stringResource(R.string.animal_herd_pick_error)
-                                else if (state.version.sign < 0) stringResource(
-                                    R.string.animal_herd_pick_of,
-                                    member.totalCount.formatNumber(isGroupingUsed = false)
-                                ) else "",
-                                style = text_12
-                            )
-                        },
+                        label = stringResource(R.string.animal_herd_pick_label),
+                        placeholder = stringResource(DesingR.string.field_number_hint),
+                        errorText = stringResource(R.string.animal_herd_pick_error),
+                        supportingText = if (state.version.sign < 0) stringResource(
+                            R.string.animal_herd_pick_of,
+                            member.totalCount.formatNumber(isGroupingUsed = false)
+                        ) else null,
                         isError = isError,
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal)

@@ -27,12 +27,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.domain.models.list.suffixWeightDayList
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.group.GroupSexCountFields
-import com.zaroslikov.desing.theme.blue_1
-import com.zaroslikov.desing.theme.blue_13
-import com.zaroslikov.desing.theme.blue_14
-import com.zaroslikov.desing.theme.blue_3
-import com.zaroslikov.desing.theme.blue_8
-import com.zaroslikov.desing.theme.blue_9
+import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaCardVariant
 import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.desing.theme.orang_4
@@ -217,16 +213,10 @@ fun AnimalEntryContainer(
             intRes = R.string.outlined_food_day_animals,
             intResSup = if (!state.isAnimalGroup) R.string.support_text_food_day_animal else R.string.support_text_food_day_animals,
         )
-        WarningCard(
-            colorBackground = blue_3,
-            colorBorder = blue_9,
-            colorIcon = blue_1,
-            colorIconBackground = blue_13,
-            colorTitle = blue_14,
-            colorText = blue_8,
-            icon = R.drawable.outline_info_24,
-            title = R.string.animal_edit_warning_title,
-            text = R.string.animal_edit_warning_text
+        FermaCard(
+            title = stringResource(R.string.animal_edit_warning_title),
+            description = stringResource(R.string.animal_edit_warning_text),
+            variant = FermaCardVariant.Warning
         )
         SaveButton(
             enabledButton = state.hasAnyError

@@ -4,6 +4,7 @@ package com.zaroslikov.fermacompose2.ui.project.sections.expenses.list_screen
 
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -33,6 +34,9 @@ import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BrieflyIt
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.DetailSectionBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.EmptyState
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.InventoryBody
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.journalDate
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.rememberJournalDays
+import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.Page
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BaseSectionScreen
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.PurchaseFeedLink
 
@@ -72,20 +76,23 @@ fun ExpensesScreen(
         }
     }
     BaseSectionScreen(
+        page = Page.EXPENSES,
         state = state,
         onGroupModeClick = { viewModel.onIntent(ExpensesListIntent.GroupClicked(it)) },
         onSearchChanged = { viewModel.onIntent(ExpensesListIntent.SearchChanged(it)) },
         onAddProductClick = { viewModel.onIntent(ExpensesListIntent.OpenEntryBottomSheetByItem(it)) },
         onQrCodeIntent = viewModel::onQrCodeIntent,
         onTemplateIntent = viewModel::onTemplateIntent,
-        content = { innerPadding ->
+        content = { innerPadding, listState ->
             ExpensesContainer(
+                listState = listState,
                 modifier = Modifier
                     .modifierScreenLazy(innerPadding),
                 color = primeColor,
                 iconRes = iconRes,
                 itemList = state.mainList.items,
                 searchList = state.searchState.searchResults,
+                searchQuery = state.searchState.searchQuery,
                 brieflyList = state.mainList.brieflyItems,
                 searchBrieflyList = state.searchState.searchBrieflyResults,
                 priceSuffix = state.settings.currencySuffix,
@@ -253,12 +260,14 @@ private fun WarningDeleteExpensesBottomSheet(
 @Composable
 fun ExpensesContainer(
     modifier: Modifier = Modifier,
+    listState: LazyListState,
     @DrawableRes iconRes: Int,
     details: Boolean,
     color: Color = blue_1,
     priceSuffix: Suffix,
     itemList: List<ExpensesTableUi>,
     searchList: List<ExpensesTableUi>,
+    searchQuery: String,
     brieflyList: List<BrieflyItem>,
     searchBrieflyList: List<BrieflyItem>,
     onDetailsCardClick: (Long) -> Unit,
@@ -268,9 +277,13 @@ fun ExpensesContainer(
     isArchive: Boolean
 ) {
     InventoryBody(
+        listState = listState,
         modifier = modifier,
         itemList = itemList,
         searchList = searchList,
+        journalDays = rememberJournalDays(searchList, searchQuery.ifBlank { null }, key = { it.id }) {
+            journalDate(it.year, it.month, it.day)
+        },
         brieflyList = brieflyList, searchBrieflyList = searchBrieflyList,
         detailCard = { index, item ->
             DetailProductCardNew(

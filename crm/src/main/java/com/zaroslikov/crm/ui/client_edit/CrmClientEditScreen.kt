@@ -1,5 +1,6 @@
 package com.zaroslikov.crm.ui.client_edit
 
+import com.zaroslikov.desing.components.feature.FermaSwitch
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,7 +18,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -26,7 +26,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.ExposedDropdownMenu
@@ -35,8 +34,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Switch
-import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -61,7 +58,9 @@ import com.zaroslikov.crm.ui.base.CrmUiEvent
 import com.zaroslikov.crm.ui.client_card.icon
 import com.zaroslikov.crm.ui.components.CrmDatePickerField
 import com.zaroslikov.crm.util.toResId
+import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.feature.FermaCard
+import com.zaroslikov.desing.components.feature.FermaFieldIcon
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.components.feature.FermaTopBar
@@ -144,7 +143,7 @@ private fun CrmClientEditBody(
                     value = state.name,
                     onValueChange = { onIntent(CrmClientEditIntent.NameChange(it)) },
                     label = stringResource(R.string.crm_field_name),
-                    leadingIcon = Icons.Rounded.Person,
+                    placeholder = stringResource(DesingR.string.field_enter_first_name),
                     isError = state.nameError != null,
                     errorText = state.nameError?.let { stringResource(it) },
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words)
@@ -189,13 +188,10 @@ private fun CrmClientEditBody(
                         color = black_2,
                         modifier = Modifier.weight(1f)
                     )
-                    Switch(
+                    FermaSwitch(
                         checked = state.isFavorite,
                         onCheckedChange = { onIntent(CrmClientEditIntent.FavoriteChange(it)) },
-                        colors = SwitchDefaults.colors(
-                            checkedTrackColor = green_6,
-                            checkedThumbColor = white
-                        )
+                        accent = green_6
                     )
                 }
 
@@ -204,6 +200,7 @@ private fun CrmClientEditBody(
                     value = state.note,
                     onValueChange = { onIntent(CrmClientEditIntent.NoteChange(it)) },
                     label = stringResource(R.string.crm_field_note),
+                    placeholder = stringResource(DesingR.string.field_add_details),
                     singleLine = false,
                     minLines = 3,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
@@ -274,8 +271,7 @@ private fun CrmContactEditor(
                 onValueChange = {},
                 label = stringResource(R.string.crm_field_contact_type),
                 readOnly = true,
-                leadingIcon = contact.type.icon(),
-                trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
+                fieldIcon = FermaFieldIcon.Dropdown,
                 modifier = Modifier.menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
             )
             ExposedDropdownMenu(
@@ -301,6 +297,7 @@ private fun CrmContactEditor(
             value = contact.value,
             onValueChange = { onIntent(CrmClientEditIntent.ContactValueChange(contact.key, it)) },
             label = stringResource(R.string.crm_field_contact_value),
+            placeholder = stringResource(DesingR.string.field_enter_contact),
             isError = contact.error != null,
             errorText = contact.error?.let { stringResource(it) },
             keyboardOptions = KeyboardOptions(keyboardType = contact.type.keyboardType())

@@ -1,5 +1,7 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.recycling
 
+import com.zaroslikov.desing.components.feature.calculatedTotal
+import com.zaroslikov.desing.components.feature.calculatedUnitPrice
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.DomainRecyclingProduct
 import com.zaroslikov.domain.models.table.DomainWriteOffTable
@@ -7,7 +9,26 @@ import java.io.Serializable
 import java.time.LocalDateTime
 import java.time.temporal.ChronoUnit
 
-internal data class RawEstimate(val price: String = "", val total: String = "") : Serializable
+internal data class RawEstimate(
+    val price: String = "",
+    val total: String = "",
+    val isPerUnit: Boolean = true
+) : Serializable {
+    val input get() = if (isPerUnit) price else total
+
+    fun withQuantity(quantity: Double?): RawEstimate {
+        val count = quantity?.toBigDecimal()?.toPlainString().orEmpty()
+        return if (isPerUnit) copy(total = calculatedTotal(price, count))
+        else copy(price = calculatedUnitPrice(total, count))
+    }
+
+    // Введённую сумму делим без округления до копеек для хранения в партии.
+    fun unitPrice(quantity: Double): Double? = if (isPerUnit) price.processingValue()
+        else total.processingValue()?.takeIf { quantity > 0 }?.div(quantity)?.takeIf { it.isFinite() }
+
+    fun amount(quantity: Double): Double? = if (isPerUnit) price.processingValue()?.times(quantity)
+        else total.processingValue()
+}
 
 /** Нулевая оценка — это указанная стоимость, в отличие от отсутствия цены. */
 internal fun knownOutputTotal(amounts: List<Double?>): Double? =
@@ -30,8 +51,7 @@ internal data class WizardDraft(
     fun withRawCount(key: String, text: String): WizardDraft {
         val changed = copy(raw = raw + (key to text))
         val estimate = estimates[key] ?: return changed
-        val total = estimate.price.processingValue()?.let { text.processingValue()?.times(it) }
-        return changed.copy(estimates = estimates + (key to estimate.copy(total = total?.moneyText().orEmpty())))
+        return changed.copy(estimates = estimates + (key to estimate.withQuantity(text.processingValue())))
     }
 
     fun rawNames(stock: List<ProcessingStock>) = stock.filter { it.key in raw }
@@ -67,10 +87,12 @@ internal data class WizardDraft(
         return raw.map { (key, text) ->
             val item = available.getValue(key)
             val amount = requireNotNull(text.processingValue())
-            val price = item.priceFor(amount) ?: estimates[key]?.price?.processingValue()
+            val stockPrice = item.priceFor(amount)
+            val estimate = estimates[key]
             DomainWriteOffTable(
                 title = item.title, count = amount, countSuffix = item.suffix,
-                price = price, priceAll = price?.times(amount),
+                price = stockPrice ?: estimate?.unitPrice(amount),
+                priceAll = stockPrice?.times(amount) ?: estimate?.amount(amount),
                 priceSuffix = currency, productOrigin = item.origin,
                 year = start.year, month = start.monthValue, day = start.dayOfMonth,
                 status = true, note = "", idPT = 0
@@ -90,17 +112,19 @@ internal data class WizardOutput(
     val minutes: String = "",
     val deadline: LocalDateTime? = null,
     val price: String = "",
-    val total: String = ""
+    val total: String = "",
+    val isPerUnit: Boolean = true
 ) : Serializable {
     val quantity: Double? get() = count.processingValue()?.takeIf { it > 0 }
-    val amount: Double? get() = quantity?.let { price.processingValue()?.times(it) }
+    val estimate get() = RawEstimate(price, total, isPerUnit)
+    val amount: Double? get() = quantity?.let { estimate.amount(it) }
 
-    fun withCount(text: String): WizardOutput {
-        val updated = copy(count = text)
-        return updated.copy(total = updated.amount?.moneyText().orEmpty())
-    }
+    fun withEstimate(value: RawEstimate) =
+        copy(price = value.price, total = value.total, isPerUnit = value.isPerUnit)
 
-    fun withUnit(suffix: Suffix) = if (suffix == unit) this else copy(unit = suffix, price = "", total = "")
+    fun withCount(text: String) = copy(count = text).withEstimate(estimate.withQuantity(text.processingValue()))
+
+    fun withUnit(suffix: Suffix) = if (suffix == unit) this else copy(unit = suffix).withEstimate(RawEstimate())
 
     fun ready(start: LocalDateTime): LocalDateTime? {
         if (!delayed) return null
@@ -133,7 +157,7 @@ internal data class WizardOutput(
             useRelativeTime = delayed && relative,
             readyYear = whenReady?.year, readyMonth = whenReady?.monthValue,
             readyDay = whenReady?.dayOfMonth, readyHour = whenReady?.hour, readyMinute = whenReady?.minute,
-            unitPrice = price.processingValue()?.takeIf { quantity != null }, idPT = 0
+            unitPrice = quantity?.let { estimate.unitPrice(it) }, idPT = 0
         )
     }
 }

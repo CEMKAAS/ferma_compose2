@@ -55,6 +55,7 @@ kotlin {
 dependencies {
     // Помощник работает поверх domain-репозиториев; на :app и :data не зависит
     implementation(project(":domain"))
+    implementation(project(":desing"))
     implementation(project(":crm"))
     implementation(project(":todo"))
     implementation(project(":calendar"))

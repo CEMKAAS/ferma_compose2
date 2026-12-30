@@ -1,11 +1,10 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.feed
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
@@ -16,12 +15,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import com.zaroslikov.desing.components.feature.FermaJournalHeader
 import com.zaroslikov.desing.theme.nunitoWithWeights
 import com.zaroslikov.domain.repository.*
+import com.zaroslikov.fermacompose2.R
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.journalDate
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.journalDayGap
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.journalDayItems
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.rememberJournalDays
 
 private enum class StockFilter { Available, Short, NoStock }
 
@@ -59,6 +65,7 @@ internal fun FeedScreen(vm: FeedViewModel = hiltViewModel()) {
 
 @Composable
 private fun FeedContent(ui: FeedUi, vm: FeedViewModel) {
+    val listState = rememberLazyListState()
     var search by rememberSaveable { mutableStateOf("") }
     var filters by rememberSaveable { mutableStateOf(false) }
     var automatic by rememberSaveable { mutableStateOf<Boolean?>(null) }
@@ -82,6 +89,11 @@ private fun FeedContent(ui: FeedUi, vm: FeedViewModel) {
                 }
         }
     }
+    val days = rememberJournalDays(
+        visible,
+        filterKey = if (hasFilters || search.isNotBlank()) Triple(search, automatic, state) else null,
+        key = { it.id }
+    ) { journalDate(it.created) }
     fun openHistory(id: Long? = null) {
         filters = false
         historyBatch = id
@@ -90,37 +102,44 @@ private fun FeedContent(ui: FeedUi, vm: FeedViewModel) {
     }
     Box(Modifier.fillMaxSize().background(Color.White), contentAlignment = Alignment.TopCenter) {
         Box(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
-            LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(start = 16.dp, end = 16.dp,
-                top = 14.dp, bottom = 88.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                item {
-                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        FeedSearch(search, "Поиск корма…", Modifier.weight(1f)) { search = it }
-                        Box(Modifier.size(48.dp).clip(FeedShape)
-                            .background(if (hasFilters) FeedKind.Own.surface else FeedFieldBg)
-                            .border(1.dp, if (hasFilters) FeedGreen else FeedOutline, FeedShape)
-                            .clickable { filters = true }, Alignment.Center) {
-                            Icon(Icons.Outlined.Tune, "Фильтры", Modifier.size(22.dp),
-                                tint = if (hasFilters) FeedGreen else FeedInk)
+            Column(Modifier.fillMaxSize()) {
+                FermaJournalHeader(
+                    listState = listState,
+                    title = stringResource(R.string.warehouse_cards_feed),
+                    query = search,
+                    onQueryChange = { search = it },
+                    searchPlaceholder = "Поиск корма…",
+                    actionDescription = "Фильтры",
+                    onActionClick = { filters = true },
+                    actionContainerColor = if (hasFilters) FeedKind.Own.surface else FeedFieldBg,
+                    actionContentColor = if (hasFilters) FeedGreen else FeedInk
+                ) {
+                    Icon(Icons.Outlined.Tune, null, Modifier.size(22.dp))
+                }
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.fillMaxSize(),
+                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 88.dp),
+                    verticalArrangement = Arrangement.spacedBy(if (visible.isEmpty()) 12.dp else journalDayGap)
+                ) {
+                    if (vm.editor == null && vm.error != null) item { vm.error?.let { ErrorText(it) } }
+                    if (hasFilters) item {
+                        FeedLink("Сбросить фильтры") { automatic = null; state = null }
+                    }
+                    if (visible.isEmpty()) item {
+                        Column(Modifier.fillMaxWidth().padding(top = 60.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            FeedTile(FeedKind.Mix)
+                            Heading(if (search.isNotBlank() || hasFilters) "Ничего не найдено" else "Нет готового корма")
+                            Text(if (search.isNotBlank() || hasFilters) "Измените запрос или фильтры."
+                                else "Здесь появятся запасы корма из своей продукции и покупок.",
+                                color = FeedMuted, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
+                            if (batches.isNotEmpty()) FeedLink("История корма") { openHistory() }
                         }
                     }
-                }
-                if (vm.editor == null && vm.error != null) item { vm.error?.let { ErrorText(it) } }
-                if (hasFilters) item {
-                    FeedLink("Сбросить фильтры") { automatic = null; state = null }
-                }
-                if (visible.isEmpty()) item {
-                    Column(Modifier.fillMaxWidth().padding(top = 60.dp), horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        FeedTile(FeedKind.Mix)
-                        Heading(if (search.isNotBlank() || hasFilters) "Ничего не найдено" else "Нет готового корма")
-                        Text(if (search.isNotBlank() || hasFilters) "Измените запрос или фильтры."
-                            else "Здесь появятся запасы корма из своей продукции и покупок.",
-                            color = FeedMuted, textAlign = TextAlign.Center, style = MaterialTheme.typography.bodyMedium)
-                        if (batches.isNotEmpty()) FeedLink("История корма") { openHistory() }
+                    journalDayItems(days, cardSpacing = 12.dp) { _, _, batch ->
+                        FeedStockCard(batch, animals, herdSizes) { vm.open(FeedAction.DETAILS, batch) }
                     }
-                }
-                items(visible, key = { it.id }) { batch ->
-                    FeedStockCard(batch, animals, herdSizes) { vm.open(FeedAction.DETAILS, batch) }
                 }
             }
             if (!ui.archived) {

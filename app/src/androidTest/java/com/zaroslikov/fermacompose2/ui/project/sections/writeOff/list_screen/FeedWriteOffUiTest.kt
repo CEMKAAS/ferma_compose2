@@ -1,11 +1,15 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.unit.dp
 import androidx.room.Room
 import androidx.test.platform.app.InstrumentationRegistry
 import com.zaroslikov.data.room.database.AppDatabase
@@ -22,7 +26,10 @@ import com.zaroslikov.domain.models.table.DomainWriteOffTable
 import com.zaroslikov.domain.repository.FeedInput
 import com.zaroslikov.domain.repository.FeedPortion
 import com.zaroslikov.domain.repository.FeedStockReserved
+import com.zaroslikov.domain.repository.WriteOffJournal
 import com.zaroslikov.fermacompose2.R
+import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.Page
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BaseSectionScreen
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.StockEntryGuard
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.StockReservationWarning
 import com.zaroslikov.fermacompose2.utils.ResourceProviderImpl
@@ -39,6 +46,75 @@ class FeedWriteOffUiTest {
     @get:Rule val compose = createComposeRule()
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val reducer = WriteOffListReduce(ResourceProviderImpl(context))
+
+    private fun showScrolledJournal(): SemanticsNodeInteraction {
+        val entries = List(80) { index ->
+            DomainWriteOffTable(id = index + 1L, title = "Овёс №${index + 1}", count = 1.0,
+                countSuffix = Suffix.KILOGRAM, productOrigin = ProductOrigin.ADD, category = "На корм",
+                day = 15, month = 12, year = 2026, status = true, note = "", idPT = 1)
+        }
+        val loaded = WriteOffListIntent.JournalLoaded(
+            1, WriteOffJournal(entries, emptySet(), emptySet()), DomainSettings(), emptyList(),
+            hasProducts = true, isArchive = false
+        )
+        var state by mutableStateOf(reducer.reducer(WriteOffListState(), loaded))
+        fun dispatch(intent: WriteOffListIntent) { state = reducer.reducer(state, intent) }
+        compose.setContent {
+            FermaCompose2Theme {
+                BaseSectionScreen(
+                    page = Page.WRITE_OFF,
+                    state = state,
+                    onGroupModeClick = { dispatch(WriteOffListIntent.GroupClicked(it)) },
+                    onSearchChanged = { dispatch(WriteOffListIntent.SearchChanged(it)) },
+                    onAddProductClick = {}, onQrCodeIntent = {}, onTemplateIntent = {}
+                ) { padding, list ->
+                    WriteOffContainer(state, ::dispatch, Modifier.padding(padding), list)
+                }
+            }
+        }
+        val list = compose.onNode(hasScrollToIndexAction()).performScrollToIndex(40)
+        list.performTouchInput { swipeUp(durationMillis = 500) }
+        compose.waitForIdle()
+        return list
+    }
+
+    @Test fun partialReturnRevealsSearchBeforeAnySectionHeading() {
+        val list = showScrolledJournal()
+        val title = compose.onNodeWithText("Списания")
+        title.assertIsNotDisplayed()
+        compose.mainClock.autoAdvance = false
+        // Палец ещё на экране, панель раскрыта лишь частично и список не успел сдвинуться.
+        val distance = with(compose.density) { 40.dp.toPx() }
+        list.performTouchInput {
+            down(center)
+            moveBy(Offset(0f, distance))
+        }
+        try {
+            compose.mainClock.advanceTimeBy(32)
+            title.assertIsNotDisplayed()
+            compose.onNode(hasSetTextAction()).assertIsDisplayed().assertIsNotFocused()
+            compose.onNodeWithContentDescription("Закрыть поиск").assertDoesNotExist()
+        } finally {
+            list.performTouchInput { up() }
+            compose.mainClock.autoAdvance = true
+        }
+    }
+
+    @Test fun journalSearchCanReturnOnAnotherSwipeAfterClosingWithoutTyping() {
+        val list = showScrolledJournal()
+        val field = compose.onNode(hasSetTextAction())
+        list.performTouchInput { swipeDown(durationMillis = 500) }
+        field.assertIsDisplayed().assertIsNotFocused()
+        compose.onNodeWithContentDescription("Закрыть поиск").assertDoesNotExist()
+        field.performClick().assertIsFocused()
+        compose.onNodeWithContentDescription("Закрыть поиск").performClick()
+        field.assertDoesNotExist()
+        list.performTouchInput { swipeDown(durationMillis = 500) }
+        field.assertIsDisplayed().assertIsNotFocused()
+        compose.onNodeWithContentDescription("Сгруппировать").performClick()
+        compose.onNodeWithContentDescription("Показать списком").assertIsDisplayed()
+        field.assertDoesNotExist()
+    }
 
     @Test fun reservationWarningAllowsCorrectionBeforeSuccess() {
         val scope = CoroutineScope(Dispatchers.Main.immediate)
