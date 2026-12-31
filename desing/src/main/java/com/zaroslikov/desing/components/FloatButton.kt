@@ -61,6 +61,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import com.zaroslikov.desing.R
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.price_green
 import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.desing.theme.white
@@ -163,7 +164,7 @@ fun TemplateFab(
                 clip = false
             }
             .clip(CircleShape)
-            .background(Color.White)
+            .background(fermaColors.pick(Color.White, fermaColors.control))
             .clickable(
                 onClick = onClick,
             ),

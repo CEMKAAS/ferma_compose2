@@ -19,11 +19,7 @@ import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.feature.FermaFieldIcon
 import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.components.feature.formatFieldDate
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_7
-import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.text_16
@@ -42,14 +38,17 @@ internal fun TodoRepeatSheet(draft: TodoRepeatDraft, dueDate: String, onIntent: 
         onDismiss = { onIntent(TodoTaskDetailsIntent.CloseRepeatSheet) },
         headerActions = {
             IconButton(onClick = { onIntent(TodoTaskDetailsIntent.CloseRepeatSheet) }) {
-                Icon(Icons.Rounded.Close, contentDescription = stringResource(DesingR.string.button_cancel), tint = gray_7)
+                Icon(Icons.Rounded.Close, contentDescription = stringResource(DesingR.string.button_cancel), tint = fermaColors.secondaryText)
             }
         },
         footer = {
             Button(
                 onClick = { onIntent(TodoTaskDetailsIntent.SaveRepeat) },
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = green_shamrock)
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = fermaColors.accent,
+                    contentColor = fermaColors.onAccent
+                )
             ) { Text(stringResource(R.string.todo_save)) }
         }
     ) {
@@ -63,21 +62,21 @@ internal fun TodoRepeatSheet(draft: TodoRepeatDraft, dueDate: String, onIntent: 
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     RadioButton(selected = draft.period == period, onClick = null,
-                        colors = RadioButtonDefaults.colors(selectedColor = green_shamrock))
-                    Text(stringResource(period.titleRes()), style = text_16, color = black_2,
+                        colors = RadioButtonDefaults.colors(selectedColor = fermaColors.accent))
+                    Text(stringResource(period.titleRes()), style = text_16, color = fermaColors.text,
                         modifier = Modifier.padding(start = 12.dp))
                 }
             }
         }
         if (draft.period != TodoRepeatPeriod.NONE) {
-            HorizontalDivider(color = grey_2)
-            Text(stringResource(R.string.todo_repeat_end), style = textBold_16, color = black_2)
+            HorizontalDivider(color = fermaColors.border)
+            Text(stringResource(R.string.todo_repeat_end), style = textBold_16, color = fermaColors.text)
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.todo_repeat_forever), style = text_16, color = black_2,
+                Text(stringResource(R.string.todo_repeat_forever), style = text_16, color = fermaColors.text,
                     modifier = Modifier.weight(1f))
                 FermaSwitch(checked = draft.endDate == null,
                     onCheckedChange = { onIntent(TodoTaskDetailsIntent.RepeatEndChange(if (it) null else dueDate)) },
-                    accent = green_shamrock)
+                    accent = fermaColors.accent)
             }
             if (draft.endDate != null) {
                 val endLabel = stringResource(R.string.todo_repeat_end)
@@ -91,7 +90,7 @@ internal fun TodoRepeatSheet(draft: TodoRepeatDraft, dueDate: String, onIntent: 
                     onClick = { showDate = true }
                 )
             }
-            if (draft.hasError) Text(stringResource(R.string.todo_repeat_error_end), color = error_base, style = text_14)
+            if (draft.hasError) Text(stringResource(R.string.todo_repeat_error_end), color = fermaColors.error, style = text_14)
         }
     }
     if (showDate) TodoDatePickerDialog(

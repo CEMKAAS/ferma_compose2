@@ -20,11 +20,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.DomainRecyclingProduct
 import com.zaroslikov.domain.models.table.DomainWriteOffTable
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.ghostly_white
 import com.zaroslikov.desing.theme.marengo
@@ -54,19 +54,19 @@ internal fun BatchLine(
         Row(Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(12.dp),
             horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
             if (waiting) {
-                Box(Modifier.size(38.dp).background(violet_10, RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Outlined.SoupKitchen, null, Modifier.size(21.dp), tint = ProcessingPurple)
+                Box(Modifier.size(38.dp).background(fermaColors.container(violet_10), RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
+                    Icon(Icons.Outlined.SoupKitchen, null, Modifier.size(21.dp), tint = processingViolet)
                 }
             } else ProcessingIcon(origin)
             Column(Modifier.weight(1f)) {
-                Text(title, color = black_2, fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.Bold)
-                if (detail != null) Text(detail, color = marengo, fontSize = 12.sp, lineHeight = 17.sp)
+                Text(title, color = fermaColors.text, fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.Bold)
+                if (detail != null) Text(detail, color = fermaColors.foreground(marengo), fontSize = 12.sp, lineHeight = 17.sp)
             }
-            if (!processingCompact()) Text(value, color = black_2, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-            if (onClick != null) Icon(Icons.Outlined.ChevronRight, null, Modifier.size(18.dp), tint = marengo)
+            if (!processingCompact()) Text(value, color = fermaColors.text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+            if (onClick != null) Icon(Icons.Outlined.ChevronRight, null, Modifier.size(18.dp), tint = fermaColors.foreground(marengo))
         }
         if (processingCompact() && value.isNotBlank()) {
-            Text(value, Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp), color = black_2,
+            Text(value, Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp), color = fermaColors.text,
                 fontSize = 15.sp, fontWeight = FontWeight.Bold)
         }
     }
@@ -147,22 +147,22 @@ private fun BatchProducts(batch: RecyclingItem) {
     batch.products.forEach { line ->
         val p = line.product
         val ended = batch.isInterrupted && !p.isCompleted
-        val tint = when { ended -> marengo; p.isCompleted -> ProcessingGreen; else -> ProcessingPurple }
+        val tint = when { ended -> fermaColors.foreground(marengo); p.isCompleted -> processingAccent; else -> processingViolet }
         ProcessingCard {
             Row(Modifier.fillMaxWidth().padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(36.dp).background(if (p.isCompleted) ProcessingMint else violet_10,
+                Box(Modifier.size(36.dp).background(if (p.isCompleted) ProcessingMint else fermaColors.container(violet_10),
                     RoundedCornerShape(12.dp)), contentAlignment = Alignment.Center) {
                     Icon(if (p.isCompleted) Icons.Outlined.CheckCircle else Icons.Outlined.Autorenew,
                         null, Modifier.size(19.dp), tint = tint)
                 }
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                     if (processingCompact()) {
-                        Text(p.title, color = black_2, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                        Text(p.quantityLabel(), color = black_2, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        Text(p.title, color = fermaColors.text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                        Text(p.quantityLabel(), color = fermaColors.text, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                     } else Row {
-                        Text(p.title, Modifier.weight(1f), color = black_2, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                        Text(p.quantityLabel(), color = black_2, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                        Text(p.title, Modifier.weight(1f), color = fermaColors.text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                        Text(p.quantityLabel(), color = fermaColors.text, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                     }
                     val status = when {
                         ended -> "Прервано"
@@ -205,7 +205,7 @@ internal fun BatchDetails(
     Column(Modifier.fillMaxSize()) {
         ProcessingHeader("Партия № ${batch.recycling.id}", onBack) {
             if (editable) IconButton(onClick = { menu = true }) {
-                Icon(Icons.Outlined.MoreHoriz, "Действия с партией", tint = black_2)
+                Icon(Icons.Outlined.MoreHoriz, "Действия с партией", tint = fermaColors.text)
             }
         }
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -232,12 +232,12 @@ internal fun BatchDetails(
                     else "При приёмке можно уточнить количество."
                 ).joinToString(" "))
             }
-            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(ghostly_white)
+            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(fermaColors.container(ghostly_white))
                 .clickable(enabled = editable, onClickLabel = "Изменить примечание") { navigate(BatchPage.NOTE) }
                 .heightIn(min = 108.dp).padding(12.dp)) {
-                Text("Примечание", color = marengo, fontSize = 12.sp)
+                Text("Примечание", color = fermaColors.foreground(marengo), fontSize = 12.sp)
                 Text(batch.recycling.note.ifBlank { if (editable) "Введите текст" else "Без примечания" },
-                    color = marengo, fontWeight = FontWeight.Medium, fontSize = 15.sp)
+                    color = fermaColors.foreground(marengo), fontWeight = FontWeight.Medium, fontSize = 15.sp)
             }
         }
         if (pending && editable) ProcessingFooter("Готово сейчас", { navigate(BatchPage.RECEIVE) })
@@ -245,7 +245,7 @@ internal fun BatchDetails(
     }
 
     batch.ingredients.find { it.id == selectedRaw }?.let { raw ->
-        ModalBottomSheet(onDismissRequest = { selectedRaw = null }, containerColor = white,
+        ModalBottomSheet(onDismissRequest = { selectedRaw = null }, containerColor = fermaColors.card,
             sheetState = rememberProcessingSheetState()) {
             Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -256,7 +256,7 @@ internal fun BatchDetails(
             }
         }
     }
-    if (menu && editable) ModalBottomSheet(onDismissRequest = { menu = false }, containerColor = white,
+    if (menu && editable) ModalBottomSheet(onDismissRequest = { menu = false }, containerColor = fermaColors.card,
         sheetState = rememberProcessingSheetState()) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 16.dp).padding(bottom = 16.dp)) {
             WizardHeading("Действия с партией")
@@ -270,16 +270,16 @@ internal fun BatchDetails(
             }
             actions.forEach { (title, icon, next) ->
                 val color = when (next) {
-                    BatchPage.DELETE -> red_1
-                    BatchPage.DISPOSE -> orang_6
-                    else -> ProcessingGreen
+                    BatchPage.DELETE -> fermaColors.foreground(red_1)
+                    BatchPage.DISPOSE -> fermaColors.foreground(orang_6)
+                    else -> processingAccent
                 }
                 Row(Modifier.fillMaxWidth().clickable { menu = false; navigate(next) }
                     .heightIn(min = 56.dp).padding(vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalAlignment = Alignment.CenterVertically) {
                     Icon(icon, null, tint = color)
                     Text(title, Modifier.weight(1f), color = color, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                    Icon(Icons.Outlined.ChevronRight, null, tint = marengo)
+                    Icon(Icons.Outlined.ChevronRight, null, tint = fermaColors.foreground(marengo))
                 }
             }
             ProcessingButton("Закрыть", { menu = false }, Modifier.fillMaxWidth(), outlined = true)

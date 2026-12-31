@@ -14,6 +14,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.base.intent.QrCodeIntent
@@ -63,7 +64,7 @@ fun ExpensesScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = listOf(orang_1, orang_2)
-    val primeColor = orang_1
+    val primeColor = fermaColors.foreground(orang_1)
     val iconRes = R.drawable.icon_expenses
 
     val eventFlow = viewModel.navigation
@@ -151,7 +152,7 @@ fun ExpensesScreen(
                     },
                     onDeleteClick = { viewModel.onIntent(ExpensesListIntent.Delete) },
                     state = state.productDetail,
-                    color = colors.first(),
+                    color = fermaColors.foreground(colors.first()),
                     priceSuffix = state.settings.currencySuffix
                 )
 
@@ -198,8 +199,8 @@ private fun ExpensesDetailBottomSheet(
             purchaseFeedLabel = state.feedLink.label(),
             animalVaccinationId = state.animalVaccinationId,
             animalCountId = state.animalCountId,
-            iconColor = orang_1,
-            boxColor = Color(0xFFFFF7ED),
+            iconColor = fermaColors.foreground(orang_1),
+            boxColor = fermaColors.container(orang_3),
             colors = colors,
             onUpdateClick = {
                 onIntent(
@@ -263,7 +264,7 @@ fun ExpensesContainer(
     listState: LazyListState,
     @DrawableRes iconRes: Int,
     details: Boolean,
-    color: Color = blue_1,
+    color: Color = fermaColors.foreground(blue_1),
     priceSuffix: Suffix,
     itemList: List<ExpensesTableUi>,
     searchList: List<ExpensesTableUi>,
@@ -314,7 +315,7 @@ fun ExpensesContainer(
             BrieflyCountCardNew(
                 modifier = Modifier,
                 color = color,
-                colorSecondary = Color(0xFFFFF7ED),
+                colorSecondary = fermaColors.container(orang_3),
                 icon = iconRes,
                 title = item.title,
                 price = item.price,
@@ -332,8 +333,8 @@ fun ExpensesContainer(
             icon = iconRes
         ),
         details = details,
-        iconColor = orang_1,
-        backgroundColor = orang_3, isArchive = isArchive
+        iconColor = fermaColors.foreground(orang_1),
+        backgroundColor = fermaColors.container(orang_3), isArchive = isArchive
     )
 }
 
@@ -343,7 +344,7 @@ fun BrieflyBottomSheetExpenses(
     @DrawableRes iconRes: Int,
     list: List<ExpensesTableUi>,
     state: BrieflyItem?,
-    color: Color = blue_1,
+    color: Color = fermaColors.foreground(blue_1),
     priceSuffix: Suffix,
     onEditClick: (Long) -> Unit,
     onDeleteClick: (Long) -> Unit,

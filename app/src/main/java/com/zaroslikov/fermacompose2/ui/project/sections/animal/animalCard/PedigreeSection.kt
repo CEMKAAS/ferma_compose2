@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.DomainAnimalTable.DomainAnimalTable
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.animal_1
@@ -33,7 +34,6 @@ import com.zaroslikov.fermacompose2.supportFun.getAgeFromDate
 import com.zaroslikov.fermacompose2.ui.elements.SecondAnimalCard
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.AnimalParameter
-import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.violet_3
 
 /** Сколько детей видно до «Показать все». */
@@ -73,15 +73,15 @@ fun PedigreeSection(
                         else -> animal.motherName ?: stringResource(R.string.pedigree_unknown)
                     },
                     icon = R.drawable.baseline_female_24,
-                    iconColor = violet_1,
-                    iconColorSecond = violet_3,
+                    iconColor = fermaColors.purple,
+                    iconColorSecond = fermaColors.container(violet_3),
                     // Мать и отец — лист с подробностями (в карточку из него отдельной кнопкой)
                     isMore = state.isMotherKnown,
                     onClick = if (state.isMotherKnown) {
                         { onRelativeClick(PedigreeSheet.Mother) }
                     } else null
                 )
-                HorizontalDivider(thickness = 1.dp, color = gray_4)
+                HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_4, fermaColors.border))
                 val father = state.father
                 AnimalParameter(
                     titleParameter = R.string.pedigree_father,
@@ -93,8 +93,8 @@ fun PedigreeSection(
                         else -> animal.fatherName ?: stringResource(R.string.pedigree_unknown)
                     },
                     icon = R.drawable.baseline_male_24,
-                    iconColor = blue_1,
-                    iconColorSecond = blue_3,
+                    iconColor = fermaColors.foreground(blue_1),
+                    iconColorSecond = fermaColors.container(blue_3),
                     isMore = state.isFatherKnown,
                     onClick = if (state.isFatherKnown) {
                         { onRelativeClick(PedigreeSheet.Father) }
@@ -121,7 +121,7 @@ private fun ChildrenBlock(
         Text(
             text = stringResource(R.string.pedigree_children_count, children.size),
             style = text_14,
-            color = marengo,
+            color = fermaColors.foreground(marengo),
             modifier = Modifier.fillMaxWidth()
         )
         val visible = if (expanded) children else children.take(CHILDREN_PREVIEW)
@@ -131,7 +131,7 @@ private fun ChildrenBlock(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             visible.forEachIndexed { index, child ->
-                if (index > 0) HorizontalDivider(thickness = 1.dp, color = gray_4)
+                if (index > 0) HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_4, fermaColors.border))
                 val name = if (child.archive) stringResource(R.string.pregnancy_sire_archived, child.name)
                 else child.name
                 AnimalParameter(
@@ -148,14 +148,14 @@ private fun ChildrenBlock(
                         else -> R.drawable.baseline_female_24
                     },
                     iconColor = when {
-                        child.group -> animal_1
-                        child.sex -> blue_1
-                        else -> violet_1
+                        child.group -> fermaColors.foreground(animal_1)
+                        child.sex -> fermaColors.foreground(blue_1)
+                        else -> fermaColors.purple
                     },
                     iconColorSecond = when {
-                        child.group -> green_15
-                        child.sex -> blue_3
-                        else -> violet_3
+                        child.group -> fermaColors.container(green_15)
+                        child.sex -> fermaColors.container(blue_3)
+                        else -> fermaColors.container(violet_3)
                     },
                     isMore = true,
                     onClick = { onChildClick(child.id) }
@@ -174,12 +174,12 @@ private fun ChildrenBlock(
                     Text(
                         text = stringResource(if (expanded) R.string.pedigree_hide else R.string.pedigree_show_all),
                         style = text_14,
-                        color = animal_1
+                        color = fermaColors.foreground(animal_1)
                     )
                     Icon(
                         if (expanded) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
                         contentDescription = null,
-                        tint = animal_1
+                        tint = fermaColors.foreground(animal_1)
                     )
                 }
             }

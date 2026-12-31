@@ -31,13 +31,11 @@ import com.zaroslikov.desing.R
 import com.zaroslikov.desing.components.feature.parseFieldDate
 import com.zaroslikov.desing.components.feature.toFieldDateInput
 import com.zaroslikov.desing.components.feature.toPickerMillis
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.dark
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.desing.theme.white
@@ -140,9 +138,9 @@ private fun Buttons(
     ) {
         GradientButton(
             modifier = Modifier.weight(1f),
-            colors = listOf(gray_6, gray_6),
+            colors = listOf(fermaColors.control, fermaColors.control),
             text = stringResource(R.string.button_text_cancel_2),
-            textColor = dark,
+            textColor = fermaColors.foreground(dark),
             onClick = onDismissRequest
         )
         GradientButton(
@@ -166,7 +164,7 @@ private fun Title(
         )
     ) {
         Column(
-            modifier = Modifier.background(color = ghostly_white)
+            modifier = Modifier.background(color = fermaColors.pick(ghostly_white, fermaColors.control))
         ) {
             Row(
                 modifier = Modifier
@@ -188,7 +186,7 @@ private fun Title(
                     Text(
                         stringResource(titleRes),
                         style = text_16,
-                        color = black_2
+                        color = fermaColors.text
                     )
                 }
                 IconButton(
@@ -196,11 +194,11 @@ private fun Title(
                 ) {
                     Icon(
                         painter = painterResource(R.drawable.baseline_clear_24),
-                        contentDescription = null, tint = marengo
+                        contentDescription = null, tint = fermaColors.foreground(marengo)
                     )
                 }
             }
-            HorizontalDivider(thickness = 1.dp, color = grey_2)
+            HorizontalDivider(thickness = 1.dp, color = fermaColors.border)
         }
     }
 }

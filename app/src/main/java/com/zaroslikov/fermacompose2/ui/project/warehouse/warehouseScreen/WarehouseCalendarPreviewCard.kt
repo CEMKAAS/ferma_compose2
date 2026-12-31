@@ -32,7 +32,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.calendar.domain.CalendarEvent
 import com.zaroslikov.calendar.ui.color
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.blue_4
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -43,10 +44,9 @@ import java.util.Locale
 private val calendarLocale = Locale.forLanguageTag("ru-RU")
 private val shortDate = DateTimeFormatter.ofPattern("d MMM", calendarLocale)
 private val timeFormat = DateTimeFormatter.ofPattern("HH:mm", calendarLocale)
-private val dateInk = Color(0xFF191919)
+private val dateInk: Color @Composable get() = fermaColors.pick(Color(0xFF191919), fermaColors.text)
 private val dateRed = Color(0xFFD43A30)
-private val taskBlue = Color(0xFF0879E6)
-private val divider = Color(0xFFE9EBED)
+private val taskBlue: Color @Composable get() = fermaColors.pick(Color(0xFF0879E6), fermaColors.foreground(blue_4))
 
 @Composable
 internal fun WarehouseCalendarPreviewCardContent(
@@ -61,6 +61,7 @@ internal fun WarehouseCalendarPreviewCardContent(
             else -> R.string.warehouse_calendar_no_entries_today
         }
     )
+    val divider = fermaColors.pick(Color(0xFFE9EBED), fermaColors.border)
     val small = size == WarehouseCardSize.SMALL
     val inset = if (small) 10.dp else 14.dp
     val vertical = if (small) 4.dp else 10.dp
@@ -105,7 +106,7 @@ private fun CompactDate(day: WarehouseCalendarDay, status: String, stacked: Bool
             CalendarText(day.date.monthName().replaceFirstChar { it.titlecase(calendarLocale) }, 13, 17, weight = FontWeight.Medium)
             CalendarText(
                 if (count == 0) status else pluralStringResource(R.plurals.warehouse_widget_events, count, count),
-                12, 16, gray_7,
+                12, 16, fermaColors.secondaryText,
             )
         }
     }
@@ -146,13 +147,13 @@ private fun Today(day: WarehouseCalendarDay, status: String, medium: Boolean, mo
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     CalendarText(date.dayOfMonth.toString(), 38, 42)
                     if (medium) {
-                        CalendarText(date.month.getDisplayName(TextStyle.FULL, calendarLocale), 13, 18, gray_7,
+                        CalendarText(date.month.getDisplayName(TextStyle.FULL, calendarLocale), 13, 18, fermaColors.secondaryText,
                             modifier = Modifier.align(Alignment.Bottom).padding(bottom = 4.dp))
                     }
                 }
             }
         }
-        if (day.entries.isEmpty()) CalendarText(status, 13, 17, gray_7)
+        if (day.entries.isEmpty()) CalendarText(status, 13, 17, fermaColors.secondaryText)
         day.entries.take(limit).forEach { event ->
             EventRow(event, timeBelow = medium, twoLines = condensed)
         }
@@ -170,13 +171,13 @@ private fun EventRow(event: CalendarEvent, timeBelow: Boolean, twoLines: Boolean
         if (task) {
             Box(Modifier.size(18.dp).border(1.5.dp, taskBlue, CircleShape))
         } else {
-            Box(Modifier.width(4.dp).height(if (timeBelow || twoLines) 33.dp else 17.dp).background(event.category.color))
+            Box(Modifier.width(4.dp).height(if (timeBelow || twoLines) 33.dp else 17.dp).background(fermaColors.foreground(event.category.color)))
         }
         Column(Modifier.weight(1f)) {
             CalendarText(event.title, 13, 17, weight = FontWeight.Medium, maxLines = if (twoLines || timeBelow) 2 else 1)
-            if (timeBelow && time != null) CalendarText(time, 12, 16, gray_7)
+            if (timeBelow && time != null) CalendarText(time, 12, 16, fermaColors.secondaryText)
         }
-        if (!timeBelow && time != null) CalendarText(time, 12, 16, gray_7)
+        if (!timeBelow && time != null) CalendarText(time, 12, 16, fermaColors.secondaryText)
     }
 }
 
@@ -190,7 +191,7 @@ private fun TomorrowOrMonth(date: LocalDate, tasks: List<CalendarEvent>, modifie
         } else {
             FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 CalendarText(stringResource(R.string.warehouse_calendar_tomorrow).uppercase(calendarLocale), 12, 16, dateRed, FontWeight.Bold)
-                CalendarText(date.plusDays(1).format(shortDate), 12, 16, gray_7)
+                CalendarText(date.plusDays(1).format(shortDate), 12, 16, fermaColors.secondaryText)
             }
             Column(Modifier.heightIn(min = 88.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 tasks.take(2).forEach { EventRow(it, timeBelow = true, task = true) }
@@ -213,7 +214,7 @@ private fun MonthGrid(today: LocalDate) {
                     val selected = number == today.dayOfMonth
                     val color = when {
                         selected -> Color.White
-                        column >= 5 || week < 0 -> gray_7
+                        column >= 5 || week < 0 -> fermaColors.secondaryText
                         else -> dateInk
                     }
                     Box(Modifier.weight(1f).height(cell), contentAlignment = Alignment.Center) {
@@ -244,7 +245,8 @@ private fun CalendarText(
     maxLines: Int = Int.MAX_VALUE,
 ) {
     Text(
-        text, modifier, color = color, fontSize = font.sp, lineHeight = line.sp,
+        text, modifier, color = if (color == dateRed) fermaColors.pick(dateRed, fermaColors.error) else color,
+        fontSize = font.sp, lineHeight = line.sp,
         fontWeight = weight, letterSpacing = 0.sp, maxLines = maxLines, overflow = TextOverflow.Ellipsis,
     )
 }

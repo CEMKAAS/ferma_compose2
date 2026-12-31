@@ -24,9 +24,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.textBold_20
-import com.zaroslikov.desing.theme.white
 
 /** Нижний лист с заголовком; содержимое прокручивается. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -49,7 +48,7 @@ fun TodoBottomSheet(
         onDismissRequest = onDismiss,
         modifier = modifier,
         sheetState = sheetState,
-        containerColor = white
+        containerColor = fermaColors.card
     ) {
         val visibleFooter = if (hideFooterOnIme && WindowInsets.ime.getBottom(LocalDensity.current) > 0) {
             null
@@ -67,13 +66,13 @@ fun TodoBottomSheet(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 if (headerActions == null)
-                    Text(text = title, style = textBold_20, color = black_2, modifier = Modifier.padding(horizontal = 20.dp))
+                    Text(text = title, style = textBold_20, color = fermaColors.text, modifier = Modifier.padding(horizontal = 20.dp))
                 else
                     Row(
                         modifier = Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(text = title, style = textBold_20, color = black_2, modifier = Modifier.weight(1f))
+                        Text(text = title, style = textBold_20, color = fermaColors.text, modifier = Modifier.weight(1f))
                         headerActions()
                     }
                 Column(

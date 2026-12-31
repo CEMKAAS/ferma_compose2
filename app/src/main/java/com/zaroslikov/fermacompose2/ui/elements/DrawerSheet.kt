@@ -27,16 +27,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.IconTransaction2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.fermacompose2.BuildConfig
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.blue_8
 import com.zaroslikov.desing.theme.blue_9
 import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
-import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_5
 import com.zaroslikov.desing.theme.orang_6
@@ -56,22 +54,22 @@ fun DrawerSheetNew(
             titleRes = R.string.drawer_sheer_profile,
             supRes = R.string.drawer_sheer_profile_support,
             iconRes = R.drawable.baseline_person_24,
-            colorIcon = orang_6,
-            color = orang_5,
+            colorIcon = fermaColors.foreground(orang_6),
+            color = fermaColors.container(orang_5),
             onClick = onProfileClick
         ), DrawerRow(
             titleRes = R.string.drawer_sheer_settings,
             supRes = R.string.drawer_sheer_settings_support,
             iconRes = DesingR.drawable.icon_setting,
-            colorIcon = violet_6,
-            color = violet_5,
+            colorIcon = fermaColors.foreground(violet_6),
+            color = fermaColors.container(violet_5),
             onClick = onSettingsClick
         ), DrawerRow(
             titleRes = R.string.drawer_sheer_about_app,
             supRes = R.string.drawer_sheer_about_app_support,
             iconRes = DesingR.drawable.icon_info,
-            colorIcon = blue_8,
-            color = blue_9,
+            colorIcon = fermaColors.foreground(blue_8),
+            color = fermaColors.container(blue_9),
             onClick = onAboutAppClick
         )
     )
@@ -100,17 +98,17 @@ fun DrawerSheetNew(
                         Text(
                             stringResource(R.string.drawer_sheer_menu),
                             style = text_16,
-                            color = black_2
+                            color = fermaColors.text
                         )
                         IconButton(onClick = onCloseClick) {
                             Icon(
                                 painterResource(DesingR.drawable.baseline_clear_24),
                                 contentDescription = null,
-                                tint = marengo
+                                tint = fermaColors.foreground(marengo)
                             )
                         }
                     }
-                    HorizontalDivider(thickness = 1.dp, color = gray_6)
+                    HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_6, fermaColors.border))
                 }
                 Column(
                     modifier = Modifier
@@ -131,11 +129,11 @@ fun DrawerSheetNew(
             Column(
                 verticalArrangement = Arrangement.spacedBy(21.dp)
             ) {
-                HorizontalDivider(thickness = 1.dp, color = gray_6)
+                HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_6, fermaColors.border))
                 Text(
                     text = stringResource(R.string.drawer_sheer_app_version_s).format(BuildConfig.VERSION_NAME),
                     style = text_12,
-                    color = grey,
+                    color = fermaColors.inactive,
                     textAlign = TextAlign.Center,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -171,8 +169,8 @@ fun DrawerItemsNew(
             boxColor = color
         )
         Column {
-            Text(stringResource(titleRes), style = text_16, color = black_2)
-            Text(stringResource(supRes), style = text_12, color = gray_7)
+            Text(stringResource(titleRes), style = text_16, color = fermaColors.text)
+            Text(stringResource(supRes), style = text_12, color = fermaColors.secondaryText)
         }
     }
 }

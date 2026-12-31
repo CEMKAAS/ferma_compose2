@@ -17,7 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.zaroslikov.desing.R
-import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.price_green
@@ -62,14 +62,14 @@ fun ButtonPanelNew(
 ) {
     val (text, onClick) = if (isEntry) R.string.button_add to onClickInsert
     else R.string.button_save to onClickUpdate
-    Box(modifier = modifier.background(Color.White)) {
+    Box(modifier = modifier.background(fermaColors.card)) {
         HorizontalDivider(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
                 .zIndex(1f),
             thickness = 1.dp,
-            color = gray_6
+            color = fermaColors.pick(gray_6, fermaColors.border)
         )
         Row(
             modifier = Modifier
@@ -101,14 +101,14 @@ fun ButtonPanelDetailNew(
     onClickUpdate: () -> Unit,
     onClickDelete: () -> Unit
 ) {
-    Box(modifier = modifier.background(Color.White)) {
+    Box(modifier = modifier.background(fermaColors.card)) {
         HorizontalDivider(
             modifier = Modifier
                 .align(Alignment.TopCenter)
                 .fillMaxWidth()
                 .zIndex(1f),
             thickness = 1.dp,
-            color = gray_6
+            color = fermaColors.pick(gray_6, fermaColors.border)
         )
         Row(
             modifier = Modifier
@@ -118,9 +118,9 @@ fun ButtonPanelDetailNew(
         ) {
             BorderButton(
                 iconRes = R.drawable.baseline_delete_24,
-                iconColor = error_base,
+                iconColor = fermaColors.error,
                 text = stringResource(R.string.button_delete),
-                textColor = error_base,
+                textColor = fermaColors.error,
                 enabled = enabled,
                 onClick = onClickDelete,
                 modifier = Modifier.weight(1f)

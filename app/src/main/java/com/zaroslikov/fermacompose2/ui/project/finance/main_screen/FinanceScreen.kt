@@ -2,13 +2,13 @@ package com.zaroslikov.fermacompose2.ui.finance
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -25,6 +25,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -35,13 +36,12 @@ import com.zaroslikov.domain.models.enums.FinanceCategory
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.TopAppBarNew
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.components.feature.FermaAdaptiveRow
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.blue_10
 import com.zaroslikov.desing.theme.blue_11
 import com.zaroslikov.desing.theme.blue_12
 import com.zaroslikov.desing.theme.blue_16
-import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_7
 import com.zaroslikov.desing.theme.green_shamrock
@@ -202,18 +202,18 @@ private fun CrmCard(onClick: () -> Unit) {
                     Text(
                         text = stringResource(R.string.finance_crm_button),
                         style = textBold_16,
-                        color = black_2
+                        color = fermaColors.text
                     )
                     Text(
                         text = stringResource(R.string.finance_crm_button_sup),
                         style = text_14,
-                        color = gray_7
+                        color = fermaColors.secondaryText
                     )
                 }
                 Icon(
                     painterResource(R.drawable.baseline_chevron_right_24),
                     contentDescription = null,
-                    tint = gray_7
+                    tint = fermaColors.secondaryText
                 )
             }
         }
@@ -241,7 +241,7 @@ private fun CurrentBalance(
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            Row(
+            FermaAdaptiveRow(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.Top,
                 horizontalArrangement = Arrangement.SpaceBetween
@@ -257,7 +257,7 @@ private fun CurrentBalance(
                     Text(
                         text = stringResource(R.string.support_text_current_balance),
                         style = text_14,
-                        color = Color(0x70FFFFFF)
+                        color = fermaColors.pick(Color(0x70FFFFFF), Color(0xCCFFFFFF))
                     )
                 }
                 CardClips(
@@ -277,50 +277,64 @@ private fun CurrentBalance(
             Text(
                 text = stringResource(R.string.support_text_current_balance_),
                 style = text_14,
-                color = Color(0x60FFFFFF)
+                color = fermaColors.pick(Color(0x60FFFFFF), Color(0xCCFFFFFF))
             )
         }
         Column(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             HorizontalDivider(thickness = 1.dp, color = Color(0x10FFFFFF))
-            Column(
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    listOf(
-                        monthToResString3(month),
-                        R.string.finance_income,
-                        R.string.finance_expenses
-                    ).forEach {
-                        Text(
-                            modifier = Modifier.weight(1f),
-                            textAlign = TextAlign.Center,
-                            text = stringResource(it),
-                            style = text_12,
-                            color = Color(0x50FFFFFF)
-                        )
+            val labels = listOf(monthToResString3(month), R.string.finance_income, R.string.finance_expenses)
+            val amounts = listOf(
+                (if (positiveMount) "+" else "") + currentBalanceMount.formatNumber() + currencySuffix to white,
+                incomeMount.formatNumber() + currencySuffix to green_7,
+                expensesMount.formatNumber() + currencySuffix to red_10
+            )
+            val labelColor = fermaColors.pick(Color(0x50FFFFFF), Color(0xCCFFFFFF))
+            BoxWithConstraints(Modifier.fillMaxWidth()) {
+                if (maxWidth < 245.dp * LocalDensity.current.fontScale) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        labels.forEachIndexed { index, label ->
+                            val (amount, color) = amounts[index]
+                            FlowRow(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                itemVerticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    stringResource(label),
+                                    modifier = Modifier.padding(end = 8.dp),
+                                    style = text_12,
+                                    color = labelColor
+                                )
+                                Text(amount, style = text_14, color = color)
+                            }
+                        }
                     }
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    val month = (if (positiveMount) "+" else "") +
-                            currentBalanceMount.formatNumber() + currencySuffix to white
-                    val incomeMonth = incomeMount.formatNumber() + currencySuffix to green_7
-                    val expensesMonth = expensesMount.formatNumber() + currencySuffix to red_10
-                    listOf(month, incomeMonth, expensesMonth).forEach {
-                        Text(
-                            modifier = Modifier.weight(1f),
-                            textAlign = TextAlign.Center,
-                            text = it.first,
-                            style = text_14,
-                            color = it.second
-                        )
+                } else {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            labels.forEach { label ->
+                                Text(
+                                    modifier = Modifier.weight(1f),
+                                    textAlign = TextAlign.Center,
+                                    text = stringResource(label),
+                                    style = text_12,
+                                    color = labelColor
+                                )
+                            }
+                        }
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            amounts.forEach { (amount, color) ->
+                                Text(
+                                    modifier = Modifier.weight(1f),
+                                    textAlign = TextAlign.Center,
+                                    text = amount,
+                                    style = text_14,
+                                    color = color
+                                )
+                            }
+                        }
                     }
                 }
             }
@@ -335,7 +349,7 @@ private fun IncomeExpensesCards(
     suffix: Suffix,
     navigate: (FinanceCategory) -> Unit
 ) {
-    Row(
+    FermaAdaptiveRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -375,10 +389,9 @@ private fun WriteOffFinanceCards(
     suffix: Suffix,
     navigation: (FinanceCategory) -> Unit
 ) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Min),
+    FermaAdaptiveRow(
+        modifier = Modifier.fillMaxWidth(),
+        equalHeight = true,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         CardFinanceNew(
@@ -426,7 +439,7 @@ private fun TransactionList(
             Text(
                 text = stringResource(R.string.support_text_transactions_now_month),
                 style = text_18,
-                color = black_2
+                color = fermaColors.text
             )
             Column(
                 modifier = Modifier.padding(bottom = 8.dp),
@@ -487,7 +500,7 @@ fun TransactionFinanceCard(
                             Text(
                                 text = title,
                                 style = text_16,
-                                color = black_2
+                                color = fermaColors.text
                             )
                             count?.let {
                                 CountColorCard(
@@ -502,7 +515,7 @@ fun TransactionFinanceCard(
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        val (sign, color) = if (positive) "+" to price_green else "" to error_base
+                        val (sign, color) = if (positive) "+" to fermaColors.foreground(price_green) else "" to fermaColors.error
                         Text(
                             "$sign${price.formatNumber()} ${stringResource(suffixCurrency.toResId())}",
                             textAlign = TextAlign.Center,
@@ -518,7 +531,7 @@ fun TransactionFinanceCard(
                                     painterResource(DesingR.drawable.baseline_calendar_month_24),
                                     modifier = Modifier.size(12.dp),
                                     contentDescription = null,
-                                    tint = gray_7
+                                    tint = fermaColors.secondaryText
                                 )
                                 val dateList = it.split(".")
                                 Text(
@@ -530,7 +543,7 @@ fun TransactionFinanceCard(
                                         )
                                     }",
                                     style = text_14,
-                                    color = gray_7
+                                    color = fermaColors.secondaryText
                                 )
                             }
                         }

@@ -50,6 +50,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
 import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.todo.ui.base.TodoSnackbarHost
 import com.zaroslikov.todo.ui.base.showTodoMessage
 import androidx.compose.material3.SnackbarHostState
@@ -101,11 +102,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.zaroslikov.desing.components.feature.FermaConfirmDialog
 import com.zaroslikov.desing.components.feature.FermaFab
 import com.zaroslikov.desing.components.feature.FermaTopBar
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_6
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.textBold_14
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.text_16
@@ -158,7 +156,8 @@ fun TodoListScreen(
     val listState = rememberLazyListState()
     val searchScrollBehavior = TopAppBarDefaults.enterAlwaysScrollBehavior(rememberTopAppBarState())
     var showMenu by rememberSaveable { mutableStateOf(false) }
-    val accent = state.list?.let { todoColor(it.colorIndex) } ?: green_6
+    val listColor = state.list?.let { todoColor(it.colorIndex) } ?: green_6
+    val accent = fermaColors.foreground(listColor)
     val onIntent = viewModel::onIntent
     val clearSearch = {
         focusManager.clearFocus()
@@ -204,7 +203,7 @@ fun TodoListScreen(
         modifier = Modifier
             .nestedScroll(searchScrollBehavior.nestedScrollConnection)
             .pointerInput(Unit) { detectTapGestures { focusManager.clearFocus() } },
-        containerColor = white,
+        containerColor = fermaColors.background,
         topBar = {
             Column {
                 FermaTopBar(
@@ -217,7 +216,7 @@ fun TodoListScreen(
                                     Icon(
                                         imageVector = Icons.Rounded.Settings,
                                         contentDescription = stringResource(R.string.todo_settings),
-                                        tint = black_2
+                                        tint = fermaColors.text
                                     )
                                 }
                                 TodoListMenu(
@@ -255,7 +254,7 @@ fun TodoListScreen(
                         else onIntent(TodoListIntent.StartNew)
                     },
                     contentDescription = stringResource(R.string.todo_task_new_title),
-                    containerColor = accent
+                    containerColor = listColor
                 )
         },
         snackbarHost = { TodoSnackbarHost(snackbarHostState) }
@@ -379,7 +378,7 @@ private fun TodoListMenu(
     onDismiss: () -> Unit,
     onIntent: (TodoListIntent) -> Unit
 ) {
-    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, containerColor = white) {
+    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, containerColor = fermaColors.card) {
         TodoMenuItem(
             text = stringResource(R.string.todo_section_new),
             icon = Icons.Rounded.CreateNewFolder,
@@ -419,7 +418,7 @@ private fun TodoListMenu(
         TodoMenuItem(
             text = stringResource(R.string.todo_list_menu_delete),
             icon = Icons.Rounded.DeleteOutline,
-            color = error_base,
+            color = fermaColors.error,
             onClick = { onIntent(TodoListIntent.RequestDeleteList) }
         )
     }
@@ -430,7 +429,7 @@ private fun TodoMenuItem(
     text: String,
     icon: ImageVector,
     onClick: () -> Unit,
-    color: Color = black_2
+    color: Color = fermaColors.text
 ) {
     DropdownMenuItem(
         text = { Text(text = text, style = text_16, color = color) },
@@ -682,7 +681,7 @@ private fun TodoListBody(
                         Text(
                             text = stringResource(if (state.hasFilters) R.string.todo_list_not_found else R.string.todo_list_empty),
                             style = text_16.copy(fontSize = 17.sp),
-                            color = gray_7
+                            color = fermaColors.secondaryText
                         )
                 }
             }
@@ -697,7 +696,7 @@ private fun TodoListBody(
                             group = group.copy(isCollapsed = true),
                             accent = accent,
                             onIntent = {},
-                            modifier = Modifier.background(white)
+                            modifier = Modifier.background(fermaColors.card)
                         )
                     }
                 }
@@ -705,7 +704,7 @@ private fun TodoListBody(
             is TodoDragItem.Task, is TodoDragItem.Subtask ->
                 state.rows.firstOrNull { it.item.task.id == dragItem.key }?.let { row ->
                     TodoDragGhost(drag = drag, tilt = false) {
-                        Box(Modifier.background(white)) {
+                        Box(Modifier.background(fermaColors.card)) {
                             TodoTaskRow(
                                 row = row,
                                 accent = accent,
@@ -741,8 +740,8 @@ internal fun TodoListSearchBar(
         title = { TodoSearchField(query, accent, onQueryChange) },
         windowInsets = WindowInsets(0),
         colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = white,
-            scrolledContainerColor = white
+            containerColor = fermaColors.background,
+            scrolledContainerColor = fermaColors.background
         ),
         scrollBehavior = scrollBehavior
     )
@@ -805,7 +804,7 @@ internal fun TodoActiveFilters(
         state.tags.firstOrNull { it.id == state.tagFilter }?.let { tag ->
             TodoSmallFilterChip(
                 text = "#${tag.title}",
-                color = todoColor(tag.colorIndex),
+                color = fermaColors.foreground(todoColor(tag.colorIndex)),
                 onRemove = { onIntent(TodoListIntent.SelectTag(tag.id)) }
             )
         }
@@ -881,7 +880,7 @@ internal fun TodoTaskSwipeRow(
     ) {
         Box(
             Modifier
-                .background(white)
+                .background(fermaColors.background)
                 .then(contentModifier)
         ) { content() }
     }
@@ -979,7 +978,7 @@ internal fun TodoInlineEditorRow(
         }
         HorizontalDivider(
             thickness = 0.5.dp,
-            color = grey_2,
+            color = fermaColors.border,
             modifier = Modifier.padding(start = TODO_ROW_TEXT_START)
         )
     }
@@ -996,7 +995,7 @@ private fun TodoListFilterSheet(
         title = stringResource(R.string.todo_list_menu_filter),
         onDismiss = { onIntent(TodoListIntent.CloseFilters) }
     ) {
-        Text(text = stringResource(R.string.todo_priority), style = textBold_16, color = black_2)
+        Text(text = stringResource(R.string.todo_priority), style = textBold_16, color = fermaColors.text)
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -1014,7 +1013,7 @@ private fun TodoListFilterSheet(
             Text(
                 text = stringResource(R.string.todo_tags_title),
                 style = textBold_16,
-                color = black_2
+                color = fermaColors.text
             )
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1041,7 +1040,7 @@ private fun TodoListFilterSheet(
                 Text(
                     text = stringResource(R.string.todo_list_filter_reset),
                     style = textBold_16,
-                    color = error_base
+                    color = fermaColors.error
                 )
             }
     }

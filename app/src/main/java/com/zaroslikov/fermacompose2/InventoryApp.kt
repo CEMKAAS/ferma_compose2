@@ -4,6 +4,7 @@ package com.zaroslikov.fermacompose2
 import android.Manifest
 import android.content.Intent
 import android.os.Build
+import android.widget.ImageView
 import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -19,6 +20,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -53,13 +55,13 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.rememberNavController
 import com.zaroslikov.desing.R as DesingR
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.white
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.components.AlertDialogBase
 import com.zaroslikov.desing.components.CircularProgress
 import com.zaroslikov.desing.components.CircularProgressWitchText
@@ -162,7 +164,7 @@ fun InventoryApp(
         return
     }
     if (state.isLoading)
-        CircularProgress(modifier = Modifier.background(white))
+        AppLoadingScreen()
     else
         when {
             state.appSettings.isFirstLaunch ->
@@ -210,6 +212,26 @@ fun InventoryApp(
 }
 
 @Composable
+private fun AppLoadingScreen() {
+    val background = Modifier.fillMaxSize().background(fermaColors.background)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        CircularProgress(modifier = background)
+    } else {
+        // На старых версиях рисуем тот же значок уже после выбора цвета окна.
+        Box(background, contentAlignment = Alignment.Center) {
+            AndroidView(
+                factory = { context ->
+                    ImageView(context).apply {
+                        setImageResource(R.drawable.chatgpt_image_1_____2026_____13_01_10_3__vectorized_)
+                    }
+                },
+                modifier = Modifier.size(288.dp)
+            )
+        }
+    }
+}
+
+@Composable
 fun LoadUpdate(
     progress: Float
 ) {
@@ -231,7 +253,7 @@ fun LoadUpdate(
                 Text(
                     stringResource(R.string.update_app_load_update),
                     style = text_14,
-                    color = black_2,
+                    color = fermaColors.text,
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center
                 )

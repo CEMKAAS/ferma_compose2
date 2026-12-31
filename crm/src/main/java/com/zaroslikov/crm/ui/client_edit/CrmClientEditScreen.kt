@@ -64,20 +64,16 @@ import com.zaroslikov.desing.components.feature.FermaFieldIcon
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.components.feature.FermaTopBar
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_6
-import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.textBold_18
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.text_16
-import com.zaroslikov.desing.theme.white
 
 @Composable
 fun CrmClientEditScreen(
@@ -105,7 +101,7 @@ fun CrmClientEditScreen(
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
-        containerColor = gray_6
+        containerColor = fermaColors.pick(gray_6, fermaColors.background)
     ) { innerPadding ->
         if (state.isLoading)
             Box(
@@ -114,7 +110,7 @@ fun CrmClientEditScreen(
                     .padding(innerPadding),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(color = green_6)
+                CircularProgressIndicator(color = fermaColors.foreground(green_6))
             }
         else
             CrmClientEditBody(
@@ -154,10 +150,10 @@ private fun CrmClientEditBody(
                     Text(
                         text = stringResource(R.string.crm_sales_key_hint, original.salesKey),
                         style = text_12,
-                        color = gray_7
+                        color = fermaColors.secondaryText
                     )
 
-                Text(text = stringResource(R.string.crm_field_status), style = text_14, color = marengo)
+                Text(text = stringResource(R.string.crm_field_status), style = text_14, color = fermaColors.foreground(marengo))
                 FermaSegmentedButtons(
                     options = listOf(
                         stringResource(R.string.crm_status_regular),
@@ -174,7 +170,7 @@ private fun CrmClientEditBody(
                 )
                 if (state.birthDate != null) {
                     TextButton(onClick = { onIntent(CrmClientEditIntent.BirthDateChange(null)) }) {
-                        Text(text = stringResource(R.string.crm_clear_birth_date), color = green_shamrock)
+                        Text(text = stringResource(R.string.crm_clear_birth_date), color = fermaColors.accent)
                     }
                 }
 
@@ -185,13 +181,13 @@ private fun CrmClientEditBody(
                     Text(
                         text = stringResource(R.string.crm_field_favorite),
                         style = text_16,
-                        color = black_2,
+                        color = fermaColors.text,
                         modifier = Modifier.weight(1f)
                     )
                     FermaSwitch(
                         checked = state.isFavorite,
                         onCheckedChange = { onIntent(CrmClientEditIntent.FavoriteChange(it)) },
-                        accent = green_6
+                        accent = fermaColors.foreground(green_6)
                     )
                 }
 
@@ -212,7 +208,7 @@ private fun CrmClientEditBody(
             Text(
                 text = stringResource(R.string.crm_contacts),
                 style = textBold_18,
-                color = black_2,
+                color = fermaColors.text,
                 modifier = Modifier.padding(top = 4.dp)
             )
         }
@@ -227,9 +223,9 @@ private fun CrmClientEditBody(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(12.dp)
             ) {
-                Icon(imageVector = Icons.Rounded.Add, contentDescription = null, tint = green_shamrock)
+                Icon(imageVector = Icons.Rounded.Add, contentDescription = null, tint = fermaColors.accent)
                 Spacer(modifier = Modifier.size(8.dp))
-                Text(text = stringResource(R.string.crm_add_contact), style = text_16, color = green_shamrock)
+                Text(text = stringResource(R.string.crm_add_contact), style = text_16, color = fermaColors.accent)
             }
         }
 
@@ -241,10 +237,13 @@ private fun CrmClientEditBody(
                     .fillMaxWidth()
                     .height(52.dp),
                 shape = RoundedCornerShape(14.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = green_6, contentColor = white)
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = fermaColors.pick(green_6, fermaColors.accent),
+                    contentColor = fermaColors.onAccent
+                )
             ) {
                 if (state.isSaving)
-                    CircularProgressIndicator(color = white, modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
+                    CircularProgressIndicator(color = fermaColors.onAccent, modifier = Modifier.size(22.dp), strokeWidth = 2.dp)
                 else
                     Text(text = stringResource(R.string.crm_save), style = textBold_16)
             }
@@ -277,7 +276,7 @@ private fun CrmContactEditor(
             ExposedDropdownMenu(
                 expanded = expanded,
                 onDismissRequest = { expanded = false },
-                containerColor = white
+                containerColor = fermaColors.card
             ) {
                 CrmContactType.entries.forEach { type ->
                     DropdownMenuItem(
@@ -310,19 +309,22 @@ private fun CrmContactEditor(
             Checkbox(
                 checked = contact.isPrimary,
                 onCheckedChange = { onIntent(CrmClientEditIntent.ContactPrimaryChange(contact.key, it)) },
-                colors = CheckboxDefaults.colors(checkedColor = green_6, uncheckedColor = gray_8)
+                colors = CheckboxDefaults.colors(
+                    checkedColor = fermaColors.foreground(green_6),
+                    uncheckedColor = fermaColors.foreground(gray_8)
+                )
             )
             Text(
                 text = stringResource(R.string.crm_primary_contact),
                 style = text_14,
-                color = marengo,
+                color = fermaColors.foreground(marengo),
                 modifier = Modifier.weight(1f)
             )
             IconButton(onClick = { onIntent(CrmClientEditIntent.RemoveContact(contact.key)) }) {
                 Icon(
                     imageVector = Icons.Rounded.Delete,
                     contentDescription = stringResource(R.string.crm_remove_contact),
-                    tint = error_base
+                    tint = fermaColors.error
                 )
             }
         }

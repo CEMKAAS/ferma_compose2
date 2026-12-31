@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R
 import com.zaroslikov.desing.theme.animal_1
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.text_14
 
 /** Сколько строк показываем до кнопки «Показать все». */
@@ -49,7 +50,7 @@ fun <T> ExpandableRows(
     key: Any? = null,
     spacing: Dp = 8.dp,
     collapsedCount: Int = COLLAPSED_ROWS,
-    accent: Color = animal_1,
+    accent: Color = fermaColors.foreground(animal_1),
     row: @Composable (Int, T) -> Unit
 ) {
     var expanded by remember(key) { mutableStateOf(false) }

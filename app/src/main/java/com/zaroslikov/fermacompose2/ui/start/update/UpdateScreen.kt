@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.blue_1
 import com.zaroslikov.desing.theme.blue_21
 import com.zaroslikov.desing.theme.blue_4
@@ -39,7 +40,6 @@ import com.zaroslikov.desing.theme.green_2
 import com.zaroslikov.desing.theme.green_5
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_g_1
-import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.orang_1
 import com.zaroslikov.desing.theme.orang_22
 import com.zaroslikov.desing.theme.orang_23
@@ -322,10 +322,10 @@ private fun FourUpdateScreen(
                 titleRes = R.string.add_screen_title2,
                 iconRes = R.drawable.icon_add_product,
                 list = list,
-                textColor = green_2,
-                borderColor = green_1,
-                iconColor = green_shamrock,
-                backgroundMiniColor = green_g_1,
+                textColor = fermaColors.foreground(green_2),
+                borderColor = fermaColors.container(green_1),
+                iconColor = fermaColors.accent,
+                backgroundMiniColor = fermaColors.container(green_g_1),
                 isShowAllProduct = true,
                 onClick = { }
             ) { product ->

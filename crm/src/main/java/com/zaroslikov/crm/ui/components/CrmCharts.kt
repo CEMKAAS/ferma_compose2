@@ -48,11 +48,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.crm.util.crmCompact
 import com.zaroslikov.crm.util.crmFormat
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.green_6
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.textBold_14
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.white
@@ -100,14 +97,15 @@ private fun DrawScope.drawYGrid(
     area: Rect,
     step: Float,
     textMeasurer: TextMeasurer,
-    style: TextStyle
+    style: TextStyle,
+    gridColor: Color
 ) {
     val top = step * Y_STEPS
     for (i in 0..Y_STEPS) {
         val value = step * i
         val y = area.bottom - value / top * area.height
         drawLine(
-            color = grey_2,
+            color = gridColor,
             start = Offset(area.left, y),
             end = Offset(area.right, y),
             strokeWidth = 1.dp.toPx()
@@ -152,7 +150,8 @@ private fun DrawScope.drawTooltip(
     anchor: Offset,
     text: String,
     textMeasurer: TextMeasurer,
-    style: TextStyle
+    style: TextStyle,
+    background: Color
 ) {
     val layout = textMeasurer.measure(text, style)
     val padH = 8.dp.toPx()
@@ -162,7 +161,7 @@ private fun DrawScope.drawTooltip(
     val left = (anchor.x - w / 2).coerceIn(0f, (size.width - w).coerceAtLeast(0f))
     val top = (anchor.y - h - 10.dp.toPx()).coerceAtLeast(0f)
     drawRoundRect(
-        color = black_2,
+        color = background,
         topLeft = Offset(left, top),
         size = Size(w, h),
         cornerRadius = CornerRadius(8.dp.toPx())
@@ -184,13 +183,18 @@ fun CrmLineChart(
     values: List<Float>,
     labels: List<String>,
     modifier: Modifier = Modifier,
-    color: Color = green_6,
+    color: Color = fermaColors.foreground(green_6),
     suffix: String = "",
     height: Dp = 200.dp
 ) {
     val textMeasurer = rememberTextMeasurer()
-    val axisStyle = TextStyle(fontSize = 10.sp, color = gray_7)
-    val tooltipStyle = TextStyle(fontSize = 12.sp, color = white, fontWeight = FontWeight.SemiBold)
+    val palette = fermaColors
+    val axisStyle = TextStyle(fontSize = 10.sp, color = palette.secondaryText)
+    val tooltipStyle = TextStyle(
+        fontSize = 12.sp,
+        color = palette.pick(white, palette.background),
+        fontWeight = FontWeight.SemiBold
+    )
     var selected by remember(values) { mutableStateOf<Int?>(null) }
     val step = crmNiceStep(values.maxOrNull() ?: 0f)
 
@@ -208,7 +212,7 @@ fun CrmLineChart(
             }
     ) {
         val area = chartArea(size.width, size.height)
-        drawYGrid(area, step, textMeasurer, axisStyle)
+        drawYGrid(area, step, textMeasurer, axisStyle, palette.border)
         if (values.isEmpty()) return@Canvas
         val top = step * Y_STEPS
 
@@ -258,7 +262,7 @@ fun CrmLineChart(
         }
         points.forEachIndexed { i, point ->
             val radius = if (i == selected) 6.dp.toPx() else 4.dp.toPx()
-            drawCircle(color = white, radius = radius, center = point)
+            drawCircle(color = palette.card, radius = radius, center = point)
             drawCircle(color = color, radius = radius, center = point, style = Stroke(2.dp.toPx()))
         }
 
@@ -269,7 +273,8 @@ fun CrmLineChart(
                 anchor = points[idx],
                 text = tooltipText(labels.getOrNull(idx), values[idx], suffix),
                 textMeasurer = textMeasurer,
-                style = tooltipStyle
+                style = tooltipStyle,
+                background = palette.text
             )
         }
     }
@@ -284,14 +289,19 @@ fun CrmBarChart(
     values: List<Float>,
     labels: List<String>,
     modifier: Modifier = Modifier,
-    color: Color = green_6,
+    color: Color = fermaColors.foreground(green_6),
     suffix: String = "",
     height: Dp = 200.dp,
     highlightIndex: Int? = null
 ) {
     val textMeasurer = rememberTextMeasurer()
-    val axisStyle = TextStyle(fontSize = 10.sp, color = gray_7)
-    val tooltipStyle = TextStyle(fontSize = 12.sp, color = white, fontWeight = FontWeight.SemiBold)
+    val palette = fermaColors
+    val axisStyle = TextStyle(fontSize = 10.sp, color = palette.secondaryText)
+    val tooltipStyle = TextStyle(
+        fontSize = 12.sp,
+        color = palette.pick(white, palette.background),
+        fontWeight = FontWeight.SemiBold
+    )
     var selected by remember(values) { mutableStateOf<Int?>(null) }
     val step = crmNiceStep(values.maxOrNull() ?: 0f)
 
@@ -309,7 +319,7 @@ fun CrmBarChart(
             }
     ) {
         val area = chartArea(size.width, size.height)
-        drawYGrid(area, step, textMeasurer, axisStyle)
+        drawYGrid(area, step, textMeasurer, axisStyle, palette.border)
         if (values.isEmpty()) return@Canvas
         val top = step * Y_STEPS
         val slot = area.width / values.size
@@ -345,7 +355,8 @@ fun CrmBarChart(
                 ),
                 text = tooltipText(labels.getOrNull(idx), values[idx], suffix),
                 textMeasurer = textMeasurer,
-                style = tooltipStyle
+                style = tooltipStyle,
+                background = palette.text
             )
         }
     }
@@ -380,26 +391,26 @@ fun CrmHorizontalBar(
             Text(
                 text = label,
                 style = text_14,
-                color = black_2,
+                color = fermaColors.text,
                 modifier = Modifier.weight(1f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(text = valueText, style = textBold_14, color = black_2, maxLines = 1)
+            Text(text = valueText, style = textBold_14, color = fermaColors.text, maxLines = 1)
         }
         Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(8.dp)
                 .clip(RoundedCornerShape(4.dp))
-                .background(gray_6)
+                .background(fermaColors.control)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth(animated)
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(4.dp))
-                    .background(color)
+                    .background(fermaColors.foreground(color))
             )
         }
     }

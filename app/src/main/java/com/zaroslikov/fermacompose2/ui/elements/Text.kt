@@ -21,7 +21,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.components.GreenCard
+import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.errorLight
+import com.zaroslikov.desing.theme.fermaColors
+import com.zaroslikov.desing.theme.green_2
 import com.zaroslikov.desing.theme.tertiaryLight
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.text_12
@@ -139,21 +142,26 @@ fun SupportTotalCard(
             ) {
                 Text(
                     text = stringResource(titleRes),
-                    style = text_14.copy(color = Color(0xFF364153))
+                    style = text_14.copy(color = fermaColors.foreground(dark))
                 )
                 Text(
                     text = "$totalValue $totalSuffixString",
-                    style = text_16.copy(color = Color(0xFF007A55))
+                    style = text_16.copy(color = fermaColors.foreground(green_2))
                 )
             }
             Text(
                 text = "$countText $countSuffixString" +
                         "× $priceText $secondSuffixString",
-                style = text_12.copy(color = Color(0xFF6A7282))
+                style = text_12.copy(color = fermaColors.secondaryText)
             )
         }
     }
 }
+
+@Composable
+private fun indicatorColor(isPlus: Boolean): Color =
+    if (isPlus) fermaColors.pick(tertiaryLight, fermaColors.accent)
+    else fermaColors.pick(errorLight, fermaColors.error)
 
 @Composable
 fun textBuildIndicatorsAnnotated(
@@ -186,7 +194,7 @@ fun textBuildIndicatorsAnnotated(
         addStyle(
             style = SpanStyle(
                 fontWeight = FontWeight.Bold,
-                color = if (isPlus) tertiaryLight else errorLight
+                color = indicatorColor(isPlus)
             ),
             start = startIndex,
             end = endIndex
@@ -194,6 +202,7 @@ fun textBuildIndicatorsAnnotated(
     }
 }
 
+@Composable
 fun textBuildIndicatorsAnnotated2(
     context: Context,
     @StringRes intRes: Int,
@@ -213,7 +222,7 @@ fun textBuildIndicatorsAnnotated2(
         addStyle(
             style = SpanStyle(
                 fontWeight = FontWeight.Bold,
-                color = if (isPlus) tertiaryLight else errorLight
+                color = indicatorColor(isPlus)
             ),
             start = startIndex,
             end = endIndex
@@ -221,6 +230,7 @@ fun textBuildIndicatorsAnnotated2(
     }
 }
 
+@Composable
 fun textBuildIndicatorsAnnotated3(
     context: Context,
     @StringRes intRes: Int,
@@ -254,7 +264,7 @@ fun textBuildIndicatorsAnnotated3(
         addStyle(
             style = SpanStyle(
                 fontWeight = FontWeight.Bold,
-                color = if (isPlus) tertiaryLight else errorLight
+                color = indicatorColor(isPlus)
             ),
             start = startIndex,
             end = endIndex

@@ -41,6 +41,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.todo.ui.base.TodoSnackbarHost
 import com.zaroslikov.todo.ui.base.showTodoMessage
 import androidx.compose.material3.SnackbarHostState
@@ -85,7 +86,6 @@ import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.components.feature.FermaConfirmDialog
 import com.zaroslikov.desing.components.feature.FermaFab
 import com.zaroslikov.desing.components.feature.FermaTopBar
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.orang_9
 import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.desing.theme.white
@@ -162,7 +162,7 @@ fun TodoListsScreen(
     }
 
     Scaffold(
-        containerColor = white,
+        containerColor = fermaColors.background,
         topBar = {
             FermaTopBar(
                 title = stringResource(R.string.todo_lists_title),
@@ -173,10 +173,10 @@ fun TodoListsScreen(
                             Icon(
                                 imageVector = Icons.Rounded.Settings,
                                 contentDescription = stringResource(R.string.todo_settings),
-                                tint = black_2
+                                tint = fermaColors.text
                             )
                         }
-                        DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }, containerColor = white) {
+                        DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }, containerColor = fermaColors.card) {
                             TodoMenuItem(
                                 text = stringResource(R.string.todo_statuses_title),
                                 icon = Icons.Rounded.Flag,
@@ -354,7 +354,7 @@ private fun TodoListsContent(
                     Text(
                         text = stringResource(R.string.todo_lists_my_lists),
                         style = TextStyle(fontSize = 22.sp, lineHeight = 28.sp, fontWeight = FontWeight.Bold),
-                        color = black_2,
+                        color = fermaColors.text,
                         modifier = Modifier.padding(start = 4.dp, top = 24.dp, bottom = 8.dp)
                     )
                 }
@@ -366,7 +366,7 @@ private fun TodoListsContent(
                             Text(
                                 text = stringResource(R.string.todo_lists_no_lists),
                                 style = TEXT_17,
-                                color = ios_gray,
+                                color = fermaColors.pick(ios_gray, fermaColors.secondaryText),
                                 modifier = Modifier.padding(16.dp)
                             )
                         rows.forEachIndexed { index, list ->
@@ -412,14 +412,14 @@ private fun TodoListsContent(
                     )
                 }
             else TodoDragGhost(drag = drag, tilt = false) {
-                TodoListRowContent(list = list, count = count, modifier = Modifier.background(white))
+                TodoListRowContent(list = list, count = count, modifier = Modifier.background(fermaColors.card))
             }
         }
     }
 }
 
 @Composable
-private fun TodoMenuItem(text: String, icon: ImageVector, onClick: () -> Unit, color: Color = black_2) {
+private fun TodoMenuItem(text: String, icon: ImageVector, onClick: () -> Unit, color: Color = fermaColors.text) {
     DropdownMenuItem(
         text = { Text(text = text, style = text_16, color = color) },
         leadingIcon = { Icon(imageVector = icon, contentDescription = null, tint = color) },
@@ -434,8 +434,8 @@ private sealed interface TodoTileItem {
 }
 
 /**
- * Плитки по две в ряд: сначала умные списки, за ними закреплённые — как в «Напоминаниях».
- * Последняя нечётная плитка — на половину ширины. У «Завершено» числа нет — как в iOS.
+ * Сначала умные списки, за ними закреплённые. Если умные списки не помещаются
+ * в две колонки, плитки занимают всю ширину. У «Завершено» числа нет.
  * Все плитки — дети одной раскладки: плитка, переехавшая при переносе в другой ряд, остаётся
  * той же (по key) и не обрывает жест. [onSlotPlaced] — границы ячейки закреплённой плитки
  * (место среди закреплённых) в координатах контейнера переноса.
@@ -459,6 +459,7 @@ private fun TodoTiles(
                         color = kind.color(),
                         icon = kind.icon(),
                         title = stringResource(kind.titleRes()),
+                        maxTitleLines = Int.MAX_VALUE,
                         count = if (kind == TodoSmartList.COMPLETED) null else smartCounts[kind] ?: 0,
                         onClick = { onOpenSmart(kind) }
                     )
@@ -485,8 +486,13 @@ private fun TodoTiles(
         }
     ) { measurables, constraints ->
         val gap = 12.dp.roundToPx()
-        val cell = ((constraints.maxWidth - gap) / 2).coerceAtLeast(0)
-        val rows = measurables.map { it.measure(Constraints.fixedWidth(cell)) }.chunked(2)
+        val halfWidth = ((constraints.maxWidth - gap) / 2).coerceAtLeast(0)
+        // Перестановка закреплённых плиток не должна менять число колонок.
+        val stacked = measurables.take(TODO_SMART_TILES.size).any {
+            it.maxIntrinsicWidth(Constraints.Infinity) > halfWidth
+        }
+        val cell = if (stacked) constraints.maxWidth else halfWidth
+        val rows = measurables.map { it.measure(Constraints.fixedWidth(cell)) }.chunked(if (stacked) 1 else 2)
         val heights = rows.map { row -> row.maxOf { it.height } }
         val height = heights.sum() + gap * (rows.size - 1).coerceAtLeast(0)
         layout(constraints.maxWidth, height) {
@@ -529,7 +535,7 @@ private fun TodoPinnedTile(
             onClick = onClick,
             dragSource = dragSource
         )
-        DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }, containerColor = white) {
+        DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }, containerColor = fermaColors.card) {
             TodoMenuItem(
                 text = stringResource(R.string.todo_lists_unpin),
                 icon = Icons.Rounded.PushPin,
@@ -549,7 +555,7 @@ private fun TodoPinnedTile(
             TodoMenuItem(
                 text = stringResource(R.string.todo_delete),
                 icon = Icons.Rounded.DeleteOutline,
-                color = ios_red,
+                color = fermaColors.pick(ios_red, fermaColors.error),
                 onClick = {
                     showMenu = false
                     onIntent(TodoListsIntent.RequestDelete(list))
@@ -571,6 +577,7 @@ private fun TodoTile(
     count: Int?,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    maxTitleLines: Int = 1,
     dragSource: Modifier = Modifier
 ) {
     // Карточка без своего клика: тап и удержание ловит содержимое, Card обрезает его по своей форме
@@ -597,14 +604,14 @@ private fun TodoTile(
                 Text(
                     text = count?.toString().orEmpty(),
                     style = TextStyle(fontSize = 28.sp, lineHeight = 32.sp, fontWeight = FontWeight.Bold),
-                    color = black_2
+                    color = fermaColors.text
                 )
             }
             Text(
                 text = title,
                 style = TextStyle(fontSize = 16.sp, lineHeight = 20.sp, fontWeight = FontWeight.Bold),
-                color = ios_gray,
-                maxLines = 1,
+                color = fermaColors.pick(ios_gray, fermaColors.secondaryText),
+                maxLines = maxTitleLines,
                 overflow = TextOverflow.Ellipsis
             )
         }
@@ -672,7 +679,7 @@ private fun TodoListRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .offset { IntOffset(offset.value.roundToInt(), 0) }
-                .background(white)
+                .background(fermaColors.card)
                 .then(dragSource)
                 .draggable(
                     orientation = Orientation.Horizontal,
@@ -689,9 +696,13 @@ private fun TodoListRow(
         ) {
             TodoListRowContent(list = list, count = count)
             if (!isLast)
-                HorizontalDivider(thickness = 0.5.dp, color = ios_separator, modifier = Modifier.padding(start = LIST_TEXT_START))
+                HorizontalDivider(
+                    thickness = 0.5.dp,
+                    color = fermaColors.pick(ios_separator, fermaColors.border),
+                    modifier = Modifier.padding(start = LIST_TEXT_START)
+                )
             Box {
-                DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }, containerColor = white) {
+                DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }, containerColor = fermaColors.card) {
                     TodoMenuItem(
                         text = stringResource(R.string.todo_lists_pin),
                         icon = Icons.Rounded.PushPin,
@@ -711,7 +722,7 @@ private fun TodoListRow(
                     TodoMenuItem(
                         text = stringResource(R.string.todo_delete),
                         icon = Icons.Rounded.DeleteOutline,
-                        color = ios_red,
+                        color = fermaColors.pick(ios_red, fermaColors.error),
                         onClick = {
                             showMenu = false
                             onDelete()
@@ -734,18 +745,18 @@ private fun TodoListRowContent(list: DomainTodoList, count: Int, modifier: Modif
         Text(
             text = list.title,
             style = TEXT_17,
-            color = black_2,
+            color = fermaColors.text,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .weight(1f)
                 .padding(start = 12.dp, end = 8.dp)
         )
-        Text(text = count.toString(), style = TEXT_17, color = ios_gray)
+        Text(text = count.toString(), style = TEXT_17, color = fermaColors.pick(ios_gray, fermaColors.secondaryText))
         Icon(
             imageVector = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
             contentDescription = null,
-            tint = ios_separator,
+            tint = fermaColors.pick(ios_separator, fermaColors.inactive),
             modifier = Modifier.padding(start = 2.dp)
         )
     }

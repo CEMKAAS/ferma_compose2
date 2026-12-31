@@ -30,11 +30,10 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_8
-import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.textBold_12
 import com.zaroslikov.desing.theme.text_14
@@ -74,18 +73,18 @@ fun TodoChip(
             else -> null
         },
         colors = FilterChipDefaults.filterChipColors(
-            containerColor = tagBackground ?: white,
-            labelColor = tagForeground ?: marengo,
-            iconColor = tagForeground ?: marengo,
-            selectedContainerColor = tagBackground ?: green_8,
-            selectedLabelColor = tagForeground ?: green_shamrock,
-            selectedLeadingIconColor = tagForeground ?: green_shamrock
+            containerColor = tagBackground ?: fermaColors.pick(white, fermaColors.control),
+            labelColor = tagForeground ?: fermaColors.foreground(marengo),
+            iconColor = tagForeground ?: fermaColors.foreground(marengo),
+            selectedContainerColor = tagBackground ?: fermaColors.container(green_8),
+            selectedLabelColor = tagForeground ?: fermaColors.accent,
+            selectedLeadingIconColor = tagForeground ?: fermaColors.accent
         ),
         border = FilterChipDefaults.filterChipBorder(
             enabled = true,
             selected = selected,
-            borderColor = tagBackground ?: gray_8,
-            selectedBorderColor = tagBackground ?: green_6
+            borderColor = tagBackground ?: fermaColors.container(gray_8),
+            selectedBorderColor = tagBackground ?: fermaColors.foreground(green_6)
         )
     )
 }
@@ -100,7 +99,7 @@ fun TodoBadge(
     Text(
         text = text,
         style = textBold_12,
-        color = color,
+        color = fermaColors.foreground(color),
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
             .background(color.copy(alpha = 0.12f))
@@ -146,7 +145,7 @@ fun TodoColorPickerRow(
                     .background(color)
                     .border(
                         width = if (selected) 3.dp else 0.dp,
-                        color = if (selected) black_2.copy(alpha = 0.35f) else Color.Transparent,
+                        color = if (selected) fermaColors.text.copy(alpha = 0.35f) else Color.Transparent,
                         shape = CircleShape
                     )
                     .clickable(role = Role.RadioButton) { onSelect(index) }

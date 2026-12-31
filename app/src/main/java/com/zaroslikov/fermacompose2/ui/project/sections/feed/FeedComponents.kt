@@ -20,6 +20,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -39,26 +40,42 @@ import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.fermaColors
+import com.zaroslikov.desing.theme.red_18
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.supportFun.toResId
 
-internal val FeedGreen = Color(0xFF00765B)
-internal val FeedInk = Color(0xFF17242A)
-internal val FeedMuted = Color(0xFF616873)
-internal val FeedOrange = Color(0xFFA64B00)
-internal val FeedFieldBg = Color(0xFFF7F9FA)
-internal val FeedLine = Color(0xFFE7EBEB)
-internal val FeedOutline = Color(0xFFD4DCDD)
+internal val FeedGreen: Color @Composable get() = FeedKind.Own.tint
+internal val FeedInk: Color @Composable get() = fermaColors.pick(Color(0xFF17242A), fermaColors.text)
+internal val FeedMuted: Color @Composable get() = fermaColors.pick(Color(0xFF616873), fermaColors.secondaryText)
+internal val FeedOrange: Color @Composable get() = FeedKind.Mix.tint
+internal val FeedFieldBg: Color @Composable get() = fermaColors.pick(Color(0xFFF7F9FA), fermaColors.control)
+internal val FeedLine: Color @Composable get() = fermaColors.pick(Color(0xFFE7EBEB), fermaColors.border)
+internal val FeedOutline: Color @Composable get() = fermaColors.pick(Color(0xFFD4DCDD), fermaColors.border)
 internal val FeedShape = RoundedCornerShape(14.dp)
 
-internal enum class FeedKind(val tint: Color, val surface: Color, val icon: ImageVector) {
-    Own(FeedGreen, Color(0xFFE3F6EE), Icons.Outlined.Inventory2),
+internal enum class FeedKind(private val lightTint: Color, private val lightSurface: Color, val icon: ImageVector) {
+    Own(Color(0xFF00765B), Color(0xFFE3F6EE), Icons.Outlined.Inventory2),
     Buy(Color(0xFF2454AA), Color(0xFFEAF2FF), Icons.Outlined.ShoppingCart),
-    Mix(FeedOrange, Color(0xFFFFF3DF), Icons.Outlined.Grass),
+    Mix(Color(0xFFA64B00), Color(0xFFFFF3DF), Icons.Outlined.Grass),
     Animal(Color(0xFFBB2358), Color(0xFFFFE6EE), Icons.Outlined.Pets),
     Time(Color(0xFF7044A9), Color(0xFFF2EBFC), Icons.Outlined.Schedule),
-    Error(Color(0xFFAC233A), Color(0xFFFFEAED), Icons.Outlined.ErrorOutline)
+    Error(Color(0xFFAC233A), Color(0xFFFFEAED), Icons.Outlined.ErrorOutline);
+
+    val tint: Color
+        @Composable get() = if (!fermaColors.isDark) lightTint else when (this) {
+            Own -> fermaColors.accent
+            Buy -> fermaColors.foreground(blue_1)
+            Mix -> fermaColors.warning
+            Animal -> fermaColors.foreground(red_18)
+            Time -> fermaColors.purple
+            Error -> fermaColors.error
+        }
+
+    val surface: Color
+        @Composable get() = if (fermaColors.isDark) tint.copy(alpha = 0.1f).compositeOver(fermaColors.card) else lightSurface
 }
 
 @Composable
@@ -174,9 +191,10 @@ internal fun FeedRow(
         FeedRowContent(title, subtitle, value, detail, tile) {
             if (checked != null) {
                 val shape = RoundedCornerShape(5.dp)
-                Box(Modifier.size(20.dp).background(if (checked) FeedInk else Color.White, shape)
-                    .border(1.dp, if (checked) FeedInk else FeedOutline, shape), Alignment.Center) {
-                    if (checked) Icon(Icons.Outlined.Check, null, Modifier.size(16.dp), tint = Color.White)
+                val selected = fermaColors.pick(FeedInk, fermaColors.accent)
+                Box(Modifier.size(20.dp).background(if (checked) selected else fermaColors.card, shape)
+                    .border(1.dp, if (checked) selected else fermaColors.pick(FeedOutline, fermaColors.inactive), shape), Alignment.Center) {
+                    if (checked) Icon(Icons.Outlined.Check, null, Modifier.size(16.dp), tint = fermaColors.onAccent)
                 }
             } else if (onClick != null && showChevron) Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight,
                 null, Modifier.size(17.dp), tint = FeedMuted)
@@ -208,8 +226,8 @@ internal fun FeedRowContent(
 }
 
 @Composable
-internal fun FeedBar(progress: Float, color: Color = Color(0xFF0BA878), modifier: Modifier = Modifier,
-                     track: Color = Color(0xFFECECEC), brush: Brush = SolidColor(color)) {
+internal fun FeedBar(progress: Float, color: Color = fermaColors.pick(Color(0xFF0BA878), fermaColors.accent), modifier: Modifier = Modifier,
+                     track: Color = fermaColors.pick(Color(0xFFECECEC), fermaColors.border), brush: Brush = SolidColor(color)) {
     val ratio = progress.coerceIn(0f, 1f)
     val rail = RoundedCornerShape(50)
     Box(modifier.fillMaxWidth().height(6.dp).background(track, rail).semantics {

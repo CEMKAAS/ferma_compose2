@@ -17,6 +17,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.WarehouseCard
 import com.zaroslikov.domain.models.table.DomainRecyclingSummary
 import com.zaroslikov.fermacompose2.R
@@ -34,7 +35,6 @@ import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingProdu
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingRawLine
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseSectionSummary
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseSummaryMetric
-import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.violet_3
 
 internal object RecyclingListDestination {
@@ -77,8 +77,8 @@ internal fun RecyclingListScreen(
                             iconRes = R.drawable.baseline_autorenew_24,
                             title = R.string.warehouse_recycling_empty,
                             supportText = R.string.warehouse_recycling_empty_support,
-                            iconColor = violet_1,
-                            backgroundColor = violet_3
+                            iconColor = fermaColors.purple,
+                            backgroundColor = fermaColors.container(violet_3)
                         )
                     }
                 }

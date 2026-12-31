@@ -70,18 +70,13 @@ import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.WarehouseCard
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.blue_1
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.blue_4
-import com.zaroslikov.desing.theme.error_base
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_2
 import com.zaroslikov.desing.theme.green_6
-import com.zaroslikov.desing.theme.grey
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.desing.theme.orang_4
@@ -112,7 +107,6 @@ import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.elements.AdsCard
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingMinuteRefresh
 import com.zaroslikov.fermacompose2.ui.warehouse.WarehouseViewModel
-import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.white
 import io.appmetrica.analytics.AppMetrica
 
@@ -172,7 +166,7 @@ internal fun WarehouseDashboard(
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        containerColor = white,
+        containerColor = fermaColors.background,
         topBar = {
             if (editing) {
                 var showPicker by rememberSaveable { mutableStateOf(false) }
@@ -258,7 +252,7 @@ private fun WarehouseEditHeader(
     onDone: () -> Unit,
 ) {
     Row(
-        Modifier.fillMaxWidth().background(white)
+        Modifier.fillMaxWidth().background(fermaColors.background)
             .wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = 600.dp)
             .heightIn(min = 64.dp).padding(start = 16.dp, end = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -285,7 +279,7 @@ private fun WarehouseEditHeader(
             onClick = onDone,
             enabled = canChangeLayout,
             colors = IconButtonDefaults.iconButtonColors(
-                containerColor = WidgetAccent, contentColor = white,
+                containerColor = WidgetAccent, contentColor = fermaColors.onAccent,
             ),
         ) {
             Icon(Icons.Default.Check, stringResource(R.string.warehouse_cards_done))
@@ -328,7 +322,7 @@ internal fun WarehouseBalanceScreen(
     RecyclingMinuteRefresh(viewModel::refreshRecycling)
 
     Scaffold(
-        containerColor = white,
+        containerColor = fermaColors.background,
         topBar = { TopAppBarBack(intRes = titleRes, onNavigateBackClick = navigateBack) }
     ) { innerPadding ->
         if (state.isLoading) {
@@ -412,7 +406,7 @@ private fun BalanceList(
                 text = stringResource(R.string.warehouse_balance_visible_count, visibleItems.size.formatNumber()),
                 modifier = Modifier.weight(1f),
                 style = MaterialTheme.typography.bodyMedium,
-                color = gray_7
+                color = fermaColors.secondaryText
             )
             if (inStock.size < items.size) {
                 IconToggleButton(checked = showAll, onCheckedChange = onShowAll) {
@@ -424,7 +418,7 @@ private fun BalanceList(
                             if (showAll) R.string.warehouse_balance_hide_nonpositive
                             else R.string.warehouse_balance_show_nonpositive
                         ),
-                        tint = gray_7,
+                        tint = fermaColors.secondaryText,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -436,7 +430,7 @@ private fun BalanceList(
                 text = stringResource(R.string.warehouse_balance_no_positive),
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
                 style = MaterialTheme.typography.bodyMedium,
-                color = gray_7,
+                color = fermaColors.secondaryText,
                 textAlign = TextAlign.Center
             )
             else -> LazyColumn(
@@ -455,9 +449,9 @@ private fun BalanceList(
 @Composable
 private fun WarehouseBalanceRow(item: WarehouseItem, onClick: (() -> Unit)?) {
     val (textColor, backgroundColor, borderColor) = when (item.countOfWarehouse) {
-        CountOfWarehouse.Have -> Triple(black_2, white, grey_2)
-        CountOfWarehouse.Zero -> Triple(marengo, gray_6, grey_2)
-        CountOfWarehouse.Minus -> Triple(red_14, red_11, red_12)
+        CountOfWarehouse.Have -> Triple(fermaColors.text, fermaColors.card, fermaColors.border)
+        CountOfWarehouse.Zero -> Triple(fermaColors.foreground(marengo), fermaColors.control, fermaColors.border)
+        CountOfWarehouse.Minus -> Triple(fermaColors.foreground(red_14), fermaColors.container(red_11), fermaColors.container(red_12))
     }
     val shape = RoundedCornerShape(12.dp)
     Row(
@@ -490,7 +484,7 @@ private fun WarehouseBalanceRow(item: WarehouseItem, onClick: (() -> Unit)?) {
             if (item.reserved > 0) {
                 Text(
                     stringResource(R.string.warehouse_feed_reserved, item.reserved.formatNumber(), unit),
-                    style = MaterialTheme.typography.labelMedium, color = green_2
+                    style = MaterialTheme.typography.labelMedium, color = fermaColors.foreground(green_2)
                 )
             } else if (item.receipt?.feedLink == PurchaseFeedLink.CLOSED) {
                 Text(stringResource(R.string.purchase_feed_closed),
@@ -521,8 +515,8 @@ private fun EmptyBalance(modifier: Modifier = Modifier) {
         title = R.string.warehouse_screen_warehouse_empty,
         supportText = R.string.warehouse_screen_warehouse_empty_support_text,
         supportSecondText = R.string.warehouse_screen_warehouse_empty_support_second_text,
-        iconColor = blue_4,
-        backgroundColor = blue_3
+        iconColor = fermaColors.foreground(blue_4),
+        backgroundColor = fermaColors.container(blue_3)
     )
 }
 
@@ -536,9 +530,9 @@ fun ProductCard(
     onClick: (() -> Unit)? = null
 ) {
     val (colorText, containerColor, borderColor) = when (countOfWarehouse) {
-        CountOfWarehouse.Have -> Triple(black_2, ghostly_white, ghostly_white)
-        CountOfWarehouse.Zero -> Triple(grey, gray_6, grey_2)
-        CountOfWarehouse.Minus -> Triple(error_base, red_11, red_12)
+        CountOfWarehouse.Have -> Triple(fermaColors.text, fermaColors.container(ghostly_white), fermaColors.container(ghostly_white))
+        CountOfWarehouse.Zero -> Triple(fermaColors.inactive, fermaColors.control, fermaColors.border)
+        CountOfWarehouse.Minus -> Triple(fermaColors.error, fermaColors.container(red_11), fermaColors.container(red_12))
     }
     CardFieldNew(
         modifier = modifier,
@@ -579,8 +573,8 @@ private fun SliderFood(
 ) {
     Card(
         shape = RoundedCornerShape(12.dp),
-        colors = CardDefaults.cardColors(containerColor = white),
-        border = androidx.compose.foundation.BorderStroke(1.dp, grey_2)
+        colors = CardDefaults.cardColors(containerColor = fermaColors.card),
+        border = androidx.compose.foundation.BorderStroke(1.dp, fermaColors.border)
     ) {
         Row(
             modifier = Modifier
@@ -597,7 +591,7 @@ private fun SliderFood(
                     text = title,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
-                    color = black_2
+                    color = fermaColors.text
                 )
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -607,31 +601,31 @@ private fun SliderFood(
                         iconRes = R.drawable.weight_24dp_000000_fill0_wght400_grad0_opsz24,
                         valueString = "${weightAll.formatNumber()} " +
                                 stringResource(weightSuffix.toResId()),
-                        iconColor = blue_1,
+                        iconColor = fermaColors.foreground(blue_1),
                         iconSize = 14.dp,
-                        textColor = gray_7,
+                        textColor = fermaColors.secondaryText,
                         textStyle = MaterialTheme.typography.bodySmall
                     )
                     if (price > 0) Text(
                         text = price.formatNumber() + " " + stringResource(currency.toResId()),
-                        color = gray_7,
+                        color = fermaColors.secondaryText,
                         style = MaterialTheme.typography.bodySmall,
                     )
                     IconAndTextNew(
                         iconRes = R.drawable.baseline_access_time_24,
                         valueString = feedForecastLabel(daysEnd, R.string.warehouse_feed_consumption_not_set),
-                        iconColor = violet_1,
+                        iconColor = fermaColors.purple,
                         iconSize = 14.dp,
-                        textColor = gray_7,
+                        textColor = fermaColors.secondaryText,
                         textStyle = MaterialTheme.typography.bodySmall
                     )
                 }
                 BaseSlider(
                     percentFloat = percentFloat,
                     color = when {
-                        percentFloat > 0.45f -> green_6
-                        percentFloat < 0.45f && percentFloat > 0.25f -> orang_9
-                        else -> error_base
+                        percentFloat > 0.45f -> fermaColors.foreground(green_6)
+                        percentFloat < 0.45f && percentFloat > 0.25f -> fermaColors.foreground(orang_9)
+                        else -> fermaColors.error
                     }
                 )
             }
@@ -640,7 +634,7 @@ private fun SliderFood(
                     Icon(
                         painter = painterResource(R.drawable.icon_trash),
                         contentDescription = stringResource(R.string.warehouse_screen_warehouse_food_write_off),
-                        tint = error_base,
+                        tint = fermaColors.error,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -676,7 +670,7 @@ fun <T> WarehouseSection(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(painterResource(iconRes), contentDescription = null, tint = iconColor)
-                    Text(stringResource(titleRes), style = text_16, color = black_2)
+                    Text(stringResource(titleRes), style = text_16, color = fermaColors.text)
                 }
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -691,7 +685,7 @@ fun <T> WarehouseSection(
                     if (onClick != null)
                         Box(
                             Modifier
-                                .background(color = gray_6, shape = RoundedCornerShape(10.dp))
+                                .background(color = fermaColors.control, shape = RoundedCornerShape(10.dp))
                                 .clip(RoundedCornerShape(10.dp))
                                 .clickable(onClick = { onClick(!isShowAllProduct) })
                                 .padding(8.dp),
@@ -704,7 +698,7 @@ fun <T> WarehouseSection(
                                     else R.drawable.ic_visibility
                                 ),
                                 contentDescription = null,
-                                tint = grey
+                                tint = fermaColors.inactive
                             )
                         }
                 }
@@ -759,7 +753,7 @@ private fun EmptyList(onClick: () -> Unit) {
                 style = text_14,
                 fontWeight = FontWeight.SemiBold,
                 lineHeight = 20.sp,
-                color = gray_7,
+                color = fermaColors.secondaryText,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -768,7 +762,7 @@ private fun EmptyList(onClick: () -> Unit) {
                 style = text_12,
                 fontWeight = FontWeight.Medium,
                 lineHeight = 16.sp,
-                color = grey,
+                color = fermaColors.inactive,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
@@ -785,7 +779,7 @@ private fun WarningWriteOffAlterDialog(
     AlertDialogStandard(
         titleRes = R.string.warehouse_screen_warehouse_write_off_food,
         iconRes = R.drawable.baseline_edit_note_24,
-        titleBackgroundColor = red_3,
+        titleBackgroundColor = fermaColors.container(red_3),
         onDismissRequest = onDismissRequest,
         onClick = onClick,
         colors = listOf(red_4, red_5),
@@ -800,7 +794,7 @@ private fun WarningWriteOffAlterDialog(
                     R.string.warehouse_screen_warehouse_write_off_food_text
                 ),
                 style = text_14,
-                color = marengo
+                color = fermaColors.foreground(marengo)
             )
             currentFoodOnWriteOff?.let {
                 WarningFoodOnWriteOffCard(
@@ -822,8 +816,8 @@ fun WarningFoodOnWriteOffCard(
     percentFloat: Float
 ) {
     BorderCard(
-        containerColor = orang_4,
-        borderColor = orang_5,
+        containerColor = fermaColors.container(orang_4),
+        borderColor = fermaColors.container(orang_5),
         padding = PaddingValues(17.dp)
     ) {
         Column(
@@ -837,7 +831,7 @@ fun WarningFoodOnWriteOffCard(
                 Text(
                     text = title,
                     style = text_14,
-                    color = black_2
+                    color = fermaColors.text
                 )
                 TextMiniCard(
                     value = "${weightAll.formatNumber()} " +
@@ -849,9 +843,9 @@ fun WarningFoodOnWriteOffCard(
             BaseSlider(
                 percentFloat = percentFloat,
                 color = when {
-                    percentFloat > 0.45f -> green_6
-                    percentFloat < 0.45f && percentFloat > 0.25f -> orang_9
-                    else -> error_base
+                    percentFloat > 0.45f -> fermaColors.foreground(green_6)
+                    percentFloat < 0.45f && percentFloat > 0.25f -> fermaColors.foreground(orang_9)
+                    else -> fermaColors.error
                 }
             )
         }

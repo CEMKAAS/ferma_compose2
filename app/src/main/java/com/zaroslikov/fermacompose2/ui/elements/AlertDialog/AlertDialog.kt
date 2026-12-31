@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.AlertDialogStandard
 import com.zaroslikov.desing.components.modifierDialogScreen
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.green_15
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.textBold_16
@@ -36,7 +37,7 @@ fun AlertDialogGroupToSolo(
     AlertDialogStandard(
         titleRes = R.string.alert_dialog_info_group_to_solo_text,
         iconRes = R.drawable.baseline_pets_24,
-        titleBackgroundColor = green_15,
+        titleBackgroundColor = fermaColors.container(green_15),
         onDismissRequest = onDismissRequest,
         onClick = {
             focusManager.clearFocus()
@@ -53,7 +54,7 @@ fun AlertDialogGroupToSolo(
             Text(
                 text = stringResource(R.string.alert_dialog_group_to_solo_text),
                 style = text_14,
-                color = marengo
+                color = fermaColors.foreground(marengo)
             )
             OutlinedTextSexNew(
                 value = sex,

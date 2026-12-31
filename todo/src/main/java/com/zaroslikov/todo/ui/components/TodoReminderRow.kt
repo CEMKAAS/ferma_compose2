@@ -63,10 +63,8 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.components.feature.FermaInlineTextField
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_8
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoTaskItem
 import com.zaroslikov.todo.domain.model.TodoDefaultStatus
@@ -170,7 +168,7 @@ fun TodoReminderRow(
                         Text(
                             text = task.title,
                             style = TODO_ROW_TITLE_STYLE,
-                            color = if (isDone) gray_7 else black_2,
+                            color = if (isDone) fermaColors.secondaryText else fermaColors.text,
                             modifier = Modifier.weight(1f)
                         )
                         // Резерв под те же кнопки и отступы, что появятся при редактировании.
@@ -180,7 +178,7 @@ fun TodoReminderRow(
                         Text(
                             text = task.note,
                             style = TODO_ROW_META_STYLE,
-                            color = gray_7,
+                            color = fermaColors.secondaryText,
                             modifier = Modifier.fillMaxWidth()
                         )
                 }
@@ -201,7 +199,7 @@ fun TodoReminderRow(
         if (showDivider)
             HorizontalDivider(
                 thickness = 0.5.dp,
-                color = grey_2,
+                color = fermaColors.border,
                 modifier = Modifier.padding(start = indent + TODO_ROW_TEXT_START)
             )
     }
@@ -221,14 +219,14 @@ internal fun TodoTaskMetadata(
     if (!listTitle.isNullOrBlank())
         TodoTaskListLabel(title = listTitle, icon = listIcon, style = style)
     if (!context.isNullOrBlank())
-        Text(context, style = style, color = gray_7, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        Text(context, style = style, color = fermaColors.secondaryText, maxLines = 2, overflow = TextOverflow.Ellipsis)
 
     val task = item.task
     TodoTaskScheduleMetadata(task, isDone, labels, style)
     TodoAssigneesMetadata(task = task, style = style)
 
     item.status?.takeIf { !it.isDone && it.defaultCode != TodoDefaultStatus.PLANNED }?.let { status ->
-        Text(status.displayTitle(), style = style, color = status.color())
+        Text(status.displayTitle(), style = style, color = fermaColors.foreground(status.color()))
     }
 
     if (item.commentCount > 0 || item.linkCount > 0) {
@@ -288,16 +286,16 @@ private fun TodoMetaCounter(
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = gray_7,
+            tint = fermaColors.secondaryText,
             modifier = Modifier.size(14.dp)
         )
-        Text(text = text, style = style, color = gray_7, maxLines = 1)
+        Text(text = text, style = style, color = fermaColors.secondaryText, maxLines = 1)
     }
 }
 
 /**
  * Круг отметки ~22dp: у незавершённой — серый контур, у завершённой — кольцо цвета списка
- * с закрашенной серединой и белым зазором, как в iOS. Зона нажатия — 40dp.
+ * с закрашенной серединой и зазором, как в iOS. Зона нажатия — 40dp.
  */
 @Composable
 fun TodoDoneCircle(done: Boolean, accent: Color, onToggle: () -> Unit) {
@@ -315,7 +313,7 @@ fun TodoDoneCircle(done: Boolean, accent: Color, onToggle: () -> Unit) {
         Box(
             modifier = Modifier
                 .size(22.dp)
-                .border(width = 1.5.dp, color = if (done) accent else gray_8, shape = CircleShape),
+                .border(width = 1.5.dp, color = if (done) accent else fermaColors.foreground(gray_8), shape = CircleShape),
             contentAlignment = Alignment.Center
         ) {
             if (fill > 0f)
@@ -402,7 +400,7 @@ fun TodoInlineTitleField(
     onSubmit: () -> Unit,
     onFinish: () -> Unit,
     textStyle: TextStyle = TODO_ROW_TITLE_STYLE,
-    textColor: Color = black_2,
+    textColor: Color = fermaColors.text,
     singleLine: Boolean = true,
     readOnly: Boolean = false
 ) {

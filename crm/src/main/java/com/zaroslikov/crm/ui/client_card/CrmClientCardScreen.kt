@@ -99,15 +99,11 @@ import com.zaroslikov.desing.components.feature.FermaSectionTitle
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.components.feature.FermaTopBar
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.blue_4
-import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_6
-import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_9
 import com.zaroslikov.desing.theme.price_green
@@ -119,7 +115,6 @@ import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.textBold_24
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
-import com.zaroslikov.desing.theme.white
 import com.zaroslikov.domain.models.DomainSaleTable
 import kotlinx.coroutines.launch
 import java.time.DateTimeException
@@ -160,7 +155,7 @@ fun CrmClientCardScreen(
             )
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
-        containerColor = gray_6
+        containerColor = fermaColors.pick(gray_6, fermaColors.background)
     ) { innerPadding ->
         val data = state.data
         if (state.isLoading || data == null)
@@ -171,8 +166,8 @@ fun CrmClientCardScreen(
                 contentAlignment = Alignment.Center
             ) {
                 // Загрузка упала до первых данных — без вечного индикатора
-                if (state.isLoading) CircularProgressIndicator(color = green_6)
-                else Text(text = stringResource(R.string.crm_msg_load_error), style = text_14, color = gray_7)
+                if (state.isLoading) CircularProgressIndicator(color = fermaColors.foreground(green_6))
+                else Text(text = stringResource(R.string.crm_msg_load_error), style = text_14, color = fermaColors.secondaryText)
             }
         else
             CrmClientCardBody(
@@ -288,7 +283,7 @@ private fun CrmClientHeader(
                 Text(
                     text = client.name,
                     style = textBold_24,
-                    color = black_2,
+                    color = fermaColors.text,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -309,7 +304,7 @@ private fun CrmClientHeader(
                     contentDescription = stringResource(
                         if (client.isFavorite) R.string.crm_remove_favorite else R.string.crm_add_favorite
                     ),
-                    tint = if (client.isFavorite) orang_9 else gray_7
+                    tint = if (client.isFavorite) fermaColors.foreground(orang_9) else fermaColors.secondaryText
                 )
             }
         }
@@ -320,7 +315,7 @@ private fun CrmClientHeader(
                 else R.string.crm_source_manual
             ) + " · " + stringResource(R.string.crm_client_since, isoToDisplay(client.createdDate)),
             style = text_12,
-            color = gray_7
+            color = fermaColors.secondaryText
         )
 
         Text(
@@ -329,7 +324,7 @@ private fun CrmClientHeader(
                 client.birthDate?.let(::isoToDisplay) ?: stringResource(R.string.crm_birth_date_missing)
             ),
             style = text_14,
-            color = marengo
+            color = fermaColors.foreground(marengo)
         )
 
         Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -340,7 +335,10 @@ private fun CrmClientHeader(
                 modifier = Modifier.weight(1f),
                 shape = RoundedCornerShape(12.dp),
                 contentPadding = buttonPadding,
-                colors = ButtonDefaults.buttonColors(containerColor = green_6, contentColor = white)
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = fermaColors.pick(green_6, fermaColors.accent),
+                    contentColor = fermaColors.onAccent
+                )
             ) {
                 Icon(imageVector = Icons.Rounded.Edit, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(modifier = Modifier.size(6.dp))
@@ -362,14 +360,14 @@ private fun CrmClientHeader(
                     Icon(
                         imageVector = Icons.Rounded.Archive,
                         contentDescription = null,
-                        tint = error_base,
+                        tint = fermaColors.error,
                         modifier = Modifier.size(18.dp)
                     )
                     Spacer(modifier = Modifier.size(6.dp))
                     Text(
                         text = stringResource(R.string.crm_to_archive),
                         style = textBold_14,
-                        color = error_base,
+                        color = fermaColors.error,
                         maxLines = 1,
                         softWrap = false,
                         overflow = TextOverflow.Ellipsis
@@ -390,11 +388,11 @@ private fun CrmContactsCard(
     FermaCard {
         FermaSectionTitle(title = stringResource(R.string.crm_contacts))
         if (contacts.isEmpty()) {
-            Text(text = stringResource(R.string.crm_no_contacts), style = text_14, color = gray_7)
+            Text(text = stringResource(R.string.crm_no_contacts), style = text_14, color = fermaColors.secondaryText)
             OutlinedButton(onClick = onAddContact, shape = RoundedCornerShape(12.dp)) {
-                Icon(imageVector = Icons.Rounded.Add, contentDescription = null, tint = green_shamrock)
+                Icon(imageVector = Icons.Rounded.Add, contentDescription = null, tint = fermaColors.accent)
                 Spacer(modifier = Modifier.size(6.dp))
-                Text(text = stringResource(R.string.crm_add_contact), style = text_14, color = green_shamrock)
+                Text(text = stringResource(R.string.crm_add_contact), style = text_14, color = fermaColors.accent)
             }
         } else
             contacts.sortedByDescending { it.isPrimary }.forEach { contact ->
@@ -407,7 +405,7 @@ private fun CrmContactsCard(
                         ),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    FermaIconCircle(icon = contact.type.icon(), color = green_shamrock, size = 40.dp)
+                    FermaIconCircle(icon = contact.type.icon(), color = fermaColors.accent, size = 40.dp)
                     Column(
                         modifier = Modifier
                             .weight(1f)
@@ -416,7 +414,7 @@ private fun CrmContactsCard(
                         Text(
                             text = contact.value,
                             style = textBold_14,
-                            color = black_2,
+                            color = fermaColors.text,
                             maxLines = 2,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -424,14 +422,14 @@ private fun CrmContactsCard(
                             text = stringResource(contact.type.toResId()) +
                                     if (contact.isPrimary) " · " + stringResource(R.string.crm_primary_contact) else "",
                             style = text_12,
-                            color = gray_7
+                            color = fermaColors.secondaryText
                         )
                     }
                     IconButton(onClick = { onContactCopy(contact) }) {
                         Icon(
                             imageVector = Icons.Rounded.ContentCopy,
                             contentDescription = stringResource(R.string.crm_copy),
-                            tint = gray_7,
+                            tint = fermaColors.secondaryText,
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -454,14 +452,14 @@ private fun CrmClientKpi(data: CrmClientCardData, currency: String) {
                 icon = Icons.Rounded.Payments,
                 label = stringResource(R.string.crm_kpi_revenue),
                 value = revenue.crmMoney(currency),
-                color = green_6,
+                color = fermaColors.foreground(green_6),
                 modifier = Modifier.weight(1f)
             )
             CrmKpiTile(
                 icon = Icons.Rounded.ShoppingCart,
                 label = stringResource(R.string.crm_kpi_orders),
                 value = orders.crmFormat(),
-                color = blue_4,
+                color = fermaColors.foreground(blue_4),
                 modifier = Modifier.weight(1f)
             )
         }
@@ -470,14 +468,14 @@ private fun CrmClientKpi(data: CrmClientCardData, currency: String) {
                 icon = Icons.Rounded.Receipt,
                 label = stringResource(R.string.crm_kpi_avg_check),
                 value = avgCheck.crmMoney(currency),
-                color = purple,
+                color = fermaColors.foreground(purple),
                 modifier = Modifier.weight(1f)
             )
             CrmKpiTile(
                 icon = Icons.Rounded.Event,
                 label = stringResource(R.string.crm_last_purchase),
                 value = stats?.lastDate?.let(::isoToDisplay) ?: dash,
-                color = orang_9,
+                color = fermaColors.foreground(orang_9),
                 caption = stringResource(R.string.crm_first_purchase) + ": " +
                         (stats?.firstDate?.let(::isoToDisplay) ?: dash),
                 modifier = Modifier.weight(1f)
@@ -490,12 +488,12 @@ private fun CrmClientKpi(data: CrmClientCardData, currency: String) {
 private fun CrmClientChart(data: CrmClientCardData, currency: String) {
     FermaCard {
         FermaSectionTitle(title = stringResource(R.string.crm_client_revenue_chart))
-        Text(text = stringResource(R.string.crm_revenue_by_month_sup), style = text_12, color = gray_7)
+        Text(text = stringResource(R.string.crm_revenue_by_month_sup), style = text_12, color = fermaColors.secondaryText)
         if (data.monthly.all { it.total == 0.0 })
             Text(
                 text = stringResource(R.string.crm_chart_empty),
                 style = text_14,
-                color = gray_7,
+                color = fermaColors.secondaryText,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .fillMaxWidth()
@@ -520,7 +518,7 @@ private fun CrmPurchasesCard(
     FermaCard(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FermaSectionTitle(title = stringResource(R.string.crm_purchases))
         if (sales.isEmpty()) {
-            Text(text = stringResource(R.string.crm_no_purchases), style = text_14, color = gray_7)
+            Text(text = stringResource(R.string.crm_no_purchases), style = text_14, color = fermaColors.secondaryText)
             return@FermaCard
         }
         CrmTableRow(
@@ -532,7 +530,7 @@ private fun CrmPurchasesCard(
             ),
             isHeader = true
         )
-        HorizontalDivider(color = grey_2)
+        HorizontalDivider(color = fermaColors.border)
         val visible = if (showAll) sales else sales.take(CRM_CARD_SALES_PREVIEW)
         visible.forEach { sale ->
             CrmTableRow(
@@ -551,7 +549,7 @@ private fun CrmPurchasesCard(
                     text = if (showAll) stringResource(R.string.crm_show_less)
                     else stringResource(R.string.crm_show_all, sales.size),
                     style = text_14,
-                    color = green_shamrock
+                    color = fermaColors.accent
                 )
             }
     }
@@ -580,9 +578,9 @@ private fun CrmTableRow(cells: List<String>, isHeader: Boolean) {
                 text = text,
                 style = if (isHeader) textBold_12 else text_12,
                 color = when {
-                    isHeader -> gray_7
-                    index == 2 -> price_green
-                    else -> black_2
+                    isHeader -> fermaColors.secondaryText
+                    index == 2 -> fermaColors.foreground(price_green)
+                    else -> fermaColors.text
                 },
                 fontWeight = if (!isHeader && index == 2) FontWeight.SemiBold else null,
                 textAlign = if (index == 0) TextAlign.Start else TextAlign.End,
@@ -605,7 +603,7 @@ private fun CrmTopProductsCard(data: CrmClientCardData, currency: String) {
                 label = product.title,
                 valueText = "${product.count.crmFormat()} $suffix".trim() + " · " + product.total.crmMoney(currency),
                 fraction = (product.total / max).toFloat(),
-                color = green_6
+                color = fermaColors.foreground(green_6)
             )
         }
     }
@@ -623,13 +621,13 @@ private fun CrmInteractionsCard(
             onAction = { onIntent(CrmClientCardIntent.OpenInteractionSheet(today())) }
         )
         if (interactions.isEmpty())
-            Text(text = stringResource(R.string.crm_no_interactions), style = text_14, color = gray_7)
+            Text(text = stringResource(R.string.crm_no_interactions), style = text_14, color = fermaColors.secondaryText)
         else
             interactions.forEach { interaction ->
                 Row(verticalAlignment = Alignment.Top) {
                     FermaIconCircle(
                         icon = interaction.type.icon(),
-                        color = interaction.type.color(),
+                        color = fermaColors.foreground(interaction.type.color()),
                         size = 36.dp
                     )
                     Column(
@@ -641,15 +639,15 @@ private fun CrmInteractionsCard(
                         Text(
                             text = stringResource(interaction.type.toResId()) + " · " + isoToDisplay(interaction.date),
                             style = text_12,
-                            color = gray_7
+                            color = fermaColors.secondaryText
                         )
-                        Text(text = interaction.note, style = text_14, color = black_2)
+                        Text(text = interaction.note, style = text_14, color = fermaColors.text)
                     }
                     IconButton(onClick = { onIntent(CrmClientCardIntent.AskDeleteInteraction(interaction)) }) {
                         Icon(
                             imageVector = Icons.Rounded.Delete,
                             contentDescription = stringResource(R.string.crm_delete),
-                            tint = gray_8,
+                            tint = fermaColors.foreground(gray_8),
                             modifier = Modifier.size(20.dp)
                         )
                     }
@@ -671,7 +669,7 @@ private fun CrmClientTasksCard(
             onAction = { onIntent(CrmClientCardIntent.OpenTaskSheet(today)) }
         )
         if (tasks.isEmpty())
-            Text(text = stringResource(R.string.crm_no_tasks), style = text_14, color = gray_7)
+            Text(text = stringResource(R.string.crm_no_tasks), style = text_14, color = fermaColors.secondaryText)
         else
             tasks.sortedWith(compareBy({ it.isDone }, { it.dueDate })).forEach { task ->
                 // ISO-даты сравниваются как строки
@@ -680,31 +678,34 @@ private fun CrmClientTasksCard(
                     Checkbox(
                         checked = task.isDone,
                         onCheckedChange = { onIntent(CrmClientCardIntent.ToggleTaskDone(task)) },
-                        colors = CheckboxDefaults.colors(checkedColor = green_6, uncheckedColor = gray_8)
+                        colors = CheckboxDefaults.colors(
+                            checkedColor = fermaColors.foreground(green_6),
+                            uncheckedColor = fermaColors.foreground(gray_8)
+                        )
                     )
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = task.title,
                             style = textBold_14,
-                            color = if (task.isDone) gray_7 else black_2,
+                            color = if (task.isDone) fermaColors.secondaryText else fermaColors.text,
                             textDecoration = if (task.isDone) TextDecoration.LineThrough else null
                         )
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(
                                 imageVector = Icons.Rounded.CalendarMonth,
                                 contentDescription = null,
-                                tint = if (isOverdue) error_base else gray_7,
+                                tint = if (isOverdue) fermaColors.error else fermaColors.secondaryText,
                                 modifier = Modifier.size(14.dp)
                             )
                             Text(
                                 text = " " + isoToDisplay(task.dueDate) +
                                         if (isOverdue) " · " + stringResource(R.string.crm_tasks_overdue) else "",
                                 style = text_12,
-                                color = if (isOverdue) error_base else gray_7
+                                color = if (isOverdue) fermaColors.error else fermaColors.secondaryText
                             )
                         }
                         if (task.note.isNotBlank())
-                            Text(text = task.note, style = text_12, color = marengo)
+                            Text(text = task.note, style = text_12, color = fermaColors.foreground(marengo))
                     }
                 }
             }
@@ -722,7 +723,7 @@ private fun CrmNoteCard(note: String, onEdit: () -> Unit) {
         Text(
             text = note.ifBlank { stringResource(R.string.crm_no_note) },
             style = text_14,
-            color = if (note.isBlank()) gray_7 else black_2
+            color = if (note.isBlank()) fermaColors.secondaryText else fermaColors.text
         )
     }
 }
@@ -738,7 +739,7 @@ private fun CrmInteractionSheet(
         title = stringResource(R.string.crm_new_interaction),
         onDismiss = { onIntent(CrmClientCardIntent.CloseInteractionSheet) }
     ) {
-        Text(text = stringResource(R.string.crm_field_interaction_type), style = text_14, color = marengo)
+        Text(text = stringResource(R.string.crm_field_interaction_type), style = text_14, color = fermaColors.foreground(marengo))
         FermaSegmentedButtons(
             options = types.map { stringResource(it.toResId()) },
             compact = true,
@@ -817,7 +818,10 @@ private fun CrmSheetSaveButton(onClick: () -> Unit) {
             .fillMaxWidth()
             .padding(top = 4.dp),
         shape = RoundedCornerShape(14.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = green_6, contentColor = white)
+        colors = ButtonDefaults.buttonColors(
+            containerColor = fermaColors.pick(green_6, fermaColors.accent),
+            contentColor = fermaColors.onAccent
+        )
     ) {
         Text(text = stringResource(R.string.crm_save), style = textBold_16, modifier = Modifier.padding(vertical = 4.dp))
     }

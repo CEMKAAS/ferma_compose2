@@ -37,18 +37,15 @@ import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.components.feature.FermaCardVariant
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.blue_13
 import com.zaroslikov.desing.theme.blue_14
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.blue_8
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_13
 import com.zaroslikov.desing.theme.green_8
 import com.zaroslikov.desing.theme.green_9
-import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.theme.grey_3
 import com.zaroslikov.desing.theme.orang_17
 import com.zaroslikov.desing.theme.orang_18
@@ -181,11 +178,11 @@ private fun ProfileCard(name: String, isEditMode: Boolean, onValueChange: (Strin
                     supportingText = R.string.profile_screen_name_support
                 )
             } else {
-                Text(name, style = text_16, color = black_2)
+                Text(name, style = text_16, color = fermaColors.text)
                 Text(
                     stringResource(R.string.profile_screen_owner_of_farms),
                     style = text_14,
-                    color = gray_7
+                    color = fermaColors.secondaryText
                 )
             }
         }
@@ -205,39 +202,39 @@ private fun ProjectSection(
         titleRes = R.string.profile_screen_analysis_project,
         container = {
             QualdhjCard(
-                firstContainerColor = price_green_2,
+                firstContainerColor = fermaColors.container(price_green_2),
                 firstTitleRes = R.string.card_income,
-                firstTitleColor = green_9,
+                firstTitleColor = fermaColors.foreground(green_9),
                 firstIconRes = R.drawable.baseline_arrow_outward_24,
                 fistValue = income,
                 firstValueSuffix = priceSuffix,
-                firstValueColor = green_13,
-                firstBoxColor = green_8,
-                secondContainerColor = red_11,
+                firstValueColor = fermaColors.foreground(green_13),
+                firstBoxColor = fermaColors.container(green_8),
+                secondContainerColor = fermaColors.container(red_11),
                 secondTitleRes = R.string.card_expenditure,
-                secondTitleColor = red_14,
+                secondTitleColor = fermaColors.foreground(red_14),
                 secondIconRes = R.drawable.icon_arrow_down,
                 secondValue = expenses,
                 secondValueSuffix = priceSuffix,
-                secondValueColor = orang_17,
-                secondBoxColor = red_12,
+                secondValueColor = fermaColors.foreground(orang_17),
+                secondBoxColor = fermaColors.container(red_12),
 
-                thirdContainerColor = orang_4,
+                thirdContainerColor = fermaColors.container(orang_4),
                 thirdTitleRes = R.string.card_own_need,
-                thirdTitleColor = orang_6,
+                thirdTitleColor = fermaColors.foreground(orang_6),
                 thirdIconRes = R.drawable.outline_savings_24,
                 thirdValue = ownNeed,
                 thirdValueSuffix = priceSuffix,
-                thirdValueColor = orang_18,
-                thirdBoxColor = orang_8,
-                fourthContainerColor = ghostly_white,
+                thirdValueColor = fermaColors.foreground(orang_18),
+                thirdBoxColor = fermaColors.container(orang_8),
+                fourthContainerColor = fermaColors.container(ghostly_white),
                 fourthTitleRes = R.string.card_scrap,
-                fourthTitleColor = grey_3,
+                fourthTitleColor = fermaColors.foreground(grey_3),
                 fourthIconRes = DesingR.drawable.baseline_delete_24,
                 fourthValue = scrap,
                 fourthValueSuffix = priceSuffix,
-                fourthValueColor = gray_7,
-                fourthBoxColor = gray_6
+                fourthValueColor = fermaColors.secondaryText,
+                fourthBoxColor = fermaColors.control
             )
         }
     )
@@ -251,7 +248,7 @@ private fun FinanceCard(
 ) {
     val currencyFilterList = currencyList.filter { !it.isSelected }
     CardFieldNew(
-        containerColor = blue_3
+        containerColor = fermaColors.container(blue_3)
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -264,8 +261,8 @@ private fun FinanceCard(
                 IconTransaction2(
                     sizeCard = 32.dp,
                     icon = R.drawable.icon_money,
-                    iconColor = blue_8,
-                    boxColor = blue_13
+                    iconColor = fermaColors.foreground(blue_8),
+                    boxColor = fermaColors.container(blue_13)
                 )
                 Column(
                     verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -273,20 +270,20 @@ private fun FinanceCard(
                     Text(
                         stringResource(R.string.profile_screen_current_balance),
                         style = text_14,
-                        color = blue_8
+                        color = fermaColors.foreground(blue_8)
                     )
                     Text(
                         "${currentFinanceCurrency.currentBalance.formatNumber()} " +
                                 stringResource(currentFinanceCurrency.priceSuffix.toResId()),
                         style = text_30,
-                        color = blue_14
+                        color = fermaColors.foreground(blue_14)
                     )
                 }
             }
             if (currencyFilterList.isNotEmpty())
                 HorizontalDivider(
                     modifier = Modifier.fillMaxWidth(),
-                    color = blue_13,
+                    color = fermaColors.container(blue_13),
                     thickness = 1.dp
                 )
             currencyFilterList.forEachIndexed { index, finance ->
@@ -300,7 +297,7 @@ private fun FinanceCard(
                     if (index != currencyFilterList.lastIndex)
                         HorizontalDivider(
                             modifier = Modifier.fillMaxWidth(),
-                            color = blue_13,
+                            color = fermaColors.container(blue_13),
                             thickness = 1.dp
                         )
                 }
@@ -326,12 +323,12 @@ private fun FinanceRow(
         Text(
             "${value.formatNumber()} ${stringResource(valueSuffix.toResId())}",
             style = text_30,
-            color = blue_14
+            color = fermaColors.foreground(blue_14)
         )
         Icon(
             painter = painterResource(R.drawable.baseline_chevron_right_24),
             contentDescription = null,
-            tint = grey,
+            tint = fermaColors.inactive,
         )
     }
 }
@@ -349,38 +346,38 @@ private fun IncubatorSection(
         titleRes = R.string.profile_screen_analysis_incubator,
         container = {
             QualdhjCard(
-                firstContainerColor = price_green_2,
+                firstContainerColor = fermaColors.container(price_green_2),
                 firstTitleRes = R.string.card_income,
-                firstTitleColor = green_9,
+                firstTitleColor = fermaColors.foreground(green_9),
                 firstIconRes = R.drawable.baseline_arrow_outward_24,
                 fistValue = income,
                 firstValueSuffix = priceSuffix,
-                firstValueColor = green_13,
-                firstBoxColor = green_8,
-                secondContainerColor = red_11,
+                firstValueColor = fermaColors.foreground(green_13),
+                firstBoxColor = fermaColors.container(green_8),
+                secondContainerColor = fermaColors.container(red_11),
                 secondTitleRes = R.string.card_expenditure,
-                secondTitleColor = red_14,
+                secondTitleColor = fermaColors.foreground(red_14),
                 secondIconRes = R.drawable.icon_arrow_down,
                 secondValue = expenses,
                 secondValueSuffix = priceSuffix,
-                secondValueColor = orang_17,
-                secondBoxColor = red_12,
-                thirdContainerColor = orang_4,
+                secondValueColor = fermaColors.foreground(orang_17),
+                secondBoxColor = fermaColors.container(red_12),
+                thirdContainerColor = fermaColors.container(orang_4),
                 thirdTitleRes = R.string.journal_screen_chicks,
-                thirdTitleColor = orang_6,
+                thirdTitleColor = fermaColors.foreground(orang_6),
                 thirdIconRes = R.drawable.outline_check_circle_24,
                 thirdValue = bredEggs,
                 thirdValueSuffix = Suffix.PIECES,
-                thirdValueColor = orang_18,
-                thirdBoxColor = orang_8,
-                fourthContainerColor = ghostly_white,
+                thirdValueColor = fermaColors.foreground(orang_18),
+                thirdBoxColor = fermaColors.container(orang_8),
+                fourthContainerColor = fermaColors.container(ghostly_white),
                 fourthTitleRes = R.string.journal_screen_hatch,
-                fourthTitleColor = grey_3,
+                fourthTitleColor = fermaColors.foreground(grey_3),
                 fourthIconRes = R.drawable.outline_info_24,
                 fourthValue = hatchedEggs,
                 fourthValueSuffix = Suffix.PIECES,
-                fourthValueColor = gray_7,
-                fourthBoxColor = gray_6
+                fourthValueColor = fermaColors.secondaryText,
+                fourthBoxColor = fermaColors.control
             )
         })
 }
@@ -396,7 +393,7 @@ private fun SectionBase(
         Text(
             stringResource(titleRes),
             style = text_16,
-            color = black_2
+            color = fermaColors.text
         )
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             container()

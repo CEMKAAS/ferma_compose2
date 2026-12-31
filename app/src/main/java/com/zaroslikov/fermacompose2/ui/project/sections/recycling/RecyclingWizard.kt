@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.components.feature.FermaSearchField
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.desing.theme.black_2
@@ -65,7 +66,7 @@ internal fun RecyclingWizard(
     BackHandler { back() }
     val compact = processingCompact()
     val header: @Composable () -> Unit = { WizardHeader(step, busy, onDismiss) }
-    Column(Modifier.fillMaxSize().background(Color.White)) {
+    Column(Modifier.fillMaxSize().background(fermaColors.background)) {
         if (!compact) Box(Modifier.padding(horizontal = 16.dp)) { header() }
         key(step) {
             if (step == 1) {
@@ -113,18 +114,18 @@ internal fun RecyclingWizard(
 private fun WizardHeader(step: Int, busy: Boolean, onDismiss: () -> Unit) {
     Column(Modifier.fillMaxWidth()) {
         Box(Modifier.padding(top = 14.dp).align(Alignment.CenterHorizontally)
-            .size(28.dp, 4.dp).background(Color.DarkGray, RoundedCornerShape(4.dp)))
+            .size(28.dp, 4.dp).background(fermaColors.foreground(Color.DarkGray), RoundedCornerShape(4.dp)))
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Новая переработка", Modifier.weight(1f), color = black_2,
+            Text("Новая переработка", Modifier.weight(1f), color = fermaColors.text,
                 fontSize = 19.sp, lineHeight = 23.sp, fontWeight = FontWeight.Bold)
             IconButton(onClick = onDismiss, enabled = !busy) {
                 Icon(Icons.Outlined.Close, "Закрыть", Modifier.size(20.dp))
             }
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Шаг $step из 5 · ${steps[step - 1]}", Modifier.weight(1f), color = marengo,
+            Text("Шаг $step из 5 · ${steps[step - 1]}", Modifier.weight(1f), color = fermaColors.foreground(marengo),
                 fontSize = 13.sp, lineHeight = 17.sp)
-            Text("${step * 20}%", color = ProcessingGreen, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+            Text("${step * 20}%", color = processingAccent, fontSize = 13.sp, fontWeight = FontWeight.Bold)
         }
         Spacer(Modifier.height(12.dp))
         ProcessingProgress(step / 5f, Modifier.fillMaxWidth())
@@ -136,19 +137,19 @@ internal fun WizardHeading(text: String, onEdit: (() -> Unit)? = null) {
     if (processingCompact() && onEdit != null) {
         Column(Modifier.fillMaxWidth()) {
             Text(text, Modifier.semantics { heading() }, fontSize = 16.sp,
-                fontWeight = FontWeight.Bold, color = black_2)
+                fontWeight = FontWeight.Bold, color = fermaColors.text)
             TextButton(onClick = onEdit, modifier = Modifier.align(Alignment.End)) {
-                Text("Изменить", color = ProcessingGreen, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                Text("Изменить", color = processingAccent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
             }
         }
         return
     }
     Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
         Text(text, Modifier.weight(1f).semantics { heading() }, fontSize = 16.sp,
-            fontWeight = FontWeight.Bold, color = black_2)
+            fontWeight = FontWeight.Bold, color = fermaColors.text)
         if (onEdit != null) {
             Text("Изменить", Modifier.clickable(onClick = onEdit).padding(vertical = 6.dp),
-                color = ProcessingGreen, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                color = processingAccent, fontWeight = FontWeight.Bold, fontSize = 14.sp)
         }
     }
 }
@@ -162,9 +163,9 @@ private fun StockSectionHeading(origin: ProductOrigin, collapsed: Boolean, onTog
             stateDescription = if (collapsed) "Свёрнуто" else "Развёрнуто"
         }, verticalAlignment = Alignment.CenterVertically) {
         Text(if (origin == ProductOrigin.ADD) "Своя продукция" else "Покупки", Modifier.weight(1f),
-            fontSize = 16.sp, fontWeight = FontWeight.Bold, color = black_2)
+            fontSize = 16.sp, fontWeight = FontWeight.Bold, color = fermaColors.text)
         Icon(if (collapsed) Icons.Outlined.KeyboardArrowDown else Icons.Outlined.KeyboardArrowUp,
-            null, tint = marengo)
+            null, tint = fermaColors.foreground(marengo))
     }
 }
 
@@ -221,17 +222,20 @@ private fun ColumnScope.StockSelection(
                             ProcessingIcon(row.origin)
                             val price = row.unitPrice?.takeIf { origin == ProductOrigin.EXPENSES }
                             Column(Modifier.weight(1f)) {
-                                Text(row.title, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = black_2)
-                                row.purchaseDateLabel?.let { Text(it, color = marengo, fontSize = 12.sp, lineHeight = 16.sp) }
+                                Text(row.title, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = fermaColors.text)
+                                row.purchaseDateLabel?.let { Text(it, color = fermaColors.foreground(marengo), fontSize = 12.sp, lineHeight = 16.sp) }
                                 if (price != null) Text("${price.moneyText()} ${currency.processingSymbol()}/${row.suffix.processingSymbol()}",
-                                    color = marengo, fontSize = 12.sp)
+                                    color = fermaColors.foreground(marengo), fontSize = 12.sp)
                                 if (compact) StockBalance(row, price, currency)
                             }
                             if (!compact) Column(horizontalAlignment = Alignment.End) {
                                 StockBalance(row, price, currency)
                             }
-                            Checkbox(checked, null, colors = CheckboxDefaults.colors(checkedColor = black_2,
-                                uncheckedColor = Color.LightGray, checkmarkColor = Color.White))
+                            Checkbox(checked, null, colors = CheckboxDefaults.colors(
+                                checkedColor = fermaColors.pick(black_2, fermaColors.accent),
+                                uncheckedColor = fermaColors.pick(Color.LightGray, fermaColors.inactive),
+                                checkmarkColor = fermaColors.onAccent
+                            ))
                         }
                     }
                 }
@@ -245,9 +249,9 @@ private fun ColumnScope.StockSelection(
 @Composable
 private fun StockBalance(row: ProcessingStock, price: Double?, currency: Suffix) {
     Text("${row.count.processingNumber()} ${row.suffix.processingSymbol()}",
-        fontSize = 14.sp, fontWeight = FontWeight.Bold, color = black_2)
+        fontSize = 14.sp, fontWeight = FontWeight.Bold, color = fermaColors.text)
     if (price != null) Text("${(price * row.count).moneyText()} ${currency.processingSymbol()}",
-        color = marengo, fontSize = 12.sp)
+        color = fermaColors.foreground(marengo), fontSize = 12.sp)
 }
 
 @Composable
@@ -255,20 +259,20 @@ private fun StockSummary(n: Int, reset: () -> Unit) {
     val compact = processingCompact()
     Row(Modifier.fillMaxWidth().padding(vertical = 10.dp).heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (n == 0) Text("Выберите один или несколько продуктов", color = marengo, fontSize = 13.sp)
+        if (n == 0) Text("Выберите один или несколько продуктов", color = fermaColors.foreground(marengo), fontSize = 13.sp)
         else {
-            Icon(Icons.Outlined.CheckCircle, null, Modifier.size(19.dp), tint = ProcessingGreen)
+            Icon(Icons.Outlined.CheckCircle, null, Modifier.size(19.dp), tint = processingAccent)
             val label = when {
                 n % 100 in 11..14 -> "Выбрано $n продуктов"
                 n % 10 == 1 -> "Выбран $n продукт"
                 n % 10 in 2..4 -> "Выбрано $n продукта"
                 else -> "Выбрано $n продуктов"
             }
-            Text(label, Modifier.weight(1f), color = ProcessingGreen, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-            if (!compact) TextButton(reset) { Text("Сбросить", color = marengo) }
+            Text(label, Modifier.weight(1f), color = processingAccent, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+            if (!compact) TextButton(reset) { Text("Сбросить", color = fermaColors.foreground(marengo)) }
         }
     }
-    if (compact && n > 0) TextButton(reset) { Text("Сбросить", color = marengo) }
+    if (compact && n > 0) TextButton(reset) { Text("Сбросить", color = fermaColors.foreground(marengo)) }
 }
 
 @Composable
@@ -294,8 +298,8 @@ private fun RawQuantities(
                 verticalAlignment = Alignment.CenterVertically) {
                 ProcessingIcon(item.origin)
                 Column(Modifier.weight(1f)) {
-                    Text(item.title, fontSize = 15.sp, color = black_2, fontWeight = FontWeight.Bold)
-                    Text("Остаток ${item.count.processingNumber()} $symbol", color = marengo, fontSize = 12.sp)
+                    Text(item.title, fontSize = 15.sp, color = fermaColors.text, fontWeight = FontWeight.Bold)
+                    Text("Остаток ${item.count.processingNumber()} $symbol", color = fermaColors.foreground(marengo), fontSize = 12.sp)
                 }
                 if (!compact) field(Modifier.weight(1.15f))
             }

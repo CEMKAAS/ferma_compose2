@@ -27,11 +27,10 @@ import com.zaroslikov.crm.util.today
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.feature.FermaFieldIcon
 import com.zaroslikov.desing.components.feature.FermaTextField
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.text_16
-import com.zaroslikov.desing.theme.white
 
 /**
  * Лист создания задачи: название (обязательно), срок (по умолчанию сегодня),
@@ -88,10 +87,10 @@ fun CrmTaskSheet(
                 expanded = expanded,
                 onDismissRequest = { expanded = false },
                 shape = RoundedCornerShape(14.dp),
-                containerColor = white
+                containerColor = fermaColors.card
             ) {
                 DropdownMenuItem(
-                    text = { Text(text = noClient, style = text_16, color = black_2) },
+                    text = { Text(text = noClient, style = text_16, color = fermaColors.text) },
                     onClick = {
                         clientId = null
                         expanded = false
@@ -99,7 +98,7 @@ fun CrmTaskSheet(
                 )
                 clients.forEach { client ->
                     DropdownMenuItem(
-                        text = { Text(text = client.name, style = text_16, color = black_2) },
+                        text = { Text(text = client.name, style = text_16, color = fermaColors.text) },
                         onClick = {
                             clientId = client.id
                             expanded = false
@@ -126,7 +125,10 @@ fun CrmTaskSheet(
                 .fillMaxWidth()
                 .height(52.dp),
             shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = green_6, contentColor = white)
+            colors = ButtonDefaults.buttonColors(
+                containerColor = fermaColors.pick(green_6, fermaColors.accent),
+                contentColor = fermaColors.onAccent
+            )
         ) {
             Text(text = stringResource(R.string.crm_save), style = textBold_16)
         }

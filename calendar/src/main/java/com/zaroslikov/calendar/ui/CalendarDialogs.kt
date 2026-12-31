@@ -63,6 +63,7 @@ import com.zaroslikov.desing.components.feature.FermaSwitch
 import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.components.feature.FermaTimeInput
 import com.zaroslikov.desing.components.feature.formatFieldDate
+import com.zaroslikov.desing.theme.fermaColors
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
@@ -124,7 +125,7 @@ private fun CalendarSheet(
             shouldDismissOnBackPress = !saving,
             shouldDismissOnClickOutside = !saving,
         ),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLowest,
+        containerColor = fermaColors.card,
     ) {
         Column(
             modifier = Modifier

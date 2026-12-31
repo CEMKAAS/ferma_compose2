@@ -48,8 +48,8 @@ import com.zaroslikov.domain.models.enums.FilterDate
 import com.zaroslikov.domain.models.enums.FinanceCategory
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.black_1
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.blue_1
 import com.zaroslikov.desing.theme.blue_13
 import com.zaroslikov.desing.theme.blue_14
@@ -58,11 +58,7 @@ import com.zaroslikov.desing.theme.blue_8
 import com.zaroslikov.desing.theme.blue_9
 import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_7
-import com.zaroslikov.desing.theme.grey
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.desing.theme.orang_4
@@ -107,7 +103,6 @@ import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
 import com.zaroslikov.fermacompose2.ui.elements.AdsCard
-import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.white
 
 
@@ -252,12 +247,12 @@ private fun ProductListCard(
             Text(
                 stringResource(R.string.finance_category_note_all),
                 style = text_16,
-                color = black_2
+                color = fermaColors.text
             )
             IconText(
                 number = list.size.toString(),
-                colorBackground = Color(0xFFF3F4F6),
-                colorText = dark
+                colorBackground = fermaColors.container(Color(0xFFF3F4F6)),
+                colorText = fermaColors.foreground(dark)
             )
         }
         Column(
@@ -294,7 +289,7 @@ private fun CategoryCard(
             Text(
                 stringResource(R.string.finance_category_for_category),
                 style = text_16,
-                color = black_2
+                color = fermaColors.text
             )
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -337,12 +332,12 @@ private fun CategorySlider(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 CircleShape(color)
-                Text(title, style = text_14, color = dark)
+                Text(title, style = text_14, color = fermaColors.foreground(dark))
             }
             Text(
                 price.formatNumber() + " ${stringResource(suffix.toResId())}",
                 style = text_14,
-                color = black_2
+                color = fermaColors.text
             )
         }
 
@@ -359,7 +354,7 @@ private fun CategorySlider(
             Text(
                 "${percentDouble.formatNumber()} %",
                 style = text_12,
-                color = gray_7,
+                color = fermaColors.secondaryText,
                 textAlign = TextAlign.Center,
                 /*modifier = Modifier
                     .weight(0.15f)*/
@@ -383,11 +378,11 @@ fun WarningCard(
     Card(
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(
-            containerColor = colorBackground
+            containerColor = fermaColors.container(colorBackground)
         ),
         border = BorderStroke(
             width = 1.dp,
-            color = colorBorder
+            color = fermaColors.container(colorBorder)
         )
     ) {
         Row(
@@ -400,14 +395,14 @@ fun WarningCard(
             if (colorIconBackground != null)
                 IconTransaction2(
                     icon = icon,
-                    boxColor = colorIconBackground,
-                    iconColor = colorIcon,
+                    boxColor = fermaColors.container(colorIconBackground),
+                    iconColor = fermaColors.foreground(colorIcon),
                     sizeCard = 32.dp
                 )
             else Icon(
                 painter = painterResource(icon),
                 contentDescription = null,
-                tint = colorIcon,
+                tint = fermaColors.foreground(colorIcon),
                 modifier = Modifier.size((20).dp)
             )
             Column(
@@ -415,11 +410,11 @@ fun WarningCard(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 if (title != null && colorTitle != null)
-                    Text(stringResource(title), style = text_14, color = colorTitle)
+                    Text(stringResource(title), style = text_14, color = fermaColors.foreground(colorTitle))
                 Text(
                     stringResource(text),
                     style = text_12,
-                    color = colorText,
+                    color = fermaColors.foreground(colorText),
                     textAlign = TextAlign.Justify
                 )
             }
@@ -559,8 +554,8 @@ private fun BottomSheet(
                     ) {
                         IconTransaction2(
                             icon = category.toTransactionDrawRes(),
-                            boxColor = category.toColorIconBorderSecond(),
-                            iconColor = category.toColorIconSecond(),
+                            boxColor = fermaColors.container(category.toColorIconBorderSecond()),
+                            iconColor = fermaColors.foreground(category.toColorIconSecond()),
                         )
                         Column(
                             verticalArrangement = Arrangement.Center,
@@ -569,12 +564,12 @@ private fun BottomSheet(
                             Text(
                                 currentTitleProduct,
                                 style = /*if (isEntry) text_20 else*/ text_16,
-                                color = black_1
+                                color = fermaColors.foreground(black_1)
                             )
                             /* Text(
                                  stringResource(R.string.animal_indicators_mode_edit),
                                  style = text_12,
-                                 color = gray_7
+                                 color = fermaColors.secondaryText
                              )*/
                         }
                     }
@@ -584,14 +579,14 @@ private fun BottomSheet(
                         Icon(
                             Icons.Default.Close,
                             contentDescription = null,
-                            tint = marengo
+                            tint = fermaColors.foreground(marengo)
                         )
                     }
                 }
                 HorizontalDivider(
                     modifier = Modifier.fillMaxWidth(),
                     thickness = 1.dp,
-                    color = gray_6
+                    color = fermaColors.control
                 )
                 CurrentBalanceCard(
                     currentBalance = currentBalanceProduct,
@@ -609,12 +604,12 @@ private fun BottomSheet(
                     Text(
                         stringResource(category.toTitleSecondResId()),
                         style = text_16,
-                        color = black_2
+                        color = fermaColors.text
                     )
                     IconText(
                         number = list.size.toString(),
-                        colorBackground = Color(0xFFF3F4F6),
-                        colorText = dark
+                        colorBackground = fermaColors.container(Color(0xFFF3F4F6)),
+                        colorText = fermaColors.foreground(dark)
                     )
                 }
                 Column(
@@ -661,8 +656,8 @@ private fun TransitionGroupCard(
     val priceFinal = priceAll ?: price
     val categoryNoNull = category ?: stringResource(R.string.support_text_no_category)
     val (colorPrice, positive) = when (categoryFinance) {
-        FinanceCategory.SALE, FinanceCategory.OWN_NEED -> price_green to "+"
-        else -> error_base to "-"
+        FinanceCategory.SALE, FinanceCategory.OWN_NEED -> fermaColors.foreground(price_green) to "+"
+        else -> fermaColors.error to "-"
     }
     val dateList = date.split(".")
 
@@ -699,7 +694,7 @@ private fun TransitionGroupCard(
                 IconAndTextNew(
                     iconRes = DesingR.drawable.baseline_calendar_month_24,
                     valueString = "${dateList[0]} ${stringResource(monthToResString(dateList[1].toInt()))} ${dateList[2]}",
-                    iconColor = grey
+                    iconColor = fermaColors.inactive
                 )
                 statusWriteOff?.let { status ->
                     val (iconRes, valueString) = if (status)
@@ -709,7 +704,7 @@ private fun TransitionGroupCard(
                     IconAndTextNew(
                         iconRes = iconRes,
                         valueString = stringResource(valueString),
-                        iconColor = if (status) violet_1 else error_base,
+                        iconColor = if (status) fermaColors.purple else fermaColors.error,
                     )
                 }
                 IconAndTextNew(
@@ -717,13 +712,13 @@ private fun TransitionGroupCard(
                     valueString = "${price.formatNumber()} " +
                             "${stringResource(priceSuffix.toResId())}/" +
                             stringResource(suffix.toResId()),
-                    iconColor = grey
+                    iconColor = fermaColors.inactive
                 )
                 buyer?.let {
                     IconAndTextNew(
                         iconRes = R.drawable.baseline_person_24,
                         valueString = it,
-                        iconColor = grey
+                        iconColor = fermaColors.inactive
                     )
                 }
             }
@@ -749,7 +744,7 @@ private fun BalanceStructureCard(
             Text(
                 stringResource(R.string.finance_category_balance_structure),
                 style = text_16,
-                color = black_2
+                color = fermaColors.text
             )
             Column(
                 verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -774,7 +769,7 @@ private fun BalanceStructureCard(
                     price = scrap,
                     suffix = suffix
                 )
-                HorizontalDivider(thickness = 1.dp, color = grey_2)
+                HorizontalDivider(thickness = 1.dp, color = fermaColors.border)
                 FinanceCategoryCard(
                     category = FinanceCategory.PROFIT,
                     price = profit,
@@ -799,7 +794,7 @@ private fun FinanceCategoryCard(
     Card(
         shape = RoundedCornerShape(14.dp),
         colors = CardDefaults.cardColors(
-            containerColor = category.toColorIconBorderSecond()
+            containerColor = fermaColors.container(category.toColorIconBorderSecond())
         )
     ) {
         Row(
@@ -816,15 +811,15 @@ private fun FinanceCategoryCard(
             ) {
                 IconTransaction2(
                     icon = category.toDrawRes(),
-                    boxColor = category.toBorderCard(),
-                    iconColor = category.toColorIconSecond()
+                    boxColor = fermaColors.container(category.toBorderCard()),
+                    iconColor = fermaColors.foreground(category.toColorIconSecond())
                 )
-                Text(stringResource(category.toTitleSecondResId()), style = text_16, color = dark)
+                Text(stringResource(category.toTitleSecondResId()), style = text_16, color = fermaColors.foreground(dark))
             }
             Text(
                 "$positive${price.formatNumber()} ${stringResource(suffix.toResId())}",
                 style = text_16,
-                color = category.toColorIconSecond()
+                color = fermaColors.foreground(category.toColorIconSecond())
             )
         }
     }

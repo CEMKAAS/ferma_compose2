@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
@@ -33,6 +34,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import com.zaroslikov.desing.components.CardFieldNew
+import com.zaroslikov.desing.components.feature.FermaAdaptiveRow
 import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.components.feature.FermaCardVariant
 import com.zaroslikov.desing.theme.FermaCompose2Theme
@@ -44,6 +46,49 @@ import org.junit.Test
 
 class FermaCardTest {
     @get:Rule val compose = createComposeRule()
+
+    @Test
+    fun cardsKeepBothColumnsAtNormalScaleAndStackAtDoubleScale() {
+        val fontScale = mutableStateOf(1f)
+        val widths = listOf(320, 360)
+        compose.setContent {
+            FermaCompose2Theme(darkTheme = true) {
+                val density = Density(LocalDensity.current.density, fontScale.value)
+                CompositionLocalProvider(LocalDensity provides density) {
+                    Column {
+                        widths.forEach { screen ->
+                            // На каждую сторону приходится 16 dp снаружи и 20 dp внутри карточки.
+                            Column(Modifier.width((screen - 72).dp)) {
+                                FermaAdaptiveRow(
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                                    equalHeight = true
+                                ) {
+                                    Spacer(Modifier.weight(1f).height(20.dp).testTag("left-$screen"))
+                                    Spacer(Modifier.weight(1f).height(20.dp).testTag("right-$screen"))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        fun bounds(tag: String) = compose.onNodeWithTag(tag).assertIsDisplayed()
+            .fetchSemanticsNode().boundsInRoot
+        widths.forEach { screen ->
+            val left = bounds("left-$screen")
+            val right = bounds("right-$screen")
+            assertEquals(left.top, right.top, 1f)
+            assertTrue(right.left > left.right)
+        }
+        compose.runOnIdle { fontScale.value = 2f }
+        widths.forEach { screen ->
+            val top = bounds("left-$screen")
+            val bottom = bounds("right-$screen")
+            assertEquals(top.left, bottom.left, 1f)
+            assertTrue(bottom.top > top.bottom)
+            assertEquals(top.width, bottom.width, 1f)
+        }
+    }
 
     @Test
     fun defaultCardUsesTwentyDpInsetsAndKeepsSectionsSeparate() {
@@ -65,7 +110,7 @@ class FermaCardTest {
     fun sampleCardsShowTheirOwnPaletteAndOnlyInteractiveCardsHandleClicks() {
         var clicks = 0
         compose.setContent {
-            FermaCompose2Theme {
+            FermaCompose2Theme(darkTheme = false) {
                 FlowRow(
                     modifier = Modifier.testTag("samples").background(Color.White).padding(24.dp),
                     horizontalArrangement = Arrangement.spacedBy(52.dp),
@@ -104,6 +149,33 @@ class FermaCardTest {
     }
 
     @Test
+    fun graphiteChangesNeutralAndWarningCardsButKeepsTheGradientAndWhiteText() {
+        val dark = mutableStateOf(false)
+        compose.setContent {
+            FermaCompose2Theme(darkTheme = dark.value) {
+                Column {
+                    FermaCard("Объём", "12 л", Modifier.testTag("base"))
+                    FermaCard("Удой", "84 л", Modifier.testTag("gradient"), FermaCardVariant.Gradient)
+                    FermaCard(null, "Мало корма", variant = FermaCardVariant.Warning)
+                }
+            }
+        }
+        fun sample(tag: String): Color {
+            val pixels = compose.onNodeWithTag(tag).captureToImage().toPixelMap()
+            return pixels[pixels.width * 3 / 4, pixels.height / 2]
+        }
+        val gradient = sample("gradient")
+        compose.runOnIdle { dark.value = true }
+        assertEquals(Color(0xFF252525), sample("base"))
+        assertEquals(Color(0xFFF5F5F5), layout("Объём").layoutInput.style.color)
+        assertEquals(Color(0xFFBDBDBD), layout("12 л").layoutInput.style.color)
+        assertEquals(Color(0xFFFFB766), layout("Мало корма").layoutInput.style.color)
+        assertEquals(gradient, sample("gradient"))
+        assertEquals(Color.White, layout("Удой").layoutInput.style.color)
+        assertEquals(Color.White, layout("84 л").layoutInput.style.color)
+    }
+
+    @Test
     fun warningWithoutTitleWrapsLargeTextOnNarrowScreens() {
         val message = "Сена хватит ещё на 2 дня. Проверьте остатки на складе."
         compose.setContent {
@@ -122,7 +194,7 @@ class FermaCardTest {
     @Test
     fun recordStripeDoesNotTurnIntoAFullBackgroundWhenClickIsAbsent() {
         compose.setContent {
-            FermaCompose2Theme {
+            FermaCompose2Theme(darkTheme = false) {
                 Column {
                     val colors = listOf(Color.Red, Color.Blue)
                     CardFieldNew(Modifier.testTag("static"), colors = colors) { Text("Запись") }

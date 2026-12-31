@@ -22,11 +22,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.DialogWindowProvider
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.repository.FeedBatch
 import com.zaroslikov.fermacompose2.R
 
 private const val ActionsTitle = "Действия с кормом"
-private val ActionBand = Color(0xFFF4F6F7)
+private val ActionBand: Color @Composable get() = fermaColors.pick(Color(0xFFF4F6F7), fermaColors.control)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -46,12 +47,12 @@ internal fun FeedActions(batch: FeedBatch, vm: FeedViewModel, give: () -> Unit) 
         sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
         sheetMaxWidth = 560.dp,
         shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
-        containerColor = Color.White,
+        containerColor = fermaColors.card,
         contentColor = FeedInk,
         scrimColor = Color.Black.copy(alpha = .38f),
         dragHandle = {
             Spacer(Modifier.padding(vertical = 13.dp).size(28.dp, 4.dp)
-                .background(Color(0xFF444444), RoundedCornerShape(2.dp)))
+                .background(fermaColors.pick(Color(0xFF444444), fermaColors.inactive), RoundedCornerShape(2.dp)))
         }
     ) {
         // The modal already draws its scrim over the feed details dialog.
@@ -73,7 +74,8 @@ internal fun FeedActions(batch: FeedBatch, vm: FeedViewModel, give: () -> Unit) 
                 ActionDivider()
             }
             ActionRow("Изменить корм", if (isMix) "Состав и вес кормосмеси" else "Продукт и вес",
-                Icons.Outlined.Edit, Color(0xFF255DE0), Color(0xFFE7F1FF)) {
+                Icons.Outlined.Edit, fermaColors.pick(Color(0xFF255DE0), FeedKind.Buy.tint),
+                fermaColors.pick(Color(0xFFE7F1FF), FeedKind.Buy.surface)) {
                 close()
                 vm.open(FeedAction.EDIT_RECIPE, batch)
             }
@@ -81,14 +83,16 @@ internal fun FeedActions(batch: FeedBatch, vm: FeedViewModel, give: () -> Unit) 
                 ActionDivider()
                 when {
                     schedule == null -> ActionRow("Приостановить выдачу", "Установлен ручной режим",
-                        Icons.Outlined.PauseCircleOutline, Color(0xFF74818C), ActionBand, onClick = null)
+                        Icons.Outlined.PauseCircleOutline, fermaColors.pick(Color(0xFF74818C), fermaColors.inactive),
+                        ActionBand, onClick = null)
                     schedule.paused -> ActionRow("Возобновить выдачу", "Вернуть прежнее расписание",
                         Icons.Outlined.PlayCircleOutline, FeedGreen, FeedKind.Own.surface) {
                         close()
                         vm.savePlan(batch.id, schedule.copy(paused = false))
                     }
                     else -> ActionRow("Приостановить выдачу", "Остановить выдачу по расписанию",
-                        Icons.Outlined.PauseCircleOutline, Color(0xFF7042CC), Color(0xFFF1EBFF)) {
+                        Icons.Outlined.PauseCircleOutline, fermaColors.pick(Color(0xFF7042CC), FeedKind.Time.tint),
+                        fermaColors.pick(Color(0xFFF1EBFF), FeedKind.Time.surface)) {
                         close()
                         vm.savePlan(batch.id, schedule.copy(paused = true))
                     }
@@ -97,7 +101,8 @@ internal fun FeedActions(batch: FeedBatch, vm: FeedViewModel, give: () -> Unit) 
             if (batch.ingredients.isNotEmpty()) {
                 ActionDivider()
                 ActionRow("Приготовить повторно", "Создать партию по этому рецепту",
-                    ImageVector.vectorResource(R.drawable.feed_repeat), Color(0xFF008F85), Color(0xFFDEF6F4)) {
+                    ImageVector.vectorResource(R.drawable.feed_repeat), fermaColors.pick(Color(0xFF008F85), FeedGreen),
+                    fermaColors.pick(Color(0xFFDEF6F4), FeedKind.Own.surface)) {
                     close()
                     vm.open(FeedAction.RECIPE, batch)
                 }
@@ -112,7 +117,7 @@ internal fun FeedActions(batch: FeedBatch, vm: FeedViewModel, give: () -> Unit) 
                 ActionDivider()
             }
             ActionRow("Удалить", "Отменить выдачи и вернуть сырьё", Icons.Outlined.DeleteOutline,
-                Color(0xFFC32034), FeedKind.Error.surface, destructive = true) {
+                fermaColors.pick(Color(0xFFC32034), fermaColors.error), FeedKind.Error.surface, destructive = true) {
                 close()
                 vm.open(FeedAction.DELETE, batch)
             }

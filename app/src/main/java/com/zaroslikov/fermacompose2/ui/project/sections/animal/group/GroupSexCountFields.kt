@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.feature.FermaFieldPair
 import com.zaroslikov.desing.components.feature.FermaTextField
-import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.fermacompose2.R
@@ -48,7 +48,7 @@ fun GroupSexCountFields(
             first = { SexCountField(it, R.string.animal_group_females, infoRes, females, onFemalesChange) },
             second = { SexCountField(it, R.string.animal_group_males, infoRes, males, onMalesChange) }
         )
-        if (isError) Text(stringResource(errorRes), style = text_12, color = error_base)
+        if (isError) Text(stringResource(errorRes), style = text_12, color = fermaColors.error)
     }
 }
 

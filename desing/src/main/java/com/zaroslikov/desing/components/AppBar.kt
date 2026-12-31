@@ -21,6 +21,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_6
 
 @Composable
@@ -69,6 +70,6 @@ fun TopAppBarBack(
             }
         )
         if (isHorizontalDriver)
-            HorizontalDivider(thickness = 1.dp, color = gray_6)
+            HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_6, fermaColors.border))
     }
 }

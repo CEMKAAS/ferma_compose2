@@ -14,13 +14,13 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import com.zaroslikov.desing.components.feature.FermaJournalHeader
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.nunitoWithWeights
 import com.zaroslikov.domain.repository.*
 import com.zaroslikov.fermacompose2.R
@@ -41,8 +41,8 @@ internal fun FeedScreen(vm: FeedViewModel = hiltViewModel()) {
         }
         return
     }
-    val colors = MaterialTheme.colorScheme.copy(primary = FeedGreen, surface = Color.White, onSurface = FeedInk,
-        onSurfaceVariant = FeedMuted, surfaceContainer = Color.White, surfaceContainerHigh = Color.White)
+    val colors = MaterialTheme.colorScheme.copy(primary = FeedGreen, surface = fermaColors.card, onSurface = FeedInk,
+        onSurfaceVariant = FeedMuted, surfaceContainer = fermaColors.card, surfaceContainerHigh = fermaColors.card)
     val typography = MaterialTheme.typography
     val feedTypography = remember(typography) {
         fun androidx.compose.ui.text.TextStyle.feedStyle() = copy(fontFamily = nunitoWithWeights, letterSpacing = 0.sp)
@@ -100,7 +100,7 @@ private fun FeedContent(ui: FeedUi, vm: FeedViewModel) {
         history = true
         vm.open()
     }
-    Box(Modifier.fillMaxSize().background(Color.White), contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxSize().background(fermaColors.background), contentAlignment = Alignment.TopCenter) {
         Box(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
             Column(Modifier.fillMaxSize()) {
                 FermaJournalHeader(
@@ -148,7 +148,7 @@ private fun FeedContent(ui: FeedUi, vm: FeedViewModel) {
                     .clickable(enabled = !vm.busy, role = androidx.compose.ui.semantics.Role.Button) {
                         vm.open(FeedAction.RECIPE)
                     }, Alignment.Center) {
-                    Icon(Icons.Outlined.Add, "Добавить корм", tint = Color.White)
+                    Icon(Icons.Outlined.Add, "Добавить корм", tint = fermaColors.onAccent)
                 }
             }
         }

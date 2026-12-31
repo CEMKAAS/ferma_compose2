@@ -31,7 +31,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.TodoListIcon
@@ -98,9 +98,9 @@ internal fun TodoTaskListLabel(title: String, icon: TodoListIcon, style: TextSty
         Icon(
             imageVector = icon.imageVector(),
             contentDescription = null,
-            tint = gray_7,
+            tint = fermaColors.secondaryText,
             modifier = Modifier.size(14.dp)
         )
-        Text(text = title, style = style, color = gray_7, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text = title, style = style, color = fermaColors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }

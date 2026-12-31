@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.DomainAnimalTable.DomainAnimalWithCount
 import com.zaroslikov.domain.models.enums.AppIcon
 import com.zaroslikov.domain.models.enums.Suffix
@@ -154,7 +155,7 @@ fun MergeAnimalsBottomSheet(
             Text(
                 text = stringResource(R.string.animal_group_merge_no_candidates),
                 style = text_14,
-                color = marengo,
+                color = fermaColors.foreground(marengo),
                 modifier = Modifier.padding(bottom = 16.dp)
             )
             return@BaseBottomSheet
@@ -268,7 +269,7 @@ private fun MergeCandidateRow(
                                 stringResource(candidate.countSuffix.toResId())
                     else candidate.type,
                     style = text_14,
-                    color = marengo,
+                    color = fermaColors.foreground(marengo),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )

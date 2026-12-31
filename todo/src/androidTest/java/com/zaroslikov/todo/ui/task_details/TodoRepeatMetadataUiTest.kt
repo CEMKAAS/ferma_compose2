@@ -1,9 +1,12 @@
 package com.zaroslikov.todo.ui.task_details
 
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import com.zaroslikov.desing.theme.FermaCompose2Theme
 import com.zaroslikov.desing.theme.error_base
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_shamrock
@@ -48,6 +51,26 @@ class TodoRepeatMetadataUiTest {
         } }
         assertColor(compose.onNodeWithContentDescription("Повтор"), gray_7)
         assertColor(compose.onNodeWithText("Каждую неделю"), gray_7)
+    }
+    @Test fun changingThemeUpdatesOverdueAndCompletedRepeatColors() {
+        val dark = mutableStateOf(false)
+        val done = mutableStateOf(false)
+        compose.setContent {
+            FermaCompose2Theme(darkTheme = dark.value) {
+                TodoRepeatMetadata(task, done.value, now = LocalDateTime.of(2026, 11, 14, 12, 0))
+            }
+        }
+        val icon = compose.onNodeWithContentDescription("Повтор")
+        val label = compose.onNodeWithText("Каждую неделю")
+        assertColor(label, error_base)
+        compose.runOnIdle { dark.value = true }
+        assertColor(icon, Color(0xFFFF998F))
+        assertColor(label, Color(0xFFFF998F))
+        compose.runOnIdle { done.value = true }
+        assertColor(icon, Color(0xFFBDBDBD))
+        assertColor(label, Color(0xFFBDBDBD))
+        compose.runOnIdle { dark.value = false }
+        assertColor(label, gray_7)
     }
     @Test fun sharedListRowIncludesRepeatMetadata() {
         compose.setContent { MaterialTheme {

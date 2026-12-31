@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.table.DomainProjectTable
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.black_1
@@ -78,7 +79,7 @@ fun IncubatorChicksBottomSheet(
                 Text(
                     stringResource(R.string.incubator_chicks_existing_project),
                     style = text_14,
-                    color = dark,
+                    color = fermaColors.foreground(dark),
                     modifier = Modifier.padding(top = 8.dp)
                 )
                 projects.forEach { project ->
@@ -103,7 +104,7 @@ private fun ChoiceCard(
 ) {
     BorderCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = ghostly_white,
+        containerColor = fermaColors.pick(ghostly_white, fermaColors.control),
         padding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
         onClick = onClick
     ) {
@@ -111,7 +112,7 @@ private fun ChoiceCard(
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = null,
-                tint = green_shamrock,
+                tint = fermaColors.accent,
                 modifier = Modifier.size(22.dp)
             )
             Spacer(Modifier.width(12.dp))
@@ -119,12 +120,12 @@ private fun ChoiceCard(
                 Text(
                     title,
                     style = text_14,
-                    color = black_1,
+                    color = fermaColors.foreground(black_1),
                     lineHeight = 20.sp,
                     fontWeight = FontWeight.Medium
                 )
                 if (subtitle.isNotBlank())
-                    Text(subtitle, style = text_12, color = dark)
+                    Text(subtitle, style = text_12, color = fermaColors.foreground(dark))
             }
         }
     }

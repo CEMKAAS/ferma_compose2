@@ -13,7 +13,8 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.zaroslikov.desing.theme.white
+import com.zaroslikov.desing.theme.fermaColors
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.SectionDialogBars
 
 internal enum class BatchPage {
     JOURNAL, CREATE, CREATED, DETAILS, HISTORY, RECEIVE, RECEIVED, DEADLINES, PRICES, NOTE,
@@ -75,7 +76,8 @@ internal fun RecyclingScreen(
         onDismissRequest = ::back,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {
-        Surface(modifier = Modifier.fillMaxSize(), color = white) {
+        SectionDialogBars()
+        Surface(modifier = Modifier.fillMaxSize(), color = fermaColors.background) {
             Box(Modifier.fillMaxSize().safeDrawingPadding().imePadding(), contentAlignment = Alignment.TopCenter) {
                 Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
                     if (state == null) {
@@ -177,7 +179,7 @@ internal fun RecyclingScreen(
 
 @Composable
 private fun LoadingProcessing() {
-    Box(Modifier.fillMaxSize().background(white), contentAlignment = Alignment.Center) {
-        CircularProgressIndicator(color = ProcessingGreen)
+    Box(Modifier.fillMaxSize().background(fermaColors.background), contentAlignment = Alignment.Center) {
+        CircularProgressIndicator(color = processingAccent)
     }
 }

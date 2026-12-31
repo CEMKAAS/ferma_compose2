@@ -67,27 +67,22 @@ import com.zaroslikov.desing.components.IconFinance
 import com.zaroslikov.desing.components.IconText
 import com.zaroslikov.desing.components.TextLine
 import com.zaroslikov.desing.theme.black_1
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.black_3
 import com.zaroslikov.desing.theme.blue_1
-import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_1
 import com.zaroslikov.desing.theme.green_2
 import com.zaroslikov.desing.theme.green_3
 import com.zaroslikov.desing.theme.green_4
 import com.zaroslikov.desing.theme.green_g_1
 import com.zaroslikov.desing.theme.green_g_2
-import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.theme.price_green
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.textBold_20
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.text_20
-import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.white
 import com.zaroslikov.domain.models.dto.shared.DomainCountSuffix
 import com.zaroslikov.domain.models.enums.ProductOrigin
@@ -157,7 +152,7 @@ fun CardFinanceNew(
                 Text(
                     text = stringResource(titleRes),
                     style = text_12,
-                    color = Color(0x80FFFFFF)
+                    color = fermaColors.pick(Color(0x80FFFFFF), Color.White)
                 )
             }
             Text(
@@ -169,7 +164,7 @@ fun CardFinanceNew(
                 Text(
                     text = stringResource(it),
                     style = text_12,
-                    color = Color(0x70FFFFFF)
+                    color = fermaColors.pick(Color(0x70FFFFFF), Color.White)
                 )
             }
         }
@@ -338,20 +333,20 @@ fun DetailProductCardNew(
             }
             recyclingSource?.invoke()
             purchaseFeedLabel?.let {
-                IconAndTextNew(iconRes = R.drawable.feed_bowl, valueString = it, iconColor = green_shamrock)
+                IconAndTextNew(iconRes = R.drawable.feed_bowl, valueString = it, iconColor = fermaColors.accent)
             }
             if (recyclingTitle != null)
                 IconAndTextNew(
                     iconRes = R.drawable.baseline_autorenew_24,
                     valueString = if (recyclingContent != null) stringResource(R.string.write_off_type_recycling)
                     else stringResource(R.string.recycling_label, recyclingTitle),
-                    iconColor = green_shamrock,
+                    iconColor = fermaColors.accent,
                 )
             else if (isFeedWriteOff)
                 IconAndTextNew(
                     iconRes = R.drawable.feed_bowl,
                     valueString = stringResource(R.string.write_off_type_feed),
-                    iconColor = green_shamrock,
+                    iconColor = fermaColors.accent,
                 )
             else statusWriteOff?.let { status ->
                 val (iconRes, valueString) = if (status)
@@ -361,7 +356,7 @@ fun DetailProductCardNew(
                 IconAndTextNew(
                     iconRes = iconRes,
                     valueString = stringResource(valueString),
-                    iconColor = if (status) violet_1 else error_base,
+                    iconColor = if (status) fermaColors.purple else fermaColors.error,
                 )
             }
             productOrigin?.let {
@@ -451,32 +446,32 @@ private fun SliderFood(
             IconAndTextNew(
                 iconRes = R.drawable.weight_24dp_000000_fill0_wght400_grad0_opsz24,
                 valueString = "${weightAll.formatNumber()} ${stringResource(weightSuffix.toResId())}",
-                iconColor = blue_1,
+                iconColor = fermaColors.foreground(blue_1),
                 iconSize = 14.dp,
-                textColor = black_2,
+                textColor = fermaColors.text,
                 textStyle = text_12
             )
             IconAndTextNew(
                 iconRes = R.drawable.outline_restaurant_24,
                 valueString = "${feedFood.formatNumber()} ${stringResource(feedFoodSuffix.toResId())}",
-                iconColor = green_shamrock,
+                iconColor = fermaColors.accent,
                 iconSize = 14.dp,
-                textColor = black_2,
+                textColor = fermaColors.text,
                 textStyle = text_12
             )
             IconAndTextNew(
                 iconRes = R.drawable.baseline_access_time_24,
                 valueString = "${daysEnd.formatNumber()} ${stringResource(R.string.expenses_screen_days)}",
-                iconColor = violet_1,
+                iconColor = fermaColors.purple,
                 iconSize = 14.dp,
-                textColor = black_2,
+                textColor = fermaColors.text,
                 textStyle = text_12
             )
         }
         BaseSlider(
             modifier = Modifier,
             percentFloat = percentFloat,
-            color = black_3,
+            color = fermaColors.foreground(black_3),
         )
     }
 }
@@ -558,13 +553,13 @@ fun BrieflyCountCardNew(
                         Text(
                             text = "${rowCount.formatNumber()} ${stringResource(R.string.briefly_card_row)}",
                             style = text_12,
-                            color = gray_7
+                            color = fermaColors.secondaryText
                         )
                     }
                     Icon(
                         painterResource(R.drawable.outline_keyboard_arrow_right_24),
                         contentDescription = null,
-                        tint = grey
+                        tint = fermaColors.inactive
                     )
                 }
             }
@@ -578,7 +573,7 @@ fun AnimalFoodClips(
 ) {
     BorderCard(
         borderColor = green_3,
-        containerColor = green_g_1,
+        containerColor = fermaColors.container(green_g_1),
         shape = RoundedCornerShape(99.dp),
         padding = PaddingValues(vertical = 4.dp, horizontal = 8.dp)
     ) {
@@ -589,10 +584,10 @@ fun AnimalFoodClips(
             Icon(
                 painter = painterResource(R.drawable.baseline_pets_24),
                 contentDescription = null,
-                tint = green_shamrock,
+                tint = fermaColors.accent,
                 modifier = Modifier.size(12.dp)
             )
-            Text(nameAnimal, style = text_12, color = green_2)
+            Text(nameAnimal, style = text_12, color = fermaColors.foreground(green_2))
         }
     }
 }
@@ -659,7 +654,7 @@ fun NoteColorCard(
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
-            containerColor = ghostly_white
+            containerColor = fermaColors.pick(ghostly_white, fermaColors.control)
         ),
         shape = RoundedCornerShape(10.dp)
     ) {
@@ -700,9 +695,9 @@ fun CardIndicationChange(
     suffix: Suffix,
 ) {
     CardClips(
-        colorBackground = green_g_2,
-        colorBorder = green_1,
-        colorText = green_2,
+        colorBackground = fermaColors.container(green_g_2),
+        colorBorder = fermaColors.container(green_1),
+        colorText = fermaColors.foreground(green_2),
         value = "$value ${stringResource(suffix.toResId())}",
     )
 }
@@ -774,10 +769,10 @@ fun ProductKillInfoCard(
             ) {
                 IconText(
                     number = number.toString(),
-                    colorBackground = green_4,
-                    colorText = green_2
+                    colorBackground = fermaColors.container(green_4),
+                    colorText = fermaColors.foreground(green_2)
                 )
-                Text(name, style = text_14, color = black_1)
+                Text(name, style = text_14, color = fermaColors.foreground(black_1))
             }
 
             CountColorCard(
@@ -814,10 +809,10 @@ fun ProductKillInfoCard(
             ) {
                 IconText(
                     number = number.toString(),
-                    colorBackground = green_4,
-                    colorText = green_2
+                    colorBackground = fermaColors.container(green_4),
+                    colorText = fermaColors.foreground(green_2)
                 )
-                Text(name, style = text_14, color = black_1)
+                Text(name, style = text_14, color = fermaColors.foreground(black_1))
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -927,7 +922,7 @@ fun AdsCard(
                     clip = false
                 )
                 .background(
-                    color = white,
+                    color = fermaColors.card,
                     shape = RoundedCornerShape(14.dp)
                 )
 //            .padding(vertical = 15.dp, horizontal = 20.dp) // внешний отступ карточки

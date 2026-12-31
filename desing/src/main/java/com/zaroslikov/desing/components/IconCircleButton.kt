@@ -11,11 +11,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.theme.fermaColors
 
 @Composable
 fun IconCircleButton(
     @DrawableRes iconRes: Int,
-    iconColor: Color = Color.Black,
+    iconColor: Color = fermaColors.pick(Color.Black, fermaColors.text),
     onClick: () -> Unit
 ) {
     IconButton(

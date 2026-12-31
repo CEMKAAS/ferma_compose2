@@ -5,8 +5,7 @@ import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.white
+import com.zaroslikov.desing.theme.fermaColors
 
 /** Для включения одного параметра. В кликабельной строке обработчик остаётся у самой строки. */
 @Composable
@@ -15,7 +14,7 @@ fun FermaSwitch(
     onCheckedChange: ((Boolean) -> Unit)?,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    accent: Color = green_shamrock
+    accent: Color = fermaColors.accent
 ) {
     Switch(
         checked = checked,
@@ -23,12 +22,12 @@ fun FermaSwitch(
         modifier = modifier,
         enabled = enabled,
         colors = SwitchDefaults.colors(
-            checkedThumbColor = white,
+            checkedThumbColor = fermaColors.onAccent,
             checkedTrackColor = accent,
             checkedBorderColor = accent,
             uncheckedThumbColor = FieldStyle.icon,
             uncheckedTrackColor = FieldStyle.track,
-            uncheckedBorderColor = Color(0xFFD6E1E2)
+            uncheckedBorderColor = fermaColors.pick(Color(0xFFD6E1E2), fermaColors.border)
         )
     )
 }

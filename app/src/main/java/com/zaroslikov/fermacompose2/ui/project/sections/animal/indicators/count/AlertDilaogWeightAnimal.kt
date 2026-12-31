@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.dark
@@ -63,7 +64,7 @@ fun AlertDialogWeightAnimal(
     AlertDialogStandard(
         titleRes = R.string.animal_count_screen_weight_animals,
         iconRes = R.drawable.weight_24dp_000000_fill0_wght400_grad0_opsz24,
-        titleBackgroundColor = red_3,
+        titleBackgroundColor = fermaColors.container(red_3),
         onDismissRequest = onDismissRequest,
         onClick = {
             val result = if (checked) totalWeight.toConvertZeroDouble() else total
@@ -110,7 +111,7 @@ private fun IndividualCheckedBox(
         Text(
             stringResource(R.string.animal_count_screen_weight_enter),
             style = text_14,
-            color = marengo
+            color = fermaColors.foreground(marengo)
         )
         Row(
             verticalAlignment = Alignment.CenterVertically,
@@ -124,7 +125,7 @@ private fun IndividualCheckedBox(
             Text(
                 text = stringResource(R.string.animal_count_screen_weight_individual),
                 style = text_14,
-                color = marengo,
+                color = fermaColors.foreground(marengo),
             )
         }
     }
@@ -135,7 +136,7 @@ private fun WeightAnimalList(weights: SnapshotStateList<String>, weightSuffix: S
     Text(
         stringResource(R.string.animal_count_screen_weight_every_animal),
         style = text_14,
-        color = marengo
+        color = fermaColors.foreground(marengo)
     )
     weights.forEachIndexed { index, weight ->
         Row(
@@ -143,7 +144,7 @@ private fun WeightAnimalList(weights: SnapshotStateList<String>, weightSuffix: S
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text("${index + 1}.", style = text_14, color = marengo)
+            Text("${index + 1}.", style = text_14, color = fermaColors.foreground(marengo))
             OutlinedNumberNew(
                 value = weight,
                 onValueChange = { weights[index] = it },
@@ -162,8 +163,8 @@ private fun WeightAnimalList(weights: SnapshotStateList<String>, weightSuffix: S
 private fun FinalWeightCard(checked: Boolean, totalWeight: String, total: Double) {
     if (!checked)
         BorderCard(
-            containerColor = green_g_1,
-            borderColor = green_1,
+            containerColor = fermaColors.container(green_g_1),
+            borderColor = fermaColors.pick(green_1, fermaColors.border),
             padding = PaddingValues(13.dp)
         ) {
             Row(
@@ -171,12 +172,12 @@ private fun FinalWeightCard(checked: Boolean, totalWeight: String, total: Double
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                Text(stringResource(R.string.card_all), style = text_14, color = dark)
+                Text(stringResource(R.string.card_all), style = text_14, color = fermaColors.foreground(dark))
                 Text(
                     if (checked) totalWeight else total.formatNumber(false) +
                             " ${stringResource(Suffix.KILOGRAM.toResId())}",
                     style = text_16,
-                    color = green_2
+                    color = fermaColors.foreground(green_2)
                 )
             }
         }
@@ -185,14 +186,14 @@ private fun FinalWeightCard(checked: Boolean, totalWeight: String, total: Double
 @Composable
 private fun WarningWeightCard() {
     BorderCard(
-        containerColor = red_11,
-        borderColor = red_15,
+        containerColor = fermaColors.container(red_11),
+        borderColor = fermaColors.pick(red_15, fermaColors.border),
         padding = PaddingValues(13.dp)
     ) {
         Text(
             stringResource(R.string.animal_count_screen_warning_text_weight),
             style = text_12,
-            color = red_14
+            color = fermaColors.foreground(red_14)
         )
     }
 }

@@ -31,6 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.IndicationStatus
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
@@ -44,7 +45,6 @@ import com.zaroslikov.desing.theme.blue_9
 import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.ghostly_white
 import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_1
 import com.zaroslikov.desing.theme.green_2
 import com.zaroslikov.desing.theme.green_g_2
@@ -480,11 +480,11 @@ fun BaseDetailsAnimalIndication(
     HorizontalDivider(
         modifier = Modifier.fillMaxWidth(),
         thickness = 1.dp,
-        color = gray_6
+        color = fermaColors.pick(gray_6, fermaColors.border)
     )
     Column(
         modifier = Modifier
-            .background(color = ghostly_white)
+            .background(color = fermaColors.container(ghostly_white))
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -506,7 +506,7 @@ fun BaseDetailsAnimalIndication(
                         Text(
                             stringResource(R.string.animal_card_screen_kill_add_product),
                             style = text_14,
-                            color = marengo
+                            color = fermaColors.foreground(marengo)
                         )
                         productKill.forEachIndexed { index, productKill ->
                             ProductKillInfoCard(
@@ -526,7 +526,7 @@ fun BaseDetailsAnimalIndication(
             HorizontalDivider(
                 modifier = Modifier.fillMaxWidth(),
                 thickness = 1.dp,
-                color = gray_6
+                color = fermaColors.pick(gray_6, fermaColors.border)
             )
         if (note.isNotEmpty())
             Column(
@@ -535,11 +535,11 @@ fun BaseDetailsAnimalIndication(
                 Text(
                     text = stringResource(R.string.animal_indicators_note),
                     style = text_14,
-                    color = marengo
+                    color = fermaColors.foreground(marengo)
                 )
                 Text(
                     text = note,
-                    color = dark,
+                    color = fermaColors.foreground(dark),
                     style = text_14,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -564,13 +564,13 @@ fun HeadingIndicators(
             text = stringResource(titleRes),
             style = textBold_18,
             textAlign = TextAlign.Center,
-            color = marengo
+            color = fermaColors.foreground(marengo)
         )
         Text(
             text = stringResource(if (isVaccination) R.string.count_screen_title else R.string.outlined_text_date),
             style = textBold_18,
             textAlign = TextAlign.Center,
-            color = marengo
+            color = fermaColors.foreground(marengo)
         )
     }
 }
@@ -640,12 +640,12 @@ fun CardIndicationChange(
         Text(
             text = titleRes,
             style = text_14,
-            color = marengo
+            color = fermaColors.foreground(marengo)
         )
         CardClips(
-            colorBackground = colors.first,
-            colorBorder = colors.second,
-            colorText = colors.third,
+            colorBackground = fermaColors.container(colors.first),
+            colorBorder = fermaColors.pick(colors.second, fermaColors.border),
+            colorText = fermaColors.foreground(colors.third),
             value = string,
         )
     }
@@ -674,12 +674,12 @@ fun CardVaccinationDate(
         Text(
             string,
             style = text_12,
-            color = gray_7
+            color = fermaColors.secondaryText
         )
         CardClips(
-            colorBackground = colors.first,
-            colorBorder = colors.second,
-            colorText = colors.third,
+            colorBackground = fermaColors.container(colors.first),
+            colorBorder = fermaColors.pick(colors.second, fermaColors.border),
+            colorText = fermaColors.foreground(colors.third),
             value = date,
         )
     }

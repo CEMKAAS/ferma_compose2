@@ -21,8 +21,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.ghostly_white
 import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.components.BaseBottomSheet
@@ -117,7 +117,7 @@ fun TemplateCard(
     pin: Boolean,
     isMultiProject: Boolean,
     iconColor: Color,
-    iconBorderColor: Color = ghostly_white,
+    iconBorderColor: Color = fermaColors.pick(ghostly_white, fermaColors.control),
     onClick: (() -> Unit)? = null,
     onPinnedClick: () -> Unit = {},
     onUnpinnedClick: () -> Unit = {},
@@ -164,24 +164,24 @@ fun TemplateCard(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
-                        Text(title, fontSize = 14.sp, color = black_2, lineHeight = 20.sp)
+                        Text(title, fontSize = 14.sp, color = fermaColors.text, lineHeight = 20.sp)
                         if (isMultiProject)
                             Icon(
                                 painterResource(R.drawable.outline_language_24),
                                 contentDescription = null,
-                                tint = grey,
+                                tint = fermaColors.inactive,
                                 modifier = Modifier.size(16.dp)
                             )
                         if (pin)
                             Icon(
                                 painterResource(R.drawable.outline_keep_24),
                                 contentDescription = null,
-                                tint = grey,
+                                tint = fermaColors.inactive,
                                 modifier = Modifier.size(16.dp)
                             )
                     }
                     if (value != null)
-                        Text(value, fontSize = 12.sp, color = grey, lineHeight = 16.sp)
+                        Text(value, fontSize = 12.sp, color = fermaColors.pick(grey, fermaColors.secondaryText), lineHeight = 16.sp)
                 }
             }
             if (onClick != null)

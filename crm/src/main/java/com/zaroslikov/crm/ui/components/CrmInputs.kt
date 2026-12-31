@@ -20,7 +20,7 @@ import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.feature.FermaFieldIcon
 import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.components.feature.formatFieldDate
-import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.marengo
 
 /**
@@ -62,12 +62,12 @@ fun CrmDatePickerField(
                         showDialog = false
                     }
                 ) {
-                    Text(text = stringResource(R.string.crm_ok), color = green_shamrock)
+                    Text(text = stringResource(R.string.crm_ok), color = fermaColors.accent)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDialog = false }) {
-                    Text(text = stringResource(DesingR.string.button_cancel), color = marengo)
+                    Text(text = stringResource(DesingR.string.button_cancel), color = fermaColors.foreground(marengo))
                 }
             }
         ) {

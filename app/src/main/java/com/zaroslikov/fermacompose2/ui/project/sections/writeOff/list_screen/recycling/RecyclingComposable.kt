@@ -42,14 +42,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.dto.add.TitleAndSuffixDomain
 import com.zaroslikov.domain.models.dto.shared.DomainTitleSuffixCategory
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_g_4
-import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.orang_9
 import com.zaroslikov.fermacompose2.supportFun.dateBuilder
 import com.zaroslikov.fermacompose2.supportFun.formatterTime
@@ -93,7 +91,7 @@ fun OutlinedWriteOffType(
                             painterResource(item.iconRes),
                             contentDescription = null,
                             modifier = Modifier.size(20.dp),
-                            tint = item.color
+                            tint = fermaColors.foreground(item.color)
                         )
                     },
                     text = { Text(text = stringResource(item.titleRes)) },
@@ -112,7 +110,7 @@ fun OutlinedWriteOffType(
                 value = stringResource(type.titleRes),
                 onValueChange = { },
                 leadingIconRes2 = type.iconRes,
-                leadingIconColor2 = type.color,
+                leadingIconColor2 = fermaColors.foreground(type.color),
                 labelIntRes = R.string.outlined_text_status_write_off,
                 intResSup = R.string.support_text_write_off_type,
                 readOnly = true,
@@ -309,7 +307,7 @@ private fun PositionLabel(
                     Icons.Default.Close,
                     contentDescription = stringResource(removeDescriptionRes),
                     modifier = Modifier.size(18.dp),
-                    tint = gray_7
+                    tint = fermaColors.secondaryText
                 )
             }
     }
@@ -321,7 +319,7 @@ private fun AddPositionButton(textRes: Int, onClick: () -> Unit) {
         modifier = Modifier.fillMaxWidth(),
         padding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
         shape = RoundedCornerShape(12.dp),
-        borderColor = green_g_4,
+        borderColor = fermaColors.pick(green_g_4, fermaColors.border),
         onClick = onClick
     ) {
         Row(
@@ -332,8 +330,8 @@ private fun AddPositionButton(textRes: Int, onClick: () -> Unit) {
             IconAndTextNew(
                 iconRes = R.drawable.baseline_add_circle_outline_24,
                 valueString = stringResource(textRes),
-                iconColor = green_shamrock,
-                textColor = green_shamrock,
+                iconColor = fermaColors.accent,
+                textColor = fermaColors.accent,
                 iconSize = 18.dp
             )
         }
@@ -381,7 +379,7 @@ private fun IngredientCard(
                 Text(
                     text = stringResource(R.string.support_text_count_warehouse_s),
                     style = text_12,
-                    color = gray_7
+                    color = fermaColors.secondaryText
                 )
                 ingredient.warehouseList.forEach {
                     CountColorCard(it.count, it.suffix, it.suffix.toColorList())
@@ -499,7 +497,7 @@ private fun ProductCard(
                         Text(
                             text = stringResource(R.string.error_recycling_hours),
                             style = text_12,
-                            color = error_base
+                            color = fermaColors.error
                         )
                     if (!shown.isErrorHours())
                         shown.readyDateTime(start)?.let { ready ->
@@ -517,7 +515,7 @@ private fun ProductCard(
                                         formatterTime(ready.hour, ready.minute)
                                     )
                                 ),
-                                iconColor = orang_9
+                                iconColor = fermaColors.foreground(orang_9)
                             )
                         }
                 } else {
@@ -540,7 +538,7 @@ private fun ProductCard(
                         Text(
                             text = stringResource(R.string.error_recycling_ready_date_time),
                             style = text_12,
-                            color = error_base
+                            color = fermaColors.error
                         )
                 }
             }

@@ -29,7 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.R
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.text_12
 
@@ -55,7 +55,7 @@ fun TemplateFieldPicker(
             Text(
                 stringResource(R.string.template_selected_fields_count, selected, fields.size),
                 style = text_12.copy(fontSize = 13.sp),
-                color = gray_7
+                color = fermaColors.secondaryText
             )
         }
         BoxWithConstraints(Modifier.fillMaxWidth()) {
@@ -79,7 +79,7 @@ fun TemplateFieldPicker(
         if (multiProject != null) {
             TemplateFieldButton(multiProject, Modifier.fillMaxWidth())
             if (multiProject.checked && multiProjectHintRes != null) {
-                Text(stringResource(multiProjectHintRes), style = text_12, color = gray_7)
+                Text(stringResource(multiProjectHintRes), style = text_12, color = fermaColors.secondaryText)
             }
         }
         if (fields.any { !it.checked && it.hasFixedInput }) {
@@ -94,13 +94,15 @@ fun TemplateFieldPicker(
 
 @Composable
 private fun TemplateFieldButton(field: TemplateFieldOption, modifier: Modifier) {
-    val color = if (field.checked) Color.White else Color(0xFF171B20)
+    val color = if (field.checked) fermaColors.onAccent else fermaColors.pick(Color(0xFF171B20), fermaColors.text)
+    val background = if (field.checked) fermaColors.pick(Color(0xFF101112), fermaColors.accent)
+    else fermaColors.pick(Color(0xFFEDF0F1), fermaColors.control)
     Row(
         modifier = modifier
             .padding(vertical = 5.dp)
             .alpha(if (field.enabled) 1f else 0.5f)
             .clip(RoundedCornerShape(12.dp))
-            .background(if (field.checked) Color(0xFF101112) else Color(0xFFEDF0F1))
+            .background(background)
             .toggleable(
                 value = field.checked,
                 enabled = field.enabled,

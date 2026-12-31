@@ -46,6 +46,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
@@ -62,15 +63,13 @@ import com.zaroslikov.domain.models.list.suffixVolumeList
 import com.zaroslikov.domain.models.list.suffixWeightList
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.ui.elements.icon.drawableRes
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.black
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.blue_4
 import com.zaroslikov.desing.theme.ghostly_white
 import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_6
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_20
 import com.zaroslikov.desing.theme.orang_21
@@ -105,7 +104,6 @@ import com.zaroslikov.desing.theme.violet_3
 import com.zaroslikov.desing.theme.violet_4
 import com.zaroslikov.desing.theme.violet_5
 import com.zaroslikov.desing.theme.violet_6
-import com.zaroslikov.desing.theme.white
 import java.io.ByteArrayOutputStream
 import java.io.File
 
@@ -177,7 +175,7 @@ private fun WarehouseEditBody(
             currentIcon = state.currentIcon,
             imagePath = state.imagePath,
             iconList = state.iconList,
-            iconBoxColor = price_green_2,
+            iconBoxColor = fermaColors.container(price_green_2),
             onImageSelected = { onIntent(WarehouseEditIntent.ImagePathClicked(it)) },
             onIconSelected = { onIntent(WarehouseEditIntent.IconClicked(it)) },
         )
@@ -260,7 +258,7 @@ fun MainSettingsCard(
                     Text(
                         stringResource(R.string.add_incubator_screen_download_image),
                         style = text_14,
-                        color = gray_7
+                        color = fermaColors.secondaryText
                     )
                 }
                 AnimatedVisibility(
@@ -269,11 +267,11 @@ fun MainSettingsCard(
                     Column(
                         verticalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
-                        HorizontalDivider(thickness = 1.dp, color = gray_6)
+                        HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_6, fermaColors.border))
                         Text(
                             stringResource(R.string.warehouse_edit_screen_choice_icon_project),
                             style = text_14,
-                            color = marengo
+                            color = fermaColors.foreground(marengo)
                         )
                         FlowRow(
                             modifier = Modifier.fillMaxWidth(),
@@ -339,8 +337,8 @@ private fun NotificationCard(
             SD(
                 titleRes = R.string.warehouse_edit_screen_notification,
                 icon = R.drawable.baseline_notifications_none_24,
-                color = orang_20,
-                iconColor = orang_21,
+                color = fermaColors.container(orang_20),
+                iconColor = fermaColors.foreground(orang_21),
             ) {
                 FermaSwitch(
                     checked = isShowNotification,
@@ -381,8 +379,8 @@ fun CurrencySettingsCard(
         titleRes = R.string.warehouse_edit_screen_currency,
         currentSuffix = currentCurrency,
         listSuffix = suffixCurrencyList,
-        backgroundColor = blue_3,
-        borderColor = blue_4,
+        backgroundColor = fermaColors.container(blue_3),
+        borderColor = fermaColors.foreground(blue_4),
         isCurrency = true,
         onClick = onClick
     )
@@ -395,8 +393,8 @@ private fun ImageCard(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
-    val (borderColor, containerColor) = if (isSelected) green_6 to price_green_2
-    else grey_2 to white
+    val (borderColor, containerColor) = if (isSelected) fermaColors.foreground(green_6) to fermaColors.container(price_green_2)
+    else fermaColors.border to fermaColors.card
     BorderCard(
         padding = PaddingValues(16.dp),
         borderColor = borderColor,
@@ -406,6 +404,7 @@ private fun ImageCard(
         Image(
             painter = image,
             contentDescription = null,
+            colorFilter = if (fermaColors.isDark) ColorFilter.tint(fermaColors.text) else null,
             modifier = Modifier.size(34.dp)
         )
     }
@@ -424,7 +423,7 @@ private fun CurrencyCard(
     Card(
         onClick = onClick,
         colors = CardDefaults.cardColors(
-            containerColor = if (isDone) backgroundColor else ghostly_white
+            containerColor = if (isDone) backgroundColor else fermaColors.container(ghostly_white)
         ),
         shape = RoundedCornerShape(14.dp),
         border = if (isDone) borderStroke else null
@@ -441,10 +440,10 @@ private fun CurrencyCard(
                 horizontalArrangement = Arrangement.spacedBy(if ((!isCurrency)) 4.dp else 12.dp)
             ) {
                 if (isCurrency)
-                    Text(stringResource(suffix.toResId()), style = text_20, color = black)
-                Text(stringResource(suffix.toFullResId()), style = text_14, color = black_2)
+                    Text(stringResource(suffix.toResId()), style = text_20, color = fermaColors.foreground(black))
+                Text(stringResource(suffix.toFullResId()), style = text_14, color = fermaColors.text)
                 if (!isCurrency)
-                    Text("(${stringResource(suffix.toResId())})", style = text_14, color = black)
+                    Text("(${stringResource(suffix.toResId())})", style = text_14, color = fermaColors.foreground(black))
             }
             if (isDone)
                 Icon(
@@ -476,38 +475,38 @@ private fun UnitsMeasurementSettingsCard(
             ) {
                 IconTransaction2(
                     icon = R.drawable.height_24dp_000000_fill0_wght400_grad0_opsz24,
-                    iconColor = violet_6,
-                    boxColor = violet_5,
+                    iconColor = fermaColors.foreground(violet_6),
+                    boxColor = fermaColors.container(violet_5),
                     sizeCard = 36.dp
                 )
                 Text(
                     stringResource(R.string.warehouse_edit_screen_default_units_measurement),
                     style = text_16,
-                    color = black_2
+                    color = fermaColors.text
                 )
             }
             UnitsMeasurement(
                 titleRes = R.string.warehouse_edit_screen_weight_units,
                 currentSuffix = currentWeight,
                 listSuffix = suffixWeightList,
-                backgroundColor = orang_4,
-                borderColor = orang_9,
+                backgroundColor = fermaColors.container(orang_4),
+                borderColor = fermaColors.foreground(orang_9),
                 onClick = onWeightClick
             )
             UnitsMeasurement(
                 titleRes = R.string.warehouse_edit_screen_volume_units,
                 currentSuffix = currentVolume,
                 listSuffix = suffixVolumeList,
-                backgroundColor = blue_3,
-                borderColor = blue_4,
+                backgroundColor = fermaColors.container(blue_3),
+                borderColor = fermaColors.foreground(blue_4),
                 onClick = onVolumeClick
             )
             UnitsMeasurement(
                 titleRes = R.string.warehouse_edit_screen_linear_dimensions,
                 currentSuffix = currentLinear,
                 listSuffix = suffixHeightList,
-                backgroundColor = violet_3,
-                borderColor = violet_4,
+                backgroundColor = fermaColors.container(violet_3),
+                borderColor = fermaColors.foreground(violet_4),
                 onClick = onLinearClick
             )
         }

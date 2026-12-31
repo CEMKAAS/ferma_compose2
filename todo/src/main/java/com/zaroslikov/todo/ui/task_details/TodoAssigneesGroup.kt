@@ -63,13 +63,10 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.PopupProperties
 import com.zaroslikov.desing.components.feature.FermaTextField
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_8
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.text_16
-import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import kotlinx.coroutines.flow.collect
 
@@ -101,7 +98,7 @@ internal fun TodoAssigneesGroup(
         task.assignees.none { it.equals(state.assigneeName.trim(), ignoreCase = true) }
     Column {
         Text(
-            stringResource(R.string.todo_assignees), style = textBold_16, color = black_2,
+            stringResource(R.string.todo_assignees), style = textBold_16, color = fermaColors.text,
             modifier = Modifier.padding(top = 12.dp, bottom = 8.dp).semantics { heading() }
         )
         TodoAssignedNames(taskId = task.id, names = task.assignees, accent = accent, onIntent = onIntent)
@@ -113,7 +110,7 @@ internal fun TodoAssigneesGroup(
                 trailingIcon = {
                     IconButton(onClick = { onIntent(TodoTaskDetailsIntent.AddAssignee) }, enabled = canAdd) {
                         Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.todo_assignee_add),
-                            tint = if (canAdd) accent else gray_8)
+                            tint = if (canAdd) accent else fermaColors.foreground(gray_8))
                     }
                 },
                 singleLine = true,
@@ -141,21 +138,21 @@ internal fun TodoAssigneesGroup(
                 onDismissRequest = { onIntent(TodoTaskDetailsIntent.CloseAssigneeChoices) },
                 // Поле сохраняет фокус и получает ввод с клавиатуры, пока меню открыто.
                 properties = PopupProperties(focusable = false),
-                containerColor = white,
+                containerColor = fermaColors.card,
                 shape = fieldShape,
                 modifier = Modifier.width(fieldWidth).heightIn(max = 240.dp)
             ) {
                 if (candidates.isEmpty()) {
                     DropdownMenuItem(
-                        text = { Text(stringResource(R.string.todo_assignee_no_matches), color = gray_7) },
+                        text = { Text(stringResource(R.string.todo_assignee_no_matches), color = fermaColors.secondaryText) },
                         onClick = {}, enabled = false
                     )
                 }
                 candidates.forEachIndexed { index, name ->
-                    if (index > 0) HorizontalDivider(color = grey_2)
+                    if (index > 0) HorizontalDivider(color = fermaColors.border)
                     val description = stringResource(R.string.todo_assignee_select_name, name)
                     DropdownMenuItem(
-                        text = { Text(name, style = text_16, color = black_2) },
+                        text = { Text(name, style = text_16, color = fermaColors.text) },
                         onClick = { onIntent(TodoTaskDetailsIntent.SelectAssignee(name)) },
                         modifier = Modifier.semantics { contentDescription = description }
                     )
@@ -197,7 +194,7 @@ private fun TodoAssignedNames(
         }.collect { finished -> rows.removeAll(finished.toSet()) }
     }
     if (rows.isNotEmpty()) {
-        Column(Modifier.fillMaxWidth().border(1.dp, grey_2, RoundedCornerShape(12.dp))) {
+        Column(Modifier.fillMaxWidth().border(1.dp, fermaColors.border, RoundedCornerShape(12.dp))) {
             rows.forEachIndexed { index, row ->
                 key(taskId, row.name) {
                     AnimatedVisibility(
@@ -206,15 +203,15 @@ private fun TodoAssignedNames(
                         exit = fadeOut() + shrinkVertically()
                     ) {
                         Column {
-                            if (index > 0) HorizontalDivider(color = grey_2, modifier = Modifier.padding(horizontal = 12.dp))
+                            if (index > 0) HorizontalDivider(color = fermaColors.border, modifier = Modifier.padding(horizontal = 12.dp))
                             Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Text(row.name, style = text_16, color = black_2, modifier = Modifier.weight(1f))
+                                Text(row.name, style = text_16, color = fermaColors.text, modifier = Modifier.weight(1f))
                                 IconButton(
                                     enabled = row.name in visibleSet,
                                     onClick = { onIntent(TodoTaskDetailsIntent.RemoveAssignee(row.name)) }
                                 ) {
                                     Icon(Icons.Rounded.Close,
-                                        contentDescription = stringResource(R.string.todo_assignee_remove, row.name), tint = gray_7)
+                                        contentDescription = stringResource(R.string.todo_assignee_remove, row.name), tint = fermaColors.secondaryText)
                                 }
                             }
                         }
@@ -222,7 +219,7 @@ private fun TodoAssignedNames(
                 }
             }
             if (names.size > 3) {
-                HorizontalDivider(color = grey_2, modifier = Modifier.padding(horizontal = 12.dp))
+                HorizontalDivider(color = fermaColors.border, modifier = Modifier.padding(horizontal = 12.dp))
                 TextButton(
                     onClick = { expanded = !expanded },
                     modifier = Modifier.fillMaxWidth(),

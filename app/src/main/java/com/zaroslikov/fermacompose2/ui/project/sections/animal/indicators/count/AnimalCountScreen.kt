@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.AnimalCountVersion
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
@@ -236,8 +237,8 @@ private fun AnimalCountContainer2(
             titleRes = R.string.message_no_date_title_count,
             messageRes = R.string.message_no_date_message_count,
             iconRes = R.drawable.baseline_spoke_24,
-            iconColor = animal_1,
-            backgroundColor = green_15,
+            iconColor = fermaColors.foreground(animal_1),
+            backgroundColor = fermaColors.container(green_15),
             isArchive = isArchive,
             detailCard = { item ->
                 AnimalCountCardNew(

@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.text_14
 
 /** В обычной строке плашка занимает 40 dp, вся высота сегмента доступна для нажатия. */
@@ -71,7 +72,8 @@ fun FermaSegmentedButtons(
                 Box(
                     modifier = Modifier
                         .then(
-                            if (selected) Modifier.shadow(1.dp, selection).background(Color.White, selection)
+                            if (selected) Modifier.shadow(1.dp, selection)
+                                .background(fermaColors.pick(Color.White, fermaColors.border), selection)
                             else Modifier.clip(selection)
                         )
                         .indication(interactions, LocalIndication.current)
@@ -87,8 +89,8 @@ fun FermaSegmentedButtons(
                             lineHeight = 18.sp
                         ),
                         color = when {
-                            !active -> FieldStyle.hint
-                            selected -> Color.Black
+                            !active -> fermaColors.pick(FieldStyle.hint, fermaColors.inactive)
+                            selected -> fermaColors.pick(Color.Black, fermaColors.accent)
                             else -> FieldStyle.icon
                         },
                         textAlign = TextAlign.Center

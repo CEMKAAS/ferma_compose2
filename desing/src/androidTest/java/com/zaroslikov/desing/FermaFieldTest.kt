@@ -10,6 +10,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -69,7 +70,7 @@ class FermaFieldTest {
     @Test
     fun focusChangesTheFieldBackground() {
         compose.setContent {
-            FermaCompose2Theme { FermaTextField("2", {}, "Количество") }
+            FermaCompose2Theme(darkTheme = false) { FermaTextField("2", {}, "Количество") }
         }
         val field = compose.onNodeWithText("Количество")
         field.assertFieldBackground(Color(0xFFF6F8F9))
@@ -77,10 +78,33 @@ class FermaFieldTest {
     }
 
     @Test
+    fun changingThemePreservesFocusedDraftAndUpdatesTheFieldPalette() {
+        var dark by mutableStateOf(false)
+        compose.setContent {
+            FermaCompose2Theme(darkTheme = dark) {
+                var name by remember { mutableStateOf("") }
+                Column {
+                    FermaTextField(name, { name = it }, "Название")
+                    FermaTextField("2", {}, "Количество")
+                }
+            }
+        }
+        val name = compose.onNodeWithText("Название")
+        name.performTextInput("Овёс")
+        compose.runOnIdle { dark = true }
+        name.assertIsFocused()
+        compose.onNodeWithText("Овёс").assertIsDisplayed()
+        compose.onNodeWithText("Количество").assertFieldBackground(Color(0xFF303030))
+        compose.runOnIdle { dark = false }
+        name.assertIsFocused().assertFieldBackground(Color(0xFFEAF7F3))
+        compose.onNodeWithText("Овёс").assertIsDisplayed()
+    }
+
+    @Test
     fun errorMessageAppearsBelowTheTintedField() {
         val message = "Укажите количество"
         compose.setContent {
-            FermaCompose2Theme {
+            FermaCompose2Theme(darkTheme = false) {
                 FermaTextField("2", {}, "Количество", isError = true, errorText = message)
             }
         }
@@ -94,7 +118,7 @@ class FermaFieldTest {
     @Test
     fun disabledAndCalculatedAmountsHaveDistinctBackgrounds() {
         compose.setContent {
-            FermaCompose2Theme {
+            FermaCompose2Theme(darkTheme = false) {
                 Column {
                     FermaTextField("2", {}, "Цена", enabled = false, suffix = "₽")
                     FermaTextField("4", {}, "Сумма", calculated = true, suffix = "₽")

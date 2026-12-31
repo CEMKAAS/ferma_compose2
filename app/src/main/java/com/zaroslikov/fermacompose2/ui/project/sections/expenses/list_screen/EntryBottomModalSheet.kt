@@ -34,11 +34,11 @@ import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.components.feature.FermaCardVariant
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.base.intent.TemplateIntent
 import com.zaroslikov.desing.theme.black
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.blue_1
 import com.zaroslikov.desing.theme.blue_14
 import com.zaroslikov.desing.theme.blue_3
@@ -280,7 +280,7 @@ private fun ChoiceAnimalCard(
         Text(
             stringResource(R.string.expenses_screen_choice_animals),
             style = text_16,
-            color = dark
+            color = fermaColors.foreground(dark)
         )
         FlowRow(
             modifier = Modifier.fillMaxWidth(),
@@ -298,7 +298,7 @@ private fun ChoiceAnimalCard(
                     }
                 } else null
 
-                val borderColor = if (animal.ps) blue_4 else gray_8
+                val borderColor = if (animal.ps) fermaColors.foreground(blue_4) else fermaColors.pick(gray_8, fermaColors.border)
 
                 FilterChip(
                     selected = animal.ps,
@@ -311,7 +311,7 @@ private fun ChoiceAnimalCard(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(5.dp)
                         ) {
-                            Text(animal.name, style = text_14, color = marengo)
+                            Text(animal.name, style = text_14, color = fermaColors.foreground(marengo))
                             TextMiniCard(
                                 value = animal.type,
                                 textColor = white,
@@ -321,11 +321,11 @@ private fun ChoiceAnimalCard(
                     },
                     leadingIcon = leadingIcon,
                     colors = FilterChipDefaults.filterChipColors().copy(
-                        containerColor = ghostly_white,
-                        labelColor = dark,
-                        selectedContainerColor = blue_3,
-                        selectedLabelColor = blue_8,
-                        selectedLeadingIconColor = blue_8,
+                        containerColor = fermaColors.container(ghostly_white),
+                        labelColor = fermaColors.foreground(dark),
+                        selectedContainerColor = fermaColors.container(blue_3),
+                        selectedLabelColor = fermaColors.foreground(blue_8),
+                        selectedLeadingIconColor = fermaColors.foreground(blue_8),
                     ),
                     border = BorderStroke(
                         1.dp, color = borderColor
@@ -371,7 +371,7 @@ private fun ChoiceMode(
                 Text(
                     stringResource(R.string.expenses_screen_equally),
                     style = text_14,
-                    color = black
+                    color = fermaColors.foreground(black)
                 )
             }
         }
@@ -427,7 +427,7 @@ private fun AnimalFinanceCard(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(name, style = text_16, color = black_2)
+                Text(name, style = text_16, color = fermaColors.text)
                 TextMiniCard(
                     value = type,
                     textColor = white,
@@ -472,11 +472,11 @@ private fun ValueFunction(
     )
     SupportFinanceCard(
         titleRes = R.string.expenses_screen_percent,
-        textColor = blue_8,
+        textColor = fermaColors.foreground(blue_8),
         value = "${percent.formatNumber()}%",
-        valueColor = blue_14,
-        containerColor = blue_3,
-        borderColor = blue_9
+        valueColor = fermaColors.foreground(blue_14),
+        containerColor = fermaColors.container(blue_3),
+        borderColor = fermaColors.pick(blue_9, fermaColors.border)
     )
 }
 
@@ -497,9 +497,9 @@ private fun SliderFunction(
         Text(
             stringResource(R.string.expenses_screen_percent),
             style = text_14,
-            color = marengo
+            color = fermaColors.foreground(marengo)
         )
-        Text("${percent.formatNumber()}%", color = blue_1, style = text_18)
+        Text("${percent.formatNumber()}%", color = fermaColors.foreground(blue_1), style = text_18)
     }
     Slider(
         value = percent.toFloat(),
@@ -507,11 +507,11 @@ private fun SliderFunction(
             onSliderChanged(newValue.toDouble())
         },
         colors = SliderDefaults.colors(
-            thumbColor = blue_4,
-            activeTrackColor = blue_4,
-            activeTickColor = blue_4,
-            inactiveTrackColor = blue_9,
-            inactiveTickColor = blue_9
+            thumbColor = fermaColors.foreground(blue_4),
+            activeTrackColor = fermaColors.foreground(blue_4),
+            activeTickColor = fermaColors.foreground(blue_4),
+            inactiveTrackColor = fermaColors.pick(blue_9, fermaColors.border),
+            inactiveTickColor = fermaColors.pick(blue_9, fermaColors.border)
         ),
         valueRange = 0f..100f,
         steps = 99,
@@ -521,11 +521,11 @@ private fun SliderFunction(
     )
     SupportFinanceCard(
         titleRes = R.string.expenses_screen_sum,
-        textColor = green_9,
+        textColor = fermaColors.foreground(green_9),
         value = "${price.formatNumber()} ${stringResource(priceSuffix.toResId())}",
-        valueColor = green_13,
-        containerColor = price_green_2,
-        borderColor = green_11
+        valueColor = fermaColors.foreground(green_13),
+        containerColor = fermaColors.container(price_green_2),
+        borderColor = fermaColors.pick(green_11, fermaColors.border)
     )
 }
 

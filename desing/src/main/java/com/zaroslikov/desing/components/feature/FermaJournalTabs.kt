@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.grey_3
 import com.zaroslikov.desing.theme.white
@@ -56,7 +57,7 @@ fun FermaJournalTabs(
                     Box(
                         Modifier.align(Alignment.TopCenter).padding(top = 6.dp).size(40.dp)
                             .background(
-                                if (selected) tab.selectedBackground else SolidColor(grey_2),
+                                if (selected) tab.selectedBackground else SolidColor(fermaColors.pick(grey_2, fermaColors.control)),
                                 RoundedCornerShape(14.dp)
                             ),
                         contentAlignment = Alignment.Center
@@ -65,7 +66,7 @@ fun FermaJournalTabs(
                             painterResource(tab.iconRes),
                             contentDescription = tab.label,
                             modifier = Modifier.size(22.dp),
-                            tint = if (selected) white else grey_3
+                            tint = if (selected) white else fermaColors.foreground(grey_3)
                         )
                     }
                     if (selected) {

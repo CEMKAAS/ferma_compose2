@@ -30,7 +30,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -40,8 +39,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.DialogWindowProvider
-import androidx.core.view.WindowCompat
+import com.zaroslikov.desing.theme.fermaColors
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.SectionDialogBars
 import kotlin.math.roundToInt
 
 private const val FeedSlideMillis = 280
@@ -116,7 +115,7 @@ private fun CreationHeader(current: State<FeedFormPage>, busy: Boolean, close: (
     )
     Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
         Spacer(Modifier.align(Alignment.TopCenter).padding(top = 17.dp)
-            .size(28.dp, 4.dp).background(Color(0xFF414644), CircleShape))
+            .size(28.dp, 4.dp).background(fermaColors.pick(Color(0xFF414644), fermaColors.inactive), CircleShape))
         Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.Bottom) {
             FeedPageSlide(current, Modifier.weight(1f)) { page ->
                 Column(Modifier.fillMaxWidth().padding(top = 22.dp)) {
@@ -136,13 +135,13 @@ private fun CreationHeader(current: State<FeedFormPage>, busy: Boolean, close: (
             }
         }
     }
-    val green = Color(0xFF00996E)
+    val green = fermaColors.pick(Color(0xFF00996E), fermaColors.accent)
     Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp).height(20.dp), Alignment.CenterEnd) {
-        FeedBar(progress, green, track = Color(0xFFE5EDEA))
+        FeedBar(progress, green, track = fermaColors.pick(Color(0xFFE5EDEA), fermaColors.border))
         if (progress >= 1f) {
             Icon(Icons.Outlined.Check, null, Modifier.size(20.dp).shadow(2.dp, CircleShape)
-                .background(Color.White, CircleShape).padding(2.dp)
-                .background(green, CircleShape).padding(2.dp), tint = Color.White)
+                .background(fermaColors.card, CircleShape).padding(2.dp)
+                .background(green, CircleShape).padding(2.dp), tint = fermaColors.onAccent)
         }
     }
     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -190,12 +189,13 @@ private fun FeedSheetFrame(
 ) {
     Dialog(onDismissRequest = { if (!busy) back() },
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        SectionDialogBars()
         Box(Modifier.fillMaxSize().statusBarsPadding().imePadding(), Alignment.BottomCenter) {
-            Surface(Modifier.widthIn(max = 560.dp).fillMaxSize(), color = Color.White, contentColor = FeedInk,
+            Surface(Modifier.widthIn(max = 560.dp).fillMaxSize(), color = fermaColors.card, contentColor = FeedInk,
                 shape = RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp)) {
                 Column(Modifier.navigationBarsPadding()) {
                     if (showHandle) Spacer(Modifier.align(Alignment.CenterHorizontally).padding(top = 14.dp, bottom = 8.dp)
-                        .size(32.dp, 4.dp).background(Color(0xFF414644), RoundedCornerShape(2.dp)))
+                        .size(32.dp, 4.dp).background(fermaColors.pick(Color(0xFF414644), fermaColors.inactive), RoundedCornerShape(2.dp)))
                     content()
                 }
             }
@@ -244,8 +244,9 @@ internal fun FeedButton(
     outlined: Boolean = false, destructive: Boolean = false, onClick: () -> Unit
 ) {
     val fill = when {
-        !enabled -> Modifier.background(Color(0xFFE2E9EA))
-        outlined -> Modifier.border(1.dp, Color(0xFFB7C7C4), FeedShape)
+        !enabled -> Modifier.background(fermaColors.pick(Color(0xFFE2E9EA), fermaColors.control))
+        outlined -> Modifier.background(fermaColors.pick(Color.Transparent, fermaColors.control))
+            .border(1.dp, fermaColors.pick(Color(0xFFB7C7C4), fermaColors.border), FeedShape)
         destructive -> Modifier.background(Color(0xFFBA3544))
         else -> Modifier.background(Brush.linearGradient(listOf(Color(0xFF008365), Color(0xFF006D53))))
     }
@@ -254,7 +255,7 @@ internal fun FeedButton(
         contentAlignment = Alignment.Center) {
         Text(text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
             fontSize = 15.sp, textAlign = TextAlign.Center,
-            color = if (!enabled) FeedMuted else if (outlined) FeedInk else Color.White)
+            color = if (!enabled) fermaColors.pick(FeedMuted, fermaColors.inactive) else if (outlined) FeedInk else Color.White)
     }
 }
 
@@ -265,14 +266,8 @@ internal fun FeedPage(
 ) {
     Dialog(onDismissRequest = onBack, properties = DialogProperties(usePlatformDefaultWidth = false,
         decorFitsSystemWindows = false)) {
-        val window = (LocalView.current.parent as? DialogWindowProvider)?.window
-        SideEffect {
-            if (window != null) WindowCompat.getInsetsController(window, window.decorView).apply {
-                isAppearanceLightStatusBars = true
-                isAppearanceLightNavigationBars = true
-            }
-        }
-        Surface(Modifier.fillMaxSize(), color = Color.White, contentColor = FeedInk) {
+        SectionDialogBars()
+        Surface(Modifier.fillMaxSize(), color = fermaColors.background, contentColor = FeedInk) {
             Box(Modifier.safeDrawingPadding(), contentAlignment = Alignment.TopCenter) {
                 Column(Modifier.widthIn(max = 640.dp).fillMaxSize()) {
                     Box(Modifier.fillMaxWidth().heightIn(min = 48.dp), contentAlignment = Alignment.Center) {

@@ -55,6 +55,7 @@ import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.components.feature.FermaCardVariant
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.FermaCompose2Theme
 import com.zaroslikov.domain.models.table.template.DomainTemplateTable
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.black_2
@@ -301,7 +302,7 @@ fun QrCodeCreateBottomSheet(
 
 
 @Composable
-private fun FullQrCodeCard(
+internal fun FullQrCodeCard(
     modifier: Modifier,
     bitmap: Bitmap?,
     first: DomainTemplateTable?
@@ -450,16 +451,18 @@ private fun BaseQrCodeCard(
     modifier: Modifier = Modifier,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    BorderCard(
-        modifier = modifier,
-        borderColor = green_8
-    ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+    // Этот слой сохраняется в PNG. Бумага, подписи и QR не зависят от темы шторки.
+    FermaCompose2Theme(darkTheme = false) {
+        BorderCard(
+            modifier = modifier,
+            borderColor = green_8
         ) {
-            content()
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+                content = content
+            )
         }
     }
 }

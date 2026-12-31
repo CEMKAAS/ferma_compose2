@@ -15,6 +15,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_6
 
 @Composable
@@ -23,12 +24,15 @@ fun BaseSlider(
     percentFloat: Float,
     color: Color
 ) {
+    // У белой шкалы поверх градиента сохраняем полупрозрачную дорожку.
+    val track = if (fermaColors.isDark && color != Color.White) fermaColors.border
+    else gray_6.copy(alpha = 0.5f)
     Box(
         modifier = modifier
             .fillMaxWidth()
             .height(8.dp)
             .clip(RoundedCornerShape(50))
-            .background(gray_6.copy(alpha = 0.5f))
+            .background(track)
     ) {
         Box(
             modifier = Modifier
@@ -51,7 +55,7 @@ fun SliderGradient(
             .fillMaxWidth()
             .height(8.dp)
             .clip(RoundedCornerShape(50))
-            .background(gray_6)
+            .background(fermaColors.pick(gray_6, fermaColors.border))
     ) {
         Box(
             modifier = Modifier

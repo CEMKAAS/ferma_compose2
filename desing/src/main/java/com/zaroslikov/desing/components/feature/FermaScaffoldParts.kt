@@ -23,7 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.textBold_20
@@ -44,7 +44,7 @@ fun FermaTopBar(
             Text(
                 text = title,
                 style = textBold_20,
-                color = black_2,
+                color = fermaColors.text,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -56,7 +56,7 @@ fun FermaTopBar(
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = stringResource(R.string.desing_back),
-                        tint = black_2
+                        tint = fermaColors.text
                     )
                 }
         },
@@ -65,7 +65,7 @@ fun FermaTopBar(
         // Отступ под статус-бар уже даёт внешний Scaffold проекта — иначе он удваивается
         windowInsets = WindowInsets(0),
         colors = TopAppBarDefaults.topAppBarColors(
-            scrolledContainerColor = white
+            scrolledContainerColor = fermaColors.background
         )
     )
 }
@@ -78,15 +78,16 @@ fun FermaFab(
     icon: ImageVector = Icons.Rounded.Add,
     contentDescription: String? = null,
     text: String? = null,
-    containerColor: Color = green_6
+    containerColor: Color = fermaColors.pick(green_6, fermaColors.accent)
 ) {
+    val contentColor = if (containerColor == fermaColors.accent) fermaColors.onAccent else white
     if (text != null)
         ExtendedFloatingActionButton(
             onClick = onClick,
             modifier = modifier,
             shape = RoundedCornerShape(16.dp),
             containerColor = containerColor,
-            contentColor = white,
+            contentColor = contentColor,
             icon = { Icon(imageVector = icon, contentDescription = contentDescription) },
             text = { Text(text = text, style = textBold_16) }
         )
@@ -96,7 +97,7 @@ fun FermaFab(
             modifier = modifier,
             shape = RoundedCornerShape(16.dp),
             containerColor = containerColor,
-            contentColor = white
+            contentColor = contentColor
         ) {
             Icon(imageVector = icon, contentDescription = contentDescription)
         }

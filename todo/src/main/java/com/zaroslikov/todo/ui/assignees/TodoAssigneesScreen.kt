@@ -39,8 +39,7 @@ import com.zaroslikov.desing.components.feature.FermaConfirmDialog
 import com.zaroslikov.desing.components.feature.FermaEmptyState
 import com.zaroslikov.desing.components.feature.FermaFab
 import com.zaroslikov.desing.components.feature.FermaTopBar
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.todo.R
@@ -93,7 +92,7 @@ internal fun TodoAssigneesContent(
         val modifier = Modifier.padding(innerPadding)
         when {
             state.isLoading -> Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = green_6)
+                CircularProgressIndicator(color = fermaColors.foreground(green_6))
             }
 
             state.assignees.isEmpty() -> FermaEmptyState(
@@ -163,11 +162,11 @@ private fun TodoAssigneeRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Icon(Icons.Rounded.Person, contentDescription = null, tint = gray_7)
+            Icon(Icons.Rounded.Person, contentDescription = null, tint = fermaColors.secondaryText)
             Text(
                 text = name,
                 style = textBold_16,
-                color = black_2,
+                color = fermaColors.text,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)

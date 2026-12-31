@@ -38,15 +38,12 @@ import com.zaroslikov.domain.models.dto.incubator.DomainFinanceIncubatorHistory
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.TypeEgg
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_11
 import com.zaroslikov.desing.theme.green_4
 import com.zaroslikov.desing.theme.green_9
 import com.zaroslikov.desing.theme.green_g_2
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.price_green
 import com.zaroslikov.desing.theme.price_green_2
 import com.zaroslikov.desing.theme.red_11
@@ -116,8 +113,8 @@ fun FinanceIncubatorScreen(
                     title = R.string.message_no_date_empty,
                     supportText = R.string.finance_incubator_screen_message_no_date_empty,
                     supportSecondText = R.string.finance_incubator_screen_second_message_no_date_empty,
-                    iconColor = green_9,
-                    backgroundColor = green_4,
+                    iconColor = fermaColors.foreground(green_9),
+                    backgroundColor = fermaColors.container(green_4),
                 )
     }
 }
@@ -516,12 +513,12 @@ private fun FinanceBookmarkCardList(
                 Text(
                     stringResource(R.string.finance_incubator_screen_finance_on_bookmark),
                     style = text_16,
-                    color = black_2
+                    color = fermaColors.text
                 )
                 TextMiniCard(
                     value = list.size.toString(),
-                    textColor = green_9,
-                    backgroundColor = green_g_2
+                    textColor = fermaColors.foreground(green_9),
+                    backgroundColor = fermaColors.container(green_g_2)
                 )
             }
             Column(
@@ -584,16 +581,16 @@ private fun FinanceBookmarkCard(
                 Column(
                     verticalArrangement = Arrangement.spacedBy(2.dp),
                 ) {
-                    Text(title, style = text_14, color = black_2)
+                    Text(title, style = text_14, color = fermaColors.text)
                     Text(
                         "${stringResource(typeEgg.toResId())} " +
                                 (if (breed == null) "• " else "$breed • ") +
                                 "$egg ${stringResource(R.string.suffix_eggs)}",
                         style = text_12,
-                        color = gray_7
+                        color = fermaColors.secondaryText
                     )
                 }
-                val (textColor, backgroundColor) = if (profit >= 0) green_9 to price_green_2 else red_14 to red_11
+                val (textColor, backgroundColor) = if (profit >= 0) fermaColors.foreground(green_9) to fermaColors.container(price_green_2) else fermaColors.foreground(red_14) to fermaColors.container(red_11)
                 TextMiniCard(
                     "${profit.formatNumber()} ${stringResource(priceSuffix.toResId())} ",
                     textColor = textColor,
@@ -638,16 +635,16 @@ private fun BorderSupportDoubleCard(
             titleRes = R.string.card_income,
             value = "${income.formatNumber()} $suffix",
             valueSupport = "$chicken ${stringResource(R.string.suffix_chicks)}",
-            borderColor = green_11,
-            containerColor = price_green_2
+            borderColor = fermaColors.container(green_11),
+            containerColor = fermaColors.container(price_green_2)
         )
         BorderSupportCard(
             modifier = Modifier.weight(1f),
             titleRes = R.string.card_expenditure,
             value = "${expenses.formatNumber()} $suffix",
             valueSupport = "${averagePrice.formatNumber()} $suffix/${stringResource(R.string.suffix_egg)}",
-            borderColor = grey_2,
-            containerColor = ghostly_white
+            borderColor = fermaColors.border,
+            containerColor = fermaColors.container(ghostly_white)
         )
     }
 }
@@ -678,9 +675,9 @@ private fun SupportDoubleCard(
             titleRes = R.string.finance_incubator_screen_posted,
             value = "${postedPrice.formatNumber()} $priceSuffixString",
             valueSupport = "${postedEgg.formatNumber()} $suffixString",
-            containerColor = price_green_2,
-            textColor = green_9,
-            iconColor = price_green,
+            containerColor = fermaColors.container(price_green_2),
+            textColor = fermaColors.foreground(green_9),
+            iconColor = fermaColors.foreground(price_green),
         )
         SupportCard(
             modifier = Modifier
@@ -690,9 +687,9 @@ private fun SupportDoubleCard(
             titleRes = R.string.finance_incubator_screen_losses,
             value = "${lossesPrice.formatNumber()} $priceSuffixString",
             valueSupport = "${lossesEgg.formatNumber()} $suffixString",
-            containerColor = red_11,
-            textColor = red_14,
-            iconColor = error_base
+            containerColor = fermaColors.container(red_11),
+            textColor = fermaColors.foreground(red_14),
+            iconColor = fermaColors.error
         )
     }
 }
@@ -716,9 +713,9 @@ private fun BorderSupportCard(
         Column(
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Text(text = stringResource(titleRes), style = text_12, color = gray_7)
-            Text(text = value, style = text_16, color = black_2)
-            Text(text = valueSupport, style = text_12, color = gray_7)
+            Text(text = stringResource(titleRes), style = text_12, color = fermaColors.secondaryText)
+            Text(text = value, style = text_16, color = fermaColors.text)
+            Text(text = valueSupport, style = text_12, color = fermaColors.secondaryText)
         }
     }
 }
@@ -753,9 +750,9 @@ private fun SupportCard(
                     tint = iconColor,
                     modifier = Modifier.size(12.dp)
                 )
-                Text(text = stringResource(titleRes), style = text_12, color = gray_7)
+                Text(text = stringResource(titleRes), style = text_12, color = fermaColors.secondaryText)
             }
-            Text(text = value, style = text_16, color = black_2)
+            Text(text = value, style = text_16, color = fermaColors.text)
             Text(text = valueSupport, style = text_12, color = textColor)
         }
     }

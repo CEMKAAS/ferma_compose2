@@ -16,18 +16,17 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.AppIcon
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.animal_1
 import com.zaroslikov.desing.theme.animal_2
-import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.herd.card.HeadsChip
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.herd.card.HerdHeadsChips
 import com.zaroslikov.desing.theme.marengo
@@ -35,7 +34,6 @@ import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.desing.components.CardFieldNew
 import com.zaroslikov.desing.theme.text_12
-import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.AnimalListUi
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.IconAnimal
@@ -122,13 +120,13 @@ private fun MembersIconDeck(members: List<AnimalListUi>, size: Dp = LIST_ICON_SI
                     .zIndex(visible.size + 1f)
                     .size(24.dp)
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(fermaColors.card)
                     .padding(2.dp)
                     .clip(CircleShape)
-                    .background(gray_6),
+                    .background(fermaColors.control),
                 contentAlignment = Alignment.Center
             ) {
-                Text(text = "+$rest", style = text_12, fontWeight = FontWeight.SemiBold, color = marengo, maxLines = 1)
+                Text(text = "+$rest", style = text_12, fontWeight = FontWeight.SemiBold, color = fermaColors.foreground(marengo), maxLines = 1)
             }
     }
 }

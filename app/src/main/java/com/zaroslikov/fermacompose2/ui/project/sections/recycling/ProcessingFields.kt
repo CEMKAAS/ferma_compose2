@@ -14,7 +14,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -32,11 +31,11 @@ import com.zaroslikov.desing.components.feature.FermaFieldPair
 import com.zaroslikov.desing.components.feature.FermaPriceFields
 import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.components.feature.formatFieldDate
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.marengo
-import com.zaroslikov.desing.theme.white
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.supportFun.toResId
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.rememberSectionPickerTheme
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -74,7 +73,7 @@ internal fun ProcessingField(
                     focusManager.clearFocus()
                     onNoteDone?.invoke()
                 }) {
-                    Icon(Icons.Outlined.Check, "Готово", Modifier.size(20.dp), tint = ProcessingGreen)
+                    Icon(Icons.Outlined.Check, "Готово", Modifier.size(20.dp), tint = processingAccent)
                 }
             }
         }
@@ -110,20 +109,20 @@ internal fun ProcessingUnit(
                 open = true
             }
         )
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = white,
+        DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = fermaColors.card,
             modifier = Modifier.widthIn(min = 192.dp).heightIn(max = 320.dp), shape = fieldShape) {
             processingUnits.forEach { (group, units) ->
                 Text(group, Modifier.padding(horizontal = 16.dp, vertical = 6.dp).semantics { heading() },
-                    color = marengo, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold)
+                    color = fermaColors.foreground(marengo), fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold)
                 units.forEach { (unit, name) ->
                     val chosen = unit == value
                     DropdownMenuItem(
-                        text = { Text(name, color = if (chosen) ProcessingGreen else black_2, fontSize = 15.sp) },
+                        text = { Text(name, color = if (chosen) processingAccent else fermaColors.text, fontSize = 15.sp) },
                         modifier = Modifier.semantics { selected = chosen },
                         trailingIcon = {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                Text(unit.processingSymbol(), color = marengo, fontSize = 14.sp)
-                                if (chosen) Icon(Icons.Outlined.Check, null, Modifier.size(18.dp), tint = ProcessingGreen)
+                                Text(unit.processingSymbol(), color = fermaColors.foreground(marengo), fontSize = 14.sp)
+                                if (chosen) Icon(Icons.Outlined.Check, null, Modifier.size(18.dp), tint = processingAccent)
                             }
                         },
                         onClick = {
@@ -150,7 +149,7 @@ internal fun ProcessingName(value: String, onChange: (String) -> Unit, suggestio
             }
         )
         if (suggestions.isNotEmpty()) {
-            DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = white,
+            DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = fermaColors.card,
                 modifier = Modifier.heightIn(max = 340.dp), shape = fieldShape) {
                 suggestions.sortedByDescending { it.startsWith(value, ignoreCase = true) }.forEach { title ->
                     DropdownMenuItem(text = { Text(title) }, onClick = { open = false; onChange(title) })
@@ -162,7 +161,7 @@ internal fun ProcessingName(value: String, onChange: (String) -> Unit, suggestio
 
 @Composable
 internal fun ProcessingDateTime(value: LocalDateTime, onChange: (LocalDateTime) -> Unit) {
-    val context = LocalContext.current
+    val (context, pickerTheme) = rememberSectionPickerTheme()
     // Для полного названия месяца нужен более широкий столбец, на узком экране поля идут подряд.
     FermaFieldPair(firstWeight = 1.7f, first = { modifier ->
         FermaTextField(
@@ -172,7 +171,7 @@ internal fun ProcessingDateTime(value: LocalDateTime, onChange: (LocalDateTime) 
             modifier = modifier.semantics { contentDescription = "Выбрать дату" },
             fieldIcon = FermaFieldIcon.Date,
             onClick = {
-                DatePickerDialog(context, { _, y, m, d ->
+                DatePickerDialog(context, pickerTheme, { _, y, m, d ->
                     onChange(java.time.LocalDate.of(y, m + 1, d).atTime(value.toLocalTime()))
                 }, value.year, value.monthValue - 1, value.dayOfMonth).show()
             }
@@ -185,7 +184,7 @@ internal fun ProcessingDateTime(value: LocalDateTime, onChange: (LocalDateTime) 
             modifier = modifier.semantics { contentDescription = "Выбрать время" },
             fieldIcon = FermaFieldIcon.Time,
             onClick = {
-                TimePickerDialog(context, { _, h, m -> onChange(value.toLocalDate().atTime(h, m)) },
+                TimePickerDialog(context, pickerTheme, { _, h, m -> onChange(value.toLocalDate().atTime(h, m)) },
                     value.hour, value.minute, true).show()
             }
         )

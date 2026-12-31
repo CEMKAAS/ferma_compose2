@@ -47,15 +47,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.feature.FermaTextField
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_6
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.text_16
-import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoSection
 import com.zaroslikov.todo.ui.components.TodoBottomSheet
@@ -131,7 +127,7 @@ internal fun TodoSectionHeader(
                 Text(
                     text = group.taskCount.toString(),
                     style = text_16,
-                    color = gray_7,
+                    color = fermaColors.secondaryText,
                     modifier = Modifier.padding(horizontal = 4.dp)
                 )
             if (canCollapse)
@@ -142,11 +138,11 @@ internal fun TodoSectionHeader(
                         contentDescription = stringResource(
                             if (group.isCollapsed) R.string.todo_section_expand else R.string.todo_section_collapse
                         ),
-                        tint = gray_7
+                        tint = fermaColors.secondaryText
                     )
                 }
         }
-        HorizontalDivider(thickness = 0.5.dp, color = grey_2, modifier = Modifier.padding(start = 16.dp))
+        HorizontalDivider(thickness = 0.5.dp, color = fermaColors.border, modifier = Modifier.padding(start = 16.dp))
     }
 }
 
@@ -158,18 +154,18 @@ internal fun TodoSectionMenu(
     onDismiss: () -> Unit,
     onIntent: (TodoListIntent) -> Unit
 ) {
-    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, containerColor = white) {
+    DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, containerColor = fermaColors.card) {
         DropdownMenuItem(
-            text = { Text(text = stringResource(R.string.todo_section_rename), style = text_16, color = black_2) },
-            leadingIcon = { Icon(imageVector = Icons.Rounded.Edit, contentDescription = null, tint = black_2) },
+            text = { Text(text = stringResource(R.string.todo_section_rename), style = text_16, color = fermaColors.text) },
+            leadingIcon = { Icon(imageVector = Icons.Rounded.Edit, contentDescription = null, tint = fermaColors.text) },
             onClick = {
                 onDismiss()
                 onIntent(TodoListIntent.StartRenameSection(section.id))
             }
         )
         DropdownMenuItem(
-            text = { Text(text = stringResource(R.string.todo_section_delete), style = text_16, color = error_base) },
-            leadingIcon = { Icon(imageVector = Icons.Rounded.DeleteOutline, contentDescription = null, tint = error_base) },
+            text = { Text(text = stringResource(R.string.todo_section_delete), style = text_16, color = fermaColors.error) },
+            leadingIcon = { Icon(imageVector = Icons.Rounded.DeleteOutline, contentDescription = null, tint = fermaColors.error) },
             onClick = {
                 onDismiss()
                 onIntent(TodoListIntent.RequestDeleteSection(section.id))
@@ -181,11 +177,12 @@ internal fun TodoSectionMenu(
 /** Пунктирный круг на месте круга отметки — у ещё не созданной задачи; зона та же, 40dp. */
 @Composable
 internal fun TodoDashedCircle() {
+    val outline = fermaColors.foreground(gray_8)
     Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) {
         Canvas(Modifier.size(22.dp)) {
             val stroke = 1.5.dp.toPx()
             drawCircle(
-                color = gray_8,
+                color = outline,
                 radius = size.minDimension / 2 - stroke / 2,
                 style = Stroke(width = stroke, pathEffect = PathEffect.dashPathEffect(floatArrayOf(3.dp.toPx(), 3.dp.toPx())))
             )
@@ -245,7 +242,10 @@ internal fun TodoSectionSheet(
                 .fillMaxWidth()
                 .height(52.dp),
             shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = green_6, contentColor = white)
+            colors = ButtonDefaults.buttonColors(
+                containerColor = fermaColors.pick(green_6, fermaColors.accent),
+                contentColor = fermaColors.onAccent
+            )
         ) {
             Text(
                 text = stringResource(R.string.todo_create),

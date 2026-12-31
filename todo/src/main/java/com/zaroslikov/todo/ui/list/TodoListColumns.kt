@@ -1,5 +1,6 @@
 package com.zaroslikov.todo.ui.list
 
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.todo.ui.components.animateTodoTextSize
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -73,12 +74,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.components.feature.FermaCard
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.error_base
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.text_16
-import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoSection
 import com.zaroslikov.todo.ui.components.TODO_ROW_TITLE_STYLE
@@ -262,7 +260,7 @@ internal fun TodoListColumns(
     Box(
         modifier
             .fillMaxSize()
-            .background(white)
+            .background(fermaColors.background)
             .todoDragContainer(drag)
     ) {
         Column(Modifier.fillMaxSize()) {
@@ -275,7 +273,7 @@ internal fun TodoListColumns(
                             Text(
                                 text = stringResource(R.string.todo_list_not_found),
                                 style = text_16.copy(fontSize = 17.sp),
-                                color = gray_7
+                                color = fermaColors.secondaryText
                             )
                         }
                     }
@@ -506,7 +504,7 @@ private fun TodoColumnHeader(
             else Text(
                 text = section?.title ?: stringResource(R.string.todo_section_none),
                 style = COLUMN_TITLE_STYLE,
-                color = black_2,
+                color = fermaColors.text,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = if (section == null) Modifier
@@ -524,7 +522,7 @@ private fun TodoColumnHeader(
                             R.string.todo_section_actions,
                             section.title
                         ),
-                        tint = gray_7
+                        tint = fermaColors.secondaryText
                     )
                 }
                 TodoSectionMenu(
@@ -542,7 +540,7 @@ private fun TodoColumnHeader(
 private fun TodoColumnGhost(group: TodoListGroup, accent: Color, labels: TodoDayLabels) {
     Column(
         modifier = Modifier
-            .background(white)
+            .background(fermaColors.card)
             .padding(bottom = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
@@ -550,7 +548,7 @@ private fun TodoColumnGhost(group: TodoListGroup, accent: Color, labels: TodoDay
             Text(
                 text = group.section?.title.orEmpty(),
                 style = COLUMN_TITLE_STYLE,
-                color = black_2,
+                color = fermaColors.text,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
@@ -558,7 +556,7 @@ private fun TodoColumnGhost(group: TodoListGroup, accent: Color, labels: TodoDay
             Text(
                 text = group.cards.size.toString(),
                 style = text_16,
-                color = gray_7,
+                color = fermaColors.secondaryText,
                 modifier = Modifier.padding(horizontal = 12.dp)
             )
         }
@@ -792,7 +790,7 @@ private fun TodoTaskCardBody(
                             Text(
                                 text = task.title,
                                 style = TODO_ROW_TITLE_STYLE,
-                                color = if (row.isDone) gray_7 else black_2,
+                                color = if (row.isDone) fermaColors.secondaryText else fermaColors.text,
                                 maxLines = 3,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.weight(1f)
@@ -802,7 +800,7 @@ private fun TodoTaskCardBody(
                             Text(
                                 text = task.note,
                                 style = CARD_META_STYLE,
-                                color = gray_7,
+                                color = fermaColors.secondaryText,
                                 modifier = Modifier.fillMaxWidth()
                             )
                     }
@@ -843,7 +841,7 @@ private fun TodoCardMenus(
     DropdownMenu(
         expanded = menu != TodoCardMenu.HIDDEN,
         onDismissRequest = { onMenuChange(TodoCardMenu.HIDDEN) },
-        containerColor = white
+        containerColor = fermaColors.card
     ) {
         if (menu == TodoCardMenu.MOVE) {
             val targets = listOf<DomainTodoSection?>(null) + sections
@@ -854,7 +852,7 @@ private fun TodoCardMenus(
                         Text(
                             text = target?.title ?: stringResource(R.string.todo_section_none),
                             style = text_16,
-                            color = black_2
+                            color = fermaColors.text
                         )
                     },
                     trailingIcon = if (selected) {
@@ -877,14 +875,14 @@ private fun TodoCardMenus(
                     Text(
                         stringResource(R.string.todo_card_subtask_quick),
                         style = text_16,
-                        color = black_2
+                        color = fermaColors.text
                     )
                 },
                 leadingIcon = {
                     Icon(
                         Icons.Rounded.Add,
                         contentDescription = null,
-                        tint = black_2
+                        tint = fermaColors.text
                     )
                 },
                 onClick = {
@@ -897,14 +895,14 @@ private fun TodoCardMenus(
                     Text(
                         text = stringResource(R.string.todo_columns_move_to),
                         style = text_16,
-                        color = black_2
+                        color = fermaColors.text
                     )
                 },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.DriveFileMove,
                         contentDescription = null,
-                        tint = black_2
+                        tint = fermaColors.text
                     )
                 },
                 onClick = { onMenuChange(TodoCardMenu.MOVE) }
@@ -914,14 +912,14 @@ private fun TodoCardMenus(
                     Text(
                         text = stringResource(R.string.todo_delete),
                         style = text_16,
-                        color = error_base
+                        color = fermaColors.error
                     )
                 },
                 leadingIcon = {
                     Icon(
                         imageVector = Icons.Rounded.DeleteOutline,
                         contentDescription = null,
-                        tint = error_base
+                        tint = fermaColors.error
                     )
                 },
                 onClick = {
@@ -983,6 +981,7 @@ private fun TodoNewCard(
  */
 @Composable
 private fun TodoNewTaskCard(onClick: () -> Unit) {
+    val outline = fermaColors.foreground(gray_8)
     val description = stringResource(R.string.todo_task_new_title)
     Row(
         modifier = Modifier
@@ -991,7 +990,7 @@ private fun TodoNewTaskCard(onClick: () -> Unit) {
                 val stroke = 1.dp.toPx()
                 val radius = 14.dp.toPx()
                 drawRoundRect(
-                    color = gray_8,
+                    color = outline,
                     topLeft = Offset(stroke / 2, stroke / 2),
                     size = Size(size.width - stroke, size.height - stroke),
                     cornerRadius = CornerRadius(radius, radius),
@@ -1019,7 +1018,7 @@ private fun TodoNewTaskCard(onClick: () -> Unit) {
         Text(
             text = description,
             style = TODO_ROW_TITLE_STYLE,
-            color = gray_7.copy(alpha = 0.6f),
+            color = fermaColors.pick(gray_7.copy(alpha = 0.6f), fermaColors.inactive),
             modifier = Modifier.padding(vertical = 10.dp)
         )
     }
@@ -1037,7 +1036,7 @@ private fun TodoNewColumn(onClick: () -> Unit) {
         Text(
             text = stringResource(R.string.todo_columns_new_column),
             style = COLUMN_TITLE_STYLE,
-            color = gray_7.copy(alpha = 0.5f)
+            color = fermaColors.pick(gray_7.copy(alpha = 0.5f), fermaColors.inactive)
         )
     }
 }

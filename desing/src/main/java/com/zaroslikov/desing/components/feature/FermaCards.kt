@@ -42,13 +42,11 @@ import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.R
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.green_6
-import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.nunitoSemiBold
 import com.zaroslikov.desing.theme.nunitoWithWeights
+import com.zaroslikov.desing.theme.orang_3
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.textBold_18
 import com.zaroslikov.desing.theme.text_14
@@ -63,12 +61,18 @@ object FermaCardDefaults {
     internal val shadow = Shadow(
         radius = 3.dp, color = Color(0x10000000), offset = DpOffset(0.dp, elevation)
     )
-    val borderColor = Color(0xFFEEF1F2)
-    val border = BorderStroke(1.dp, borderColor)
-    val titleColor = Color(0xFF19262A)
-    val descriptionColor = Color(0xFF5D696E)
-    val warningBackground = Color(0xFFFFF2DF)
-    val warningContent = Color(0xFFA5530B)
+    val borderColor: Color
+        @Composable get() = fermaColors.pick(Color(0xFFEEF1F2), fermaColors.border)
+    val border: BorderStroke
+        @Composable get() = BorderStroke(1.dp, borderColor)
+    val titleColor: Color
+        @Composable get() = fermaColors.pick(Color(0xFF19262A), fermaColors.text)
+    val descriptionColor: Color
+        @Composable get() = fermaColors.pick(Color(0xFF5D696E), fermaColors.secondaryText)
+    val warningBackground: Color
+        @Composable get() = fermaColors.pick(Color(0xFFFFF2DF), fermaColors.container(orang_3))
+    val warningContent: Color
+        @Composable get() = fermaColors.pick(Color(0xFFA5530B), fermaColors.warning)
     internal val gradientColors = listOf(Color(0xFF008565), Color(0xFF006050))
 
     val titleStyle: TextStyle
@@ -114,7 +118,7 @@ fun FermaCard(
     modifier: Modifier = Modifier,
     variant: FermaCardVariant = FermaCardVariant.Base,
     containerColor: Color = when (variant) {
-        FermaCardVariant.Base -> white
+        FermaCardVariant.Base -> fermaColors.card
         FermaCardVariant.Gradient -> FermaCardDefaults.gradientColors.first()
         FermaCardVariant.Warning -> FermaCardDefaults.warningBackground
     },
@@ -123,7 +127,8 @@ fun FermaCard(
     verticalArrangement: Arrangement.Vertical = Arrangement.spacedBy(12.dp),
     onClick: (() -> Unit)? = null,
     shape: Shape = FermaCardDefaults.shape,
-    border: BorderStroke? = if (variant == FermaCardVariant.Base && containerColor == white) FermaCardDefaults.border else null,
+    border: BorderStroke? = if (variant == FermaCardVariant.Base && containerColor == fermaColors.card)
+        FermaCardDefaults.border else null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val contentColor = when (variant) {
@@ -160,7 +165,7 @@ private fun Modifier.cardGradient() = drawWithCache {
 @Composable
 internal fun FermaCardSurface(
     modifier: Modifier = Modifier,
-    containerColor: Color = white,
+    containerColor: Color = fermaColors.card,
     contentColor: Color = FermaCardDefaults.titleColor,
     shape: Shape = FermaCardDefaults.shape,
     elevation: Dp = FermaCardDefaults.elevation,
@@ -225,7 +230,7 @@ fun FermaSectionTitle(
         Text(
             text = title,
             style = textBold_18,
-            color = black_2,
+            color = fermaColors.text,
             modifier = Modifier.weight(1f),
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
@@ -235,7 +240,7 @@ fun FermaSectionTitle(
                 Text(
                     text = actionText ?: stringResource(R.string.desing_all),
                     style = text_14,
-                    color = green_shamrock
+                    color = fermaColors.accent
                 )
             }
     }
@@ -262,23 +267,26 @@ fun FermaEmptyState(
             modifier = Modifier
                 .size(72.dp)
                 .clip(CircleShape)
-                .background(gray_6),
+                .background(fermaColors.control),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = gray_7,
+                tint = fermaColors.secondaryText,
                 modifier = Modifier.size(36.dp)
             )
         }
-        Text(text = title, style = textBold_16, color = black_2, textAlign = TextAlign.Center)
-        Text(text = text, style = text_14, color = gray_7, textAlign = TextAlign.Center)
+        Text(text = title, style = textBold_16, color = fermaColors.text, textAlign = TextAlign.Center)
+        Text(text = text, style = text_14, color = fermaColors.secondaryText, textAlign = TextAlign.Center)
         if (buttonText != null && onButtonClick != null)
             Button(
                 onClick = onButtonClick,
                 shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = green_6, contentColor = white)
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = fermaColors.pick(green_6, fermaColors.accent),
+                    contentColor = fermaColors.onAccent
+                )
             ) {
                 Text(text = buttonText, style = textBold_16)
             }

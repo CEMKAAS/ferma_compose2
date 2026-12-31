@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -33,10 +34,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.zaroslikov.desing.R
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.dark
-import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.desing.theme.white
@@ -80,6 +79,7 @@ fun AlertDialogBase(
             modifier = modifier
                 .fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = fermaColors.card),
         ) {
             Column(
                 modifier = Modifier.padding(paddingValues)
@@ -135,7 +135,7 @@ fun AlertDialogStandard(
                         Text(
                             stringResource(titleRes),
                             style = text_16,
-                            color = black_2
+                            color = fermaColors.text
                         )
                     }
                     IconButton(
@@ -143,11 +143,11 @@ fun AlertDialogStandard(
                     ) {
                         Icon(
                             painter = painterResource(R.drawable.baseline_clear_24),
-                            contentDescription = null, tint = marengo
+                            contentDescription = null, tint = fermaColors.foreground(marengo)
                         )
                     }
                 }
-                HorizontalDivider(thickness = 1.dp, color = grey_2)
+                HorizontalDivider(thickness = 1.dp, color = fermaColors.border)
             }
             Column(
                 modifier = Modifier
@@ -172,9 +172,9 @@ fun AlertDialogStandard(
                 if (isShowCancelButton)
                     GradientButton(
                         modifier = Modifier.weight(1f).fillMaxHeight(),
-                        colors = listOf(gray_6, gray_6),
+                        colors = listOf(fermaColors.control, fermaColors.control),
                         text = stringResource(R.string.button_text_cancel_2),
-                        textColor = dark,
+                        textColor = fermaColors.foreground(dark),
                         onClick = onDismissRequest
                     )
                 GradientButton(

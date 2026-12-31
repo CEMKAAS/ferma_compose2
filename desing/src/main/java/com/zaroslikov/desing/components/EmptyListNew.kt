@@ -27,10 +27,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.R
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.ghostly_white
 import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.text_12
@@ -46,7 +45,7 @@ fun EmptyListNew(
     @StringRes supportText: Int,
     list: List<Pair<Int, Int>>,
     isSupportIcon: Boolean = true,
-    primeColor: Color = gray_8,
+    primeColor: Color = fermaColors.pick(gray_8, fermaColors.inactive),
 ) {
     Column(
         modifier = modifier
@@ -64,7 +63,7 @@ fun EmptyListNew(
             Text(
                 stringResource(title),
                 style = text_16,
-                color = black_2,
+                color = fermaColors.text,
                 textAlign = TextAlign.Center,
                 fontWeight = FontWeight.SemiBold,
                 modifier = Modifier.fillMaxWidth()
@@ -72,7 +71,7 @@ fun EmptyListNew(
             Text(
                 stringResource(supportText),
                 style = text_14,
-                color = gray_7,
+                color = fermaColors.secondaryText,
                 textAlign = TextAlign.Center,
                 lineHeight = 22.sp,
                 modifier = Modifier.fillMaxWidth()
@@ -99,15 +98,15 @@ private fun IconCard(
         BorderCard(
             modifier = Modifier.align(Alignment.Center),
             shape = shape,
-            containerColor = ghostly_white,
+            containerColor = fermaColors.pick(ghostly_white, fermaColors.card),
             padding = PaddingValues(20.dp),
             elevation = 1.dp,
-            borderColor = gray_6
+            borderColor = fermaColors.pick(gray_6, fermaColors.border)
         ) {
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = null,
-                tint = gray_8,
+                tint = fermaColors.pick(gray_8, fermaColors.inactive),
                 modifier = Modifier.size(36.dp)
             )
         }
@@ -117,7 +116,7 @@ private fun IconCard(
                 shape = CircleShape,
                 containerColor = green_6,
                 elevation = 1.dp,
-                borderColor = white,
+                borderColor = fermaColors.background,
                 padding = PaddingValues(5.dp)
             ) {
                 Icon(
@@ -134,13 +133,13 @@ private fun IconCard(
 private fun Card2(
     @DrawableRes iconRes: Int,
     @StringRes stringRes: Int,
-    color: Color = gray_8
+    color: Color = fermaColors.pick(gray_8, fermaColors.inactive)
 ) {
     BorderCard(
         shape = RoundedCornerShape(14.dp),
-        containerColor = ghostly_white,
+        containerColor = fermaColors.pick(ghostly_white, fermaColors.card),
         elevation = 1.dp,
-        borderColor = gray_6,
+        borderColor = fermaColors.pick(gray_6, fermaColors.border),
         padding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
     ) {
         Row(
@@ -157,7 +156,7 @@ private fun Card2(
             Text(
                 stringResource(stringRes),
                 style = text_12,
-                color = gray_7,
+                color = fermaColors.secondaryText,
                 lineHeight = 12.sp
             )
         }

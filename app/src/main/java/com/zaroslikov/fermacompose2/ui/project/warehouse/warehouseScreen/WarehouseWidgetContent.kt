@@ -38,6 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.domain.models.enums.WarehouseCard
 import com.zaroslikov.fermacompose2.R
@@ -102,7 +103,7 @@ internal fun WarehouseWidgetContent(
                             WidgetText(batch.ready, 11)
                             batch.progress?.let { StockBar(it, thin = true) }
                         } else {
-                            WidgetText(subtitle, 11, color = if (card == WarehouseCard.TASKS) marengo else visuals.foreground)
+                            WidgetText(subtitle, 11, color = if (card == WarehouseCard.TASKS) fermaColors.foreground(marengo) else visuals.foreground)
                         }
                     }
                 }
@@ -186,9 +187,9 @@ internal fun WarehouseWidgetContent(
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             WidgetText(title, 14, bold = true)
                             WidgetText(records.tasksToday.formatNumber(), 12, bold = true,
-                                modifier = Modifier.background(Color(0xFFF0F3F5), CircleShape).padding(horizontal = 6.dp))
+                                modifier = Modifier.background(fermaColors.pick(Color(0xFFF0F3F5), fermaColors.control), CircleShape).padding(horizontal = 6.dp))
                         }
-                        HorizontalDivider(color = Color(0xFFE8ECEF), modifier = Modifier.padding(vertical = 3.dp))
+                        HorizontalDivider(color = fermaColors.pick(Color(0xFFE8ECEF), fermaColors.border), modifier = Modifier.padding(vertical = 3.dp))
                     } else summary()
                     if (large || card != WarehouseCard.FEED || feed == null) details()
                 }
@@ -248,12 +249,12 @@ private fun TaskDetails(tasks: List<WidgetTask>, large: Boolean) {
     if (tasks.isEmpty()) EmptyDetail(R.string.warehouse_widget_empty_tasks)
     for (task in tasks.take(if (large) 3 else 2)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-            Box(Modifier.size(18.dp).border(1.dp, marengo, CircleShape))
+            Box(Modifier.size(18.dp).border(1.dp, fermaColors.foreground(marengo), CircleShape))
             Column(Modifier.weight(1f)) {
                 WidgetText(task.title, 12, lines = 1)
-                if (!large && task.time.isNotBlank()) WidgetText(task.time, 11, color = marengo)
+                if (!large && task.time.isNotBlank()) WidgetText(task.time, 11, color = fermaColors.foreground(marengo))
             }
-            if (large && task.time.isNotBlank()) WidgetText(task.time, 11, color = marengo)
+            if (large && task.time.isNotBlank()) WidgetText(task.time, 11, color = fermaColors.foreground(marengo))
         }
     }
 }

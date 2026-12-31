@@ -1,6 +1,7 @@
 package com.zaroslikov.desing
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,9 +33,22 @@ class FermaComponentsTest {
     @get:Rule val compose = createComposeRule()
 
     @Test
+    fun bareContentUsesGraphiteTextAndNestedLightExportResetsIt() {
+        compose.setContent {
+            FermaCompose2Theme(darkTheme = true) {
+                assertEquals(Color(0xFFF5F5F5), LocalContentColor.current)
+                FermaCompose2Theme(darkTheme = false) {
+                    assertEquals(Color.Black, LocalContentColor.current)
+                }
+                assertEquals(MaterialTheme.colorScheme.onBackground, LocalContentColor.current)
+            }
+        }
+    }
+
+    @Test
     fun sharedStylesInheritTheActiveMaterialTypography() {
         compose.setContent {
-            FermaCompose2Theme {
+            FermaCompose2Theme(darkTheme = false) {
                 assertEquals(Color(0xFF00C950), MaterialTheme.colorScheme.primary)
                 assertEquals(bodyFontFamily, text_16.fontFamily)
                 val typography = MaterialTheme.typography

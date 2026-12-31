@@ -22,10 +22,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.table.DomainRecyclingProduct
 import com.zaroslikov.domain.models.table.DomainWriteOffTable
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.error_base
 import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.green_15
 import com.zaroslikov.desing.theme.green_shamrock
@@ -36,7 +36,6 @@ import com.zaroslikov.desing.theme.price_green
 import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.violet_2
 import com.zaroslikov.desing.theme.violet_3
-import com.zaroslikov.desing.theme.white
 import com.zaroslikov.fermacompose2.supportFun.dateBuilder
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.supportFun.formatterTime
@@ -109,6 +108,7 @@ fun List<RecyclingItem>.hasInProgress(
  * Карточка в стиле обычной карточки товара «Продукции» (полоса слева — признак переработки);
  * [inGroup] — как записи в шторке группы: рамка, без полосы и названия (оно в заголовке).
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RecyclingProgressCard(
     item: RecyclingItem,
@@ -146,22 +146,23 @@ private fun RecyclingProgressCard(
                 IconAndTextNew(
                     iconRes = R.drawable.baseline_format_list_bulleted_24,
                     valueString = it,
-                    iconColor = green_shamrock
+                    iconColor = fermaColors.accent
                 )
             }
             // Когда будет готово — пока скрыто
             // ReadyAtText(product)
-            // Как в списании: сырьё и остаток до готовности над полоской во всю ширину
-            Row(
+            // Срок переносится целиком, когда рядом с ним уже не помещается сырьё.
+            FlowRow(
                 modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                itemVerticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                RecyclingRawLine(item, Modifier.weight(1f))
+                RecyclingRawLine(item, if (productItem.minutesLeft != null) Modifier.padding(end = 8.dp) else Modifier)
                 productItem.minutesLeft?.let { TimeLeftClip(it) }
             }
             SliderGradient(percentFloat = productItem.progress, colors = recyclingGradient)
-            if (recycling.note.isNotBlank()) NoteColorCard(recycling.note, green_shamrock)
+            if (recycling.note.isNotBlank()) NoteColorCard(recycling.note, fermaColors.accent)
         }
     }
     if (inGroup)
@@ -194,20 +195,21 @@ fun RecyclingRawLine(item: RecyclingItem, modifier: Modifier = Modifier) {
             painterResource(R.drawable.baseline_autorenew_24),
             contentDescription = null,
             modifier = Modifier.size(16.dp),
-            tint = green_shamrock
+            tint = fermaColors.accent
         )
         if (item.ingredients.isEmpty())
-            Text(text = stringResource(R.string.recycling_detail_title), style = text_14, color = marengo)
+            Text(text = stringResource(R.string.recycling_detail_title), style = text_14, color = fermaColors.foreground(marengo))
         else FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             item.ingredients.forEach { raw ->
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                FlowRow(
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Text(text = raw.title, style = text_14, color = marengo)
+                    Text(text = raw.title, style = text_14, color = fermaColors.foreground(marengo))
                     CountColorCard(raw.count, raw.countSuffix, raw.countSuffix.toColorList())
                 }
             }
@@ -227,7 +229,7 @@ private fun ReadyAtText(product: DomainRecyclingProduct) {
     IconAndTextNew(
         iconRes = R.drawable.baseline_access_time_24,
         valueString = stringResource(R.string.recycling_ready_at, dateTime),
-        iconColor = green_shamrock
+        iconColor = fermaColors.accent
     )
 }
 
@@ -254,7 +256,7 @@ fun RecyclingProductsBrief(item: RecyclingItem) {
                         painterResource(R.drawable.icon_add_product),
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = violet_1
+                        tint = fermaColors.purple
                     )
                     Text(
                         text = product.title,
@@ -268,17 +270,17 @@ fun RecyclingProductsBrief(item: RecyclingItem) {
                 }
                 if (product.isCompleted)
                     CardClips(
-                        colorBackground = green_15,
-                        colorBorder = green_shamrock,
-                        colorText = green_shamrock,
-                        colorIcon = green_shamrock,
+                        colorBackground = fermaColors.container(green_15),
+                        colorBorder = fermaColors.accent,
+                        colorText = fermaColors.accent,
+                        colorIcon = fermaColors.accent,
                         icon = DesingR.drawable.icon_check,
                         value = stringResource(R.string.recycling_status_done)
                     )
                 else productItem.minutesLeft?.let { TimeLeftClip(it) }
             }
             if (!product.isCompleted)
-                BaseSlider(percentFloat = productItem.progress, color = violet_1)
+                BaseSlider(percentFloat = productItem.progress, color = fermaColors.purple)
         }
     }
 }
@@ -287,10 +289,10 @@ fun RecyclingProductsBrief(item: RecyclingItem) {
 @Composable
 private fun TimeLeftClip(minutesLeft: Long) {
     CardClips(
-        colorBackground = orang_9.copy(alpha = 0.12f),
-        colorBorder = orang_9,
-        colorText = orang_6,
-        colorIcon = orang_9,
+        colorBackground = fermaColors.foreground(orang_9).copy(alpha = 0.12f),
+        colorBorder = fermaColors.foreground(orang_9),
+        colorText = fermaColors.foreground(orang_6),
+        colorIcon = fermaColors.foreground(orang_9),
         icon = R.drawable.baseline_access_time_24,
         value = when {
             minutesLeft >= MINUTES_IN_DAY ->
@@ -315,7 +317,7 @@ private fun ReadyDateText(product: DomainRecyclingProduct) {
     IconAndTextNew(
         iconRes = DesingR.drawable.baseline_calendar_month_24,
         valueString = date,
-        iconColor = violet_1
+        iconColor = fermaColors.purple
     )
 }
 
@@ -367,8 +369,8 @@ fun RecyclingDetailBottomSheet(
                 titleRes = R.string.recycling_detail_raw,
                 value = item.ingredients.map { it.ingredientText() }.joinToString("\n"),
                 iconRes = R.drawable.baseline_autorenew_24,
-                iconColor = violet_1,
-                boxColor = violet_3
+                iconColor = fermaColors.purple,
+                boxColor = fermaColors.container(violet_3)
             )
             val date = formatDate(recycling.day, recycling.month, recycling.year)
             ValueStandardCard(
@@ -381,16 +383,16 @@ fun RecyclingDetailBottomSheet(
                     )
                 } ?: date,
                 iconRes = DesingR.drawable.baseline_calendar_month_24,
-                iconColor = violet_1,
-                boxColor = violet_3
+                iconColor = fermaColors.purple,
+                boxColor = fermaColors.container(violet_3)
             )
             if (recycling.note.isNotBlank())
                 ValueStandardCard(
                     titleRes = R.string.detail_card_note,
                     value = recycling.note,
                     iconRes = R.drawable.baseline_sticky_note_2_24,
-                    iconColor = violet_1,
-                    boxColor = violet_3
+                    iconColor = fermaColors.purple,
+                    boxColor = fermaColors.container(violet_3)
                 )
             Text(text = stringResource(R.string.recycling_detail_product), style = textBold_16)
             products.forEach { productItem ->
@@ -419,7 +421,7 @@ private fun RecyclingButtonPanel(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .background(white)
+            .background(fermaColors.card)
     ) {
         if (onEditClick != null)
             ButtonPanelDetailNew(
@@ -429,15 +431,15 @@ private fun RecyclingButtonPanel(
                 onClickDelete = onDeleteClick
             )
         else {
-            HorizontalDivider(modifier = Modifier.fillMaxWidth(), thickness = 1.dp, color = gray_6)
+            HorizontalDivider(modifier = Modifier.fillMaxWidth(), thickness = 1.dp, color = fermaColors.pick(gray_6, fermaColors.border))
             BorderButton(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(vertical = 16.dp),
                 iconRes = DesingR.drawable.baseline_delete_24,
-                iconColor = error_base,
+                iconColor = fermaColors.error,
                 text = stringResource(DesingR.string.button_delete),
-                textColor = error_base,
+                textColor = fermaColors.error,
                 onClick = onDeleteClick
             )
         }
@@ -447,10 +449,10 @@ private fun RecyclingButtonPanel(
                     .fillMaxWidth()
                     .padding(bottom = 16.dp),
                 iconRes = DesingR.drawable.baseline_delete_24,
-                iconColor = orang_9,
-                borderColor = orang_9,
+                iconColor = fermaColors.foreground(orang_9),
+                borderColor = fermaColors.foreground(orang_9),
                 text = stringResource(R.string.recycling_dispose_button),
-                textColor = orang_6,
+                textColor = fermaColors.foreground(orang_6),
                 onClick = onDisposeClick
             )
     }
@@ -485,17 +487,17 @@ private fun RecyclingProductCard(
             }
             if (product.isCompleted)
                 CardClips(
-                    colorBackground = green_15,
-                    colorBorder = green_shamrock,
-                    colorText = green_shamrock,
-                    colorIcon = green_shamrock,
+                    colorBackground = fermaColors.container(green_15),
+                    colorBorder = fermaColors.accent,
+                    colorText = fermaColors.accent,
+                    colorIcon = fermaColors.accent,
                     icon = DesingR.drawable.icon_check,
                     value = stringResource(R.string.recycling_status_done)
                 )
         }
         ReadyDateText(product)
         if (!product.isCompleted)
-            BaseSlider(percentFloat = productItem.progress, color = violet_1)
+            BaseSlider(percentFloat = productItem.progress, color = fermaColors.purple)
         onCompleteClick?.let {
             GradientButton(
                 modifier = Modifier.fillMaxWidth(),
@@ -567,7 +569,7 @@ fun RecyclingDisposeRawCards(item: RecyclingItem) {
         IconAndTextNew(
             iconRes = DesingR.drawable.baseline_delete_24,
             valueString = stringResource(R.string.recycling_delete_product_raw_title),
-            iconColor = error_base,
+            iconColor = fermaColors.error,
             textStyle = textBold_16
         )
         item.ingredients.forEach { raw ->
@@ -579,7 +581,7 @@ fun RecyclingDisposeRawCards(item: RecyclingItem) {
                 productOrigin = raw.productOrigin,
                 category = raw.category,
                 note = raw.note,
-                color = violet_1,
+                color = fermaColors.purple,
                 day = raw.day,
                 month = raw.month,
                 year = raw.year,
@@ -609,8 +611,8 @@ fun RecyclingDisposeBottomSheet(
             titleRes = R.string.recycling_detail_raw,
             value = item.ingredients.map { it.ingredientText() }.joinToString("\n"),
             iconRes = R.drawable.baseline_autorenew_24,
-            iconColor = violet_1,
-            boxColor = violet_3
+            iconColor = fermaColors.purple,
+            boxColor = fermaColors.container(violet_3)
         )
     }
 }

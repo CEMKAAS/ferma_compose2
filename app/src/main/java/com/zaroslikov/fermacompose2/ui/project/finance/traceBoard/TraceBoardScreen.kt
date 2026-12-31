@@ -103,16 +103,14 @@ import androidx.activity.compose.BackHandler
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.DetailSectionBottomSheet
 import com.zaroslikov.fermacompose2.supportFun.monthToResString
 import com.zaroslikov.fermacompose2.supportFun.dateBuilder
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.violet_2
 import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.blue_2
 import com.zaroslikov.desing.theme.blue_1
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_2
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.price_green
 import com.zaroslikov.desing.components.GradientButton
 import com.zaroslikov.desing.components.TopAppBarBack
@@ -328,12 +326,12 @@ private fun TraceBoardContent(
                 Text(
                     text = stringResource(R.string.trace_board_empty),
                     style = text_12,
-                    color = gray_7,
+                    color = fermaColors.secondaryText,
                     modifier = Modifier
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp))
-                        .background(white)
-                        .border(1.dp, grey_2, RoundedCornerShape(12.dp))
+                        .background(fermaColors.card)
+                        .border(1.dp, fermaColors.border, RoundedCornerShape(12.dp))
                         .padding(12.dp)
                 )
             }
@@ -389,7 +387,7 @@ private fun TraceBoardCanvas(
     Box(
         modifier = modifier
             .clipToBounds()
-            .background(ghostly_white)
+            .background(fermaColors.pick(ghostly_white, fermaColors.background))
             .pointerInput(Unit) {
                 detectTransformGestures { centroid, pan, zoom, _ ->
                     transform.zoomAt(centroid, zoom, pan)
@@ -452,6 +450,7 @@ private fun TraceBoardCanvas(
 
 @Composable
 private fun DotGrid(modifier: Modifier) {
+    val dotColor = fermaColors.pick(gray_8, fermaColors.border)
     Canvas(modifier = modifier) {
         val step = 24.dp.toPx()
         val width = size.width
@@ -470,7 +469,7 @@ private fun DotGrid(modifier: Modifier) {
         drawPoints(
             points = points,
             pointMode = PointMode.Points,
-            color = gray_8,
+            color = dotColor,
             strokeWidth = 2.dp.toPx(),
             cap = StrokeCap.Round
         )
@@ -486,6 +485,7 @@ private fun TraceEdges(
     transform: BoardTransform
 ) {
     // Один Path на всё рисование: концы нитей следуют за анимированными карточками
+    val palette = fermaColors
     val path = remember { Path() }
     Canvas(modifier = modifier) {
         // При сильном отдалении нити не должны превращаться в волоски: толщину компенсируем масштабом
@@ -507,7 +507,7 @@ private fun TraceEdges(
             path.reset()
             path.moveTo(start.x, start.y)
             path.cubicTo(start.x + dx * 0.5f, start.y, end.x - dx * 0.5f, end.y, end.x, end.y)
-            val color = edge.category.color
+            val color = palette.foreground(edge.category.color)
             val alpha = minOf(from.alpha.value, to.alpha.value)
             drawPath(path, color = color, alpha = alpha, style = stroke)
             drawCircle(color = color, alpha = alpha, radius = dot, center = start)
@@ -597,8 +597,8 @@ private fun HubCard(modifier: Modifier, node: TraceNode, isCollapsed: Boolean, o
     Row(
         modifier = modifier
             .clip(CardShape)
-            .background(white)
-            .border(1.dp, category.color, CardShape)
+            .background(fermaColors.card)
+            .border(1.dp, fermaColors.foreground(category.color), CardShape)
             .clickable(onClick = onClick)
             .padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -608,17 +608,17 @@ private fun HubCard(modifier: Modifier, node: TraceNode, isCollapsed: Boolean, o
             Text(
                 text = node.title,
                 style = textBold_16,
-                color = black_2,
+                color = fermaColors.text,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(text = node.value, style = text_14, color = black_2, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(text = node.value, style = text_14, color = fermaColors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             node.subtitle?.let {
-                Text(text = it, style = text_12, color = gray_7, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(text = it, style = text_12, color = fermaColors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             Spacer(Modifier.weight(1f))
             node.caption?.let {
-                Text(text = it, style = text_12, color = gray_7, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(text = it, style = text_12, color = fermaColors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         CollapseChevron(isCollapsed = isCollapsed, color = category.color)
@@ -646,7 +646,7 @@ private fun RowScope.CollapseChevron(isCollapsed: Boolean, color: Color) {
         Icon(
             painter = painterResource(DesingR.drawable.icon_keyboard_arrow_up),
             contentDescription = null,
-            tint = if (isCollapsed) white else color,
+            tint = if (isCollapsed) white else fermaColors.foreground(color),
             modifier = Modifier
                 .size(16.dp)
                 .graphicsLayer { rotationZ = rotation }
@@ -661,8 +661,8 @@ private fun CategoryCard(modifier: Modifier, node: TraceNode, isCollapsed: Boole
     Row(
         modifier = modifier
             .clip(CardShape)
-            .background(category.tint)
-            .border(1.dp, category.color.copy(alpha = 0.5f), CardShape)
+            .background(fermaColors.container(category.tint))
+            .border(1.dp, fermaColors.foreground(category.color).copy(alpha = 0.5f), CardShape)
             .clickable(onClick = onClick)
             .padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -671,13 +671,13 @@ private fun CategoryCard(modifier: Modifier, node: TraceNode, isCollapsed: Boole
             modifier = Modifier
                 .size(32.dp)
                 .clip(CircleShape)
-                .background(white),
+                .background(fermaColors.card),
             contentAlignment = Alignment.Center
         ) {
             Icon(
                 painter = painterResource(DesingR.drawable.icon_list),
                 contentDescription = null,
-                tint = category.color,
+                tint = fermaColors.foreground(category.color),
                 modifier = Modifier.size(18.dp)
             )
         }
@@ -685,16 +685,16 @@ private fun CategoryCard(modifier: Modifier, node: TraceNode, isCollapsed: Boole
             Text(
                 text = node.title,
                 style = TitleStyle,
-                color = black_2,
+                color = fermaColors.text,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(text = node.value, style = text_14, color = black_2, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(text = node.value, style = text_14, color = fermaColors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             node.subtitle?.let {
-                Text(text = it, style = text_12, color = gray_7, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(text = it, style = text_12, color = fermaColors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             node.caption?.let {
-                Text(text = it, style = text_12, color = gray_7, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(text = it, style = text_12, color = fermaColors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         // Категорию тоже можно свернуть — стрелка как у хаба
@@ -707,8 +707,8 @@ private fun SourceCard(modifier: Modifier, node: TraceNode, onClick: () -> Unit)
     Row(
         modifier = modifier
             .clip(CardShape)
-            .background(white)
-            .border(1.dp, grey_2, CardShape)
+            .background(fermaColors.card)
+            .border(1.dp, fermaColors.border, CardShape)
             .clickable(onClick = onClick)
             .padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -752,13 +752,13 @@ private fun SourceCard(modifier: Modifier, node: TraceNode, onClick: () -> Unit)
                 modifier = Modifier
                     .size(36.dp)
                     .clip(CircleShape)
-                    .background(node.category.tint),
+                    .background(fermaColors.container(node.category.tint)),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
                     painter = painterResource(icon.drawableRes),
                     contentDescription = null,
-                    tint = node.category.color,
+                    tint = fermaColors.foreground(node.category.color),
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -769,16 +769,16 @@ private fun SourceCard(modifier: Modifier, node: TraceNode, onClick: () -> Unit)
             Text(
                 text = node.title,
                 style = TitleStyle,
-                color = black_2,
+                color = fermaColors.text,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             node.subtitle?.let {
-                Text(text = it, style = text_12, color = gray_7, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(text = it, style = text_12, color = fermaColors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Text(text = node.value, style = text_14, color = black_2, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(text = node.value, style = text_14, color = fermaColors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             node.caption?.let {
-                Text(text = it, style = text_12, color = gray_7, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(text = it, style = text_12, color = fermaColors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
     }
@@ -791,15 +791,15 @@ private fun CompactCard(modifier: Modifier, node: TraceNode, onClick: () -> Unit
     Row(
         modifier = modifier
             .clip(CardShape)
-            .background(white)
-            .border(1.dp, grey_2, CardShape)
+            .background(fermaColors.card)
+            .border(1.dp, fermaColors.border, CardShape)
             .clickable(onClick = onClick)
     ) {
         Box(
             modifier = Modifier
                 .width(4.dp)
                 .fillMaxHeight()
-                .background(category.color)
+                .background(fermaColors.foreground(category.color))
         )
         Column(
             modifier = Modifier
@@ -809,14 +809,14 @@ private fun CompactCard(modifier: Modifier, node: TraceNode, onClick: () -> Unit
             Text(
                 text = node.title,
                 style = TitleStyle,
-                color = black_2,
+                color = fermaColors.text,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Text(text = node.value, style = text_14, color = black_2, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(text = node.value, style = text_14, color = fermaColors.text, maxLines = 1, overflow = TextOverflow.Ellipsis)
             // Сумма — всегда отдельной строкой под количеством, как у хабов и категорий
             node.subtitle?.let {
-                Text(text = it, style = text_12, color = gray_7, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(text = it, style = text_12, color = fermaColors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             val openBoard = if (node.targetProduct != null) stringResource(R.string.trace_board_open_board_short) else null
             if (node.kind == TraceNodeKind.INGREDIENT) {
@@ -826,22 +826,22 @@ private fun CompactCard(modifier: Modifier, node: TraceNode, onClick: () -> Unit
                         Text(
                             text = it,
                             style = text_12,
-                            color = gray_7,
+                            color = fermaColors.secondaryText,
                             maxLines = 1,
                             modifier = Modifier.weight(1f, fill = false)
                         )
                     }
                     openBoard?.let {
                         Spacer(Modifier.width(6.dp))
-                        Text(text = it, style = text_12, color = category.color, maxLines = 1)
+                        Text(text = it, style = text_12, color = fermaColors.foreground(category.color), maxLines = 1)
                     }
                 }
             } else {
                 node.caption?.let {
-                    Text(text = it, style = text_12, color = gray_7, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(text = it, style = text_12, color = fermaColors.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
                 openBoard?.let {
-                    Text(text = it, style = text_12, color = category.color, maxLines = 1)
+                    Text(text = it, style = text_12, color = fermaColors.foreground(category.color), maxLines = 1)
                 }
             }
         }
@@ -854,13 +854,13 @@ private fun CategoryIcon(category: TraceCategory) {
         modifier = Modifier
             .size(36.dp)
             .clip(CircleShape)
-            .background(category.tint),
+            .background(fermaColors.container(category.tint)),
         contentAlignment = Alignment.Center
     ) {
         Icon(
             painter = painterResource(category.iconRes),
             contentDescription = null,
-            tint = category.color,
+            tint = fermaColors.foreground(category.color),
             modifier = Modifier.size(20.dp)
         )
     }
@@ -915,12 +915,12 @@ private fun SummaryCell(item: TraceSummaryItem, modifier: Modifier) {
                         modifier = Modifier
                             .size(7.dp)
                             .clip(CircleShape)
-                            .background(item.category.color)
+                            .background(fermaColors.foreground(item.category.color))
                     )
                     Text(
                         text = stringResource(item.category.summaryTitleRes),
                         style = text_12,
-                        color = gray_7,
+                        color = fermaColors.secondaryText,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -928,7 +928,7 @@ private fun SummaryCell(item: TraceSummaryItem, modifier: Modifier) {
                 Text(
                     text = item.value,
                     style = TitleStyle,
-                    color = black_2,
+                    color = fermaColors.text,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -962,9 +962,9 @@ private fun LegendRows(categories: List<TraceCategory>) {
                     modifier = Modifier
                         .size(8.dp)
                         .clip(CircleShape)
-                        .background(category.color)
+                        .background(fermaColors.foreground(category.color))
                 )
-                Text(text = stringResource(category.titleRes), style = text_12, color = black_2)
+                Text(text = stringResource(category.titleRes), style = text_12, color = fermaColors.text)
             }
         }
     }
@@ -989,8 +989,8 @@ private fun CollapsiblePanel(
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(12.dp))
-            .background(white)
-            .border(1.dp, grey_2, RoundedCornerShape(12.dp))
+            .background(fermaColors.card)
+            .border(1.dp, fermaColors.border, RoundedCornerShape(12.dp))
             // Вся панель — переключатель: нажатие в любом месте сворачивает и разворачивает её
             .clickable(onClick = onToggle)
     ) {
@@ -1000,11 +1000,11 @@ private fun CollapsiblePanel(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Text(text = title, style = text_12, color = gray_7)
+            Text(text = title, style = text_12, color = fermaColors.secondaryText)
             Icon(
                 painter = painterResource(DesingR.drawable.icon_keyboard_arrow_up),
                 contentDescription = null,
-                tint = gray_7,
+                tint = fermaColors.secondaryText,
                 modifier = Modifier
                     .size(16.dp)
                     .graphicsLayer { rotationZ = arrowRotation }
@@ -1028,12 +1028,12 @@ private fun ZoomButton(icon: ImageVector, description: String, onClick: () -> Un
         modifier = Modifier
             .size(40.dp)
             .clip(CircleShape)
-            .background(white)
-            .border(1.dp, grey_2, CircleShape)
+            .background(fermaColors.card)
+            .border(1.dp, fermaColors.border, CircleShape)
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
-        Icon(imageVector = icon, contentDescription = description, tint = black_2, modifier = Modifier.size(20.dp))
+        Icon(imageVector = icon, contentDescription = description, tint = fermaColors.text, modifier = Modifier.size(20.dp))
     }
 }
 
@@ -1061,8 +1061,8 @@ private fun TraceRecordDetailSheet(record: TraceRecord, onDismiss: () -> Unit) {
                 date = dateBuilder(sale.day, stringResource(monthToResString(sale.month)), sale.year),
                 note = sale.note,
                 animalCountId = sale.animalCountId,
-                iconColor = blue_1,
-                boxColor = Color(0xFFEFF6FF),
+                iconColor = fermaColors.foreground(blue_1),
+                boxColor = fermaColors.container(Color(0xFFEFF6FF)),
                 colors = listOf(blue_1, blue_2),
                 isArchive = true,
                 onUpdateClick = {},
@@ -1087,8 +1087,8 @@ private fun TraceRecordDetailSheet(record: TraceRecord, onDismiss: () -> Unit) {
                 // У сырья переработки статус «свои нужды/утиль» не имеет смысла
                 statusWriteOff = writeOff.status.takeIf { writeOff.recyclingId == null },
                 animalCountId = writeOff.animalCountId,
-                iconColor = violet_1,
-                boxColor = Color(0xFFFAF5FF),
+                iconColor = fermaColors.purple,
+                boxColor = fermaColors.container(Color(0xFFFAF5FF)),
                 colors = listOf(violet_1, violet_2),
                 isArchive = true,
                 onUpdateClick = {},
@@ -1110,7 +1110,7 @@ private fun TraceNodeDetailsSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = white
+        containerColor = fermaColors.card
     ) {
         Column(
             modifier = Modifier
@@ -1126,16 +1126,16 @@ private fun TraceNodeDetailsSheet(
             ) {
                 CategoryIcon(node.category)
                 Column {
-                    Text(text = node.title, style = textBold_18, color = black_2)
-                    Text(text = node.value, style = text_14, color = gray_7)
+                    Text(text = node.title, style = textBold_18, color = fermaColors.text)
+                    Text(text = node.value, style = text_14, color = fermaColors.secondaryText)
                 }
             }
             if (node.details.isNotEmpty()) {
-                HorizontalDivider(color = grey_2)
+                HorizontalDivider(color = fermaColors.border)
                 node.details.forEach { detail ->
                     Column {
-                        Text(text = detail.label, style = text_12, color = gray_7)
-                        Text(text = detail.value, style = text_14, color = black_2)
+                        Text(text = detail.label, style = text_12, color = fermaColors.secondaryText)
+                        Text(text = detail.value, style = text_14, color = fermaColors.text)
                     }
                 }
             }

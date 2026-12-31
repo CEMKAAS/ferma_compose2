@@ -10,10 +10,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.orang_17
 import com.zaroslikov.desing.theme.red_11
 import com.zaroslikov.desing.theme.red_13
@@ -44,11 +44,11 @@ fun WarningDeleteBottomSheet(
         ) {
             itemCard()
             WarningCard(
-                colorBackground = red_11,
-                colorBorder = red_15,
-                colorIcon = orang_17,
-                colorTitle = orang_17,
-                colorText = red_14,
+                colorBackground = fermaColors.container(red_11),
+                colorBorder = fermaColors.container(red_15),
+                colorIcon = fermaColors.pick(orang_17, fermaColors.error),
+                colorTitle = fermaColors.pick(orang_17, fermaColors.error),
+                colorText = fermaColors.foreground(red_14),
                 icon = R.drawable.outline_info_24,
                 title = R.string.base_section_warning,
                 text = textRes
@@ -68,7 +68,7 @@ fun WarningDeleteBottomSheet(
                     text = stringResource(R.string.button_text_cancel),
                     onClick = onDismissRequest,
                     paddingValues = PaddingValues(16.dp),
-                    colors = listOf(gray_6, gray_6), textColor = dark
+                    colors = listOf(fermaColors.control, fermaColors.control), textColor = fermaColors.foreground(dark)
                 )
             }
         }

@@ -29,10 +29,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.blue_9
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_11
 import com.zaroslikov.desing.theme.orang_12
 import com.zaroslikov.desing.theme.orang_15
@@ -124,7 +123,7 @@ private fun AddIncubatorContainer(
             iconList = state.iconList,
             imagePath = state.currentProduct.imagePath,
             currentIcon = state.currentProduct.currentIcon,
-            iconBoxColor = orang_8,
+            iconBoxColor = fermaColors.container(orang_8),
             onImageSelected = { onIntent(AddIncubatorIntent.ImagePathClicked(it)) },
             onIconSelected = { onIntent(AddIncubatorIntent.IconClicked(it)) },
         )
@@ -159,13 +158,13 @@ private fun ImageCard() {
             IconTransaction2(
                 icon = R.drawable.outline_egg_24,
                 sizeCard = 128.dp,
-                boxColor = orang_8,
-                iconColor = orang_12
+                boxColor = fermaColors.container(orang_8),
+                iconColor = fermaColors.foreground(orang_12)
             )
             Text(
                 stringResource(R.string.add_incubator_screen_download_image),
                 style = text_14,
-                color = gray_7
+                color = fermaColors.secondaryText
             )
         }
     }
@@ -261,16 +260,16 @@ fun FunctionIncubatorCard(
                 onCheckedChange = onAutoRotationCheckedChange,
                 titleRes = R.string.add_incubator_screen_automatic_egg_rotation,
                 supportRes = R.string.add_incubator_screen_automatic_egg_rotation_support,
-                borderColor = blue_9,
-                containerColor = blue_3
+                borderColor = fermaColors.container(blue_9),
+                containerColor = fermaColors.container(blue_3)
             )
             FunctionIncubatorSecondCard(
                 checked = isAutoVentilation,
                 onCheckedChange = onAutoVentilationCheckedChange,
                 titleRes = R.string.add_incubator_screen_auto_ventilation,
                 supportRes = R.string.add_incubator_screen_auto_ventilation_support,
-                borderColor = green_11,
-                containerColor = price_green_2
+                borderColor = fermaColors.container(green_11),
+                containerColor = fermaColors.container(price_green_2)
             )
         }
     }
@@ -302,14 +301,14 @@ private fun FunctionIncubatorSecondCard(
                 Text(
                     text = stringResource(titleRes),
                     style = text_16,
-                    color = black_2,
+                    color = fermaColors.text,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = stringResource(supportRes),
                     style = text_12,
-                    color = gray_7,
+                    color = fermaColors.secondaryText,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )

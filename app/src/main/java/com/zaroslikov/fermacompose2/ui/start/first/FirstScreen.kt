@@ -33,6 +33,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -46,10 +48,9 @@ import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.TopAppBarStart2
 import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.components.feature.FermaCardVariant
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_11
@@ -375,8 +376,8 @@ private fun StartScreenContainer2(
             support = R.string.is_empty,
             icon = DesingR.drawable.baseline_archive_24
         ),
-        iconColor = green_shamrock,
-        backgroundColor = green_g_1,
+        iconColor = fermaColors.accent,
+        backgroundColor = fermaColors.container(green_g_1),
         isArchive = false,
         isBorderCard = false, searchBrieflyList = brieflyList,
     )
@@ -397,6 +398,9 @@ private fun ProjectCard(
         if (projectTable.mode) listOf(green_6, green_shamrock)
         else listOf(orang_9, orang_15)
 
+    // Учитываем поля карточки, значок проекта и меню. Дата должна помещаться целиком.
+    val detailsWidth = LocalConfiguration.current.screenWidthDp.dp - 206.dp
+    val stackDetails = detailsWidth < 104.dp * LocalDensity.current.fontScale
     CardFieldNew(
         onClick = onNavigationProject,
         colors = colors
@@ -424,21 +428,9 @@ private fun ProjectCard(
                     Text(
                         text = projectTable.title,
                         style = text_16,
-                        color = black_2
+                        color = fermaColors.text
                     )
-                    CardClips(
-                        colorBackground = if (projectTable.archive) gray_6 else if (projectTable.mode) price_green_2 else orang_4,
-                        colorBorder = if (projectTable.archive) gray_8 else if (projectTable.mode) green_11 else orang_5,
-                        colorText = if (projectTable.archive) marengo else if (projectTable.mode) green_9 else orang_6,
-                        value = stringResource(if (projectTable.mode) R.string.start_screen_common_project else R.string.bottom_bar_incubator),
-                        icon = if (projectTable.archive) DesingR.drawable.baseline_archive_24 else if (projectTable.mode) R.drawable.outline_work_24 else R.drawable.outline_egg_24,
-                        colorIcon = if (projectTable.archive) marengo else if (projectTable.mode) green_9 else orang_6
-                    )
-                    IconAndTextNew(
-                        iconRes = DesingR.drawable.baseline_calendar_month_24,
-                        valueString = projectTable.date,
-                        iconColor = gray_7
-                    )
+                    if (!stackDetails) ProjectDetails(projectTable)
                 }
             }
             DropdownMenuEdit(
@@ -448,7 +440,46 @@ private fun ProjectCard(
                 onDeleteClick = onDeleteClick
             )
         }
+        if (stackDetails) {
+            Column(
+                modifier = Modifier.padding(top = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                ProjectDetails(projectTable)
+            }
+        }
     }
+}
+
+@Composable
+private fun ProjectDetails(project: DomainProjectTable) {
+    val foreground = when {
+        project.archive -> fermaColors.foreground(marengo)
+        project.mode -> fermaColors.foreground(green_9)
+        else -> fermaColors.foreground(orang_6)
+    }
+    CardClips(
+        colorBackground = if (project.archive) fermaColors.control
+            else fermaColors.container(if (project.mode) price_green_2 else orang_4),
+        colorBorder = fermaColors.container(when {
+            project.archive -> gray_8
+            project.mode -> green_11
+            else -> orang_5
+        }),
+        colorText = foreground,
+        value = stringResource(if (project.mode) R.string.start_screen_common_project else R.string.bottom_bar_incubator),
+        icon = when {
+            project.archive -> DesingR.drawable.baseline_archive_24
+            project.mode -> R.drawable.outline_work_24
+            else -> R.drawable.outline_egg_24
+        },
+        colorIcon = foreground
+    )
+    IconAndTextNew(
+        iconRes = DesingR.drawable.baseline_calendar_month_24,
+        valueString = project.date,
+        iconColor = fermaColors.secondaryText
+    )
 }
 
 @Composable
@@ -474,12 +505,12 @@ private fun ChoiceProjectBottomSheet(
                 Text(
                     stringResource(R.string.start_screen_create_new_project),
                     style = text_16,
-                    color = black_2
+                    color = fermaColors.text
                 )
                 Text(
                     stringResource(R.string.start_screen_choice_type_project),
                     style = text_14,
-                    color = gray_7
+                    color = fermaColors.secondaryText
                 )
             }
             Column(
@@ -489,19 +520,19 @@ private fun ChoiceProjectBottomSheet(
                     titleRes = R.string.start_screen_common_project,
                     supportText = stringResource(R.string.start_screen_common_project_support),
                     icon = R.drawable.outline_work_24,
-                    color = green_8,
-                    colorIcon = green_9,
-                    borderColor = green_11,
-                    containerColor = price_green_2
+                    color = fermaColors.container(green_8),
+                    colorIcon = fermaColors.foreground(green_9),
+                    borderColor = fermaColors.container(green_11),
+                    containerColor = fermaColors.container(price_green_2)
                 ) { onAddProject() }
                 ChoiceProjectCard(
                     titleRes = R.string.start_screen_incubator_project,
                     supportText = stringResource(R.string.start_screen_incubator_project_support),
                     icon = R.drawable.outline_egg_24,
-                    color = orang_5,
-                    colorIcon = orang_6,
-                    borderColor = orang_5,
-                    containerColor = orang_3
+                    color = fermaColors.container(orang_5),
+                    colorIcon = fermaColors.foreground(orang_6),
+                    borderColor = fermaColors.container(orang_5),
+                    containerColor = fermaColors.container(orang_3)
                 ) { onIncubatorProject() }
             }
         }
@@ -546,16 +577,16 @@ private fun ChoiceProjectCard(
                 Column(
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    Text(stringResource(titleRes), style = text_16, color = black_2)
+                    Text(stringResource(titleRes), style = text_16, color = fermaColors.text)
                     Text(
-                        supportText, style = text_12, color = gray_7
+                        supportText, style = text_12, color = fermaColors.secondaryText
                     )
                 }
             }
             Icon(
                 painterResource(R.drawable.baseline_chevron_right_24),
                 contentDescription = null,
-                tint = grey,
+                tint = fermaColors.inactive,
                 modifier = Modifier.size(24.dp)
             )
         }
@@ -597,7 +628,7 @@ private fun WarningArchiveBottomSheet(
                     text = stringResource(R.string.button_text_cancel),
                     onClick = onDismissRequest,
                     paddingValues = PaddingValues(16.dp),
-                    colors = listOf(gray_6, gray_6), textColor = dark
+                    colors = listOf(fermaColors.control, fermaColors.control), textColor = fermaColors.foreground(dark)
                 )
             }
         }
@@ -645,7 +676,7 @@ private fun WarningDeleteBottomSheet(
                     text = stringResource(R.string.button_text_cancel),
                     onClick = onDismissRequest,
                     paddingValues = PaddingValues(16.dp),
-                    colors = listOf(gray_6, gray_6), textColor = dark
+                    colors = listOf(fermaColors.control, fermaColors.control), textColor = fermaColors.foreground(dark)
                 )
             }
         }

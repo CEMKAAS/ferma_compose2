@@ -17,8 +17,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.R
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.green_g_5
-import com.zaroslikov.desing.theme.grey
 
 @Composable
 fun SwitchWitchText(
@@ -45,7 +45,7 @@ fun SwitchWitchText(
                 Icon(
                     painter = painterResource(R.drawable.icon_check),
                     contentDescription = null,
-                    tint = green_g_5,
+                    tint = fermaColors.foreground(green_g_5),
                     modifier = Modifier.size(14.dp)
                 )
             Text(
@@ -53,7 +53,7 @@ fun SwitchWitchText(
                 fontSize = 12.sp,
                 lineHeight = 16.sp,
                 fontWeight = FontWeight.Medium,
-                color = if (checked) green_g_5 else grey
+                color = if (checked) fermaColors.foreground(green_g_5) else fermaColors.inactive
             )
         }
     }

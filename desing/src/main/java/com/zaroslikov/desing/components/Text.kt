@@ -31,6 +31,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.textBold_20
@@ -94,7 +95,7 @@ fun IconAndTextNew(
     valueString: String,
     iconColor: Color,
     iconSize: Dp = 16.dp,
-    textColor: Color = marengo,
+    textColor: Color = fermaColors.foreground(marengo),
     textStyle: TextStyle = text_14
 ) {
     Row(
@@ -266,13 +267,14 @@ fun TextAndIcon(
 fun TextLine(
     modifier: Modifier = Modifier,
     textStyle: TextStyle = textBold_20,
-    valueString: String
+    valueString: String,
+    maxLines: Int = 1
 ) {
     Text(
         modifier = modifier,
         text = valueString,
         style = textStyle,
-        maxLines = 1,
+        maxLines = maxLines,
         overflow = TextOverflow.Ellipsis,
         textAlign = TextAlign.Start
     )

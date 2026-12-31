@@ -2,6 +2,7 @@
 
 package com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen
 
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.repository.FeedState
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.lazy.LazyListState
@@ -25,7 +26,6 @@ import com.zaroslikov.desing.theme.alabaster
 import com.zaroslikov.fermacompose2.base.intent.QrCodeIntent
 import com.zaroslikov.fermacompose2.base.intent.TemplateIntent
 import com.zaroslikov.desing.theme.green_g_1
-import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.fermacompose2.supportFun.dateBuilder
 import com.zaroslikov.fermacompose2.ui.elements.BrieflyCountCardNew
 import com.zaroslikov.fermacompose2.ui.elements.DetailProductCardNew
@@ -258,8 +258,8 @@ private fun AddDetailBottomSheet(
                 it.rawText() ?: stringResource(R.string.recycling_raw_disposed)
             },
             animalId = state.animalCountId,
-            iconColor = green_shamrock,
-            boxColor = alabaster,
+            iconColor = fermaColors.accent,
+            boxColor = fermaColors.container(alabaster),
             colors = colors,
             isArchive = isArchive,
             onUpdateClick = { onIntent(AddListIntent.OpenBottomSheetEntry(true, state.id)) },
@@ -301,7 +301,7 @@ private fun WarningDeleteAddBottomSheet(
                 category = product.category,
                 note = product.note,
                 animal = product.nameAnimal,
-                color = green_shamrock,
+                color = fermaColors.accent,
                 day = product.day,
                 month = product.month,
                 year = product.year,
@@ -393,7 +393,7 @@ fun AddContainer2(
                 category = item.category,
                 note = item.note,
                 animal = item.nameAnimal,
-                color = green_shamrock,
+                color = fermaColors.accent,
                 day = item.day,
                 month = item.month,
                 year = item.year,
@@ -413,8 +413,8 @@ fun AddContainer2(
                 linear = item.linear,
                 volume = item.volume,
                 icon = iconRes,
-                color = green_shamrock,
-                colorSecondary = alabaster,
+                color = fermaColors.accent,
+                colorSecondary = fermaColors.container(alabaster),
                 onClick = { onDetailsClick(item.title) },
                 price = item.price,
                 pieces = item.pieces,
@@ -427,8 +427,8 @@ fun AddContainer2(
             icon = iconRes
         ),
         details = details,
-        iconColor = green_shamrock,
-        backgroundColor = green_g_1, isArchive = isArchive,
+        iconColor = fermaColors.accent,
+        backgroundColor = fermaColors.container(green_g_1), isArchive = isArchive,
         header = if (batches.isEmpty() && (!details || !recyclingItems.hasInProgress())) null else {
             {
                 androidx.compose.foundation.layout.Column {
@@ -487,7 +487,7 @@ fun BrieflyBottomSheetAdd(
                     category = product.category,
                     note = product.note,
                     animal = product.nameAnimal,
-                    color = green_shamrock,
+                    color = fermaColors.accent,
                     day = product.day,
                     month = product.month,
                     year = product.year,

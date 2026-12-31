@@ -47,16 +47,15 @@ import com.zaroslikov.assistant.R
 import com.zaroslikov.assistant.speech.SpeechErrorKind
 import com.zaroslikov.assistant.speech.SpeechState
 import com.zaroslikov.assistant.ui.chat.VoiceDialogState
-import com.zaroslikov.assistant.ui.theme.assistant_accent
-import com.zaroslikov.assistant.ui.theme.assistant_accent_light
-import com.zaroslikov.assistant.ui.theme.assistant_mic_active
-import com.zaroslikov.assistant.ui.theme.black_2
-import com.zaroslikov.assistant.ui.theme.gray_6
-import com.zaroslikov.assistant.ui.theme.gray_8
-import com.zaroslikov.assistant.ui.theme.green_6
+import com.zaroslikov.assistant.ui.theme.assistantAccent
+import com.zaroslikov.assistant.ui.theme.assistantAccentContainer
+import com.zaroslikov.assistant.ui.theme.assistantMicActive
 import com.zaroslikov.assistant.ui.theme.textBold_14
 import com.zaroslikov.assistant.ui.theme.text_14
-import com.zaroslikov.assistant.ui.theme.white
+import com.zaroslikov.desing.theme.fermaColors
+import com.zaroslikov.desing.theme.gray_8
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.white
 import com.zaroslikov.desing.components.feature.FermaTextField
 
 /**
@@ -84,7 +83,7 @@ fun ChatInputBar(
     val processing = speech == SpeechState.Preparing || speech == SpeechState.Recognizing
     val canSend = enabled && value.isNotBlank()
 
-    Surface(modifier = modifier.fillMaxWidth(), color = white, shadowElevation = 8.dp) {
+    Surface(modifier = modifier.fillMaxWidth(), color = fermaColors.card, shadowElevation = 8.dp) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -103,7 +102,7 @@ fun ChatInputBar(
                     else -> R.string.assistant_voice_dialog
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(status), style = textBold_14, color = black_2,
+                    Text(stringResource(status), style = textBold_14, color = fermaColors.text,
                         modifier = Modifier.weight(1f).padding(start = 8.dp))
                     TextButton(onClick = onCancelVoice) {
                         Text(stringResource(if (dialog.active) R.string.assistant_voice_end else R.string.assistant_pack_close))
@@ -121,7 +120,7 @@ fun ChatInputBar(
                     stringResource(if (speech == SpeechState.Preparing) R.string.assistant_preparing
                         else R.string.assistant_recognizing),
                     style = textBold_14,
-                    color = black_2,
+                    color = fermaColors.text,
                     modifier = Modifier.padding(horizontal = 8.dp)
                 )
             }
@@ -172,10 +171,10 @@ fun ChatInputBar(
                         .padding(bottom = 4.dp)
                         .size(48.dp),
                     colors = IconButtonDefaults.filledIconButtonColors(
-                        containerColor = green_6,
-                        contentColor = white,
-                        disabledContainerColor = gray_6,
-                        disabledContentColor = gray_8
+                        containerColor = fermaColors.pick(green_6, fermaColors.accent),
+                        contentColor = fermaColors.onAccent,
+                        disabledContainerColor = fermaColors.control,
+                        disabledContentColor = fermaColors.foreground(gray_8)
                     )
                 ) {
                     Icon(
@@ -229,17 +228,17 @@ private fun MicButton(
                         scaleY = scale
                     }
                     .clip(CircleShape)
-                    .background(assistant_mic_active.copy(alpha = 0.25f))
+                    .background(assistantMicActive.copy(alpha = 0.25f))
             )
         FilledIconButton(
             onClick = onClick,
             enabled = enabled || isListening,
             modifier = Modifier.size(48.dp),
             colors = IconButtonDefaults.filledIconButtonColors(
-                containerColor = if (isListening) assistant_mic_active else assistant_accent_light,
-                contentColor = if (isListening) white else assistant_accent,
-                disabledContainerColor = gray_6,
-                disabledContentColor = gray_8
+                containerColor = if (isListening) assistantMicActive else assistantAccentContainer,
+                contentColor = if (isListening) white else assistantAccent,
+                disabledContainerColor = fermaColors.control,
+                disabledContentColor = fermaColors.foreground(gray_8)
             )
         ) {
             Icon(
@@ -265,12 +264,12 @@ private fun ListeningIndicator() {
             modifier = Modifier
                 .size(8.dp)
                 .clip(CircleShape)
-                .background(assistant_mic_active)
+                .background(assistantMicActive)
         )
         Text(
             text = stringResource(R.string.assistant_listening),
             style = textBold_14,
-            color = black_2
+            color = fermaColors.text
         )
     }
 }
@@ -288,7 +287,7 @@ private fun VoiceError(kind: SpeechErrorKind, onRequestMic: () -> Unit, dismiss:
         SpeechErrorKind.OTHER -> R.string.assistant_speech_error
     }
     Column(Modifier.padding(horizontal = 8.dp)) {
-        Text(stringResource(description), style = text_14, color = black_2)
+        Text(stringResource(description), style = text_14, color = fermaColors.text)
         Row {
             when (kind) {
                 SpeechErrorKind.ASR_PACK, SpeechErrorKind.VAD_PACK ->

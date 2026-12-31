@@ -32,7 +32,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.components.feature.FermaJournalHeader
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.journalDate
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.journalDayGap
@@ -42,9 +42,7 @@ import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.rememberJ
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.blue_16
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
-import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.desing.theme.orang_3
 import com.zaroslikov.desing.theme.violet_10
 import java.time.format.DateTimeFormatter
@@ -93,7 +91,7 @@ internal fun RecyclingJournal(
     val empty = items.isEmpty() && search.isBlank() && !completed
     val listState = key(search, completed, visible.isEmpty()) { rememberLazyListState() }
 
-    Box(Modifier.fillMaxSize().background(Color.White)) {
+    Box(Modifier.fillMaxSize().background(fermaColors.background)) {
         Column(Modifier.fillMaxSize()) {
             FermaJournalHeader(
                 listState = listState,
@@ -103,8 +101,8 @@ internal fun RecyclingJournal(
                 searchPlaceholder = "Поиск по сырью и продукции",
                 actionDescription = "Фильтр",
                 onActionClick = { filters = true },
-                actionContainerColor = if (completed) ProcessingMint else ghostly_white,
-                actionContentColor = if (completed) ProcessingGreen else black_2
+                actionContainerColor = if (completed) ProcessingMint else fermaColors.container(ghostly_white),
+                actionContentColor = if (completed) processingAccent else fermaColors.text
             ) {
                 Icon(Icons.Outlined.Tune, null, Modifier.size(22.dp))
             }
@@ -116,11 +114,11 @@ internal fun RecyclingJournal(
                 ) {
                     if (empty) {
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            EmptyIcon(Icons.Outlined.Science, blue_16, blue_3)
-                            EmptyIcon(Icons.Outlined.Autorenew, ProcessingPurple, violet_10)
+                            EmptyIcon(Icons.Outlined.Science, fermaColors.foreground(blue_16), fermaColors.container(blue_3))
+                            EmptyIcon(Icons.Outlined.Autorenew, processingViolet, fermaColors.container(violet_10))
                             Icon(painterResource(R.drawable.icon_add_product), null,
-                                Modifier.size(52.dp).background(orang_3, RoundedCornerShape(16.dp)).padding(14.dp),
-                                tint = orang_2)
+                                Modifier.size(52.dp).background(fermaColors.container(orang_3), RoundedCornerShape(16.dp)).padding(14.dp),
+                                tint = fermaColors.warning)
                         }
                     }
                     Text(
@@ -130,18 +128,18 @@ internal fun RecyclingJournal(
                             empty -> "Пока нет партий"
                             else -> "Нет партий в работе"
                         },
-                        color = black_2, fontSize = 18.sp, fontWeight = FontWeight.Bold
+                        color = fermaColors.text, fontSize = 18.sp, fontWeight = FontWeight.Bold
                     )
                     if (search.isNotBlank()) {
-                        TextButton(onClick = { search = "" }) { Text("Сбросить поиск", color = ProcessingGreen) }
+                        TextButton(onClick = { search = "" }) { Text("Сбросить поиск", color = processingAccent) }
                     } else if (empty && !archived) {
                         Text(
                             "Выберите сырьё со склада и укажите, какую продукцию хотите получить.",
-                            fontSize = 14.sp, color = marengo, textAlign = TextAlign.Center
+                            fontSize = 14.sp, color = fermaColors.foreground(marengo), textAlign = TextAlign.Center
                         )
                         ProcessingButton("Добавить переработку", onCreate)
                     }
-                    TextButton(onHistory) { Text("История переработки", color = ProcessingGreen) }
+                    TextButton(onHistory) { Text("История переработки", color = processingAccent) }
                     if (!empty && !archived) Spacer(Modifier.height(64.dp))
                 }
             } else {
@@ -154,7 +152,7 @@ internal fun RecyclingJournal(
                     ) {
                         if (search.isNotBlank()) {
                             item {
-                                Text(searchSummary(visible.size), fontSize = 14.sp, color = black_2,
+                                Text(searchSummary(visible.size), fontSize = 14.sp, color = fermaColors.text,
                                     fontWeight = FontWeight.Bold)
                             }
                         }
@@ -164,7 +162,7 @@ internal fun RecyclingJournal(
                         if (search.isNotBlank()) {
                             item(key = "reset-search") {
                                 TextButton({ search = "" }, journalItemMotion().fillMaxWidth()) {
-                                    Text("Сбросить поиск", color = ProcessingGreen)
+                                    Text("Сбросить поиск", color = processingAccent)
                                 }
                             }
                         }
@@ -177,8 +175,8 @@ internal fun RecyclingJournal(
                 onClick = onCreate,
                 modifier = Modifier.align(Alignment.BottomEnd).padding(end = 16.dp, bottom = 8.dp).size(48.dp),
                 shape = RoundedCornerShape(14.dp),
-                containerColor = ProcessingGreen,
-                contentColor = Color.White
+                containerColor = processingAccent,
+                contentColor = fermaColors.onAccent
             ) { Icon(Icons.Filled.Add, "Добавить переработку") }
         }
     }
@@ -208,7 +206,7 @@ private fun EmptyIcon(icon: ImageVector, tint: Color, background: Color) {
 @Composable
 private fun JournalBatch(item: RecyclingItem, completed: Boolean, onOpen: () -> Unit) {
     val progress = item.batchProgress()
-    val accent = if (completed) ProcessingGreen else ProcessingPurple
+    val accent = if (completed) processingAccent else processingViolet
     ProcessingCard(Modifier.fillMaxWidth(), onClick = onOpen) {
         Column(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
@@ -228,14 +226,14 @@ private fun JournalBatch(item: RecyclingItem, completed: Boolean, onOpen: () -> 
                     next.minutesLeft == 0L || next.product.useRelativeTime -> next.minutesLeft.remainingLabel()
                     else -> next.product.readyDateTime()?.format(journalTime).orEmpty()
                 }
-                Text(time, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium, color = marengo)
+                Text(time, fontSize = 13.sp, lineHeight = 18.sp, fontWeight = FontWeight.Medium, color = fermaColors.foreground(marengo))
             }
             if (item.ingredients.isNotEmpty()) {
                 val names = item.ingredients.take(2).map {
                     "${it.title} ${it.count.processingNumber()} ${it.countSuffix.processingSymbol()}"
                 }
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Icon(painterResource(R.drawable.icon_add_product), null, Modifier.size(16.dp), tint = ProcessingGreen)
+                    Icon(painterResource(R.drawable.icon_add_product), null, Modifier.size(16.dp), tint = processingAccent)
                     IngredientSummary(names, item.ingredients.size)
                 }
             }
@@ -250,20 +248,20 @@ internal fun BatchProductRows(
     val stacked = history || (products.size > 1 && processingCompact())
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(4.dp)) {
         products.forEachIndexed { index, (product) ->
-            if (index > 0) HorizontalDivider(color = grey_2)
+            if (index > 0) HorizontalDivider(color = fermaColors.border)
             if (stacked) {
                 Column {
-                    Text(product.title, color = black_2, fontWeight = FontWeight.Bold, fontSize = 15.sp)
+                    Text(product.title, color = fermaColors.text, fontWeight = FontWeight.Bold, fontSize = 15.sp)
                     Text(if (product.count > 0) product.quantityLabel() else "Без количества",
-                        fontSize = 13.sp, color = marengo)
+                        fontSize = 13.sp, color = fermaColors.foreground(marengo))
                 }
             } else {
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(product.title, Modifier.weight(1f), fontSize = 16.sp, lineHeight = 19.sp,
-                        fontWeight = FontWeight.Bold, color = black_2)
+                        fontWeight = FontWeight.Bold, color = fermaColors.text)
                     if (product.count > 0 || products.size > 1) {
                         Text(product.quantityLabel(), fontSize = 16.sp, lineHeight = 19.sp,
-                            fontWeight = FontWeight.Bold, color = black_2)
+                            fontWeight = FontWeight.Bold, color = fermaColors.text)
                     }
                 }
             }
@@ -274,11 +272,12 @@ internal fun BatchProductRows(
 @Composable
 private fun IngredientSummary(names: List<String>, total: Int) {
     val style = LocalTextStyle.current.copy(
-        fontSize = 13.sp, lineHeight = 18.sp, color = marengo, fontWeight = FontWeight.Medium
+        fontSize = 13.sp, lineHeight = 18.sp, color = fermaColors.foreground(marengo), fontWeight = FontWeight.Medium
     )
+    val emphasis = processingAccent
     fun summary(count: Int) = buildAnnotatedString {
         append(names.take(count).joinToString(" · "))
-        if (total > count) withStyle(SpanStyle(ProcessingGreen, fontWeight = FontWeight.Bold)) {
+        if (total > count) withStyle(SpanStyle(emphasis, fontWeight = FontWeight.Bold)) {
             append(" · ещё ${total - count}")
         }
     }
@@ -301,7 +300,7 @@ private fun JournalFilters(
 ) {
     var chosen by rememberSaveable { mutableStateOf(completed) }
     ModalBottomSheet(
-        onDismissRequest = onDismiss, containerColor = Color.White,
+        onDismissRequest = onDismiss, containerColor = fermaColors.card,
         sheetState = rememberProcessingSheetState()
     ) {
         Column(
@@ -309,33 +308,33 @@ private fun JournalFilters(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("Фильтр", Modifier.weight(1f), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = black_2)
+                Text("Фильтр", Modifier.weight(1f), fontSize = 20.sp, fontWeight = FontWeight.Bold, color = fermaColors.text)
                 IconButton(onDismiss) { Icon(Icons.Outlined.Close, "Закрыть") }
             }
-            Text("Состояние партии", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = black_2)
+            Text("Состояние партии", fontSize = 16.sp, fontWeight = FontWeight.Bold, color = fermaColors.text)
             Column(Modifier.selectableGroup(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 listOf(false, true).forEach { done ->
                     val shape = RoundedCornerShape(14.dp)
                     Row(
-                        Modifier.fillMaxWidth().border(1.dp, if (done == chosen) ProcessingGreen else grey_2, shape)
+                        Modifier.fillMaxWidth().border(1.dp, if (done == chosen) processingAccent else fermaColors.border, shape)
                             .selectable(done == chosen, role = Role.RadioButton) { chosen = done }
                             .padding(12.dp),
                         horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically
                     ) {
                         Icon(if (done) Icons.Outlined.CheckCircle else Icons.Outlined.Autorenew, null,
-                            tint = if (done) ProcessingGreen else ProcessingPurple)
+                            tint = if (done) processingAccent else processingViolet)
                         Column(Modifier.weight(1f)) {
-                            Text(if (done) "Завершённые" else "В работе", fontWeight = FontWeight.Bold, color = black_2)
-                            Text(if (done) "Все продукты на складе" else "Есть непринятая продукция", fontSize = 12.sp, color = marengo)
+                            Text(if (done) "Завершённые" else "В работе", fontWeight = FontWeight.Bold, color = fermaColors.text)
+                            Text(if (done) "Все продукты на складе" else "Есть непринятая продукция", fontSize = 12.sp, color = fermaColors.foreground(marengo))
                         }
-                        RadioButton(selected = done == chosen, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = ProcessingGreen))
+                        RadioButton(selected = done == chosen, onClick = null, colors = RadioButtonDefaults.colors(selectedColor = processingAccent))
                     }
                 }
             }
             TextButton(onHistory, Modifier.fillMaxWidth()) {
-                Icon(Icons.Outlined.History, null, tint = ProcessingGreen)
-                Text("История переработки", Modifier.weight(1f).padding(start = 8.dp), color = ProcessingGreen)
-                Icon(Icons.Outlined.ChevronRight, null, tint = marengo)
+                Icon(Icons.Outlined.History, null, tint = processingAccent)
+                Text("История переработки", Modifier.weight(1f).padding(start = 8.dp), color = processingAccent)
+                Icon(Icons.Outlined.ChevronRight, null, tint = fermaColors.foreground(marengo))
             }
         }
         ProcessingFooter(showBatchesLabel(countFor(chosen)), { onApply(chosen) },

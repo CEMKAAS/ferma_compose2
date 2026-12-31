@@ -31,9 +31,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.gray_7
-import com.zaroslikov.desing.theme.grey
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.desing.theme.text_20_center
@@ -73,7 +71,7 @@ fun CircularProgressWitchText(
                 Text(
                     stringResource(intRes),
                     style = text_14,
-                    color = black_2,
+                    color = fermaColors.text,
                     modifier = Modifier.fillMaxWidth(),
                     textAlign = TextAlign.Center
                 )
@@ -181,12 +179,12 @@ fun EmptyBookmark(
             )
         }
         Spacer(modifier = Modifier.padding(12.dp))
-        Text(stringResource(title), style = text_24, color = black_2, textAlign = TextAlign.Center)
+        Text(stringResource(title), style = text_24, color = fermaColors.text, textAlign = TextAlign.Center)
         Spacer(modifier = Modifier.padding(6.dp))
         Text(
             stringResource(supportText),
             style = text_16,
-            color = gray_7,
+            color = fermaColors.secondaryText,
             textAlign = TextAlign.Center
         )
         Spacer(modifier = Modifier.padding(4.dp))
@@ -197,7 +195,7 @@ fun EmptyBookmark(
                 Text(
                     stringResource(R.string.empty_state_press_button),
                     style = text_14,
-                    color = grey
+                    color = fermaColors.inactive
                 )
                 Text(
                     "+",
@@ -208,13 +206,13 @@ fun EmptyBookmark(
                 Text(
                     stringResource(R.string.empty_state_at_bottom),
                     style = text_14,
-                    color = grey
+                    color = fermaColors.inactive
                 )
             } else
                 Text(
                     stringResource(supportSecondText),
                     style = text_14,
-                    color = grey,
+                    color = fermaColors.inactive,
                     textAlign = TextAlign.Center
                 )
         }

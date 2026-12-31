@@ -12,19 +12,18 @@ import androidx.compose.material.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.table.template.DomainTemplateTable
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.black_1
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.grey
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.components.BaseBottomSheet
 import com.zaroslikov.desing.components.BorderButton
 import com.zaroslikov.desing.components.BorderCard
@@ -88,8 +87,8 @@ private fun WarningCard(
     onScannerClick: () -> Unit
 ) {
     BorderCard(
-        containerColor = ghostly_white,
-        borderColor = grey_2
+        containerColor = fermaColors.pick(ghostly_white, fermaColors.card),
+        borderColor = fermaColors.border
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -97,10 +96,10 @@ private fun WarningCard(
         ) {
             IconBorder(
                 iconRes = R.drawable.outline_qr_code_24,
-                iconColor = grey,
+                iconColor = fermaColors.inactive,
                 iconSize = 32.dp,
-                borderColor = grey_2,
-                containerColor = gray_6,
+                borderColor = fermaColors.border,
+                containerColor = fermaColors.control,
             )
             Column(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -109,13 +108,13 @@ private fun WarningCard(
                 Text(
                     stringResource(titleRes),
                     style = text_16,
-                    color = black_1,
+                    color = fermaColors.foreground(black_1),
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
                     stringResource(supportTitleRes),
                     style = text_14,
-                    color = gray_7,
+                    color = fermaColors.secondaryText,
                     lineHeight = 22.sp,
                     textAlign = TextAlign.Center
                 )
@@ -142,7 +141,8 @@ private fun WarningCard(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxHeight(),
-                        colors = listOf(grey, grey),
+                        colors = List(2) { fermaColors.pick(grey, fermaColors.control) },
+                        textColor = fermaColors.pick(Color.White, fermaColors.text),
                         text = stringResource(R.string.button_recover),
                         onClick = onRecoverClick
                     )

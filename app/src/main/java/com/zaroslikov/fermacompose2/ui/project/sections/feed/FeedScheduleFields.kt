@@ -11,7 +11,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -21,6 +20,8 @@ import com.zaroslikov.desing.components.feature.FermaFieldIcon
 import com.zaroslikov.desing.components.feature.FermaFieldPair
 import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.components.feature.formatFieldDate
+import com.zaroslikov.desing.theme.fermaColors
+import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.rememberSectionPickerTheme
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -65,9 +66,9 @@ private fun Selector(
 
 @Composable
 private fun DateChoice(label: String, date: LocalDate, change: (LocalDate) -> Unit) {
-    val context = LocalContext.current
+    val (context, pickerTheme) = rememberSectionPickerTheme()
     Selector(label, formatFieldDate(date), FermaFieldIcon.Date) {
-        DatePickerDialog(context, { _, y, m, d -> change(LocalDate.of(y, m + 1, d)) },
+        DatePickerDialog(context, pickerTheme, { _, y, m, d -> change(LocalDate.of(y, m + 1, d)) },
             date.year, date.monthValue - 1, date.dayOfMonth).show()
     }
 }
@@ -100,7 +101,7 @@ internal fun FeedScheduleFields(
     draft: FeedScheduleDraft, serving: Double, remaining: Double, unit: String, heads: Int,
     change: (FeedScheduleDraft) -> Unit
 ) {
-    val context = LocalContext.current
+    val (context, pickerTheme) = rememberSectionPickerTheme()
     val times = draft.times
     val other = draft.otherAmounts
     var customInterval by remember { mutableStateOf(draft.repeatLabel == "Свой интервал") }
@@ -138,7 +139,7 @@ internal fun FeedScheduleFields(
                     .background(if (active) FeedGreen else FeedFieldBg).clickable {
                         change(draft.copy(weekdays = if (active) draft.weekdays - d else draft.weekdays + d))
                     }, contentAlignment = Alignment.Center) {
-                    Text(day, color = if (active) androidx.compose.ui.graphics.Color.White else FeedInk)
+                    Text(day, color = if (active) fermaColors.onAccent else FeedInk)
                 }
             }
         }
@@ -156,7 +157,7 @@ internal fun FeedScheduleFields(
         }
         Selector(label, times[index], FermaFieldIcon.Time, modifier) {
             val time = LocalTime.parse(times[index])
-            TimePickerDialog(context, { _, h, m ->
+            TimePickerDialog(context, pickerTheme, { _, h, m ->
                 change(draft.copy(times = times.toMutableList().apply { set(index, LocalTime.of(h, m).toString()) }))
             }, time.hour, time.minute, true).show()
         }

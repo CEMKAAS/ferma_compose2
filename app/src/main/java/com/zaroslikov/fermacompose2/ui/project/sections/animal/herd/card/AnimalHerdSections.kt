@@ -51,15 +51,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
+import com.zaroslikov.desing.theme.fermaColors
+import com.zaroslikov.desing.theme.orang_11
 import com.zaroslikov.domain.models.enums.AppIcon
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.animal_1
 import com.zaroslikov.desing.theme.blue_1
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.gray_4
-import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.green_15
-import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_13
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
@@ -125,7 +125,7 @@ fun AnimalHerdHeader(herd: AnimalHerdUi, weight: HerdWeight?) {
                         Text(
                             text = herd.typesLabel,
                             style = text_14,
-                            color = marengo,
+                            color = fermaColors.foreground(marengo),
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -137,8 +137,8 @@ fun AnimalHerdHeader(herd: AnimalHerdUi, weight: HerdWeight?) {
                     parameter = "${herd.totalCount.formatNumber(isGroupingUsed = false)} " +
                             stringResource(herd.totalSuffix.toResId()),
                     icon = R.drawable.baseline_spoke_24,
-                    iconColor = animal_1,
-                    iconColorSecond = green_15,
+                    iconColor = fermaColors.foreground(animal_1),
+                    iconColorSecond = fermaColors.container(green_15),
                     trailingValue = if (herd.hasHeadsChips) {
                         { HerdHeadsChips(herd) }
                     } else null
@@ -147,15 +147,15 @@ fun AnimalHerdHeader(herd: AnimalHerdUi, weight: HerdWeight?) {
                     titleParameter = R.string.animal_herd_weight,
                     parameter = weight?.let { it.text() } ?: stringResource(R.string.animal_herd_weight_empty),
                     icon = R.drawable.weight_24dp_000000_fill0_wght400_grad0_opsz24,
-                    iconColor = blue_1,
-                    iconColorSecond = blue_3
+                    iconColor = fermaColors.foreground(blue_1),
+                    iconColorSecond = fermaColors.container(blue_3)
                 )
                 AnimalParameter(
                     titleParameter = R.string.animal_composite_food,
                     parameter = herd.totalFoodText(),
                     icon = R.drawable.outline_restaurant_24,
-                    iconColor = Color(0xFFD08700),
-                    iconColorSecond = orang_13
+                    iconColor = fermaColors.foreground(orang_11),
+                    iconColorSecond = fermaColors.container(orang_13)
                 )
             }
         }
@@ -205,13 +205,13 @@ private fun MembersIconStack(members: List<AnimalListUi>, size: Dp = headerIconS
                 modifier = Modifier
                     .size(size)
                     .clip(CircleShape)
-                    .background(Color.White)
+                    .background(fermaColors.card)
                     .padding(4.dp)
                     .clip(CircleShape)
-                    .background(gray_6),
+                    .background(fermaColors.control),
                 contentAlignment = Alignment.Center
             ) {
-                Text(text = "+$rest", style = text_14, fontWeight = FontWeight.SemiBold, color = marengo)
+                Text(text = "+$rest", style = text_14, fontWeight = FontWeight.SemiBold, color = fermaColors.foreground(marengo))
             }
     }
 }
@@ -316,7 +316,7 @@ fun AnimalHerdMembers(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(stringResource(R.string.animal_composite_members_title), style = textBold_18)
-                Text(herd.members.size.toString(), style = textBold_18, color = grey)
+                Text(herd.members.size.toString(), style = textBold_18, color = fermaColors.inactive)
             }
             if (canAdjust)
                 TextButton(onClick = onAdjustClick) {
@@ -324,14 +324,14 @@ fun AnimalHerdMembers(
                         stringResource(R.string.animal_herd_button_adjust),
                         style = text_14,
                         fontWeight = FontWeight.SemiBold,
-                        color = animal_1
+                        color = fermaColors.foreground(animal_1)
                     )
                 }
         }
         CardFieldNew(padding = PaddingValues(vertical = 4.dp)) {
             // Первые три члена, остальные — по кнопке «Показать все»
             ExpandableRows(items = herd.members, spacing = 0.dp) { index, member ->
-                if (index > 0) HorizontalDivider(thickness = 1.dp, color = gray_4)
+                if (index > 0) HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_4, fermaColors.border))
                 HerdMemberRow(member = member, onClick = { onMemberClick(member.id) })
             }
         }
@@ -384,13 +384,13 @@ private fun HerdMemberRow(member: AnimalListUi, onClick: () -> Unit) {
                     CountColorGradientCard(sex = member.sex)
                     member.pregnancyProgress?.let { PregnancyHeartCard(it) }
                 } else member.count?.let {
-                    Text("$it ${stringResource(member.suffix.toResId())}", style = text_14, color = marengo)
+                    Text("$it ${stringResource(member.suffix.toResId())}", style = text_14, color = fermaColors.foreground(marengo))
                 }
             }
             Text(
                 text = listOfNotNull(member.type, member.breed).joinToString(" · "),
                 style = text_12,
-                color = marengo,
+                color = fermaColors.foreground(marengo),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -398,7 +398,7 @@ private fun HerdMemberRow(member: AnimalListUi, onClick: () -> Unit) {
         Icon(
             painterResource(R.drawable.outline_keyboard_arrow_right_24),
             contentDescription = null,
-            tint = grey
+            tint = fermaColors.inactive
         )
     }
 }
@@ -507,7 +507,7 @@ fun AnimalHerdProductsByMember(
             }
         // Свой счётчик раскрытия у каждой продукции: при смене вида список снова свёрнут
         ExpandableRows(items = productsByMember[selectedProduct].orEmpty(), key = selectedProduct, spacing = 0.dp) { index, row ->
-            if (index > 0) HorizontalDivider(thickness = 1.dp, color = gray_4)
+            if (index > 0) HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_4, fermaColors.border))
             MemberProductRow(row = row, onClick = { onMemberClick(row.member.id) })
         }
     }

@@ -66,13 +66,15 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.alabaster
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.domain.models.enums.WarehouseCard
 import com.zaroslikov.fermacompose2.R
 
-internal val WidgetInk = Color(0xFF19262A)
-internal val WidgetAccent = Color(0xFF00785F)
-internal val WidgetMint = Color(0xFFE5F6F1)
+internal val WidgetInk: Color @Composable get() = fermaColors.pick(Color(0xFF19262A), fermaColors.text)
+internal val WidgetAccent: Color @Composable get() = fermaColors.pick(Color(0xFF00785F), fermaColors.accent)
+internal val WidgetMint: Color @Composable get() = fermaColors.pick(Color(0xFFE5F6F1), fermaColors.container(alabaster))
 private const val PickerSlideMillis = 280
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -92,12 +94,12 @@ internal fun WarehouseWidgetPicker(
         sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded)),
         sheetMaxWidth = 600.dp,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = Color(0xFFF7F9FA),
+        containerColor = fermaColors.pick(Color(0xFFF7F9FA), fermaColors.card),
         contentColor = WidgetInk,
-        scrimColor = WidgetInk.copy(alpha = 0.44f),
+        scrimColor = fermaColors.pick(WidgetInk, Color.Black).copy(alpha = 0.44f),
         dragHandle = {
             Spacer(Modifier.padding(top = 10.dp, bottom = 6.dp).size(40.dp, 4.dp)
-                .background(Color(0xFFCAD0D2), CircleShape))
+                .background(fermaColors.pick(Color(0xFFCAD0D2), fermaColors.inactive), CircleShape))
         },
     ) {
         val page = updateTransition(targetState = selection, label = "Widget picker")
@@ -157,7 +159,7 @@ internal fun WarehouseWidgetPicker(
                                         style = MaterialTheme.typography.labelMedium,
                                         fontWeight = FontWeight.Medium,
                                         fontSize = 13.sp,
-                                        color = marengo,
+                                        color = fermaColors.foreground(marengo),
                                         textAlign = TextAlign.Center,
                                     )
                                 }
@@ -208,7 +210,7 @@ private fun PickerTitle(showBack: Boolean, backEnabled: Boolean, onBack: () -> U
         ) {
             Icon(
                 Icons.Default.Close, stringResource(R.string.button_close),
-                Modifier.size(34.dp).clip(CircleShape).background(Color(0xFFE8EDEE))
+                Modifier.size(34.dp).clip(CircleShape).background(fermaColors.pick(Color(0xFFE8EDEE), fermaColors.control))
                     .indication(closeSource, ripple(bounded = false)).padding(7.dp),
             )
         }
@@ -242,12 +244,13 @@ private fun SizeOptions(
                     textAlign = TextAlign.Center,
                 )
                 if (size == WarehouseCardSize.SMALL) {
+                    val palette = fermaColors
                     Box(
                         Modifier.fillMaxWidth().heightIn(min = 134.dp).drawBehind {
                             val radius = CornerRadius(20.dp.toPx())
-                            drawRoundRect(Color(0xFFF0F3F5), cornerRadius = radius)
+                            drawRoundRect(palette.pick(Color(0xFFF0F3F5), palette.background), cornerRadius = radius)
                             drawRoundRect(
-                                Color(0xFFD8DFE1), cornerRadius = radius,
+                                palette.pick(Color(0xFFD8DFE1), palette.border), cornerRadius = radius,
                                 style = Stroke(1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(
                                     floatArrayOf(5.dp.toPx(), 4.dp.toPx())
                                 )),
@@ -286,7 +289,7 @@ private fun AllWidgetsAdded() {
         )
         Text(
             stringResource(R.string.warehouse_widgets_all_added_hint),
-            style = MaterialTheme.typography.bodyMedium, color = marengo, textAlign = TextAlign.Center,
+            style = MaterialTheme.typography.bodyMedium, color = fermaColors.foreground(marengo), textAlign = TextAlign.Center,
         )
     }
 }

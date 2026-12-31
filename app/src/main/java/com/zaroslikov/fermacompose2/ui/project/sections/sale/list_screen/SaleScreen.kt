@@ -11,6 +11,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.DomainSaleTable
 import com.zaroslikov.domain.models.enums.Suffix
@@ -129,7 +130,7 @@ fun SaleScreen(
                     },
                     onDeleteClick = { viewModel.onIntent(SaleListIntent.OpenBottomSheetDelete(it)) },
                     iconRes = iconRes,
-                    color = colors.first(),
+                    color = fermaColors.foreground(colors.first()),
                     isArchive = state.isArchive,
                 )
             if (state.bottomSheetState.isOpenDetail)
@@ -147,7 +148,7 @@ fun SaleScreen(
                     },
                     onDeleteClick = { viewModel.onIntent(SaleListIntent.Delete) },
                     state = state.productDetail,
-                    color = colors.first(),
+                    color = fermaColors.foreground(colors.first()),
                     priceSuffix = state.settings.currencySuffix
                 )
             if (state.bottomSheetState.isOpenEntryInTemplate)
@@ -188,9 +189,9 @@ private fun SaleDetailBottomSheet(
             buyer = state.buyer ?: stringResource(R.string.animal_card_screen_sale_note_no_buyer),
             date = date,
             note = state.note,
-            iconColor = blue_1,
+            iconColor = fermaColors.foreground(blue_1),
             animalCountId = state.animalCountId,
-            boxColor = Color(0xFFEFF6FF),
+            boxColor = fermaColors.container(blue_3),
             colors = colors,
             isArchive = isArchive,
             onUpdateClick = { onIntent(SaleListIntent.OpenBottomSheetEntry(true, state.id)) },
@@ -246,7 +247,7 @@ private fun SaleContainer(
     @DrawableRes iconRes: Int,
     details: Boolean,
     priceSuffix: Suffix,
-    color: Color = blue_1,
+    color: Color = fermaColors.foreground(blue_1),
     isArchive: Boolean,
     itemList: List<DomainSaleTable>,
     searchList: List<DomainSaleTable>,
@@ -300,7 +301,7 @@ private fun SaleContainer(
                 volume = item.volume,
                 icon = iconRes,
                 color = color,
-                colorSecondary = Color(0xFFEFF6FF),
+                colorSecondary = fermaColors.container(blue_3),
                 onClick = { onDetailsClick(item.title) },
                 price = item.price,
                 pieces = item.pieces,
@@ -312,8 +313,8 @@ private fun SaleContainer(
             message = R.string.message_no_data_message_sale,
             icon = iconRes
         ),
-        iconColor = blue_1,
-        backgroundColor = blue_3, isArchive = isArchive
+        iconColor = fermaColors.foreground(blue_1),
+        backgroundColor = fermaColors.container(blue_3), isArchive = isArchive
     )
 }
 
@@ -321,7 +322,7 @@ private fun SaleContainer(
 private fun BrieflyBottomSheetSale(
     @DrawableRes iconRes: Int,
     list: List<DomainSaleTable>,
-    color: Color = blue_1,
+    color: Color = fermaColors.foreground(blue_1),
     state: BrieflyItem?,
     isArchive: Boolean,
     onEditClick: (DomainSaleTable) -> Unit,

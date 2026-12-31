@@ -62,7 +62,11 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.R
+import com.zaroslikov.desing.theme.alabaster
+import com.zaroslikov.desing.theme.fermaColors
+import com.zaroslikov.desing.theme.green_4
 import com.zaroslikov.desing.theme.nunitoWithWeights
+import com.zaroslikov.desing.theme.red_11
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_16
 
@@ -74,16 +78,26 @@ enum class FermaFieldIcon(@DrawableRes internal val drawable: Int) {
 
 internal object FieldStyle {
     val shape = RoundedCornerShape(14.dp)
-    val surface = Color(0xFFF6F8F9)
-    val value = Color(0xFF19262A)
-    val label = Color(0xFF5D696E)
-    val placeholder = Color(0xFF66747A)
-    val accent = Color(0xFF00785F)
-    val error = Color(0xFFB73543)
-    val disabled = Color(0xFF839096)
-    val hint = Color(0xFF616873)
-    val icon = Color(0xFF586C73)
-    val track = Color(0xFFEDF2F3)
+    val surface: Color
+        @Composable get() = fermaColors.pick(Color(0xFFF6F8F9), fermaColors.control)
+    val value: Color
+        @Composable get() = fermaColors.pick(Color(0xFF19262A), fermaColors.text)
+    val label: Color
+        @Composable get() = fermaColors.pick(Color(0xFF5D696E), fermaColors.secondaryText)
+    val placeholder: Color
+        @Composable get() = fermaColors.pick(Color(0xFF66747A), fermaColors.secondaryText)
+    val accent: Color
+        @Composable get() = fermaColors.pick(Color(0xFF00785F), fermaColors.accent)
+    val error: Color
+        @Composable get() = fermaColors.pick(Color(0xFFB73543), fermaColors.error)
+    val disabled: Color
+        @Composable get() = fermaColors.pick(Color(0xFF839096), fermaColors.inactive)
+    val hint: Color
+        @Composable get() = fermaColors.pick(Color(0xFF616873), fermaColors.secondaryText)
+    val icon: Color
+        @Composable get() = fermaColors.pick(Color(0xFF586C73), fermaColors.secondaryText)
+    val track: Color
+        @Composable get() = fermaColors.pick(Color(0xFFEDF2F3), fermaColors.control)
     val labelStyle: TextStyle
         @Composable get() = text_12.copy(
             fontFamily = nunitoWithWeights, lineHeight = 16.sp, letterSpacing = 0.sp, fontWeight = FontWeight.Normal
@@ -137,11 +151,11 @@ fun FermaTextField(
     val focused by source.collectIsFocusedAsState()
     val highlight = enabled && calculated && !isError && value.isNotBlank()
     val surface = when {
-        !enabled -> Color(0xFFEFF2F3)
-        isError -> Color(0xFFFFF0EE)
-        highlight -> Color(0xFFE5F7F1)
-        focused -> Color(0xFFEAF7F3)
-        search -> Color(0xFFF7F9FA)
+        !enabled -> fermaColors.pick(Color(0xFFEFF2F3), fermaColors.card)
+        isError -> fermaColors.pick(Color(0xFFFFF0EE), fermaColors.container(red_11))
+        highlight -> fermaColors.pick(Color(0xFFE5F7F1), fermaColors.container(green_4))
+        focused -> fermaColors.pick(Color(0xFFEAF7F3), fermaColors.container(alabaster))
+        search -> fermaColors.pick(Color(0xFFF7F9FA), fermaColors.control)
         else -> FieldStyle.surface
     }
     val iconColor = when {

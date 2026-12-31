@@ -25,6 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.animal.pregnancy.LitterMode
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyDates
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyNorms
@@ -101,9 +102,9 @@ fun PregnancySheets(
                 Text(
                     text = dayNoteHeader(state.dayNoteDay, state.dayNote.date, state.dayNote.time),
                     style = text_12,
-                    color = animal_1
+                    color = fermaColors.foreground(animal_1)
                 )
-                Text(text = state.dayNote.text, style = text_14, color = marengo)
+                Text(text = state.dayNote.text, style = text_14, color = fermaColors.foreground(marengo))
             }
         else
             PregnancyDayNoteSheet(state = state, onIntent = onIntent)
@@ -118,7 +119,7 @@ fun PregnancySheets(
             onDeleteClick = { if (!state.isSaving) onIntent(AnimalPregnancyIntent.DeleteConfirmed) }
         ) {
             state.pregnancyById[id]?.let {
-                Text(text = pregnancySummary(it), style = text_14, color = marengo)
+                Text(text = pregnancySummary(it), style = text_14, color = fermaColors.foreground(marengo))
             }
         }
     }
@@ -158,7 +159,7 @@ private fun PregnancyBirthSheet(
                     Text(
                         text = stringResource(R.string.pregnancy_birth_preterm, it),
                         style = text_12,
-                        color = orang_9
+                        color = fermaColors.foreground(orang_9)
                     )
                 }
             }
@@ -198,7 +199,7 @@ private fun PregnancyBirthSheet(
                 Text(
                     text = stringResource(R.string.pregnancy_litter_too_many, PregnancyRules.MAX_LITTER),
                     style = text_12,
-                    color = error_base
+                    color = fermaColors.error
                 )
             if (state.bornAlive > 0) {
                 ChoiceButtons(
@@ -231,7 +232,7 @@ private fun PregnancyBirthSheet(
                     Text(
                         text = stringResource(R.string.pregnancy_litter_preview, it),
                         style = text_14,
-                        color = marengo
+                        color = fermaColors.foreground(marengo)
                     )
                 }
             }
@@ -388,8 +389,8 @@ private fun PregnancyNoteSheet(
                 modifier = Modifier.fillMaxWidth(),
                 text = stringResource(DesingR.string.button_delete),
                 iconRes = DesingR.drawable.baseline_delete_24,
-                iconColor = error_base,
-                textColor = error_base,
+                iconColor = fermaColors.error,
+                textColor = fermaColors.error,
                 paddingValues = PaddingValues(16.dp),
                 enabled = !state.isSaving
             ) {
@@ -438,7 +439,7 @@ private fun PregnancyDayNoteSheet(
                         modifier = Modifier.padding(horizontal = 4.dp),
                         text = stringResource(R.string.pregnancy_day_note_day, it),
                         style = text_12,
-                        color = animal_1
+                        color = fermaColors.foreground(animal_1)
                     )
                 }
             }
@@ -464,8 +465,8 @@ private fun PregnancyDayNoteSheet(
                     modifier = Modifier.fillMaxWidth(),
                     text = stringResource(DesingR.string.button_delete),
                     iconRes = DesingR.drawable.baseline_delete_24,
-                    iconColor = error_base,
-                    textColor = error_base,
+                    iconColor = fermaColors.error,
+                    textColor = fermaColors.error,
                     paddingValues = PaddingValues(16.dp),
                     enabled = !state.isSaving
                 ) {
@@ -551,7 +552,7 @@ internal fun ErrorText(@StringRes textRes: Int) {
         modifier = Modifier.padding(horizontal = 4.dp),
         text = stringResource(textRes),
         style = text_12,
-        color = error_base
+        color = fermaColors.error
     )
 }
 

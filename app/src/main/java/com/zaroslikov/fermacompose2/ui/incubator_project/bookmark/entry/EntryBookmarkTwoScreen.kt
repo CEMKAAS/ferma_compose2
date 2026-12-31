@@ -50,16 +50,14 @@ import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.table.DomainBookmark
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.blue_4
 import com.zaroslikov.desing.theme.blue_9
 import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_9
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_6
 import com.zaroslikov.desing.theme.orang_8
@@ -74,7 +72,6 @@ import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.desing.theme.violet_4
-import com.zaroslikov.desing.theme.white
 import kotlinx.coroutines.launch
 import kotlin.collections.forEach
 
@@ -136,8 +133,8 @@ private fun TemplatesCard(
     val icon =
         if (isShowFastAddProduct) DesingR.drawable.icon_keyboard_arrow_up else DesingR.drawable.icon_keyboard_arrow_down
     BorderCard(
-        borderColor = blue_9,
-        containerColor = blue_3,
+        borderColor = fermaColors.container(blue_9),
+        containerColor = fermaColors.container(blue_3),
         shape = RoundedCornerShape(14.dp),
         onClick = { isShowFastAddProduct = !isShowFastAddProduct }
     ) {
@@ -153,12 +150,12 @@ private fun TemplatesCard(
                         stringResource(R.string.entry_bookmark_templates_previous_bookmarks),
                         modifier = Modifier.weight(1f),
                         style = text_16,
-                        color = black_2
+                        color = fermaColors.text
                     )
                     Icon(
                         painterResource(icon),
                         contentDescription = null,
-                        tint = gray_7
+                        tint = fermaColors.secondaryText
                     )
                 }
             }
@@ -179,18 +176,18 @@ private fun TemplatesCard(
                                 stringResource(R.string.entry_bookmark_select_template),
                                 modifier = Modifier.weight(1f),
                                 style = text_12,
-                                color = gray_7
+                                color = fermaColors.secondaryText
                             )
                             BorderButton(
                                 text = stringResource(R.string.button_by_default),
                                 iconRes = R.drawable.outline_refresh_24,
-                                textColor = marengo,
-                                iconColor = marengo,
+                                textColor = fermaColors.foreground(marengo),
+                                iconColor = fermaColors.foreground(marengo),
                                 paddingValues = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
                                 shape = RoundedCornerShape(8.dp)
                             ) { onIntent(EntryBookmarkIntent.ByDefaultTemplatesClicked) }
                         }
-                        HorizontalDivider(thickness = 1.dp, color = blue_9)
+                        HorizontalDivider(thickness = 1.dp, color = fermaColors.container(blue_9))
                     }
                     Column(
                         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -223,8 +220,8 @@ private fun BookmarkCard(
     onClick: () -> Unit,
     onTemplatesClick: () -> Unit
 ) {
-    val (borderColor, containerColor) = if (enabled) green_6 to price_green_2 else blue_9 to white
-    val textColor = if (enabled) green_9 else black_2
+    val (borderColor, containerColor) = if (enabled) fermaColors.foreground(green_6) to fermaColors.container(price_green_2) else fermaColors.container(blue_9) to fermaColors.card
+    val textColor = if (enabled) fermaColors.foreground(green_9) else fermaColors.text
 
     BorderCard(
         shape = RoundedCornerShape(10.dp),
@@ -241,7 +238,7 @@ private fun BookmarkCard(
             Text(
                 stringResource(R.string.entry_bookmark_completed_s).format(bookmark.endDate),
                 style = text_12,
-                color = gray_7
+                color = fermaColors.secondaryText
             )
             if (enabled) {
                 val selected = if (isTemplatesPlan) 0 else 1
@@ -267,13 +264,13 @@ private enum class IncubatorColumn(@StringRes val title: Int, @DrawableRes val i
     AIRING(R.string.entry_bookmark_airing_tooltip, R.drawable.outline_air_24, green_6);
 
     @Composable
-    fun Header() = IconToggle(title, icon, tint)
+    fun Header() = IconToggle(title, icon, fermaColors.foreground(tint))
 }
 
 @Composable
 private fun TitleRow() {
     Row(
-        modifier = Modifier.fillMaxWidth().background(grey_2).padding(vertical = 5.dp),
+        modifier = Modifier.fillMaxWidth().background(fermaColors.border).padding(vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceAround
     ) {
@@ -291,9 +288,9 @@ private fun IncubatorRow(
     split: Boolean,
     onIntent: (EntryBookmarkIntent) -> Unit
 ) {
-    HorizontalDivider(thickness = 1.dp, color = gray_6)
+    HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_6, fermaColors.border))
     Row(
-        modifier = Modifier.fillMaxWidth().background(white).padding(vertical = 12.dp),
+        modifier = Modifier.fillMaxWidth().background(fermaColors.card).padding(vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Column(
@@ -303,8 +300,8 @@ private fun IncubatorRow(
             if (split) IncubatorColumn.DAY.Header()
             IconText(
                 number = parameterDay.day.toString(),
-                colorBackground = orang_8,
-                colorText = orang_6,
+                colorBackground = fermaColors.container(orang_8),
+                colorText = fermaColors.foreground(orang_6),
                 sizeCard = 40.dp
             )
         }

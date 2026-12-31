@@ -51,13 +51,13 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowInsetsControllerCompat
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.black_1
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_8
 import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.price_green
 import com.zaroslikov.desing.components.BorderCard
@@ -86,7 +86,7 @@ fun BaseUpdateScreen(
                             end = Offset(Float.POSITIVE_INFINITY, Float.POSITIVE_INFINITY)
                         )
                     )
-                else Modifier.background(white)
+                else Modifier.background(fermaColors.background)
             )
             .systemBarsPadding(),
         containerColor = Color.Transparent,
@@ -96,8 +96,8 @@ fun BaseUpdateScreen(
                 onClick = onSkipClick,
                 isWhiteStyle = colors != null,
                 iconRes = R.drawable.ic_log,
-                iconColor = price_green,
-                backgroundColor = green_8
+                iconColor = fermaColors.foreground(price_green),
+                backgroundColor = fermaColors.container(green_8)
             )
         },
         bottomBar = {
@@ -105,7 +105,7 @@ fun BaseUpdateScreen(
                 countPage = pagerState.pageCount,
                 isFirst = pagerState.currentPage == 0,
                 isLast = pagerState.currentPage == lastPage,
-                color = price_green,
+                color = fermaColors.foreground(price_green),
                 isWhiteStyle = colors != null,
                 currentPage = pagerState.currentPage,
                 onLastClick = {
@@ -170,14 +170,14 @@ private fun TitleAppBar(
             Text(
                 stringResource(titleRes),
                 style = textBold_16,
-                color = if (isWhiteStyle) white else black_1
+                color = if (isWhiteStyle) white else fermaColors.foreground(black_1)
             )
         }
         TextButton(onClick = onClick) {
             Text(
                 stringResource(R.string.button_text_skip),
                 style = text_16,
-                color = if (isWhiteStyle) white else marengo
+                color = if (isWhiteStyle) white else fermaColors.foreground(marengo)
             )
         }
     }
@@ -211,7 +211,7 @@ private fun ButtonBar(
                     modifier = Modifier
                         .size(8.dp)
                         .background(
-                            color = if (isCurrent) if (isWhiteStyle) white else color else gray_8,
+                            color = if (isCurrent) if (isWhiteStyle) white else color else fermaColors.container(gray_8),
                             shape = if (isCurrent) RoundedCornerShape(99.dp) else CircleShape
                         )
                 )
@@ -229,8 +229,8 @@ private fun ButtonBar(
                         modifier = Modifier
                             .fillMaxHeight()
                             .wrapContentWidth(),
-                        containerColor = white.copy(alpha = if (isWhiteStyle) 0.2f else 1f),
-                        borderColor = if (isWhiteStyle) white.copy(alpha = 0.2f) else grey_2,
+                        containerColor = if (isWhiteStyle) white.copy(alpha = 0.2f) else fermaColors.card,
+                        borderColor = if (isWhiteStyle) white.copy(alpha = 0.2f) else fermaColors.border,
                         onClick = onLastClick,
                         padding = PaddingValues(14.dp)
                     ) {
@@ -240,7 +240,7 @@ private fun ButtonBar(
                         ) {
                             Icon(
                                 painterResource(R.drawable.outline_keyboard_arrow_left_24),
-                                tint = if (isWhiteStyle) white else black_2,
+                                tint = if (isWhiteStyle) white else fermaColors.text,
                                 contentDescription = null,
                                 modifier = Modifier.size(24.dp)
                             )

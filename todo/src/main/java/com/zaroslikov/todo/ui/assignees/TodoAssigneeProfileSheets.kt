@@ -35,10 +35,7 @@ import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.feature.FermaFieldIcon
 import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.components.feature.formatFieldDate
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_7
-import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.text_16
@@ -73,26 +70,29 @@ internal fun TodoAssigneeProfileSheet(
         onDismiss = onDismiss,
         headerActions = {
             IconButton(onClick = onDismiss) {
-                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.todo_details_close), tint = gray_7)
+                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.todo_details_close), tint = fermaColors.secondaryText)
             }
         },
         footer = {
             Button(
                 onClick = onEdit,
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = green_shamrock)
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = fermaColors.accent,
+                    contentColor = fermaColors.onAccent
+                )
             ) {
                 Text(stringResource(R.string.todo_assignee_edit_action))
             }
         }
     ) {
         if (details.isEmpty()) {
-            Text(stringResource(R.string.todo_assignee_profile_empty), color = marengo, style = text_16)
+            Text(stringResource(R.string.todo_assignee_profile_empty), color = fermaColors.foreground(marengo), style = text_16)
         }
         for ((label, value) in details) {
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(stringResource(label), color = marengo, style = text_14)
-                Text(value, color = black_2, style = text_16)
+                Text(stringResource(label), color = fermaColors.foreground(marengo), style = text_14)
+                Text(value, color = fermaColors.text, style = text_16)
             }
         }
     }
@@ -128,18 +128,21 @@ internal fun TodoAssigneeFormSheet(
         hideFooterOnIme = true,
         headerActions = {
             IconButton(onClick = onDismiss, enabled = !isSaving) {
-                Icon(Icons.Rounded.Close, contentDescription = stringResource(DesingR.string.button_cancel), tint = gray_7)
+                Icon(Icons.Rounded.Close, contentDescription = stringResource(DesingR.string.button_cancel), tint = fermaColors.secondaryText)
             }
         },
         footer = {
             form.error?.let { error ->
-                Text(stringResource(error), color = error_base, style = text_14)
+                Text(stringResource(error), color = fermaColors.error, style = text_14)
             }
             Button(
                 onClick = { onIntent(TodoAssigneesIntent.Save(fallbackName)) },
                 enabled = !isSaving,
                 modifier = Modifier.fillMaxWidth(),
-                colors = ButtonDefaults.buttonColors(containerColor = green_shamrock)
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = fermaColors.accent,
+                    contentColor = fermaColors.onAccent
+                )
             ) {
                 Text(stringResource(R.string.todo_save))
             }

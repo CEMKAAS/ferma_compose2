@@ -67,11 +67,8 @@ import com.zaroslikov.desing.components.feature.FermaEmptyState
 import com.zaroslikov.desing.components.feature.FermaFab
 import com.zaroslikov.desing.components.feature.FermaTextField
 import com.zaroslikov.desing.components.feature.FermaTopBar
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.green_6
-import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.orang_9
 import com.zaroslikov.desing.theme.price_green
 import com.zaroslikov.desing.theme.purple
@@ -112,7 +109,7 @@ fun CrmClientsScreen(
                             Icon(
                                 imageVector = Icons.AutoMirrored.Rounded.Sort,
                                 contentDescription = stringResource(R.string.crm_sort_title),
-                                tint = black_2
+                                tint = fermaColors.text
                             )
                         }
                         CrmSortMenu(
@@ -166,10 +163,10 @@ private fun CrmSortMenu(
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss) {
         CrmClientsSort.entries.forEach { sort ->
             DropdownMenuItem(
-                text = { Text(text = stringResource(sort.toResId()), style = text_16, color = black_2) },
+                text = { Text(text = stringResource(sort.toResId()), style = text_16, color = fermaColors.text) },
                 onClick = { onSelect(sort) },
                 trailingIcon = if (sort == selected) {
-                    { Icon(imageVector = Icons.Rounded.Check, contentDescription = null, tint = green_shamrock) }
+                    { Icon(imageVector = Icons.Rounded.Check, contentDescription = null, tint = fermaColors.accent) }
                 } else null
             )
         }
@@ -221,7 +218,7 @@ private fun CrmClientsBody(
         val hasClients = if (isArchive) state.archivedRows.isNotEmpty() else state.rows.isNotEmpty()
         when {
             state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = green_6)
+                CircularProgressIndicator(color = fermaColors.foreground(green_6))
             }
 
             !hasClients && isArchive -> FermaEmptyState(
@@ -295,7 +292,7 @@ private fun CrmClientRowCard(
                 Text(
                     text = client.name,
                     style = textBold_16,
-                    color = black_2,
+                    color = fermaColors.text,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -308,7 +305,7 @@ private fun CrmClientRowCard(
                     text = stringResource(R.string.crm_orders_value, row.orders.crmFormat()) +
                             (row.lastDate?.let { " · " + isoToDisplay(it) } ?: ""),
                     style = text_12,
-                    color = gray_7,
+                    color = fermaColors.secondaryText,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -317,7 +314,7 @@ private fun CrmClientRowCard(
                 Text(
                     text = row.total.crmMoney(currency),
                     style = textBold_14,
-                    color = price_green,
+                    color = fermaColors.foreground(price_green),
                     maxLines = 1
                 )
                 if (!isArchive)
@@ -327,7 +324,7 @@ private fun CrmClientRowCard(
                             contentDescription = stringResource(
                                 if (client.isFavorite) R.string.crm_remove_favorite else R.string.crm_add_favorite
                             ),
-                            tint = if (client.isFavorite) orang_9 else gray_7
+                            tint = if (client.isFavorite) fermaColors.foreground(orang_9) else fermaColors.secondaryText
                         )
                     }
             }
@@ -342,10 +339,10 @@ private fun CrmClientRowCard(
                 // Клиент из продаж вернулся бы при синхронизации — навсегда удаляются только ручные
                 if (client.source == CrmClientSource.MANUAL)
                     TextButton(onClick = onDeleteForever) {
-                        Text(text = stringResource(R.string.crm_delete_forever), style = textBold_14, color = error_base)
+                        Text(text = stringResource(R.string.crm_delete_forever), style = textBold_14, color = fermaColors.error)
                     }
                 OutlinedButton(onClick = onRestore) {
-                    Text(text = stringResource(R.string.crm_restore), style = textBold_14, color = green_shamrock)
+                    Text(text = stringResource(R.string.crm_restore), style = textBold_14, color = fermaColors.accent)
                 }
             }
     }

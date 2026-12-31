@@ -17,6 +17,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.todo.ui.base.TodoSnackbarHost
 import com.zaroslikov.todo.ui.base.showTodoMessage
 import androidx.compose.material3.SnackbarHostState
@@ -40,8 +41,6 @@ import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.components.feature.FermaConfirmDialog
 import com.zaroslikov.desing.components.feature.FermaFab
 import com.zaroslikov.desing.components.feature.FermaTopBar
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.text_12
@@ -93,7 +92,7 @@ fun TodoStatusesScreen(
                     .padding(innerPadding),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(color = green_6)
+                CircularProgressIndicator(color = fermaColors.foreground(green_6))
             }
         else LazyColumn(
             modifier = Modifier
@@ -157,18 +156,18 @@ private fun TodoStatusRow(
                 Text(
                     text = status.displayTitle(),
                     style = textBold_16,
-                    color = black_2,
+                    color = fermaColors.text,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 if (status.isDefault)
-                    Text(text = stringResource(R.string.todo_status_default), style = text_12, color = gray_7)
+                    Text(text = stringResource(R.string.todo_status_default), style = text_12, color = fermaColors.secondaryText)
             }
             IconButton(onClick = onEdit) {
                 Icon(
                     imageVector = Icons.Rounded.Edit,
                     contentDescription = stringResource(R.string.todo_edit_short),
-                    tint = gray_7
+                    tint = fermaColors.secondaryText
                 )
             }
             if (!status.isDefault)
@@ -176,7 +175,7 @@ private fun TodoStatusRow(
                     Icon(
                         imageVector = Icons.Rounded.DeleteOutline,
                         contentDescription = stringResource(R.string.todo_delete),
-                        tint = gray_7
+                        tint = fermaColors.secondaryText
                     )
                 }
         }

@@ -22,6 +22,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.DomainAnimalTable.DomainAnimalTable
 import com.zaroslikov.domain.models.enums.AppIcon
 import com.zaroslikov.fermacompose2.R
@@ -31,7 +32,6 @@ import com.zaroslikov.desing.theme.blue_1
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.gray_4
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_15
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_13
@@ -108,14 +108,14 @@ fun ParentInfoSheet(
                     Text(
                         text = stringResource(R.string.pregnancy_sire_sheet_external),
                         style = text_14,
-                        color = gray_7
+                        color = fermaColors.secondaryText
                     )
                     matingsCount?.let { MatingsParameter(it) }
                 }
 
                 !isLoaded ->
                     Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        CircularProgressIndicator(color = animal_1, modifier = Modifier.size(32.dp))
+                        CircularProgressIndicator(color = fermaColors.foreground(animal_1), modifier = Modifier.size(32.dp))
                     }
 
                 sire == null -> {
@@ -126,7 +126,7 @@ fun ParentInfoSheet(
                     Text(
                         text = stringResource(if (isFemale) R.string.pedigree_sheet_missing_female else R.string.pregnancy_sire_sheet_missing),
                         style = text_14,
-                        color = gray_7
+                        color = fermaColors.secondaryText
                     )
                     matingsCount?.let { MatingsParameter(it) }
                 }
@@ -174,7 +174,7 @@ private fun SireHeader(name: String, type: String?, animal: DomainAnimalTable?, 
                 style = text_16,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = marengo
+                color = fermaColors.foreground(marengo)
             )
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -193,11 +193,11 @@ private fun SireHeader(name: String, type: String?, animal: DomainAnimalTable?, 
                     CountColorGradientCard(sex = animal?.sex ?: !isFemale)
                 if (animal?.archive == true)
                     CardClips(
-                        colorBackground = gray_4,
-                        colorBorder = gray_4,
-                        colorText = dark,
+                        colorBackground = fermaColors.container(gray_4),
+                        colorBorder = fermaColors.pick(gray_4, fermaColors.border),
+                        colorText = fermaColors.foreground(dark),
                         icon = DesingR.drawable.baseline_archive_24,
-                        colorIcon = gray_7,
+                        colorIcon = fermaColors.secondaryText,
                         value = stringResource(R.string.pregnancy_sire_sheet_archive)
                     )
             }
@@ -214,24 +214,24 @@ private fun SireDetails(sire: DomainAnimalTable, childrenCount: Int, matingsCoun
                 titleParameter = R.string.animal_list_age,
                 parameter = getAgeFromDate(context, sire.date) + " (${sire.date})",
                 icon = DesingR.drawable.baseline_calendar_month_24,
-                iconColor = animal_1,
-                iconColorSecond = green_15
+                iconColor = fermaColors.foreground(animal_1),
+                iconColorSecond = fermaColors.container(green_15)
             )
         sire.dateFactory?.takeIf { it.isNotBlank() }?.let {
             AnimalParameter(
                 titleParameter = R.string.animal_list_date_factory,
                 parameter = getAgeFromDate(context, it) + " ($it)",
                 icon = R.drawable.baseline_event_24,
-                iconColor = animal_1,
-                iconColorSecond = green_15
+                iconColor = fermaColors.foreground(animal_1),
+                iconColorSecond = fermaColors.container(green_15)
             )
         }
         AnimalParameter(
             titleParameter = R.string.pregnancy_sire_sheet_offspring,
             parameter = childrenCount.toString(),
             icon = R.drawable.baseline_pets_24,
-            iconColor = blue_1,
-            iconColorSecond = blue_3
+            iconColor = fermaColors.foreground(blue_1),
+            iconColorSecond = fermaColors.container(blue_3)
         )
         matingsCount?.let { MatingsParameter(it) }
         if (sire.note.isNotBlank())
@@ -239,8 +239,8 @@ private fun SireDetails(sire: DomainAnimalTable, childrenCount: Int, matingsCoun
                 titleParameter = R.string.pregnancy_note,
                 parameter = sire.note,
                 icon = R.drawable.baseline_sticky_note_2_24,
-                iconColor = gray_7,
-                iconColorSecond = orang_13
+                iconColor = fermaColors.secondaryText,
+                iconColorSecond = fermaColors.container(orang_13)
             )
     }
 }
@@ -251,7 +251,7 @@ private fun MatingsParameter(count: Int) {
         titleParameter = R.string.pregnancy_sire_sheet_matings,
         parameter = count.toString(),
         icon = R.drawable.baseline_favorite_24,
-        iconColor = animal_1,
-        iconColorSecond = green_15
+        iconColor = fermaColors.foreground(animal_1),
+        iconColorSecond = fermaColors.container(green_15)
     )
 }

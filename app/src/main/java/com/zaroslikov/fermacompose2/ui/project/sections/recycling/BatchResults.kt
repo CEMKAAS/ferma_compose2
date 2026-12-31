@@ -15,10 +15,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.DomainRecyclingProduct
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.marengo
 import java.io.Serializable
 import java.time.LocalDate
@@ -31,16 +31,16 @@ internal fun CreatedBatch(batch: RecyclingItem, onBack: () -> Unit, onOpen: () -
             horizontalAlignment = Alignment.CenterHorizontally) {
             Spacer(Modifier.height(30.dp))
             Box(Modifier.size(64.dp).background(ProcessingMint, RoundedCornerShape(20.dp)), contentAlignment = Alignment.Center) {
-                Icon(Icons.Outlined.TaskAlt, null, Modifier.size(34.dp), tint = ProcessingGreen)
+                Icon(Icons.Outlined.TaskAlt, null, Modifier.size(34.dp), tint = processingAccent)
             }
             Spacer(Modifier.height(18.dp))
             val immediate = batch.products.all { it.product.isCompleted }
             Text(if (immediate) "Продукция на складе" else "Партия № ${batch.recycling.id} создана",
                 fontSize = 21.sp, fontWeight = FontWeight.Bold,
-                color = black_2, textAlign = TextAlign.Center)
+                color = fermaColors.text, textAlign = TextAlign.Center)
             Spacer(Modifier.height(8.dp))
             if (immediate) {
-                Text("Переработка завершена", color = marengo, fontSize = 14.sp)
+                Text("Переработка завершена", color = fermaColors.foreground(marengo), fontSize = 14.sp)
                 Spacer(Modifier.height(32.dp))
                 ProcessingButton("К переработке", onBack, Modifier.fillMaxWidth())
                 Spacer(Modifier.height(12.dp))
@@ -48,7 +48,7 @@ internal fun CreatedBatch(batch: RecyclingItem, onBack: () -> Unit, onOpen: () -
                 return@Column
             }
             val raw = batch.ingredients.map { "${it.title} ${it.rawLabel()}" }
-            Text("Со склада списано · ${raw.joinToString()}", fontSize = 14.sp, color = marengo, textAlign = TextAlign.Center)
+            Text("Со склада списано · ${raw.joinToString()}", fontSize = 14.sp, color = fermaColors.foreground(marengo), textAlign = TextAlign.Center)
             Spacer(Modifier.height(22.dp))
             batch.products.forEach { (product) ->
                 Spacer(Modifier.height(10.dp))

@@ -48,8 +48,8 @@ import com.zaroslikov.assistant.ui.components.ChatBubble
 import com.zaroslikov.assistant.ui.components.ChatInputBar
 import com.zaroslikov.assistant.ui.components.ThinkingIndicator
 import com.zaroslikov.assistant.ui.packs.PacksDialog
-import com.zaroslikov.assistant.ui.theme.green_6
-import com.zaroslikov.assistant.ui.theme.white
+import com.zaroslikov.desing.theme.fermaColors
+import com.zaroslikov.desing.theme.green_6
 
 private const val THINKING_KEY = "thinking"
 
@@ -206,7 +206,7 @@ fun AssistantChatScreen(
                 enabled = !state.isLoading
             )
         },
-        containerColor = white,
+        containerColor = fermaColors.background,
         // Отступы под системные панели уже даёт внешний Scaffold проекта
         contentWindowInsets = WindowInsets(0)
     ) { innerPadding ->
@@ -217,7 +217,7 @@ fun AssistantChatScreen(
                     .padding(innerPadding),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(color = green_6)
+                CircularProgressIndicator(color = fermaColors.foreground(green_6))
             }
         else
             LazyColumn(

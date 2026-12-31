@@ -10,6 +10,7 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.isDisplayed
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -99,6 +100,10 @@ class TodoAssigneeProfileUiTest {
         }
         pressBack()
 
+        // Системная анимация скрытия клавиатуры заканчивается после возврата из pressBack().
+        compose.waitUntil(timeoutMillis = 5_000) {
+            compose.onNodeWithText("Сохранить").isDisplayed()
+        }
         compose.onNodeWithText("Сохранить").assertIsDisplayed()
     }
 

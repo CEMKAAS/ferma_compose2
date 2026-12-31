@@ -3,7 +3,9 @@ package com.zaroslikov.fermacompose2.ui.project.sections.feed
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
@@ -54,6 +56,7 @@ class FeedJournalUiTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val db = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java).build()
     private val repo = FeedRepositoryImpl(db)
+    private val darkTheme = mutableStateOf(false)
     private lateinit var vm: FeedViewModel
 
     @Before fun setup() {
@@ -78,8 +81,31 @@ class FeedJournalUiTest {
         }
         vm = FeedViewModel(SavedStateHandle(mapOf(HomeDestination.itemIdArg to 1L)), repo,
             SettingsRepositoryImpl(db.settingsDao()), ProjectRepositoryImpl(db.projectDao()))
-        compose.setContent { FermaCompose2Theme { Box(Modifier.safeDrawingPadding()) { FeedScreen(vm) } } }
+        compose.setContent {
+            FermaCompose2Theme(darkTheme = darkTheme.value) {
+                Box(Modifier.safeDrawingPadding()) { FeedScreen(vm) }
+            }
+        }
         compose.waitUntil(10000) { vm.ui.value != null }
+    }
+
+    @Test fun themeSwitchPreservesMixDraft() {
+        compose.onNodeWithContentDescription("Добавить корм").performClick()
+        pick("Ячмень")
+        pick("Овёс")
+        tap("Далее")
+        enter("Название смеси", "Зерносмесь")
+        enter("Общий вес партии", "40")
+        compose.onNodeWithContentDescription("Общий вес партии").performImeAction()
+        for (dark in listOf(false, true, false)) {
+            compose.runOnIdle { darkTheme.value = dark }
+            assertProgress(33)
+            compose.onNodeWithContentDescription("Название смеси").assertTextContains("Зерносмесь")
+            compose.onNodeWithContentDescription("Общий вес партии").assertTextContains("40")
+            val progressStyle = textLayout(inHeader and hasText("33 %")).layoutInput.style
+            assertEquals(if (dark) Color(0xFF5EE9B5) else Color(0xFF00765B), progressStyle.color)
+            screen(if (dark) "theme-mix-dark" else "theme-mix-light")
+        }
     }
 
     private suspend fun addProduct(title: String, count: Double = 50.0, unit: Suffix = Suffix.KILOGRAM) {
@@ -151,7 +177,10 @@ class FeedJournalUiTest {
 
     private fun allocateMix(capture: Boolean = false, byHerd: Boolean = false) {
         fillMix(capture)
-        tap("К животным")
+        // Нижняя панель смещается, пока закрывается клавиатура.
+        compose.onNodeWithText("К животным").assertIsDisplayed().assertIsEnabled()
+            .performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntil(10_000) { compose.onNodeWithText("Распределить").isDisplayed() }
         if (byHerd) pick("Дойные коровы") else {
             pick("Зорька")
             pick("Милка")
@@ -433,7 +462,7 @@ class FeedJournalUiTest {
         val style = stockTextLayout(label, card).layoutInput.style
         assertEquals(label, Typography.bodySmall.fontSize, style.fontSize)
         assertEquals(label, Typography.bodySmall.fontWeight, style.fontWeight)
-        assertEquals(label, FeedMuted, style.color)
+        assertEquals(label, Color(0xFF616873), style.color)
     }
 
     private fun assertManualStockRow(portions: String) {
@@ -1702,7 +1731,7 @@ class FeedJournalUiTest {
             compose.onNodeWithText("На корм").assertExists()
             compose.onNode(text(quantity)).performScrollTo().assertIsDisplayed()
             compose.onNodeWithText(portionsInKg).assertExists()
-            assertEquals(FeedKind.Own.tint, textLayout(text(portionsInKg)).layoutInput.style.color)
+            assertEquals(Color(0xFF00765B), textLayout(text(portionsInKg)).layoutInput.style.color)
         } else {
             compose.onNodeWithText("На корм").assertDoesNotExist()
             compose.onNode(text(quantity)).assertDoesNotExist()

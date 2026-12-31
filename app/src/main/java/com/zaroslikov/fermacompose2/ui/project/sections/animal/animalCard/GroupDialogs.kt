@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.animal_1
 import com.zaroslikov.desing.theme.animal_2
@@ -36,7 +37,7 @@ fun SplitCounterDialog(
     AlertDialogStandard(
         titleRes = R.string.animal_group_split_title,
         iconRes = DesingR.drawable.icon_group,
-        titleBackgroundColor = green_15,
+        titleBackgroundColor = fermaColors.container(green_15),
         onDismissRequest = { onIntent(AnimalCardIntent.OpenSplitDialog(false)) },
         onClick = {
             focusManager.clearFocus()
@@ -53,7 +54,7 @@ fun SplitCounterDialog(
             Text(
                 text = stringResource(R.string.animal_group_split_count, state.splitMax.toString()),
                 style = text_14,
-                color = marengo
+                color = fermaColors.foreground(marengo)
             )
             OutlinedTextCountNew(
                 value = state.split.count,
@@ -84,7 +85,7 @@ fun SplitCounterDialog(
                         state.splitNames.joinToString(limit = PREVIEW_LIMIT)
                     ),
                     style = text_14,
-                    color = marengo
+                    color = fermaColors.foreground(marengo)
                 )
         }
     }
@@ -104,7 +105,7 @@ fun GroupConfirmDialog(
     AlertDialogStandard(
         titleRes = titleRes,
         iconRes = iconRes,
-        titleBackgroundColor = orang_4,
+        titleBackgroundColor = fermaColors.container(orang_4),
         onDismissRequest = onDismissRequest,
         onClick = onConfirm,
         colors = listOf(orang_9, orang_15),
@@ -115,7 +116,7 @@ fun GroupConfirmDialog(
             modifier = Modifier.padding(vertical = 16.dp),
             text = text,
             style = text_14,
-            color = marengo
+            color = fermaColors.foreground(marengo)
         )
     }
 }

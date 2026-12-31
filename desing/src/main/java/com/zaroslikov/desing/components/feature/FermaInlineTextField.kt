@@ -8,10 +8,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
-import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.fermaColors
+
+@Composable
+private fun TextStyle.withFieldColor(): TextStyle =
+    if (fermaColors.isDark && color == Color.Unspecified && brush == null) copy(color = fermaColors.text) else this
 
 /** Редактирование текста непосредственно в строке списка, без второй рамки внутри строки. */
 @Composable
@@ -22,7 +27,7 @@ fun FermaInlineTextField(
     singleLine: Boolean = false,
     readOnly: Boolean = false,
     textStyle: TextStyle = FieldStyle.valueStyle,
-    cursorBrush: Brush = SolidColor(green_shamrock),
+    cursorBrush: Brush = SolidColor(fermaColors.accent),
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
     placeholder: String? = null
@@ -30,7 +35,7 @@ fun FermaInlineTextField(
     BasicTextField(
         value = value, onValueChange = onValueChange,
         modifier = modifier, singleLine = singleLine, readOnly = readOnly,
-        textStyle = textStyle, cursorBrush = cursorBrush,
+        textStyle = textStyle.withFieldColor(), cursorBrush = cursorBrush,
         keyboardOptions = keyboardOptions, keyboardActions = keyboardActions,
         decorationBox = { inner ->
             Box {
@@ -52,14 +57,14 @@ fun FermaInlineTextField(
     singleLine: Boolean = false,
     readOnly: Boolean = false,
     textStyle: TextStyle = FieldStyle.valueStyle,
-    cursorBrush: Brush = SolidColor(green_shamrock),
+    cursorBrush: Brush = SolidColor(fermaColors.accent),
     keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
     keyboardActions: KeyboardActions = KeyboardActions.Default
 ) {
     BasicTextField(
         value = value, onValueChange = onValueChange,
         modifier = modifier, singleLine = singleLine, readOnly = readOnly,
-        textStyle = textStyle, cursorBrush = cursorBrush,
+        textStyle = textStyle.withFieldColor(), cursorBrush = cursorBrush,
         keyboardOptions = keyboardOptions, keyboardActions = keyboardActions
     )
 }

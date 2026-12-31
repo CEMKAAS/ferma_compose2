@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.red_3
@@ -25,7 +26,7 @@ fun AlertDialogWarningAnimal(
     AlertDialogStandard(
         titleRes = R.string.animal_count_screen_warning_title,
         iconRes = R.drawable.outline_info_24,
-        titleBackgroundColor = red_3,
+        titleBackgroundColor = fermaColors.container(red_3),
         onDismissRequest = onDismissRequest,
         onClick = {
             onConfirmationClick()
@@ -40,7 +41,7 @@ fun AlertDialogWarningAnimal(
             Text(
                 text = textWarning,
                 style = text_14,
-                color = marengo
+                color = fermaColors.foreground(marengo)
             )
         }
     }

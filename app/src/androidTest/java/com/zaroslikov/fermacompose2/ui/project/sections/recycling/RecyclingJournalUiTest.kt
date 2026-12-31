@@ -1,15 +1,25 @@
 package com.zaroslikov.fermacompose2.ui.project.sections.recycling
 
 import android.graphics.Bitmap
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
@@ -17,6 +27,7 @@ import com.zaroslikov.domain.models.table.DomainRecycling
 import com.zaroslikov.domain.models.table.DomainRecyclingProduct
 import com.zaroslikov.domain.models.table.DomainWriteOffTable
 import com.zaroslikov.desing.theme.FermaCompose2Theme
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.Page
 import com.zaroslikov.fermacompose2.ui.project.sections.workspace.JournalSectionTabs
 import org.junit.Assert.*
@@ -125,6 +136,84 @@ class RecyclingJournalUiTest {
         capture("journal-tabs")
         compose.onNodeWithContentDescription("Продажи").performClick()
         compose.runOnIdle { assertEquals(Page.SALE, target) }
+    }
+
+    @Test fun themeChangeKeepsSearchAndUpdatesJournalColors() {
+        val dark = mutableStateOf(false)
+        compose.setContent {
+            FermaCompose2Theme(darkTheme = dark.value) {
+                Column(Modifier.background(fermaColors.background).safeDrawingPadding()) {
+                    JournalSectionTabs(Page.RECYCLING.ordinal) {}
+                    RecyclingJournal(active, false, {}, {}, {})
+                }
+            }
+        }
+        fun titleColor(): Color {
+            val layout = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText("Творог", useUnmergedTree = true)
+                .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layout) }
+            return layout.single().layoutInput.style.color
+        }
+        assertEquals(Color(0xFF101828), titleColor())
+        capture("theme-journal-light")
+        compose.runOnIdle { dark.value = true }
+        assertEquals(Color(0xFFF5F5F5), titleColor())
+        capture("theme-journal-dark")
+        compose.onNodeWithContentDescription("Поиск").performClick()
+        compose.onNode(hasSetTextAction()).performTextInput("малин")
+        compose.onNodeWithText("Найдена одна партия").assertIsDisplayed()
+        compose.runOnIdle { dark.value = false }
+        compose.onNode(hasSetTextAction()).assertTextContains("малин")
+        compose.onNodeWithText("Найдена одна партия").assertIsDisplayed()
+        compose.onNodeWithText("Творог").assertDoesNotExist()
+    }
+
+    @Test fun productionRecyclingShowsAllQuantitiesAtDoubleFontOnNarrowScreen() {
+        val dark = mutableStateOf(false)
+        val batch = batch(28, "234").copy(ingredients = listOf(
+            milk.copy(title = "2", count = 6.0, countSuffix = Suffix.PIECES),
+            milk.copy(title = "Rrr", count = 6.0, countSuffix = Suffix.KILOGRAM)
+        ))
+        val output = batch.products.single()
+        val item = batch.copy(products = listOf(output.copy(
+            product = output.product.copy(count = 0.0), minutesLeft = 30L
+        )))
+        compose.setContent {
+            CompositionLocalProvider(LocalDensity provides Density(LocalDensity.current.density, 2f)) {
+                FermaCompose2Theme(darkTheme = dark.value) {
+                    Box(Modifier.safeDrawingPadding().width(320.dp)
+                        .background(fermaColors.background).padding(16.dp)) {
+                        RecyclingInProgressBlock(listOf(item)) { _, _ -> }
+                    }
+                }
+            }
+        }
+        for (night in listOf(false, true)) {
+            compose.runOnIdle { dark.value = night }
+            val bounds = listOf("2", "6 шт.", "Rrr", "6 кг.", "меньше часа").associateWith { text ->
+                val layouts = mutableListOf<TextLayoutResult>()
+                val node = compose.onNodeWithText(text, useUnmergedTree = true).assertIsDisplayed()
+                node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+                val layout = layouts.single()
+                assertEquals(text, 1, layout.lineCount)
+                assertEquals(text, text.length, layout.getLineEnd(0, visibleEnd = true))
+                // В семантике ширина абзаца может превышать ширину самого Text.
+                // Проверяем видимые символы, а не свободное место в конце абзаца.
+                val width = layout.size.width.toFloat()
+                assertTrue(text, !layout.isLineEllipsized(0) && !layout.didOverflowHeight)
+                assertTrue(text, layout.getLineLeft(0) >= 0f && layout.getLineRight(0) <= width)
+                text.indices.forEach { index ->
+                    val glyph = layout.getBoundingBox(index)
+                    assertTrue(
+                        "«$text», символ «${text[index]}», границы $glyph, ширина $width",
+                        glyph.width > 0f && glyph.left >= 0f && glyph.right <= width
+                    )
+                }
+                node.getUnclippedBoundsInRoot()
+            }
+            assertTrue(bounds.getValue("6 кг.").bottom <= bounds.getValue("меньше часа").top)
+            capture(if (night) "production-narrow-dark" else "production-narrow-light")
+        }
     }
 
     @Test fun journalSeparatesProductsAndOpensOneBatch() {

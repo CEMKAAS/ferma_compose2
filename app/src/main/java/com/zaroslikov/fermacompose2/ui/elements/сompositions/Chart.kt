@@ -17,12 +17,15 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import kotlin.math.roundToInt
 
@@ -39,11 +42,25 @@ fun CustomLineChart(
     labelWidthDp: Dp = 36.dp, // место слева под Y-метки,
     suffix: String
 ) {
-    /* require(values.isNotEmpty()) { "values must not be empty" }*/
     val maxValue = (values.maxOrNull() ?: 0f).coerceAtLeast(1f)
     val minValue = 0f
 
     var selectedPoint by remember { mutableStateOf<Int?>(null) }
+    val colors = fermaColors
+    val axisColor = if (colors.isDark) colors.secondaryText.toArgb() else android.graphics.Color.GRAY
+    val gridColor = colors.pick(Color.LightGray.copy(alpha = 0.2f), colors.border)
+    val density = LocalDensity.current
+    val axisPaint = remember(density, axisColor) {
+        android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            textSize = with(density) { 12.sp.toPx() }
+            color = axisColor
+            textAlign = android.graphics.Paint.Align.RIGHT
+        }
+    }
+    // Увеличенная подпись должна занимать одно и то же место при рисовании и при касании.
+    val chartLeft = with(density) {
+        maxOf(labelWidthDp.toPx(), axisPaint.measureText("${maxValue.toInt()} $suffix") + 8.dp.toPx())
+    }
 
     // Контейнер: Canvas занимает всю ширину, но внутри Canvas мы оставляем левый отступ
     Box(modifier = modifier) {
@@ -52,13 +69,10 @@ fun CustomLineChart(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(220.dp)
-                .pointerInput(values) {
+                .pointerInput(values, chartLeft) {
                     detectTapGestures { tapOffset ->
-                        // расчёт — нужно учитывать левый отступ, который мы зарезервировали
-                        val labelWidthPx = labelWidthDp.toPx()
-                        val chartLeft = labelWidthPx
-                        val chartWidth = size.width - labelWidthPx
-                        if (chartWidth <= 0f) return@detectTapGestures
+                        val chartWidth = size.width - chartLeft
+                        if (values.isEmpty() || chartWidth <= 0f) return@detectTapGestures
 
                         val stepX = chartWidth / (values.size - 1).coerceAtLeast(1)
                         val relativeX = tapOffset.x - chartLeft
@@ -78,11 +92,10 @@ fun CustomLineChart(
         ) {
 
             // размеры
-            val labelWidthPx = labelWidthDp.toPx()
-            val chartLeft = labelWidthPx
             val chartRight = size.width
             val chartWidth = chartRight - chartLeft
             val chartHeight = size.height
+            if (chartWidth <= 0f) return@Canvas
 
             // Защита на случай одного значения
             val stepsCount = (values.size - 1).coerceAtLeast(1)
@@ -98,26 +111,16 @@ fun CustomLineChart(
                 val y = valueToY(v)
                 // линия сетки (отступаем от левой метки)
                 drawLine(
-                    color = Color.LightGray.copy(alpha = 0.2f),
+                    color = gridColor,
                     start = Offset(chartLeft, y),
                     end = Offset(chartRight, y),
                     strokeWidth = 1.dp.toPx()
                 )
 
                 // текст метки слева — рисуем с nativeCanvas для лучшего контроля
-                drawContext.canvas.nativeCanvas.apply {
-                    val paint = android.graphics.Paint().apply {
-                        isAntiAlias = true
-                        textSize = 12.sp.toPx()
-                        color = android.graphics.Color.GRAY
-                        textAlign = android.graphics.Paint.Align.RIGHT
-                    }
-
-                    val x = chartLeft - 8.dp.toPx()
-                    val yPos = y - (paint.descent() + paint.ascent()) / 2f
-
-                    drawText(v.toInt().toString() + " " + suffix, x, yPos, paint)
-                }
+                val x = chartLeft - 8.dp.toPx()
+                val yPos = y - (axisPaint.descent() + axisPaint.ascent()) / 2f
+                drawContext.canvas.nativeCanvas.drawText("${v.toInt()} $suffix", x, yPos, axisPaint)
             }
 
             // ---- 2) Рассчитываем точки
@@ -174,11 +177,15 @@ fun CustomLineChart(
             val labelPaint = android.graphics.Paint().apply {
                 isAntiAlias = true
                 textSize = 8.sp.toPx()
-                color = android.graphics.Color.GRAY
+                color = axisColor
                 textAlign = android.graphics.Paint.Align.CENTER
             }
+            var lastLabelEnd = Float.NEGATIVE_INFINITY
             labels.forEachIndexed { i, txt ->
                 val x = chartLeft + stepX * i
+                val halfWidth = labelPaint.measureText(txt) / 2
+                if (x - halfWidth < lastLabelEnd) return@forEachIndexed
+                lastLabelEnd = x + halfWidth
                 val y = chartHeight + 16.dp.toPx() // немного ниже графика
                 drawContext.canvas.nativeCanvas.drawText(txt, x, y, labelPaint)
             }
@@ -193,27 +200,31 @@ fun CustomLineChart(
                     val paint = android.graphics.Paint().apply {
                         isAntiAlias = true
                         textSize = 12.sp.toPx()
-                        color = android.graphics.Color.BLACK
+                        color = colors.pick(Color.Black, colors.text).toArgb()
                         textAlign = android.graphics.Paint.Align.CENTER
                     }
-                    val textWidth = paint.measureText(tooltipText)
+                    val margin = 4.dp.toPx()
+                    val available = size.width - 2 * (padding + margin)
+                    val naturalWidth = paint.measureText(tooltipText)
+                    if (naturalWidth > available) paint.textSize *= available / naturalWidth
+                    val textWidth = paint.measureText(tooltipText).coerceAtMost(available)
                     val rectW = textWidth + padding * 2
                     val rectH = (paint.descent() - paint.ascent()) + padding * 2
 
-                    val rectLeft =
-                        (pt.x - rectW / 2).coerceIn(4.dp.toPx(), size.width - rectW - 4.dp.toPx())
-                    val rectTop = (pt.y - rectH - 12.dp.toPx()).coerceAtLeast(4.dp.toPx())
+                    val maxLeft = (size.width - rectW - margin).coerceAtLeast(margin)
+                    val rectLeft = (pt.x - rectW / 2).coerceIn(margin, maxLeft)
+                    val rectTop = (pt.y - rectH - 12.dp.toPx()).coerceAtLeast(margin)
 
                     // рисуем прямоугольник с закруглением
                     drawRoundRect(
-                        color = Color.White,
+                        color = colors.pick(Color.White, colors.control),
                         topLeft = Offset(rectLeft, rectTop),
                         size = androidx.compose.ui.geometry.Size(rectW, rectH),
                         cornerRadius = CornerRadius(6.dp.toPx())
                     )
                     // обводка
                     drawRoundRect(
-                        color = Color.Gray,
+                        color = colors.pick(Color.Gray, colors.inactive),
                         topLeft = Offset(rectLeft, rectTop),
                         size = androidx.compose.ui.geometry.Size(rectW, rectH),
                         cornerRadius = CornerRadius(6.dp.toPx()),

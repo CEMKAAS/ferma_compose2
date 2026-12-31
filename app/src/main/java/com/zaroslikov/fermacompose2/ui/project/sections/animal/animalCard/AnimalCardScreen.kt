@@ -38,6 +38,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.zaroslikov.desing.theme.fermaColors
+import com.zaroslikov.desing.theme.orang_11
 import com.zaroslikov.domain.repository.FeedState
 import com.zaroslikov.domain.repository.FeedBatch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -50,7 +52,6 @@ import com.zaroslikov.domain.models.table.DomainAnimalSize
 import com.zaroslikov.domain.models.table.DomainAnimalVaccination
 import com.zaroslikov.domain.models.table.DomainAnimalWeight
 import com.zaroslikov.desing.theme.animal_1
-import com.zaroslikov.desing.theme.animal_2
 import com.zaroslikov.desing.theme.blue_1
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.gray_4
@@ -72,7 +73,6 @@ import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
 import com.zaroslikov.desing.components.TopAppBarBack
 import com.zaroslikov.desing.components.modifierScreen
 import com.zaroslikov.desing.theme.text_14
-import com.zaroslikov.desing.theme.text_16
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.navigation.UiEvent
@@ -82,7 +82,6 @@ import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.Anima
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.IconAnimal
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.pregnancy.PregnancyStartSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.pregnancy.ParentInfoSheet
-import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.violet_3
 
 
@@ -223,7 +222,7 @@ fun AnimalCardContainer(
                 intTitleText = R.string.alert_dialog_info_title_product_add,
                 intText = R.string.alert_dialog_info_text_product_add,
                 list = state.productList,
-                primalColor = animal_1
+                primalColor = fermaColors.foreground(animal_1)
             ) { item, index ->
                 ProductKillInfoCard(
                     number = index + 1,
@@ -351,7 +350,7 @@ private fun DataCardOne(
                             style = text_14,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            color = marengo,
+                            color = fermaColors.foreground(marengo),
                             modifier = Modifier.weight(1f, fill = false)
                         )
                         if (!animal.group)
@@ -368,24 +367,24 @@ private fun DataCardOne(
                     titleParameter = R.string.animal_list_age,
                     parameter = getAgeFromDate(context, animal.date) + " (${animal.date})",
                     icon = DesingR.drawable.baseline_calendar_month_24,
-                    iconColor = Color(0xFF009689),
-                    iconColorSecond = Color(0xFFF0FDFA)
+                    iconColor = fermaColors.foreground(animal_1),
+                    iconColorSecond = fermaColors.container(green_15)
                 )
                 animal.dateFactory?.let {
                     AnimalParameter(
                         titleParameter = R.string.animal_list_date_factory,
                         parameter = getAgeFromDate(context, it) + " (${it})",
                         icon = R.drawable.baseline_event_24,
-                        iconColor = Color(0xFF009689),
-                        iconColorSecond = Color(0xFFF0FDFA)
+                        iconColor = fermaColors.foreground(animal_1),
+                        iconColorSecond = fermaColors.container(green_15)
                     )
                 }
                 AnimalParameter(
                     titleParameter = R.string.animal_list_food,
                     parameter = "${animal.foodDay.formatNumber()} ${stringResource(animal.foodDaySuffix.toResId())}",
                     icon = R.drawable.outline_restaurant_24,
-                    iconColor = Color(0xFFD08700),
-                    iconColorSecond = orang_13
+                    iconColor = fermaColors.foreground(orang_11),
+                    iconColorSecond = fermaColors.container(orang_13)
                 )
                 herdName?.let {
                     HerdParameter(
@@ -439,39 +438,39 @@ private fun DataCardTwo(
                         ?: count?.let { "${it.count} ${stringResource(it.suffix.toResId())}" }
                         ?: stringResource(R.string.animal_card_screen_animal_card_no_count),
                     icon = R.drawable.baseline_spoke_24,
-                    iconColor = animal_1,
-                    iconColorSecond = green_15,
+                    iconColor = fermaColors.foreground(animal_1),
+                    iconColorSecond = fermaColors.container(green_15),
                     isMore = true
                 ) { onNavigateCount() }
-                HorizontalDivider(thickness = 1.dp, color = gray_4)
+                HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_4, fermaColors.border))
             }
             AnimalParameter(
                 titleParameter = R.string.height_screen_title,
                 parameter = if (size == null) stringResource(R.string.animal_card_screen_animal_card_no_height)
                 else "${size.size} ${stringResource(size.suffix.toResId())}",
                 icon = R.drawable.height_24dp_000000_fill0_wght400_grad0_opsz24,
-                iconColor = orang_1,
-                iconColorSecond = orang_3,
+                iconColor = fermaColors.foreground(orang_1),
+                iconColorSecond = fermaColors.container(orang_3),
                 isMore = true
             ) { onNavigateSize() }
-            HorizontalDivider(thickness = 1.dp, color = gray_4)
+            HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_4, fermaColors.border))
             AnimalParameter(
                 titleParameter = R.string.weight_screen_title,
                 parameter = if (weight == null) stringResource(R.string.animal_card_screen_animal_card_no_weight)
                 else "${weight.weight} ${stringResource(weight.suffix.toResId())}",
                 icon = R.drawable.weight_24dp_000000_fill0_wght400_grad0_opsz24,
-                iconColor = blue_1,
-                iconColorSecond = blue_3,
+                iconColor = fermaColors.foreground(blue_1),
+                iconColorSecond = fermaColors.container(blue_3),
                 isMore = true
             ) { onNavigateWeight() }
-            HorizontalDivider(thickness = 1.dp, color = gray_4)
+            HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_4, fermaColors.border))
             AnimalParameter(
                 titleParameter = R.string.vaccination_screen_title,
                 parameter = if (vaccination == null) stringResource(R.string.animal_card_screen_animal_card_no_vaccination)
                 else "${vaccination.vaccination} ${vaccination.date}",
                 icon = R.drawable.vaccines_24dp_000000_fill0_wght400_grad0_opsz24,
-                iconColor = violet_1,
-                iconColorSecond = violet_3,
+                iconColor = fermaColors.purple,
+                iconColorSecond = fermaColors.container(violet_3),
                 isMore = true
             ) { onNavigateVaccination() }
         }
@@ -491,7 +490,7 @@ fun NoteWidget(
         intRes = intRes,
     ) {
         if (isArchive)
-            Text(note, style = text_14, color = marengo)
+            Text(note, style = text_14, color = fermaColors.foreground(marengo))
         else
             OutlinedTextNoteNew(
                 value = note,

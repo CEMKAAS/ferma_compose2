@@ -134,17 +134,18 @@ private fun BoardBatch(batch: FeedBatch, open: () -> Unit, showEvent: (FeedEvent
                     }
                 }
             }
+            val connector = FeedOutline
             if (groups.isNotEmpty()) Canvas(Modifier.fillMaxWidth().height(24.dp)) {
                 val stroke = 1.5.dp.toPx()
                 if (groups.size == 2) {
                     val x = (size.width - 10.dp.toPx()) / 4
                     for (edge in listOf(x, size.width - x)) {
-                        drawLine(FeedOutline, Offset(edge, 0f), Offset(edge, center.y), stroke)
+                        drawLine(connector, Offset(edge, 0f), Offset(edge, center.y), stroke)
                     }
-                    drawLine(FeedOutline, Offset(x, center.y), Offset(size.width - x, center.y), stroke)
+                    drawLine(connector, Offset(x, center.y), Offset(size.width - x, center.y), stroke)
                 }
                 val start = if (groups.size == 2) center else Offset(center.x, 0f)
-                drawLine(FeedOutline, start, Offset(center.x, size.height), stroke)
+                drawLine(connector, start, Offset(center.x, size.height), stroke)
             }
             FeedCard(onClick = open) {
                 ProductionSummary(batch)

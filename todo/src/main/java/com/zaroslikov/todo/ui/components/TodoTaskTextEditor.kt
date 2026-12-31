@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.components.feature.FermaInlineTextField
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.TodoPriority
 import com.zaroslikov.todo.ui.list.CARD_META_STYLE
@@ -113,7 +113,7 @@ fun TodoTaskTextEditor(
                 value = note,
                 onValueChange = onNoteChange,
                 readOnly = readOnly,
-                textStyle = noteTextStyle.copy(color = gray_7),
+                textStyle = noteTextStyle.copy(color = fermaColors.secondaryText),
                 cursorBrush = SolidColor(accent),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences),
                 modifier = Modifier
@@ -126,7 +126,7 @@ fun TodoTaskTextEditor(
                 text = stringResource(R.string.todo_add_note),
                 fontSize = 14.sp,
                 lineHeight = 18.sp,
-                color = gray_7,
+                color = fermaColors.secondaryText,
                 modifier = Modifier
                     .focusProperties { canFocus = false }
                     .clickable(enabled = !readOnly, role = Role.Button) {

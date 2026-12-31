@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyBlock
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculator
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyDates
@@ -75,13 +76,10 @@ import com.zaroslikov.desing.theme.animal_2
 import com.zaroslikov.desing.theme.blue_1
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.dark
-import com.zaroslikov.desing.theme.error_base
 import com.zaroslikov.desing.theme.gray_4
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_15
 import com.zaroslikov.desing.theme.green_g_3
 import com.zaroslikov.desing.theme.green_g_4
-import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_13
 import com.zaroslikov.desing.theme.orang_3
@@ -212,8 +210,8 @@ private fun AnimalPregnancyContainer(
         } else if (active != null) {
             // Беременность есть, но норм нет (или дата не читается) — управлять записью всё равно можно
             SecondAnimalCard(icon = R.drawable.baseline_favorite_24, intRes = R.string.pregnancy_title) {
-                Text(pregnancySummary(active), style = text_14, color = marengo)
-                Text(stringResource(R.string.pregnancy_no_norms), style = text_12, color = gray_7)
+                Text(pregnancySummary(active), style = text_14, color = fermaColors.foreground(marengo))
+                Text(stringResource(R.string.pregnancy_no_norms), style = text_12, color = fermaColors.secondaryText)
             }
             DayNotesCard(state = state, pregnancy = active, onIntent = onIntent)
         } else
@@ -290,7 +288,7 @@ private fun AnimalNameType(state: AnimalPregnancyState) {
                 style = text_14,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = marengo,
+                color = fermaColors.foreground(marengo),
                 modifier = Modifier.weight(1f, fill = false)
             )
             if (!animal.group)
@@ -311,9 +309,9 @@ private fun ProgressCard(
     onIntent: (AnimalPregnancyIntent) -> Unit
 ) {
     val accent = when (progress.phase) {
-        PregnancyPhase.IN_PROGRESS -> animal_1
-        PregnancyPhase.BIRTH_WINDOW -> orang_9
-        PregnancyPhase.OVERDUE -> error_base
+        PregnancyPhase.IN_PROGRESS -> fermaColors.foreground(animal_1)
+        PregnancyPhase.BIRTH_WINDOW -> fermaColors.foreground(orang_9)
+        PregnancyPhase.OVERDUE -> fermaColors.error
     }
     CardFieldNew {
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -334,7 +332,7 @@ private fun ProgressCard(
                             progress = { progress.fraction },
                             modifier = Modifier.fillMaxSize(),
                             color = accent,
-                            trackColor = gray_4,
+                            trackColor = fermaColors.container(gray_4),
                             strokeWidth = 8.dp,
                             strokeCap = StrokeCap.Round,
                             gapSize = 0.dp
@@ -342,11 +340,11 @@ private fun ProgressCard(
                         AnimalIcon(state, sizeIcon = 84.dp)
                     }
                     Row(verticalAlignment = Alignment.Bottom) {
-                        Text(text = progress.day.toString(), style = textBold_20, color = dark)
+                        Text(text = progress.day.toString(), style = textBold_20, color = fermaColors.foreground(dark))
                         Text(
                             text = " " + stringResource(R.string.pregnancy_gestation_total, progress.gestationDays),
                             style = text_14,
-                            color = grey,
+                            color = fermaColors.inactive,
                             modifier = Modifier.padding(bottom = 2.dp)
                         )
                     }
@@ -356,28 +354,28 @@ private fun ProgressCard(
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     AnimalNameType(state)
-                    HorizontalDivider(thickness = 1.dp, color = gray_4)
+                    HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_4, fermaColors.border))
                     Text(
                         text = stringResource(R.string.pregnancy_trimester, progress.trimester),
                         style = text_16,
                         fontWeight = FontWeight.SemiBold,
-                        color = dark
+                        color = fermaColors.foreground(dark)
                     )
                     Text(
                         text = daysLeftText(progress),
                         style = text_14,
                         fontWeight = FontWeight.Medium,
-                        color = if (progress.daysLeft < 0) accent else animal_1
+                        color = if (progress.daysLeft < 0) accent else fermaColors.foreground(animal_1)
                     )
                 }
             }
-            HorizontalDivider(thickness = 1.dp, color = gray_4)
+            HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_4, fermaColors.border))
             AnimalParameter(
                 titleParameter = R.string.pregnancy_mating_date,
                 parameter = active.matingDate,
                 icon = R.drawable.baseline_favorite_24,
-                iconColor = animal_1,
-                iconColorSecond = green_15
+                iconColor = fermaColors.foreground(animal_1),
+                iconColorSecond = fermaColors.container(green_15)
             )
             SireParameter(
                 state = state,
@@ -389,7 +387,7 @@ private fun ProgressCard(
                 value = PregnancyDates.format(progress.expectedDate),
                 icon = DesingR.drawable.baseline_calendar_month_24,
                 iconColor = accent,
-                iconColorSecond = orang_3
+                iconColorSecond = fermaColors.container(orang_3)
             )
             AnimalParameter(
                 titleParameter = R.string.pregnancy_range,
@@ -399,16 +397,16 @@ private fun ProgressCard(
                     PregnancyDates.format(progress.latestDate)
                 ),
                 icon = R.drawable.baseline_event_24,
-                iconColor = blue_1,
-                iconColorSecond = blue_3
+                iconColor = fermaColors.foreground(blue_1),
+                iconColorSecond = fermaColors.container(blue_3)
             )
             if (active.note.isNotBlank())
                 InfoRow(
                     title = stringResource(R.string.pregnancy_note),
                     value = active.note,
                     icon = R.drawable.baseline_sticky_note_2_24,
-                    iconColor = gray_7,
-                    iconColorSecond = orang_13
+                    iconColor = fermaColors.secondaryText,
+                    iconColorSecond = fermaColors.container(orang_13)
                 )
         }
     }
@@ -482,8 +480,8 @@ private fun SireParameter(
             else -> stringResource(R.string.pedigree_unknown)
         },
         icon = R.drawable.baseline_male_24,
-        iconColor = blue_1,
-        iconColorSecond = blue_3,
+        iconColor = fermaColors.foreground(blue_1),
+        iconColorSecond = fermaColors.container(blue_3),
         isMore = isKnown,
         onClick = if (isKnown) onClick else null
     )
@@ -502,13 +500,13 @@ private fun NoActiveCard(
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Card(
-                colors = CardDefaults.cardColors(containerColor = green_15),
+                colors = CardDefaults.cardColors(containerColor = fermaColors.container(green_15)),
                 shape = RoundedCornerShape(50)
             ) {
                 Icon(
                     painterResource(R.drawable.baseline_favorite_24),
                     contentDescription = null,
-                    tint = animal_1,
+                    tint = fermaColors.foreground(animal_1),
                     modifier = Modifier
                         .padding(16.dp)
                         .size(32.dp)
@@ -518,7 +516,7 @@ private fun NoActiveCard(
                 text = stringResource(R.string.pregnancy_section_none),
                 style = text_16,
                 fontWeight = FontWeight.SemiBold,
-                color = dark,
+                color = fermaColors.foreground(dark),
                 textAlign = TextAlign.Center
             )
             when {
@@ -536,7 +534,7 @@ private fun NoActiveCard(
                 state.isReadOnly -> Unit
 
                 else -> blockText(state)?.let {
-                    Text(text = it, style = text_14, color = gray_7, textAlign = TextAlign.Center)
+                    Text(text = it, style = text_14, color = fermaColors.secondaryText, textAlign = TextAlign.Center)
                 }
             }
         }
@@ -559,8 +557,8 @@ private fun TipsCard(tips: List<String>) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             tips.forEach { tip ->
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(text = "•", style = text_14, color = animal_1)
-                    Text(text = tip, style = text_14, color = marengo)
+                    Text(text = "•", style = text_14, color = fermaColors.foreground(animal_1))
+                    Text(text = tip, style = text_14, color = fermaColors.foreground(marengo))
                 }
             }
         }
@@ -576,7 +574,7 @@ private fun HistoryCard(
     SecondAnimalCard(icon = R.drawable.baseline_event_24, intRes = R.string.pregnancy_history_title) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             state.history.forEachIndexed { index, p ->
-                if (index > 0) HorizontalDivider(thickness = 1.dp, color = gray_4)
+                if (index > 0) HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_4, fermaColors.border))
                 HistoryItem(
                     p = p,
                     onClick = if (state.canEdit && !state.isSaving) {
@@ -605,29 +603,29 @@ private fun HistoryItem(p: DomainAnimalPregnancy, onClick: (() -> Unit)?) {
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             CardClips(
-                colorBackground = if (isBirth) green_g_3 else red_11,
-                colorBorder = if (isBirth) green_g_4 else red_15,
-                colorText = dark,
+                colorBackground = if (isBirth) fermaColors.container(green_g_3) else fermaColors.container(red_11),
+                colorBorder = if (isBirth) fermaColors.pick(green_g_4, fermaColors.border) else fermaColors.pick(red_15, fermaColors.border),
+                colorText = fermaColors.foreground(dark),
                 icon = if (isBirth) R.drawable.baseline_favorite_24 else R.drawable.outline_cancel_24,
-                colorIcon = if (isBirth) animal_1 else error_base,
+                colorIcon = if (isBirth) fermaColors.foreground(animal_1) else fermaColors.error,
                 value = p.endDate ?: p.matingDate
             )
             Text(
                 text = stringResource(R.string.pregnancy_history_mating, p.matingDate),
                 style = text_12,
-                color = grey
+                color = fermaColors.inactive
             )
         }
-        Text(text = pregnancySummary(p), style = text_14, color = marengo)
+        Text(text = pregnancySummary(p), style = text_14, color = fermaColors.foreground(marengo))
         p.sireName?.takeIf { it.isNotBlank() }?.let {
             Text(
                 text = stringResource(R.string.pregnancy_history_father, it),
                 style = text_12,
-                color = gray_7
+                color = fermaColors.secondaryText
             )
         }
         if (p.note.isNotBlank())
-            Text(text = p.note, style = text_12, color = gray_7)
+            Text(text = p.note, style = text_12, color = fermaColors.secondaryText)
     }
 }
 
@@ -696,7 +694,7 @@ private fun DayNoteItem(note: DomainAnimalPregnancyNote, day: Int?, onClick: (()
             Box(
                 modifier = Modifier
                     .size(8.dp)
-                    .background(animal_1, CircleShape)
+                    .background(fermaColors.foreground(animal_1), CircleShape)
             )
             Column(
                 modifier = Modifier
@@ -709,20 +707,20 @@ private fun DayNoteItem(note: DomainAnimalPregnancyNote, day: Int?, onClick: (()
                     else note.date,
                     style = text_14,
                     fontWeight = FontWeight.SemiBold,
-                    color = animal_1
+                    color = fermaColors.foreground(animal_1)
                 )
                 val dateTime = listOfNotNull(
                     note.date.takeIf { day != null && day >= 1 },
                     note.time?.takeIf { it.isNotBlank() }
                 ).joinToString(" · ")
                 if (dateTime.isNotEmpty())
-                    Text(text = dateTime, style = text_12, color = grey)
+                    Text(text = dateTime, style = text_12, color = fermaColors.inactive)
             }
             if (onClick != null)
                 Icon(
                     painter = painterResource(DesingR.drawable.icon_edit),
                     contentDescription = stringResource(R.string.pregnancy_day_note_edit_title),
-                    tint = gray_7,
+                    tint = fermaColors.secondaryText,
                     modifier = Modifier
                         .clip(CircleShape)
                         .clickable(onClick = onClick)
@@ -747,7 +745,7 @@ private fun DayNoteItem(note: DomainAnimalPregnancyNote, day: Int?, onClick: (()
             Text(
                 text = note.note,
                 style = text_14,
-                color = dark,
+                color = fermaColors.foreground(dark),
                 maxLines = if (isTruncated) NOTE_COLLAPSED_LINES else Int.MAX_VALUE,
                 overflow = TextOverflow.Ellipsis,
                 onTextLayout = { layout ->
@@ -777,7 +775,7 @@ private fun DayNoteItem(note: DomainAnimalPregnancyNote, day: Int?, onClick: (()
                     text = stringResource(if (isExpanded) DesingR.string.button_wrap else R.string.pregnancy_day_note_more),
                     style = text_12,
                     fontWeight = FontWeight.Medium,
-                    color = animal_1
+                    color = fermaColors.foreground(animal_1)
                 )
         }
     }
@@ -823,8 +821,8 @@ private fun InfoRow(
             )
         }
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Text(text = title, color = grey, style = text_12)
-            Text(text = value, color = dark, style = text_12)
+            Text(text = title, color = fermaColors.inactive, style = text_12)
+            Text(text = value, color = fermaColors.foreground(dark), style = text_12)
         }
     }
 }

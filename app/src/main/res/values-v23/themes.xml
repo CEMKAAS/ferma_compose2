@@ -1,10 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.FermaCompose2" parent="android:Theme.Material.Light.NoActionBar" />
+    <!-- До Android 12 система не знает о выборе пользователя в DataStore. -->
+    <bool name="disable_legacy_preview">true</bool>
+
+    <style name="Theme.FermaCompose2" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/launch_background</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+
+    <style name="Theme.FermaCompose2.Picker" parent="android:Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">#5EE9B5</item>
+        <item name="android:colorBackground">#252525</item>
+        <item name="android:colorBackgroundFloating">#252525</item>
+        <item name="android:textColorPrimary">#F5F5F5</item>
+        <item name="android:textColorSecondary">#BDBDBD</item>
+    </style>
 
     <style name="Theme.FermaCompose2.Starting" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/white</item>
+        <item name="android:windowDisablePreview">@bool/disable_legacy_preview</item>
+        <item name="windowSplashScreenBackground">@color/launch_background</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/chatgpt_image_1_____2026_____13_01_10_3__vectorized_</item>
         <item name="postSplashScreenTheme">@style/Theme.FermaCompose2</item>
     </style>

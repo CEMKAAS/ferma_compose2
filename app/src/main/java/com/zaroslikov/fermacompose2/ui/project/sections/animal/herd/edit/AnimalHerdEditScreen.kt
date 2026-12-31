@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.AppIcon
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.components.feature.FermaCard
@@ -79,7 +80,7 @@ fun AnimalHerdEditScreen(
                     currentIcon = state.currentIcon ?: AppIcon.PETS,
                     imagePath = state.imagePath,
                     iconList = state.iconList,
-                    iconBoxColor = price_green_2,
+                    iconBoxColor = fermaColors.container(price_green_2),
                     onImageSelected = { viewModel.onIntent(AnimalHerdEditIntent.ImagePathClicked(it)) },
                     onIconSelected = { viewModel.onIntent(AnimalHerdEditIntent.IconClicked(it)) },
                 )

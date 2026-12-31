@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.list.suffixHeightList
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.orang_1
@@ -99,7 +100,7 @@ fun AnimalSizeScreen(
             )
         if (state.isOpenBottomSheetDelete)
             WarningDeleteSizeBottomSheet(
-                color = colors.first(),
+                color = fermaColors.foreground(colors.first()),
                 state = state.deleteSize,
                 onDeleteClick = { viewModel.onIntent(AnimalSizeIntent.DeletePressed) },
                 onDismissRequest = { viewModel.onIntent(AnimalSizeIntent.OpenBottomSheetDelete(null)) }
@@ -126,8 +127,8 @@ private fun AnimalSizeContainer2(
         titleRes = R.string.message_no_date_title_height,
         messageRes = R.string.message_no_date_message_height,
         iconRes = R.drawable.height_24dp_000000_fill0_wght400_grad0_opsz24,
-        iconColor = orang_2,
-        backgroundColor = orang_14,
+        iconColor = fermaColors.warning,
+        backgroundColor = fermaColors.container(orang_14),
         isArchive = isArchive,
         detailCard = { item ->
             AnimalIndicatorsCardNew(

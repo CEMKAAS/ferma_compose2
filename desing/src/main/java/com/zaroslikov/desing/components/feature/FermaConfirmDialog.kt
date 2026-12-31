@@ -6,14 +6,11 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.zaroslikov.desing.R
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.textBold_18
 import com.zaroslikov.desing.theme.text_14
-import com.zaroslikov.desing.theme.white
 
 /** Подтверждение необратимого действия (удаление); кнопка подтверждения — красная. */
 @Composable
@@ -26,17 +23,17 @@ fun FermaConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = white,
-        title = { Text(text = title, style = textBold_18, color = black_2) },
-        text = { Text(text = text, style = text_14, color = gray_7) },
+        containerColor = fermaColors.card,
+        title = { Text(text = title, style = textBold_18, color = fermaColors.text) },
+        text = { Text(text = text, style = text_14, color = fermaColors.secondaryText) },
         confirmButton = {
             TextButton(onClick = onConfirm) {
-                Text(text = confirmText, style = textBold_16, color = error_base)
+                Text(text = confirmText, style = textBold_16, color = fermaColors.error)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(text = stringResource(R.string.button_cancel), style = textBold_16, color = marengo)
+                Text(text = stringResource(R.string.button_cancel), style = textBold_16, color = fermaColors.foreground(marengo))
             }
         }
     )

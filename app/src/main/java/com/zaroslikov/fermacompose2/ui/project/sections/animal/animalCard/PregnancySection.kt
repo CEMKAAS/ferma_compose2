@@ -20,6 +20,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyDates
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyProgress
 import com.zaroslikov.domain.models.animal.pregnancy.SpeciesPregnancyNorms
@@ -28,7 +29,6 @@ import com.zaroslikov.desing.theme.animal_1
 import com.zaroslikov.desing.theme.animal_2
 import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.green_15
-import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_4
 import com.zaroslikov.desing.theme.red_14
@@ -67,8 +67,8 @@ fun PregnancySection(
                     titleParameter = R.string.pregnancy_mating_date,
                     parameter = active.matingDate,
                     icon = DesingR.drawable.baseline_calendar_month_24,
-                    iconColor = animal_1,
-                    iconColorSecond = green_15,
+                    iconColor = fermaColors.foreground(animal_1),
+                    iconColorSecond = fermaColors.container(green_15),
                     isMore = true,
                     onClick = onClick
                 )
@@ -90,8 +90,8 @@ fun PregnancySection(
                 titleParameter = R.string.pregnancy_history_title,
                 parameter = stringResource(R.string.pregnancy_history_count, state.pregnancyHistoryCount),
                 icon = R.drawable.baseline_edit_calendar_24,
-                iconColor = animal_1,
-                iconColorSecond = green_15,
+                iconColor = fermaColors.foreground(animal_1),
+                iconColorSecond = fermaColors.container(green_15),
                 isMore = true,
                 onClick = onClick
             )
@@ -122,20 +122,20 @@ private fun ActivePregnancyBlock(
                     progress.day
                 ),
                 style = textBold_16,
-                color = dark,
+                color = fermaColors.foreground(dark),
                 modifier = Modifier.weight(1f)
             )
             Icon(
                 painterResource(R.drawable.outline_keyboard_arrow_right_24),
                 contentDescription = null,
-                tint = grey
+                tint = fermaColors.inactive
             )
         }
         LinearProgressIndicator(
             progress = { progress.fraction },
             modifier = Modifier.fillMaxWidth(),
-            color = animal_1,
-            trackColor = green_15
+            color = fermaColors.foreground(animal_1),
+            trackColor = fermaColors.container(green_15)
         )
         Text(
             text = stringResource(
@@ -144,7 +144,7 @@ private fun ActivePregnancyBlock(
                 PregnancyDates.format(progress.expectedDate)
             ),
             style = text_14,
-            color = marengo
+            color = fermaColors.foreground(marengo)
         )
         val isOverdue = progress.daysLeft < 0
         Text(
@@ -153,7 +153,7 @@ private fun ActivePregnancyBlock(
             else
                 pluralStringResource(R.plurals.pregnancy_days_left, progress.daysLeft, progress.daysLeft),
             style = text_14,
-            color = if (isOverdue) red_14 else marengo
+            color = if (isOverdue) fermaColors.foreground(red_14) else fermaColors.foreground(marengo)
         )
     }
 }
@@ -171,7 +171,7 @@ fun ArchivePregnancyDialog(
     AlertDialogStandard(
         titleRes = R.string.pregnancy_archive_interrupt_title,
         iconRes = DesingR.drawable.baseline_archive_24,
-        titleBackgroundColor = orang_4,
+        titleBackgroundColor = fermaColors.container(orang_4),
         onDismissRequest = onDismissRequest,
         onClick = { onConfirm(true) },
         colors = listOf(animal_1, animal_2),
@@ -184,7 +184,7 @@ fun ArchivePregnancyDialog(
             Text(
                 text = stringResource(R.string.pregnancy_archive_interrupt_text),
                 style = text_14,
-                color = marengo
+                color = fermaColors.foreground(marengo)
             )
             BorderButton(
                 modifier = Modifier.fillMaxWidth(),

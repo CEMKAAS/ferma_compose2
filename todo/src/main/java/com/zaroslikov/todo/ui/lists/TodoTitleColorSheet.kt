@@ -33,8 +33,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.feature.FermaTextField
-import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.textBold_14
@@ -115,11 +114,11 @@ fun TodoTitleColorSheet(
             errorText = stringResource(R.string.todo_error_title_empty)
         )
         if (!form.titleEditable)
-            Text(text = stringResource(R.string.todo_form_title_locked), style = text_12, color = gray_7)
-        Text(text = stringResource(R.string.todo_color), style = textBold_14, color = marengo)
+            Text(text = stringResource(R.string.todo_form_title_locked), style = text_12, color = fermaColors.secondaryText)
+        Text(text = stringResource(R.string.todo_color), style = textBold_14, color = fermaColors.foreground(marengo))
         TodoColorPickerRow(selectedIndex = form.colorIndex, onSelect = onColorChange)
         if (onIconChange != null) {
-            Text(text = stringResource(R.string.todo_list_icon), style = textBold_14, color = marengo)
+            Text(text = stringResource(R.string.todo_list_icon), style = textBold_14, color = fermaColors.foreground(marengo))
             TodoListIconGrid(selected = form.icon, accent = color, onSelect = onIconChange)
         }
         Button(
@@ -128,7 +127,10 @@ fun TodoTitleColorSheet(
                 .fillMaxWidth()
                 .height(52.dp),
             shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = green_6, contentColor = white)
+            colors = ButtonDefaults.buttonColors(
+                containerColor = fermaColors.pick(green_6, fermaColors.accent),
+                contentColor = fermaColors.onAccent
+            )
         ) {
             Text(
                 text = stringResource(if (form.isNew) R.string.todo_create else R.string.todo_save),
@@ -152,7 +154,7 @@ private fun TodoListIconGrid(selected: TodoListIcon, accent: Color, onSelect: (T
                             .weight(1f)
                             .aspectRatio(1f)
                             .clip(CircleShape)
-                            .background(if (isSelected) accent else gray_6)
+                            .background(if (isSelected) accent else fermaColors.control)
                             .clickable(role = Role.RadioButton) { onSelect(icon) }
                             .semantics {
                                 this.selected = isSelected
@@ -163,7 +165,7 @@ private fun TodoListIconGrid(selected: TodoListIcon, accent: Color, onSelect: (T
                         Icon(
                             imageVector = icon.imageVector(),
                             contentDescription = null,
-                            tint = if (isSelected) white else marengo,
+                            tint = if (isSelected) white else fermaColors.foreground(marengo),
                             modifier = Modifier.size(22.dp)
                         )
                     }

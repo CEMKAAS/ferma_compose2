@@ -27,10 +27,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Checkbox
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.blue_4
 import com.zaroslikov.desing.theme.dark
-import com.zaroslikov.desing.theme.gray_7
-import com.zaroslikov.desing.theme.grey_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.components.BorderCard
+import com.zaroslikov.desing.theme.red_18
+import com.zaroslikov.desing.theme.red_4
 import com.zaroslikov.desing.theme.text_16
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
@@ -200,8 +202,8 @@ fun AnimalHerdCountScreen(
                             selected = tab == index,
                             onClick = { tab = index },
                             text = { Text(stringResource(titleRes), style = text_14, fontWeight = FontWeight.SemiBold) },
-                            selectedContentColor = animal_1,
-                            unselectedContentColor = marengo
+                            selectedContentColor = fermaColors.foreground(animal_1),
+                            unselectedContentColor = fermaColors.foreground(marengo)
                         )
                     }
                 }
@@ -292,8 +294,8 @@ private fun HerdHeadsCard(state: AnimalHerdCountState) {
                 parameter = "${state.herd.totalCount.formatNumber(isGroupingUsed = false)} " +
                         stringResource(state.herd.totalSuffix.toResId()),
                 icon = R.drawable.baseline_spoke_24,
-                iconColor = animal_1,
-                iconColorSecond = green_15
+                iconColor = fermaColors.foreground(animal_1),
+                iconColorSecond = fermaColors.container(green_15)
             )
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -304,28 +306,28 @@ private fun HerdHeadsCard(state: AnimalHerdCountState) {
                     value = state.pregnantCount.toString(),
                     labelRes = R.string.animal_herd_stat_pregnant,
                     iconRes = R.drawable.baseline_favorite_24,
-                    color = Color(0xFFFF2056)
+                    color = fermaColors.foreground(red_4)
                 )
                 HeadsStat(
                     modifier = Modifier.weight(1f),
                     value = state.herd.females.toString(),
                     labelRes = R.string.animal_herd_stat_females,
                     iconRes = R.drawable.baseline_female_24,
-                    color = Color(0xFFF6339A)
+                    color = fermaColors.foreground(red_18)
                 )
                 HeadsStat(
                     modifier = Modifier.weight(1f),
                     value = state.herd.males.toString(),
                     labelRes = R.string.animal_herd_stat_males,
                     iconRes = R.drawable.baseline_male_24,
-                    color = Color(0xFF2B7FFF)
+                    color = fermaColors.foreground(blue_4)
                 )
                 HeadsStat(
                     modifier = Modifier.weight(1f),
                     value = state.unknownSexCount.formatNumber(isGroupingUsed = false),
                     labelRes = R.string.animal_herd_stat_unknown,
                     iconRes = R.drawable.icon_unknow,
-                    color = grey
+                    color = fermaColors.pick(grey, fermaColors.secondaryText)
                 )
             }
         }
@@ -352,7 +354,7 @@ private fun HeadsStat(
         Text(
             stringResource(labelRes),
             style = text_12,
-            color = marengo,
+            color = fermaColors.foreground(marengo),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
         )
@@ -384,19 +386,19 @@ private fun HerdCountMembers(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(stringResource(R.string.animal_composite_members_title), style = textBold_18)
-                Text(state.herd.members.size.toString(), style = textBold_18, color = grey)
+                Text(state.herd.members.size.toString(), style = textBold_18, color = fermaColors.inactive)
             }
         }
         CardFieldNew(padding = PaddingValues(0.dp)) {
             // Весь состав сразу, без «Показать все»
             state.herd.members.forEachIndexed { index, member ->
-                if (index > 0) HorizontalDivider(thickness = 1.dp, color = gray_4)
+                if (index > 0) HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_4, fermaColors.border))
                 val isSelected = member.id in state.selected
                 MemberRow(
                     member = member,
                     modifier = Modifier
                         // Отмеченный — строка подсвечена цветом раздела
-                        .background(if (isSelected) animal_1.copy(alpha = 0.08f) else Color.Transparent)
+                        .background(if (isSelected) fermaColors.foreground(animal_1).copy(alpha = 0.08f) else Color.Transparent)
                         .clickable { onMemberClick(member.id) }
                         .padding(horizontal = 16.dp, vertical = 12.dp),
                     leading = if (state.isArchive) null else {
@@ -412,7 +414,7 @@ private fun HerdCountMembers(
                     Icon(
                         painterResource(R.drawable.outline_keyboard_arrow_right_24),
                         contentDescription = null,
-                        tint = grey
+                        tint = fermaColors.inactive
                     )
                 }
             }
@@ -428,8 +430,8 @@ private fun RoundCheckbox(checked: Boolean, enabled: Boolean, onClick: () -> Uni
             .size(24.dp)
             .clip(CircleShape)
             .then(
-                if (checked) Modifier.background(animal_1)
-                else Modifier.border(1.5.dp, grey.copy(alpha = 0.5f), CircleShape)
+                if (checked) Modifier.background(fermaColors.foreground(animal_1))
+                else Modifier.border(1.5.dp, fermaColors.pick(grey.copy(alpha = 0.5f), fermaColors.inactive), CircleShape)
             )
             .clickable(enabled = enabled, role = Role.Checkbox, onClick = onClick),
         contentAlignment = Alignment.Center
@@ -438,7 +440,7 @@ private fun RoundCheckbox(checked: Boolean, enabled: Boolean, onClick: () -> Uni
             Icon(
                 imageVector = Icons.Default.Check,
                 contentDescription = null,
-                tint = Color.White,
+                tint = fermaColors.onAccent,
                 modifier = Modifier.size(16.dp)
             )
     }
@@ -492,14 +494,14 @@ private fun MemberRow(
                 } else Text(
                     "${member.totalCount.formatNumber(isGroupingUsed = false)} ${stringResource(member.suffix.toResId())}",
                     style = text_14,
-                    color = marengo
+                    color = fermaColors.foreground(marengo)
                 )
             }
             if (member.type.isNotBlank())
                 Text(
                     text = listOfNotNull(member.type, member.breed).joinToString(" · "),
                     style = text_12,
-                    color = marengo,
+                    color = fermaColors.foreground(marengo),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
@@ -517,7 +519,7 @@ private fun HerdHistory(state: AnimalHerdCountState) {
     ) {
         Text(stringResource(R.string.animal_herd_history_title), style = textBold_18)
         if (state.history.isEmpty())
-            Text(stringResource(R.string.animal_herd_history_empty), style = text_14, color = marengo)
+            Text(stringResource(R.string.animal_herd_history_empty), style = text_14, color = fermaColors.foreground(marengo))
         state.history.forEach { item ->
             val record = item.record
             val version = record.version ?: AnimalCountVersion.ADD
@@ -611,7 +613,7 @@ private fun HerdMemberPicker(
                     painter = painterResource(R.drawable.ic_herd),
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
-                    tint = gray_7
+                    tint = fermaColors.secondaryText
                 )
                 Text(
                     stringResource(
@@ -622,11 +624,11 @@ private fun HerdMemberPicker(
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     style = text_16,
-                    color = dark
+                    color = fermaColors.foreground(dark)
                 )
             }
         if (members.isEmpty() && state.version.sign < 0)
-            Text(stringResource(R.string.animal_herd_pick_empty), style = text_14, color = marengo)
+            Text(stringResource(R.string.animal_herd_pick_empty), style = text_14, color = fermaColors.foreground(marengo))
         val pickRow: @Composable (AnimalListUi) -> Unit = { member ->
             MemberRow(member = member) {
                 if (member.sex == null) {
@@ -658,7 +660,7 @@ private fun HerdMemberPicker(
                         Icon(
                             imageVector = Icons.Default.Close,
                             contentDescription = stringResource(R.string.animal_herd_new_remove),
-                            tint = grey
+                            tint = fermaColors.inactive
                         )
                     }
             }
@@ -668,7 +670,7 @@ private fun HerdMemberPicker(
         if (members.isNotEmpty())
             Column(modifier = Modifier.fillMaxWidth()) {
                 val dividedRow: @Composable (Int, AnimalListUi) -> Unit = { index, member ->
-                    if (index > 0) HorizontalDivider(thickness = 1.dp, color = grey_2)
+                    if (index > 0) HorizontalDivider(thickness = 1.dp, color = fermaColors.border)
                     Column(
                         modifier = Modifier.padding(vertical = 8.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -702,7 +704,7 @@ private fun SelectionActionsBar(
     enabled: Boolean,
     onIntent: (AnimalHerdCountIntent) -> Unit
 ) {
-    Surface(shadowElevation = 8.dp, color = Color.White) {
+    Surface(shadowElevation = 8.dp, color = fermaColors.card) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
@@ -716,7 +718,7 @@ private fun SelectionActionsBar(
                     modifier = Modifier.weight(1f)
                 )
                 TextButton(onClick = { onIntent(AnimalHerdCountIntent.SelectionCleared) }) {
-                    Text(stringResource(R.string.animal_herd_selection_clear), style = text_14, color = marengo)
+                    Text(stringResource(R.string.animal_herd_selection_clear), style = text_14, color = fermaColors.foreground(marengo))
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -725,7 +727,7 @@ private fun SelectionActionsBar(
                         modifier = Modifier.weight(1f),
                         iconRes = version.toDrawRes(),
                         text = stringResource(version.toResId()),
-                        color = version.toColorList().first(),
+                        color = fermaColors.foreground(version.toColorList().first()),
                         enabled = enabled
                     ) { onIntent(AnimalHerdCountIntent.SelectionActionClicked(version)) }
                 }
@@ -733,7 +735,7 @@ private fun SelectionActionsBar(
                     modifier = Modifier.weight(1f),
                     iconRes = R.drawable.ic_herd_leave,
                     text = stringResource(R.string.animal_herd_selection_leave),
-                    color = grey,
+                    color = fermaColors.pick(grey, fermaColors.secondaryText),
                     enabled = enabled
                 ) { onIntent(AnimalHerdCountIntent.OpenLeaveDialog(true)) }
             }

@@ -13,9 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import com.zaroslikov.desing.R as DesingR
-import com.zaroslikov.desing.theme.green_shamrock
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.marengo
-import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.parseTodoTime
 import com.zaroslikov.todo.util.isoToMillis
@@ -32,7 +31,7 @@ fun TodoDatePickerDialog(
     value: String,
     onConfirm: (String) -> Unit,
     onDismiss: () -> Unit,
-    accent: Color = green_shamrock,
+    accent: Color = fermaColors.accent,
     showModeToggle: Boolean = true
 ) {
     val pickerState = rememberDatePickerState(initialSelectedDateMillis = isoToMillis(value))
@@ -50,7 +49,7 @@ fun TodoDatePickerDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(text = stringResource(DesingR.string.button_cancel), color = marengo)
+                Text(text = stringResource(DesingR.string.button_cancel), color = fermaColors.foreground(marengo))
             }
         }
     ) {
@@ -65,7 +64,7 @@ fun TodoTimePickerDialog(
     value: String,
     onConfirm: (String) -> Unit,
     onDismiss: () -> Unit,
-    accent: Color = green_shamrock
+    accent: Color = fermaColors.accent
 ) {
     val initial = parseTodoTime(value)
     val pickerState = rememberTimePickerState(
@@ -75,7 +74,7 @@ fun TodoTimePickerDialog(
     )
     AlertDialog(
         onDismissRequest = onDismiss,
-        containerColor = white,
+        containerColor = fermaColors.card,
         text = { TimePicker(state = pickerState) },
         confirmButton = {
             TextButton(
@@ -89,7 +88,7 @@ fun TodoTimePickerDialog(
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text(text = stringResource(DesingR.string.button_cancel), color = marengo)
+                Text(text = stringResource(DesingR.string.button_cancel), color = fermaColors.foreground(marengo))
             }
         }
     )

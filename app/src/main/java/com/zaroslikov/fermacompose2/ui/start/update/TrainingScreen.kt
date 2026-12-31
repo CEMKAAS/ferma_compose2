@@ -27,8 +27,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.animal_3
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.blue_1
 import com.zaroslikov.desing.theme.blue_13
 import com.zaroslikov.desing.theme.green_10
@@ -78,8 +78,8 @@ private fun TrainingScreen1(
         supportRes = R.string.training_screen_main_welcome_title_sup,
         list = listRow,
         iconRes = R.drawable.ic_log,
-        iconColor = price_green,
-        backgroundColor = green_8,
+        iconColor = fermaColors.foreground(price_green),
+        backgroundColor = fermaColors.container(green_8),
         iconSize = 96.dp,
         isIcon = false
     )
@@ -102,8 +102,8 @@ private fun TrainingScreen2(
         supportRes = R.string.training_screen_main_ferma_title_sup,
         list = listRow,
         iconRes = R.drawable.outline_work_24,
-        iconColor = green_10,
-        backgroundColor = animal_3,
+        iconColor = fermaColors.foreground(green_10),
+        backgroundColor = fermaColors.container(animal_3),
     )
 }
 
@@ -123,8 +123,8 @@ private fun TrainingScreen3(
         supportRes = R.string.training_screen_main_incubator_title_sup,
         list = listRow,
         iconRes = R.drawable.outline_egg_24,
-        iconColor = orang_1,
-        backgroundColor = orang_20,
+        iconColor = fermaColors.foreground(orang_1),
+        backgroundColor = fermaColors.container(orang_20),
     )
 }
 
@@ -144,8 +144,8 @@ private fun TrainingScreen4(
         supportRes = R.string.training_screen_main_finance_title_sup,
         list = listRow,
         iconRes = R.drawable.icon_money,
-        iconColor = blue_1,
-        backgroundColor = blue_13,
+        iconColor = fermaColors.foreground(blue_1),
+        backgroundColor = fermaColors.container(blue_13),
     )
 }
 
@@ -165,8 +165,8 @@ private fun TrainingScreen5(
         supportRes = R.string.training_screen_main_end_title_sup,
         list = listRow,
         iconRes = DesingR.drawable.icon_check,
-        iconColor = price_green,
-        backgroundColor = green_8,
+        iconColor = fermaColors.foreground(price_green),
+        backgroundColor = fermaColors.container(green_8),
     )
 }
 
@@ -206,14 +206,14 @@ private fun Base(
             Text(
                 stringResource(titleRes),
                 style = textBold_18,
-                color = black_2,
+                color = fermaColors.text,
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center
             )
             Text(
                 stringResource(supportRes),
                 style = text_18,
-                color = marengo,
+                color = fermaColors.foreground(marengo),
                 modifier = Modifier.fillMaxWidth(),
                 textAlign = TextAlign.Center
             )
@@ -262,7 +262,7 @@ private fun Card(
                 backgroundColor = backgroundColor,
                 isShadow = false
             )
-            Text(stringResource(textRes), style = text_14, color = marengo)
+            Text(stringResource(textRes), style = text_14, color = fermaColors.foreground(marengo))
         }
     }
 }

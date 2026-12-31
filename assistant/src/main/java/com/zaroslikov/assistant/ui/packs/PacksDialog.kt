@@ -44,14 +44,12 @@ import com.zaroslikov.assistant.speech.VoiceSettings
 import com.zaroslikov.assistant.data.packs.InstalledPack
 import com.zaroslikov.assistant.data.packs.PackSource
 import com.zaroslikov.assistant.ui.components.AssistantConfirmDialog
-import com.zaroslikov.assistant.ui.theme.assistant_accent_light
-import com.zaroslikov.assistant.ui.theme.black_2
-import com.zaroslikov.assistant.ui.theme.error_base
-import com.zaroslikov.assistant.ui.theme.marengo
+import com.zaroslikov.assistant.ui.theme.assistantAccentContainer
 import com.zaroslikov.assistant.ui.theme.textBold_16
 import com.zaroslikov.assistant.ui.theme.textBold_20
 import com.zaroslikov.assistant.ui.theme.text_14
-import com.zaroslikov.assistant.ui.theme.white
+import com.zaroslikov.desing.theme.fermaColors
+import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.components.feature.FermaTextField
@@ -70,7 +68,7 @@ internal fun PacksDialog(onDismiss: () -> Unit, viewModel: PacksViewModel = hilt
     }
 
     Dialog(onDismissRequest = { if (!state.busy) onDismiss() }) {
-        Surface(shape = RoundedCornerShape(20.dp), color = white, contentColor = black_2) {
+        Surface(shape = RoundedCornerShape(20.dp), color = fermaColors.card, contentColor = fermaColors.text) {
             Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(stringResource(R.string.assistant_packs), style = textBold_20)
                 Column(
@@ -78,7 +76,7 @@ internal fun PacksDialog(onDismiss: () -> Unit, viewModel: PacksViewModel = hilt
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     VoiceChoice()
-                    Text(stringResource(R.string.assistant_packs_hint), style = text_14, color = marengo)
+                    Text(stringResource(R.string.assistant_packs_hint), style = text_14, color = fermaColors.foreground(marengo))
                     TextButton(onClick = { expanded = !expanded }, enabled = !state.busy) {
                         val label = if (expanded) R.string.assistant_hide_extra_packs else R.string.assistant_extra_packs
                         Text(stringResource(label))
@@ -115,7 +113,7 @@ internal fun PacksDialog(onDismiss: () -> Unit, viewModel: PacksViewModel = hilt
                     }
                 }
                 if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-                if (expanded) state.message?.let { Text(stringResource(it), style = text_14, color = marengo) }
+                if (expanded) state.message?.let { Text(stringResource(it), style = text_14, color = fermaColors.foreground(marengo)) }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                     if (state.canCancel) {
                         TextButton(onClick = { send(PacksIntent.Cancel) }) {
@@ -147,28 +145,28 @@ internal fun PacksDialog(onDismiss: () -> Unit, viewModel: PacksViewModel = hilt
 @Composable
 private fun InstalledCard(pack: InstalledPack, enabled: Boolean, remove: () -> Unit, rollback: () -> Unit) {
     FermaCard(
-        containerColor = assistant_accent_light,
+        containerColor = assistantAccentContainer,
         padding = PaddingValues(16.dp),
         elevation = 0.dp,
         shape = RoundedCornerShape(14.dp),
         border = null,
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text(pack.packId, style = textBold_16, color = black_2)
+        Text(pack.packId, style = textBold_16, color = fermaColors.text)
         if (pack.packId.startsWith("demo-")) {
             Text(stringResource(R.string.assistant_demo_only), style = text_14)
         }
         val size = Formatter.formatShortFileSize(LocalContext.current, pack.installedBytes)
         Text(stringResource(R.string.assistant_pack_details, pack.kind, pack.version, size), style = text_14)
-        if (!pack.healthy) Text(stringResource(R.string.assistant_pack_corrupt), color = error_base)
-        if (pack.busy) Text(stringResource(R.string.assistant_pack_in_use), color = marengo)
+        if (!pack.healthy) Text(stringResource(R.string.assistant_pack_corrupt), color = fermaColors.error)
+        if (pack.busy) Text(stringResource(R.string.assistant_pack_in_use), color = fermaColors.foreground(marengo))
         pack.previousVersion?.let {
             TextButton(onClick = rollback, enabled = enabled) {
                 Text(stringResource(R.string.assistant_pack_rollback, it))
             }
         }
         TextButton(onClick = remove, enabled = enabled) {
-            Text(stringResource(R.string.assistant_delete), color = error_base)
+            Text(stringResource(R.string.assistant_delete), color = fermaColors.error)
         }
     }
 }
@@ -218,7 +216,7 @@ private fun VoiceChoice() {
             Row(
                 modifier = Modifier.fillMaxWidth()
                     .clip(RoundedCornerShape(14.dp))
-                    .background(if (checked) assistant_accent_light else white)
+                    .background(if (checked) assistantAccentContainer else fermaColors.card)
                     .selectable(
                         selected = checked,
                         role = Role.RadioButton,
@@ -233,8 +231,8 @@ private fun VoiceChoice() {
             ) {
                 RadioButton(selected = checked, onClick = null)
                 Column {
-                    Text(stringResource(name), style = textBold_16, color = black_2)
-                    Text(stringResource(description), style = text_14, color = marengo)
+                    Text(stringResource(name), style = textBold_16, color = fermaColors.text)
+                    Text(stringResource(description), style = text_14, color = fermaColors.foreground(marengo))
                 }
             }
         }

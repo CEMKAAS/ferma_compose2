@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.table.DomainProjectTable
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.alabaster
@@ -61,8 +62,8 @@ fun ChoiceProjectBottomSheet(
             messageRes = R.string.message_no_data_message_choice_project_for_template,
             supportSecondText = R.string.is_empty,
             iconRes = R.drawable.outline_work_24,
-            iconColor = green_shamrock,
-            backgroundColor = alabaster,
+            iconColor = fermaColors.accent,
+            backgroundColor = fermaColors.container(alabaster),
             iconSize = 48.dp
         )
     }
@@ -75,14 +76,14 @@ private fun ProjectCard(
 ) {
     BorderCard(
         modifier = Modifier.fillMaxWidth(),
-        containerColor = ghostly_white,
+        containerColor = fermaColors.pick(ghostly_white, fermaColors.control),
         padding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
         onClick = onClick
     ) {
         Text(
             nameProject,
             style = text_14,
-            color = black_1,
+            color = fermaColors.foreground(black_1),
             lineHeight = 20.sp,
             fontWeight = FontWeight.Medium
         )

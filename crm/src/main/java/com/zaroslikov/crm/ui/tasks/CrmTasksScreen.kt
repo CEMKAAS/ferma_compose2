@@ -50,18 +50,14 @@ import com.zaroslikov.desing.components.feature.FermaEmptyState
 import com.zaroslikov.desing.components.feature.FermaFab
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.components.feature.FermaTopBar
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_6
-import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.red_light
 import com.zaroslikov.desing.theme.textBold_14
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
-import com.zaroslikov.desing.theme.white
 
 @Composable
 fun CrmTasksScreen(
@@ -139,7 +135,7 @@ private fun CrmTasksBody(
         )
         when {
             state.isLoading -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = green_6)
+                CircularProgressIndicator(color = fermaColors.foreground(green_6))
             }
 
             state.groups.isEmpty() -> {
@@ -188,7 +184,7 @@ private fun CrmTaskGroupHeader(group: CrmTaskGroup) {
     Text(
         text = title,
         style = textBold_16,
-        color = if (group.kind == CrmTaskGroupKind.OVERDUE) error_base else black_2,
+        color = if (group.kind == CrmTaskGroupKind.OVERDUE) fermaColors.error else fermaColors.text,
         modifier = Modifier.padding(top = 8.dp)
     )
 }
@@ -209,7 +205,7 @@ fun CrmTaskRow(
     val task = item.task
     FermaCard(
         modifier = modifier.fillMaxWidth(),
-        containerColor = if (isOverdue) red_light else white,
+        containerColor = if (isOverdue) fermaColors.container(red_light) else fermaColors.card,
         padding = PaddingValues(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
         elevation = 2.dp
     ) {
@@ -217,7 +213,10 @@ fun CrmTaskRow(
             Checkbox(
                 checked = task.isDone,
                 onCheckedChange = { onToggle() },
-                colors = CheckboxDefaults.colors(checkedColor = green_6, uncheckedColor = gray_8)
+                colors = CheckboxDefaults.colors(
+                    checkedColor = fermaColors.foreground(green_6),
+                    uncheckedColor = fermaColors.foreground(gray_8)
+                )
             )
             Column(
                 modifier = Modifier.weight(1f),
@@ -226,7 +225,7 @@ fun CrmTaskRow(
                 Text(
                     text = task.title,
                     style = textBold_16,
-                    color = if (task.isDone) gray_7 else black_2,
+                    color = if (task.isDone) fermaColors.secondaryText else fermaColors.text,
                     textDecoration = if (task.isDone) TextDecoration.LineThrough else null,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
@@ -238,7 +237,7 @@ fun CrmTaskRow(
                     Text(
                         text = isoToDisplay(task.dueDate),
                         style = text_12,
-                        color = if (isOverdue) error_base else gray_7
+                        color = if (isOverdue) fermaColors.error else fermaColors.secondaryText
                     )
                     val clientId = task.clientId
                     if (clientId != null && item.clientName != null)
@@ -253,13 +252,13 @@ fun CrmTaskRow(
                             Icon(
                                 imageVector = Icons.Rounded.Person,
                                 contentDescription = null,
-                                tint = green_shamrock,
+                                tint = fermaColors.accent,
                                 modifier = Modifier.size(14.dp)
                             )
                             Text(
                                 text = item.clientName,
                                 style = textBold_14,
-                                color = green_shamrock,
+                                color = fermaColors.accent,
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -269,7 +268,7 @@ fun CrmTaskRow(
                     Text(
                         text = task.note,
                         style = text_14,
-                        color = gray_7,
+                        color = fermaColors.secondaryText,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -279,7 +278,7 @@ fun CrmTaskRow(
                     Icon(
                         imageVector = Icons.Rounded.DeleteOutline,
                         contentDescription = stringResource(R.string.crm_delete),
-                        tint = gray_7
+                        tint = fermaColors.secondaryText
                     )
                 }
         }

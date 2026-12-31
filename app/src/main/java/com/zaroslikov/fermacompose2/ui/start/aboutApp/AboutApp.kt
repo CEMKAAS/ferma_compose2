@@ -39,19 +39,12 @@ import androidx.compose.ui.unit.dp
 import com.zaroslikov.fermacompose2.BuildConfig
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.TopAppBarNew
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.blue_13
-import com.zaroslikov.desing.theme.blue_18
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.blue_19
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_9
-import com.zaroslikov.desing.theme.grey
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.price_green_2
-import com.zaroslikov.desing.theme.red_14
-import com.zaroslikov.desing.theme.red_15
 import com.zaroslikov.desing.theme.red_16
 import com.zaroslikov.desing.theme.red_17
 import com.zaroslikov.desing.theme.red_18
@@ -130,28 +123,28 @@ private fun MainCard() {
                 modifier = Modifier
                     .clip(RoundedCornerShape(10.dp))
                     .size(80.dp)
-                    .border(1.dp, color = ghostly_white, shape = RoundedCornerShape(10.dp))
+                    .border(1.dp, color = fermaColors.container(ghostly_white), shape = RoundedCornerShape(10.dp))
             )
             Column(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(text = stringResource(R.string.app_name), style = text_16, color = black_2)
+                Text(text = stringResource(R.string.app_name), style = text_16, color = fermaColors.text)
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     TextMiniCard(
                         BuildConfig.VERSION_NAME,
-                        textColor = green_9,
-                        backgroundColor = price_green_2
+                        textColor = fermaColors.foreground(green_9),
+                        backgroundColor = fermaColors.container(price_green_2)
                     )
-                    Text("•", style = text_12, color = gray_7)
-                    Text(buildDate, style = text_12, color = gray_7)
+                    Text("•", style = text_12, color = fermaColors.secondaryText)
+                    Text(buildDate, style = text_12, color = fermaColors.secondaryText)
                 }
                 Text(
                     stringResource(R.string.about_app_screen_developer_zaroslikov),
                     style = text_12,
-                    color = gray_7
+                    color = fermaColors.secondaryText
                 )
             }
         }
@@ -166,7 +159,7 @@ private fun HelpUsCard() {
         Text(
             stringResource(R.string.about_app_screen_help_us_text),
             style = text_14,
-            color = marengo,
+            color = fermaColors.foreground(marengo),
             textAlign = TextAlign.Justify
         )
     }
@@ -215,7 +208,7 @@ private fun ContactCard() {
                 titleRes = R.string.about_app_screen_telegram,
                 supportText = "@myfarmingapp",
                 icon = R.drawable.ic_telegram,
-                color = blue_19,
+                color = fermaColors.foreground(blue_19),
                 colorIcon = white
             ) {
                 AppMetrica.reportEvent("Переход в телеграмм")
@@ -260,8 +253,8 @@ private fun Contact(
     onClick: () -> Unit
 ) {
     BorderCard(
-        borderColor = grey_2,
-        containerColor = ghostly_white,
+        borderColor = fermaColors.border,
+        containerColor = fermaColors.container(ghostly_white),
         padding = PaddingValues(12.dp),
         onClick = onClick
     ) {
@@ -283,14 +276,14 @@ private fun Contact(
                 Column(
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
-                    Text(stringResource(titleRes), style = text_16, color = black_2)
-                    Text(supportText, style = text_12, color = gray_7)
+                    Text(stringResource(titleRes), style = text_16, color = fermaColors.text)
+                    Text(supportText, style = text_12, color = fermaColors.secondaryText)
                 }
             }
             Icon(
                 painterResource(R.drawable.baseline_chevron_right_24),
                 contentDescription = null,
-                tint = grey
+                tint = fermaColors.inactive
             )
         }
     }
@@ -299,8 +292,8 @@ private fun Contact(
 @Composable
 private fun LoveCard() {
     BorderCard(
-        borderColor = red_16,
-        containerColor = red_3,
+        borderColor = fermaColors.container(red_16),
+        containerColor = fermaColors.container(red_3),
         padding = PaddingValues(16.dp)
     ) {
         Row(
@@ -311,18 +304,18 @@ private fun LoveCard() {
             Text(
                 stringResource(R.string.about_app_screen_love_part_1),
                 style = text_14,
-                color = red_17
+                color = fermaColors.foreground(red_17)
             )
             Icon(
                 painterResource(R.drawable.baseline_favorite_24), contentDescription = null,
-                tint = red_18,
+                tint = fermaColors.foreground(red_18),
                 modifier = Modifier
                     .padding(horizontal = 8.dp)
             )
             Text(
                 stringResource(R.string.about_app_screen_love_part_2),
                 style = text_14,
-                color = red_17
+                color = fermaColors.foreground(red_17)
             )
         }
     }

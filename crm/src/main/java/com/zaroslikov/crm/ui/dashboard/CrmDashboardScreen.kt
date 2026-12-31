@@ -67,12 +67,11 @@ import com.zaroslikov.desing.components.feature.FermaEmptyState
 import com.zaroslikov.desing.components.feature.FermaIconCircle
 import com.zaroslikov.desing.components.feature.FermaSectionTitle
 import com.zaroslikov.desing.components.feature.FermaTopBar
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.blue_4
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.components.feature.FermaAdaptiveRow
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_7
-import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.orang_9
 import com.zaroslikov.desing.theme.purple
 import com.zaroslikov.desing.theme.red_7
@@ -117,7 +116,7 @@ fun CrmDashboardScreen(
                     .padding(innerPadding),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(color = green_6)
+                CircularProgressIndicator(color = fermaColors.foreground(green_6))
             }
         else
             CrmDashboardBody(
@@ -177,12 +176,12 @@ private fun CrmDashboardBody(
 
         CrmRevenueCard(data = data, currency = currency)
 
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        FermaAdaptiveRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             CrmKpiTile(
                 icon = Icons.Rounded.People,
                 label = stringResource(R.string.crm_kpi_clients_total),
                 value = data.clientsCount.crmFormat(),
-                color = blue_4,
+                color = fermaColors.foreground(blue_4),
                 modifier = Modifier.weight(1f),
                 onClick = navigateToClients
             )
@@ -190,23 +189,23 @@ private fun CrmDashboardBody(
                 icon = Icons.Rounded.Star,
                 label = stringResource(R.string.crm_kpi_new_month),
                 value = data.newThisMonth.crmFormat(),
-                color = purple,
+                color = fermaColors.foreground(purple),
                 modifier = Modifier.weight(1f)
             )
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        FermaAdaptiveRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             CrmKpiTile(
                 icon = Icons.Rounded.Receipt,
                 label = stringResource(R.string.crm_kpi_avg_check),
                 value = data.avgCheck.crmMoney(currency),
-                color = green_shamrock,
+                color = fermaColors.accent,
                 modifier = Modifier.weight(1f)
             )
             CrmKpiTile(
                 icon = Icons.Rounded.ShoppingCart,
                 label = stringResource(R.string.crm_kpi_orders_month),
                 value = data.ordersMonth.crmFormat(),
-                color = orang_9,
+                color = fermaColors.foreground(orang_9),
                 modifier = Modifier.weight(1f)
             )
         }
@@ -219,12 +218,12 @@ private fun CrmDashboardBody(
 
         FermaCard {
             FermaSectionTitle(title = stringResource(R.string.crm_revenue_by_month))
-            Text(text = stringResource(R.string.crm_revenue_by_month_sup), style = text_12, color = gray_7)
+            Text(text = stringResource(R.string.crm_revenue_by_month_sup), style = text_12, color = fermaColors.secondaryText)
             if (data.months.all { it.total <= 0.0 })
                 Text(
                     text = stringResource(R.string.crm_chart_empty),
                     style = text_14,
-                    color = gray_7,
+                    color = fermaColors.secondaryText,
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(vertical = 24.dp),
@@ -256,7 +255,7 @@ private fun CrmDashboardBody(
                     onAction = navigateToClients
                 )
                 if (data.topClients.isEmpty())
-                    Text(text = stringResource(R.string.crm_top_clients_empty), style = text_14, color = gray_7)
+                    Text(text = stringResource(R.string.crm_top_clients_empty), style = text_14, color = fermaColors.secondaryText)
                 val max = data.topClients.maxOfOrNull { it.total } ?: 0.0
                 data.topClients.forEachIndexed { index, top ->
                     CrmHorizontalBar(
@@ -276,7 +275,7 @@ private fun CrmDashboardBody(
                 onAction = navigateToTasks
             )
             if (data.upcomingTasks.isEmpty())
-                Text(text = stringResource(R.string.crm_tasks_empty_title), style = text_14, color = gray_7)
+                Text(text = stringResource(R.string.crm_tasks_empty_title), style = text_14, color = fermaColors.secondaryText)
             data.upcomingTasks.forEach { item ->
                 CrmTaskRow(
                     item = item,
@@ -290,7 +289,7 @@ private fun CrmDashboardBody(
         FermaCard {
             FermaSectionTitle(title = stringResource(R.string.crm_recent_interactions))
             if (data.recentInteractions.isEmpty())
-                Text(text = stringResource(R.string.crm_no_interactions), style = text_14, color = gray_7)
+                Text(text = stringResource(R.string.crm_no_interactions), style = text_14, color = fermaColors.secondaryText)
             data.recentInteractions.forEach { item ->
                 CrmInteractionRow(item = item, onClick = { navigateToClient(item.interaction.clientId) })
             }
@@ -366,25 +365,25 @@ private fun CrmQuickActions(
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         FermaSectionTitle(title = stringResource(R.string.crm_quick_actions))
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        FermaAdaptiveRow(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             CrmQuickAction(
                 icon = Icons.Rounded.People,
                 text = stringResource(R.string.crm_action_clients),
-                color = blue_4,
+                color = fermaColors.foreground(blue_4),
                 onClick = onClients,
                 modifier = Modifier.weight(1f)
             )
             CrmQuickAction(
                 icon = Icons.Rounded.PersonAdd,
                 text = stringResource(R.string.crm_action_add_client),
-                color = green_shamrock,
+                color = fermaColors.accent,
                 onClick = onAddClient,
                 modifier = Modifier.weight(1f)
             )
             CrmQuickAction(
                 icon = Icons.Rounded.AddTask,
                 text = stringResource(R.string.crm_action_new_task),
-                color = orang_9,
+                color = fermaColors.foreground(orang_9),
                 onClick = onNewTask,
                 modifier = Modifier.weight(1f)
             )
@@ -410,7 +409,7 @@ private fun CrmQuickAction(
         Text(
             text = text,
             style = textBold_14,
-            color = black_2,
+            color = fermaColors.text,
             textAlign = TextAlign.Center,
             maxLines = 2,
             modifier = Modifier.fillMaxWidth()
@@ -424,7 +423,7 @@ private fun CrmInteractionRow(item: CrmInteractionItem, onClick: () -> Unit) {
     FermaCard(
         padding = PaddingValues(12.dp),
         elevation = 0.dp,
-        containerColor = white,
+        containerColor = fermaColors.card,
         onClick = onClick
     ) {
         Row(
@@ -433,26 +432,26 @@ private fun CrmInteractionRow(item: CrmInteractionItem, onClick: () -> Unit) {
         ) {
             FermaIconCircle(
                 icon = interaction.type.icon(),
-                color = interaction.type.color(),
+                color = fermaColors.foreground(interaction.type.color()),
                 contentDescription = stringResource(interaction.type.toResId())
             )
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
                     text = item.clientName,
                     style = textBold_14,
-                    color = black_2,
+                    color = fermaColors.text,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
                 Text(
                     text = interaction.note.ifBlank { stringResource(interaction.type.toResId()) },
                     style = text_12,
-                    color = gray_7,
+                    color = fermaColors.secondaryText,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis
                 )
             }
-            Text(text = isoToDisplay(interaction.date), style = text_12, color = gray_7)
+            Text(text = isoToDisplay(interaction.date), style = text_12, color = fermaColors.secondaryText)
         }
     }
 }

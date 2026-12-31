@@ -16,6 +16,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.animal.breed.DomainAnimalBreed
 import com.zaroslikov.domain.models.enums.AnimalSpecies
 import androidx.compose.ui.Modifier
@@ -30,7 +31,6 @@ import com.zaroslikov.fermacompose2.ui.project.sections.animal.group.GroupSexCou
 import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.components.feature.FermaCardVariant
 import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.desing.theme.orang_4
 import com.zaroslikov.desing.theme.orang_5
 import com.zaroslikov.desing.theme.orang_6
@@ -118,7 +118,7 @@ fun AnimalEntryContainer(
             currentIcon = state.currentIcon,
             imagePath = state.imagePath,
             iconList = state.iconList,
-            iconBoxColor = price_green_2,
+            iconBoxColor = fermaColors.container(price_green_2),
             onImageSelected = { onIntent(AnimalEditIntent.ImagePathClicked(it)) },
             onIconSelected = { onIntent(AnimalEditIntent.IconClicked(it)) },
         )
@@ -170,10 +170,10 @@ fun AnimalEntryContainer(
             )
         if (state.isPregnancyLocked)
             WarningCard(
-                colorBackground = orang_4,
-                colorBorder = orang_5,
-                colorIcon = orang_2,
-                colorText = if (state.error.isErrorPregnancyType) red_14 else orang_6,
+                colorBackground = fermaColors.container(orang_4),
+                colorBorder = fermaColors.pick(orang_5, fermaColors.border),
+                colorIcon = fermaColors.warning,
+                colorText = if (state.error.isErrorPregnancyType) fermaColors.foreground(red_14) else fermaColors.foreground(orang_6),
                 icon = R.drawable.outline_info_24,
                 text = R.string.pregnancy_finish_first
             )

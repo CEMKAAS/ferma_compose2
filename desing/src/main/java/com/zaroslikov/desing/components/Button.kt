@@ -46,11 +46,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R
 import com.zaroslikov.desing.theme.black
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_4
 import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_2
 import com.zaroslikov.desing.theme.green_3
-import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
@@ -260,10 +260,10 @@ fun BorderButton(
     text: String,
     @DrawableRes iconRes: Int? = null,
     enabled: Boolean = true,
-    backgroundColor: Color = white,
-    borderColor: Color = gray_8,
-    textColor: Color = black,
-    iconColor: Color = black,
+    backgroundColor: Color = fermaColors.pick(white, fermaColors.control),
+    borderColor: Color = fermaColors.pick(gray_8, fermaColors.border),
+    textColor: Color = fermaColors.foreground(black),
+    iconColor: Color = fermaColors.foreground(black),
     iconSize: Dp = 16.dp,
     paddingValues: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
     shape: RoundedCornerShape = RoundedCornerShape(14.dp),
@@ -311,8 +311,8 @@ fun CloseButton(
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(14.dp))
-            .border(1.dp, gray_4, RoundedCornerShape(14.dp))
-            .background(white)
+            .border(1.dp, fermaColors.pick(gray_4, fermaColors.border), RoundedCornerShape(14.dp))
+            .background(fermaColors.pick(white, fermaColors.control))
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
@@ -325,12 +325,12 @@ fun CloseButton(
                 Icon(
                     painterResource(it),
                     contentDescription = null,
-                    tint = black
+                    tint = fermaColors.foreground(black)
                 )
             }
             Text(
                 text = stringResource(text),
-                color = black,
+                color = fermaColors.foreground(black),
                 style = text_14
             )
         }
@@ -348,8 +348,8 @@ fun BigBorderButton(
         modifier = modifier
             .shadow(5.dp, RoundedCornerShape(14.dp))
             .clip(RoundedCornerShape(14.dp))
-            .border(1.dp, gray_4, RoundedCornerShape(14.dp))
-            .background(white)
+            .border(1.dp, fermaColors.pick(gray_4, fermaColors.border), RoundedCornerShape(14.dp))
+            .background(fermaColors.pick(white, fermaColors.control))
             .clickable(onClick = onClick)
             .fillMaxWidth(),
         contentAlignment = Alignment.Center
@@ -363,13 +363,13 @@ fun BigBorderButton(
                 Icon(
                     painterResource(icon),
                     contentDescription = null,
-                    tint = black,
+                    tint = fermaColors.foreground(black),
                     modifier = Modifier.size(16.dp)
                 )
             }
             Text(
                 text = stringResource(text),
-                color = black,
+                color = fermaColors.foreground(black),
                 style = text_14
             )
         }
@@ -381,10 +381,10 @@ fun BigButton(
     modifier: Modifier = Modifier,
     shape: RoundedCornerShape = RoundedCornerShape(14.dp),
     borderStroke: BorderStroke? = null,
-    backgroundColors: List<Color> = listOf(white, white),
+    backgroundColors: List<Color> = List(2) { fermaColors.pick(white, fermaColors.control) },
     @DrawableRes icon: Int? = null,
     @StringRes text: Int,
-    textColor: Color = black,
+    textColor: Color = fermaColors.foreground(black),
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
@@ -526,7 +526,7 @@ fun OutlineIconButtonNew(
         shape = RoundedCornerShape(14.dp),
         border = BorderStroke(
             2.dp,
-            if (enabled) green_3 else grey
+            if (enabled) green_3 else fermaColors.inactive
         ),
         enabled = enabled,
         onClick = onClick
@@ -538,7 +538,7 @@ fun OutlineIconButtonNew(
             Icon(
                 if (isEntry) Icons.Default.Add else Icons.Default.Edit,
                 contentDescription = null,
-                tint = if (enabled) green_2 else grey,
+                tint = if (enabled) fermaColors.foreground(green_2) else fermaColors.inactive,
                 modifier = Modifier.size(16.dp)
             )
             Text(
@@ -547,7 +547,7 @@ fun OutlineIconButtonNew(
                     else R.string.button_text_edit_title
                 ),
                 style = text_14,
-                color = if (enabled) green_2 else grey
+                color = if (enabled) fermaColors.foreground(green_2) else fermaColors.inactive
             )
         }
     }
@@ -565,7 +565,7 @@ fun OutlineIconButton(
         shape = RoundedCornerShape(8.dp),
         border = BorderStroke(
             1.dp,
-            gray_8
+            fermaColors.pick(gray_8, fermaColors.border)
         ),
         onClick = onClick
     ) {
@@ -576,13 +576,13 @@ fun OutlineIconButton(
             Icon(
                 painter = painterResource(iconRes),
                 contentDescription = null,
-                tint = marengo,
+                tint = fermaColors.foreground(marengo),
                 modifier = Modifier.size(16.dp)
             )
             Text(
                 stringResource(intRes),
                 style = text_14,
-                color = marengo
+                color = fermaColors.foreground(marengo)
             )
         }
     }

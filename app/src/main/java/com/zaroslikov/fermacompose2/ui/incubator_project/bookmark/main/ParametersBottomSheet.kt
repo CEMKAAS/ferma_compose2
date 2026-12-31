@@ -3,12 +3,10 @@ package com.zaroslikov.fermacompose2.ui.incubator_project.bookmark.main
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -29,18 +27,15 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.components.feature.FermaAdaptiveRow
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.blue_1
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.dark
-import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_1
 import com.zaroslikov.desing.theme.green_8
 import com.zaroslikov.desing.theme.green_g_2
 import com.zaroslikov.desing.theme.green_g_5
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.orang_16
 import com.zaroslikov.desing.theme.orang_4
 import com.zaroslikov.desing.theme.orang_5
@@ -53,7 +48,6 @@ import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedNumberNew
 import com.zaroslikov.fermacompose2.ui.elements.TextField.OutlinedTextNoteNew
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
-import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.violet_10
 import com.zaroslikov.desing.theme.violet_11
 import com.zaroslikov.desing.theme.violet_12
@@ -124,7 +118,7 @@ fun EditParametersBottomSheet(
                     Text(
                         stringResource(R.string.bookmark_screen_plan_parameters),
                         style = text_14,
-                        color = black_2
+                        color = fermaColors.text
                     )
                     ParameterRow(state, isAutoOver = isAutoOver, isAutoAiring = isAutoAiring)
                 }
@@ -179,9 +173,9 @@ private fun FactParameresCard(
             Text(
                 stringResource(R.string.bookmark_screen_input_fact_parameters),
                 style = text_14,
-                color = black_2
+                color = fermaColors.text
             )
-            Row(
+            FermaAdaptiveRow(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
@@ -190,7 +184,7 @@ private fun FactParameresCard(
                     value = factTemp,
                     onValueChange = onTempFactChange,
                     drawableRes2 = R.drawable.outline_device_thermostat_24,
-                    drawableColor2 = error_base,
+                    drawableColor2 = fermaColors.error,
                     intRes = R.string.entry_bookmark_temp_tooltip,
                     intResSup = R.string.is_empty,
                     isBorderCard = false,
@@ -201,14 +195,14 @@ private fun FactParameresCard(
                     value = factDamp,
                     onValueChange = onDampFactChange,
                     drawableRes2 = R.drawable.outline_dew_point_24,
-                    drawableColor2 = blue_1,
+                    drawableColor2 = fermaColors.foreground(blue_1),
                     intRes = R.string.entry_bookmark_damp_tooltip,
                     intResSup = R.string.is_empty,
                     isBorderCard = false,
                     maxLength = 6
                 )
             }
-            Row(
+            FermaAdaptiveRow(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
@@ -218,7 +212,7 @@ private fun FactParameresCard(
                         value = factOver,
                         onValueChange = onOverFactChange,
                         drawableRes2 = R.drawable.outline_cached_24,
-                        drawableColor2 = violet_1,
+                        drawableColor2 = fermaColors.purple,
                         intRes = R.string.entry_bookmark_temp_tooltip,
                         intResSup = R.string.is_empty,
                         isBorderCard = false,
@@ -230,7 +224,7 @@ private fun FactParameresCard(
                         value = factAiring,
                         onValueChange = onAiringFactChange,
                         drawableRes2 = R.drawable.outline_air_24,
-                        drawableColor2 = green_g_5,
+                        drawableColor2 = fermaColors.foreground(green_g_5),
                         intRes = R.string.entry_bookmark_airing_tooltip,
                         intResSup = R.string.is_empty,
                         isBorderCard = false,
@@ -291,7 +285,11 @@ private fun ParametersCard(
     domain: ParametersIncubatorUi,
     onClick: () -> Unit,
 ) {
-    val (borderWidth, borderColor) = if (isCurrentDay) 2.dp to green_1 else 1.dp to grey_2
+    val (borderWidth, borderColor) = if (isCurrentDay) {
+        2.dp to fermaColors.pick(green_1, fermaColors.accent)
+    } else {
+        1.dp to fermaColors.border
+    }
     BorderCard(
         modifier = Modifier.fillMaxWidth(),
         borderWidth = borderWidth,
@@ -308,8 +306,8 @@ private fun ParametersCard(
             ) {
                 IconText(
                     number = domain.day.toString(),
-                    colorBackground = if (isCurrentDay) green_8 else gray_6,
-                    colorText = dark,
+                    colorBackground = if (isCurrentDay) fermaColors.container(green_8) else fermaColors.control,
+                    colorText = fermaColors.foreground(dark),
                     sizeCard = 40.dp,
                 )
                 Column(
@@ -318,7 +316,7 @@ private fun ParametersCard(
                     Text(
                         stringResource(R.string.bookmark_screen_current_day_s).format(domain.day),
                         style = text_14,
-                        color = black_2
+                        color = fermaColors.text
                     )
                     val textRes = when {
                         domain.ovoscopyState.isOvoscopyDay && isCurrentDay -> R.string.bookmark_screen_ovoscopy_day_today
@@ -331,7 +329,7 @@ private fun ParametersCard(
                         Text(
                             stringResource(it),
                             style = text_12,
-                            color = gray_7
+                            color = fermaColors.secondaryText
                         )
                     }
                 }
@@ -340,25 +338,25 @@ private fun ParametersCard(
             if (domain.note.isNotBlank())
                 BorderCard(
                     modifier = Modifier.fillMaxWidth(),
-                    containerColor = orang_4,
+                    containerColor = fermaColors.container(orang_4),
                     padding = PaddingValues(12.dp),
                     shape = RoundedCornerShape(10.dp),
-                    borderColor = orang_5
+                    borderColor = fermaColors.container(orang_5)
                 ) {
-                    Text(text = domain.note, style = text_12, color = orang_16)
+                    Text(text = domain.note, style = text_12, color = fermaColors.foreground(orang_16))
                 }
             if (domain.ovoscopyState.isOvoscopyDay)
                 BorderCard(
                     modifier = Modifier.fillMaxWidth(),
-                    containerColor = violet_10,
+                    containerColor = fermaColors.container(violet_10),
                     padding = PaddingValues(12.dp),
                     shape = RoundedCornerShape(10.dp),
-                    borderColor = violet_11
+                    borderColor = fermaColors.container(violet_11)
                 ) {
                     Text(
                         text = domain.ovoscopyState.supportText,
                         style = text_12,
-                        color = violet_12
+                        color = fermaColors.foreground(violet_12)
                     )
                 }
         }
@@ -372,10 +370,10 @@ private fun ParameterRow(
     isAutoAiring: Boolean
 ) {
     val auto = stringResource(R.string.entry_bookmark_auto)
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Min),
+    FermaAdaptiveRow(
+        compactColumns = 2,
+        modifier = Modifier.fillMaxWidth(),
+        equalHeight = true,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         ColumnParameterIcon(
@@ -386,8 +384,8 @@ private fun ParameterRow(
             valueFact = domain.tempFact,
             suffix = "°C",
             iconRes = R.drawable.outline_device_thermostat_24,
-            iconColor = error_base,
-            containerColor = red_11
+            iconColor = fermaColors.error,
+            containerColor = fermaColors.container(red_11)
         )
         ColumnParameterIcon(
             modifier = Modifier
@@ -397,8 +395,8 @@ private fun ParameterRow(
             valueFact = domain.dampFact,
             suffix = "%",
             iconRes = R.drawable.outline_dew_point_24,
-            iconColor = blue_1,
-            containerColor = blue_3
+            iconColor = fermaColors.foreground(blue_1),
+            containerColor = fermaColors.container(blue_3)
         )
         ColumnParameterIcon(
             modifier = Modifier
@@ -408,8 +406,8 @@ private fun ParameterRow(
             valueFact = if (isAutoOver) auto else domain.overFact,
             suffix = if (isAutoOver) null else "раза/день",
             iconRes = R.drawable.outline_cached_24,
-            iconColor = violet_1,
-            containerColor = violet_3
+            iconColor = fermaColors.purple,
+            containerColor = fermaColors.container(violet_3)
         )
         ColumnParameterIcon(
             modifier = Modifier
@@ -419,8 +417,8 @@ private fun ParameterRow(
             valueFact = if (isAutoAiring) auto else domain.airingFact,
             suffix = if (isAutoAiring) null else "минут",
             iconRes = R.drawable.outline_air_24,
-            iconColor = price_green,
-            containerColor = green_g_2
+            iconColor = fermaColors.foreground(price_green),
+            containerColor = fermaColors.container(green_g_2)
         )
     }
 }
@@ -455,14 +453,14 @@ private fun ColumnParameterIcon(
                 modifier = Modifier.size(16.dp)
             )
             Row {
-                Text(text = value, style = text_14, color = black_2)
+                Text(text = value, style = text_14, color = fermaColors.text)
                 if (one) {
-                    Text(text = "/", style = text_14, color = black_2)
-                    Text(text = valueFact, style = text_14, color = green_g_5)
+                    Text(text = "/", style = text_14, color = fermaColors.text)
+                    Text(text = valueFact, style = text_14, color = fermaColors.foreground(green_g_5))
                 }
             }
             suffix?.let {
-                Text(text = it, style = text_12, color = gray_7)
+                Text(text = it, style = text_12, color = fermaColors.secondaryText)
             }
         }
     }

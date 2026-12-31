@@ -507,7 +507,11 @@
     //SettingsScreen
     <string name="settings_screen_title">Настройки приложения</string>
     <string name="settings_screen_appearance">Внешний вид</string>
-    <string name="settings_screen_dark_theme">Темная тема</string>
+    <string name="settings_screen_theme">Тема</string>
+    <string name="settings_theme_system">Как в системе</string>
+    <string name="settings_theme_light">Светлая</string>
+    <string name="settings_theme_dark">Тёмная</string>
+    <string name="settings_theme_save_error">Не удалось сохранить тему. Попробуйте ещё раз.</string>
     <string name="settings_screen_on">Включена</string>
     <string name="settings_screen_off">Выключена</string>
     <string name="settings_screen_notification">Уведомления</string>

@@ -17,12 +17,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.components.feature.FermaFieldPair
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.DomainRecyclingProduct
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
-import com.zaroslikov.desing.theme.white
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -62,16 +60,16 @@ internal fun RecyclingItem.receipt(rows: List<ActualOutput>): List<DomainRecycli
 @Composable
 internal fun FormHeader(title: String, subtitle: String, onClose: () -> Unit) {
     Box(Modifier.fillMaxWidth().padding(top = 14.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(28.dp, 4.dp).background(Color.DarkGray, RoundedCornerShape(4.dp)))
+        Box(Modifier.size(28.dp, 4.dp).background(fermaColors.foreground(Color.DarkGray), RoundedCornerShape(4.dp)))
     }
     Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 14.dp, bottom = 10.dp)) {
         Column(Modifier.weight(1f)) {
-            Text(title, fontSize = 19.sp, color = black_2, fontWeight = FontWeight.Bold)
-            Text(subtitle, fontSize = 12.sp, color = marengo, lineHeight = 17.sp)
+            Text(title, fontSize = 19.sp, color = fermaColors.text, fontWeight = FontWeight.Bold)
+            Text(subtitle, fontSize = 12.sp, color = fermaColors.foreground(marengo), lineHeight = 17.sp)
         }
         IconButton(onClose) { Icon(Icons.Outlined.Close, "Закрыть", Modifier.size(20.dp)) }
     }
-    HorizontalDivider(color = grey_2)
+    HorizontalDivider(color = fermaColors.border)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -98,7 +96,7 @@ internal fun ReceiptForm(
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Column {
                 WizardHeading("Сколько получилось?")
-                Text("Укажите количество для каждого продукта.", fontSize = 13.sp, lineHeight = 19.sp, color = marengo)
+                Text("Укажите количество для каждого продукта.", fontSize = 13.sp, lineHeight = 19.sp, color = fermaColors.foreground(marengo))
             }
             rows.forEach { row ->
                 key(row.key) {
@@ -110,12 +108,12 @@ internal fun ReceiptForm(
                                 ProcessingIcon()
                                 if (plan != null) {
                                     Column(Modifier.weight(1f)) {
-                                        Text(plan.title, color = black_2, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                                        Text(plan.title, color = fermaColors.text, fontSize = 16.sp, fontWeight = FontWeight.Bold)
                                         if (plan.count > 0 && processingCompact())
-                                            Text("План ${plan.quantityLabel()}", fontSize = 12.sp, color = marengo)
+                                            Text("План ${plan.quantityLabel()}", fontSize = 12.sp, color = fermaColors.foreground(marengo))
                                     }
                                     if (plan.count > 0 && !processingCompact())
-                                        Text("План ${plan.quantityLabel()}", fontSize = 12.sp, color = marengo)
+                                        Text("План ${plan.quantityLabel()}", fontSize = 12.sp, color = fermaColors.foreground(marengo))
                                 } else Box(Modifier.weight(1f)) {
                                     ProcessingName(row.title, { change(row.copy(title = it)) }, available)
                                 }
@@ -153,7 +151,7 @@ internal fun ReceiptForm(
         }
         ProcessingFooter("На склад", { if (actual != null) onConfirm(actual) }, actual != null && !busy, onBack)
     }
-    if (adding) ModalBottomSheet(onDismissRequest = { adding = false }, containerColor = white,
+    if (adding) ModalBottomSheet(onDismissRequest = { adding = false }, containerColor = fermaColors.card,
         sheetState = rememberProcessingSheetState()) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {

@@ -88,12 +88,9 @@ import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
 import com.google.mlkit.vision.common.InputImage
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
-import com.zaroslikov.desing.theme.grey
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.components.BaseBottomSheet
 import com.zaroslikov.desing.components.BorderButton
 import com.zaroslikov.desing.components.BorderCard
@@ -235,8 +232,8 @@ fun QrScannerScreen(
             }
         else BorderCard(
             modifier = Modifier.padding(horizontal = dimensionResource(DesingR.dimen.padding_medium)),
-            containerColor = ghostly_white,
-            borderColor = grey_2
+            containerColor = fermaColors.pick(ghostly_white, fermaColors.card),
+            borderColor = fermaColors.border
         ) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
@@ -245,15 +242,15 @@ fun QrScannerScreen(
             ) {
                 IconBorder(
                     iconRes = R.drawable.outline_no_photography_24,
-                    iconColor = grey,
+                    iconColor = fermaColors.inactive,
                     iconSize = 32.dp,
-                    borderColor = grey_2,
-                    containerColor = gray_6,
+                    borderColor = fermaColors.border,
+                    containerColor = fermaColors.control,
                 )
                 Text(
                     stringResource(R.string.qr_code_scanner_bottom_no_camera),
                     style = text_14,
-                    color = gray_7,
+                    color = fermaColors.secondaryText,
                     lineHeight = 22.sp,
                     textAlign = TextAlign.Center
                 )

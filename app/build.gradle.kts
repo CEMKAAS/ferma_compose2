@@ -116,6 +116,7 @@ dependencies {
     // AndroidX
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.datastore.preferences)
     // :app напрямую использует CoroutineWorker/Configuration. Provider
     implementation(libs.androidx.work.runtime.ktx)
 

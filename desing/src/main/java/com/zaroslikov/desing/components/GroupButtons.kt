@@ -27,7 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import com.zaroslikov.desing.theme.gray_6
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.white
 
 @Composable
@@ -38,7 +38,7 @@ fun GroupButton(
 ) {
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = gray_6
+            containerColor = fermaColors.control
         ),
         shape = RoundedCornerShape(10.dp),
     ) {
@@ -75,7 +75,7 @@ fun GroupButtonWitchAnimate(
         var rowHeight by remember { mutableStateOf(0.dp) }
         val density = LocalDensity.current
         Card(
-            colors = CardDefaults.cardColors(containerColor = gray_6),
+            colors = CardDefaults.cardColors(containerColor = fermaColors.control),
             shape = RoundedCornerShape(10.dp)
         ) {
             Box(
@@ -86,7 +86,7 @@ fun GroupButtonWitchAnimate(
                         .offset(x = offset)
                         .width(width - 8.dp)
                         .height(rowHeight),
-                    colors = CardDefaults.cardColors(white),
+                    colors = CardDefaults.cardColors(fermaColors.pick(white, fermaColors.border)),
                     elevation = CardDefaults.cardElevation(1.dp),
                     shape = RoundedCornerShape(10.dp)
                 ) {}

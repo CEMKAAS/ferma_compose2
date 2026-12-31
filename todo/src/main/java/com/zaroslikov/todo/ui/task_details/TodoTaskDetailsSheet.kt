@@ -28,6 +28,7 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.ModalBottomSheetProperties
 import androidx.compose.material3.SheetValue
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.todo.ui.base.TodoSnackbarHost
 import com.zaroslikov.todo.ui.base.showTodoMessage
 import androidx.compose.material3.SnackbarHostState
@@ -53,14 +54,10 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.zaroslikov.desing.components.feature.FermaConfirmDialog
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.gray_8
-import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.textBold_20
 import com.zaroslikov.desing.theme.text_14
-import com.zaroslikov.desing.theme.white
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoTask
 import com.zaroslikov.todo.ui.base.TodoUiEvent
@@ -142,7 +139,7 @@ internal fun TodoTaskDetailsSheet(
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
     val data = state.data
-    val accent = green_shamrock
+    val accent = fermaColors.accent
     val canGoBack = state.backStack.isNotEmpty()
     val hasNestedDialog = state.repeatDraft != null || state.showTagsSheet || state.newTag != null || state.linkSheet != null || state.editingComment != null ||
         state.showDeleteDialog || state.commentToDelete != null
@@ -166,8 +163,8 @@ internal fun TodoTaskDetailsSheet(
         sheetState = sheetState,
         // Назад внутри истории меняет задачу, не скрывая саму шторку.
         properties = ModalBottomSheetProperties(shouldDismissOnBackPress = !handleTaskBack),
-        containerColor = white,
-        dragHandle = { BottomSheetDefaults.DragHandle(color = gray_8) },
+        containerColor = fermaColors.card,
+        dragHandle = { BottomSheetDefaults.DragHandle(color = fermaColors.foreground(gray_8)) },
         // Отступы под клавиатуру и навигацию — у прокручиваемого содержимого, а не у всей шторки
         contentWindowInsets = { WindowInsets(0) }
     ) {
@@ -181,12 +178,12 @@ internal fun TodoTaskDetailsSheet(
                 onParent = { parent -> onIntent(TodoTaskDetailsIntent.NavigateToTask(parent.id)) },
                 onDone = close
             )
-            HorizontalDivider(color = gray_6)
+            HorizontalDivider(color = fermaColors.pick(gray_6, fermaColors.border))
             Box(
                 modifier = Modifier
                     .weight(1f)
                     .fillMaxWidth()
-                    .background(white)
+                    .background(fermaColors.card)
             ) {
                 if (data == null)
                     CircularProgressIndicator(color = accent, modifier = Modifier.align(Alignment.Center))
@@ -283,15 +280,15 @@ private fun TodoDetailsHeader(
                     Icon(
                         Icons.AutoMirrored.Rounded.ArrowBack,
                         contentDescription = stringResource(DesingR.string.desing_back),
-                        tint = gray_7
+                        tint = fermaColors.secondaryText
                     )
                 }
             Text(
                 text = stringResource(R.string.todo_details_title), style = textBold_20,
-                color = black_2, modifier = Modifier.weight(1f)
+                color = fermaColors.text, modifier = Modifier.weight(1f)
             )
             IconButton(onClick = onDone) {
-                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.todo_details_close), tint = gray_7)
+                Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.todo_details_close), tint = fermaColors.secondaryText)
             }
         }
         if (parent != null) {

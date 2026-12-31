@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.repository.FeedBatch
 import com.zaroslikov.fermacompose2.ui.project.sections.feed.pretty
 import com.zaroslikov.fermacompose2.ui.project.sections.feed.money
@@ -39,7 +40,10 @@ internal fun ProductionFeedCard(batches: List<FeedBatch>, animals: List<FeedAnim
     val names = remember(animals) { animals.associate { it.id to it.name } }
     Card(
         modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFFFF1DF), contentColor = Color(0xFF542B0B)),
+        colors = CardDefaults.cardColors(
+            containerColor = fermaColors.pick(Color(0xFFFFF1DF), fermaColors.card),
+            contentColor = fermaColors.pick(Color(0xFF542B0B), fermaColors.text)
+        ),
     ) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text("Переработано в корм", style = MaterialTheme.typography.titleMedium)

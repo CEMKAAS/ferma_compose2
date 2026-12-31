@@ -14,10 +14,10 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.animal_1
 import com.zaroslikov.desing.theme.green_g_3
-import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.components.BorderButton
 import com.zaroslikov.fermacompose2.ui.elements.SecondAnimalCard
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.list_screen.AnimalParameter
@@ -62,8 +62,8 @@ fun HerdParameter(
             titleParameter = R.string.animal_group_card_title,
             parameter = herdName,
             icon = R.drawable.ic_herd,
-            iconColor = animal_1,
-            iconColorSecond = green_g_3,
+            iconColor = fermaColors.foreground(animal_1),
+            iconColorSecond = fermaColors.container(green_g_3),
             isMore = onClick != null,
             onClick = onClick
         )
@@ -72,7 +72,7 @@ fun HerdParameter(
                 Icon(
                     painter = painterResource(R.drawable.ic_herd_leave),
                     contentDescription = stringResource(R.string.animal_group_button_leave),
-                    tint = grey
+                    tint = fermaColors.inactive
                 )
             }
     }
@@ -89,7 +89,7 @@ internal fun GroupButton(
         modifier = Modifier.fillMaxWidth(),
         text = stringResource(textRes),
         iconRes = iconRes,
-        iconColor = animal_1,
+        iconColor = fermaColors.foreground(animal_1),
         enabled = enabled,
         onClick = onClick
     )

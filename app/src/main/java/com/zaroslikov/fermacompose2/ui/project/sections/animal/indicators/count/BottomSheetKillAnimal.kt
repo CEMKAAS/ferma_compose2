@@ -32,19 +32,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.black_1
 import com.zaroslikov.desing.theme.dark
-import com.zaroslikov.desing.theme.error_base
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_1
 import com.zaroslikov.desing.theme.green_2
 import com.zaroslikov.desing.theme.green_3
 import com.zaroslikov.desing.theme.green_g_2
-import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_4
 import com.zaroslikov.desing.theme.orang_5
@@ -170,8 +167,8 @@ private fun CardTotal(
     BorderCard(
         shape = RoundedCornerShape(16.dp),
         padding = PaddingValues(18.dp),
-        containerColor = red_9,
-        borderColor = red_8
+        containerColor = fermaColors.container(red_9),
+        borderColor = fermaColors.pick(red_8, fermaColors.border)
     ) {
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -218,13 +215,13 @@ private fun TotalWeight(
             Text(
                 stringResource(R.string.animal_card_screen_animal_card_info_weight_all),
                 style = text_14,
-                color = marengo
+                color = fermaColors.foreground(marengo)
             )
             if (isShowWarningIcon)
                 IconToggle(
                     stringRes = intTooltip,
                     iconRes = R.drawable.outline_info_24,
-                    iconColor = error_base,
+                    iconColor = fermaColors.error,
                 )
         }
         Row(
@@ -233,7 +230,7 @@ private fun TotalWeight(
             Text(
                 "${totalWeight?.formatNumber() ?: "-"} ${stringResource(weightSuffix.toResId())}",
                 style = text_16,
-                color = red_7
+                color = fermaColors.foreground(red_7)
             )
             if (isShowButton)
                 IconButton(
@@ -243,7 +240,7 @@ private fun TotalWeight(
                         Icons.Default.Edit,
                         contentDescription = null,
                         modifier = Modifier.size(14.dp),
-                        tint = red_7
+                        tint = fermaColors.foreground(red_7)
                     )
                 }
         }
@@ -258,11 +255,11 @@ private fun ProductList(
         verticalArrangement = Arrangement.spacedBy(8.dp),
         horizontalAlignment = Alignment.Start
     ) {
-        HorizontalDivider(thickness = 1.dp, color = red_2)
+        HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(red_2, fermaColors.border))
         Text(
             stringResource(R.string.animal_count_screen_product),
             style = text_12,
-            color = gray_7
+            color = fermaColors.secondaryText
         )
         productList.forEachIndexed { index, product ->
             TextLineProductKill(
@@ -285,7 +282,7 @@ private fun FinalWeight(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        HorizontalDivider(thickness = 1.dp, color = red_2)
+        HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(red_2, fermaColors.border))
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -294,11 +291,11 @@ private fun FinalWeight(
             Text(
                 stringResource(R.string.animal_count_screen_total_weight),
                 style = text_16,
-                color = black_1
+                color = fermaColors.foreground(black_1)
             )
             Text(
                 "${totalWeight.formatNumber()} ${stringResource(totalWeightSuffix.toResId())}",
-                style = text_16, color = black_1
+                style = text_16, color = fermaColors.foreground(black_1)
             )
         }
     }
@@ -316,8 +313,8 @@ fun TextLineProductKill(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Text("$number. $title", style = text_14, color = marengo)
-        Text("$value ${stringResource(suffix.toResId())}", style = text_14, color = black_1)
+        Text("$number. $title", style = text_14, color = fermaColors.foreground(marengo))
+        Text("$value ${stringResource(suffix.toResId())}", style = text_14, color = fermaColors.foreground(black_1))
     }
 }
 
@@ -342,7 +339,7 @@ fun ProductCard(
                 ) { onIntent(AnimalCountIntent.RemoveProductKillChanged(index)) }
         }
         BorderCard(
-            containerColor = ghostly_white,
+            containerColor = fermaColors.container(ghostly_white),
             padding = PaddingValues(18.dp)
         ) {
             Column(
@@ -397,7 +394,11 @@ fun ProductKillCard(
     onClick: () -> Unit,
     onDeleteClick: () -> Unit
 ) {
-    val (containerColor, borderColor) = if (isEditMode) orang_4 to orang_7 else green_g_2 to green_1
+    val (containerColor, borderColor) = if (isEditMode) {
+        fermaColors.container(orang_4) to fermaColors.foreground(orang_7)
+    } else {
+        fermaColors.container(green_g_2) to fermaColors.pick(green_1, fermaColors.border)
+    }
     val suffixText = suffix?.let { stringResource(it.toResId()) } ?: ""
     BorderCard(
         padding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
@@ -414,17 +415,17 @@ fun ProductKillCard(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text("$number.", style = text_14, color = marengo)
+                Text("$number.", style = text_14, color = fermaColors.foreground(marengo))
                 Column(
                     horizontalAlignment = Alignment.Start,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    Text(name, style = text_14, color = black_1)
+                    Text(name, style = text_14, color = fermaColors.foreground(black_1))
                     if (value.isNotBlank())
                         Text(
                             "$value $suffixText",
                             style = text_12,
-                            color = green_shamrock
+                            color = fermaColors.accent
                         )
                 }
             }
@@ -433,7 +434,7 @@ fun ProductKillCard(
             ) {
                 Icon(
                     painter = painterResource(DesingR.drawable.baseline_delete_24),
-                    tint = red_4,
+                    tint = fermaColors.foreground(red_4),
                     contentDescription = null
                 )
             }
@@ -453,14 +454,14 @@ private fun TitleCard() {
             painter = painterResource(R.drawable.icon_add_product),
             contentDescription = null,
             modifier = Modifier.size(16.dp),
-            tint = gray_7
+            tint = fermaColors.secondaryText
         )
         Text(
             text = stringResource(R.string.add_screen_title2),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             style = text_16,
-            color = dark
+            color = fermaColors.foreground(dark)
         )
     }
 }
@@ -482,7 +483,7 @@ private fun EditTitle(
                 Text(
                     stringResource(R.string.animal_count_screen_edit_mode),
                     style = text_14,
-                    color = orang_6
+                    color = fermaColors.foreground(orang_6)
                 )
                 TextButton(
                     onClick = onCancel
@@ -490,11 +491,11 @@ private fun EditTitle(
                     Text(
                         stringResource(DesingR.string.button_text_cancel_2),
                         style = text_12,
-                        color = gray_7
+                        color = fermaColors.secondaryText
                     )
                 }
             }
-            HorizontalDivider(thickness = 1.dp, color = orang_5)
+            HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(orang_5, fermaColors.border))
         }
 }
 
@@ -510,7 +511,7 @@ private fun OutlinedCustomButton(
         shape = RoundedCornerShape(14.dp),
         border = BorderStroke(
             2.dp,
-            if (enabled) green_3 else grey
+            if (enabled) green_3 else fermaColors.inactive
         ),
         enabled = enabled,
         onClick = { if (isEntry) onAddClick() else onEditClick() }
@@ -522,7 +523,7 @@ private fun OutlinedCustomButton(
             Icon(
                 if (isEntry) Icons.Default.Add else Icons.Default.Edit,
                 contentDescription = null,
-                tint = if (enabled) green_2 else grey,
+                tint = if (enabled) fermaColors.foreground(green_2) else fermaColors.inactive,
                 modifier = Modifier.size(16.dp)
             )
             Text(
@@ -531,7 +532,7 @@ private fun OutlinedCustomButton(
                     else DesingR.string.button_text_edit_title
                 ),
                 style = text_14,
-                color = if (enabled) green_2 else grey
+                color = if (enabled) fermaColors.foreground(green_2) else fermaColors.inactive
             )
         }
     }

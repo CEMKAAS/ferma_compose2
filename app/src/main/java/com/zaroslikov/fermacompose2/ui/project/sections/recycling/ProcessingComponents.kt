@@ -27,12 +27,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.components.feature.FermaCard
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.alabaster
 import com.zaroslikov.desing.theme.blue_16
 import com.zaroslikov.desing.theme.blue_3
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_7
-import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.red_1
 import com.zaroslikov.desing.theme.red_3
 import com.zaroslikov.desing.theme.white
@@ -41,8 +40,10 @@ import com.zaroslikov.fermacompose2.R
 
 internal val ProcessingGreen = Color(0xFF00755F)
 internal val ProcessingPurple = Color(0xFF6936C1)
-internal val ProcessingMint = Color(0xFFE2F6EE)
-internal val ProcessingTrack = Color(0xFFE8EEEC)
+internal val processingAccent: Color @Composable get() = fermaColors.pick(ProcessingGreen, fermaColors.accent)
+internal val processingViolet: Color @Composable get() = fermaColors.pick(ProcessingPurple, fermaColors.purple)
+internal val ProcessingMint: Color @Composable get() = fermaColors.pick(Color(0xFFE2F6EE), fermaColors.container(alabaster))
+internal val ProcessingTrack: Color @Composable get() = fermaColors.pick(Color(0xFFE8EEEC), fermaColors.border)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -60,12 +61,12 @@ internal fun ProcessingHeader(
     title: String, onBack: () -> Unit, actions: @Composable RowScope.() -> Unit = {}
 ) {
     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Назад", tint = black_2) }
-        Text(title, Modifier.weight(1f), color = black_2, fontWeight = FontWeight.Bold,
+        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "Назад", tint = fermaColors.text) }
+        Text(title, Modifier.weight(1f), color = fermaColors.text, fontWeight = FontWeight.Bold,
             fontSize = 18.sp, lineHeight = 22.sp, textAlign = TextAlign.Center)
         Row(Modifier.widthIn(min = 48.dp), content = actions)
     }
-    HorizontalDivider(color = grey_2)
+    HorizontalDivider(color = fermaColors.border)
 }
 
 @Composable
@@ -79,13 +80,14 @@ internal fun ProcessingButton(
 ) {
     val shape = RoundedCornerShape(14.dp)
     val color = when {
-        !enabled -> gray_7
-        outlined -> if (destructive) red_1 else ProcessingGreen
+        !enabled -> fermaColors.pick(gray_7, fermaColors.inactive)
+        outlined -> if (destructive) fermaColors.foreground(red_1) else processingAccent
         else -> white
     }
     val surface = when {
         !enabled -> Modifier.background(ProcessingTrack)
-        outlined -> Modifier.background(white).border(1.dp, Color(0xFFB6C5BF), shape)
+        outlined -> Modifier.background(fermaColors.pick(white, fermaColors.control))
+            .border(1.dp, fermaColors.pick(Color(0xFFB6C5BF), fermaColors.border), shape)
         destructive -> Modifier.background(red_1)
         else -> Modifier.background(Brush.linearGradient(listOf(Color(0xFF008267), Color(0xFF006A57))))
     }
@@ -110,7 +112,7 @@ internal fun ProcessingCard(
 }
 
 @Composable
-internal fun ProcessingProgress(value: Float, modifier: Modifier = Modifier, color: Color = green_shamrock) {
+internal fun ProcessingProgress(value: Float, modifier: Modifier = Modifier, color: Color = fermaColors.accent) {
     val fraction = value.coerceIn(0f, 1f)
     val shape = RoundedCornerShape(50)
     Box(modifier.fillMaxWidth().height(6.dp).clip(shape).background(ProcessingTrack)
@@ -122,18 +124,18 @@ internal fun ProcessingProgress(value: Float, modifier: Modifier = Modifier, col
 @Composable
 internal fun ProcessingIcon(origin: ProductOrigin = ProductOrigin.ADD) {
     val purchase = origin == ProductOrigin.EXPENSES
-    Box(Modifier.size(36.dp).background(if (purchase) blue_3 else ProcessingMint, RoundedCornerShape(11.dp)),
+    Box(Modifier.size(36.dp).background(if (purchase) fermaColors.container(blue_3) else ProcessingMint, RoundedCornerShape(11.dp)),
         contentAlignment = Alignment.Center) {
         Icon(painterResource(if (purchase) R.drawable.icon_expenses else R.drawable.icon_add_product),
             if (purchase) "Покупка" else "Своя продукция", Modifier.size(19.dp),
-            tint = if (purchase) blue_16 else ProcessingGreen)
+            tint = if (purchase) fermaColors.foreground(blue_16) else processingAccent)
     }
 }
 
 @Composable
 internal fun ProcessingHint(text: String, error: Boolean = false) {
-    val tint = if (error) red_1 else ProcessingGreen
-    Row(Modifier.fillMaxWidth().background(if (error) red_3 else ProcessingMint, RoundedCornerShape(14.dp))
+    val tint = if (error) fermaColors.foreground(red_1) else processingAccent
+    Row(Modifier.fillMaxWidth().background(if (error) fermaColors.container(red_3) else ProcessingMint, RoundedCornerShape(14.dp))
         .heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(if (error) Icons.Outlined.WarningAmber else Icons.Outlined.Info, null, Modifier.size(17.dp), tint)
@@ -146,7 +148,7 @@ internal fun ProcessingFooter(
     primary: String, onConfirm: () -> Unit, enabled: Boolean = true, onCancel: (() -> Unit)? = null,
     destructive: Boolean = false, cancelText: String = "Отмена", cancelEnabled: Boolean = true
 ) {
-    HorizontalDivider(color = grey_2)
+    HorizontalDivider(color = fermaColors.border)
     val compact = processingCompact()
     val padding = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = if (compact) 8.dp else 12.dp)
     if (compact && onCancel != null && primary.length > 9) {

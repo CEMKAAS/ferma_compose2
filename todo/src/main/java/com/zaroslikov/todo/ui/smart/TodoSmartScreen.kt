@@ -44,7 +44,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.zaroslikov.desing.components.feature.FermaFab
 import com.zaroslikov.desing.components.feature.FermaTopBar
-import com.zaroslikov.desing.theme.white
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.TodoSmartList
 import com.zaroslikov.todo.ui.base.TodoSnackbarHost
@@ -52,6 +52,7 @@ import com.zaroslikov.todo.ui.base.TodoUiEvent
 import com.zaroslikov.todo.ui.base.showTodoMessage
 import com.zaroslikov.todo.ui.components.TodoReminderRow
 import com.zaroslikov.todo.ui.components.color
+import com.zaroslikov.todo.ui.components.controlColor
 import com.zaroslikov.todo.ui.components.title
 import com.zaroslikov.todo.ui.components.titleRes
 import com.zaroslikov.todo.ui.list.TodoInlineEditorRow
@@ -68,8 +69,7 @@ private val TEXT_17 = TextStyle(fontSize = 17.sp, lineHeight = 22.sp)
 private const val NEW_TASK_ROW_KEY = "new_task"
 
 /**
- * Умный список как экран списка в «Напоминаниях»: белый фон, «‹», крупный заголовок цветом
- * плитки, секции по датам или спискам, общая строка задачи. Тап по строке — шторка «Подробно» задачи.
+ * Умный список с секциями по датам или спискам. Тап по строке — шторка «Подробно» задачи.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -82,7 +82,6 @@ fun TodoSmartScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
     val listState = rememberLazyListState()
-    val accent = state.kind.color()
     val onIntent = viewModel::onIntent
     val title = stringResource(state.kind.titleRes())
     val defaultListTitle = stringResource(R.string.todo_lists_new)
@@ -113,14 +112,14 @@ fun TodoSmartScreen(
 
     Scaffold(
         modifier = Modifier.pointerInput(focusManager) { detectTapGestures { focusManager.clearFocus() } },
-        containerColor = white,
+        containerColor = fermaColors.background,
         topBar = { FermaTopBar(title = title, navigateBack = goBack) },
         floatingActionButton = {
             if (state.canAddTask && !state.isLoading && state.newTask == null)
                 FermaFab(
                     onClick = { onIntent(TodoSmartIntent.OpenNewTask) },
                     contentDescription = stringResource(R.string.todo_task_new_title),
-                    containerColor = accent
+                    containerColor = state.kind.color()
                 )
         },
         snackbarHost = { TodoSnackbarHost(snackbarHostState) }
@@ -132,7 +131,7 @@ fun TodoSmartScreen(
                     .padding(innerPadding),
                 contentAlignment = Alignment.Center
             ) {
-                CircularProgressIndicator(color = accent)
+                CircularProgressIndicator(color = state.kind.controlColor())
             }
         else TodoSmartBody(
             state = state,
@@ -195,7 +194,7 @@ internal fun TodoSmartBody(
                     Text(
                         text = header.title(),
                         style = TextStyle(fontSize = 20.sp, lineHeight = 26.sp, fontWeight = FontWeight.Bold),
-                        color = header.color(),
+                        color = fermaColors.foreground(header.color()),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier
@@ -208,7 +207,7 @@ internal fun TodoSmartBody(
                 TodoReminderRow(
                     item = task.item,
                     isDone = state.isDone(task),
-                    accent = todoColor(task.listColorIndex),
+                    accent = fermaColors.foreground(todoColor(task.listColorIndex)),
                     labels = labels,
                     onToggle = {
                         if (draft != null)
@@ -229,7 +228,7 @@ internal fun TodoSmartBody(
                 else TodoInlineEditorRow(
                     text = draft.title,
                     note = draft.note,
-                    accent = state.kind.color(),
+                    accent = state.kind.controlColor(),
                     onTextChange = { onIntent(TodoSmartIntent.NewTaskTitleChanged(it)) },
                     onNoteChange = { onIntent(TodoSmartIntent.NewTaskNoteChanged(it)) },
                     onSubmit = { onIntent(TodoSmartIntent.SubmitNewTask(defaultListTitle)) },
@@ -250,7 +249,11 @@ internal fun TodoSmartBody(
                         ) else Modifier),
                     contentAlignment = Alignment.Center
                 ) {
-                    if (empty) Text(text = stringResource(R.string.todo_smart_empty), style = TEXT_17, color = ios_gray)
+                    if (empty) Text(
+                        text = stringResource(R.string.todo_smart_empty),
+                        style = TEXT_17,
+                        color = fermaColors.pick(ios_gray, fermaColors.secondaryText)
+                    )
                 }
             }
     }

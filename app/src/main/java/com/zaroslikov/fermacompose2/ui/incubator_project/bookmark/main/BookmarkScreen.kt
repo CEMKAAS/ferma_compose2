@@ -7,12 +7,11 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -29,6 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -38,14 +38,13 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.TypeEgg
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.components.feature.FermaAdaptiveRow
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.blue_1
 import com.zaroslikov.desing.theme.blue_13
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.blue_8
 import com.zaroslikov.desing.theme.blue_9
-import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_11
 import com.zaroslikov.desing.theme.green_12
 import com.zaroslikov.desing.theme.green_13
@@ -58,7 +57,6 @@ import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_12
 import com.zaroslikov.desing.theme.orang_15
 import com.zaroslikov.desing.theme.orang_16
-import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.desing.theme.orang_4
 import com.zaroslikov.desing.theme.orang_5
 import com.zaroslikov.desing.theme.orang_8
@@ -98,7 +96,6 @@ import com.zaroslikov.fermacompose2.ui.elements.AdsCard
 import com.zaroslikov.fermacompose2.ui.incubator_project.journal.TranslucentCard
 import com.zaroslikov.fermacompose2.ui.navigation.NavigationDestination
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.animalCard.NoteWidget
-import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.violet_10
 import com.zaroslikov.desing.theme.violet_11
 import com.zaroslikov.desing.theme.violet_12
@@ -168,9 +165,9 @@ fun BookmarkScreen(
                 title = R.string.message_no_data_title_bookmark,
                 supportText = R.string.message_no_data_message_bookmark,
                 supportSecondText = if (state.isArchive) R.string.message_no_data_message_archive else null,
-                iconColor = orang_2,
-                backgroundColor = orang_8,
-                plusColor = orang_12,
+                iconColor = fermaColors.warning,
+                backgroundColor = fermaColors.container(orang_8),
+                plusColor = fermaColors.foreground(orang_12),
             )
         Log.i("bookmark", "BookmarkScreen: ${state.isArchive}")
         if (state.isOpenBottomSheet)
@@ -299,7 +296,6 @@ private fun BookmarkContainer(
     }
 }
 
-
 @Composable
 private fun MainCard(
     currentDay: Int,
@@ -318,7 +314,7 @@ private fun MainCard(
     BigColorCard(
         colors = listOf(orang_9, orang_15),
     ) {
-        Row(
+        FermaAdaptiveRow(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -389,8 +385,9 @@ private fun MainCard(
             Column(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                FermaAdaptiveRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    equalHeight = true,
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -407,10 +404,9 @@ private fun MainCard(
                         supText = stringResource(R.string.bookmark_screen_before_withdrawal)
                     )
                 }
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(IntrinsicSize.Min),
+                FermaAdaptiveRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    equalHeight = true,
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
@@ -516,7 +512,7 @@ private fun CurrentParameters(
     Column(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Row(
+        FermaAdaptiveRow(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -526,14 +522,14 @@ private fun CurrentParameters(
                     currentDay
                 ),
                 modifier = Modifier.weight(1f),
-                style = text_16, color = black_2
+                style = text_16, color = fermaColors.text
             )
             BorderButton(
                 text = stringResource(R.string.bookmark_screen_schedule),
                 iconRes = DesingR.drawable.baseline_calendar_month_24,
-                borderColor = orang_5,
-                textColor = orang_12,
-                iconColor = orang_12,
+                borderColor = fermaColors.container(orang_5),
+                textColor = fermaColors.foreground(orang_12),
+                iconColor = fermaColors.foreground(orang_12),
                 paddingValues = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
                 shape = RoundedCornerShape(8.dp),
             ) { onIntent(BookmarkIntent.OpenBottomSheetClick(true)) }
@@ -541,8 +537,8 @@ private fun CurrentParameters(
         Column(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Row(
-                modifier = Modifier.height(IntrinsicSize.Min),
+            FermaAdaptiveRow(
+                equalHeight = true,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 CurrentParameter(
@@ -552,10 +548,10 @@ private fun CurrentParameters(
                     value = domain.tempFact,
                     onValueChange = { onIntent(BookmarkIntent.TempChanged(it)) },
                     standardValue = domain.temp,
-                    containerColor = red_11,
+                    containerColor = fermaColors.container(red_11),
                     iconRes = R.drawable.outline_device_thermostat_24,
-                    iconColor = red_14,
-                    iconBackgroundColor = red_15,
+                    iconColor = fermaColors.foreground(red_14),
+                    iconBackgroundColor = fermaColors.container(red_15),
                     titleRes = R.string.bookmark_screen_current_temp,
                     suffix = "°C"
                 )
@@ -566,16 +562,16 @@ private fun CurrentParameters(
                     value = domain.dampFact,
                     onValueChange = { onIntent(BookmarkIntent.DampChanged(it)) },
                     standardValue = domain.damp,
-                    containerColor = blue_3,
+                    containerColor = fermaColors.container(blue_3),
                     iconRes = R.drawable.outline_dew_point_24,
-                    iconColor = blue_8,
-                    iconBackgroundColor = blue_9,
+                    iconColor = fermaColors.foreground(blue_8),
+                    iconBackgroundColor = fermaColors.container(blue_9),
                     titleRes = R.string.bookmark_screen_current_damp,
                     suffix = "%"
                 )
             }
-            Row(
-                modifier = Modifier.height(IntrinsicSize.Min),
+            FermaAdaptiveRow(
+                equalHeight = true,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 CurrentParameter(
@@ -585,10 +581,10 @@ private fun CurrentParameters(
                     value = domain.overFact,
                     onValueChange = { onIntent(BookmarkIntent.OverChanged(it)) },
                     standardValue = domain.over,
-                    containerColor = violet_3,
+                    containerColor = fermaColors.container(violet_3),
                     iconRes = R.drawable.outline_cached_24,
-                    iconColor = violet_6,
-                    iconBackgroundColor = violet_5,
+                    iconColor = fermaColors.foreground(violet_6),
+                    iconBackgroundColor = fermaColors.container(violet_5),
                     titleRes = R.string.bookmark_screen_current_over,
                     isAuto = isAutoOver,
                     suffix = "раза/день"
@@ -600,10 +596,10 @@ private fun CurrentParameters(
                     value = domain.airingFact,
                     onValueChange = { onIntent(BookmarkIntent.AiringChanged(it)) },
                     standardValue = domain.airing,
-                    containerColor = green_g_2,
+                    containerColor = fermaColors.container(green_g_2),
                     iconRes = R.drawable.outline_air_24,
-                    iconColor = green_9,
-                    iconBackgroundColor = green_11,
+                    iconColor = fermaColors.foreground(green_9),
+                    iconBackgroundColor = fermaColors.container(green_11),
                     titleRes = R.string.bookmark_screen_current_airing,
                     isAuto = isAutoAiring,
                     suffix = "минут"
@@ -637,18 +633,27 @@ private fun CurrentParameter(
             modifier = Modifier.padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            val title: @Composable () -> Unit = {
                 IconTransaction2(
                     sizeCard = 32.dp,
                     icon = iconRes,
                     iconColor = iconColor,
                     boxColor = iconBackgroundColor
                 )
-                Text(stringResource(titleRes), style = text_14, color = marengo)
+                Text(stringResource(titleRes), style = text_14, color = fermaColors.foreground(marengo))
+            }
+            if (LocalDensity.current.fontScale > 1f) {
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    itemVerticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) { title() }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) { title() }
             }
             BaseOutlinedTextNew(
                 value = value,
@@ -661,7 +666,7 @@ private fun CurrentParameter(
             Text(
                 text = stringResource(R.string.bookmark_screen_current_standard)
                         + " $standardValue $suffix",
-                color = gray_7,
+                color = fermaColors.secondaryText,
                 style = text_12
             )
         }
@@ -705,7 +710,7 @@ private fun OvoscopCard(
                 shape = RoundedCornerShape(8.dp),
                 icon = R.drawable.ic_ovos2,
                 text = R.string.bookmark_screen_begin_ovoscopy,
-                textColor = violet_15,
+                textColor = fermaColors.foreground(violet_15),
                 onClick = onClick
             )
         }
@@ -731,9 +736,10 @@ private fun TomorrowParameters(
                 stringResource(R.string.bookmark_screen_tomorrow_days_s).format(domain.day),
                 modifier = Modifier.padding(horizontal = 20.dp),
                 style = text_16,
-                color = black_2
+                color = fermaColors.text
             )
-            Row(
+            FermaAdaptiveRow(
+                compactColumns = 2,
                 modifier = Modifier
                     .fillMaxWidth(),
                 verticalAlignment = Alignment.Top,
@@ -743,29 +749,29 @@ private fun TomorrowParameters(
                     value = domain.temp,
                     suffix = "°C",
                     iconRes = R.drawable.outline_device_thermostat_24,
-                    iconColor = error_base,
-                    iconBackgroundColor = red_12
+                    iconColor = fermaColors.error,
+                    iconBackgroundColor = fermaColors.container(red_12)
                 )
                 ColumnParameter(
                     value = domain.damp,
                     suffix = "%",
                     iconRes = R.drawable.outline_dew_point_24,
-                    iconColor = blue_1,
-                    iconBackgroundColor = blue_13
+                    iconColor = fermaColors.foreground(blue_1),
+                    iconBackgroundColor = fermaColors.container(blue_13)
                 )
                 ColumnParameter(
                     value = if (isAutoOver) autoString else domain.over,
                     suffix = if (isAutoOver) null else "раза/день",
                     iconRes = R.drawable.outline_cached_24,
-                    iconColor = violet_1,
-                    iconBackgroundColor = violet_8
+                    iconColor = fermaColors.purple,
+                    iconBackgroundColor = fermaColors.container(violet_8)
                 )
                 ColumnParameter(
                     value = if (isAutoAiring) autoString else domain.airing,
                     suffix = if (isAutoAiring) null else "минут",
                     iconRes = R.drawable.outline_air_24,
-                    iconColor = price_green,
-                    iconBackgroundColor = green_8
+                    iconColor = fermaColors.foreground(price_green),
+                    iconBackgroundColor = fermaColors.container(green_8)
                 )
             }
             if (domain.note.isNotBlank())
@@ -773,27 +779,27 @@ private fun TomorrowParameters(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 20.dp),
-                    containerColor = orang_4,
+                    containerColor = fermaColors.container(orang_4),
                     padding = PaddingValues(12.dp),
                     shape = RoundedCornerShape(10.dp),
-                    borderColor = orang_5
+                    borderColor = fermaColors.container(orang_5)
                 ) {
-                    Text(text = domain.note, style = text_12, color = orang_16)
+                    Text(text = domain.note, style = text_12, color = fermaColors.foreground(orang_16))
                 }
             if (domain.ovoscopyState.isOvoscopyDay)
                 BorderCard(
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 20.dp),
-                    containerColor = violet_10,
+                    containerColor = fermaColors.container(violet_10),
                     padding = PaddingValues(12.dp),
                     shape = RoundedCornerShape(10.dp),
-                    borderColor = violet_11
+                    borderColor = fermaColors.container(violet_11)
                 ) {
                     Text(
                         text = domain.ovoscopyState.supportText,
                         style = text_12,
-                        color = violet_12
+                        color = fermaColors.foreground(violet_12)
                     )
                 }
         }
@@ -820,9 +826,9 @@ private fun ColumnParameter(
             iconColor = iconColor,
             boxColor = iconBackgroundColor
         )
-        Text(text = value, style = text_20, color = black_2)
+        Text(text = value, style = text_20, color = fermaColors.text)
         suffix?.let {
-            Text(text = it, style = text_12, color = gray_7)
+            Text(text = it, style = text_12, color = fermaColors.secondaryText)
         }
     }
 }
@@ -830,8 +836,8 @@ private fun ColumnParameter(
 @Composable
 private fun CompleteCard() {
     BorderCard(
-        containerColor = price_green_2,
-        borderColor = green_12
+        containerColor = fermaColors.container(price_green_2),
+        borderColor = fermaColors.container(green_12)
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -841,8 +847,8 @@ private fun CompleteCard() {
             IconTransaction2(
                 sizeCard = 52.dp,
                 icon = R.drawable.outline_check_circle_24,
-                iconColor = green_9,
-                boxColor = green_11
+                iconColor = fermaColors.foreground(green_9),
+                boxColor = fermaColors.container(green_11)
             )
             Column(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -850,12 +856,12 @@ private fun CompleteCard() {
                 Text(
                     stringResource(R.string.bookmark_screen_complete),
                     style = text_18,
-                    color = green_13
+                    color = fermaColors.foreground(green_13)
                 )
                 Text(
                     stringResource(R.string.bookmark_screen_complete_support),
                     style = text_14,
-                    color = green_9
+                    color = fermaColors.foreground(green_9)
                 )
             }
         }
@@ -871,14 +877,14 @@ fun BottomPanel(
     onCloseClick: () -> Unit,
     onSaveClick: () -> Unit
 ) {
-    Row(
+    FermaAdaptiveRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         BorderButton(
             modifier = Modifier.weight(1f),
             shape = RoundedCornerShape(8.dp),
-            backgroundColor = white,
+            backgroundColor = fermaColors.pick(white, fermaColors.control),
             text = stringResource(DesingR.string.button_cancel),
             onClick = onCloseClick
         )

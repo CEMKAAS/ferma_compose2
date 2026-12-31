@@ -3,6 +3,7 @@ package com.zaroslikov.todo.ui.task_details
 import com.zaroslikov.desing.components.feature.FermaSwitch
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.feature.FermaFieldIcon
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.todo.ui.components.TodoTaskListLabel
 import com.zaroslikov.todo.ui.components.animateTodoTextSize
 import androidx.compose.animation.AnimatedVisibility
@@ -103,10 +104,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.components.feature.FermaTextField
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.gray_7
-import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.red_7
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoComment
@@ -185,7 +183,7 @@ internal fun ColumnScope.TodoTaskDetailsContent(
         onClick = { onIntent(TodoTaskDetailsIntent.ShowDeleteDialog) },
         modifier = Modifier.fillMaxWidth().padding(top = 12.dp).heightIn(min = 48.dp),
         shape = RoundedCornerShape(12.dp),
-        colors = ButtonDefaults.outlinedButtonColors(contentColor = red_7)
+        colors = ButtonDefaults.outlinedButtonColors(contentColor = fermaColors.foreground(red_7))
     ) {
         Icon(Icons.Rounded.Delete, contentDescription = null)
         Text(stringResource(R.string.todo_details_delete), style = textBold_16, modifier = Modifier.padding(start = 8.dp))
@@ -273,7 +271,7 @@ internal fun TodoDueGroup(
                 Text(
                     text = stringResource(R.string.todo_repeat_until, com.zaroslikov.todo.util.isoToDisplay(it)),
                     style = text_14,
-                    color = gray_7,
+                    color = fermaColors.secondaryText,
                     modifier = Modifier.padding(horizontal = 12.dp)
                 )
             }
@@ -302,19 +300,20 @@ private fun TodoParametersGroup(
     onIntent: (TodoTaskDetailsIntent) -> Unit
 ) {
     val status = data.item.status
+    val statusColor = fermaColors.foreground(status?.color() ?: gray_7)
     val priority = data.task.priority
     TodoSectionLabel(text = stringResource(R.string.todo_details_parameters))
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         TodoTaskListRow(data, onIntent)
         if (!data.isSubtask && (data.sections.isNotEmpty() || data.task.sectionId != null)) {
-            TodoSectionRow(data = data, accent = todoColor(data.listColorIndex), onIntent = onIntent)
+            TodoSectionRow(data = data, accent = fermaColors.foreground(todoColor(data.listColorIndex)), onIntent = onIntent)
         }
         TodoMenuRow(
             icon = Icons.Rounded.Timelapse,
-            iconColor = status?.color() ?: gray_7,
+            iconColor = statusColor,
             title = stringResource(R.string.todo_status),
             value = status?.displayTitle() ?: stringResource(R.string.todo_dash),
-            valueColor = status?.color() ?: gray_7
+            valueColor = statusColor
         ) { dismiss ->
             data.statuses.forEach { option ->
                 TodoMenuOption(
@@ -330,10 +329,10 @@ private fun TodoParametersGroup(
         }
         TodoMenuRow(
             icon = Icons.Rounded.Flag,
-            iconColor = orang_9,
+            iconColor = fermaColors.foreground(orang_9),
             title = stringResource(R.string.todo_priority),
             value = stringResource(priority.titleRes()),
-            valueColor = if (priority == TodoPriority.NONE) gray_7 else priority.color()
+            valueColor = if (priority == TodoPriority.NONE) fermaColors.secondaryText else fermaColors.foreground(priority.color())
         ) { dismiss ->
             TodoPriority.entries.forEach { option ->
                 TodoMenuOption(
@@ -353,7 +352,7 @@ private fun TodoParametersGroup(
 /** Подзадача принадлежит списку родителя и отдельно не переносится. */
 @Composable
 internal fun TodoTaskListRow(data: TodoTaskDetailsData, onIntent: (TodoTaskDetailsIntent) -> Unit) {
-    val accent = todoColor(data.listColorIndex)
+    val accent = fermaColors.foreground(todoColor(data.listColorIndex))
     if (data.isSubtask) {
         TodoPropertyRow(
             icon = Icons.Rounded.ViewAgenda,
@@ -397,7 +396,7 @@ private fun TodoSectionRow(
         iconColor = accent,
         title = stringResource(R.string.todo_section_field),
         value = current?.title ?: stringResource(R.string.todo_section_none),
-        valueColor = if (current != null) accent else gray_7,
+        valueColor = if (current != null) accent else fermaColors.secondaryText,
         matchRowWidth = true
     ) { dismiss ->
         TodoMenuOption(
@@ -434,12 +433,12 @@ private fun TodoTagsRow(
     }
     TodoPropertyRow(
         icon = Icons.Rounded.Label,
-        iconColor = green_shamrock,
+        iconColor = fermaColors.accent,
         title = stringResource(R.string.todo_tags_title),
         onClick = openTags
     ) {
         if (data.item.tags.isEmpty())
-            Text(stringResource(R.string.todo_tags_not_specified), style = text_16, color = gray_7)
+            Text(stringResource(R.string.todo_tags_not_specified), style = text_16, color = fermaColors.secondaryText)
         else
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -477,7 +476,7 @@ internal fun TodoTagsSheet(
                 Icon(
                     imageVector = Icons.Rounded.Close,
                     contentDescription = stringResource(R.string.todo_tags_close_all),
-                    tint = gray_7
+                    tint = fermaColors.secondaryText
                 )
             }
         },
@@ -486,14 +485,17 @@ internal fun TodoTagsSheet(
                 OutlinedButton(
                     onClick = { onIntent(TodoTaskDetailsIntent.ResetTags) },
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = green_shamrock)
+                    colors = ButtonDefaults.outlinedButtonColors(contentColor = fermaColors.accent)
                 ) {
                     Text(stringResource(R.string.todo_tags_reset), style = textBold_16)
                 }
                 Button(
                     onClick = { onIntent(TodoTaskDetailsIntent.SaveTags) },
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = green_shamrock, contentColor = white)
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = fermaColors.accent,
+                        contentColor = fermaColors.onAccent
+                    )
                 ) {
                     Text(stringResource(R.string.todo_tags_close), style = textBold_16)
                 }
@@ -596,7 +598,7 @@ private fun TodoSubtasksGroup(
                 Text(
                     text = stringResource(R.string.todo_card_subtasks_percent, (progress * 100).roundToInt()),
                     style = text_14,
-                    color = gray_7
+                    color = fermaColors.secondaryText
                 )
             }
         }
@@ -641,7 +643,7 @@ private fun TodoSubtasksGroup(
                                             TodoPriorityMarks(subtask.task.priority, style = text_16)
                                             Text(
                                                 text = subtask.task.title, style = text_16,
-                                                color = if (subtask.isDone) gray_7 else black_2,
+                                                color = if (subtask.isDone) fermaColors.secondaryText else fermaColors.text,
                                                 textDecoration = if (subtask.isDone) TextDecoration.LineThrough else null,
                                                 modifier = Modifier.weight(1f)
                                             )
@@ -649,12 +651,13 @@ private fun TodoSubtasksGroup(
                                         val due = dueToSmartDisplay(subtask.task.dueDate, subtask.task.dueTime, labels)
                                         if (due.isNotEmpty()) Text(
                                             text = due, style = text_14,
-                                            color = if (isTodoOverdue(subtask.task.dueDate, subtask.task.dueTime, subtask.isDone)) red_7 else gray_7
+                                            color = if (isTodoOverdue(subtask.task.dueDate, subtask.task.dueTime, subtask.isDone))
+                                                fermaColors.foreground(red_7) else fermaColors.secondaryText
                                         )
                                         TodoRepeatMetadata(subtask.task, subtask.isDone, style = text_14)
                                         TodoAssigneesMetadata(subtask.task, style = text_14)
                                         subtask.status?.takeIf { !it.isDone && it.defaultCode != TodoDefaultStatus.PLANNED }?.let { status ->
-                                            Text(status.displayTitle(), style = text_14, color = status.color())
+                                            Text(status.displayTitle(), style = text_14, color = fermaColors.foreground(status.color()))
                                         }
                                         TodoTaskTags(subtask.tags)
                                         if (subtask.commentCount > 0 || subtask.linkCount > 0)
@@ -672,22 +675,22 @@ private fun TodoSubtasksGroup(
                                                         Icon(
                                                             imageVector = Icons.Rounded.ChatBubbleOutline,
                                                             contentDescription = null,
-                                                            tint = gray_7,
+                                                            tint = fermaColors.secondaryText,
                                                             modifier = Modifier.size(14.dp)
                                                         )
-                                                        Text(text = subtask.commentCount.toString(), style = text_14, color = gray_7)
+                                                        Text(text = subtask.commentCount.toString(), style = text_14, color = fermaColors.secondaryText)
                                                     }
                                                 }
                                                 TodoTaskLinkCounters(subtask)
                                             }
                                         if (subtask.task.note.isNotBlank())
-                                            Text(text = subtask.task.note, style = text_14, color = gray_7, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                            Text(text = subtask.task.note, style = text_14, color = fermaColors.secondaryText, maxLines = 2, overflow = TextOverflow.Ellipsis)
                                     }
                                     IconButton(
                                         enabled = isInteractive,
                                         onClick = { onIntent(TodoTaskDetailsIntent.DeleteSubtask(subtask.task.id)) }
                                     ) {
-                                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.todo_details_subtask_delete), tint = gray_7)
+                                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.todo_details_subtask_delete), tint = fermaColors.secondaryText)
                                     }
                                 }
                             }
@@ -781,10 +784,11 @@ private fun TodoLinkRow(
     val isDone = link.status?.isDone == true
     val isIncomingBlocker = link.link.type == TodoLinkType.BLOCKS && !link.isOutgoing
     val iconTint = when {
-        isDone && link.link.type == TodoLinkType.BLOCKS && link.isOutgoing -> Color(0xFFD4A017)
-        isDone -> green_shamrock
-        isIncomingBlocker -> red_7
-        else -> gray_7
+        isDone && link.link.type == TodoLinkType.BLOCKS && link.isOutgoing ->
+            fermaColors.pick(Color(0xFFD4A017), fermaColors.warning)
+        isDone -> fermaColors.accent
+        isIncomingBlocker -> fermaColors.foreground(red_7)
+        else -> fermaColors.secondaryText
     }
     val tooltipText = stringResource(
         R.string.todo_link_task_tooltip,
@@ -819,7 +823,7 @@ private fun TodoLinkRow(
             Text(
                 text = link.task.title,
                 style = DETAILS_TEXT,
-                color = if (isIncomingBlocker && !isDone) red_7 else black_2,
+                color = if (isIncomingBlocker && !isDone) fermaColors.foreground(red_7) else fermaColors.text,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
@@ -830,7 +834,7 @@ private fun TodoLinkRow(
             Icon(
                 imageVector = Icons.Rounded.Close,
                 contentDescription = stringResource(R.string.todo_card_link_delete),
-                tint = gray_7,
+                tint = fermaColors.secondaryText,
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -948,12 +952,12 @@ private fun TodoCommentRow(
         verticalAlignment = Alignment.Top
     ) {
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(text = comment.text, style = DETAILS_TEXT.copy(fontSize = 16.sp), color = black_2)
+            Text(text = comment.text, style = DETAILS_TEXT.copy(fontSize = 16.sp), color = fermaColors.text)
             val date = isoDateTimeToDisplay(comment.createdAt)
             Text(
                 text = if (comment.editedAt != null) stringResource(R.string.todo_card_comment_date_edited, date) else date,
                 style = DETAILS_META,
-                color = gray_7
+                color = fermaColors.secondaryText
             )
         }
         Box {
@@ -961,10 +965,10 @@ private fun TodoCommentRow(
                 Icon(
                     imageVector = Icons.Rounded.MoreVert,
                     contentDescription = stringResource(R.string.todo_more),
-                    tint = gray_7
+                    tint = fermaColors.secondaryText
                 )
             }
-            DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }, containerColor = white) {
+            DropdownMenu(expanded = menuExpanded, onDismissRequest = { menuExpanded = false }, containerColor = fermaColors.card) {
                 DropdownMenuItem(
                     text = { Text(text = stringResource(R.string.todo_edit_short), style = text_16) },
                     leadingIcon = { Icon(imageVector = Icons.Rounded.Edit, contentDescription = null) },
@@ -974,8 +978,8 @@ private fun TodoCommentRow(
                     }
                 )
                 DropdownMenuItem(
-                    text = { Text(text = stringResource(R.string.todo_delete), style = text_16, color = red_7) },
-                    leadingIcon = { Icon(imageVector = Icons.Rounded.Delete, contentDescription = null, tint = red_7) },
+                    text = { Text(text = stringResource(R.string.todo_delete), style = text_16, color = fermaColors.foreground(red_7)) },
+                    leadingIcon = { Icon(imageVector = Icons.Rounded.Delete, contentDescription = null, tint = fermaColors.foreground(red_7)) },
                     onClick = {
                         menuExpanded = false
                         onIntent(TodoTaskDetailsIntent.AskDeleteComment(comment))
@@ -1007,7 +1011,7 @@ internal fun TodoLinkSheet(
             modifier = Modifier.padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(text = stringResource(R.string.todo_card_link_type), style = text_14, color = gray_7)
+            Text(text = stringResource(R.string.todo_card_link_type), style = text_14, color = fermaColors.secondaryText)
             Column(modifier = Modifier.selectableGroup()) {
                 val options = listOf(
                     TodoLinkType.RELATES to true,
@@ -1033,7 +1037,7 @@ internal fun TodoLinkSheet(
                         Text(
                             text = stringResource(type.titleRes(isOutgoing)),
                             style = text_16,
-                            color = black_2,
+                            color = fermaColors.text,
                             modifier = Modifier.weight(1f).padding(start = 12.dp, top = 8.dp, bottom = 8.dp)
                         )
                         TodoLinkTypeHelp(type, isOutgoing)
@@ -1043,7 +1047,7 @@ internal fun TodoLinkSheet(
             Text(
                 text = stringResource(R.string.todo_card_link_direction_hint),
                 style = text_14,
-                color = gray_7
+                color = fermaColors.secondaryText
             )
             FermaTextField(
                 value = draft.query,
@@ -1063,7 +1067,7 @@ internal fun TodoLinkSheet(
             Text(
                 text = stringResource(R.string.todo_card_link_not_found),
                 style = text_14,
-                color = gray_7,
+                color = fermaColors.secondaryText,
                 modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
             )
         else
@@ -1085,7 +1089,7 @@ internal fun TodoLinkSheet(
                             Text(
                                 text = task.title,
                                 style = text_16,
-                                color = black_2,
+                                color = fermaColors.text,
                                 maxLines = 2,
                                 overflow = TextOverflow.Ellipsis
                             )
@@ -1093,7 +1097,7 @@ internal fun TodoLinkSheet(
                                 Text(
                                     text = it.title,
                                     style = DETAILS_META,
-                                    color = gray_7,
+                                    color = fermaColors.secondaryText,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis
                                 )
@@ -1104,14 +1108,14 @@ internal fun TodoLinkSheet(
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
                                     TodoColorDot(color = status.color(), size = 8.dp)
-                                    Text(text = status.displayTitle(), style = DETAILS_META, color = status.color())
+                                    Text(text = status.displayTitle(), style = DETAILS_META, color = fermaColors.foreground(status.color()))
                                 }
                             }
                             val due = dueToDisplay(task.dueDate, task.dueTime)
                             if (due.isNotEmpty()) Text(text = due, style = text_14, color = accent)
                         }
                     }
-                    if (index < candidates.lastIndex) HorizontalDivider(thickness = 0.5.dp, color = grey_2)
+                    if (index < candidates.lastIndex) HorizontalDivider(thickness = 0.5.dp, color = fermaColors.border)
                 }
             }
     }
@@ -1140,7 +1144,7 @@ private fun TodoLinkTypeHelp(type: TodoLinkType, isOutgoing: Boolean) {
             Icon(
                 imageVector = Icons.Rounded.ErrorOutline,
                 contentDescription = stringResource(R.string.todo_link_type_help, stringResource(type.titleRes(isOutgoing))),
-                tint = gray_7,
+                tint = fermaColors.secondaryText,
                 modifier = Modifier.size(20.dp)
             )
         }
@@ -1177,7 +1181,10 @@ internal fun TodoCommentEditSheet(
                 .fillMaxWidth()
                 .heightIn(min = 52.dp),
             shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = accent, contentColor = white)
+            colors = ButtonDefaults.buttonColors(
+                containerColor = accent,
+                contentColor = fermaColors.onAccent
+            )
         ) {
             Text(text = stringResource(R.string.todo_save), style = textBold_16)
         }
@@ -1195,8 +1202,8 @@ private fun TodoDetailsGroup(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
-            .border(1.dp, grey_2, RoundedCornerShape(12.dp))
-            .background(white),
+            .border(1.dp, fermaColors.border, RoundedCornerShape(12.dp))
+            .background(fermaColors.card),
         content = content
     )
 }
@@ -1207,14 +1214,14 @@ private fun TodoSectionLabel(text: String) {
     Text(
         text = text,
         style = textBold_16,
-        color = black_2,
+        color = fermaColors.text,
         modifier = Modifier.padding(top = 12.dp).semantics { heading() }
     )
 }
 
 @Composable
 private fun TodoGroupDivider() {
-    HorizontalDivider(thickness = 1.dp, color = grey_2, modifier = Modifier.padding(horizontal = 12.dp))
+    HorizontalDivider(thickness = 1.dp, color = fermaColors.border, modifier = Modifier.padding(horizontal = 12.dp))
 }
 
 /** Иконка на спокойной подложке в палитре приложения. */
@@ -1295,7 +1302,7 @@ private fun TodoMenuRow(
             expanded = expanded,
             onDismissRequest = { expanded = false },
             modifier = if (rowWidthPx > 0) Modifier.width(with(LocalDensity.current) { rowWidthPx.toDp() }) else Modifier,
-            containerColor = white
+            containerColor = fermaColors.card
         ) {
             menu { expanded = false }
         }
@@ -1324,7 +1331,7 @@ private fun TodoPropertyRow(
             modifier = Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
-            Text(text = title, style = text_14, color = gray_7)
+            Text(text = title, style = text_14, color = fermaColors.secondaryText)
             valueContent()
         }
     }
@@ -1338,7 +1345,7 @@ private fun TodoMenuOption(
     leading: (@Composable () -> Unit)? = null
 ) {
     DropdownMenuItem(
-        text = { Text(text = text, style = text_16, color = black_2) },
+        text = { Text(text = text, style = text_16, color = fermaColors.text) },
         leadingIcon = leading,
         trailingIcon = if (selected) {
             { Icon(imageVector = Icons.Rounded.Check, contentDescription = stringResource(R.string.todo_selected)) }

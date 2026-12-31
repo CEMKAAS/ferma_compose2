@@ -24,6 +24,7 @@ import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.BaseDropdownMenu
 import com.zaroslikov.desing.components.BaseExposedDropdownMenu
 import com.zaroslikov.desing.components.BaseExposedDropdownMenu2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.dto.add.TitleAndSuffixDomain
 import com.zaroslikov.domain.models.dto.animal.AnimalForAddDomain
@@ -34,19 +35,17 @@ import com.zaroslikov.domain.models.enums.FilterDate
 import com.zaroslikov.fermacompose2.supportFun.toAnimalIcon
 import com.zaroslikov.fermacompose2.ui.elements.icon.drawableRes
 import com.zaroslikov.domain.models.enums.Suffix
-import com.zaroslikov.desing.theme.error_base
 import com.zaroslikov.desing.theme.grey_3
 import com.zaroslikov.fermacompose2.supportFun.toColorList
 import com.zaroslikov.fermacompose2.supportFun.toDrawRes
 import com.zaroslikov.fermacompose2.supportFun.toResId
 import com.zaroslikov.desing.components.IconDone
 import com.zaroslikov.desing.theme.text_14
-import com.zaroslikov.desing.theme.violet_1
 
 
 @Composable
 fun DropdownMenuEdit(
-    color: Color = grey_3,
+    color: Color = fermaColors.foreground(grey_3),
     onPinnedClick: (() -> Unit)? = null,
     onUnpinnedClick: (() -> Unit)? = null,
     onActiveClick: (() -> Unit)? = null,
@@ -69,6 +68,7 @@ fun DropdownMenuEdit(
             expanded = expanded,
             onDismissRequest = { expanded = false }
         ) {
+            val deleteColor = fermaColors.error
             val items = buildList {
                 onActiveClick?.let {
                     add(
@@ -109,7 +109,7 @@ fun DropdownMenuEdit(
                     )
                 }
                 onDeleteClick?.let {
-                    add(MenuItemData("Удалить", R.drawable.icon_trash, error_base, it))
+                    add(MenuItemData("Удалить", R.drawable.icon_trash, deleteColor, it))
                 }
             }
 
@@ -119,7 +119,7 @@ fun DropdownMenuEdit(
                         Text(
                             text = item.title,
                             style = text_14,
-                            color = if (item.color == error_base) error_base else Color.Unspecified
+                            color = if (item.color == deleteColor) deleteColor else Color.Unspecified
                         )
                     },
                     leadingIcon = {
@@ -201,7 +201,7 @@ fun ExposedDropdownMenuAnimalType(
                     painter = painterResource(icon.drawableRes),
                     contentDescription = null,
                     modifier = Modifier.size(20.dp),
-                    tint = Color(0xFF6A7282)
+                    tint = fermaColors.secondaryText
                 )
             }
         }
@@ -342,7 +342,7 @@ fun ExposedDropdownMenuStatusWriteOff(
                 Icon(
                     painterResource(item.first),
                     contentDescription = null,
-                    modifier = Modifier.size(20.dp), tint = if (index == 0) violet_1 else error_base
+                    modifier = Modifier.size(20.dp), tint = if (index == 0) fermaColors.purple else fermaColors.error
                 )
             },
             text = { Text(text = stringResource(item.second)) },
@@ -438,7 +438,7 @@ fun ExposedDropdownMenuPair(
                 Icon(
                     painterResource(item.productOrigin.toDrawRes()),
                     null,
-                    tint = item.productOrigin.toColorList()
+                    tint = fermaColors.foreground(item.productOrigin.toColorList())
                 )
             },
             text = {

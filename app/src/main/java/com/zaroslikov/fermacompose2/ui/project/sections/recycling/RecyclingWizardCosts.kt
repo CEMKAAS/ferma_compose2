@@ -17,12 +17,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.desing.components.feature.FermaFieldIcon
 import com.zaroslikov.desing.components.feature.FermaTextField
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.red_1
 import com.zaroslikov.desing.theme.red_3
@@ -47,14 +46,14 @@ internal fun WizardCosts(
         Column(Modifier.fillMaxWidth()) {
             WizardHeading("Сырьё на партию")
             Text(rawCost?.let { "${it.moneyText()} $money" } ?: "—", fontSize = 16.sp,
-                fontWeight = FontWeight.Bold, color = black_2)
+                fontWeight = FontWeight.Bold, color = fermaColors.text)
         }
     } else {
         Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Сырьё на партию", Modifier.weight(1f).semantics { heading() }, fontSize = 16.sp,
-                fontWeight = FontWeight.Bold, color = black_2)
+                fontWeight = FontWeight.Bold, color = fermaColors.text)
             Text(rawCost?.let { "${it.moneyText()} $money" } ?: "—", fontSize = 16.sp,
-                fontWeight = FontWeight.Bold, color = black_2)
+                fontWeight = FontWeight.Bold, color = fermaColors.text)
         }
     }
     ProcessingCard(Modifier.fillMaxWidth()) {
@@ -126,7 +125,7 @@ internal fun WizardCosts(
 
 @Composable
 private fun CostDivider() {
-    HorizontalDivider(Modifier.padding(horizontal = 12.dp), color = grey_2)
+    HorizontalDivider(Modifier.padding(horizontal = 12.dp), color = fermaColors.border)
 }
 
 @Composable
@@ -139,12 +138,12 @@ private fun CostLine(
         horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         ProcessingIcon(origin)
         Column(Modifier.weight(1f)) {
-            Text(title, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = black_2)
-            if (detail.isNotEmpty()) Text(detail, fontSize = 12.sp, lineHeight = 16.sp, color = marengo)
-            if (compact) Text(value, fontSize = 14.sp, color = black_2, fontWeight = FontWeight.Bold)
+            Text(title, fontSize = 15.sp, fontWeight = FontWeight.Bold, color = fermaColors.text)
+            if (detail.isNotEmpty()) Text(detail, fontSize = 12.sp, lineHeight = 16.sp, color = fermaColors.foreground(marengo))
+            if (compact) Text(value, fontSize = 14.sp, color = fermaColors.text, fontWeight = FontWeight.Bold)
         }
-        if (!compact) Text(value, fontSize = 14.sp, color = black_2, fontWeight = FontWeight.Bold)
-        if (editable) Icon(Icons.Outlined.Edit, "Изменить стоимость · $title", Modifier.size(16.dp), tint = ProcessingGreen)
+        if (!compact) Text(value, fontSize = 14.sp, color = fermaColors.text, fontWeight = FontWeight.Bold)
+        if (editable) Icon(Icons.Outlined.Edit, "Изменить стоимость · $title", Modifier.size(16.dp), tint = processingAccent)
     }
 }
 
@@ -162,11 +161,11 @@ internal fun ProcessingTotal(
 ) {
     val difference = if (rawCost != null && total != null) rawCost - total else null
     val loss = difference != null && difference > 0.005
-    val color = if (loss) red_1 else ProcessingGreen
+    val color = if (loss) fermaColors.foreground(red_1) else processingAccent
     val money = currency.processingSymbol()
     val compact = processingCompact()
     val value = total?.let { "${it.moneyText()} $money" } ?: unknown
-    Row(Modifier.fillMaxWidth().background(if (loss) red_3 else ProcessingMint, RoundedCornerShape(14.dp))
+    Row(Modifier.fillMaxWidth().background(if (loss) fermaColors.container(red_3) else ProcessingMint, RoundedCornerShape(14.dp))
         .then(if (onEdit == null) Modifier else Modifier.clickable(onClick = onEdit))
         .heightIn(min = 48.dp).padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {

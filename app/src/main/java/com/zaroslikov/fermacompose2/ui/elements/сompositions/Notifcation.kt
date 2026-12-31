@@ -13,9 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.gray_5
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.orang_5
 import com.zaroslikov.desing.theme.orang_6
 import com.zaroslikov.desing.components.OutlineIconButtonNew
@@ -57,7 +56,7 @@ fun NotificationFun(
             ) { onRemoveClick(product.localId) }
         }
         if (notificationList.size < maxCount || !isEntry)
-            HorizontalDivider(thickness = 1.dp, color = gray_5)
+            HorizontalDivider(thickness = 1.dp, color = fermaColors.border)
 
         if (!isEntry)
             Column(
@@ -71,7 +70,7 @@ fun NotificationFun(
                     Text(
                         stringResource(R.string.animal_count_screen_edit_mode),
                         style = text_14,
-                        color = orang_6
+                        color = fermaColors.foreground(orang_6)
                     )
                     TextButton(
                         onClick = onCancelClick
@@ -79,11 +78,11 @@ fun NotificationFun(
                         Text(
                             stringResource(DesingR.string.button_text_cancel_2),
                             style = text_12,
-                            color = gray_7
+                            color = fermaColors.secondaryText
                         )
                     }
                 }
-                HorizontalDivider(thickness = 1.dp, color = orang_5)
+                HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(orang_5, fermaColors.warning))
             }
         if (notificationList.size <= maxCount || !isEntry) {
             TimeOutlinedTextFieldNew(

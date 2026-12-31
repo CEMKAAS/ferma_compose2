@@ -32,22 +32,17 @@ import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.DomainProjectTable
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.dark
-import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_11
 import com.zaroslikov.desing.theme.green_13
 import com.zaroslikov.desing.theme.green_5
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_9
 import com.zaroslikov.desing.theme.green_g_5
-import com.zaroslikov.desing.theme.grey
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_15
 import com.zaroslikov.desing.theme.orang_17
-import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.desing.theme.orang_4
 import com.zaroslikov.desing.theme.orang_5
 import com.zaroslikov.desing.theme.orang_6
@@ -73,7 +68,6 @@ import com.zaroslikov.desing.theme.text_24
 import com.zaroslikov.desing.components.SliderGradient
 import com.zaroslikov.fermacompose2.supportFun.formatNumber
 import com.zaroslikov.fermacompose2.ui.incubator_project.bookmark.entry.IconToggle
-import com.zaroslikov.desing.theme.white
 import kotlin.collections.forEach
 
 @Composable
@@ -108,8 +102,8 @@ fun CompleteIncubationBottomSheet(
         ) {
             BorderCard(
                 modifier = Modifier.fillMaxWidth(),
-                borderColor = orang_5,
-                containerColor = orang_4,
+                borderColor = fermaColors.container(orang_5),
+                containerColor = fermaColors.container(orang_4),
                 padding = PaddingValues(16.dp)
             ) {
                 Row(
@@ -119,17 +113,17 @@ fun CompleteIncubationBottomSheet(
                     IconTransaction2(
                         sizeCard = 48.dp,
                         icon = R.drawable.outline_egg_24,
-                        iconColor = orang_6,
-                        boxColor = orang_5
+                        iconColor = fermaColors.foreground(orang_6),
+                        boxColor = fermaColors.container(orang_5)
                     )
                     Column(
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        Text(nameBookmark, style = text_14, color = marengo)
+                        Text(nameBookmark, style = text_14, color = fermaColors.foreground(marengo))
                         Text(
                             stringResource(R.string.bookmark_screen_s_eggs_laid).format(currentEgg),
                             style = text_18,
-                            color = black_2
+                            color = fermaColors.text
                         )
                     }
                 }
@@ -140,8 +134,8 @@ fun CompleteIncubationBottomSheet(
             ) {
                 BorderCard(
                     modifier = Modifier.fillMaxWidth(),
-                    borderColor = green_11,
-                    containerColor = price_green_2,
+                    borderColor = fermaColors.container(green_11),
+                    containerColor = fermaColors.container(price_green_2),
                     padding = PaddingValues(start = 16.dp, end = 16.dp, top = 16.dp)
                 ) {
                     Row(
@@ -158,15 +152,15 @@ fun CompleteIncubationBottomSheet(
                                 painter = painterResource(R.drawable.outline_check_circle_24),
                                 contentDescription = null,
                                 modifier = Modifier.size(20.dp),
-                                tint = green_9
+                                tint = fermaColors.foreground(green_9)
                             )
                             Text(
                                 stringResource(R.string.bookmark_screen_egg_success),
                                 style = text_14,
-                                color = green_13
+                                color = fermaColors.foreground(green_13)
                             )
                         }
-                        Text("${precent.formatNumber()}%", style = textBold_28, color = green_9)
+                        Text("${precent.formatNumber()}%", style = textBold_28, color = fermaColors.foreground(green_9))
                     }
                     SliderGradient(
                         percentFloat = percentFloat,
@@ -180,19 +174,19 @@ fun CompleteIncubationBottomSheet(
                         IconText(
                             stringRes = R.string.bookmark_screen_toggle_all_egg,
                             iconRes = R.drawable.outline_egg_24,
-                            iconColor = orang_2,
+                            iconColor = fermaColors.warning,
                             value = allEgg.toString()
                         )
                         IconText(
                             stringRes = R.string.bookmark_screen_chicks_been_bred,
                             iconRes = R.drawable.outline_raven_24,
-                            iconColor = green_g_5,
+                            iconColor = fermaColors.foreground(green_g_5),
                             value = chicksBred
                         )
                         IconText(
                             stringRes = R.string.bookmark_screen_rejected_egg,
                             iconRes = R.drawable.outline_cancel_24,
-                            iconColor = gray_7,
+                            iconColor = fermaColors.secondaryText,
                             value = rejectedEgg.toString()
                         )
                     }
@@ -230,7 +224,7 @@ fun CompleteIncubationBottomSheet(
                         Text(
                             stringResource(R.string.bookmark_screen_where_add_chicks),
                             style = text_16,
-                            color = black_2
+                            color = fermaColors.text
                         )
                         Row(
                             modifier = Modifier
@@ -277,7 +271,7 @@ fun CompleteIncubationBottomSheet(
                                 Text(
                                     stringResource(R.string.bookmark_screen_choice_project),
                                     style = text_14,
-                                    color = dark
+                                    color = fermaColors.foreground(dark)
                                 )
                                 projectList.forEach { projectTable ->
                                     ProjectCard(
@@ -345,8 +339,8 @@ fun EarlyCompleteIncubationBottomSheet(
         ) {
             BorderCard(
                 modifier = Modifier.fillMaxWidth(),
-                borderColor = red_15,
-                containerColor = red_11,
+                borderColor = fermaColors.container(red_15),
+                containerColor = fermaColors.container(red_11),
                 padding = PaddingValues(16.dp)
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -357,8 +351,8 @@ fun EarlyCompleteIncubationBottomSheet(
                         IconTransaction2(
                             sizeCard = 48.dp,
                             icon = R.drawable.icon_warning,
-                            iconColor = red_14,
-                            boxColor = red_15
+                            iconColor = fermaColors.foreground(red_14),
+                            boxColor = fermaColors.container(red_15)
                         )
                         Column(
                             verticalArrangement = Arrangement.spacedBy(4.dp)
@@ -366,19 +360,19 @@ fun EarlyCompleteIncubationBottomSheet(
                             Text(
                                 stringResource(R.string.animal_count_screen_warning_title),
                                 style = text_18,
-                                color = orang_17
+                                color = fermaColors.foreground(orang_17)
                             )
                             Text(
                                 stringResource(R.string.bookmark_screen_incubation_end_early),
                                 style = text_14,
-                                color = red_14
+                                color = fermaColors.foreground(red_14)
                             )
                         }
                     }
                     Card(
                         shape = RoundedCornerShape(14.dp),
                         colors = CardDefaults.cardColors(
-                            containerColor = white
+                            containerColor = fermaColors.card
                         )
                     ) {
                         Column(
@@ -393,7 +387,7 @@ fun EarlyCompleteIncubationBottomSheet(
                                 stringRes = R.string.bookmark_screen_days_to_end,
                                 value = daysToEnd.toString(),
                                 style = text_18,
-                                color = black_2
+                                color = fermaColors.text
                             )
                         }
                     }
@@ -423,7 +417,7 @@ private fun Rowww(
     value: String,
     @StringRes stringRes: Int,
     style: TextStyle = text_24.copy(fontWeight = FontWeight.Bold),
-    color: Color = red_14
+    color: Color = fermaColors.foreground(red_14)
 ) {
     Row(
         modifier = Modifier.fillMaxWidth(),
@@ -433,7 +427,7 @@ private fun Rowww(
         Text(
             stringResource(stringRes),
             style = text_14,
-            color = marengo
+            color = fermaColors.foreground(marengo)
         )
         Text(
             value,
@@ -450,8 +444,8 @@ private fun ProjectCard(
     dateBegin: String,
     onClick: () -> Unit
 ) {
-    val (borderColor, containerColor) = if (enabled) green_6 to price_green_2 else grey_2 to white
-    val (iconBackgroundColor, iconColor) = if (enabled) green_11 to green_9 else gray_6 to marengo
+    val (borderColor, containerColor) = if (enabled) fermaColors.foreground(green_6) to fermaColors.container(price_green_2) else fermaColors.border to fermaColors.card
+    val (iconBackgroundColor, iconColor) = if (enabled) fermaColors.container(green_11) to fermaColors.foreground(green_9) else fermaColors.control to fermaColors.foreground(marengo)
 
     BorderCard(
         padding = PaddingValues(17.dp),
@@ -477,15 +471,15 @@ private fun ProjectCard(
                 Column(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Text(nameProject, style = text_16, color = black_2)
-                    Text(dateBegin, style = text_12, color = gray_7)
+                    Text(nameProject, style = text_16, color = fermaColors.text)
+                    Text(dateBegin, style = text_12, color = fermaColors.secondaryText)
                 }
             }
             if (enabled)
                 Icon(
                     painter = painterResource(R.drawable.outline_check_circle_24),
                     contentDescription = null,
-                    tint = price_green,
+                    tint = fermaColors.foreground(price_green),
                     modifier = Modifier.size(20.dp)
                 )
         }
@@ -501,9 +495,9 @@ private fun Cards(
     onClick: () -> Unit
 ) {
     val (borderColor, iconColor, containerColor) = if (enabled == true) Triple(
-        green_6, price_green, price_green_2
+        fermaColors.foreground(green_6), fermaColors.foreground(price_green), fermaColors.container(price_green_2)
     ) else Triple(
-        grey_2, grey, white
+        fermaColors.border, fermaColors.inactive, fermaColors.card
     )
 
     BorderCard(
@@ -527,7 +521,7 @@ private fun Cards(
             Text(
                 stringResource(stringRes),
                 style = text_14,
-                color = marengo,
+                color = fermaColors.foreground(marengo),
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxHeight()
             )

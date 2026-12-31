@@ -27,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.text_14
 import kotlinx.coroutines.launch
 
@@ -43,8 +44,8 @@ fun CustomCheckbox(
         onCheckedChange = { onCheckedChange(it) },
         enabled = enabled,
         colors = CheckboxDefaults.colors().copy(
-            checkedBoxColor = Color(0xFF030213),
-            checkedBorderColor = Color(0xFF030213)
+            checkedBoxColor = fermaColors.pick(Color(0xFF030213), fermaColors.accent),
+            checkedBorderColor = fermaColors.pick(Color(0xFF030213), fermaColors.accent)
         )
     )
 }

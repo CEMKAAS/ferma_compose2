@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.list.suffixWeightList
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.blue_1
@@ -108,7 +109,7 @@ fun AnimalWeightScreen(
                     viewModel.onIntent(AnimalWeightIntent.OpenBottomSheetDelete(null))
                 },
                 onDeleteClick = { viewModel.onIntent(AnimalWeightIntent.DeletePressed) },
-                color = colors.first(),
+                color = fermaColors.foreground(colors.first()),
                 state = state.deleteWeight
             )
     }
@@ -133,8 +134,8 @@ private fun AnimalWeightContainer2(
         titleRes = R.string.message_no_date_title_weight,
         messageRes = R.string.message_no_date_message_weight,
         iconRes = R.drawable.weight_24dp_000000_fill0_wght400_grad0_opsz24,
-        iconColor = blue_1,
-        backgroundColor = blue_3,
+        iconColor = fermaColors.foreground(blue_1),
+        backgroundColor = fermaColors.container(blue_3),
         isArchive = isArchive,
         detailCard = { item ->
             AnimalIndicatorsCardNew(

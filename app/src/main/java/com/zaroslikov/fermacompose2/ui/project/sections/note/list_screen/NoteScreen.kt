@@ -24,10 +24,10 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.DomainNoteTable
 import com.zaroslikov.fermacompose2.TopAppBarNewFilter
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.blue_1
 import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.grey_3
@@ -111,7 +111,7 @@ fun NoteScreen(
                 modifier = modifier
                     .modifierScreenLazy(innerPadding),
                 itemList = state.list,
-                color = colors.first(),
+                color = fermaColors.foreground(colors.first()),
                 searchList = state.searchList,
                 isArchive = state.isArchive,
                 onEditClick = { viewModel.onIntent(NoteListIntent.OpenBottomSheetEntry(true, it)) },
@@ -136,7 +136,7 @@ fun NoteScreen(
         if (state.isOpenBottomSheetDelete)
             WarningDeleteNoteBottomSheet(
                 state = state.detailDomainNoteTable,
-                color = colors.first(),
+                color = fermaColors.foreground(colors.first()),
                 onDismissRequest = { viewModel.onIntent(NoteListIntent.OpenBottomSheetDelete(null)) },
                 onDeleteClick = { viewModel.onIntent(NoteListIntent.Delete) }
             )
@@ -146,7 +146,7 @@ fun NoteScreen(
 @Composable
 private fun NoteContainer(
     modifier: Modifier = Modifier,
-    color: Color = blue_1,
+    color: Color = fermaColors.foreground(blue_1),
     isArchive: Boolean,
     itemList: List<DomainNoteTable>,
     searchList: List<DomainNoteTable>,
@@ -178,8 +178,8 @@ private fun NoteContainer(
             message = R.string.message_no_data_message_note,
             icon = R.drawable.baseline_sticky_note_2_24
         ),
-        iconColor = orang_7,
-        backgroundColor = orang_13, isArchive = isArchive
+        iconColor = fermaColors.foreground(orang_7),
+        backgroundColor = fermaColors.container(orang_13), isArchive = isArchive
     )
 }
 
@@ -240,12 +240,12 @@ fun NoteCard(
                     IconTransaction2(
                         icon = R.drawable.baseline_sticky_note_2_24,
                         iconColor = color,
-                        boxColor = orang_13
+                        boxColor = fermaColors.container(orang_13)
                     )
                     Text(
                         text = title,
                         style = text_16,
-                        color = black_2,
+                        color = fermaColors.text,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
@@ -257,7 +257,7 @@ fun NoteCard(
                     )
             }
             Text(
-                text = note, style = text_16, color = marengo, maxLines = 2,
+                text = note, style = text_16, color = fermaColors.foreground(marengo), maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
             IconAndTextNew(
@@ -345,17 +345,17 @@ private fun NoteDetailBottomSheet(
         Text(
             text = dateBuilder(date[0].toInt(), monthText, date[2].toInt()),
             style = text_14,
-            color = grey_3
+            color = fermaColors.foreground(grey_3)
         )
         BorderCard(
             modifier = Modifier.fillMaxWidth(),
             padding = PaddingValues(26.dp),
             shape = RoundedCornerShape(16.dp),
             borderWidth = 2.dp,
-            borderColor = orang_14,
-            containerColor = orang_13.copy(alpha = 0.5f)
+            borderColor = fermaColors.pick(orang_14, fermaColors.border),
+            containerColor = fermaColors.container(orang_13).copy(alpha = 0.5f)
         ) {
-            Text(text = state.note, style = text_16, color = dark, textAlign = TextAlign.Justify)
+            Text(text = state.note, style = text_16, color = fermaColors.foreground(dark), textAlign = TextAlign.Justify)
         }
     }
 }

@@ -25,6 +25,7 @@ import com.zaroslikov.calendar.domain.CalendarEventKind
 import com.zaroslikov.calendar.domain.CalendarRepeat
 import com.zaroslikov.desing.theme.animal_1
 import com.zaroslikov.desing.theme.blue_1
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.desing.theme.price_green
 import com.zaroslikov.desing.theme.red_4
@@ -98,7 +99,7 @@ val CalendarCategory.color: Color
 
 @Composable
 internal fun CategoryDot(category: CalendarCategory, modifier: Modifier) {
-    Box(modifier.background(category.color, CircleShape))
+    Box(modifier.background(fermaColors.foreground(category.color), CircleShape))
 }
 
 @Composable
@@ -114,5 +115,5 @@ internal fun CalendarEventIcon(event: CalendarEvent, modifier: Modifier = Modifi
         CalendarEventKind.FEEDING, CalendarEventKind.FEED_END -> Icons.Outlined.Grass
         CalendarEventKind.PERSONAL -> Icons.AutoMirrored.Outlined.StickyNote2
     }
-    Icon(icon, contentDescription = null, modifier = modifier, tint = event.category.color)
+    Icon(icon, contentDescription = null, modifier = modifier, tint = fermaColors.foreground(event.category.color))
 }

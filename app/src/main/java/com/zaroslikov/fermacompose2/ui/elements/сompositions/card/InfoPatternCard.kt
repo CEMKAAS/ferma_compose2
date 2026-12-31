@@ -11,10 +11,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.template.DomainTemplateTable
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.ghostly_white
 import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.fermacompose2.supportFun.toResId
@@ -39,7 +39,7 @@ fun InfoPatternCard(
     val priceSuffixString = priceSuffix?.let { stringResource(it.toResId()) } ?: ""
     CardFieldNew(
         elevation = 0.dp,
-        containerColor = ghostly_white
+        containerColor = fermaColors.pick(ghostly_white, fermaColors.control)
     ) {
         Column(
             horizontalAlignment = Alignment.Start,
@@ -49,7 +49,7 @@ fun InfoPatternCard(
                 stringResource(R.string.template_qr_code_bottom_sheet_data_from_template),
                 style = text_12,
                 lineHeight = 16.sp,
-                color = grey
+                color = fermaColors.pick(grey, fermaColors.secondaryText)
             )
             Column(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -156,8 +156,8 @@ private fun TitleWithValue(
             stringResource(titleRes),
             style = text_12,
             lineHeight = 16.sp,
-            color = grey
+            color = fermaColors.pick(grey, fermaColors.secondaryText)
         )
-        Text(value, style = text_14, lineHeight = 20.sp, color = black_2)
+        Text(value, style = text_14, lineHeight = 20.sp, color = fermaColors.text)
     }
 }

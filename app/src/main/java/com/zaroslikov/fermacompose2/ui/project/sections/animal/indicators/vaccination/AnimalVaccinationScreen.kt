@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.dto.animal.AnimalVaccinationExpensesDomain
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
@@ -35,7 +36,6 @@ import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.EntryIndi
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.AnimalIndicatorsDeleteCard
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.AnimalVaccinationCardNew
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.InventoryAnimalBody
-import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.violet_2
 import com.zaroslikov.desing.theme.violet_3
 import com.zaroslikov.desing.theme.violet_4
@@ -110,7 +110,7 @@ fun AnimalVaccinationScreen(
             )
         if (state.isOpenBottomSheetDelete)
             WarningDeleteVaccinationBottomSheet(
-                color = colors.first(),
+                color = fermaColors.foreground(colors.first()),
                 state = state.deleteVaccination,
                 onDismissRequest = {
                     viewModel.onIntent(AnimalVaccinationIntent.OpenBottomSheetDelete(null))
@@ -140,8 +140,8 @@ private fun AnimalVaccinationContainer2(
         titleRes = R.string.message_no_date_title_vaccination,
         messageRes = R.string.message_no_date_message_vaccination,
         iconRes = R.drawable.vaccines_24dp_000000_fill0_wght400_grad0_opsz24,
-        iconColor = violet_1,
-        backgroundColor = violet_3,
+        iconColor = fermaColors.purple,
+        backgroundColor = fermaColors.container(violet_3),
         isArchive = isArchive,
         detailCard = { item ->
             AnimalVaccinationCardNew(

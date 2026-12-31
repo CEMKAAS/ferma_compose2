@@ -20,10 +20,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.crm.ui.theme.crmAvatarPalette
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_8
-import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.textBold_12
 import com.zaroslikov.desing.theme.textBold_16
@@ -49,18 +49,18 @@ fun CrmChip(
             { Icon(imageVector = it, contentDescription = null, modifier = Modifier.size(18.dp)) }
         },
         colors = FilterChipDefaults.filterChipColors(
-            containerColor = white,
-            labelColor = marengo,
-            iconColor = marengo,
-            selectedContainerColor = green_8,
-            selectedLabelColor = green_shamrock,
-            selectedLeadingIconColor = green_shamrock
+            containerColor = fermaColors.pick(white, fermaColors.control),
+            labelColor = fermaColors.foreground(marengo),
+            iconColor = fermaColors.foreground(marengo),
+            selectedContainerColor = fermaColors.container(green_8),
+            selectedLabelColor = fermaColors.accent,
+            selectedLeadingIconColor = fermaColors.accent
         ),
         border = FilterChipDefaults.filterChipBorder(
             enabled = true,
             selected = selected,
-            borderColor = gray_8,
-            selectedBorderColor = green_6
+            borderColor = fermaColors.container(gray_8),
+            selectedBorderColor = fermaColors.foreground(green_6)
         )
     )
 }
@@ -75,7 +75,7 @@ fun CrmBadge(
     Text(
         text = text,
         style = textBold_12,
-        color = color,
+        color = fermaColors.foreground(color),
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
             .background(color.copy(alpha = 0.12f))

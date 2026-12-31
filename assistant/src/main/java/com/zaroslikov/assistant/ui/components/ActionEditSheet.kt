@@ -38,14 +38,12 @@ import com.zaroslikov.assistant.nlu.ParsedCommand
 import com.zaroslikov.assistant.nlu.Units
 import com.zaroslikov.assistant.ui.chat.ActionEditForm
 import com.zaroslikov.assistant.ui.chat.parsedDate
-import com.zaroslikov.assistant.ui.theme.black_2
-import com.zaroslikov.assistant.ui.theme.gray_6
-import com.zaroslikov.assistant.ui.theme.gray_7
-import com.zaroslikov.assistant.ui.theme.green_6
 import com.zaroslikov.assistant.ui.theme.textBold_16
 import com.zaroslikov.assistant.ui.theme.textBold_20
 import com.zaroslikov.assistant.ui.theme.text_16
-import com.zaroslikov.assistant.ui.theme.white
+import com.zaroslikov.desing.theme.fermaColors
+import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.assistant.util.toInputDouble
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.desing.components.FermaDatePickerDialog
@@ -127,7 +125,7 @@ fun ActionEditSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = white
+        containerColor = fermaColors.card
     ) {
         val focusManager = LocalFocusManager.current
         Column(
@@ -139,7 +137,7 @@ fun ActionEditSheet(
                 .navigationBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(text = stringResource(R.string.assistant_edit_title), style = textBold_20, color = black_2)
+            Text(text = stringResource(R.string.assistant_edit_title), style = textBold_20, color = fermaColors.text)
 
             val sentenceKeyboard = KeyboardOptions(capitalization = KeyboardCapitalization.Sentences)
             if (command is ParsedCommand.AddAnimal) {
@@ -264,10 +262,10 @@ fun ActionEditSheet(
                     .height(52.dp),
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(
-                    containerColor = green_6,
-                    contentColor = white,
-                    disabledContainerColor = gray_6,
-                    disabledContentColor = gray_7
+                    containerColor = fermaColors.pick(green_6, fermaColors.accent),
+                    contentColor = fermaColors.onAccent,
+                    disabledContainerColor = fermaColors.control,
+                    disabledContentColor = fermaColors.pick(gray_7, fermaColors.inactive)
                 )
             ) {
                 Text(text = stringResource(R.string.assistant_save), style = textBold_16)
@@ -328,11 +326,11 @@ private fun UnitDropdown(
         ExposedDropdownMenu(
             expanded = expanded,
             onDismissRequest = { expanded = false },
-            containerColor = white
+            containerColor = fermaColors.card
         ) {
             EDIT_UNITS.forEach { unit ->
                 DropdownMenuItem(
-                    text = { Text(text = Units.label(unit), style = text_16, color = black_2) },
+                    text = { Text(text = Units.label(unit), style = text_16, color = fermaColors.text) },
                     onClick = {
                         onSelect(unit)
                         expanded = false

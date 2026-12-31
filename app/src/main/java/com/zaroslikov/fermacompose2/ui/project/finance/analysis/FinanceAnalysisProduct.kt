@@ -14,6 +14,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -49,20 +50,16 @@ import com.zaroslikov.domain.models.enums.FinanceCategory
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.fermacompose2.TopAppBarNewFilter
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.dark
-import com.zaroslikov.desing.theme.error_base
 import com.zaroslikov.desing.theme.ghostly_white
 import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_1
 import com.zaroslikov.desing.theme.green_2
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_9
 import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.theme.marengo
-import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.desing.theme.price_green
 import com.zaroslikov.desing.theme.price_green_2
 import com.zaroslikov.fermacompose2.supportFun.DomainChartPoint
@@ -327,15 +324,15 @@ private fun FinanceAnalysisCard(
                 stringResource(R.string.analysis_screen_total_price_product),
                 modifier = Modifier.weight(1f),
                 style = text_14,
-                color = marengo
+                color = fermaColors.foreground(marengo)
             )
             Text(
                 "${totalPrice.formatNumber()} ${stringResource(suffixPrice.toResId())}",
                 style = text_16,
-                color = black_2
+                color = fermaColors.text
             )
         }
-        HorizontalDivider(thickness = 1.dp, color = gray_6)
+        HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_6, fermaColors.border))
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -352,7 +349,7 @@ private fun FinanceAnalysisCard(
                 )
             }
         }
-        HorizontalDivider(thickness = 1.dp, color = gray_6)
+        HorizontalDivider(thickness = 1.dp, color = fermaColors.pick(gray_6, fermaColors.border))
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -375,7 +372,7 @@ private fun FinanceAnalysisCard(
                     title = it.first,
                     count = it.second,
                     suffixPrice = suffixPrice,
-                    textColor = it.third,
+                    textColor = fermaColors.foreground(it.third),
                 )
             }
         }
@@ -394,7 +391,7 @@ private fun FinanceAnalysisRowCard(
 ) {
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = financeAnalysis.colorBackground
+            containerColor = fermaColors.container(financeAnalysis.colorBackground)
         ),
         shape = RoundedCornerShape(14.dp)
     ) {
@@ -416,13 +413,13 @@ private fun FinanceAnalysisRowCard(
                 Column(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Text(stringResource(financeAnalysis.title), style = text_14, color = black_2)
+                    Text(stringResource(financeAnalysis.title), style = text_14, color = fermaColors.text)
                     Text(
                         totalCount.formatNumber() +
                                 " ${stringResource(suffixCount.toResId())}" + " • " +
                                 "${percent.formatNumber()} %",
                         style = text_12,
-                        color = gray_7
+                        color = fermaColors.secondaryText
                     )
                 }
             }
@@ -434,13 +431,13 @@ private fun FinanceAnalysisRowCard(
                     text = "${financeAnalysis.sign}${totalPrice.formatNumber()} " +
                             stringResource(suffixPrice.toResId()),
                     style = text_16,
-                    color = financeAnalysis.textColor
+                    color = fermaColors.foreground(financeAnalysis.textColor)
                 )
                 Text(
                     text = "${averagePrice.formatNumber()} " +
                             stringResource(suffixPrice.toResId()) + "/" + stringResource(suffixCount.toResId()),
                     style = text_12,
-                    color = gray_7
+                    color = fermaColors.secondaryText
                 )
             }
         }
@@ -462,7 +459,7 @@ private fun FinanceAnalysisRow(
         Text(
             stringResource(title),
             style = text_14,
-            color = marengo,
+            color = fermaColors.foreground(marengo),
             modifier = Modifier.weight(1f)
         )
         Text(
@@ -516,8 +513,8 @@ private fun FinanceCategorySlider(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                CircleShape(financeAnalysisEnum.iconBackground)
-                Text(stringResource(financeAnalysisEnum.title), style = text_14, color = dark)
+                CircleShape(fermaColors.foreground(financeAnalysisEnum.iconBackground))
+                Text(stringResource(financeAnalysisEnum.title), style = text_14, color = fermaColors.foreground(dark))
             }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
@@ -525,18 +522,18 @@ private fun FinanceCategorySlider(
             ) {
                 Text(
                     "${count.formatNumber()} ${stringResource(suffix.toResId())}",
-                    style = text_14, color = black_2
+                    style = text_14, color = fermaColors.text
                 )
                 TextMiniCard(
                     "${percentDouble.formatNumber()}%",
-                    textColor = financeAnalysisEnum.colorTextPercent,
-                    backgroundColor = financeAnalysisEnum.colorBackground
+                    textColor = fermaColors.foreground(financeAnalysisEnum.colorTextPercent),
+                    backgroundColor = fermaColors.container(financeAnalysisEnum.colorBackground)
                 )
             }
         }
         BaseSlider(
             percentFloat = percentFloat,
-            color = financeAnalysisEnum.iconBackground
+            color = fermaColors.foreground(financeAnalysisEnum.iconBackground)
         )
     }
 }
@@ -577,19 +574,19 @@ private fun AnimalProducers(
                         Text(
                             "Корм за период · ${cost.formatNumber()} $money$rate",
                             style = text_14,
-                            color = black_2,
+                            color = fermaColors.text,
                         )
                         Text(
                             "Из них новых начислений · ${total.charged.formatNumber()} $money",
                             style = text_14,
-                            color = black_2,
+                            color = fermaColors.text,
                         )
                     }
                     if (index == visibleList.lastIndex && animalProducer.size > 2)
                         BorderShowAllButton(
                             listSize = animalProducer.size,
-                            textColor = green_2,
-                            borderColor = green_1,
+                            textColor = fermaColors.foreground(green_2),
+                            borderColor = fermaColors.container(green_1),
                             isShowMore = expanded
                         ) { expanded = !expanded }
                 }
@@ -626,8 +623,8 @@ private fun AnimalProducerSlider(
                 Column(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Text(name, style = text_14, color = black_2)
-                    Text(type, style = text_12, color = gray_7)
+                    Text(name, style = text_14, color = fermaColors.text)
+                    Text(type, style = text_12, color = fermaColors.secondaryText)
                 }
             }
             Column(
@@ -637,12 +634,12 @@ private fun AnimalProducerSlider(
                 Text(
                     "${count.formatNumber()} ${stringResource(suffix.toResId())}",
                     style = text_14,
-                    color = black_2
+                    color = fermaColors.text
                 )
                 TextMiniCard(
                     "${percentDouble.formatNumber()}%",
-                    textColor = FinanceAnalysisEnum.SALE.colorTextPercent,
-                    backgroundColor = FinanceAnalysisEnum.SALE.colorBackground
+                    textColor = fermaColors.foreground(FinanceAnalysisEnum.SALE.colorTextPercent),
+                    backgroundColor = fermaColors.container(FinanceAnalysisEnum.SALE.colorBackground)
                 )
             }
         }
@@ -674,8 +671,8 @@ private fun RecyclingProducts(
                     if (index == visibleList.lastIndex && products.size > 3)
                         BorderShowAllButton(
                             listSize = products.size,
-                            textColor = violet_6,
-                            borderColor = violet_5,
+                            textColor = fermaColors.foreground(violet_6),
+                            borderColor = fermaColors.container(violet_5),
                             isShowMore = expanded
                         ) { expanded = !expanded }
                 }
@@ -700,7 +697,7 @@ private fun RecyclingProductSlider(product: RecyclingProduct) {
                     icon = R.drawable.icon_add_product,
                     colorBackground = FinanceAnalysisEnum.RECYCLING.iconBackground
                 )
-                Text(product.title, style = text_14, color = black_2)
+                Text(product.title, style = text_14, color = fermaColors.text)
             }
             Column(
                 verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -709,12 +706,12 @@ private fun RecyclingProductSlider(product: RecyclingProduct) {
                 Text(
                     "${product.count.formatNumber()} ${stringResource(product.suffix.toResId())}",
                     style = text_14,
-                    color = black_2
+                    color = fermaColors.text
                 )
                 TextMiniCard(
                     "${product.percentDouble.formatNumber()}%",
-                    textColor = FinanceAnalysisEnum.RECYCLING.colorTextPercent,
-                    backgroundColor = FinanceAnalysisEnum.RECYCLING.colorBackground
+                    textColor = fermaColors.foreground(FinanceAnalysisEnum.RECYCLING.colorTextPercent),
+                    backgroundColor = fermaColors.container(FinanceAnalysisEnum.RECYCLING.colorBackground)
                 )
             }
         }
@@ -753,8 +750,8 @@ private fun TopBuyers(
                     if (index == visibleList.lastIndex && buyersList.size > 2)
                         BorderShowAllButton(
                             listSize = buyersList.size,
-                            textColor = green_2,
-                            borderColor = green_1,
+                            textColor = fermaColors.foreground(green_2),
+                            borderColor = fermaColors.container(green_1),
                             isShowMore = expanded
                         ) { expanded = !expanded }
                 }
@@ -774,7 +771,7 @@ private fun BuyerCard(
 ) {
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = ghostly_white
+            containerColor = fermaColors.container(ghostly_white)
         ),
         shape = RoundedCornerShape(12.dp)
     ) {
@@ -791,13 +788,13 @@ private fun BuyerCard(
             ) {
                 IconCircleText(
                     number = number.toString(),
-                    colorBackground = violet_5,
-                    colorText = violet_6,
+                    colorBackground = fermaColors.container(violet_5),
+                    colorText = fermaColors.foreground(violet_6),
                 )
                 Column(
                     verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    Text(buyer, style = text_12, color = black_2)
+                    Text(buyer, style = text_12, color = fermaColors.text)
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -806,7 +803,7 @@ private fun BuyerCard(
                         Text(
                             "$countTransaction ${stringResource(R.string.analysis_screen_buy)}",
                             style = text_12,
-                            color = gray_7
+                            color = fermaColors.secondaryText
                         )
                     }
                 }
@@ -815,7 +812,7 @@ private fun BuyerCard(
                 text = "${price.formatNumber()} " +
                         stringResource(priceSuffix.toResId()),
                 style = text_14,
-                color = price_green
+                color = fermaColors.foreground(price_green)
             )
         }
     }
@@ -838,16 +835,17 @@ private fun Chart(
     CardNewWithTitle(
         titleRes = charSelection.titleChar
     ) {
+        val chartColor = fermaColors.foreground(charSelection.iconBackground)
         CustomLineChart(
             values = valuesList,
             labels = labelsList,
-            lineColor = charSelection.iconBackground,
-            pointColor = charSelection.iconBackground,
-            fillColor = charSelection.iconBackground.copy(alpha = 0.25f),
+            lineColor = chartColor,
+            pointColor = chartColor,
+            fillColor = chartColor.copy(alpha = 0.25f),
             suffix = stringResource(suffix.toResId()),
             modifier = Modifier
                 .fillMaxWidth()
-                .background(Color.White)
+                .background(fermaColors.card)
                 .padding(bottom = 20.dp)
         )
         // Равные сегменты по самой широкой подписи, на узком экране доступна прокрутка.
@@ -873,21 +871,22 @@ private fun TransactionSection(
     Column(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Row(
+        FlowRow(
             modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
+            itemVerticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
                 text = stringResource(title),
                 style = text_16,
-                color = black_2
+                color = fermaColors.text
             )
             TextMiniCard(
                 "${transactionList.size} " +
                         stringResource(R.string.analysis_screen_entries),
-                textColor = green_9,
-                backgroundColor = price_green_2
+                textColor = fermaColors.foreground(green_9),
+                backgroundColor = fermaColors.container(price_green_2)
             )
         }
         Column(
@@ -928,10 +927,10 @@ private fun TransitionCard(
     val priceFinal = priceAll ?: price
     val categoryNoNull = category ?: stringResource(R.string.support_text_no_category)
     val (colorPrice, positive) = when (categoryFinance) {
-        FinanceCategory.SALE -> price_green to "+"
-        FinanceCategory.OWN_NEED -> orang_2 to ""
-        FinanceCategory.RECYCLING -> violet_6 to ""
-        else -> error_base to "-"
+        FinanceCategory.SALE -> fermaColors.foreground(price_green) to "+"
+        FinanceCategory.OWN_NEED -> fermaColors.warning to ""
+        FinanceCategory.RECYCLING -> fermaColors.foreground(violet_6) to ""
+        else -> fermaColors.error to "-"
     }
     val dateList = date.split("-")
     CardFieldNew(
@@ -943,8 +942,8 @@ private fun TransitionCard(
         ) {
             IconTransaction2(
                 icon = categoryFinance.toTransactionDrawRes(),
-                boxColor = categoryFinance.toColorIconBorderSecond(),
-                iconColor = categoryFinance.toColorIconSecond()
+                boxColor = fermaColors.container(categoryFinance.toColorIconBorderSecond()),
+                iconColor = fermaColors.foreground(categoryFinance.toColorIconSecond())
             )
             Column(
                 horizontalAlignment = Alignment.Start,
@@ -979,7 +978,7 @@ private fun TransitionCard(
                         IconAndTextNew(
                             iconRes = R.drawable.baseline_pets_24,
                             valueString = it,
-                            iconColor = grey
+                            iconColor = fermaColors.inactive
                         )
                     }
                     price?.let {
@@ -988,7 +987,7 @@ private fun TransitionCard(
                             valueString = "${it.formatNumber()} " +
                                     "${stringResource(priceSuffix.toResId())}/" +
                                     stringResource(suffix.toResId()),
-                            iconColor = grey
+                            iconColor = fermaColors.inactive
                         )
                     }
                     if (FinanceCategory.SALE == categoryFinance)
@@ -996,12 +995,12 @@ private fun TransitionCard(
                             iconRes = R.drawable.baseline_person_24,
                             valueString = buyer
                                 ?: stringResource(R.string.animal_card_screen_sale_note_no_buyer),
-                            iconColor = grey
+                            iconColor = fermaColors.inactive
                         )
                     IconAndTextNew(
                         iconRes = DesingR.drawable.baseline_calendar_month_24,
                         valueString = "${dateList[2]} ${stringResource(monthToResString2(dateList[1].toInt()))} ${dateList[0]}",
-                        iconColor = grey
+                        iconColor = fermaColors.inactive
                     )
                 }
             }

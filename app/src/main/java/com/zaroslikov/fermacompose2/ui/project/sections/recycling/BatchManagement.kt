@@ -13,10 +13,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.table.DomainRecyclingProduct
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_3
@@ -115,10 +115,10 @@ private fun ProductLabel(product: DomainRecyclingProduct) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         ProcessingIcon()
         Column(Modifier.weight(1f)) {
-            Text(product.title, fontSize = 15.sp, color = black_2, fontWeight = FontWeight.Bold)
-            if (processingCompact()) Text(product.quantityLabel(), fontSize = 15.sp, color = marengo)
+            Text(product.title, fontSize = 15.sp, color = fermaColors.text, fontWeight = FontWeight.Bold)
+            if (processingCompact()) Text(product.quantityLabel(), fontSize = 15.sp, color = fermaColors.foreground(marengo))
         }
-        if (!processingCompact()) Text(product.quantityLabel(), fontSize = 15.sp, color = black_2)
+        if (!processingCompact()) Text(product.quantityLabel(), fontSize = 15.sp, color = fermaColors.text)
     }
 }
 
@@ -132,12 +132,14 @@ internal fun ConfirmRemoval(
         FormHeader(if (dispose) "Списать в утиль?" else "Удалить партию?", "Партия № ${batch.recycling.id}", onBack)
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(Modifier.fillMaxWidth().background(if (dispose) orang_3 else red_3, RoundedCornerShape(14.dp)).padding(14.dp)) {
+            val background = fermaColors.container(if (dispose) orang_3 else red_3)
+            Column(Modifier.fillMaxWidth().background(background, RoundedCornerShape(14.dp)).padding(14.dp)) {
                 Text(if (dispose) "Остановить переработку" else "Отменить создание партии",
-                    color = if (dispose) orang_6 else red_1, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                    color = fermaColors.foreground(if (dispose) orang_6 else red_1),
+                    fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 Text(if (dispose) "Сырьё не вернётся на склад. Партия останется в истории."
                     else "Партия и связанные с ней записи будут удалены. Это действие нельзя отменить.",
-                    color = dark, fontSize = 14.sp, lineHeight = 19.sp)
+                    color = fermaColors.foreground(dark), fontSize = 14.sp, lineHeight = 19.sp)
             }
             WizardHeading(if (dispose) "Спишется в утиль" else "Вернётся на склад")
             batch.ingredients.forEach { BatchLine(it.title, it.rawLabel(), origin = it.productOrigin ?: ProductOrigin.ADD) }

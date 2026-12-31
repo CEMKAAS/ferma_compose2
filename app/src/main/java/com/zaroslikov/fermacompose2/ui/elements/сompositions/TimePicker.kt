@@ -12,9 +12,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_shamrock
 import com.zaroslikov.desing.components.AlertDialogStandard
@@ -33,7 +33,7 @@ fun TimePicker(time: String, onDismiss: (() -> Unit)? = null, showDialog: (Strin
     AlertDialogStandard(
         titleRes = R.string.time_picker_title,
         iconRes = R.drawable.baseline_access_time_24,
-        titleBackgroundColor = ghostly_white,
+        titleBackgroundColor = fermaColors.pick(ghostly_white, fermaColors.control),
         onDismissRequest = { onDismiss?.invoke() ?: showDialog(time) },
         onClick = { showDialog(formatterTime(timeState.hour, timeState.minute)) },
         colors = listOf(green_6, green_shamrock),
@@ -47,8 +47,8 @@ fun TimePicker(time: String, onDismiss: (() -> Unit)? = null, showDialog: (Strin
         ) {
             TimePicker(
                 state = timeState, colors = TimePickerDefaults.colors().copy(
-                    clockDialColor = gray_6,
-                    containerColor = ghostly_white
+                    clockDialColor = fermaColors.control,
+                    containerColor = fermaColors.pick(ghostly_white, fermaColors.card)
                 )
             )
         }

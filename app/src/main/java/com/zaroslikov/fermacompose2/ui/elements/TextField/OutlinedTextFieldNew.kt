@@ -62,12 +62,10 @@ import com.zaroslikov.desing.components.feature.formatFieldDate
 import com.zaroslikov.desing.components.keyboardOptionsNext
 import com.zaroslikov.desing.components.keyboardOptionsNextNumber
 import com.zaroslikov.desing.theme.dark
-import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.text_16
-import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.domain.models.dto.add.TitleAndSuffixDomain
 import com.zaroslikov.domain.models.dto.animal.AnimalForAddDomain
 import com.zaroslikov.domain.models.dto.shared.DomainTitleSuffixCategory
@@ -195,7 +193,7 @@ fun OutlinedNumberNew(
     isError: Boolean = false,
     @DrawableRes drawableRes: Int? = null,
     @DrawableRes drawableRes2: Int? = null,
-    drawableColor2: Color = Color(0xFF9A9A9A),
+    drawableColor2: Color = fermaColors.pick(Color(0xFF9A9A9A), fermaColors.inactive),
     @StringRes intRes: Int? = R.string.outlined_text_field_quantity,
     @StringRes intResSup: Int = R.string.support_text_product,
     @StringRes intResError: Int = DesingR.string.error_missing_quantity,
@@ -680,7 +678,7 @@ fun OutlinedTextCountAnimalNew(
                 )
             } ?: stringResource(R.string.support_text_count_sale_no_animals),
             style = text_14,
-            color = gray_7
+            color = fermaColors.secondaryText
         )
     }
 
@@ -1045,7 +1043,7 @@ fun OutlinedTextTitleSaleNew(
                     onValueChange = { text -> onValueChange(text) },
                     onClear = if (isMore) null else clearSelection,
                     leadingIconRes2 = if (checked) null else category?.toDrawRes(),
-                    leadingIconColor2 = category?.toColorList() ?: ProductOrigin.ADD.toColorList(),
+                    leadingIconColor2 = fermaColors.foreground(category?.toColorList() ?: ProductOrigin.ADD.toColorList()),
                     labelIntRes = R.string.outlined_text_product,
                     isError = isErrorTitle, isErrorSlash = isErrorSlash,
                     intResSup = if (checked) R.string.is_empty_2 else intResSup,
@@ -1107,7 +1105,7 @@ fun OutlinedWriteOffStatus(
                 ),
                 onValueChange = { },
                 leadingIconRes2 = if (checked) null else statusList[selectedItemIndex].first,
-                leadingIconColor2 = if (selectedItemIndex == 0) violet_1 else error_base,
+                leadingIconColor2 = if (selectedItemIndex == 0) fermaColors.purple else fermaColors.error,
                 labelIntRes = R.string.outlined_text_status_write_off,
                 intResSup = if (checked) R.string.is_empty_2 else R.string.support_text_product,
                 readOnly = true,
@@ -1154,7 +1152,7 @@ fun OutlinedTextSexNew(
                 value = stringResource(statusList[selectedItemIndex].second),
                 onValueChange = { },
                 leadingIconRes2 = statusList[selectedItemIndex].first,
-                leadingIconColor2 = if (selectedItemIndex == 0) violet_1 else error_base,
+                leadingIconColor2 = if (selectedItemIndex == 0) fermaColors.purple else fermaColors.error,
                 labelIntRes = R.string.outlined_text_sex,
                 intResSup = R.string.support_text_sex_animals,
                 readOnly = true,
@@ -1244,7 +1242,7 @@ fun OutlinedTextAnimalTypeNew(
                 modifier = it.first,
                 leadingIconRes = R.drawable.baseline_pets_24,
                 leadingIconRes2 = systemIcon?.drawableRes,
-                leadingIconColor2 = Color(0xFF6A7282),
+                leadingIconColor2 = fermaColors.secondaryText,
                 isError = isError,
                 intResError = intResError,
                 keyboardOptions = keyboardOptionsNext(),
@@ -1339,12 +1337,12 @@ fun OutlinedSwitch(
                     Icon(
                         painter = painterResource(leadingIconRes), contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = Color(0xFF6A7282)
+                        tint = fermaColors.secondaryText
                     )
                     Text(
                         text = stringResource(labelIntRes),
                         style = text_16,
-                        color = dark
+                        color = fermaColors.foreground(dark)
                     )
                     if (infoRes != null)
                         TooltipBox(
@@ -1359,7 +1357,7 @@ fun OutlinedSwitch(
                                     .size(18.dp)
                                     .clip(CircleShape)
                                     .clickable { scope.launch { tooltipState.show() } },
-                                tint = gray_7
+                                tint = fermaColors.secondaryText
                             )
                         }
                 }
@@ -1372,7 +1370,7 @@ fun OutlinedSwitch(
                 Text(
                     text = stringResource(supportingText),
                     style = text_12,
-                    color = gray_7,
+                    color = fermaColors.secondaryText,
                     lineHeight = 20.sp
                 )
         }

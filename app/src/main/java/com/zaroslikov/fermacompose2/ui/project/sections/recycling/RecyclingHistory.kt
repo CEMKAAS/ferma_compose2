@@ -15,7 +15,6 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -23,7 +22,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_3
 import com.zaroslikov.desing.theme.orang_6
@@ -51,7 +50,7 @@ internal fun RecyclingHistory(items: List<RecyclingItem>, onOpen: (Long) -> Unit
         }.sortedByDescending { it.historyMoment() }.groupBy { it.historyMoment()?.toLocalDate() }
     }
 
-    Column(Modifier.fillMaxSize().background(Color.White)) {
+    Column(Modifier.fillMaxSize().background(fermaColors.background)) {
         ProcessingHeader("История переработки", onBack)
         FermaSegmentedButtons(
             options = listOf("Завершённые", "Прерванные"),
@@ -62,7 +61,7 @@ internal fun RecyclingHistory(items: List<RecyclingItem>, onOpen: (Long) -> Unit
         )
         if (sections.isEmpty()) {
             Box(Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
-                Text(if (interrupted) "Нет прерванных партий" else "Нет завершённых партий", color = marengo)
+                Text(if (interrupted) "Нет прерванных партий" else "Нет завершённых партий", color = fermaColors.foreground(marengo))
             }
         } else {
             key(interrupted) {
@@ -76,7 +75,7 @@ internal fun RecyclingHistory(items: List<RecyclingItem>, onOpen: (Long) -> Unit
                                 date?.format(historyDate)?.replaceFirstChar { it.titlecase() }
                                     ?: "Дата прерывания неизвестна",
                                 Modifier.padding(top = 8.dp).semantics { heading() },
-                                fontWeight = FontWeight.Bold, color = black_2, fontSize = 16.sp
+                                fontWeight = FontWeight.Bold, color = fermaColors.text, fontSize = 16.sp
                             )
                         }
                         items(batches, key = { it.recycling.id }) { batch ->
@@ -91,26 +90,26 @@ internal fun RecyclingHistory(items: List<RecyclingItem>, onOpen: (Long) -> Unit
 
 @Composable
 private fun HistoryCard(batch: RecyclingItem, interrupted: Boolean, onOpen: () -> Unit) {
-    val tint = if (interrupted) orang_6 else ProcessingGreen
+    val tint = if (interrupted) fermaColors.foreground(orang_6) else processingAccent
     ProcessingCard(Modifier.fillMaxWidth(), onClick = onOpen) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Icon(
                     if (interrupted) Icons.Outlined.DeleteOutline else Icons.Outlined.CheckCircle, null,
-                    Modifier.size(36.dp).background(if (interrupted) orang_3 else ProcessingMint, RoundedCornerShape(12.dp))
+                    Modifier.size(36.dp).background(if (interrupted) fermaColors.container(orang_3) else ProcessingMint, RoundedCornerShape(12.dp))
                         .padding(8.dp), tint = tint
                 )
                 BatchProductRows(batch.products, Modifier.weight(1f), history = true)
-                Icon(Icons.Outlined.ChevronRight, null, tint = marengo, modifier = Modifier.size(18.dp))
+                Icon(Icons.Outlined.ChevronRight, null, tint = fermaColors.foreground(marengo), modifier = Modifier.size(18.dp))
             }
             val status = if (interrupted) "Прервана" else "На складе"
             val label = batch.historyMoment()?.let { "$status · ${it.format(historyTime)}" } ?: status
             val number = "Партия № ${batch.recycling.id}"
             if (processingCompact()) {
-                Text(number, color = marengo, fontSize = 12.sp)
+                Text(number, color = fermaColors.foreground(marengo), fontSize = 12.sp)
                 Text(label, color = tint, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
             } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(number, Modifier.weight(1f), color = marengo, fontSize = 12.sp)
+                Text(number, Modifier.weight(1f), color = fermaColors.foreground(marengo), fontSize = 12.sp)
                 Text(label, color = tint, fontWeight = FontWeight.SemiBold, fontSize = 12.sp)
             }
         }

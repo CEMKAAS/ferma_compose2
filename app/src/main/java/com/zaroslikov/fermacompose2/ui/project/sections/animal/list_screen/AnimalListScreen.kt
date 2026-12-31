@@ -48,6 +48,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.rememberAsyncImagePainter
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.animal.breed.DomainAnimalBreed
 import com.zaroslikov.domain.models.enums.AnimalSpecies
 import com.zaroslikov.domain.models.enums.AppIcon
@@ -69,13 +70,11 @@ import androidx.compose.ui.graphics.StrokeCap
 import com.zaroslikov.desing.theme.animal_2
 import com.zaroslikov.desing.theme.animal_3
 import com.zaroslikov.desing.theme.dark
-import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_g_3
 import com.zaroslikov.desing.theme.green_g_4
 import com.zaroslikov.desing.theme.grey
 import com.zaroslikov.desing.theme.marengo
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.animalCard.ArchivePregnancyDialog
 import com.zaroslikov.desing.components.BorderCard
 import com.zaroslikov.desing.components.CardClips
@@ -129,7 +128,7 @@ fun AnimalListScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val listState = key(state.isArchive) { rememberLazyListState() }
     val colors = listOf(animal_1, animal_2)
-    val primeColor = animal_2
+    val primeColor = fermaColors.foreground(animal_2)
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -150,7 +149,7 @@ fun AnimalListScreen(
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    TemplateFab(iconRes = R.drawable.ic_herd, color = colors.first()) {
+                    TemplateFab(iconRes = R.drawable.ic_herd, color = fermaColors.foreground(colors.first())) {
                         viewModel.onIntent(AnimalListIntent.OpenMergeSheet(true))
                     }
                     NeonGlowFab(colors = colors) {
@@ -240,7 +239,7 @@ private fun WarningDeleteAnimalBottomSheet(
             Text(
                 text = stringResource(R.string.pregnancy_delete_history_warning),
                 style = text_14,
-                color = red_14
+                color = fermaColors.foreground(red_14)
             )
     }
 }
@@ -455,8 +454,8 @@ private fun AnimalContainer(
             support = R.string.message_no_data_message_support_animals_archive,
             icon = DesingR.drawable.baseline_archive_24
         ),
-        iconColor = animal_1,
-        backgroundColor = animal_3,
+        iconColor = fermaColors.foreground(animal_1),
+        backgroundColor = fermaColors.container(animal_3),
         isArchive = isArchiveProject,
         bottomContentPadding = TWO_FAB_BOTTOM_PADDING
     )
@@ -514,7 +513,7 @@ fun AnimalCard(
                                     style = text_14,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
-                                    color = marengo,
+                                    color = fermaColors.foreground(marengo),
                                     modifier = Modifier.weight(1f, fill = false)
                                 )
                                 if (animal.sex != null) {
@@ -523,12 +522,12 @@ fun AnimalCard(
                                 }
                                 if (animal.isArchive)
                                     CardClips(
-                                        colorBackground = gray_6,
-                                        colorBorder = gray_8,
-                                        colorText = marengo,
+                                        colorBackground = fermaColors.control,
+                                        colorBorder = fermaColors.pick(gray_8, fermaColors.border),
+                                        colorText = fermaColors.foreground(marengo),
                                         value = stringResource(R.string.alert_dialog_info_archive_animal),
                                         icon = DesingR.drawable.baseline_archive_24,
-                                        colorIcon = marengo
+                                        colorIcon = fermaColors.foreground(marengo)
                                     )
                             }
                             // Порода необязательна — строка только если указана
@@ -539,12 +538,12 @@ fun AnimalCard(
                         // Видно в поиске и архиве: животное состоит в сборной группе
                         if (animal.herdName != null)
                             CardClips(
-                                colorBackground = green_g_3,
-                                colorBorder = green_g_4,
-                                colorText = dark,
+                                colorBackground = fermaColors.container(green_g_3),
+                                colorBorder = fermaColors.pick(green_g_4, fermaColors.border),
+                                colorText = fermaColors.foreground(dark),
                                 value = stringResource(R.string.animal_group_member_of, animal.herdName),
                                 icon = R.drawable.ic_herd,
-                                colorIcon = animal_1
+                                colorIcon = fermaColors.foreground(animal_1)
                             )
                     }
                     if (!isArchive)
@@ -571,7 +570,7 @@ fun AnimalBreedText(breed: String) {
     Text(
         text = breed,
         style = text_12,
-        color = gray_7,
+        color = fermaColors.secondaryText,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis
     )
@@ -623,12 +622,12 @@ fun AnimalParameter(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
-                    stringResource(titleParameter), color = grey, style = text_12,
+                    stringResource(titleParameter), color = fermaColors.inactive, style = text_12,
                     overflow = TextOverflow.Ellipsis, maxLines = 1,
                 )
                 if (trailingValue == null)
                     Text(
-                        text = parameter, color = dark, maxLines = 1, style = text_12,
+                        text = parameter, color = fermaColors.foreground(dark), maxLines = 1, style = text_12,
                         overflow = TextOverflow.Ellipsis
                     )
                 else Row(
@@ -636,7 +635,7 @@ fun AnimalParameter(
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     Text(
-                        text = parameter, color = dark, maxLines = 1, style = text_12,
+                        text = parameter, color = fermaColors.foreground(dark), maxLines = 1, style = text_12,
                         overflow = TextOverflow.Ellipsis
                     )
                     trailingValue()
@@ -647,7 +646,7 @@ fun AnimalParameter(
             Icon(
                 painterResource(R.drawable.outline_keyboard_arrow_right_24),
                 contentDescription = null,
-                tint = grey
+                tint = fermaColors.inactive
             )
     }
 }
@@ -694,7 +693,7 @@ fun IconAnimal(
             .border(
                 width = 4.dp,
                 shape = CircleShape,
-                color = Color.White
+                color = fermaColors.card
             ),
         contentAlignment = Alignment.Center
     ) {
@@ -730,7 +729,7 @@ fun PregnancyRingIcon(
         icon()
         return
     }
-    val accent = progress.accentColor()
+    val accent = fermaColors.foreground(progress.accentColor())
     Box(
         modifier = Modifier.size(ringSize),
         contentAlignment = Alignment.Center
@@ -739,7 +738,7 @@ fun PregnancyRingIcon(
             progress = { progress.fraction },
             modifier = Modifier.size(ringSize),
             color = accent,
-            trackColor = gray_4,
+            trackColor = fermaColors.container(gray_4),
             strokeWidth = strokeWidth,
             strokeCap = StrokeCap.Round,
             gapSize = 0.dp

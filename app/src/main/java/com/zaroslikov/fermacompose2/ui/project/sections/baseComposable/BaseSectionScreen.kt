@@ -19,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.base.intent.QrCodeIntent
 import com.zaroslikov.fermacompose2.base.intent.TemplateIntent
 import com.zaroslikov.fermacompose2.base.state.SectionState
@@ -117,8 +118,8 @@ fun BaseSectionScreen(
                 },
                 onDeleteClick = { onTemplateIntent(TemplateIntent.DeleteTemplate) },
                 templateItem = state.templatesState.templateToDelete,
-                iconColor = state.ui.colors.first(),
-                iconBorderColor = ghostly_white,
+                iconColor = fermaColors.foreground(state.ui.colors.first()),
+                iconBorderColor = fermaColors.container(ghostly_white),
             )
 
         if (state.bottomSheetState.isOpenTemplates)
@@ -126,8 +127,8 @@ fun BaseSectionScreen(
                 list = state.templatesState.templatesList,
                 iconRes = state.ui.iconRes,
                 colors = state.ui.colors,
-                iconColor = state.ui.colors.first(),
-                iconBorderColor = ghostly_white,
+                iconColor = fermaColors.foreground(state.ui.colors.first()),
+                iconBorderColor = fermaColors.container(ghostly_white),
                 onSetPinnedClick = {
                     onTemplateIntent(TemplateIntent.SetPinOfTemplateClick(it))
                 },
@@ -169,7 +170,7 @@ private fun GroupButtonFabs(
         verticalArrangement = Arrangement.spacedBy(12.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        TemplateFab(color = colors.first()) { onTemplateClick() }
+        TemplateFab(color = fermaColors.foreground(colors.first())) { onTemplateClick() }
         NeonGlowFab(
             colors = colors,
             onClick = onClick,

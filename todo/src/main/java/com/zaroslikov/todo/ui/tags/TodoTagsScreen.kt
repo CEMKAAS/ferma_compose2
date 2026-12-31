@@ -17,6 +17,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.todo.ui.base.TodoSnackbarHost
 import com.zaroslikov.todo.ui.base.showTodoMessage
 import androidx.compose.material3.SnackbarHostState
@@ -41,8 +42,6 @@ import com.zaroslikov.desing.components.feature.FermaConfirmDialog
 import com.zaroslikov.desing.components.feature.FermaEmptyState
 import com.zaroslikov.desing.components.feature.FermaFab
 import com.zaroslikov.desing.components.feature.FermaTopBar
-import com.zaroslikov.desing.theme.black_2
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.textBold_16
 import com.zaroslikov.todo.R
@@ -88,7 +87,7 @@ fun TodoTagsScreen(
         val modifier = Modifier.padding(innerPadding)
         when {
             state.isLoading -> Box(modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                CircularProgressIndicator(color = green_6)
+                CircularProgressIndicator(color = fermaColors.foreground(green_6))
             }
 
             state.tags.isEmpty() -> FermaEmptyState(
@@ -158,7 +157,7 @@ private fun TodoTagRow(
             Text(
                 text = tag.title,
                 style = textBold_16,
-                color = black_2,
+                color = fermaColors.text,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
@@ -167,14 +166,14 @@ private fun TodoTagRow(
                 Icon(
                     imageVector = Icons.Rounded.Edit,
                     contentDescription = stringResource(R.string.todo_edit_short),
-                    tint = gray_7
+                    tint = fermaColors.secondaryText
                 )
             }
             IconButton(onClick = onDelete) {
                 Icon(
                     imageVector = Icons.Rounded.DeleteOutline,
                     contentDescription = stringResource(R.string.todo_delete),
-                    tint = gray_7
+                    tint = fermaColors.secondaryText
                 )
             }
         }

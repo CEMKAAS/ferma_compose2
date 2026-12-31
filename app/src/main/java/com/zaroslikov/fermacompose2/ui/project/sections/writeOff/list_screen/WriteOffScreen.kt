@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.models.enums.supportUi.TypeProduct
@@ -54,7 +55,6 @@ import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.WarningC
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.EntryBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.Page
 import com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.BaseSectionScreen
-import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.violet_3
 import com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.recycling.OutlinedWriteOffType
 import com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingDeleteBottomSheet
@@ -84,7 +84,7 @@ fun WriteOffScreen(
 
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = state.ui.colors
-    val primeColor = violet_1
+    val primeColor = fermaColors.purple
     val priceSuffix = state.settings.currencySuffix
     val iconRes = state.ui.iconRes
 
@@ -147,7 +147,7 @@ fun WriteOffScreen(
             if (state.bottomSheetState.isOpenProductDelete)
                 WarningDeleteWriteOffBottomSheet(
                     state = state.productDetail,
-                    color = colors.first(),
+                    color = fermaColors.foreground(colors.first()),
                     priceSuffix = priceSuffix,
                     onDismissRequest = {
                         viewModel.onIntent(WriteOffListIntent.OpenBottomSheetDelete(null))
@@ -197,7 +197,7 @@ internal fun WriteOffEntrySheets(
                 itemCard = {
                     RecyclingRawCards(
                         recycling = recycling,
-                        color = violet_1,
+                        color = fermaColors.purple,
                         priceSuffix = state.settings.currencySuffix
                     )
                 }
@@ -271,8 +271,8 @@ private fun WriteOffDetailBottomSheet(
             statusWriteOff = state.status,
             isFeedWriteOff = state.id in journal.feedIds,
             animalCountId = state.animalCountId,
-            iconColor = violet_1,
-            boxColor = Color(0xFFFAF5FF),
+            iconColor = fermaColors.purple,
+            boxColor = fermaColors.container(violet_3),
             colors = colors,
             isArchive = isArchive || journal.isFeedLinked(state.id),
             onUpdateClick = { onIntent(WriteOffListIntent.OpenBottomSheetEntry(true, state.id)) },
@@ -364,7 +364,7 @@ internal fun WriteOffContainer(
     val feedOnly = state.feedOnly
     val query = state.searchState.searchQuery
     val iconRes = state.ui.iconRes
-    val color = violet_1
+    val color = fermaColors.purple
     InventoryBody(
         listState = listState,
         modifier = modifier,
@@ -431,7 +431,7 @@ internal fun WriteOffContainer(
                 pieces = item.pieces,
                 rowCount = item.rowCount,
                 icon = iconRes,
-                colorSecondary = violet_3,
+                colorSecondary = fermaColors.container(violet_3),
                 onClick = { onIntent(WriteOffListIntent.LoadDataForDetailNomenclatura(item.title)) })
         },
         detailEmptyState = if (feedOnly) EmptyState(
@@ -444,8 +444,8 @@ internal fun WriteOffContainer(
             support = if (state.isNotProduction) null else R.string.message_no_data_message_write_off_support,
             icon = iconRes
         ),
-        iconColor = violet_1,
-        backgroundColor = violet_3,
+        iconColor = fermaColors.purple,
+        backgroundColor = fermaColors.container(violet_3),
         isArchive = state.isArchive
     )
 }

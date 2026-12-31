@@ -17,6 +17,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil3.compose.rememberAsyncImagePainter
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.ghostly_white
 import com.zaroslikov.domain.models.enums.AppIcon
 import com.zaroslikov.fermacompose2.ui.elements.icon.drawableRes
@@ -39,17 +40,18 @@ fun ProjectIcon(
     val colorFilter = when {
         isArchive && imagePath != null -> ColorFilter.tint(Color.Gray, BlendMode.Saturation)
         isArchive && imagePath == null -> ColorFilter.tint(Color.Gray, BlendMode.SrcIn)
+        imagePath == null && fermaColors.isDark -> ColorFilter.tint(fermaColors.text)
         else -> null
     }
 
-    val color = if (isArchive) ghostly_white else color
+    val background = if (isArchive) fermaColors.container(ghostly_white) else fermaColors.container(color)
 
     val shape = RoundedCornerShape(10.dp)
     Box(
         modifier = modifier
             .size(sizeCard)
             .clip(shape)
-            .background(color = color, shape = shape),
+            .background(color = background, shape = shape),
         contentAlignment = Alignment.Center
     ) {
         Image(

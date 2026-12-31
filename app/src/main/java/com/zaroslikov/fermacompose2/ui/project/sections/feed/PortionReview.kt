@@ -17,6 +17,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.repository.*
 import com.zaroslikov.fermacompose2.supportFun.toDrawRes
@@ -79,7 +80,7 @@ internal fun PortionSummary(
 
 @Composable
 private fun SummaryIcon(kind: FeedKind, wheat: Boolean, iconRes: Int? = null) {
-    Box(Modifier.size(36.dp).background(Color.White, FeedShape), contentAlignment = Alignment.Center) {
+    Box(Modifier.size(36.dp).background(fermaColors.card, FeedShape), contentAlignment = Alignment.Center) {
         if (iconRes != null) Icon(painterResource(iconRes), null, Modifier.size(20.dp), tint = kind.tint)
         else if (wheat) WheatIcon(kind.tint)
         else Icon(kind.icon, null, Modifier.size(19.dp), tint = kind.tint)

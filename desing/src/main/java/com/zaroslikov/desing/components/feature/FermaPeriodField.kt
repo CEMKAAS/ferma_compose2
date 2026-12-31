@@ -18,18 +18,19 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.text_16
 
 /** Весь ряд открывает одно меню. Владелец передаёт его якорь через [modifier]. */
 @Composable
 fun FermaPeriodField(value: String, modifier: Modifier = Modifier) {
-    val outline = Color(0xFFD6E1E2)
-    val content = Color(0xFF18282D)
+    val outline = fermaColors.pick(Color(0xFFD6E1E2), fermaColors.border)
+    val content = fermaColors.pick(Color(0xFF18282D), fermaColors.text)
     Row(
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 48.dp)
-            .background(Color(0xFFF8FAFB), FieldStyle.shape)
+            .background(fermaColors.pick(Color(0xFFF8FAFB), fermaColors.control), FieldStyle.shape)
             .border(1.dp, outline, FieldStyle.shape)
             .padding(end = 13.dp),
         verticalAlignment = Alignment.CenterVertically,

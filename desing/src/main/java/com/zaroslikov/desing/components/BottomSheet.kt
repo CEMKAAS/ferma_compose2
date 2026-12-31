@@ -27,11 +27,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.dimensionResource
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.textBold_20
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.white
@@ -47,7 +48,7 @@ fun BaseBottomSheet(
     title: String? = null,
     supText: String? = null,
     @DrawableRes iconRes: Int? = null,
-    colors: List<Color> = listOf(white, white),
+    colors: List<Color> = List(2) { fermaColors.pick(white, fermaColors.control) },
     isScroll: Boolean = true,
     skipPartiallyExpanded: Boolean = true,
     onDismissRequest: () -> Unit,
@@ -92,10 +93,11 @@ fun BaseBottomSheet(
                                 ) {
                                     TextLine(
                                         valueString = title,
-                                        textStyle = textBold_20
+                                        textStyle = textBold_20,
+                                        maxLines = if (LocalDensity.current.fontScale > 1.3f) 3 else 1
                                     )
                                     supText?.let {
-                                        Text(it, style = text_12, color = gray_7)
+                                        Text(it, style = text_12, color = fermaColors.secondaryText)
                                     }
                                 }
                             }
@@ -110,7 +112,7 @@ fun BaseBottomSheet(
                     HorizontalDivider(
                         modifier = Modifier.fillMaxWidth(),
                         thickness = 1.dp,
-                        color = gray_6
+                        color = fermaColors.pick(gray_6, fermaColors.border)
                     )
                 }
                 Column(

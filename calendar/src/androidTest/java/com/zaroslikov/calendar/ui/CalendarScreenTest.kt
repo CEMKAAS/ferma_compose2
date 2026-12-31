@@ -7,12 +7,18 @@ import android.view.inspector.WindowInspector
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -25,6 +31,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsOff
 import androidx.compose.ui.test.assertIsOn
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasClickAction
@@ -40,13 +47,18 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.test.platform.app.InstrumentationRegistry
+import com.zaroslikov.desing.theme.FermaCompose2Theme
+import com.zaroslikov.desing.theme.tertiaryLight
 import com.zaroslikov.calendar.domain.CalendarDraft
 import com.zaroslikov.calendar.domain.CalendarEvent
 import com.zaroslikov.calendar.domain.CalendarEventKind
@@ -75,6 +87,81 @@ class CalendarScreenTest {
         date = taskDate,
         task = CalendarTask(CalendarTaskSource.TODO, 1, false)
     )
+
+    @Test
+    fun selectedDayKeepsItsEventsAcrossThemeChanges() {
+        var dark by mutableStateOf(false)
+        var state by mutableStateOf(CalendarState(today = today, events = listOf(task)))
+        compose.setContent {
+            FermaCompose2Theme(darkTheme = dark) {
+                CalendarContent(state, navigateBack = {}, onIntent = { intent ->
+                    if (intent is CalendarIntent.SelectDate) state = state.copy(selectedDate = intent.date)
+                })
+            }
+        }
+        day(taskDate).performClick()
+        fun checkSelectedDay(expected: Color) {
+            val selected = day(taskDate).assertIsSelected()
+            // На первом кадре после нажатия поверх заливки ещё виден эффект касания.
+            compose.waitUntil(timeoutMillis = 5_000) {
+                val pixels = selected.captureToImage().toPixelMap()
+                val matches = (0 until pixels.height step 3).sumOf { y ->
+                    (0 until pixels.width step 3).count { x -> pixels[x, y].toArgb() == expected.toArgb() }
+                }
+                matches * 9 > pixels.width * pixels.height / 20
+            }
+            compose.onNodeWithText(task.title).assertIsDisplayed()
+        }
+        checkSelectedDay(tertiaryLight)
+        compose.runOnIdle { dark = true }
+        checkSelectedDay(Color(0xFF5EE9B5))
+        compose.runOnIdle { dark = false }
+        checkSelectedDay(tertiaryLight)
+    }
+
+    @Test
+    fun selectedTodayAndTitleFitAtDoubleFontScaleOnNarrowScreen() {
+        val lastDay = LocalDate.of(2026, 12, 31)
+        compose.setContent {
+            val density = Density(LocalDensity.current.density, fontScale = 2f)
+            CompositionLocalProvider(LocalDensity provides density) {
+                FermaCompose2Theme(darkTheme = true) {
+                    Box(Modifier.width(320.dp)) {
+                        CalendarContent(CalendarState(today = lastDay), navigateBack = {}, onIntent = {})
+                    }
+                }
+            }
+        }
+
+        fun assertFits(text: String) {
+            val layouts = mutableListOf<TextLayoutResult>()
+            compose.onNodeWithText(text, useUnmergedTree = true)
+                .assertIsDisplayed()
+                .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+            val layout = layouts.single()
+            val width = layout.size.width.toFloat()
+            // Для обычного Text семантика пересоздаёт абзац на всю доступную ширину.
+            // Поэтому вместо didOverflowWidth сравниваем с узлом саму строку и каждый символ.
+            val left = layout.getLineLeft(0)
+            val right = layout.getLineRight(0)
+            val diagnostic = "«$text», ширина узла $width, ширина абзаца ${layout.multiParagraph.width}, " +
+                "границы строки [$left, $right]"
+            assertEquals(diagnostic, 1, layout.lineCount)
+            assertEquals(diagnostic, text.length, layout.getLineEnd(0, visibleEnd = true))
+            assertTrue(diagnostic, !layout.isLineEllipsized(0))
+            assertTrue(diagnostic, left >= 0f && right <= width)
+            text.indices.forEach { index ->
+                val bounds = layout.getBoundingBox(index)
+                assertTrue(
+                    "$diagnostic, символ «${text[index]}» $bounds",
+                    bounds.width > 0f && bounds.left >= 0f && bounds.right <= width,
+                )
+            }
+        }
+        assertFits("Календарь")
+        day(lastDay).assertIsSelected().performScrollTo()
+        assertFits("31")
+    }
 
     @Test
     fun selectingDayShowsItsEventsAndUpdatesSelection() {

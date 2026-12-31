@@ -20,7 +20,7 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.todo.R
 
 @Composable
@@ -59,6 +59,6 @@ fun TodoSubtaskProgress(
             trackColor = accent.copy(alpha = 0.15f),
             modifier = Modifier.weight(1f).height(4.dp)
         )
-        Text(text = "$done/$total", style = TextStyle(fontSize = 12.sp), color = gray_7, maxLines = 1)
+        Text(text = "$done/$total", style = TextStyle(fontSize = 12.sp), color = fermaColors.secondaryText, maxLines = 1)
     }
 }

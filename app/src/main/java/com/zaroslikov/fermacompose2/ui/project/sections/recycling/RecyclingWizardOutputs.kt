@@ -15,7 +15,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.components.feature.FermaFieldPair
 import com.zaroslikov.desing.components.feature.FermaSegmentedButtons
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.marengo
 import java.time.LocalDateTime
 
@@ -68,7 +68,7 @@ private fun OutputCard(
                     ProcessingName(output.title, { update(output.copy(title = it)) }, suggestions)
                 }
                 if (removable) IconButton(onRemove) {
-                    Icon(Icons.Outlined.Close, "Удалить продукт ${output.title}", Modifier.size(18.dp), tint = marengo)
+                    Icon(Icons.Outlined.Close, "Удалить продукт ${output.title}", Modifier.size(18.dp), tint = fermaColors.foreground(marengo))
                 }
             }
             FermaFieldPair(1.3f, first = { modifier ->
@@ -76,13 +76,13 @@ private fun OutputCard(
             }, second = { modifier ->
                 ProcessingUnit(output.unit, { update(output.withUnit(it)) }, modifier, output.title)
             })
-            if (output.delayed) Text("Количество и единицу можно не указывать", color = marengo, fontSize = 12.sp)
+            if (output.delayed) Text("Количество и единицу можно не указывать", color = fermaColors.foreground(marengo), fontSize = 12.sp)
             Row(Modifier.fillMaxWidth().toggleable(output.delayed, role = Role.Switch) {
                 update(output.copy(delayed = it))
             }, verticalAlignment = Alignment.CenterVertically) {
-                Text("Будет готово позже", Modifier.weight(1f), color = black_2,
+                Text("Будет готово позже", Modifier.weight(1f), color = fermaColors.text,
                     fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
-                FermaSwitch(output.delayed, null, accent = black_2)
+                FermaSwitch(output.delayed, null, accent = fermaColors.text)
             }
             if (output.delayed) {
                 FermaSegmentedButtons(

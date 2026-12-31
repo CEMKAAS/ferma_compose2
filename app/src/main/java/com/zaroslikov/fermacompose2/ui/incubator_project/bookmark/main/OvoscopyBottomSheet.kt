@@ -33,18 +33,17 @@ import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.components.feature.FermaCardVariant
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.black_1
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.blue_1
 import com.zaroslikov.desing.theme.blue_13
 import com.zaroslikov.desing.theme.blue_14
 import com.zaroslikov.desing.theme.blue_20
 import com.zaroslikov.desing.theme.blue_3
 import com.zaroslikov.desing.theme.blue_9
-import com.zaroslikov.desing.theme.error_base
 import com.zaroslikov.desing.theme.green_11
+import com.zaroslikov.desing.theme.green_8
 import com.zaroslikov.desing.theme.green_9
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_4
 import com.zaroslikov.desing.theme.orang_5
@@ -154,14 +153,14 @@ fun OvoscopBottomSheet(
                 }
                 Column(
                     modifier = Modifier
-                        .background(violet_3)
+                        .background(fermaColors.container(violet_3))
                         .fillMaxWidth()
                         .padding(16.dp),
                 ) {
                     Text(
                         stringResource(R.string.bookmark_screen_ovoscopy_paint_support),
                         style = text_14,
-                        color = black_2,
+                        color = fermaColors.text,
                         textAlign = TextAlign.Center
                     )
                 }
@@ -172,32 +171,32 @@ fun OvoscopBottomSheet(
                 variant = FermaCardVariant.Warning
             )
             InfoCard(
-                colorBackground = blue_3,
-                colorBorder = blue_9,
-                colorIcon = blue_1,
-                colorIconBackground = blue_13,
-                colorTitle = blue_14,
+                colorBackground = fermaColors.container(blue_3),
+                colorBorder = fermaColors.container(blue_9),
+                colorIcon = fermaColors.foreground(blue_1),
+                colorIconBackground = fermaColors.container(blue_13),
+                colorTitle = fermaColors.foreground(blue_14),
                 icon = R.drawable.outline_book_5_24,
                 title = R.string.bookmark_screen_hint_ovoscopy_title
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     hintListTwo.forEach {
-                        LineWithMarker(blue_20, it)
+                        LineWithMarker(fermaColors.foreground(blue_20), it)
                     }
                 }
             }
             InfoCard(
-                colorBackground = Color(0xFFF0FDF4),
-                colorBorder = Color(0xFFB9F8CF),
-                colorIcon = price_green,
-                colorIconBackground = Color(0xFFDCFCE7),
-                colorTitle = Color(0xFF008236),
+                colorBackground = fermaColors.container(price_green_2),
+                colorBorder = fermaColors.container(green_11),
+                colorIcon = fermaColors.foreground(price_green),
+                colorIconBackground = fermaColors.container(green_8),
+                colorTitle = fermaColors.foreground(green_9),
                 icon = R.drawable.outline_info_24,
                 title = R.string.bookmark_screen_hint_remember_title,
             ) {
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     hintList.forEach {
-                        LineWithMarker(green_9, it)
+                        LineWithMarker(fermaColors.foreground(green_9), it)
                     }
                 }
             }
@@ -215,7 +214,7 @@ private fun LineWithMarker(
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         CircleShape(color = markerColor, 6.dp)
-        Text(stringResource(text), style = text_14, color = black_1)
+        Text(stringResource(text), style = text_14, color = fermaColors.foreground(black_1))
     }
 }
 
@@ -230,12 +229,12 @@ private fun BottomPanel(
     Log.i("bookmark", "isLantern: $isLantern")
 
     val (backgroundColor, borderColor, text) = if (isLantern) Triple(
-        listOf(orang_4, orang_4),
-        orang_5,
+        listOf(fermaColors.container(orang_4), fermaColors.container(orang_4)),
+        fermaColors.container(orang_5),
         R.string.bookmark_screen_off
     ) else Triple(
-        listOf(white, white),
-        grey_2,
+        listOf(fermaColors.card, fermaColors.card),
+        fermaColors.border,
         R.string.bookmark_screen_lantern
     )
     toggleFlashlight(context, isLantern)
@@ -293,8 +292,8 @@ fun OvoscopEndBottomSheet(
             verticalArrangement = Arrangement.spacedBy(24.dp),
         ) {
             BorderCard(
-                borderColor = green_11,
-                containerColor = price_green_2,
+                borderColor = fermaColors.container(green_11),
+                containerColor = fermaColors.container(price_green_2),
                 padding = PaddingValues(16.dp)
             ) {
                 Column(
@@ -308,9 +307,9 @@ fun OvoscopEndBottomSheet(
                         Text(
                             stringResource(R.string.bookmark_screen_ovoscopy_was),
                             style = text_14,
-                            color = marengo
+                            color = fermaColors.foreground(marengo)
                         )
-                        Text("$currentEgg $suffix", style = text_14, color = black_2)
+                        Text("$currentEgg $suffix", style = text_14, color = fermaColors.text)
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -320,15 +319,15 @@ fun OvoscopEndBottomSheet(
                         Text(
                             stringResource(R.string.bookmark_screen_ovoscopy_rejected),
                             style = text_14,
-                            color = error_base
+                            color = fermaColors.error
                         )
                         Text(
                             "${rejectedEgg.toConvertZero()} $suffix",
                             style = text_14,
-                            color = red_14
+                            color = fermaColors.foreground(red_14)
                         )
                     }
-                    HorizontalDivider(thickness = 1.dp, color = grey_2)
+                    HorizontalDivider(thickness = 1.dp, color = fermaColors.border)
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -337,12 +336,12 @@ fun OvoscopEndBottomSheet(
                         Text(
                             stringResource(R.string.bookmark_screen_ovoscopy_left),
                             style = text_16,
-                            color = black_2
+                            color = fermaColors.text
                         )
                         Text(
                             "${currentEgg - rejectedEgg.toConvertZero()} $suffix",
                             style = text_24,
-                            color = green_9
+                            color = fermaColors.foreground(green_9)
                         )
                     }
                 }
@@ -375,7 +374,7 @@ private fun BottomPanel(
         BigButton(
             modifier = Modifier.weight(1f),
             shape = RoundedCornerShape(8.dp),
-            borderStroke = BorderStroke(1.dp, grey_2),
+            borderStroke = BorderStroke(1.dp, fermaColors.border),
             text = DesingR.string.button_cancel,
             onClick = onCancelClick
         )
@@ -385,7 +384,7 @@ private fun BottomPanel(
             backgroundColors = listOf(
                 Color(0xFF00A63E),
                 Color(0xFF009966)
-            ) /*listOf(violet_13, violet_14)*/,
+            ),
             text = DesingR.string.button_save,
             textColor = white,
             enabled = enabled,

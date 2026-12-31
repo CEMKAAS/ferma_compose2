@@ -50,23 +50,20 @@ import com.zaroslikov.assistant.model.AnalysisCard
 import com.zaroslikov.assistant.model.CardRow
 import com.zaroslikov.assistant.model.ChatAuthor
 import com.zaroslikov.assistant.model.ChatMessage
-import com.zaroslikov.assistant.ui.theme.assistant_accent
-import com.zaroslikov.assistant.ui.theme.assistant_accent_light
-import com.zaroslikov.assistant.ui.theme.assistant_bubble_assistant
-import com.zaroslikov.assistant.ui.theme.assistant_bubble_user
-import com.zaroslikov.assistant.ui.theme.black_2
-import com.zaroslikov.assistant.ui.theme.gray_7
-import com.zaroslikov.assistant.ui.theme.green_6
-import com.zaroslikov.assistant.ui.theme.green_shamrock
-import com.zaroslikov.assistant.ui.theme.grey_2
-import com.zaroslikov.assistant.ui.theme.marengo
-import com.zaroslikov.assistant.ui.theme.red_7
+import com.zaroslikov.assistant.ui.theme.assistantAccent
+import com.zaroslikov.assistant.ui.theme.assistantAccentContainer
+import com.zaroslikov.assistant.ui.theme.assistantBubbleColor
 import com.zaroslikov.assistant.ui.theme.textBold_14
 import com.zaroslikov.assistant.ui.theme.textBold_16
 import com.zaroslikov.assistant.ui.theme.text_12
 import com.zaroslikov.assistant.ui.theme.text_14
 import com.zaroslikov.assistant.ui.theme.text_16
-import com.zaroslikov.assistant.ui.theme.white
+import com.zaroslikov.assistant.ui.theme.userBubbleColor
+import com.zaroslikov.desing.theme.fermaColors
+import com.zaroslikov.desing.theme.green_6
+import com.zaroslikov.desing.theme.marengo
+import com.zaroslikov.desing.theme.red_7
+import com.zaroslikov.desing.theme.white
 
 // Угол со стороны автора скруглён меньше — «хвостик» пузыря
 private val UserBubbleShape = RoundedCornerShape(
@@ -147,7 +144,7 @@ private fun MessageText(
     Box(
         modifier = modifier
             .clip(if (isUser) UserBubbleShape else AssistantBubbleShape)
-            .background(if (isUser) assistant_bubble_user else assistant_bubble_assistant)
+            .background(if (isUser) userBubbleColor else assistantBubbleColor)
             .padding(horizontal = 14.dp, vertical = 10.dp)
     ) {
         Text(
@@ -155,8 +152,8 @@ private fun MessageText(
             style = text_16,
             color = when {
                 isUser -> white
-                isError -> red_7
-                else -> black_2
+                isError -> fermaColors.foreground(red_7)
+                else -> fermaColors.text
             }
         )
     }
@@ -181,10 +178,10 @@ private fun SuggestionChips(suggestions: List<String>, onSuggestion: (String) ->
                 },
                 shape = RoundedCornerShape(16.dp),
                 colors = SuggestionChipDefaults.suggestionChipColors(
-                    containerColor = assistant_accent_light,
-                    labelColor = assistant_accent
+                    containerColor = assistantAccentContainer,
+                    labelColor = assistantAccent
                 ),
-                border = BorderStroke(1.dp, assistant_accent.copy(alpha = 0.3f))
+                border = BorderStroke(1.dp, assistantAccent.copy(alpha = 0.3f))
             )
         }
     }
@@ -201,13 +198,13 @@ private fun CardRowView(row: CardRow, compact: Boolean = false) {
         Text(
             text = row.label,
             style = if (compact) text_12 else text_14,
-            color = gray_7,
+            color = fermaColors.secondaryText,
             modifier = Modifier.weight(1f)
         )
         Text(
             text = row.value,
             style = if (compact) text_14 else textBold_14,
-            color = black_2,
+            color = fermaColors.text,
             textAlign = TextAlign.End,
             modifier = Modifier.weight(1f)
         )
@@ -229,7 +226,7 @@ fun ActionCardView(
 ) {
     val deleting = card.record?.name in setOf("farm.note.delete", "calendar.event.delete")
     AssistantCard(modifier = modifier) {
-        Text(text = card.title, style = textBold_16, color = black_2)
+        Text(text = card.title, style = textBold_16, color = fermaColors.text)
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             card.rows.forEach { CardRowView(row = it) }
         }
@@ -238,7 +235,7 @@ fun ActionCardView(
                 Text(
                     text = stringResource(if (deleting) R.string.assistant_delete_hint else R.string.assistant_card_hint),
                     style = text_12,
-                    color = gray_7
+                    color = fermaColors.secondaryText
                 )
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -248,7 +245,10 @@ fun ActionCardView(
                         onClick = onConfirm,
                         shape = RoundedCornerShape(12.dp),
                         contentPadding = CardButtonPadding,
-                        colors = ButtonDefaults.buttonColors(containerColor = green_6, contentColor = white)
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = fermaColors.pick(green_6, fermaColors.accent),
+                            contentColor = fermaColors.onAccent
+                        )
                     ) {
                         Text(text = stringResource(if (deleting) R.string.assistant_delete else R.string.assistant_card_confirm), style = textBold_14)
                     }
@@ -256,8 +256,8 @@ fun ActionCardView(
                         onClick = onEdit,
                         shape = RoundedCornerShape(12.dp),
                         contentPadding = CardButtonPadding,
-                        border = BorderStroke(1.dp, green_6),
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = green_shamrock)
+                        border = BorderStroke(1.dp, fermaColors.foreground(green_6)),
+                        colors = ButtonDefaults.outlinedButtonColors(contentColor = fermaColors.accent)
                     ) {
                         Text(text = stringResource(R.string.assistant_card_edit), style = textBold_14)
                     }
@@ -265,7 +265,7 @@ fun ActionCardView(
                         Text(
                             text = stringResource(R.string.assistant_card_cancel),
                             style = textBold_14,
-                            color = marengo
+                            color = fermaColors.foreground(marengo)
                         )
                     }
                 }
@@ -279,13 +279,13 @@ fun ActionCardView(
                 Icon(
                     imageVector = Icons.Rounded.CheckCircle,
                     contentDescription = null,
-                    tint = green_6,
+                    tint = fermaColors.foreground(green_6),
                     modifier = Modifier.size(20.dp)
                 )
                 Text(
                     text = stringResource(if (deleting) R.string.assistant_card_undone else R.string.assistant_card_saved),
                     style = textBold_14,
-                    color = green_shamrock,
+                    color = fermaColors.accent,
                     modifier = Modifier.weight(1f)
                 )
                 if (card.canUndo)
@@ -293,7 +293,7 @@ fun ActionCardView(
                         Text(
                             text = stringResource(R.string.assistant_card_undo),
                             style = text_14,
-                            color = marengo
+                            color = fermaColors.foreground(marengo)
                         )
                     }
             }
@@ -305,14 +305,14 @@ fun ActionCardView(
                 CircularProgressIndicator(
                     modifier = Modifier.size(18.dp),
                     strokeWidth = 2.dp,
-                    color = green_6
+                    color = fermaColors.foreground(green_6)
                 )
                 Text(
                     text = stringResource(
                         if (card.status == ActionStatus.SAVING) R.string.assistant_card_saving else R.string.assistant_card_undoing
                     ),
                     style = textBold_14,
-                    color = gray_7
+                    color = fermaColors.secondaryText
                 )
             }
 
@@ -320,13 +320,13 @@ fun ActionCardView(
                 text = stringResource(if (card.status == ActionStatus.UNKNOWN)
                     R.string.assistant_card_unknown else R.string.assistant_card_cancelled),
                 style = textBold_14,
-                color = gray_7
+                color = fermaColors.secondaryText
             )
 
             ActionStatus.UNDONE -> Text(
                 text = stringResource(if (card.record != null) R.string.assistant_action_undone else R.string.assistant_card_undone),
                 style = textBold_14,
-                color = gray_7
+                color = fermaColors.secondaryText
             )
         }
     }
@@ -339,21 +339,21 @@ private val CardButtonPadding = PaddingValues(horizontal = 14.dp, vertical = 6.d
 fun AnalysisCardView(card: AnalysisCard, modifier: Modifier = Modifier) {
     AssistantCard(modifier = modifier) {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(text = card.title, style = textBold_16, color = black_2)
+            Text(text = card.title, style = textBold_16, color = fermaColors.text)
             if (!card.subtitle.isNullOrBlank())
-                Text(text = card.subtitle, style = text_12, color = gray_7)
+                Text(text = card.subtitle, style = text_12, color = fermaColors.secondaryText)
         }
         if (card.rows.isNotEmpty())
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 card.rows.forEach { CardRowView(row = it) }
             }
         if (card.list.isNotEmpty()) {
-            HorizontalDivider(thickness = 1.dp, color = grey_2)
+            HorizontalDivider(thickness = 1.dp, color = fermaColors.border)
             if (!card.listTitle.isNullOrBlank())
-                Text(text = card.listTitle, style = textBold_14, color = black_2)
+                Text(text = card.listTitle, style = textBold_14, color = fermaColors.text)
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 card.list.forEachIndexed { index, row ->
-                    if (index > 0) HorizontalDivider(thickness = 0.5.dp, color = grey_2)
+                    if (index > 0) HorizontalDivider(thickness = 0.5.dp, color = fermaColors.border)
                     CardRowView(row = row, compact = true)
                 }
             }
@@ -374,7 +374,7 @@ fun ThinkingIndicator(modifier: Modifier = Modifier) {
         Row(
             modifier = Modifier
                 .clip(AssistantBubbleShape)
-                .background(assistant_bubble_assistant)
+                .background(assistantBubbleColor)
                 .padding(horizontal = 16.dp, vertical = 14.dp),
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -395,13 +395,13 @@ fun ThinkingIndicator(modifier: Modifier = Modifier) {
                         .size(8.dp)
                         .alpha(dotAlpha)
                         .clip(CircleShape)
-                        .background(gray_7)
+                        .background(fermaColors.secondaryText)
                 )
             }
             Text(
                 text = description,
                 style = text_12,
-                color = gray_7,
+                color = fermaColors.secondaryText,
                 modifier = Modifier.padding(start = 4.dp)
             )
         }

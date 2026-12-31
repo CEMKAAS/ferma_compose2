@@ -17,6 +17,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.theme.error_base
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoTask
@@ -58,7 +59,7 @@ internal fun TodoTaskScheduleMetadata(
             Text(
                 text = due,
                 style = style,
-                color = todoRepeatMetadataColor(task, isDone, now),
+                color = fermaColors.foreground(todoRepeatMetadataColor(task, isDone, now)),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
@@ -77,7 +78,7 @@ internal fun TodoRepeatMetadata(
     maxLines: Int = Int.MAX_VALUE
 ) {
     if (!task.showsRepeatMetadata) return
-    val color = todoRepeatMetadataColor(task, isDone, now)
+    val color = fermaColors.foreground(todoRepeatMetadataColor(task, isDone, now))
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(Icons.Rounded.Repeat, contentDescription = stringResource(R.string.todo_repeat),
             tint = color, modifier = Modifier.size(14.dp))

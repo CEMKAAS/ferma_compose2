@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,6 +34,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.outlined.Add
@@ -46,6 +48,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
@@ -62,9 +65,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -80,18 +83,25 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.calendar.R
 import com.zaroslikov.calendar.domain.CalendarCategory
 import com.zaroslikov.calendar.domain.CalendarEvent
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.tertiaryLight
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.TextStyle
 
-private val selectedDayGreen = tertiaryLight
+private val calendarAccent: Color
+    @Composable get() = fermaColors.pick(tertiaryLight, fermaColors.accent)
+
+private val calendarDivider: Color
+    @Composable get() = fermaColors.pick(MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f), fermaColors.border)
+
 private const val monthTransitionMillis = 240
 
 private data class CalendarMonthPage(val state: CalendarState, val listState: LazyListState) {
@@ -128,7 +138,16 @@ internal fun CalendarContent(
         snackbarHost = { SnackbarHost(snackbar) },
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text(stringResource(R.string.calendar_title)) },
+                title = {
+                    Text(
+                        stringResource(R.string.calendar_title),
+                        maxLines = 1,
+                        autoSize = TextAutoSize.StepBased(
+                            minFontSize = 12.sp,
+                            maxFontSize = LocalTextStyle.current.fontSize,
+                        ),
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = navigateBack) {
                         Icon(Icons.AutoMirrored.Outlined.ArrowBack, stringResource(R.string.calendar_back))
@@ -142,7 +161,7 @@ internal fun CalendarContent(
                         Icon(
                             Icons.Outlined.Add,
                             contentDescription = stringResource(R.string.calendar_add_event),
-                            tint = MaterialTheme.colorScheme.tertiary,
+                            tint = calendarAccent,
                         )
                     }
                 },
@@ -251,7 +270,7 @@ private fun CalendarMonthContent(
                     },
                 )
                 if (index < dayEvents.lastIndex) {
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+                    HorizontalDivider(color = calendarDivider)
                 }
             }
         }
@@ -270,7 +289,7 @@ private fun MonthGrid(
     val firstDay = month.atDay(1).dayOfWeek.value - 1
     val weeks = (firstDay + month.lengthOfMonth() + 6) / 7
     val latestOnIntent by rememberUpdatedState(onIntent)
-    val dividerColor = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+    val dividerColor = calendarDivider
 
     Column(
         Modifier.fillMaxWidth().pointerInput(month) {
@@ -390,7 +409,14 @@ private fun DayCell(
     val description = if (labels.isEmpty()) date.calendarFullDate()
     else stringResource(R.string.calendar_day_categories, date.calendarFullDate(), labels.joinToString())
     val colors = MaterialTheme.colorScheme
+    val accent = calendarAccent
     val showTodayGap = selected && today
+    val dayStyle = MaterialTheme.typography.bodyMedium
+    val ringInset = 3.dp
+    // Одинаковый диаметр для всех дней, с запасом под две цифры и кольцо текущего дня.
+    val diameter = with(LocalDensity.current) {
+        (dayStyle.fontSize.toDp() * 1.5f + ringInset * 2).coerceAtLeast(32.dp)
+    }
     Column(
         modifier = modifier
             .heightIn(min = 48.dp)
@@ -402,21 +428,22 @@ private fun DayCell(
         verticalArrangement = Arrangement.Center,
     ) {
         Box(
-            modifier = Modifier.size(32.dp)
-                .then(if (showTodayGap) Modifier.background(Color.White, CircleShape) else Modifier)
-                .then(if (today) Modifier.border(1.dp, colors.tertiary, CircleShape) else Modifier)
-                .then(if (showTodayGap) Modifier.padding(3.dp) else Modifier)
-                .then(if (selected) Modifier.background(selectedDayGreen, CircleShape) else Modifier),
+            modifier = Modifier.width(diameter).aspectRatio(1f)
+                .then(if (showTodayGap) Modifier.background(colors.surface, CircleShape) else Modifier)
+                .then(if (today) Modifier.border(1.dp, accent, CircleShape) else Modifier)
+                .then(if (showTodayGap) Modifier.padding(ringInset) else Modifier)
+                .then(if (selected) Modifier.background(accent, CircleShape) else Modifier),
             contentAlignment = Alignment.Center,
         ) {
             Text(
                 text = date.dayOfMonth.toString(),
                 color = when {
-                    selected -> Color.White
-                    today -> colors.tertiary
+                    selected -> fermaColors.onAccent
+                    today -> accent
                     else -> colors.onSurface
                 },
-                style = MaterialTheme.typography.bodyMedium,
+                style = dayStyle,
+                maxLines = 1,
                 fontWeight = if (today || selected) FontWeight.Bold else FontWeight.Normal,
             )
         }
@@ -427,7 +454,7 @@ private fun DayCell(
         ) {
             orderedCategories.forEach { category ->
                 Box(
-                    Modifier.weight(1f).fillMaxHeight().background(category.color, CircleShape),
+                    Modifier.weight(1f).fillMaxHeight().background(fermaColors.foreground(category.color), CircleShape),
                 )
             }
         }
@@ -464,7 +491,7 @@ private fun CalendarEventRow(
                     imageVector = if (task.completed) Icons.Outlined.CheckCircle
                     else Icons.Outlined.RadioButtonUnchecked,
                     contentDescription = stringResource(action),
-                    tint = if (task.completed && !saving) colors.tertiary else LocalContentColor.current,
+                    tint = if (task.completed && !saving) calendarAccent else LocalContentColor.current,
                 )
             }
         }

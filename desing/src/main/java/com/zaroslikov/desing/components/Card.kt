@@ -36,10 +36,9 @@ import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.components.feature.FermaCardDefaults
 import com.zaroslikov.desing.components.feature.FermaCardSurface
 import com.zaroslikov.desing.theme.black
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.green_1
 import com.zaroslikov.desing.theme.green_g_2
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.text_12
 import com.zaroslikov.desing.theme.text_14
 import com.zaroslikov.desing.theme.white
@@ -79,7 +78,7 @@ fun CardField(
 @Composable
 fun CardFieldNew(
     modifier: Modifier = Modifier,
-    containerColor: Color = white,
+    containerColor: Color = fermaColors.card,
     colors: List<Color>? = null,
     padding: PaddingValues = FermaCardDefaults.padding,
     elevation: Dp = FermaCardDefaults.elevation,
@@ -90,7 +89,7 @@ fun CardFieldNew(
     FermaCardSurface(
         modifier = modifier,
         containerColor = containerColor,
-        border = if (containerColor == white) FermaCardDefaults.border else null,
+        border = if (containerColor == fermaColors.card) FermaCardDefaults.border else null,
         shape = shape,
         elevation = elevation,
         onClick = onClick
@@ -137,12 +136,14 @@ fun CardOutlined(
 @Composable
 fun BorderCard(
     modifier: Modifier = Modifier,
-    containerColor: Color = white,
+    containerColor: Color = fermaColors.card,
     padding: PaddingValues = FermaCardDefaults.padding,
     shape: Shape = FermaCardDefaults.shape,
-    elevation: Dp = if (shape == FermaCardDefaults.shape && containerColor == white) FermaCardDefaults.elevation else 0.dp,
+    elevation: Dp = if (shape == FermaCardDefaults.shape && containerColor == fermaColors.card)
+        FermaCardDefaults.elevation else 0.dp,
     borderWidth: Dp = FermaCardDefaults.border.width,
-    borderColor: Color = if (containerColor == white && shape == FermaCardDefaults.shape) FermaCardDefaults.borderColor else grey_2,
+    borderColor: Color = if (containerColor == fermaColors.card && shape == FermaCardDefaults.shape)
+        FermaCardDefaults.borderColor else fermaColors.border,
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -165,7 +166,7 @@ fun BorderCard(
 @Composable
 fun ColorCard(
     modifier: Modifier = Modifier,
-    containerColor: Color = white,
+    containerColor: Color = fermaColors.card,
     padding: PaddingValues = PaddingValues(20.dp),
     shape: Shape = RoundedCornerShape(14.dp),
     content: @Composable ColumnScope.() -> Unit
@@ -196,7 +197,7 @@ fun CategoryBorderCard(
         padding = PaddingValues(horizontal = 8.dp, vertical = 3.dp),
         shape = RoundedCornerShape(8.dp)
     ) {
-        Text(text, style = text_12, color = black)
+        Text(text, style = text_12, color = fermaColors.foreground(black))
     }
 }
 
@@ -249,8 +250,8 @@ fun CardClips(
 fun GreenCard(
     padding: PaddingValues = PaddingValues(),
     onClick: () -> Unit = {},
-    containerColor: Color = green_g_2,
-    borderColor: Color = green_1,
+    containerColor: Color = fermaColors.container(green_g_2),
+    borderColor: Color = fermaColors.container(green_1),
     content: @Composable ColumnScope.() -> Unit
 ) {
     Card(
@@ -318,7 +319,7 @@ fun CardNewWithTitle(
                         painter = painterResource(it),
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
-                        tint = gray_7
+                        tint = fermaColors.secondaryText
                     )
                 }
                 Text(

@@ -41,7 +41,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.nunitoWithWeights
 import com.zaroslikov.fermacompose2.ui.project.sections.feed.plural
@@ -186,11 +186,11 @@ private fun JournalDayDivider(
             val textWidth = if (stacked) Modifier.fillMaxWidth() else Modifier
             val dateLabel = @Composable {
                 Text(title, textWidth, fontFamily = nunitoWithWeights, fontWeight = FontWeight.Bold,
-                    fontSize = 16.sp, lineHeight = 21.sp, color = black_2)
+                    fontSize = 16.sp, lineHeight = 21.sp, color = fermaColors.text)
             }
             val countLabel = @Composable {
                 Text(journalPositionCount(count), textWidth, fontFamily = nunitoWithWeights,
-                    fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 19.sp, color = marengo)
+                    fontWeight = FontWeight.SemiBold, fontSize = 14.sp, lineHeight = 19.sp, color = fermaColors.foreground(marengo))
             }
             if (stacked) {
                 Column {
@@ -208,6 +208,6 @@ private fun JournalDayDivider(
                 }
             }
         }
-        Icon(Icons.Outlined.KeyboardArrowDown, null, Modifier.size(22.dp).rotate(rotation), tint = marengo)
+        Icon(Icons.Outlined.KeyboardArrowDown, null, Modifier.size(22.dp).rotate(rotation), tint = fermaColors.foreground(marengo))
     }
 }

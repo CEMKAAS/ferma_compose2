@@ -57,7 +57,7 @@ import androidx.compose.ui.unit.constrainWidth
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.R
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.ghostly_white
 import com.zaroslikov.desing.theme.nunitoWithWeights
 
@@ -70,8 +70,8 @@ fun FermaJournalHeader(
     actionDescription: String,
     onActionClick: () -> Unit,
     modifier: Modifier = Modifier,
-    actionContainerColor: Color = ghostly_white,
-    actionContentColor: Color = black_2,
+    actionContainerColor: Color = fermaColors.pick(ghostly_white, fermaColors.control),
+    actionContentColor: Color = fermaColors.text,
     contentPadding: PaddingValues = PaddingValues(start = 16.dp, end = 12.dp),
     listState: LazyListState? = null,
     collapsesOnScroll: Boolean = false,
@@ -103,7 +103,7 @@ fun FermaJournalHeader(
                 Text(
                     text = title,
                     modifier = Modifier.semantics { heading() },
-                    color = black_2,
+                    color = fermaColors.text,
                     fontFamily = nunitoWithWeights,
                     fontWeight = FontWeight.ExtraBold,
                     fontSize = 22.sp,
@@ -198,8 +198,8 @@ fun FermaJournalHeader(
 private fun JournalAction(
     description: String,
     onClick: () -> Unit,
-    containerColor: Color = ghostly_white,
-    contentColor: Color = black_2,
+    containerColor: Color = fermaColors.pick(ghostly_white, fermaColors.control),
+    contentColor: Color = fermaColors.text,
     icon: @Composable () -> Unit
 ) {
     Box(

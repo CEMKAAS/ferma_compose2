@@ -11,6 +11,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.blue_4
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.TodoSmartHeader
 import com.zaroslikov.todo.domain.model.TodoSmartList
@@ -38,6 +40,19 @@ fun TodoSmartList.color(): Color = when (this) {
     TodoSmartList.COMPLETED -> ios_gray
 }
 
+/** Для курсора и действий на фоне экрана. Заливка плитки остаётся исходной. */
+@Composable
+internal fun TodoSmartList.controlColor(): Color {
+    val colors = fermaColors
+    if (!colors.isDark) return color()
+    return when (this) {
+        TodoSmartList.TODAY -> colors.foreground(blue_4)
+        TodoSmartList.SCHEDULED -> colors.error
+        TodoSmartList.ALL -> colors.secondaryText
+        TodoSmartList.COMPLETED -> colors.inactive
+    }
+}
+
 fun TodoSmartList.icon(): ImageVector = when (this) {
     TodoSmartList.TODAY -> Icons.Rounded.CalendarToday
     TodoSmartList.SCHEDULED -> Icons.Rounded.CalendarMonth
@@ -45,7 +60,7 @@ fun TodoSmartList.icon(): ImageVector = when (this) {
     TodoSmartList.COMPLETED -> Icons.Rounded.Check
 }
 
-/** Заголовок секции: даты — чёрным, список — своим цветом. */
+/** Заголовок секции — дата или название списка. */
 @Composable
 fun TodoSmartHeader.title(): String = when (this) {
     TodoSmartHeader.Overdue -> stringResource(R.string.todo_smart_overdue)

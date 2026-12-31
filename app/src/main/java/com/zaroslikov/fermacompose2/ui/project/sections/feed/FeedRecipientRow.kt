@@ -13,7 +13,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -105,7 +104,7 @@ internal fun ServingRecipient(
 @Composable
 internal fun RecipientTile(animal: FeedAnimal) {
     val (tint, surface) = when (animal.sex) {
-        true -> Color(0xFF2454AA) to Color(0xFFEAF2FF)
+        true -> FeedKind.Buy.tint to FeedKind.Buy.surface
         false -> FeedKind.Animal.tint to FeedKind.Animal.surface
         null -> FeedMuted to FeedFieldBg
     }

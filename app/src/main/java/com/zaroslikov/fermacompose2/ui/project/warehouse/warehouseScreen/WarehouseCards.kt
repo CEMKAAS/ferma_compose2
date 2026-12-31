@@ -83,9 +83,9 @@ import androidx.compose.ui.unit.DpOffset
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.WarehouseCard
 import com.zaroslikov.fermacompose2.R
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.gray_6
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.white
 import kotlin.math.PI
@@ -319,11 +319,11 @@ internal fun WarehouseTile(
     }
     val outline = when {
         dropTarget -> Modifier.border(2.dp, MaterialTheme.colorScheme.primary, shape)
-        visuals.gradient == null -> Modifier.border(1.dp, grey_2.copy(alpha = 0.8f), shape)
+        visuals.gradient == null -> Modifier.border(1.dp, fermaColors.border.copy(alpha = 0.8f), shape)
         else -> Modifier
     }
     val gradient = remember(visuals.gradient) { visuals.gradient?.let { Brush.linearGradient(it) } }
-    val fill = if (gradient == null) Modifier.background(white) else Modifier.background(gradient)
+    val fill = if (gradient == null) Modifier.background(fermaColors.card) else Modifier.background(gradient)
     val interaction = if (onOpen != null) remember { MutableInteractionSource() } else null
     val editLabel = stringResource(R.string.warehouse_cards_edit)
     val pressAnimation = if (interaction != null) {
@@ -411,7 +411,7 @@ internal fun WarehouseSectionSummary(
 ) {
     val visuals = card.visuals()
     val gradient = remember(visuals.gradient) { visuals.gradient?.let { Brush.linearGradient(it) } }
-    val fill = if (gradient == null) Modifier.background(white) else Modifier.background(gradient)
+    val fill = if (gradient == null) Modifier.background(fermaColors.card) else Modifier.background(gradient)
     val foreground = if (card == WarehouseCard.FEED) WarehouseFeedForeground else visuals.foreground
     val labelStyle = MaterialTheme.typography.labelMedium.copy(localeList = CardTextLocales)
     val noteStyle = MaterialTheme.typography.bodySmall.copy(localeList = CardTextLocales)
@@ -453,11 +453,13 @@ internal fun WarehouseSectionSummary(
 
 @Composable
 internal fun WarehouseTileIcon(visuals: WarehouseCardVisuals, small: Boolean = false) {
+    val tint = if (visuals.gradient == null) fermaColors.foreground(visuals.iconTint) else visuals.iconTint
+    val background = if (visuals.gradient == null) fermaColors.control else visuals.iconBackground
     Box(
-        Modifier.size(if (small) 30.dp else if (visuals.isPrimary) 36.dp else 32.dp).background(visuals.iconBackground, IconShape),
+        Modifier.size(if (small) 30.dp else if (visuals.isPrimary) 36.dp else 32.dp).background(background, IconShape),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(painterResource(visuals.icon), null, Modifier.size(if (small) 17.dp else 19.dp), tint = visuals.iconTint)
+        Icon(painterResource(visuals.icon), null, Modifier.size(if (small) 17.dp else 19.dp), tint = tint)
     }
 }
 
@@ -530,7 +532,11 @@ internal data class WarehouseCardVisuals(
     val iconTint: Color = if (isPrimary) white else marengo,
     val iconBackground: Color = if (gradient != null) white.copy(alpha = 0.22f) else gray_6,
 ) {
-    val foreground: Color get() = if (isPrimary) white else black_2
+    val foreground: Color @Composable get() = when {
+        isPrimary -> white
+        gradient != null -> black_2
+        else -> fermaColors.text
+    }
     val shadowColor: Color get() = gradient?.last() ?: black_2
 }
 

@@ -26,6 +26,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.domain.repository.FeedBatch
 import com.zaroslikov.domain.repository.FeedIngredient
@@ -109,7 +110,11 @@ internal fun FeedIngredientRow(index: Int, key: FeedKey, detail: String?, value:
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         val color = ingredientColor(index)
-        SourceIcon(key, surface = lerp(Color.White, color, 0.13f), tint = lerp(color, Color.Black, 0.22f))
+        SourceIcon(
+            key,
+            surface = lerp(fermaColors.card, color, 0.13f),
+            tint = lerp(color, fermaColors.pick(Color.Black, Color.White), 0.22f)
+        )
         Column(Modifier.weight(1f)) {
             Text(key.title, style = MaterialTheme.typography.bodyMedium)
             if (!detail.isNullOrBlank()) FeedAmountText(detail)

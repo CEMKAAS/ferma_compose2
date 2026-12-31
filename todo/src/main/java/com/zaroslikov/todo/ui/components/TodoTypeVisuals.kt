@@ -11,12 +11,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.theme.blue_4
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.orang_9
 import com.zaroslikov.desing.theme.red_7
@@ -67,12 +69,17 @@ fun TodoPriority.marks(): String = when (this) {
 
 @Composable
 internal fun TodoPriorityMarks(priority: TodoPriority, style: TextStyle = TODO_ROW_TITLE_STYLE) {
-    val colors = when (priority) {
+    val gradient = when (priority) {
         TodoPriority.NONE -> return
         TodoPriority.LOW -> listOf(Color(0xFF2563EB), Color(0xFF1E40AF))
         TodoPriority.MEDIUM -> listOf(Color(0xFF8A7200), Color(0xFF735F00))
         TodoPriority.HIGH -> listOf(Color(0xFFDC2626), Color(0xFF991B1B))
     }
+    // На графите сохраняем переход между оттенками, осветляя оба края знака приоритета.
+    val colors = if (fermaColors.isDark) {
+        val tint = fermaColors.foreground(priority.color())
+        gradient.map { lerp(it, tint, 0.75f) }
+    } else gradient
     Text(
         text = priority.marks(),
         modifier = Modifier.padding(end = 4.dp),

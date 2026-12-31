@@ -19,14 +19,13 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.DomainAnimalTable.DomainAnimalTable
 import com.zaroslikov.domain.models.animal.pregnancy.PregnancyRules
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.animal_1
 import com.zaroslikov.desing.theme.animal_2
 import com.zaroslikov.desing.theme.dark
-import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.components.BaseBottomSheet
 import com.zaroslikov.desing.components.BorderButton
 import com.zaroslikov.desing.components.BaseExposedDropdownMenu
@@ -81,7 +80,7 @@ fun PregnancyStartSheet(
                     matingDateError?.let { ErrorText(it.toResId()) }
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.pregnancy_sire), style = text_14, color = dark)
+                    Text(stringResource(R.string.pregnancy_sire), style = text_14, color = fermaColors.foreground(dark))
                     ChoiceButtons(
                         options = listOf(
                             R.string.pregnancy_sire_mode_farm,
@@ -97,7 +96,7 @@ fun PregnancyStartSheet(
                                 Text(
                                     stringResource(R.string.pregnancy_sire_empty),
                                     style = text_12,
-                                    color = gray_7
+                                    color = fermaColors.secondaryText
                                 )
                             else SireDropdown(
                                 form = form,
@@ -139,8 +138,8 @@ fun PregnancyStartSheet(
                     modifier = Modifier.fillMaxWidth(),
                     text = stringResource(DesingR.string.button_delete),
                     iconRes = DesingR.drawable.baseline_delete_24,
-                    iconColor = error_base,
-                    textColor = error_base,
+                    iconColor = fermaColors.error,
+                    textColor = fermaColors.error,
                     paddingValues = PaddingValues(16.dp),
                     enabled = !isSaving
                 ) {

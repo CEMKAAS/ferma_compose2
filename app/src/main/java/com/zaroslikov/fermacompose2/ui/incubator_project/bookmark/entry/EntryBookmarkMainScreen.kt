@@ -32,8 +32,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.gray_7
-import com.zaroslikov.desing.theme.orang_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.components.CircularProgress
 import com.zaroslikov.desing.components.TopAppBarBack
 import com.zaroslikov.desing.components.modifierScreen
@@ -116,12 +115,12 @@ private fun EntryBookmarkContainer(
                     modifier = Modifier.tabIndicatorOffset(
                         pagerState.currentPage
                     ),
-                    color = orang_2
+                    color = fermaColors.warning
                 )
             }
         ) {
             pages.forEachIndexed { index, page ->
-                val color = if (pagerState.currentPage == index) orang_2 else gray_7
+                val color = if (pagerState.currentPage == index) fermaColors.warning else fermaColors.secondaryText
                 Tab(
                     selected = pagerState.currentPage == index,
                     onClick = {

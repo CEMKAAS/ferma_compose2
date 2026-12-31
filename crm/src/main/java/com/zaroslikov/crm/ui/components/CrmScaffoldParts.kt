@@ -17,9 +17,8 @@ import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.textBold_20
-import com.zaroslikov.desing.theme.white
 
 /** Нижний лист с заголовком; содержимое прокручивается. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -38,7 +37,7 @@ fun CrmBottomSheet(
         onDismissRequest = onDismiss,
         modifier = modifier,
         sheetState = sheetState,
-        containerColor = white
+        containerColor = fermaColors.card
     ) {
         Column(
             modifier = Modifier
@@ -49,7 +48,7 @@ fun CrmBottomSheet(
                 .navigationBarsPadding(),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(text = title, style = textBold_20, color = black_2)
+            Text(text = title, style = textBold_20, color = fermaColors.text)
             content()
         }
     }

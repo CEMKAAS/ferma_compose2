@@ -45,7 +45,7 @@ import com.zaroslikov.domain.models.enums.TypeEgg
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.components.feature.FermaCard
 import com.zaroslikov.desing.components.feature.FermaCardVariant
-import com.zaroslikov.desing.theme.black_2
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.desing.theme.blue_13
 import com.zaroslikov.desing.theme.blue_21
 import com.zaroslikov.desing.theme.blue_4
@@ -53,15 +53,12 @@ import com.zaroslikov.desing.theme.blue_8
 import com.zaroslikov.desing.theme.blue_9
 import com.zaroslikov.desing.theme.dark
 import com.zaroslikov.desing.theme.error_base
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_7
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.orang_10
 import com.zaroslikov.desing.theme.orang_15
 import com.zaroslikov.desing.theme.orang_17
 import com.zaroslikov.desing.theme.orang_19
-import com.zaroslikov.desing.theme.orang_2
 import com.zaroslikov.desing.theme.orang_20
 import com.zaroslikov.desing.theme.orang_21
 import com.zaroslikov.desing.theme.orang_4
@@ -444,14 +441,14 @@ private fun StatisticsCard(
                         modifier = Modifier.weight(1f),
                         iconRes = R.drawable.outline_analytics_24,
                         sizeIcon = 32.dp,
-                        colorIcon = orang_2,
-                        colorBackgroundIcon = orang_8,
+                        colorIcon = fermaColors.warning,
+                        colorBackgroundIcon = fermaColors.container(orang_8),
                         textTitle = stringResource(R.string.journal_screen_statistics),
                         styleTitle = text_14,
-                        colorTitle = black_2,
+                        colorTitle = fermaColors.text,
                         textSup = stringResource(R.string.journal_screen_types_and_breeds),
                         styleSup = text_12,
-                        colorSup = gray_7
+                        colorSup = fermaColors.secondaryText
                     )
                     if (breedList.isNotEmpty())
                         TextButton(
@@ -460,7 +457,7 @@ private fun StatisticsCard(
                             Text(
                                 stringResource(R.string.button_reset),
                                 style = text_12,
-                                color = orang_2,
+                                color = fermaColors.warning,
                             )
                         }
                 }
@@ -515,7 +512,7 @@ private fun <T> StatisticList(
         Text(
             stringResource(title),
             style = text_12,
-            color = gray_7
+            color = fermaColors.secondaryText
         )
         list.forEach { sliderStatistic(it) }
     }
@@ -528,7 +525,7 @@ private fun SliderStatistics(
     percent: Double,
     percentFloat: Float,
     colors: List<Color>,
-    cardColor: Pair<Color, Color> = grey_2 to white,
+    cardColor: Pair<Color, Color> = fermaColors.border to fermaColors.card,
     isBorder: Boolean = false,
     isChoice: Boolean = false,
     onClick: () -> Unit = {}
@@ -552,7 +549,7 @@ private fun SliderStatistics(
                         modifier = Modifier.size(14.dp),
                         tint = colors.last()
                     )
-                    Text(title, style = text_12, color = black_2)
+                    Text(title, style = text_12, color = fermaColors.text)
                     if (isBorder && isChoice)
                         Icon(
                             painter = painterResource(R.drawable.outline_check_circle_24),
@@ -565,7 +562,7 @@ private fun SliderStatistics(
                     Text(
                         "$eggCount ${stringResource(Suffix.PIECES.toResId())}",
                         style = text_12,
-                        color = black_2
+                        color = fermaColors.text
                     )
                     if (isBorder)
                         Icon(
@@ -593,13 +590,15 @@ private fun SliderStatistics(
                 Text(
                     "${percent.formatNumber()}%",
                     style = text_12,
-                    color = black_2,
+                    color = fermaColors.text,
                     textAlign = TextAlign.End
                 )
             }
         }
     }
-    val (containerColor, borderColor) = if (isChoice) cardColor else white to grey_2
+    val (containerColor, borderColor) = if (isChoice) {
+        fermaColors.container(cardColor.first) to fermaColors.foreground(cardColor.second)
+    } else fermaColors.card to fermaColors.border
     if (isBorder) BorderCard(
         borderColor = borderColor,
         containerColor = containerColor,
@@ -628,12 +627,12 @@ private fun HistoryConclusions(
                 Text(
                     stringResource(R.string.journal_screen_history_conclusions),
                     style = text_16,
-                    color = black_2
+                    color = fermaColors.text
                 )
                 TextMiniCard(
                     value = list.size.toString(),
-                    textColor = blue_8,
-                    backgroundColor = blue_13
+                    textColor = fermaColors.foreground(blue_8),
+                    backgroundColor = fermaColors.container(blue_13)
                 )
             }
             Column(
@@ -686,9 +685,9 @@ private fun HistoryCard(
         ) {
             val (backgroundColor, iconColor, icon) =
                 if (isEarlyCompletionStatus)
-                    Triple(orang_20, orang_21, R.drawable.outline_info_24)
+                    Triple(fermaColors.container(orang_20), fermaColors.foreground(orang_21), R.drawable.outline_info_24)
                 else
-                    Triple(blue_13, blue_8, R.drawable.outline_check_circle_24)
+                    Triple(fermaColors.container(blue_13), fermaColors.foreground(blue_8), R.drawable.outline_check_circle_24)
             IconTitle(
                 modifier = Modifier.weight(1f),
                 iconRes = icon,
@@ -697,10 +696,10 @@ private fun HistoryCard(
                 colorBackgroundIcon = backgroundColor,
                 textTitle = title,
                 styleTitle = text_14,
-                colorTitle = black_2,
+                colorTitle = fermaColors.text,
                 textSup = textSup,
                 styleSup = text_12,
-                colorSup = gray_7
+                colorSup = fermaColors.secondaryText
             )
             Row(
 //                modifier = Modifier.weight(0.45f),
@@ -725,8 +724,8 @@ private fun HistoryCard(
             IconText(
                 iconRes = DesingR.drawable.baseline_calendar_month_24,
                 value = "$startDate > $endDate",
-                iconColor = orang_9,
-                textColor = gray_7,
+                iconColor = fermaColors.foreground(orang_9),
+                textColor = fermaColors.secondaryText,
                 textStyle = text_12
             )
             Row(
@@ -736,14 +735,14 @@ private fun HistoryCard(
                 IconText(
                     iconRes = R.drawable.outline_check_circle_24,
                     value = egg.toString(),
-                    iconColor = green_6,
-                    textColor = price_green,
+                    iconColor = fermaColors.foreground(green_6),
+                    textColor = fermaColors.foreground(price_green),
                 )
                 IconText(
                     iconRes = R.drawable.outline_info_24,
                     value = rejectedEgg.toString(),
-                    iconColor = red_13,
-                    textColor = error_base,
+                    iconColor = fermaColors.foreground(red_13),
+                    textColor = fermaColors.error,
                 )
             }
         }
@@ -761,7 +760,7 @@ private fun HistoryCard(
                 Text(
                     "${percent.formatNumber()}%",
                     style = text_12,
-                    color = black_2,
+                    color = fermaColors.text,
                     textAlign = TextAlign.End,
                     modifier = Modifier.weight(0.15f)
                 )
@@ -773,9 +772,11 @@ private fun HistoryCard(
 private fun CompleteStatus(
     isEarlyCompletionStatus: Boolean
 ) {
-    val (backgroundColor, borderColor) = if (isEarlyCompletionStatus) orang_20 to orang_19 else blue_13 to blue_9
-    val (textColor, statusText) = if (isEarlyCompletionStatus) orang_21 to R.string.journal_screen_early_completed
-    else blue_8 to R.string.journal_screen_completed
+    val (backgroundColor, borderColor) = if (isEarlyCompletionStatus) {
+        fermaColors.container(orang_20) to fermaColors.container(orang_19)
+    } else fermaColors.container(blue_13) to fermaColors.container(blue_9)
+    val (textColor, statusText) = if (isEarlyCompletionStatus) fermaColors.foreground(orang_21) to R.string.journal_screen_early_completed
+    else fermaColors.foreground(blue_8) to R.string.journal_screen_completed
     CardClips(
         colorBackground = backgroundColor,
         colorBorder = borderColor,
@@ -815,7 +816,7 @@ private fun ActivateBookmarkAlertDialog(
     AlertDialogStandard(
         titleRes = R.string.journal_screen_active_bookmark,
         iconRes = R.drawable.outline_info_24,
-        titleBackgroundColor = orang_4,
+        titleBackgroundColor = fermaColors.container(orang_4),
         onDismissRequest = onDismissRequest,
         textButtonRes = R.string.button_confirm,
         onClick = onClick,
@@ -826,7 +827,7 @@ private fun ActivateBookmarkAlertDialog(
         ) {
             Text(
                 stringResource(R.string.journal_screen_activate_this_bookmark_now_s).format(title),
-                color = dark,
+                color = fermaColors.foreground(dark),
                 style = text_16
             )
             WarningCard(
@@ -858,7 +859,7 @@ private fun DeleteBookmarkAlertDialog(
     AlertDialogStandard(
         titleRes = R.string.journal_screen_delete_bookmark,
         iconRes = DesingR.drawable.baseline_delete_24,
-        titleBackgroundColor = red_11,
+        titleBackgroundColor = fermaColors.container(red_11),
         onDismissRequest = onDismissRequest,
         textButtonRes = DesingR.string.button_delete,
         onClick = onClick,
@@ -869,7 +870,7 @@ private fun DeleteBookmarkAlertDialog(
         ) {
             Text(
                 stringResource(R.string.journal_screen_delete_this_bookmark_now_s).format(title),
-                color = dark,
+                color = fermaColors.foreground(dark),
                 style = text_16
             )
             WarningCard(

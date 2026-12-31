@@ -50,23 +50,19 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.data.room.dto.animal.AnimalExpensesDomain
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.domain.models.enums.ProductOrigin
 import com.zaroslikov.domain.models.enums.Suffix
 import com.zaroslikov.fermacompose2.R
 import com.zaroslikov.desing.theme.animal_1
 import com.zaroslikov.desing.theme.animal_3
 import com.zaroslikov.desing.theme.animal_4
-import com.zaroslikov.desing.theme.black_2
 import com.zaroslikov.desing.theme.blue_1
-import com.zaroslikov.desing.theme.error_base
 import com.zaroslikov.desing.theme.ghostly_white
-import com.zaroslikov.desing.theme.gray_7
 import com.zaroslikov.desing.theme.green_15
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.green_g_4
 import com.zaroslikov.desing.theme.green_shamrock
-import com.zaroslikov.desing.theme.grey
-import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.orang_17
 import com.zaroslikov.desing.theme.orang_6
@@ -99,7 +95,6 @@ import com.zaroslikov.desing.components.EmptyListNew
 import com.zaroslikov.fermacompose2.ui.project.finance.category.WarningCard
 import com.zaroslikov.fermacompose2.ui.project.sections.animal.indicators.DetailBottomSheet
 import com.zaroslikov.fermacompose2.ui.project.sections.expenses.list_screen.Food
-import com.zaroslikov.desing.theme.violet_1
 import com.zaroslikov.desing.theme.violet_3
 import com.zaroslikov.desing.theme.violet_5
 import com.zaroslikov.desing.theme.violet_6
@@ -362,7 +357,7 @@ fun <T> BrieflyBottomSheetUniversal(
                         HorizontalDivider(
                             modifier = Modifier.fillMaxWidth(),
                             thickness = 1.dp,
-                            color = grey_2
+                            color = fermaColors.border
                         )
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -372,11 +367,11 @@ fun <T> BrieflyBottomSheetUniversal(
                             Text(
                                 stringResource(R.string.briefly_detail_card_total_price),
                                 style = text_14,
-                                color = marengo
+                                color = fermaColors.foreground(marengo)
                             )
                             Text(
                                 "${it.first.formatNumber()} ${stringResource(it.second.toResId())}",
-                                color = price_green,
+                                color = fermaColors.foreground(price_green),
                                 style = text_20
                             )
                         }
@@ -404,7 +399,7 @@ private fun Card2(
 ) {
     Card(
         shape = RoundedCornerShape(15.dp),
-        colors = CardDefaults.cardColors(containerColor = ghostly_white),
+        colors = CardDefaults.cardColors(containerColor = fermaColors.container(ghostly_white)),
     ) {
         Row(
             modifier = Modifier
@@ -429,13 +424,13 @@ private fun Card2(
                     Text(
                         "${value.first.formatNumber()} ${stringResource(value.second.toResId())}",
                         style = text_16,
-                        color = black_2
+                        color = fermaColors.text
                     )
                     onAnalysisClick?.let {
                         Text(
                             stringResource(R.string.briefly_detail_card_analysis),
                             style = text_14,
-                            color = price_green
+                            color = fermaColors.foreground(price_green)
                         )
                     }
                 }
@@ -443,7 +438,7 @@ private fun Card2(
             price?.let {
                 Text(
                     "${price.first.formatNumber()} ${stringResource(price.second.toResId())}",
-                    color = price_green,
+                    color = fermaColors.foreground(price_green),
                     style = text_16
                 )
             }
@@ -452,7 +447,7 @@ private fun Card2(
                     Icon(
                         painter = painterResource(R.drawable.baseline_chevron_right_24),
                         contentDescription = null,
-                        tint = grey,
+                        tint = fermaColors.inactive,
                     )
                 }
             }
@@ -684,12 +679,12 @@ fun DetailSectionBottomSheet(
 @Composable
 private fun VaccinationWarningCard() {
     WarningCard(
-        colorBackground = violet_3,
-        colorBorder = violet_5,
-        colorIcon = violet_1,
-        colorIconBackground = violet_8,
-        colorTitle = violet_6,
-        colorText = violet_9,
+        colorBackground = fermaColors.container(violet_3),
+        colorBorder = fermaColors.pick(violet_5, fermaColors.border),
+        colorIcon = fermaColors.purple,
+        colorIconBackground = fermaColors.container(violet_8),
+        colorTitle = fermaColors.foreground(violet_6),
+        colorText = fermaColors.foreground(violet_9),
         icon = R.drawable.vaccines_24dp_000000_fill0_wght400_grad0_opsz24,
         title = R.string.detail_card_animal_vaccination,
         text = R.string.detail_card_animal_vaccination_text
@@ -699,12 +694,12 @@ private fun VaccinationWarningCard() {
 @Composable
 private fun AnimalWarningCard() {
     WarningCard(
-        colorBackground = green_15,
-        colorBorder = green_g_4,
-        colorIcon = animal_1,
-        colorIconBackground = animal_3,
-        colorTitle = animal_4,
-        colorText = animal_1,
+        colorBackground = fermaColors.container(green_15),
+        colorBorder = fermaColors.pick(green_g_4, fermaColors.border),
+        colorIcon = fermaColors.foreground(animal_1),
+        colorIconBackground = fermaColors.container(animal_3),
+        colorTitle = fermaColors.foreground(animal_4),
+        colorText = fermaColors.foreground(animal_1),
         icon = R.drawable.baseline_pets_24,
         title = R.string.detail_card_animal_warning,
         text = R.string.detail_card_animal_warning_text
@@ -714,12 +709,12 @@ private fun AnimalWarningCard() {
 @Composable
 private fun KillAnimalWarningCard() {
     WarningCard(
-        colorBackground = red_11,
-        colorBorder = red_15,
-        colorIcon = error_base,
-        colorIconBackground = red_12,
-        colorTitle = orang_17,
-        colorText = red_14,
+        colorBackground = fermaColors.container(red_11),
+        colorBorder = fermaColors.pick(red_15, fermaColors.border),
+        colorIcon = fermaColors.error,
+        colorIconBackground = fermaColors.container(red_12),
+        colorTitle = fermaColors.pick(orang_17, fermaColors.error),
+        colorText = fermaColors.foreground(red_14),
         icon = R.drawable.baseline_pets_24,//
         title = R.string.detail_card_animal_kill_warning,
         text = R.string.detail_card_animal_kill_warning_text
@@ -740,14 +735,14 @@ private fun ValueFood(
 ) {
 
     val colorOfResidue = when {
-        percentFloat > 0.45f -> green_6
-        percentFloat < 0.45f && percentFloat > 0.25f -> orang_9
-        else -> error_base
+        percentFloat > 0.45f -> fermaColors.foreground(green_6)
+        percentFloat < 0.45f && percentFloat > 0.25f -> fermaColors.foreground(orang_9)
+        else -> fermaColors.error
     }
 
     BorderCard(
-        borderColor = grey_2,
-        containerColor = white,
+        borderColor = fermaColors.border,
+        containerColor = fermaColors.card,
         shape = RoundedCornerShape(16.dp),
         padding = PaddingValues(17.dp)
     ) {
@@ -761,7 +756,7 @@ private fun ValueFood(
                 boxColor = boxColor,
                 iconColor = iconColor
             )
-            Text(stringResource(R.string.detail_card_food), color = gray_7, style = text_12)
+            Text(stringResource(R.string.detail_card_food), color = fermaColors.secondaryText, style = text_12)
         }
         Column(
             verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -769,7 +764,7 @@ private fun ValueFood(
             Text(
                 stringResource(R.string.detail_card_food_animals),
                 style = text_14,
-                color = marengo
+                color = fermaColors.foreground(marengo)
             )
             FlowRow(
                 modifier = Modifier.fillMaxWidth(),
@@ -793,13 +788,13 @@ private fun ValueFood(
             Text(
                 stringResource(R.string.detail_card_food_indicators),
                 style = text_14,
-                color = marengo
+                color = fermaColors.foreground(marengo)
             )
             TwoBorderValueCard(
                 firstTitleRes = R.string.detail_card_weight,
                 firstValue = "${weightAll.formatNumber()} ${stringResource(weightSuffix.toResId())}",
                 firstIconRes = R.drawable.weight_24dp_000000_fill0_wght400_grad0_opsz24,
-                firstIconColor = blue_1,
+                firstIconColor = fermaColors.foreground(blue_1),
                 secondIconColor = colorOfResidue,
                 secondIconRes = R.drawable.weight_24dp_000000_fill0_wght400_grad0_opsz24,
                 secondValue = "${remainingFood.formatNumber()} ${stringResource(weightSuffix.toResId())}",
@@ -809,9 +804,9 @@ private fun ValueFood(
                 firstTitleRes = R.string.detail_card_food_feel,
                 firstValue = "${feedFood.formatNumber()} ${stringResource(feedFoodSuffix.toResId())}",
                 firstIconRes = R.drawable.outline_restaurant_24,
-                firstIconColor = orang_6,
+                firstIconColor = fermaColors.foreground(orang_6),
 
-                secondIconColor = violet_1,
+                secondIconColor = fermaColors.purple,
                 secondIconRes = R.drawable.baseline_access_time_24,
                 secondValue = "${daysEnd.formatNumber()} ${stringResource(R.string.expenses_screen_days)}",
                 secondTitleRes = R.string.detail_card_day_end
@@ -828,12 +823,12 @@ private fun ValueFood(
                 Text(
                     stringResource(R.string.detail_card_rest_food),
                     style = text_14,
-                    color = marengo
+                    color = fermaColors.foreground(marengo)
                 )
                 Text(
                     "${(percentFloat * 100).toDouble().formatNumber()} %",
                     style = text_14,
-                    color = black_2
+                    color = fermaColors.text
                 )
             }
             BaseSlider(
@@ -868,16 +863,16 @@ private fun AnimalFoodCard(
         ) {
             Icon(
                 painterResource(R.drawable.baseline_pets_24), contentDescription = null,
-                tint = black_2, modifier = Modifier.size(16.dp)
+                tint = fermaColors.text, modifier = Modifier.size(16.dp)
             )
             Column(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Text("$name • $type", style = text_12, color = black_2)
+                Text("$name • $type", style = text_12, color = fermaColors.text)
                 Text(
                     "${value.formatNumber()} $suffix x $countAnimal = ${totalCount.formatNumber()} $suffix",
                     style = text_16,
-                    color = marengo
+                    color = fermaColors.foreground(marengo)
                 )
             }
         }
@@ -947,8 +942,8 @@ private fun BorderValueCard(
             Column(
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
-                Text(stringResource(titleRes), style = text_12, color = marengo)
-                Text(value, style = text_16, color = black_2)
+                Text(stringResource(titleRes), style = text_12, color = fermaColors.foreground(marengo))
+                Text(value, style = text_16, color = fermaColors.text)
             }
         }
     }
@@ -976,7 +971,7 @@ private fun ValueCard(
         ) {
             IconTransaction2(
                 icon = iconRes,
-                boxColor = white,
+                boxColor = fermaColors.card,
                 iconColor = iconColor
             )
             Column(

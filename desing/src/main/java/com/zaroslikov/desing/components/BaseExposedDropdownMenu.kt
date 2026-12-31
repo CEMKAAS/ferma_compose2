@@ -22,8 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.zaroslikov.desing.theme.gray_5
-import com.zaroslikov.desing.theme.white
+import com.zaroslikov.desing.theme.fermaColors
 
 @Composable
 fun <T> BaseExposedDropdownMenu(
@@ -55,7 +54,7 @@ fun <T> BaseExposedDropdownMenu(
                 expanded = expanded,
                 onDismissRequest = { expanded = false },
                 shape = RoundedCornerShape(14.dp),
-                containerColor = white
+                containerColor = fermaColors.card
             ) {
                 list.forEachIndexed { index, item ->
                     dropdownMenuItem(index, item) {
@@ -64,7 +63,7 @@ fun <T> BaseExposedDropdownMenu(
                     if (index != list.lastIndex)
                         HorizontalDivider(
                             thickness = 1.dp,
-                            color = gray_5
+                            color = fermaColors.border
                         )
                 }
             }
@@ -122,7 +121,7 @@ fun <T> BaseExposedDropdownMenu2(
                         showAllOnOpen = false
                     },
                     shape = RoundedCornerShape(14.dp),
-                    containerColor = white
+                    containerColor = fermaColors.card
                 ) {
                     options.forEachIndexed { index, item ->
                         dropdownMenuItem(index, item) {
@@ -132,7 +131,7 @@ fun <T> BaseExposedDropdownMenu2(
                         if (index != options.lastIndex)
                             HorizontalDivider(
                                 thickness = 1.dp,
-                                color = gray_5
+                                color = fermaColors.border
                             )
                     }
                 }
@@ -150,7 +149,7 @@ fun BaseDropdownMenu(
         expanded = expanded,
         onDismissRequest = onDismissRequest,
         shape = RoundedCornerShape(14.dp),
-        containerColor = white
+        containerColor = fermaColors.card
     ) {
         content()
     }

@@ -13,7 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
-import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.desing.theme.fermaColors
 import com.zaroslikov.todo.R
 import com.zaroslikov.todo.domain.model.DomainTodoTask
 
@@ -27,7 +27,7 @@ internal fun TodoAssigneesMetadata(
     if (task.assignees.isEmpty()) return
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
         Icon(Icons.Rounded.Person, contentDescription = stringResource(R.string.todo_assignees),
-            tint = gray_7, modifier = Modifier.size(14.dp))
-        Text(task.assignees.joinToString(", "), style = style, color = gray_7)
+            tint = fermaColors.secondaryText, modifier = Modifier.size(14.dp))
+        Text(task.assignees.joinToString(", "), style = style, color = fermaColors.secondaryText)
     }
 }

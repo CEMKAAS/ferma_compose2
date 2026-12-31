@@ -22,21 +22,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
-
-private val BottomBarDivider = Color(0xFFEEEFF1)
-private val BottomBarInactive = Color(0xFF939397)
+import com.zaroslikov.desing.theme.fermaColors
 
 @Composable
 fun FermaBottomBar(
     modifier: Modifier = Modifier,
     content: @Composable RowScope.() -> Unit
 ) {
+    val divider = fermaColors.pick(Color(0xFFEEEFF1), fermaColors.border)
     Row(
         modifier = modifier
             .fillMaxWidth()
             .height(48.dp)
             .background(MaterialTheme.colorScheme.surfaceContainer)
-            .drawBehind { drawRect(BottomBarDivider, size = Size(size.width, 1.dp.toPx())) }
+            .drawBehind { drawRect(divider, size = Size(size.width, 1.dp.toPx())) }
             .selectableGroup(),
         content = content
     )
@@ -60,7 +59,8 @@ fun RowScope.FermaBottomBarItem(
             painter = painterResource(iconRes),
             contentDescription = label,
             modifier = Modifier.size(24.dp),
-            tint = if (selected) Color.Black else BottomBarInactive
+            tint = if (selected) fermaColors.pick(Color.Black, fermaColors.text)
+            else fermaColors.pick(Color(0xFF939397), fermaColors.inactive)
         )
     }
 }
