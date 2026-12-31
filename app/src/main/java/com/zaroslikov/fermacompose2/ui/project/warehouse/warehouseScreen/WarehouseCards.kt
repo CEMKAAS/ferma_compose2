@@ -2,21 +2,26 @@ package com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.rememberTransition
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.scrollBy
+import androidx.compose.foundation.indication
+import androidx.compose.foundation.interaction.InteractionSource
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -33,6 +38,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CloseFullscreen
+import androidx.compose.material.icons.filled.OpenInFull
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -44,13 +51,14 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.dropShadow
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -67,13 +75,11 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.onLongClick
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
-import androidx.compose.ui.text.style.Hyphens
-import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.DpOffset
-import androidx.compose.ui.unit.sp
 import com.zaroslikov.desing.R as DesingR
 import com.zaroslikov.domain.models.enums.WarehouseCard
 import com.zaroslikov.fermacompose2.R
@@ -82,30 +88,38 @@ import com.zaroslikov.desing.theme.gray_6
 import com.zaroslikov.desing.theme.grey_2
 import com.zaroslikov.desing.theme.marengo
 import com.zaroslikov.desing.theme.white
-import com.zaroslikov.fermacompose2.supportFun.formatNumber
+import kotlin.math.PI
+import kotlin.math.sin
 
 private val CardGap = 14.dp
-private val ContentInset = 15.dp
+private val ContentInset = 16.dp
 private val CardShape = RoundedCornerShape(21.dp)
 private val CalendarShape = RoundedCornerShape(23.dp)
-private val CompactShape = RoundedCornerShape(19.dp)
+private val CompactShape = RoundedCornerShape(16.dp)
 private val IconShape = RoundedCornerShape(10.dp)
-private val HideButtonColor = Color(0xFF363636)
+private val EditButtonBackground = Modifier
+    .dropShadow(
+        CircleShape,
+        Shadow(radius = 4.dp, color = Color.Black.copy(alpha = 0.20f), offset = DpOffset(0.dp, 2.dp)),
+    )
+    .background(Color(0xFF363636), CircleShape)
+    .border(1.5.dp, white, CircleShape)
+    .clip(CircleShape)
 private val CardTextLocales = LocaleList("ru-RU")
 
 @Composable
 internal fun WarehouseCards(
     layout: WarehouseCardLayout,
-    counts: Map<WarehouseCard, Int>,
+    state: WarehouseState,
+    records: WarehouseWidgetRecords,
+    calendar: WarehouseCalendarPreview?,
     editing: Boolean,
     canChangeLayout: Boolean,
     onStartEditing: () -> Unit,
     onOpenCard: (WarehouseCard) -> Unit,
     onLayoutChange: (WarehouseCardLayout) -> Unit,
     modifier: Modifier = Modifier,
-    tasksToday: Int? = null,
     footerContent: @Composable () -> Unit = {},
-    calendarContent: @Composable () -> Unit,
 ) {
     val scrollState = rememberScrollState()
     val layoutDirection = LocalLayoutDirection.current
@@ -114,12 +128,16 @@ internal fun WarehouseCards(
     val canEdit = editing && canChangeLayout
     val source = drag.source
     val cards = layout.cards
-    val wiggle = if (editing) {
+    val durationScale = rememberCoroutineScope().coroutineContext[MotionDurationScale]
+    val motion = remember { MutableTransitionState(false) }
+    motion.targetState = editing && durationScale?.scaleFactor != 0f
+    val editTransition = rememberTransition(motion, label = "warehouseEditMotion")
+    val phase = if (motion.currentState || motion.targetState) {
         rememberInfiniteTransition(label = "warehouseEdit").animateFloat(
-            initialValue = -1.15f,
-            targetValue = 1.15f,
-            animationSpec = infiniteRepeatable(tween(220), RepeatMode.Reverse),
-            label = "warehouseTileRotation",
+            initialValue = 0f,
+            targetValue = (2 * PI).toFloat(),
+            animationSpec = infiniteRepeatable(tween(384, easing = LinearEasing)),
+            label = "warehouseTilePhase",
         )
     } else null
     LaunchedEffect(editing, canChangeLayout) {
@@ -136,52 +154,66 @@ internal fun WarehouseCards(
         }
     }
 
-    BoxWithConstraints(
+    Box(
         modifier
             .fillMaxSize()
             .clipToBounds()
             .onGloballyPositioned { drag.viewport = it },
     ) {
-        val tileWidth = (maxWidth - ContentInset * 2 - CardGap) / 2
-        val stackLabel = tileWidth < 140.dp || density.fontScale >= 1.35f
         val renderCard: @Composable (WarehouseCard) -> Unit = { card ->
             val above = if (canEdit) layout.adjacentDrop(card, -1) else null
             val below = if (canEdit) layout.adjacentDrop(card, 1) else null
             val onHide: () -> Unit = { onLayoutChange(layout.hide(card)) }
-            Box(Modifier.fillMaxWidth()) {
+            val size = layout.sizeOf(card)
+            val isSource = source == card
+            val amplitude = editTransition.animateFloat(
+                transitionSpec = { if (isSource) snap() else tween(120) },
+                label = "warehouseTileAmplitude",
+            ) { active ->
+                if (!active || isSource) 0f else when (size) {
+                    WarehouseCardSize.SMALL -> 0.95f
+                    WarehouseCardSize.MEDIUM -> 0.8f
+                    WarehouseCardSize.LARGE -> 0.4f
+                }
+            }
+            // Координаты переноса остаются неподвижными, а кнопки качаются вместе с карточкой.
+            Box(
+                Modifier.fillMaxWidth()
+                    .then(warehouseCardDragSource(
+                        card, layout, drag,
+                        enabled = canChangeLayout,
+                        editing = editing,
+                        onActivate = onStartEditing,
+                        onMove = onLayoutChange,
+                    ))
+                    .graphicsLayer {
+                        alpha = if (isSource) 0.35f else 1f
+                        rotationZ = if (isSource || phase == null) 0f else {
+                            amplitude.value * sin(phase.value + card.ordinal * 1.9f)
+                        }
+                    },
+            ) {
                 WarehouseTile(
                     card = card,
-                    count = counts[card] ?: 0,
-                    tasksToday = tasksToday,
-                    stackLabel = stackLabel,
-                    modifier = Modifier.fillMaxWidth()
-                        .then(warehouseCardDragSource(
-                            card, layout, drag,
-                            enabled = canChangeLayout,
-                            editing = editing,
-                            onActivate = onStartEditing,
-                            onMove = onLayoutChange,
-                        ))
-                        .graphicsLayer {
-                            alpha = if (source == card) 0.35f else 1f
-                            rotationZ = if (source == card) 0f else {
-                                (wiggle?.value ?: 0f) * if (card.ordinal % 2 == 0) 1f else -1f
-                            }
-                        },
+                    size = size,
+                    state = state,
+                    records = records,
+                    calendar = calendar,
+                    modifier = Modifier.fillMaxWidth(),
                     dropTarget = drag.target == card && source != null && source != card,
                     onOpen = if (editing) null else { { onOpenCard(card) } },
                     onStartEditing = if (!editing && canChangeLayout) onStartEditing else null,
                     onMoveUp = above?.let { { onLayoutChange(layout.move(card, it)) } },
                     onMoveDown = below?.let { { onLayoutChange(layout.move(card, it)) } },
                     onHide = onHide.takeIf { canEdit },
-                    calendarContent = calendarContent,
                 )
-                if (editing && source != card) {
-                    WarehouseHideButton(
+                if (editing && !isSource) {
+                    WarehouseEditButtons(
+                        size = size,
                         label = card.localizedWarehouseLabel(),
                         enabled = canEdit && source == null,
-                        onClick = onHide,
-                        modifier = Modifier.align(Alignment.TopEnd),
+                        onHide = onHide,
+                        onResize = { onLayoutChange(layout.resize(card)) },
                     )
                 }
             }
@@ -208,7 +240,10 @@ internal fun WarehouseCards(
                 }
             }
             for ((index, section) in layout.sections.withIndex()) {
-                if (index > 0) key(WarehouseCard.CALENDAR) { renderCard(WarehouseCard.CALENDAR) }
+                if (index > 0) {
+                    val wide = layout.wideCards[index - 1]
+                    key(wide) { renderCard(wide) }
+                }
                 if (section.left.isNotEmpty() || section.right.isNotEmpty()) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
@@ -233,9 +268,10 @@ internal fun WarehouseCards(
         if (source != null) {
             WarehouseTile(
                 card = source,
-                count = counts[source] ?: 0,
-                tasksToday = tasksToday,
-                stackLabel = stackLabel,
+                size = layout.sizeOf(source),
+                state = state,
+                records = records,
+                calendar = calendar,
                 dragging = true,
                 modifier = Modifier
                     .width(with(density) { drag.sourceBounds.width.toDp() })
@@ -246,19 +282,20 @@ internal fun WarehouseCards(
                         alpha = 0.96f
                     }
                     .clearAndSetSemantics { },
-                calendarContent = calendarContent,
             )
         }
     }
 }
 
 @Composable
-private fun WarehouseTile(
+internal fun WarehouseTile(
     card: WarehouseCard,
-    count: Int,
-    tasksToday: Int?,
-    stackLabel: Boolean,
+    size: WarehouseCardSize,
+    state: WarehouseState,
+    records: WarehouseWidgetRecords,
+    calendar: WarehouseCalendarPreview?,
     modifier: Modifier = Modifier,
+    previewInteraction: InteractionSource? = null,
     dropTarget: Boolean = false,
     dragging: Boolean = false,
     onOpen: (() -> Unit)? = null,
@@ -266,7 +303,6 @@ private fun WarehouseTile(
     onMoveUp: (() -> Unit)? = null,
     onMoveDown: (() -> Unit)? = null,
     onHide: (() -> Unit)? = null,
-    calendarContent: @Composable () -> Unit,
 ) {
     val visuals = card.visuals()
     val label = stringResource(visuals.title)
@@ -277,9 +313,9 @@ private fun WarehouseTile(
         onHide?.let { stringResource(R.string.warehouse_cards_hide) to it },
     )
     val shape = when {
+        size == WarehouseCardSize.SMALL -> CompactShape
         card == WarehouseCard.CALENDAR -> CalendarShape
-        visuals.isPrimary -> CardShape
-        else -> CompactShape
+        else -> CardShape
     }
     val outline = when {
         dropTarget -> Modifier.border(2.dp, MaterialTheme.colorScheme.primary, shape)
@@ -298,6 +334,8 @@ private fun WarehouseTile(
             scaleY = scale
         }
     } else Modifier
+    val previewFeedback = if (previewInteraction == null) Modifier else
+        Modifier.indication(previewInteraction, ripple(color = visuals.foreground))
     val openCard = if (onOpen == null) Modifier else Modifier
         .clickable(
             interactionSource = interaction,
@@ -331,6 +369,7 @@ private fun WarehouseTile(
             .clip(shape)
             .then(fill)
             .then(outline)
+            .then(previewFeedback)
             .then(openCard),
     ) {
         val cardSemantics = if (moves.isEmpty()) Modifier else Modifier.semantics(mergeDescendants = true) {
@@ -342,99 +381,12 @@ private fun WarehouseTile(
                 }
             }
         }
-        if (card == WarehouseCard.CALENDAR) {
-            Box(Modifier.fillMaxWidth().then(cardSemantics)) { calendarContent() }
-        } else {
-            Box(Modifier.fillMaxWidth().then(cardSemantics)) {
-                val subtitle = if (card == WarehouseCard.TASKS && tasksToday != null) {
-                    stringResource(R.string.warehouse_count_tasks_today, tasksToday.formatNumber())
-                } else {
-                    visuals.subtitle?.let { stringResource(it) }
-                }
-                WarehouseTileContent(visuals, label, count, subtitle, stackLabel)
-            }
-        }
-    }
-}
-
-@Composable
-private fun WarehouseTileContent(
-    visuals: WarehouseCardVisuals,
-    label: String,
-    count: Int,
-    subtitle: String?,
-    stackLabel: Boolean,
-) {
-    val labelContent: @Composable () -> Unit = {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.titleSmall.copy(
-                localeList = CardTextLocales,
-                hyphens = Hyphens.Auto,
-                lineBreak = LineBreak.Heading,
-                fontSize = if (visuals.isPrimary) 13.sp else 14.sp,
-                lineHeight = 17.sp,
-                letterSpacing = 0.sp,
-            ),
-            fontWeight = FontWeight.SemiBold,
-            color = visuals.foreground,
-        )
-    }
-    val subtitleContent: @Composable () -> Unit = {
-        if (subtitle != null) {
-            Text(
-                subtitle,
-                style = MaterialTheme.typography.bodySmall.copy(fontSize = 11.sp, lineHeight = 14.sp, letterSpacing = 0.sp),
-                color = if (visuals.isPrimary) white.copy(alpha = 0.82f) else marengo,
-            )
-        }
-    }
-    val icon: @Composable () -> Unit = { WarehouseTileIcon(visuals) }
-    val value: @Composable () -> Unit = {
-        Text(
-            text = count.formatNumber(),
-            style = MaterialTheme.typography.headlineSmall.copy(
-                fontSize = if (visuals.isPrimary) 30.sp else 23.sp,
-                lineHeight = if (visuals.isPrimary) 35.sp else 27.sp,
-                letterSpacing = 0.sp,
-            ),
-            fontWeight = FontWeight.SemiBold,
-            color = visuals.foreground,
-        )
-    }
-    if (!visuals.isPrimary && !stackLabel) {
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 65.dp).padding(horizontal = 12.dp, vertical = 9.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            icon()
-            Column(Modifier.weight(1f)) {
-                labelContent()
-                subtitleContent()
-            }
-            value()
-        }
-    } else {
-        Column(
-            Modifier.fillMaxWidth().heightIn(min = if (visuals.isPrimary) 136.dp else 65.dp)
-                .padding(if (visuals.isPrimary) 15.dp else 12.dp),
-            verticalArrangement = Arrangement.spacedBy(5.dp),
-        ) {
-            if (stackLabel) {
-                icon()
-                labelContent()
+        Box(Modifier.fillMaxWidth().then(cardSemantics)) {
+            if (card == WarehouseCard.CALENDAR) {
+                WarehouseCalendarPreviewCardContent(calendar, size)
             } else {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(9.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    icon()
-                    labelContent()
-                }
+                WarehouseWidgetContent(card, size, visuals, state, records)
             }
-            value()
-            subtitleContent()
         }
     }
 }
@@ -500,57 +452,76 @@ internal fun WarehouseSectionSummary(
 }
 
 @Composable
-private fun WarehouseTileIcon(visuals: WarehouseCardVisuals) {
+internal fun WarehouseTileIcon(visuals: WarehouseCardVisuals, small: Boolean = false) {
     Box(
-        Modifier.size(if (visuals.isPrimary) 36.dp else 32.dp).background(visuals.iconBackground, IconShape),
+        Modifier.size(if (small) 30.dp else if (visuals.isPrimary) 36.dp else 32.dp).background(visuals.iconBackground, IconShape),
         contentAlignment = Alignment.Center,
     ) {
-        Icon(painterResource(visuals.icon), null, Modifier.size(19.dp), tint = visuals.iconTint)
+        Icon(painterResource(visuals.icon), null, Modifier.size(if (small) 17.dp else 19.dp), tint = visuals.iconTint)
     }
 }
 
 @Composable
-private fun WarehouseHideButton(
+internal fun WarehouseCardSize.localizedLabel(): String = stringResource(when (this) {
+    WarehouseCardSize.SMALL -> R.string.warehouse_size_small
+    WarehouseCardSize.MEDIUM -> R.string.warehouse_size_medium
+    WarehouseCardSize.LARGE -> R.string.warehouse_size_large
+})
+
+@Composable
+private fun BoxScope.WarehouseEditButtons(
+    size: WarehouseCardSize,
     label: String,
     enabled: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
+    onHide: () -> Unit,
+    onResize: () -> Unit,
 ) {
-    val description = stringResource(R.string.warehouse_cards_hide_named, label)
+    val sizeLabel = size.localizedLabel()
+    val compact = size == WarehouseCardSize.SMALL
+    val hideInteraction = remember { MutableInteractionSource() }
+    val resizeInteraction = remember { MutableInteractionSource() }
+    val feedback = ripple(bounded = false, color = white)
     Box(
-        modifier = modifier.size(48.dp)
-            .semantics { contentDescription = description }
+        Modifier.align(Alignment.TopStart).offset((-12).dp, (-4).dp)
+            .size(48.dp)
             .clickable(
-                interactionSource = null,
-                indication = ripple(bounded = false, radius = 24.dp),
-                role = Role.Button,
-                enabled = enabled,
-                onClick = onClick,
+                interactionSource = hideInteraction, indication = null,
+                enabled = enabled, role = Role.Button, onClick = onHide,
             ),
-        contentAlignment = Alignment.Center,
+        contentAlignment = Alignment.TopStart,
     ) {
-        Box(
-            Modifier.offset(x = 10.dp, y = (-15).dp)
-                .size(28.dp)
-                .shadow(elevation = 3.dp, shape = CircleShape)
-                .background(HideButtonColor, CircleShape)
-                .border(1.5.dp, white, CircleShape),
-            contentAlignment = Alignment.Center,
-        ) {
-            Icon(
-                Icons.Default.Remove,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-                tint = white,
-            )
-        }
+        Icon(
+            Icons.Default.Remove,
+            stringResource(R.string.warehouse_cards_hide_named, label),
+            Modifier.size(26.dp).then(EditButtonBackground)
+                .indication(hideInteraction, feedback).padding(5.dp),
+            tint = white,
+        )
+    }
+    Box(
+        Modifier.align(Alignment.BottomEnd).offset(12.dp, 12.dp)
+            .size(if (compact) 40.dp else 48.dp)
+            .semantics { stateDescription = sizeLabel }
+            .clickable(
+                interactionSource = resizeInteraction, indication = null,
+                enabled = enabled, role = Role.Button, onClick = onResize,
+            ),
+        contentAlignment = Alignment.BottomEnd,
+    ) {
+        Icon(
+            if (size == WarehouseCardSize.LARGE) Icons.Default.CloseFullscreen else Icons.Default.OpenInFull,
+            stringResource(R.string.warehouse_cards_resize, label),
+            Modifier.size(26.dp).then(EditButtonBackground)
+                .indication(resizeInteraction, feedback).padding(4.dp),
+            tint = white,
+        )
     }
 }
 
 @Composable
 internal fun WarehouseCard.localizedWarehouseLabel(): String = stringResource(visuals().title)
 
-private data class WarehouseCardVisuals(
+internal data class WarehouseCardVisuals(
     @StringRes val title: Int,
     @DrawableRes val icon: Int,
     @StringRes val subtitle: Int? = null,
@@ -570,19 +541,19 @@ private fun WarehouseCard.visuals(): WarehouseCardVisuals = when (this) {
     WarehouseCard.PRODUCTION -> WarehouseCardVisuals(
         R.string.add_screen_title2, R.drawable.icon_add_product,
         R.string.warehouse_count_positions,
-        gradient = listOf(Color(0xFF1DBD59), Color(0xFF059669)),
+        gradient = listOf(Color(0xFF13B76B), Color(0xFF059669)),
         isPrimary = true,
     )
     WarehouseCard.FEED -> WarehouseCardVisuals(
         R.string.warehouse_cards_feed, R.drawable.wheat_24dp_000000_fill0_wght400_grad0_opsz24,
         R.string.warehouse_count_feed_entries,
-        gradient = WarehouseFeedGradient,
+        gradient = listOf(Color(0xFFF99008), Color(0xFFD84300)),
         isPrimary = true,
     )
     WarehouseCard.GOODS -> WarehouseCardVisuals(
         R.string.warehouse_screen_products, R.drawable.baseline_shopping_basket_24,
         R.string.warehouse_count_in_stock,
-        gradient = listOf(Color(0xFF3B82F6), Color(0xFF1D4ED8)),
+        gradient = listOf(Color(0xFF347DF7), Color(0xFF1D4ED8)),
         isPrimary = true,
     )
     WarehouseCard.RECYCLING -> WarehouseCardVisuals(

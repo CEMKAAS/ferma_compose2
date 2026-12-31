@@ -13,6 +13,7 @@ data class FoodListUi(
     val price: Double,
     val percentFloat: Float,
     val currency: Suffix,
+    val initialQuantity: Double,
 )
 
 data class WarehouseFeedSummary(
@@ -21,6 +22,8 @@ data class WarehouseFeedSummary(
     val dailyKilograms: Double = 0.0,
     val forecastDays: Int? = null,
     val partialForecast: Boolean = false,
+    val initialKilograms: Double = 0.0,
+    val initialWithoutMass: Map<Suffix, Double> = emptyMap(),
 )
 
 internal data class WarehouseFeedSnapshot(
@@ -28,9 +31,26 @@ internal data class WarehouseFeedSnapshot(
     val summary: WarehouseFeedSummary,
 )
 
+internal data class WidgetFeedMeasure(val current: Double, val initial: Double, val unit: Suffix)
+
+// Доля остатка имеет смысл только в общей единице измерения.
+internal fun WarehouseFeedSummary.widgetMeasure(): WidgetFeedMeasure? {
+    if (stockKilograms > 0) {
+        if (stockWithoutMass.isNotEmpty() || initialKilograms <= 0) return null
+        return if (stockKilograms < 1.0) {
+            WidgetFeedMeasure(stockKilograms * 1000, initialKilograms * 1000, Suffix.GRAM)
+        } else WidgetFeedMeasure(stockKilograms, initialKilograms, Suffix.KILOGRAM)
+    }
+    val (unit, current) = stockWithoutMass.entries.singleOrNull() ?: return null
+    val initial = initialWithoutMass[unit]?.takeIf { it > 0 } ?: return null
+    return WidgetFeedMeasure(current, initial, unit)
+}
+
 internal fun calculateWarehouseFeed(batches: List<FeedBatch>): WarehouseFeedSnapshot {
     val rows = mutableListOf<FoodListUi>()
     val stockWithoutMass = linkedMapOf<Suffix, Double>()
+    val initialWithoutMass = linkedMapOf<Suffix, Double>()
+    var initialKilograms = BigDecimal.ZERO
     var stockKilograms = BigDecimal.ZERO
     var forecastStockKilograms = BigDecimal.ZERO
     var dailyKilograms = BigDecimal.ZERO
@@ -44,7 +64,9 @@ internal fun calculateWarehouseFeed(batches: List<FeedBatch>): WarehouseFeedSnap
         val shift = batch.suffix.kilogramShift()
         if (shift == null) {
             stockWithoutMass[batch.suffix] = stockWithoutMass.getOrDefault(batch.suffix, 0.0) + remaining
+            initialWithoutMass[batch.suffix] = initialWithoutMass.getOrDefault(batch.suffix, 0.0) + batch.quantity
         } else {
+            initialKilograms += batch.quantity.toBigDecimal().scaleByPowerOfTen(shift)
             val kg = quantity.scaleByPowerOfTen(shift)
             stockKilograms += kg
             if (daily.signum() > 0) {
@@ -58,6 +80,7 @@ internal fun calculateWarehouseFeed(batches: List<FeedBatch>): WarehouseFeedSnap
                 title = batch.name,
                 daysEnd = if (daily.signum() > 0) quantity.wholeDays(daily) else null,
                 weightAll = remaining,
+                initialQuantity = batch.quantity,
                 weightSuffix = batch.suffix,
                 price = batch.remainingCost,
                 currency = batch.currency,
@@ -70,6 +93,8 @@ internal fun calculateWarehouseFeed(batches: List<FeedBatch>): WarehouseFeedSnap
         rows = rows,
         summary = WarehouseFeedSummary(
             stockKilograms = stockKilograms.toDouble(),
+            initialKilograms = initialKilograms.toDouble(),
+            initialWithoutMass = initialWithoutMass,
             stockWithoutMass = stockWithoutMass,
             dailyKilograms = dailyKilograms.toDouble(),
             forecastDays = if (dailyKilograms.signum() > 0) forecastStockKilograms.wholeDays(dailyKilograms) else null,

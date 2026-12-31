@@ -71,27 +71,31 @@ internal class WarehouseCardDrag(
             return
         }
 
-        val calendar = if (layout.hasCalendar) boundsFor(WarehouseCard.CALENDAR) else null
-        if (calendar != null && pointer.y >= calendar.top && pointer.y < calendar.bottom) {
-            drop = if (sourceCard == WarehouseCard.CALENDAR) null else {
-                WarehouseCardDrop.Calendar(below = pointer.y >= calendar.center.y)
+        var section = 0
+        for (wideCard in layout.wideCards) {
+            val bounds = boundsFor(wideCard)
+            if (bounds == null) {
+                drop = null
+                target = null
+                return
             }
-            target = WarehouseCard.CALENDAR
-            return
-        }
-        if (layout.hasCalendar && calendar == null) {
-            drop = null
-            target = null
-            return
+            if (pointer.y < bounds.top) break
+            if (pointer.y < bounds.bottom) {
+                drop = if (sourceCard == wideCard) null else {
+                    WarehouseCardDrop.Wide(wideCard, below = pointer.y >= bounds.center.y)
+                }
+                target = wideCard
+                return
+            }
+            section++
         }
 
-        val section = if (calendar != null && pointer.y >= calendar.bottom) 1 else 0
         val columns = layout.sections[section]
         val physicalColumn = if (pointer.x < area.center.x) 0 else 1
         val column = if (layoutDirection == LayoutDirection.Ltr) physicalColumn else 1 - physicalColumn
         val cards = columns[column]
         val index = insertionIndex(cards)
-        val otherIndex = if (sourceCard == WarehouseCard.CALENDAR) insertionIndex(columns[1 - column]) else index
+        val otherIndex = if (sourceCard in layout.wideCards) insertionIndex(columns[1 - column]) else index
         drop = WarehouseCardDrop.Column(section, column, index, otherIndex)
         target = cards.getOrNull(index) ?: cards.lastOrNull()
     }

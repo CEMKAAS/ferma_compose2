@@ -6,7 +6,6 @@ import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.zaroslikov.domain.models.dto.shared.DomainTitleCountSuffix
-import com.zaroslikov.domain.models.enums.WarehouseCard
 import com.zaroslikov.domain.models.table.DomainSettings
 import com.zaroslikov.domain.repository.ExpensesRepository
 import com.zaroslikov.domain.repository.FeedRepository
@@ -28,20 +27,22 @@ import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.Warehou
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseItem
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseReduce
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseState
+import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseWidgetRecords
+import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.buildWarehouseWidgetRecords
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.calculateWarehouseFeed
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.calculateWarehousePurchases
 import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.withProductionReservations
-import com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.warehouseCalendarDates
 import com.zaroslikov.fermacompose2.utils.ResourceProvider
 import com.zaroslikov.todo.domain.repository.TodoTaskRepository
-import com.zaroslikov.todo.domain.model.TodoSmartList
-import com.zaroslikov.todo.domain.model.todoSmartCount
+import com.zaroslikov.todo.domain.model.todoMinuteTicker
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
@@ -49,11 +50,6 @@ import javax.inject.Inject
 import kotlin.collections.component1
 import kotlin.collections.component2
 import kotlin.collections.map
-
-internal data class WarehouseRecordCounts(
-    val counts: Map<WarehouseCard, Int> = emptyMap(),
-    val tasksToday: Int? = null,
-)
 
 @HiltViewModel
 class WarehouseViewModel @Inject constructor(
@@ -84,19 +80,10 @@ class WarehouseViewModel @Inject constructor(
         recyclingRepository.getRecyclingList(itemId),
         todoTaskRepository.getProjectTasks(itemId),
         noteRepository.getAllNote(itemId),
-        warehouseCalendarDates(),
-    ) { recycling, tasks, notes, today ->
-        WarehouseRecordCounts(
-            counts = mapOf(
-                WarehouseCard.RECYCLING to recycling.count { batch ->
-                    batch.recycling.interruptedAt == null && batch.products.any { !it.isCompleted }
-                },
-                WarehouseCard.TASKS to tasks.size,
-                WarehouseCard.NOTES to notes.size,
-            ),
-            tasksToday = todoSmartCount(tasks, TodoSmartList.TODAY, today.atStartOfDay()),
-        )
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WarehouseRecordCounts())
+        todoMinuteTicker(),
+        ::buildWarehouseWidgetRecords,
+    ).flowOn(Dispatchers.Default)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WarehouseWidgetRecords())
 
     init {
         loadData()

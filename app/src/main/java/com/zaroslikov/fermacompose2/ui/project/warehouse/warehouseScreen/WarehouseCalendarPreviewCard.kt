@@ -6,212 +6,245 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.intl.LocaleList
-import androidx.compose.ui.text.style.Hyphens
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaroslikov.calendar.domain.CalendarEvent
 import com.zaroslikov.calendar.ui.color
-import com.zaroslikov.fermacompose2.R
-import com.zaroslikov.desing.theme.blue_16
-import com.zaroslikov.desing.theme.gray_9
 import com.zaroslikov.desing.theme.gray_7
+import com.zaroslikov.fermacompose2.R
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
+import java.time.format.TextStyle
 import java.util.Locale
 
-private val CalendarDateInk = Color(0xFF191919)
-private val CalendarTodayLabel = Color(0xFFD43A30)
-private val CalendarTodayEventFill = Color(0xFFE6F4FB)
-private val CalendarTodayEventInk = Color(0xFF165A7E)
-private val CalendarEntryShape = RoundedCornerShape(8.dp)
+private val calendarLocale = Locale.forLanguageTag("ru-RU")
+private val shortDate = DateTimeFormatter.ofPattern("d MMM", calendarLocale)
+private val timeFormat = DateTimeFormatter.ofPattern("HH:mm", calendarLocale)
+private val dateInk = Color(0xFF191919)
+private val dateRed = Color(0xFFD43A30)
+private val taskBlue = Color(0xFF0879E6)
+private val divider = Color(0xFFE9EBED)
 
 @Composable
-internal fun WarehouseCalendarPreviewCardContent(preview: WarehouseCalendarPreview?) {
-    val today = preview?.today ?: WarehouseCalendarDay(LocalDate.now())
-    val upcoming = preview?.upcoming
-    val showUpcoming = preview != null && !preview.loadFailed
-    val todayStatus = stringResource(
+internal fun WarehouseCalendarPreviewCardContent(
+    preview: WarehouseCalendarPreview?,
+    size: WarehouseCardSize,
+) {
+    val day = preview?.today ?: WarehouseCalendarDay(LocalDate.now())
+    val status = stringResource(
         when {
             preview == null -> R.string.warehouse_calendar_loading
             preview.loadFailed -> R.string.warehouse_calendar_load_failed
             else -> R.string.warehouse_calendar_no_entries_today
         }
     )
-    BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
-        val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
-        if (showUpcoming && maxWidth >= 270.dp * fontScale) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                WarehouseCalendarToday(today, todayStatus, Modifier.weight(2f))
-                WarehouseCalendarUpcoming(upcoming, today.date, Modifier.weight(3f))
+    val small = size == WarehouseCardSize.SMALL
+    val inset = if (small) 10.dp else 14.dp
+    val vertical = if (small) 4.dp else 10.dp
+    BoxWithConstraints(
+        Modifier.fillMaxWidth().heightIn(min = if (small) 60.dp else 134.dp)
+            .padding(horizontal = inset, vertical = vertical),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        val scale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+        when {
+            small -> CompactDate(day, status, stacked = maxWidth < 104.dp * scale)
+            size == WarehouseCardSize.MEDIUM -> Today(day, status, medium = true)
+            maxWidth < 282.dp * scale -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Today(day, status, medium = false)
+                Box(Modifier.fillMaxWidth().height(1.dp).background(divider))
+                TomorrowOrMonth(day.date, preview?.tomorrowTasks.orEmpty())
             }
-        } else {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                WarehouseCalendarToday(today, todayStatus)
-                if (showUpcoming) WarehouseCalendarUpcoming(upcoming, today.date)
+            else -> Row(
+                Modifier.fillMaxWidth().drawBehind {
+                    drawLine(divider, Offset(center.x, 0f), Offset(center.x, this.size.height), 1.dp.toPx())
+                },
+                horizontalArrangement = Arrangement.spacedBy(24.dp),
+            ) {
+                Today(day, status, medium = false, modifier = Modifier.weight(1f))
+                TomorrowOrMonth(day.date, preview?.tomorrowTasks.orEmpty(), Modifier.weight(1f))
             }
         }
     }
 }
 
 @Composable
-private fun WarehouseCalendarToday(
-    day: WarehouseCalendarDay,
-    status: String,
-    modifier: Modifier = Modifier,
-) {
-    WarehouseCalendarDayColumn(
-        day = day,
-        label = day.date.format(weekdayFormat),
-        dateLabel = day.date.dayOfMonth.toString(),
-        emptyMessage = status,
-        modifier = modifier,
-        isToday = true,
-    )
-}
-
-@Composable
-private fun WarehouseCalendarUpcoming(
-    day: WarehouseCalendarDay?,
-    today: LocalDate,
-    modifier: Modifier = Modifier,
-) {
-    if (day == null) {
-        Text(
-            text = stringResource(R.string.warehouse_calendar_no_upcoming),
-            color = gray_7,
-            style = MaterialTheme.typography.bodySmall.copy(lineHeight = 15.sp, letterSpacing = 0.sp),
-            modifier = modifier,
-        )
-        return
+private fun CompactDate(day: WarehouseCalendarDay, status: String, stacked: Boolean) {
+    val count = day.entries.size + day.remainingCount
+    val date: @Composable () -> Unit = {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            CalendarText(day.date.dayOfWeek.abbreviation(), 11, 13, dateRed, FontWeight.Bold)
+            CalendarText(day.date.dayOfMonth.toString(), 25, 28)
+        }
     }
-    val tomorrow = day.date == today.plusDays(1)
-    WarehouseCalendarDayColumn(
-        day = day,
-        label = if (tomorrow) stringResource(R.string.warehouse_calendar_tomorrow) else day.date.format(weekdayFormat),
-        dateLabel = if (tomorrow) null else day.date.format(shortDateFormat),
-        modifier = modifier,
-    )
-}
-
-@Composable
-private fun WarehouseCalendarDayColumn(
-    day: WarehouseCalendarDay,
-    label: String,
-    dateLabel: String?,
-    emptyMessage: String? = null,
-    modifier: Modifier = Modifier,
-    isToday: Boolean = false,
-) {
-    val secondaryStyle = MaterialTheme.typography.bodySmall.copy(lineHeight = 15.sp, letterSpacing = 0.sp)
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-            text = label.uppercase(calendarLocale),
-            modifier = Modifier.semantics { heading() },
-            color = if (isToday) CalendarTodayLabel else gray_7,
-            style = MaterialTheme.typography.labelLarge.copy(
-                fontSize = 13.sp,
-                lineHeight = 16.sp,
-                letterSpacing = 0.2.sp,
-                hyphens = Hyphens.Auto,
-                localeList = russianTextLocale,
-            ),
-            fontWeight = FontWeight.SemiBold,
-        )
-        if (dateLabel != null) {
-            Text(
-                text = dateLabel,
-                color = if (isToday) CalendarDateInk else gray_7,
-                style = if (isToday) {
-                    MaterialTheme.typography.displaySmall.copy(lineHeight = 38.sp, letterSpacing = 0.sp)
-                } else {
-                    secondaryStyle
-                },
-                fontWeight = FontWeight.Normal,
+    val details: @Composable () -> Unit = {
+        Column {
+            CalendarText(day.date.monthName().replaceFirstChar { it.titlecase(calendarLocale) }, 13, 17, weight = FontWeight.Medium)
+            CalendarText(
+                if (count == 0) status else pluralStringResource(R.plurals.warehouse_widget_events, count, count),
+                12, 16, gray_7,
             )
         }
-        if (day.entries.isEmpty()) {
-            emptyMessage?.let {
-                Text(it, color = gray_7, style = secondaryStyle)
+    }
+    if (stacked) {
+        Column {
+            date()
+            details()
+        }
+    } else {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            date()
+            details()
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Today(day: WarehouseCalendarDay, status: String, medium: Boolean, modifier: Modifier = Modifier) {
+    val date = day.date
+    val limit = if (medium) 1 else 2
+    val extra = day.entries.size + day.remainingCount - limit
+    val condensed = !medium && extra > 0
+    Column(
+        modifier.fillMaxWidth().heightIn(min = 114.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        Column {
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                val label = if (condensed) "${date.dayOfWeek.abbreviation()}, ${date.format(shortDate)}"
+                    else date.dayOfWeek.getDisplayName(TextStyle.FULL, calendarLocale)
+                CalendarText(label.uppercase(calendarLocale), 12, 16, dateRed, FontWeight.Bold)
+                if (extra > 0) {
+                    CalendarText(stringResource(R.string.warehouse_calendar_more_entries, extra), 12, 16, taskBlue, FontWeight.Medium)
+                }
             }
-        } else {
-            day.entries.forEach { CalendarPreviewEntry(it, isToday) }
-            if (day.remainingCount > 0) {
-                Text(
-                    text = stringResource(R.string.warehouse_calendar_more_entries, day.remainingCount),
-                    color = gray_7,
-                    style = secondaryStyle,
-                )
+            if (!condensed) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    CalendarText(date.dayOfMonth.toString(), 38, 42)
+                    if (medium) {
+                        CalendarText(date.month.getDisplayName(TextStyle.FULL, calendarLocale), 13, 18, gray_7,
+                            modifier = Modifier.align(Alignment.Bottom).padding(bottom = 4.dp))
+                    }
+                }
             }
+        }
+        if (day.entries.isEmpty()) CalendarText(status, 13, 17, gray_7)
+        day.entries.take(limit).forEach { event ->
+            EventRow(event, timeBelow = medium, twoLines = condensed)
         }
     }
 }
 
 @Composable
-private fun CalendarPreviewEntry(event: CalendarEvent, isToday: Boolean) {
+private fun EventRow(event: CalendarEvent, timeBelow: Boolean, twoLines: Boolean = false, task: Boolean = false) {
     val time = event.time?.format(timeFormat)
-    val markerHeight = if (isToday) Modifier.height(IntrinsicSize.Min) else Modifier
-    val entryStyle = MaterialTheme.typography.bodySmall.copy(
-        lineHeight = 15.sp,
-        letterSpacing = 0.sp,
-        localeList = russianTextLocale,
-        hyphens = Hyphens.Auto,
-    )
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .then(markerHeight)
-            .background(if (isToday) CalendarTodayEventFill else gray_9, CalendarEntryShape)
-            .padding(horizontal = 6.dp, vertical = 4.dp),
+        Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        val marker = when {
-            isToday -> Modifier.fillMaxHeight().width(2.dp).background(event.category.color, CircleShape)
-            event.task != null -> Modifier.size(12.dp).border(1.dp, event.category.color, CircleShape)
-            else -> Modifier.size(8.dp).background(event.category.color, CircleShape)
+        if (task) {
+            Box(Modifier.size(18.dp).border(1.5.dp, taskBlue, CircleShape))
+        } else {
+            Box(Modifier.width(4.dp).height(if (timeBelow || twoLines) 33.dp else 17.dp).background(event.category.color))
         }
-        Box(marker)
         Column(Modifier.weight(1f)) {
-            Text(
-                text = event.title,
-                color = if (isToday) CalendarTodayEventInk else gray_7,
-                style = entryStyle,
-                fontWeight = FontWeight.SemiBold,
-            )
-            if (isToday && time != null) {
-                Text(time, color = blue_16, style = entryStyle)
-            }
+            CalendarText(event.title, 13, 17, weight = FontWeight.Medium, maxLines = if (twoLines || timeBelow) 2 else 1)
+            if (timeBelow && time != null) CalendarText(time, 12, 16, gray_7)
         }
-        if (!isToday && time != null) {
-            Text(time, color = gray_7, style = entryStyle, maxLines = 1)
+        if (!timeBelow && time != null) CalendarText(time, 12, 16, gray_7)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun TomorrowOrMonth(date: LocalDate, tasks: List<CalendarEvent>, modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth().heightIn(min = 114.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        if (tasks.isEmpty()) {
+            CalendarText(date.monthName().uppercase(calendarLocale), 12, 16, dateRed, FontWeight.Bold)
+            MonthGrid(date)
+        } else {
+            FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                CalendarText(stringResource(R.string.warehouse_calendar_tomorrow).uppercase(calendarLocale), 12, 16, dateRed, FontWeight.Bold)
+                CalendarText(date.plusDays(1).format(shortDate), 12, 16, gray_7)
+            }
+            Column(Modifier.heightIn(min = 88.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                tasks.take(2).forEach { EventRow(it, timeBelow = true, task = true) }
+            }
         }
     }
 }
 
-private val calendarLocale = Locale.forLanguageTag("ru-RU")
-private val russianTextLocale = LocaleList("ru-RU")
-private val weekdayFormat = DateTimeFormatter.ofPattern("EEEE", calendarLocale)
-private val shortDateFormat = DateTimeFormatter.ofPattern("d MMMM", calendarLocale)
-private val timeFormat = DateTimeFormatter.ofPattern("HH:mm", calendarLocale)
+@Composable
+private fun MonthGrid(today: LocalDate) {
+    val offset = today.withDayOfMonth(1).dayOfWeek.value - 1
+    val length = today.lengthOfMonth()
+    val weeks = (offset + length + 6) / 7
+    val cell = with(LocalDensity.current) { 14.sp.toDp() }
+    Column(Modifier.heightIn(min = 98.dp), verticalArrangement = Arrangement.SpaceBetween) {
+        for (week in -1 until weeks) {
+            Row(Modifier.fillMaxWidth()) {
+                for (column in 0..6) {
+                    val number = week * 7 + column - offset + 1
+                    val selected = number == today.dayOfMonth
+                    val color = when {
+                        selected -> Color.White
+                        column >= 5 || week < 0 -> gray_7
+                        else -> dateInk
+                    }
+                    Box(Modifier.weight(1f).height(cell), contentAlignment = Alignment.Center) {
+                        if (selected) Box(Modifier.size(cell).background(dateRed, CircleShape))
+                        if (week < 0) {
+                            CalendarText(DayOfWeek.of(column + 1).abbreviation(), 9, 12, color, FontWeight.Medium)
+                        } else if (number in 1..length) {
+                            CalendarText(number.toString(), 10, 12, color)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private fun DayOfWeek.abbreviation() = getDisplayName(TextStyle.SHORT, calendarLocale).uppercase(calendarLocale)
+private fun LocalDate.monthName() = month.getDisplayName(TextStyle.FULL_STANDALONE, calendarLocale)
+
+@Composable
+private fun CalendarText(
+    text: String,
+    font: Int,
+    line: Int,
+    color: Color = dateInk,
+    weight: FontWeight = FontWeight.Normal,
+    modifier: Modifier = Modifier,
+    maxLines: Int = Int.MAX_VALUE,
+) {
+    Text(
+        text, modifier, color = color, fontSize = font.sp, lineHeight = line.sp,
+        fontWeight = weight, letterSpacing = 0.sp, maxLines = maxLines, overflow = TextOverflow.Ellipsis,
+    )
+}

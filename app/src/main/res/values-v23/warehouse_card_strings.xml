@@ -14,9 +14,40 @@
     <string name="warehouse_cards_open_calendar">Открыть календарь</string>
     <string name="warehouse_cards_empty">Все карточки скрыты</string>
     <string name="warehouse_cards_edit">Изменить</string>
-    <string name="warehouse_cards_edit_title">ИЗМЕНЕНИЕ</string>
-    <string name="warehouse_cards_show_hidden">Скрытые</string>
-    <string name="warehouse_cards_no_hidden">Нет скрытых карточек</string>
+    <string name="warehouse_cards_edit_title">Виджеты</string>
+    <string name="warehouse_widget_add">Добавить виджет</string>
+    <string name="warehouse_widget_add_named">Добавить «%1$s»</string>
+    <string name="warehouse_widget_size">Размер виджета</string>
+    <string name="warehouse_widgets_all_added">Все виджеты на экране</string>
+    <string name="warehouse_widgets_all_added_hint">Скройте виджет кнопкой «−», и он появится здесь.</string>
+    <string name="warehouse_cards_resize">Изменить размер «%1$s»</string>
+    <string name="warehouse_size_small">Маленький</string>
+    <string name="warehouse_size_medium">Средний</string>
+    <string name="warehouse_size_large">Большой</string>
+    <string name="warehouse_widget_of">из %1$s</string>
+    <string name="warehouse_widget_percent">%1$d %%</string>
+    <string name="warehouse_widget_empty_tasks">На сегодня задач нет</string>
+    <string name="warehouse_widget_empty_stock">Нет остатков</string>
+    <string name="warehouse_widget_empty_notes">Нет заметок</string>
+    <string name="warehouse_widget_empty_recycling">Нет активных партий</string>
+    <plurals name="warehouse_widget_events">
+        <item quantity="one">%d событие</item>
+        <item quantity="few">%d события</item>
+        <item quantity="many">%d событий</item>
+        <item quantity="other">%d события</item>
+    </plurals>
+    <plurals name="warehouse_widget_positions">
+        <item quantity="one">позиция</item>
+        <item quantity="few">позиции</item>
+        <item quantity="many">позиций</item>
+        <item quantity="other">позиции</item>
+    </plurals>
+    <plurals name="warehouse_widget_notes">
+        <item quantity="one">запись</item>
+        <item quantity="few">записи</item>
+        <item quantity="many">записей</item>
+        <item quantity="other">записи</item>
+    </plurals>
     <string name="warehouse_cards_drag_help">Удерживайте карточку, чтобы переместить</string>
     <string name="warehouse_cards_hidden">Скрытые карточки</string>
     <string name="warehouse_cards_actions">Действия с карточкой «%1$s»</string>
@@ -24,5 +55,4 @@
     <string name="warehouse_cards_move_down">Переместить ниже</string>
     <string name="warehouse_cards_hide">Скрыть</string>
     <string name="warehouse_cards_hide_named">Скрыть карточку «%1$s»</string>
-    <string name="warehouse_cards_restore">Вернуть «%1$s»</string>
 </resources>

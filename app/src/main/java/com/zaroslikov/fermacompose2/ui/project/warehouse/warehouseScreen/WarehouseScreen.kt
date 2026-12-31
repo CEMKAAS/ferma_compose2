@@ -5,12 +5,12 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
@@ -19,26 +19,25 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -56,9 +55,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -133,28 +134,72 @@ fun WarehouseScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val recordCounts by viewModel.recordCounts.collectAsStateWithLifecycle()
-    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
-    var editing by rememberSaveable { mutableStateOf(false) }
-    val canChangeLayout = !state.isLoading
-    val layout = remember(state.pendingCardCodes, state.settings.warehouseCardCodes) {
-        state.visibleLayout
-    }
-
+    val calendar by viewModel.calendarPreview.collectAsStateWithLifecycle()
     RecyclingMinuteRefresh(viewModel::refreshRecycling)
-    BackHandler(enabled = editing) { editing = false }
+    WarehouseDashboard(
+        state, recordCounts, calendar, navigateToStart, navigateToEdit, navigateToAssistant, navigateToCard,
+        onSave = { viewModel.onIntent(WarehouseIntent.ChangeCards(it)) },
+        footerContent = {
+            if (state.productList.isNotEmpty() || state.expensesList.isNotEmpty()) AdsCard()
+        }
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun WarehouseDashboard(
+    state: WarehouseState,
+    records: WarehouseWidgetRecords,
+    calendar: WarehouseCalendarPreview?,
+    navigateToStart: () -> Unit,
+    navigateToEdit: (Long) -> Unit,
+    navigateToAssistant: () -> Unit,
+    navigateToCard: (WarehouseCard) -> Unit,
+    onSave: (WarehouseCardLayout) -> Unit,
+    footerContent: @Composable () -> Unit = {},
+) {
+    val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
+    var draft by rememberSaveable { mutableStateOf<ArrayList<String>?>(null) }
+    val editing = draft != null
+    val canChangeLayout = !state.isLoading
+    val showAssistant = !editing && !state.isLoading && !state.isArchive
+    val layout = remember(draft, state.pendingCardCodes, state.settings.warehouseCardCodes) {
+        draft?.let { WarehouseCardLayout.fromCodes(it) } ?: state.visibleLayout
+    }
+    val updateDraft: (WarehouseCardLayout) -> Unit = { draft = ArrayList(it.toCodes()) }
+
+    BackHandler(enabled = editing) { draft = null }
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         containerColor = white,
         topBar = {
             if (editing) {
+                var showPicker by rememberSaveable { mutableStateOf(false) }
                 WarehouseEditHeader(
-                    hiddenCards = WarehouseCard.defaultOrder - layout.cards.toSet(),
                     canChangeLayout = canChangeLayout,
-                    onRestore = { viewModel.onIntent(WarehouseIntent.ChangeCards(layout.restore(it))) },
-                    onDone = { editing = false }
+                    onAdd = { showPicker = true },
+                    onDone = {
+                        onSave(layout)
+                        draft = null
+                    }
                 )
+                if (showPicker && canChangeLayout) {
+                    WarehouseWidgetPicker(
+                        available = WarehouseCard.defaultOrder - layout.cards.toSet(),
+                        state = state,
+                        records = records,
+                        calendar = calendar,
+                        onAdd = { card, size ->
+                            updateDraft(layout.add(card, size))
+                            showPicker = false
+                        },
+                        onDismiss = { showPicker = false },
+                    )
+                }
             } else {
+                val compactTitle = LocalConfiguration.current.screenWidthDp < 360 ||
+                    LocalDensity.current.fontScale >= 1.3f
                 TopAppBarBack(
                     intRes = R.string.warehouse_screen_title,
                     scrollBehavior = scrollBehavior,
@@ -164,18 +209,21 @@ fun WarehouseScreen(
                     },
                     settingsDescription = R.string.warehouse_project_settings,
                     additionalActions = {
-                        if (!state.isLoading && !state.isArchive) {
-                            IconButton(onClick = navigateToAssistant) {
-                                Icon(
-                                    painterResource(R.drawable.outline_chat_bubble_24),
-                                    contentDescription = stringResource(R.string.warehouse_assistant_button)
-                                )
+                        if (canChangeLayout) {
+                            IconButton(onClick = { updateDraft(layout) }) {
+                                Icon(Icons.Outlined.Edit, stringResource(R.string.warehouse_cards_configure))
                             }
                         }
                     },
-                    titleStyle = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.SemiBold)
+                    titleStyle = MaterialTheme.typography.titleLarge.copy(
+                        fontWeight = FontWeight.SemiBold,
+                        fontSize = if (compactTitle) 17.sp else 22.sp,
+                    )
                 )
             }
+        },
+        floatingActionButton = {
+            if (showAssistant) WarehouseAssistantButton(navigateToAssistant)
         }
     ) { innerPadding ->
         if (state.isLoading) {
@@ -183,133 +231,77 @@ fun WarehouseScreen(
         } else {
             WarehouseCards(
                 layout = layout,
-                counts = recordCounts.counts + mapOf(
-                    WarehouseCard.PRODUCTION to state.productList.count { it.visibleByDefault },
-                    WarehouseCard.FEED to state.foodList.size,
-                    WarehouseCard.GOODS to state.expensesList.count { it.visibleByDefault }
-                ),
-                tasksToday = recordCounts.tasksToday,
+                state = state,
+                records = records,
+                calendar = calendar,
                 editing = editing,
                 canChangeLayout = canChangeLayout,
-                onStartEditing = { editing = true },
+                onStartEditing = { updateDraft(layout) },
                 onOpenCard = navigateToCard,
-                onLayoutChange = { viewModel.onIntent(WarehouseIntent.ChangeCards(it)) },
+                onLayoutChange = updateDraft,
                 modifier = Modifier.padding(innerPadding)
                     .wrapContentWidth(Alignment.CenterHorizontally)
                     .widthIn(max = 600.dp),
                 footerContent = {
-                    if (state.productList.isNotEmpty() || state.expensesList.isNotEmpty()) AdsCard()
-                }
-            ) {
-                val preview by viewModel.calendarPreview.collectAsStateWithLifecycle()
-                WarehouseCalendarPreviewCardContent(preview)
-            }
+                    footerContent()
+                    if (showAssistant) Spacer(Modifier.size(64.dp))
+                },
+            )
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun WarehouseEditHeader(
-    hiddenCards: List<WarehouseCard>,
     canChangeLayout: Boolean,
-    onRestore: (WarehouseCard) -> Unit,
-    onDone: () -> Unit
+    onAdd: () -> Unit,
+    onDone: () -> Unit,
 ) {
-    var showHidden by remember { mutableStateOf(false) }
-    BoxWithConstraints(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(white)
-            .wrapContentWidth(Alignment.CenterHorizontally)
-            .widthIn(max = 600.dp)
-            .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp)
+    Row(
+        Modifier.fillMaxWidth().background(white)
+            .wrapContentWidth(Alignment.CenterHorizontally).widthIn(max = 600.dp)
+            .heightIn(min = 64.dp).padding(start = 16.dp, end = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        val compact = maxWidth < 320.dp || LocalDensity.current.fontScale >= 1.3f
-        val title: @Composable () -> Unit = {
-            Text(
-                text = stringResource(R.string.warehouse_cards_edit_title),
-                style = MaterialTheme.typography.labelMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = gray_7
-            )
+        Text(
+            stringResource(R.string.warehouse_cards_edit_title),
+            modifier = Modifier.weight(1f),
+            style = MaterialTheme.typography.titleLarge,
+            fontSize = 22.sp,
+            fontWeight = FontWeight.Bold,
+            color = WidgetInk,
+        )
+        IconButton(
+            onClick = onAdd,
+            enabled = canChangeLayout,
+            colors = IconButtonDefaults.iconButtonColors(
+                containerColor = WidgetMint, contentColor = WidgetAccent,
+            ),
+        ) {
+            Icon(Icons.Default.Add, stringResource(R.string.warehouse_widget_add))
         }
-        val actions: @Composable () -> Unit = {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                Box {
-                    Button(
-                        onClick = { showHidden = true },
-                        enabled = canChangeLayout,
-                        modifier = Modifier.heightIn(min = 48.dp),
-                        shape = CircleShape,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = ghostly_white,
-                            contentColor = black_2
-                        ),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
-                    ) {
-                        Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
-                        Text(
-                            text = stringResource(R.string.warehouse_cards_show_hidden),
-                            modifier = Modifier.padding(start = 4.dp)
-                        )
-                    }
-                    DropdownMenu(
-                        expanded = showHidden,
-                        onDismissRequest = { showHidden = false }
-                    ) {
-                        if (hiddenCards.isEmpty()) {
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.warehouse_cards_no_hidden)) },
-                                onClick = {},
-                                enabled = false
-                            )
-                        }
-                        for (card in hiddenCards) {
-                            DropdownMenuItem(
-                                text = {
-                                    Text(stringResource(R.string.warehouse_cards_restore, card.localizedWarehouseLabel()))
-                                },
-                                enabled = canChangeLayout,
-                                onClick = {
-                                    showHidden = false
-                                    onRestore(card)
-                                }
-                            )
-                        }
-                    }
-                }
-                Button(
-                    onClick = onDone,
-                    modifier = Modifier.heightIn(min = 48.dp),
-                    shape = CircleShape,
-                    colors = ButtonDefaults.buttonColors(containerColor = black_2, contentColor = white),
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp)
-                ) {
-                    Text(stringResource(R.string.warehouse_cards_done))
-                }
-            }
-        }
-        if (compact) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                title()
-                actions()
-            }
-        } else {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Box(Modifier.padding(end = 8.dp)) { title() }
-                actions()
-            }
+        IconButton(
+            onClick = onDone,
+            enabled = canChangeLayout,
+            colors = IconButtonDefaults.iconButtonColors(
+                containerColor = WidgetAccent, contentColor = white,
+            ),
+        ) {
+            Icon(Icons.Default.Check, stringResource(R.string.warehouse_cards_done))
         }
     }
+}
+
+@Composable
+private fun WarehouseAssistantButton(onClick: () -> Unit) {
+    // В экспорт Figma входит свечение по 14 dp с каждой стороны кнопки.
+    Image(
+        painter = painterResource(R.drawable.warehouse_assistant_fab),
+        contentDescription = stringResource(R.string.warehouse_assistant_button),
+        modifier = Modifier.size(56.dp).clickable(role = Role.Button, onClick = onClick)
+            .requiredSize(84.dp),
+    )
 }
 
 internal object WarehouseBalanceDestination {

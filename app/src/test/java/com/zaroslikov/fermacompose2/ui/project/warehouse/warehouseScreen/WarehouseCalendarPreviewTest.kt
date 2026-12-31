@@ -17,6 +17,18 @@ class WarehouseCalendarPreviewTest {
     private val categories = CalendarCategory.entries.toSet()
 
     @Test
+    fun tomorrowPanelShowsOpenTasksEvenWhenEventsFillThePreview() {
+        val tomorrow = today.plusDays(1)
+        val meetings = List(4) { event("A$it", tomorrow) }
+        val tasks = listOf(task("Z", tomorrow, false), task("Y", tomorrow, true))
+        val preview = buildWarehouseCalendarPreview(today, meetings, tasks, categories)
+        assertEquals(listOf("Z"), preview.tomorrowTasks.map(CalendarEvent::id))
+        assertEquals(emptyList<CalendarEvent>(), buildWarehouseCalendarPreview(
+            today, meetings, listOf(task("later", tomorrow.plusDays(1), false)), categories,
+        ).tomorrowTasks)
+    }
+
+    @Test
     fun includesAllMonthsAndFindsNextDateAfterMonthBoundary() {
         assertEquals(
             listOf(YearMonth.of(2026, 1), YearMonth.of(2026, 2), YearMonth.of(2026, 3)),

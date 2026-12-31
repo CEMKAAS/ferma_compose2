@@ -9,6 +9,30 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class WarehouseFeedTest {
+    @Test
+    fun widgetKeepsGramsAndRejectsAnAggregateForMixedUnits() {
+        val grams = batch(1, 3.0, Suffix.GRAM)
+        val measure = calculateWarehouseFeed(listOf(grams)).summary.widgetMeasure()!!
+        assertEquals(Suffix.GRAM, measure.unit)
+        assertEquals(3.0, measure.current, 1e-9)
+        assertEquals(3.0, measure.initial, 1e-9)
+        assertNull(calculateWarehouseFeed(listOf(grams, batch(2, 1.0, Suffix.LITERS))).summary.widgetMeasure())
+    }
+
+    @Test
+    fun widgetComparesActiveBatchesInTheSameUnitWithoutAddingLitresToKilograms() {
+        val issue = FeedEvent("2026-11-19T08:00", null, 500.0, 25.0, false, emptyList())
+        val snapshot = calculateWarehouseFeed(listOf(
+            batch(1, 1500.0, Suffix.GRAM).copy(events = listOf(issue)),
+            batch(2, 0.001, Suffix.TONS),
+            batch(3, 10.0, Suffix.LITERS),
+        ))
+        assertEquals(2.5, snapshot.summary.initialKilograms, 1e-9)
+        assertEquals(2.0, snapshot.summary.stockKilograms, 1e-9)
+        assertEquals(1500.0, snapshot.rows.first().initialQuantity, 1e-9)
+        assertEquals(10.0, snapshot.summary.initialWithoutMass[Suffix.LITERS]!!, 1e-9)
+    }
+
     private fun batch(id: Long, quantity: Double, unit: Suffix, daily: Double? = null) =
         FeedBatch(id, "Партия $id", quantity, unit, 100.0, Suffix.RUBLE, "2026-11-18", null,
             emptyList(), daily?.let {

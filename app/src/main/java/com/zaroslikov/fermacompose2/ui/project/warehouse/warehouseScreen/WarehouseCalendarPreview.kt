@@ -22,8 +22,9 @@ import kotlinx.coroutines.flow.retryWhen
 
 data class WarehouseCalendarPreview(
     val today: WarehouseCalendarDay,
-    val upcoming: WarehouseCalendarDay?,
+    val upcoming: WarehouseCalendarDay? = null,
     val loadFailed: Boolean = false,
+    val tomorrowTasks: List<CalendarEvent> = emptyList(),
 )
 
 data class WarehouseCalendarDay(
@@ -79,6 +80,8 @@ internal fun buildWarehouseCalendarPreview(
     return WarehouseCalendarPreview(
         today = calendarDay(today, byDate[today].orEmpty()),
         upcoming = nextDate?.let { calendarDay(it, byDate.getValue(it)) },
+        tomorrowTasks = byDate[today.plusDays(1)].orEmpty()
+            .filter { it.task != null }.sortedWith(eventOrder).take(2),
     )
 }
 
