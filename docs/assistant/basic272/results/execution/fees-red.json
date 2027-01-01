@@ -1,0 +1,17 @@
+[
+  {
+    "test": "FarmEntrySafetyTest.deliveryWithoutAChargeDoesNotCancelTheSale",
+    "issue": "java.lang.AssertionError: trial=false, Продал 6 кг яблок по 90 рублей, без доставки → Clarify(field=action, code=multiple_or_conflicting_actions, question=Уточните действие и назовите один товар за раз., candidates=[], products=[], analysis=null) expected:<true> but was:<false>",
+    "source": "at com.zaroslikov.assistant.engine.FarmEntrySafetyTest$checkFirst$2.invokeSuspend(FarmEntrySafetyTest.kt:29)"
+  },
+  {
+    "test": "FarmEntrySafetyTest.aFeeIsNotThePriceOfTheGoods",
+    "issue": "java.lang.AssertionError: trial=false, Продал 6 кг яблок, за всё хранение получил 135 рублей → AddSale(title=Яблоки, count=6.0, suffix=KILOGRAM, pricePerUnit=null, priceTotal=135.0, buyer=null, date=2027-01-01, note=null, titleResolved=true, productOrigin=ADD, productChoices=[], buyerChoices=[], needsPriceBasis=false, issue=null) expected:<false> but was:<true>",
+    "source": "at com.zaroslikov.assistant.engine.FarmEntrySafetyTest$checkFirst$2.invokeSuspend(FarmEntrySafetyTest.kt:29)"
+  },
+  {
+    "test": "FarmEntrySafetyTest.emptyOrReturnableContainersDoNotPriceTheirContents",
+    "issue": "java.lang.AssertionError: trial=false, Продали 7 л молока, за все пустые бутылки 140 рублей → AddSale(title=Молоко, count=7.0, suffix=LITERS, pricePerUnit=null, priceTotal=140.0, buyer=null, date=2027-01-01, note=null, titleResolved=true, productOrigin=ADD, productChoices=[], buyerChoices=[], needsPriceBasis=false, issue=null) expected:<false> but was:<true>",
+    "source": "at com.zaroslikov.assistant.engine.FarmEntrySafetyTest$checkFirst$2.invokeSuspend(FarmEntrySafetyTest.kt:29)"
+  }
+]

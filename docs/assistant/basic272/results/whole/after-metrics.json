@@ -1,0 +1,54 @@
+{
+  "full": {
+    "production": {
+      "n": 0,
+      "correct": 0,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    },
+    "sale": {
+      "n": 17,
+      "correct": 17,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    },
+    "guard": {
+      "n": 11,
+      "correct": 11,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    }
+  },
+  "trial": {
+    "production": {
+      "n": 0,
+      "correct": 0,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    },
+    "sale": {
+      "n": 17,
+      "correct": 17,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    },
+    "guard": {
+      "n": 11,
+      "correct": 11,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    }
+  }
+}

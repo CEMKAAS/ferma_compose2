@@ -84,6 +84,7 @@ private fun textError(value: String): FieldError? = if (value.isBlank()) FieldEr
 @Composable
 fun ActionEditSheet(
     form: ActionEditForm,
+    basicTrial: Boolean = false,
     onChange: (ActionEditForm) -> Unit,
     onDismiss: () -> Unit,
     onSave: () -> Unit
@@ -104,10 +105,11 @@ fun ActionEditSheet(
 
     // Ошибки по полям; null — поле в порядке или не показывается для этой команды
     val titleError = if (command is ParsedCommand.AddAnimal) null else textError(form.title)
+    val categoryError = if (basicTrial && command is ParsedCommand.AddExpense) textError(form.category) else null
     val animalTypeError = if (command is ParsedCommand.AddAnimal) textError(form.animalType) else null
     val countError = when (command) {
         is ParsedCommand.AddProduction, is ParsedCommand.AddSale -> numberError(form.count, required = true)
-        is ParsedCommand.AddExpense -> numberError(form.count, required = form.priceIsPerUnit)
+        is ParsedCommand.AddExpense -> numberError(form.count, required = basicTrial || form.priceIsPerUnit)
         is ParsedCommand.AddAnimal -> headCountError(form.count)
     }
     // Одиночному животному нужна кличка, группе — нет
@@ -119,7 +121,7 @@ fun ActionEditSheet(
         is ParsedCommand.AddProduction -> null
     }
     val dateError = if (form.parsedDate() == null) FieldError.DATE else null
-    val canSave = listOf(dateError, titleError, animalTypeError, countError, animalNameError, priceError)
+    val canSave = listOf(dateError, titleError, animalTypeError, countError, animalNameError, priceError, categoryError)
         .all { it == null }
 
     ModalBottomSheet(
@@ -222,6 +224,8 @@ fun ActionEditSheet(
                         value = form.category,
                         onValueChange = { onChange(form.copy(category = it)) },
                         label = stringResource(R.string.assistant_edit_category),
+                        isError = categoryError != null,
+                        errorText = categoryError?.let { stringResource(it.message) },
                         placeholder = stringResource(DesingR.string.field_enter_category),
                         singleLineLabel = false,
                         keyboardOptions = sentenceKeyboard

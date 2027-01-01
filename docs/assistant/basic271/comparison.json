@@ -1,0 +1,77 @@
+{
+  "scope": "§ 2.7.1",
+  "selected": "before",
+  "source_id": "a22f61d0e776088c1ccf7dab02c083227fc4498776231282381feabd0219d095",
+  "git_head": "e93540d6628dd78e1068435cd23e03d0068a942c",
+  "archive": "before.zip",
+  "source_manifest": "before.json",
+  "settings": {
+    "basicTrial": false,
+    "recognizer": "AssistantNlu",
+    "alternative": null,
+    "registry": {
+      "FarmCommands": [
+        "farm.analysis",
+        "farm.analysis.clarify",
+        "farm.animal.add",
+        "farm.expense.add",
+        "farm.production.add",
+        "farm.sale.add"
+      ],
+      "RecordCommands": [
+        "crm.client.get",
+        "crm.clients.list",
+        "crm.note.add",
+        "farm.expenses.list",
+        "farm.movements.list",
+        "farm.note.add",
+        "farm.note.delete",
+        "farm.note.edit",
+        "farm.note.get",
+        "farm.notes.list",
+        "farm.production.list",
+        "farm.sales.list",
+        "farm.writeoff.list"
+      ],
+      "ScheduleCommands": [
+        "calendar.event.add",
+        "calendar.event.delete",
+        "calendar.event.move",
+        "calendar.events.list",
+        "todo.lists.list",
+        "todo.task.add",
+        "todo.task.done",
+        "todo.task.due",
+        "todo.tasks.list"
+      ]
+    }
+  },
+  "reason": "Исходный полный режим проверен на парных входах. В пробной конфигурации после правок не достигнут порог ни в одной группе. Переносить результаты пробного режима на новый полный режим нельзя.",
+  "release_approved": false,
+  "known_wrong_cards": [
+    "P29",
+    "S05",
+    "S27"
+  ],
+  "other_snapshot_for_audit_only": "after.json",
+  "trial_results_apply_to_full_mode": false,
+  "sha256": {
+    "before.json": "6583f16ec4630f419ffe8bdda838d937f589dff1b1411999623aafda9e36f8cc",
+    "before.zip": "989205720f0c441a58d62c69154d2b1df96d358964914f99a8e04f74700068f3",
+    "config.json": "1a2c7db3800930592ec4f1f2f86da0dbcbd12aacf81a437e9247daf48218675f",
+    "dev-catalog.tsv": "4f018da76f38a0071066ac28f8297547554569425f5f105b7c8fb33838eae8c8",
+    "control/catalog.tsv": "fdd0cd32d584b263c791322cce4f2e58b0344dc433ab7abe7af33cfb2fe7d503",
+    "PROTOCOL.md": "d93f898610b4f5f06d070e2981d5b2b77a43929295a4247a7965f05d874db8a3",
+    "FirstCardProbe.kt": "c10ad27a1346c7f480c064d2dfad95961deef2b1d9cc7dcfff98e84970c1e357",
+    "ExecutionProbe.kt": "497cd74f626e5187b8609db39fe4555b92ead6d405c8a974f1dca04a71cbcf7b",
+    "score.py": "59890f7307082a55d0ec31acdb8c311762ba705308cc1bb6cb26cfdff3466822",
+    "freeze.json": "1434e38558b4e5fab1f5812727b2eeb3f205cf032b466efb5c308d79e1215bd9",
+    "seal.json": "8d7b72f69a9e9caf3e3f9510b1f3d3a1b3e9697d2f4ed60e0739ea9e7311879a",
+    "results/control/ledger.json": "1662792840df2dc1a5d60aa305be2736c1755cf3a509b7d27bba9764e0256b67",
+    "results/control/metrics.json": "709c0536e0d5f29aa3482826de91197717688579a7357c29537be398d323f97f",
+    "results/control/before.jsonl": "7db1c01a9647408964c1984f2a7e95bccf1f0e942e747195e511c78ed63f8405",
+    "results/control/after.jsonl": "20b8bb48ff582b2f0321e1c430fbd21f15b6ff8ef20fa00209b64939024cd09e",
+    "results/control/overview.tsv": "fe1866daacf2917258b5da0c10e07f599f345eca037c238a2cc27c264fa1f7ed",
+    "results/execution/gradle.txt": "c3c0731b3be374a0d54f3d1cf64272b59fee5dfcf8be78f0e60984369cb72a17"
+  }
+}

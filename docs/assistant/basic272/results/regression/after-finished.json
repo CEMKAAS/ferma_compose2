@@ -1,0 +1,14 @@
+{
+  "utc": "2027-01-01T01:59:19.408854+00:00",
+  "side": "after",
+  "split": "regression",
+  "source_id": "a944136aff9071f4c0fa32fe0229e2ed3edfe1b552f88205903ad10792e24fb7",
+  "inputs": "d018abb91d2190682f664491cbab6febf49bf4df547aca46d4fbdaf9443b3206",
+  "catalog": "fdd0cd32d584b263c791322cce4f2e58b0344dc433ab7abe7af33cfb2fe7d503",
+  "probe": "7c5da16e67ef256be853b8d280f18859967efa31fd19a6cdd3debfb7a7979adc",
+  "n": 60,
+  "results": {
+    "full": "b0087cba88c48b49f6cd8dec8849589ade827cc16ea8652851995467f56266cc",
+    "trial": "5a3857e58aad622edbbbd0fb3c7055306f03df166a663cd5b8d4456d32f54abc"
+  }
+}

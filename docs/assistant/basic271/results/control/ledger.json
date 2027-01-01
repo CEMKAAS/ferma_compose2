@@ -1,0 +1,27 @@
+{
+  "utc": "2026-12-31T23:49:41.996959+00:00",
+  "seal_sha256": "8d7b72f69a9e9caf3e3f9510b1f3d3a1b3e9697d2f4ed60e0739ea9e7311879a",
+  "runs": {
+    "before": {
+      "started_utc": "2026-12-31T23:48:52.446569+00:00",
+      "junit_utc": "2026-12-31T23:49:05.521Z",
+      "duration_s": 0.618,
+      "test": "com.zaroslikov.assistant.ui.chat.FirstCardProbe",
+      "input_sha256": "d018abb91d2190682f664491cbab6febf49bf4df547aca46d4fbdaf9443b3206",
+      "catalog_sha256": "fdd0cd32d584b263c791322cce4f2e58b0344dc433ab7abe7af33cfb2fe7d503",
+      "raw_sha256": "7db1c01a9647408964c1984f2a7e95bccf1f0e942e747195e511c78ed63f8405",
+      "id": "a22f61d0e776088c1ccf7dab02c083227fc4498776231282381feabd0219d095"
+    },
+    "after": {
+      "started_utc": "2026-12-31T23:49:14.145027+00:00",
+      "junit_utc": "2026-12-31T23:49:22.376Z",
+      "duration_s": 0.644,
+      "test": "com.zaroslikov.assistant.ui.chat.FirstCardProbe",
+      "input_sha256": "d018abb91d2190682f664491cbab6febf49bf4df547aca46d4fbdaf9443b3206",
+      "catalog_sha256": "fdd0cd32d584b263c791322cce4f2e58b0344dc433ab7abe7af33cfb2fe7d503",
+      "raw_sha256": "20b8bb48ff582b2f0321e1c430fbd21f15b6ff8ef20fa00209b64939024cd09e",
+      "id": "0b550f9c4e907d4f94ed60fe3855dd53ebc2a590ad9fd595aa156dfbe299dc1b"
+    }
+  },
+  "metrics_sha256": "709c0536e0d5f29aa3482826de91197717688579a7357c29537be398d323f97f"
+}

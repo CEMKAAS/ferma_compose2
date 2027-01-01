@@ -1,5 +1,6 @@
 package com.zaroslikov.assistant.ui.chat
 
+import com.zaroslikov.assistant.model.ActionStatus
 import com.zaroslikov.assistant.model.ChatMessage
 import com.zaroslikov.assistant.nlu.ParsedCommand
 import com.zaroslikov.assistant.speech.SpeechState
@@ -37,6 +38,8 @@ internal fun ActionEditForm.parsedDate(): LocalDate? = try {
     null
 }
 
+internal val basicSuggestions = listOf("Продукция", "Продажа", "Покупка")
+
 data class AssistantChatState(
     val isLoading: Boolean = true,
     val projectTitle: String = "",
@@ -49,9 +52,15 @@ data class AssistantChatState(
     val voiceDialog: VoiceDialogState = VoiceDialogState.OFF,
     val editForm: ActionEditForm? = null,
     val showMenu: Boolean = false,
-    val showClearDialog: Boolean = false
+    val showClearDialog: Boolean = false,
+    val basicTrial: Boolean = false
 ) {
+    val canChangeTrial: Boolean
+        get() = !isLoading && !isThinking && editForm == null && messages.none {
+            it.action?.status == ActionStatus.SAVING || it.action?.status == ActionStatus.UNDOING
+        }
+
     /** Только эту карточку можно подтвердить кнопкой или изменить. */
     val pendingMessageId: Long?
-        get() = messages.lastOrNull { it.action?.status == com.zaroslikov.assistant.model.ActionStatus.PENDING }?.id
+        get() = messages.lastOrNull { it.action?.status == ActionStatus.PENDING }?.id
 }

@@ -1,0 +1,12 @@
+*.tsv -text
+*.json -text
+*.jsonl -text
+*.zip binary
+*.kt -text
+*.py -text
+*.md -text
+*.xml -text
+*.log -text
+*.png binary
+*.txt -text
+SHA256SUMS -text

@@ -1,0 +1,79 @@
+{
+  "assistant": {
+    "tests": 316,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 29
+  },
+  "assistant/core": {
+    "tests": 14,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 2
+  },
+  "assistant/tools": {
+    "tests": 6,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 2
+  },
+  "assistant/voice": {
+    "tests": 36,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 7
+  },
+  "domain": {
+    "tests": 121,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 15
+  },
+  "app": {
+    "tests": 244,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 36
+  },
+  "calendar": {
+    "tests": 5,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 1
+  },
+  "desing": {
+    "tests": 8,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 3
+  },
+  "crm": {
+    "tests": 79,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 11
+  },
+  "todo": {
+    "tests": 246,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 27
+  },
+  "data": {
+    "tests": 44,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 16
+  }
+}

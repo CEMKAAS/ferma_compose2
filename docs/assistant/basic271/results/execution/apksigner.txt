@@ -1,0 +1,11 @@
+Android SDK Build Tools 36.0.0
+apksigner verify --verbose app-debug.apk
+SHA-256 ee3b6887f8d49137a35b863bedd68d93311568eff71d068908e9d202d5e0ce62
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1

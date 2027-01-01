@@ -1,0 +1,23 @@
+{
+  "assistant": {
+    "tests": 264,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 27
+  },
+  "assistant/core": {
+    "tests": 14,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 2
+  },
+  "assistant/tools": {
+    "tests": 6,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 2
+  }
+}

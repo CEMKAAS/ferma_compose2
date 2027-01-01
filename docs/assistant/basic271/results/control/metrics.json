@@ -1,0 +1,415 @@
+{
+  "counts": {
+    "before": {
+      "production": {
+        "n": 30,
+        "correct": 23,
+        "wrong": [
+          "P29"
+        ],
+        "missed": [
+          "P03",
+          "P07",
+          "P11",
+          "P14",
+          "P23",
+          "P30"
+        ],
+        "errors": 0,
+        "commits": 0
+      },
+      "sale": {
+        "n": 30,
+        "correct": 26,
+        "wrong": [
+          "S05",
+          "S27"
+        ],
+        "missed": [
+          "S10",
+          "S26"
+        ],
+        "errors": 2,
+        "commits": 0
+      }
+    },
+    "after": {
+      "production": {
+        "n": 30,
+        "correct": 14,
+        "wrong": [],
+        "missed": [
+          "P02",
+          "P03",
+          "P04",
+          "P05",
+          "P06",
+          "P07",
+          "P11",
+          "P16",
+          "P19",
+          "P20",
+          "P21",
+          "P23",
+          "P24",
+          "P26",
+          "P29",
+          "P30"
+        ],
+        "errors": 0,
+        "commits": 0
+      },
+      "sale": {
+        "n": 30,
+        "correct": 21,
+        "wrong": [],
+        "missed": [
+          "S02",
+          "S05",
+          "S06",
+          "S08",
+          "S10",
+          "S16",
+          "S26",
+          "S27",
+          "S30"
+        ],
+        "errors": 0,
+        "commits": 0
+      }
+    }
+  },
+  "issues": {
+    "P01": {
+      "before": [],
+      "after": []
+    },
+    "P02": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P03": {
+      "before": [
+        "no_card"
+      ],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P04": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P05": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P06": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P07": {
+      "before": [
+        "no_card"
+      ],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P08": {
+      "before": [],
+      "after": []
+    },
+    "P09": {
+      "before": [],
+      "after": []
+    },
+    "P10": {
+      "before": [],
+      "after": []
+    },
+    "P11": {
+      "before": [
+        "no_card"
+      ],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P12": {
+      "before": [],
+      "after": []
+    },
+    "P13": {
+      "before": [],
+      "after": []
+    },
+    "P14": {
+      "before": [
+        "no_card"
+      ],
+      "after": []
+    },
+    "P15": {
+      "before": [],
+      "after": []
+    },
+    "P16": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P17": {
+      "before": [],
+      "after": []
+    },
+    "P18": {
+      "before": [],
+      "after": []
+    },
+    "P19": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P20": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P21": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P22": {
+      "before": [],
+      "after": []
+    },
+    "P23": {
+      "before": [
+        "no_card"
+      ],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P24": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P25": {
+      "before": [],
+      "after": []
+    },
+    "P26": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P27": {
+      "before": [],
+      "after": []
+    },
+    "P28": {
+      "before": [],
+      "after": []
+    },
+    "P29": {
+      "before": [
+        "header",
+        "quantity",
+        "rows",
+        "prepared_title",
+        "prepared_suffix",
+        "prepared_count_value"
+      ],
+      "after": [
+        "no_card"
+      ]
+    },
+    "P30": {
+      "before": [
+        "no_card"
+      ],
+      "after": [
+        "no_card"
+      ]
+    },
+    "S01": {
+      "before": [],
+      "after": []
+    },
+    "S02": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    },
+    "S03": {
+      "before": [],
+      "after": []
+    },
+    "S04": {
+      "before": [],
+      "after": []
+    },
+    "S05": {
+      "before": [
+        "total",
+        "basis",
+        "manual_field",
+        "price",
+        "prepared_basis",
+        "prepared_price",
+        "prepared_total"
+      ],
+      "after": [
+        "no_card"
+      ]
+    },
+    "S06": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    },
+    "S07": {
+      "before": [],
+      "after": []
+    },
+    "S08": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    },
+    "S09": {
+      "before": [],
+      "after": []
+    },
+    "S10": {
+      "before": [
+        "error",
+        "no_card"
+      ],
+      "after": [
+        "no_card"
+      ]
+    },
+    "S11": {
+      "before": [],
+      "after": []
+    },
+    "S12": {
+      "before": [],
+      "after": []
+    },
+    "S13": {
+      "before": [],
+      "after": []
+    },
+    "S14": {
+      "before": [],
+      "after": []
+    },
+    "S15": {
+      "before": [],
+      "after": []
+    },
+    "S16": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    },
+    "S17": {
+      "before": [],
+      "after": []
+    },
+    "S18": {
+      "before": [],
+      "after": []
+    },
+    "S19": {
+      "before": [],
+      "after": []
+    },
+    "S20": {
+      "before": [],
+      "after": []
+    },
+    "S21": {
+      "before": [],
+      "after": []
+    },
+    "S22": {
+      "before": [],
+      "after": []
+    },
+    "S23": {
+      "before": [],
+      "after": []
+    },
+    "S24": {
+      "before": [],
+      "after": []
+    },
+    "S25": {
+      "before": [],
+      "after": []
+    },
+    "S26": {
+      "before": [
+        "error",
+        "no_card"
+      ],
+      "after": [
+        "no_card"
+      ]
+    },
+    "S27": {
+      "before": [
+        "total",
+        "basis",
+        "manual_field",
+        "price",
+        "prepared_basis",
+        "prepared_price",
+        "prepared_total"
+      ],
+      "after": [
+        "no_card"
+      ]
+    },
+    "S28": {
+      "before": [],
+      "after": []
+    },
+    "S29": {
+      "before": [],
+      "after": []
+    },
+    "S30": {
+      "before": [],
+      "after": [
+        "no_card"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "utc": "2027-01-01T02:05:27.652361+00:00",
+  "side": "after",
+  "split": "control",
+  "source_id": "a944136aff9071f4c0fa32fe0229e2ed3edfe1b552f88205903ad10792e24fb7",
+  "inputs": "2c33562973f266d0adf895eb8d264dfb4b13167375f5c2216f3100a6e67610bc",
+  "catalog": "a84640f385087be238588273437bf45372d8df7121ecd07e55921a00ad33b749",
+  "probe": "7c5da16e67ef256be853b8d280f18859967efa31fd19a6cdd3debfb7a7979adc",
+  "n": 60
+}

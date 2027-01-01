@@ -5,6 +5,42 @@ enum class IntentType { ADD_PRODUCTION, ADD_SALE, ADD_EXPENSE, ADD_ANIMAL, ANALY
 
 /** Словари признаков интентов. Все списки — начала слов (ё уже заменена на е). */
 object IntentWords {
+    private val productionResult = Regex(
+        "(?:получен|собран|произведен|изготовлен|выпущен|оприходован|заготовлен|снят|сорван|" +
+            "выкопан|выращен|приготовлен|надоен|намолочен|сварен|испечен|высушен|отжат|откачан|" +
+            "сделан|выжат|срезан|скошен|накошен|обмолочен|нарван|накопан|намолот|выловлен|настрижен)(?:а|о|ы)?"
+    )
+    internal fun isProductionResult(word: String) = productionResult.matches(word)
+
+    // Проверяем целую форму глагола. «Собранные» и «изготовленного» описывают товар.
+    private val productionVerb = Regex(
+        "(?:собрал|насобирал|надоил|подоил|настриг|накосил|накопал|нарвал|вырастил|оприходовал|" +
+            "произвел|изготовил|заготовил|выпустил|приготовил|сделал|снял|набрал|выкопал|" +
+            "сварил|испек|намолотил|обмолотил|высушил|сорвал|накачал|откачал|отжал|выжал|срезал|" +
+            "намолол|выловил)(?:а|о|и)?|оприходуй(?:те)?|собери(?:те)?"
+    )
+    private val receiptVerb = Regex("(?:получил|поступил|принял|принес)(?:а|о|и)?|получен(?:а|о|ы)?")
+
+    internal fun hasProductionAction(tokens: List<Token>): Boolean = tokens.indices.any { i ->
+        val word = tokens[i].text
+        if (receiptVerb.matches(word)) {
+            // Получить можно и оплату. Для прихода нужен товар или его измеренное количество.
+            val next = tokens.getOrNull(i + 1)
+            next != null && (Lexicon.product(next.text) != null ||
+                next.isNumber && tokens.getOrNull(i + 2)?.text?.let { Units.isUnitWord(it) || Lexicon.product(it) != null } == true)
+        } else productionVerb.matches(word) || isProductionResult(word)
+    }
+
+    internal fun hasSaleAction(words: List<String>) = words.any {
+        it.startsWith("продал") || it.startsWith("продан") || it.startsWith("продаж") ||
+            it.startsWith("реализ") || it.startsWith("сбыл") || it.startsWith("отгрузил") ||
+            it in setOf("продай", "продайте", "продаю", "продать")
+    }
+
+    internal val PRODUCTION_LABELS = listOf(
+        "выпуск", "урожа", "продукци", "сбор", "надой", "производств", "изготовлен", "произведен", "собран",
+        "выпущен", "копк", "выкопан", "уродил", "сорван", "насобира"
+    )
     val PRODUCTION = listOf(
         "добав", "занес", "запиш", "запис", "внес", "получ", "собра", "собер", "надои", "надой", "подои",
         "снесл", "принес", "произв", "настриг", "накос", "накопа", "нарва", "выраст", "оприход", "учт", "учет", "зафикс"

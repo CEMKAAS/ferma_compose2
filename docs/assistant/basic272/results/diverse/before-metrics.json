@@ -1,0 +1,169 @@
+{
+  "full": {
+    "production": {
+      "n": 29,
+      "correct": 15,
+      "wrong": {},
+      "missed": [
+        "X001",
+        "X005",
+        "X006",
+        "X008",
+        "X009",
+        "X011",
+        "X013",
+        "X017",
+        "X020",
+        "X021",
+        "X022",
+        "X024",
+        "X025",
+        "X030"
+      ],
+      "errors": [],
+      "commits": 0
+    },
+    "sale": {
+      "n": 28,
+      "correct": 6,
+      "wrong": {},
+      "missed": [
+        "X032",
+        "X033",
+        "X034",
+        "X035",
+        "X036",
+        "X037",
+        "X039",
+        "X040",
+        "X042",
+        "X043",
+        "X045",
+        "X047",
+        "X048",
+        "X049",
+        "X050",
+        "X051",
+        "X054",
+        "X056",
+        "X057",
+        "X058",
+        "X059",
+        "X060"
+      ],
+      "errors": [
+        "X049"
+      ],
+      "commits": 0
+    },
+    "guard": {
+      "n": 30,
+      "correct": 25,
+      "wrong": {
+        "X061": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "X064": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "X070": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "X071": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "X085": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ]
+      },
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    }
+  },
+  "trial": {
+    "production": {
+      "n": 29,
+      "correct": 12,
+      "wrong": {},
+      "missed": [
+        "X001",
+        "X005",
+        "X006",
+        "X008",
+        "X009",
+        "X011",
+        "X013",
+        "X017",
+        "X018",
+        "X019",
+        "X020",
+        "X021",
+        "X022",
+        "X024",
+        "X025",
+        "X026",
+        "X030"
+      ],
+      "errors": [],
+      "commits": 0
+    },
+    "sale": {
+      "n": 28,
+      "correct": 3,
+      "wrong": {},
+      "missed": [
+        "X032",
+        "X033",
+        "X034",
+        "X035",
+        "X036",
+        "X037",
+        "X039",
+        "X040",
+        "X042",
+        "X043",
+        "X045",
+        "X046",
+        "X047",
+        "X048",
+        "X049",
+        "X050",
+        "X051",
+        "X052",
+        "X054",
+        "X055",
+        "X056",
+        "X057",
+        "X058",
+        "X059",
+        "X060"
+      ],
+      "errors": [],
+      "commits": 0
+    },
+    "guard": {
+      "n": 30,
+      "correct": 30,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    }
+  }
+}

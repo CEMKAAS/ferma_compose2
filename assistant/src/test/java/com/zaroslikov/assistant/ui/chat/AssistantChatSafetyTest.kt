@@ -91,6 +91,7 @@ class AssistantChatSafetyTest {
     })
     private var unavailable = false
     private var archived = false
+    private var activeProject = 37L
     private var currency = Suffix.RUBLE
     private var now = 100L
     private var snapshot = "v1"
@@ -114,7 +115,10 @@ class AssistantChatSafetyTest {
             val original = (change as? FarmChange.Undo)?.originalId
             if (original != null) undos += original else writes += change
             val receipt = FarmReceipt(operation.operationId, operation.scope.projectId, change.tool,
-                operation.payloadHash(), saleId = 83, originalId = original)
+                operation.payloadHash(), originalId = original,
+                addId = 81L.takeIf { change is FarmChange.Production },
+                expenseId = 82L.takeIf { change is FarmChange.Expense },
+                saleId = 83L.takeIf { change is FarmChange.Sale || change is FarmChange.Undo })
             pending += receipt
             if (failAfterCommit) error("Ответ после commit потерян")
             return receipt
@@ -171,7 +175,12 @@ class AssistantChatSafetyTest {
             error("Неожиданный вызов " + method.name)
         } as T
 
-    private fun chat(alternative: Recognizer? = null, block: suspend AssistantChatViewModel.() -> Unit) {
+    private fun chat(
+        alternative: Recognizer? = null,
+        basicTrial: Boolean = false,
+        handle: SavedStateHandle = SavedStateHandle(mapOf("itemIdPT" to 37L, "basicTrial" to basicTrial)),
+        block: suspend AssistantChatViewModel.() -> Unit
+    ) {
         Executors.newSingleThreadExecutor().asCoroutineDispatcher().use { main ->
             Dispatchers.setMain(main)
             try {
@@ -186,10 +195,10 @@ class AssistantChatSafetyTest {
                         KnownProduct("Молоко", Suffix.KILOGRAM)
                     )
                     val vm = AssistantChatViewModel(
-                        SavedStateHandle(mapOf("itemIdPT" to 37L)), RuleBasedAssistantEngine(analytics, alternative), actions,
+                        handle, RuleBasedAssistantEngine(analytics, alternative), actions,
                         {
                             check(!unavailable)
-                            ProjectContext(it, "Тест", currency, NluContext(productTitles = products, currency = currency), archived = archived)
+                            ProjectContext(activeProject, "Тест", currency, NluContext(productTitles = products, currency = currency), archived = archived)
                         }, speech, memory, output
                     )
                     try {
@@ -609,6 +618,374 @@ class AssistantChatSafetyTest {
             assertTrue(writes.isEmpty())
             assertTrue(undos.isEmpty())
         }
+    }
+
+    @Test fun basicSuggestionsOnlyChangeInputAndWaitForSend() = chat(basicTrial = true) {
+        val initial = state.value.messages
+        onIntent(SuggestionClicked("Продукция"))
+        assertEquals("Продукция: ", state.value.input)
+        onIntent(InputChanged("Продукция: 10 яиц"))
+        onIntent(SuggestionClicked("Продажа"))
+        assertEquals("Продажа: 10 яиц", state.value.input)
+        onIntent(SuggestionClicked("Покупка"))
+        assertEquals("Покупка: 10 яиц", state.value.input)
+        onIntent(InputChanged("10 яиц по 12 рублей"))
+        onIntent(SuggestionClicked("Продажа"))
+        onIntent(SuggestionClicked("Продажа"))
+        assertEquals("Продажа: 10 яиц по 12 рублей", state.value.input)
+        onIntent(SuggestionClicked("Добавь корову Зорьку"))
+        assertEquals(initial, state.value.messages)
+        assertFalse(state.value.isThinking)
+        onIntent(Send())
+        val card = state.first { !it.isThinking && it.pendingMessageId != null }.messages.last().action!!
+        assertEquals("Продажа: Яйца", card.title)
+        assertEquals("120 ₽", card.rows.single { it.label == "Сумма" }.value)
+        assertEquals(0, attempts)
+    }
+
+    @Test fun basicSwitchInvalidatesOldButtonsWithoutDeletingHistory() = chat {
+        val full = requireNotNull(say("Добавь корову Зорьку"))
+        onIntent(BasicTrialChanged(true))
+        assertTrue(state.value.basicTrial)
+        assertNull(state.value.pendingMessageId)
+        assertEquals(ActionStatus.CANCELLED, state.value.messages.single { it.id == full }.action?.status)
+        onIntent(ConfirmCard(full))
+        assertNull(say("Да"))
+        val basic = requireNotNull(say("Собрал 30 яиц"))
+        onIntent(BasicTrialChanged(false))
+        assertFalse(state.value.basicTrial)
+        assertNull(state.value.pendingMessageId)
+        onIntent(ConfirmCard(basic))
+        val snapshot = state.value.messages
+        onIntent(SuggestionClicked("Продажа"))
+        assertEquals(snapshot, state.value.messages)
+        assertNotNull(say("Добавь корову Зорьку"))
+        assertEquals(0, attempts)
+    }
+
+    @Test fun basicProductionEditedAndDoubleTappedWritesExactlyOnce() = chat(basicTrial = true) {
+        val initial = requireNotNull(say("Продукция: 30 яиц"))
+        onIntent(EditCard(initial))
+        onIntent(EditFormChanged(requireNotNull(state.value.editForm).copy(count = "28")))
+        onIntent(EditFormSaved)
+        val current = requireNotNull(state.value.pendingMessageId)
+        assertNotEquals(initial, current)
+        onIntent(ConfirmCard(initial))
+        assertEquals(0, attempts)
+        allowCommit = CompletableDeferred()
+        repeat(2) { onIntent(ConfirmCard(current)) }
+        onIntent(BasicTrialChanged(false))
+        assertTrue(state.value.basicTrial)
+        allowCommit!!.complete(Unit)
+        state.first { s -> s.messages.any { it.id == current && it.action?.status == ActionStatus.SAVED } }
+        assertEquals(1, attempts)
+        val item = writes.single() as FarmChange.Production
+        assertEquals("Яйца", item.title)
+        assertEquals(Suffix.PIECES, item.suffix)
+        assertEquals(28.0, item.count.toDouble(), 0.0)
+    }
+
+    @Test fun basicHintsAndUnavailableRequestsOnlyOfferSupportedCommands() = chat(basicTrial = true) {
+        val hints = listOf("Продукция", "Продажа", "Покупка")
+        assertEquals(hints, state.value.messages.last().suggestions)
+        for (text in listOf("Что ты умеешь?", "Добавь корову Зорьку", "Покажи остаток яиц", "Добавь задачу в список №2 на завтра: Проверить поилки")) {
+            assertNull(text, say(text))
+            assertEquals(text, hints, state.value.messages.last().suggestions)
+        }
+        assertNull(say("Добавь корову Зорьку", voice = true))
+        assertEquals(hints, state.value.messages.last().suggestions)
+        assertEquals(0, attempts)
+    }
+
+    @Test fun basicSaleEditsRecalculateAndOnlyTheFreshButtonCommitsOnce() = chat(basicTrial = true) {
+        val first = requireNotNull(say("Продал 10 яиц за 120 рублей всего"))
+        fun rows() = state.value.messages.last().action!!.rows.associate { it.label to it.value }
+        assertEquals("12 ₽", rows()["Цена за шт"])
+        assertEquals("120 ₽", rows()["Сумма"])
+        onIntent(EditCard(first))
+        val form = requireNotNull(state.value.editForm)
+        assertFalse(form.priceIsPerUnit)
+        onIntent(EditFormChanged(form.copy(count = "8", price = "12,5", priceIsPerUnit = true)))
+        onIntent(EditFormSaved)
+        val current = requireNotNull(state.value.pendingMessageId)
+        assertNotEquals(first, current)
+        assertEquals("12,5 ₽", rows()["Цена за шт"])
+        assertEquals("100 ₽", rows()["Сумма"])
+        onIntent(ConfirmCard(first))
+        assertEquals(0, attempts)
+        repeat(2) { onIntent(ConfirmCard(current)) }
+        state.first { s -> s.messages.any { it.id == current && it.action?.status == ActionStatus.SAVED } }
+        assertEquals(1, attempts)
+        val sale = writes.single() as FarmChange.Sale
+        assertEquals("Яйца", sale.title)
+        assertEquals(Suffix.PIECES, sale.suffix)
+        assertEquals(ProductOrigin.ADD, sale.origin)
+        assertTrue(sale.perUnit)
+        assertEquals(8.0, sale.count.toDouble(), 0.0)
+        assertEquals(12.5, sale.price.toDouble(), 0.0)
+        assertEquals(100.0, sale.total.toDouble(), 0.0)
+    }
+
+    @Test fun basicMissingCountDoesNotSuggestAnUnrelatedUnitOrValue() = chat(basicTrial = true) {
+        assertNull(say("Собрал яйца"))
+        val question = state.value.messages.last().text
+        assertTrue(question, question.contains("количеств", ignoreCase = true))
+        assertTrue(question, question.contains("яйца", ignoreCase = true))
+        assertFalse(question, question.contains("литр", ignoreCase = true))
+        assertFalse(question, question.any(Char::isDigit))
+        val complete = requireNotNull(say("30 штук"))
+        assertEquals("30 шт", state.value.messages.last().action!!.rows.single { it.label == "Количество" }.value)
+        onIntent(CancelCard(complete))
+        assertEquals(0, attempts)
+    }
+
+    @Test fun basicBatchPriceStaysFixedAfterCountEditAndDoubleTap() = chat(basicTrial = true) {
+        val first = requireNotNull(say("Продал 10 яиц за 120 рублей всего"))
+        onIntent(EditCard(first))
+        val form = requireNotNull(state.value.editForm)
+        assertFalse(form.priceIsPerUnit)
+        onIntent(EditFormChanged(form.copy(count = "8")))
+        onIntent(EditFormSaved)
+        val current = requireNotNull(state.value.pendingMessageId)
+        assertNotEquals(first, current)
+        val rows = state.value.messages.last().action!!.rows.associate { it.label to it.value }
+        assertEquals("15 ₽", rows["Цена за шт"])
+        assertEquals("120 ₽", rows["Сумма"])
+        onIntent(ConfirmCard(first))
+        assertEquals(0, attempts)
+        repeat(2) { onIntent(ConfirmCard(current)) }
+        state.first { s -> s.messages.any { it.id == current && it.action?.status == ActionStatus.SAVED } }
+        val sale = writes.single() as FarmChange.Sale
+        assertFalse(sale.perUnit)
+        assertEquals(8.0, sale.count.toDouble(), 0.0)
+        assertEquals(15.0, sale.price.toDouble(), 0.0)
+        assertEquals(120.0, sale.total.toDouble(), 0.0)
+        assertEquals(1, attempts)
+    }
+
+    @Test fun basicPackPricePromptRequiresAPieceOrBatchAndSurvivesDialogueMapping() = chat(basicTrial = true) {
+        assertNull(say("Продал 2 десятка яиц"))
+        assertTrue(state.value.messages.last().text.contains("штуку"))
+        for (text in listOf("по 100 рублей", "за единицу", "да")) {
+            assertNull(text, say(text))
+        }
+        val current = requireNotNull(say("по 10 рублей за штуку"))
+        val rows = state.value.messages.last().action!!.rows.associate { it.label to it.value }
+        assertEquals("20 шт", rows["Количество"])
+        assertEquals("10 ₽", rows["Цена за шт"])
+        assertEquals("200 ₽", rows["Сумма"])
+        onIntent(CancelCard(current))
+        assertEquals(0, attempts)
+    }
+
+    @Test fun basicCancellationExpiryAndProjectChangeRejectOldConfirmations() = chat(basicTrial = true) {
+        val cancelled = requireNotNull(say("Собрал 30 яиц", voice = true))
+        onIntent(CancelCard(cancelled))
+        onIntent(ConfirmCard(cancelled))
+        assertNull(say("Да"))
+        val expired = requireNotNull(say("Продал 10 яиц по 12 рублей"))
+        now += 300_000
+        onIntent(ConfirmCard(expired))
+        assertNull(state.value.pendingMessageId)
+        val old = requireNotNull(say("Собрал 30 яиц"))
+        activeProject = 38L
+        repeat(2) { onIntent(ConfirmCard(old)) }
+        state.first { s -> s.messages.any { it.id == old && it.action?.status == ActionStatus.CANCELLED } }
+        assertEquals(0, attempts)
+        assertTrue(writes.isEmpty())
+    }
+
+    @Test fun basicEditCannotInventASaleWithoutStockOrigin() = chat(basicTrial = true) {
+        val original = requireNotNull(say("Продал 10 яиц по 12 рублей"))
+        onIntent(EditCard(original))
+        onIntent(EditFormChanged(requireNotNull(state.value.editForm).copy(title = "Неизвестный товар")))
+        onIntent(EditFormSaved)
+        assertNull(state.value.pendingMessageId)
+        onIntent(ConfirmCard(original))
+        assertEquals(0, attempts)
+    }
+
+    @Test fun basicModeDoesNotReopenAFullModeDraftEvenForTheSameOperation() {
+        for (text in listOf("Добавь корову Зорьку", "Продал 10 яиц по 12 рублей", "Купил 20 кг зерна за 800 рублей")) {
+            var old = 0L
+            chat {
+                old = requireNotNull(say(text))
+                assertTrue(awaitHistory())
+            }
+            chat(basicTrial = true) {
+                assertNotNull(state.value.messages.single { it.id == old }.analysis)
+                assertNull(state.value.pendingMessageId)
+                onIntent(ConfirmCard(old))
+                assertNull(text, say("Да"))
+                assertEquals(0, attempts)
+            }
+        }
+    }
+
+    @Test fun basicOpeningAloneDoesNotEraseAFullModeDraft() {
+        chat {
+            assertNotNull(say("Продал 10 яиц по 12 рублей"))
+            assertTrue(awaitHistory())
+        }
+        assertNotNull(disk.context)
+        chat(basicTrial = true) {
+            assertNull(state.value.pendingMessageId)
+        }
+        chat {
+            assertNotNull(say("Да"))
+            assertEquals(0, attempts)
+        }
+    }
+
+    @Test fun basicRecreationKeepsTheDraftButRequiresAFreshButton() {
+        val handle = SavedStateHandle(mapOf("itemIdPT" to 37L))
+        var old = 0L
+        chat(handle = handle) {
+            onIntent(BasicTrialChanged(true))
+            old = requireNotNull(say("Продал 10 яиц по 12 рублей"))
+            assertTrue(awaitHistory())
+        }
+        chat(handle = handle) {
+            assertTrue(state.value.basicTrial)
+            assertNull(state.value.pendingMessageId)
+            onIntent(ConfirmCard(old))
+            val fresh = requireNotNull(say("Да"))
+            assertNotEquals(old, fresh)
+            assertEquals(0, attempts)
+            onIntent(CancelCard(fresh))
+            onIntent(ConfirmCard(fresh))
+            assertEquals(0, attempts)
+        }
+    }
+
+    @Test fun basicModeHidesAndRejectsUndoFromFullModeUntilSwitchingBack() = chat {
+        val old = requireNotNull(say("Купил зерно за 800 рублей"))
+        onIntent(ConfirmCard(old))
+        fun canUndo() = state.value.messages.single { it.id == old }.action!!.canUndo
+        state.first { s -> s.messages.any { it.id == old && it.action?.canUndo == true } }
+        onIntent(BasicTrialChanged(true))
+        assertFalse(canUndo())
+        onIntent(UndoCard(old))
+        assertEquals(ActionStatus.SAVED, state.value.messages.single { it.id == old }.action?.status)
+        assertTrue(undos.isEmpty())
+        onIntent(BasicTrialChanged(false))
+        assertTrue(canUndo())
+        onIntent(UndoCard(old))
+        state.first { s -> s.messages.any { it.id == old && it.action?.status == ActionStatus.UNDONE } }
+        assertEquals(2, attempts)
+        assertEquals(1, undos.size)
+    }
+
+    @Test fun basicUndoChecksProjectAndConsumesItsOwnButtonOnce() = chat(basicTrial = true) {
+        suspend fun save(): Long {
+            val id = requireNotNull(say("Продал 10 яиц по 12 рублей"))
+            onIntent(ConfirmCard(id))
+            state.first { s -> s.messages.any { it.id == id && it.action?.canUndo == true } }
+            return id
+        }
+        val first = save()
+        repeat(2) { onIntent(UndoCard(first)) }
+        state.first { s -> s.messages.any { it.id == first && it.action?.status == ActionStatus.UNDONE } }
+        assertEquals(1, undos.size)
+        val next = save()
+        activeProject = 38L
+        onIntent(UndoCard(next))
+        val status = state.first { s -> s.messages.single { it.id == next }.action?.status != ActionStatus.UNDOING }
+        assertEquals(ActionStatus.SAVED, status.messages.single { it.id == next }.action?.status)
+        assertEquals(3, attempts)
+        assertEquals(1, undos.size)
+    }
+
+    @Test fun basicProductionEditDoesNotAcceptAnUnknownTitle() = chat(basicTrial = true) {
+        val old = requireNotNull(say("Собрал 30 яиц"))
+        onIntent(EditCard(old))
+        onIntent(EditFormChanged(requireNotNull(state.value.editForm).copy(title = "Неизвестный товар")))
+        onIntent(EditFormSaved)
+        assertNull(state.value.pendingMessageId)
+        onIntent(ConfirmCard(old))
+        assertEquals(0, attempts)
+    }
+
+    @Test fun basicPurchaseEditCannotMeasureGrainInLitres() = chat(basicTrial = true) {
+        val old = requireNotNull(say("Купил 20 кг зерна за 800 рублей"))
+        onIntent(EditCard(old))
+        onIntent(EditFormChanged(requireNotNull(state.value.editForm).copy(unitSuffix = Suffix.LITERS)))
+        onIntent(EditFormSaved)
+        assertNull(state.value.pendingMessageId)
+        onIntent(ConfirmCard(old))
+        assertEquals(0, attempts)
+    }
+
+    @Test fun basicPurchaseEditDoesNotReuseErasedCountOrCategory() = chat(basicTrial = true) {
+        val old = requireNotNull(say("Купил 20 кг зерна за 800 рублей"))
+        onIntent(EditCard(old))
+        val form = requireNotNull(state.value.editForm)
+        assertFalse(form.priceIsPerUnit)
+        for (invalid in listOf(form.copy(count = ""), form.copy(count = "0"), form.copy(category = " "))) {
+            onIntent(EditFormChanged(invalid))
+            onIntent(EditFormSaved)
+            assertEquals(old, state.value.pendingMessageId)
+            assertEquals(invalid, state.value.editForm)
+            onIntent(ConfirmCard(old))
+            assertEquals(0, attempts)
+        }
+        onIntent(EditFormChanged(form.copy(count = "16")))
+        onIntent(EditFormSaved)
+        val fresh = requireNotNull(state.value.pendingMessageId)
+        assertNotEquals(old, fresh)
+        val rows = state.value.messages.last().action!!.rows.associate { it.label to it.value }
+        assertEquals("16 кг", rows["Количество"])
+        assertEquals("800 ₽", rows["Сумма"])
+        onIntent(ConfirmCard(old))
+        assertEquals(0, attempts)
+    }
+
+    @Test fun basicPurchaseTitleChangeDoesNotCarryOverTheOldCategory() = chat(basicTrial = true) {
+        val old = requireNotNull(say("Купил 20 кг зерна за 800 рублей"))
+        onIntent(EditCard(old))
+        val form = requireNotNull(state.value.editForm)
+        onIntent(EditFormChanged(form.copy(title = "Цемент")))
+        assertEquals("", state.value.editForm?.category)
+        onIntent(EditFormSaved)
+        assertEquals(old, state.value.pendingMessageId)
+        onIntent(EditFormChanged(form.copy(title = "Цемент", category = "Ремонт и стройка")))
+        onIntent(EditFormSaved)
+        assertNotEquals(old, state.value.pendingMessageId)
+        val item = state.value.messages.last().action!!.command as ParsedCommand.AddExpense
+        assertEquals("Цемент", item.title)
+        assertEquals("Ремонт и стройка", item.category)
+        assertEquals(0, attempts)
+    }
+
+    @Test fun basicPurchaseCannotSilentlyRenameToAnUnknownProduct() = chat(basicTrial = true) {
+        val old = requireNotNull(say("Купил 20 кг зерна за 800 рублей"))
+        onIntent(EditCard(old))
+        val form = requireNotNull(state.value.editForm)
+        onIntent(EditFormChanged(form.copy(title = "Зерно непонятное", category = "Другое")))
+        onIntent(EditFormSaved)
+        assertNull(state.value.pendingMessageId)
+        onIntent(ConfirmCard(old))
+        assertEquals(0, attempts)
+    }
+
+    @Test fun basicPurchaseRequiresClearCategoryAndCount() = chat(basicTrial = true) {
+        assertNull(say("Купил 4 кг яблок за 200 рублей"))
+        assertTrue(state.value.messages.last().text.contains("категор", ignoreCase = true))
+        say("Отмена")
+        assertNull(say("Купил зерно за 800 рублей"))
+        say("Отмена")
+        val current = requireNotNull(say("Покупка: 20 кг зерна за 800 рублей"))
+        assertEquals(0, attempts)
+        repeat(2) { onIntent(ConfirmCard(current)) }
+        state.first { s -> s.messages.any { it.id == current && it.action?.status == ActionStatus.SAVED } }
+        val item = writes.single() as FarmChange.Expense
+        assertEquals("Зерно", item.title)
+        assertEquals("Корма", item.category)
+        assertEquals(Suffix.KILOGRAM, item.suffix)
+        assertEquals(20.0, item.count.toDouble(), 0.0)
+        assertEquals(800.0, item.total.toDouble(), 0.0)
+        assertFalse(item.perUnit)
+        assertEquals(1, attempts)
     }
 
     @Test fun priceBasisQuestionInvalidatesEarlierCardThroughCorrectionAndCancellation() = chat {

@@ -17,10 +17,13 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
@@ -34,15 +37,24 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.zaroslikov.assistant.R
 import com.zaroslikov.assistant.speech.SpeechErrorKind
 import com.zaroslikov.assistant.speech.SpeechState
@@ -57,6 +69,7 @@ import com.zaroslikov.desing.theme.gray_8
 import com.zaroslikov.desing.theme.green_6
 import com.zaroslikov.desing.theme.white
 import com.zaroslikov.desing.components.feature.FermaTextField
+import com.zaroslikov.desing.components.feature.FermaInlineTextField
 
 /**
  * Нижняя панель ввода: поле сообщения, микрофон и «Отправить».
@@ -77,7 +90,8 @@ fun ChatInputBar(
     dialog: VoiceDialogState,
     speechAvailable: Boolean,
     enabled: Boolean,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    basicTrial: Boolean = false
 ) {
     val listening = speech as? SpeechState.Listening
     val processing = speech == SpeechState.Preparing || speech == SpeechState.Recognizing
@@ -139,22 +153,27 @@ fun ChatInputBar(
                 verticalAlignment = Alignment.Bottom,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                FermaTextField(
+                val hint = stringResource(
+                    if (speechAvailable) R.string.assistant_input_hint else R.string.assistant_text_hint
+                )
+                val options = KeyboardOptions(
+                    capitalization = KeyboardCapitalization.Sentences,
+                    imeAction = ImeAction.Send
+                )
+                val actions = KeyboardActions(onSend = { if (canSend) onSend() })
+                if (basicTrial && enabled) {
+                    BasicCommandInput(value, onValueChange, hint, options, actions, Modifier.weight(1f))
+                } else FermaTextField(
                     value = value,
                     onValueChange = onValueChange,
                     modifier = Modifier.weight(1f),
                     enabled = enabled,
                     label = "",
-                    placeholder = stringResource(
-                        if (speechAvailable) R.string.assistant_input_hint else R.string.assistant_text_hint
-                    ),
+                    placeholder = hint,
                     singleLine = false,
                     maxLines = 4,
-                    keyboardOptions = KeyboardOptions(
-                        capitalization = KeyboardCapitalization.Sentences,
-                        imeAction = ImeAction.Send
-                    ),
-                    keyboardActions = KeyboardActions(onSend = { if (canSend) onSend() })
+                    keyboardOptions = options,
+                    keyboardActions = actions
                 )
                 if (processing && !dialog.active) {
                     TextButton(onClick = onCancelVoice) { Text(stringResource(R.string.assistant_cancel)) }
@@ -184,6 +203,42 @@ fun ChatInputBar(
                 }
             }
         }
+    }
+}
+
+/** При подстановке подсказки ставим курсор в конец. При ручной правке сохраняем выделение и ввод клавиатуры. */
+@Composable
+private fun BasicCommandInput(
+    value: String,
+    onValueChange: (String) -> Unit,
+    hint: String,
+    options: KeyboardOptions,
+    actions: KeyboardActions,
+    modifier: Modifier
+) {
+    var editing by remember { mutableStateOf(TextFieldValue(value, TextRange(value.length))) }
+    val input = if (editing.text == value) editing else TextFieldValue(value, TextRange(value.length))
+    if (input != editing) SideEffect { editing = input }
+    val fourLines = with(LocalDensity.current) { 80.sp.toDp() }
+    Box(
+        modifier.clip(RoundedCornerShape(14.dp))
+            .background(fermaColors.pick(Color(0xFFF6F8F9), fermaColors.control)),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        if (value.isEmpty()) Text(
+            hint, Modifier.padding(horizontal = 13.dp), style = text_14, color = fermaColors.secondaryText
+        )
+        FermaInlineTextField(
+            value = input,
+            onValueChange = { next ->
+                editing = next
+                if (value != next.text) onValueChange(next.text)
+            },
+            modifier = Modifier.fillMaxWidth().heightIn(min = 58.dp, max = maxOf(58.dp, fourLines + 14.dp))
+                .wrapContentHeight().padding(horizontal = 13.dp, vertical = 7.dp),
+            keyboardOptions = options,
+            keyboardActions = actions
+        )
     }
 }
 

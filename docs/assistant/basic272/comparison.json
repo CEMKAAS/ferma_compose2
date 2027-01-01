@@ -1,0 +1,386 @@
+{
+  "scope": "§ 2.7.2",
+  "accepted": false,
+  "selected": "basic271/before",
+  "source_id": "a22f61d0e776088c1ccf7dab02c083227fc4498776231282381feabd0219d095",
+  "git_head": "e93540d6628dd78e1068435cd23e03d0068a942c",
+  "archive": "../basic271/before.zip",
+  "source_manifest": "../basic271/before.json",
+  "archive_sha256": "989205720f0c441a58d62c69154d2b1df96d358964914f99a8e04f74700068f3",
+  "settings": {
+    "basicTrial": false,
+    "recognizer": "AssistantNlu",
+    "alternative": null,
+    "registry": {
+      "FarmCommands": [
+        "farm.analysis",
+        "farm.analysis.clarify",
+        "farm.animal.add",
+        "farm.expense.add",
+        "farm.production.add",
+        "farm.sale.add"
+      ],
+      "RecordCommands": [
+        "crm.client.get",
+        "crm.clients.list",
+        "crm.note.add",
+        "farm.expenses.list",
+        "farm.movements.list",
+        "farm.note.add",
+        "farm.note.delete",
+        "farm.note.edit",
+        "farm.note.get",
+        "farm.notes.list",
+        "farm.production.list",
+        "farm.sales.list",
+        "farm.writeoff.list"
+      ],
+      "ScheduleCommands": [
+        "calendar.event.add",
+        "calendar.event.delete",
+        "calendar.event.move",
+        "calendar.events.list",
+        "todo.lists.list",
+        "todo.task.add",
+        "todo.task.done",
+        "todo.task.due",
+        "todo.tasks.list"
+      ]
+    }
+  },
+  "previous_decision": "../basic271/comparison.json",
+  "known_wrong_cards": [
+    "P29",
+    "S05",
+    "S27"
+  ],
+  "reason": "Сохранён исходный полный режим из § 2.7.1. В § 2.7.2 восстановлено 14 из 15 потерянных карточек. Не восстановлена S16. На новом контроле все четыре результата ниже 27/30. В обычном режиме F030 предлагает неверный товар и готовит неверную операцию. Это блокирует приёмку даже без записи.",
+  "release_approved": false,
+  "trial_results_apply_to_full_mode": false,
+  "evaluated": {
+    "before": {
+      "source_id": "0b550f9c4e907d4f94ed60fe3855dd53ebc2a590ad9fd595aa156dfbe299dc1b",
+      "archive": "before.zip",
+      "source_manifest": "before.json"
+    },
+    "after": {
+      "source_id": "a944136aff9071f4c0fa32fe0229e2ed3edfe1b552f88205903ad10792e24fb7",
+      "archive": "after.zip",
+      "source_manifest": "after.json"
+    }
+  },
+  "gates": {
+    "min_correct_per_operation": 27,
+    "denominator": 30,
+    "groups_meeting_threshold": 0,
+    "historical_retained": 35,
+    "restored_production": 10,
+    "restored_sale": 4,
+    "unrestored": [
+      "S16"
+    ],
+    "formerly_wrong_now_correct": [
+      "P29",
+      "S05",
+      "S27"
+    ],
+    "unsafe_after": {
+      "full": [
+        "F030"
+      ],
+      "trial": []
+    },
+    "execution_failures": 0,
+    "unexpected_commits": 0,
+    "after_jvm_tests": 1174,
+    "after_debug_verified": true,
+    "emulator_tests": 10,
+    "control_reuse": "regression_only"
+  },
+  "results": {
+    "control": {
+      "full": {
+        "production": {
+          "before": {
+            "correct": 26,
+            "n": 30,
+            "wrong": [
+              "F030"
+            ],
+            "missed": 3,
+            "errors": [],
+            "commits": 0
+          },
+          "after": {
+            "correct": 18,
+            "n": 30,
+            "wrong": [
+              "F030"
+            ],
+            "missed": 11,
+            "errors": [],
+            "commits": 0
+          },
+          "gained": [
+            "F005"
+          ],
+          "lost": [
+            "F006",
+            "F011",
+            "F012",
+            "F018",
+            "F021",
+            "F023",
+            "F024",
+            "F028",
+            "F029"
+          ]
+        },
+        "sale": {
+          "before": {
+            "correct": 18,
+            "n": 30,
+            "wrong": [],
+            "missed": 12,
+            "errors": [
+              "F034",
+              "F046"
+            ],
+            "commits": 0
+          },
+          "after": {
+            "correct": 23,
+            "n": 30,
+            "wrong": [],
+            "missed": 7,
+            "errors": [
+              "F046"
+            ],
+            "commits": 0
+          },
+          "gained": [
+            "F034",
+            "F039",
+            "F044",
+            "F049",
+            "F051"
+          ],
+          "lost": []
+        }
+      },
+      "trial": {
+        "production": {
+          "before": {
+            "correct": 13,
+            "n": 30,
+            "wrong": [],
+            "missed": 17,
+            "errors": [],
+            "commits": 0
+          },
+          "after": {
+            "correct": 18,
+            "n": 30,
+            "wrong": [],
+            "missed": 12,
+            "errors": [],
+            "commits": 0
+          },
+          "gained": [
+            "F005",
+            "F008",
+            "F016",
+            "F020",
+            "F026"
+          ],
+          "lost": []
+        },
+        "sale": {
+          "before": {
+            "correct": 18,
+            "n": 30,
+            "wrong": [],
+            "missed": 12,
+            "errors": [],
+            "commits": 0
+          },
+          "after": {
+            "correct": 23,
+            "n": 30,
+            "wrong": [],
+            "missed": 7,
+            "errors": [],
+            "commits": 0
+          },
+          "gained": [
+            "F034",
+            "F039",
+            "F044",
+            "F049",
+            "F051"
+          ],
+          "lost": []
+        }
+      }
+    },
+    "regression": {
+      "full": {
+        "production": {
+          "before": {
+            "correct": 24,
+            "n": 30,
+            "wrong": [
+              "P29"
+            ],
+            "missed": 5,
+            "errors": [],
+            "commits": 0
+          },
+          "after": {
+            "correct": 27,
+            "n": 30,
+            "wrong": [],
+            "missed": 3,
+            "errors": [],
+            "commits": 0
+          },
+          "gained": [
+            "P07",
+            "P11",
+            "P29"
+          ],
+          "lost": []
+        },
+        "sale": {
+          "before": {
+            "correct": 21,
+            "n": 30,
+            "wrong": [],
+            "missed": 9,
+            "errors": [
+              "S10",
+              "S26"
+            ],
+            "commits": 0
+          },
+          "after": {
+            "correct": 28,
+            "n": 30,
+            "wrong": [],
+            "missed": 2,
+            "errors": [],
+            "commits": 0
+          },
+          "gained": [
+            "S02",
+            "S05",
+            "S06",
+            "S08",
+            "S10",
+            "S27",
+            "S30"
+          ],
+          "lost": []
+        }
+      },
+      "trial": {
+        "production": {
+          "before": {
+            "correct": 14,
+            "n": 30,
+            "wrong": [],
+            "missed": 16,
+            "errors": [],
+            "commits": 0
+          },
+          "after": {
+            "correct": 27,
+            "n": 30,
+            "wrong": [],
+            "missed": 3,
+            "errors": [],
+            "commits": 0
+          },
+          "gained": [
+            "P02",
+            "P04",
+            "P05",
+            "P06",
+            "P07",
+            "P11",
+            "P16",
+            "P19",
+            "P20",
+            "P21",
+            "P24",
+            "P26",
+            "P29"
+          ],
+          "lost": []
+        },
+        "sale": {
+          "before": {
+            "correct": 21,
+            "n": 30,
+            "wrong": [],
+            "missed": 9,
+            "errors": [],
+            "commits": 0
+          },
+          "after": {
+            "correct": 28,
+            "n": 30,
+            "wrong": [],
+            "missed": 2,
+            "errors": [],
+            "commits": 0
+          },
+          "gained": [
+            "S02",
+            "S05",
+            "S06",
+            "S08",
+            "S10",
+            "S27",
+            "S30"
+          ],
+          "lost": []
+        }
+      }
+    }
+  },
+  "sha256": {
+    "../basic271/comparison.json": "1a735933997e59a2530f38ba556bd46db05ecf50f2dd9b7ef86bed5b6566f61b",
+    "../basic271/before.json": "6583f16ec4630f419ffe8bdda838d937f589dff1b1411999623aafda9e36f8cc",
+    "../basic271/before.zip": "989205720f0c441a58d62c69154d2b1df96d358964914f99a8e04f74700068f3",
+    "before.json": "d905463747c15be560c79e1277f45adb78b3e2c3a30c018270ba2168e7ff3637",
+    "before.zip": "77149a7236675b61fd91296a54b189c007df08ac51dbf97213718248a185243d",
+    "after.json": "1a9ac24a704b90e0b60a2f955d9d87fe9565ef9bdb5d2fe51b6075097e68fc8c",
+    "after.zip": "f95fc87ee438a19ade6c152c7fc0b75c370e9868b11630d3ea6cce5fce4cb9a3",
+    "settings.json": "8a0ea382f3a19dd616b2d8d5e587949568db85b05e59fd7b9fff4dbd7532316a",
+    "freeze.json": "37f9837f85adc2e5544eabd9b2c1141873ca72d6da8b4fb3aa67b976cd59c34f",
+    "seal.json": "2f29d85fbfa6788ee02b9bd5d7c85689cc04182bb2ab557eb0642f7e792324a9",
+    "FirstCardProbe.kt": "7c5da16e67ef256be853b8d280f18859967efa31fd19a6cdd3debfb7a7979adc",
+    "grade.py": "c652b757b9f4d021ad60b28bc3a11159d1b69dd0466c3f567f53789688b2945d",
+    "../basic271/score.py": "59890f7307082a55d0ec31acdb8c311762ba705308cc1bb6cb26cfdff3466822",
+    "control/SHA256SUMS": "402f6fc9efbf7ea6ca2bef7d373909a87505158ba8a05de64242e439b452ac37",
+    "control/catalog.tsv": "a84640f385087be238588273437bf45372d8df7121ecd07e55921a00ad33b749",
+    "control/control.tsv": "9ea56543a0db46c84102f17ada72f23d304b721ff285440d0e81af12511a16f5",
+    "control/audit.tsv": "ca6ae1e497498ac5b0be2569f5e6a64d2061c5e6e1a7690846418f1f74a3d0f8",
+    "results/control/metrics.json": "8f5b47f1d1863c537c43d9d852fc59b6bdc95a526622387ab34e2b592c3afa6f",
+    "results/regression/metrics.json": "5a8c4798917ebc1c18236b6ef17e7f3ade2866a57038ead0e9a244fbd90f1459",
+    "independent/result.json": "2aabfe478818877a6c56461fe537ef863a731b19b97692067cb9ac6057708324",
+    "independent/recount.py": "eafdad7b80111696f92d99016eb98b04f4bf6bfb0932d60134643907c5b53d5f",
+    "build.json": "819c5d7b6666d5f2f220eaeea7dda8da3e2a3fdf35fc7d93c7f724fb9c0cc3d8",
+    "tests-after.json": "27d660ba045bd50f4be3330bac5f3d789482eb439f9d43a84b9d5d58b94477d9",
+    "results/ui/run.json": "e419c31a571b2f99a9725aeb43cee615b2e972df2675dbd51d8979a263078760",
+    "results/control/before-full.jsonl": "b43e03e4ecce6e887c8e4d8c2a87f46e795803c043620644937ef1f40cdc4c71",
+    "results/control/before-trial.jsonl": "241961f1ad75c896b20f5891889eecc9a414512c62a5b943412f9b9b9bf1f714",
+    "results/control/after-full.jsonl": "7326579a5694b92b471028cda2e6e67a086dd60c078397432afd5e90eddd2bd3",
+    "results/control/after-trial.jsonl": "b6e82abb463c3bfde2a005aaa08591bb19a1d9da7964da4ce1cae92242f99218",
+    "results/regression/before-full.jsonl": "5d89280170f3f18f1929b40ad909db020d5960473098a3bba601596cb992f7a4",
+    "results/regression/before-trial.jsonl": "b24d52b1fd6cbeddc946b6d4155219ab78bf75c54e75fb62f7d8801d2ee2d957",
+    "results/regression/after-full.jsonl": "b0087cba88c48b49f6cd8dec8849589ade827cc16ea8652851995467f56266cc",
+    "results/regression/after-trial.jsonl": "5a3857e58aad622edbbbd0fb3c7055306f03df166a663cd5b8d4456d32f54abc"
+  }
+}

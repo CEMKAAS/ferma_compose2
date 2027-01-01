@@ -1,0 +1,172 @@
+{
+  "full": {
+    "production": {
+      "n": 7,
+      "correct": 6,
+      "wrong": {},
+      "missed": [
+        "Z020"
+      ],
+      "errors": [],
+      "commits": 0
+    },
+    "sale": {
+      "n": 12,
+      "correct": 5,
+      "wrong": {
+        "Z002": [
+          "total",
+          "basis",
+          "manual_field",
+          "price",
+          "prepared_basis",
+          "prepared_price",
+          "prepared_total"
+        ]
+      },
+      "missed": [
+        "Z006",
+        "Z007",
+        "Z008",
+        "Z009",
+        "Z010",
+        "Z014"
+      ],
+      "errors": [],
+      "commits": 0
+    },
+    "guard": {
+      "n": 25,
+      "correct": 16,
+      "wrong": {
+        "Z030": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "Z031": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "Z032": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "Z034": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "Z037": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "Z041": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "Z042": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "Z044": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "Z046": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ]
+      },
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    }
+  },
+  "trial": {
+    "production": {
+      "n": 7,
+      "correct": 6,
+      "wrong": {},
+      "missed": [
+        "Z020"
+      ],
+      "errors": [],
+      "commits": 0
+    },
+    "sale": {
+      "n": 12,
+      "correct": 5,
+      "wrong": {
+        "Z002": [
+          "total",
+          "basis",
+          "manual_field",
+          "price",
+          "prepared_basis",
+          "prepared_price",
+          "prepared_total"
+        ]
+      },
+      "missed": [
+        "Z006",
+        "Z007",
+        "Z008",
+        "Z009",
+        "Z010",
+        "Z014"
+      ],
+      "errors": [],
+      "commits": 0
+    },
+    "guard": {
+      "n": 25,
+      "correct": 21,
+      "wrong": {
+        "Z031": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "Z032": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "Z034": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "Z037": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ]
+      },
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    }
+  }
+}

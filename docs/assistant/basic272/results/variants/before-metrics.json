@@ -1,0 +1,503 @@
+{
+  "full": {
+    "production": {
+      "n": 36,
+      "correct": 30,
+      "wrong": {},
+      "missed": [
+        "M006",
+        "M034",
+        "M190",
+        "M193",
+        "M196",
+        "M201"
+      ],
+      "errors": [
+        "M190",
+        "M201"
+      ],
+      "commits": 0
+    },
+    "sale": {
+      "n": 74,
+      "correct": 19,
+      "wrong": {
+        "M064": [
+          "total",
+          "basis",
+          "manual_field",
+          "price",
+          "prepared_basis",
+          "prepared_price",
+          "prepared_total"
+        ],
+        "M089": [
+          "total",
+          "basis",
+          "manual_field",
+          "price",
+          "prepared_basis",
+          "prepared_price",
+          "prepared_total"
+        ],
+        "M182": [
+          "total",
+          "basis",
+          "manual_field",
+          "price",
+          "prepared_basis",
+          "prepared_price",
+          "prepared_total"
+        ]
+      },
+      "missed": [
+        "M047",
+        "M048",
+        "M049",
+        "M050",
+        "M051",
+        "M053",
+        "M054",
+        "M055",
+        "M056",
+        "M057",
+        "M059",
+        "M060",
+        "M061",
+        "M067",
+        "M072",
+        "M073",
+        "M074",
+        "M075",
+        "M076",
+        "M078",
+        "M079",
+        "M080",
+        "M081",
+        "M082",
+        "M084",
+        "M085",
+        "M086",
+        "M092",
+        "M097",
+        "M098",
+        "M099",
+        "M100",
+        "M101",
+        "M103",
+        "M104",
+        "M105",
+        "M106",
+        "M107",
+        "M109",
+        "M110",
+        "M111",
+        "M117",
+        "M183",
+        "M184",
+        "M202",
+        "M203",
+        "M205",
+        "M206",
+        "M208",
+        "M209",
+        "M210",
+        "M213"
+      ],
+      "errors": [
+        "M050",
+        "M075",
+        "M100"
+      ],
+      "commits": 0
+    },
+    "guard": {
+      "n": 66,
+      "correct": 36,
+      "wrong": {
+        "M122": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M128": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M129": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M132": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M136": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M140": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M141": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M142": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M143": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M144": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M146": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M153": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M159": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M162": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M163": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M164": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M166": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M167": [
+          "error"
+        ],
+        "M169": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M170": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M171": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M172": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M173": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M174": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M175": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M177": [
+          "error"
+        ],
+        "M178": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M181": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M214": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M215": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ]
+      },
+      "missed": [],
+      "errors": [
+        "M167",
+        "M177"
+      ],
+      "commits": 0
+    }
+  },
+  "trial": {
+    "production": {
+      "n": 36,
+      "correct": 15,
+      "wrong": {},
+      "missed": [
+        "M002",
+        "M006",
+        "M012",
+        "M017",
+        "M020",
+        "M022",
+        "M032",
+        "M033",
+        "M034",
+        "M035",
+        "M040",
+        "M041",
+        "M043",
+        "M044",
+        "M190",
+        "M191",
+        "M193",
+        "M196",
+        "M197",
+        "M199",
+        "M201"
+      ],
+      "errors": [],
+      "commits": 0
+    },
+    "sale": {
+      "n": 74,
+      "correct": 19,
+      "wrong": {
+        "M064": [
+          "total",
+          "basis",
+          "manual_field",
+          "price",
+          "prepared_basis",
+          "prepared_price",
+          "prepared_total"
+        ],
+        "M089": [
+          "total",
+          "basis",
+          "manual_field",
+          "price",
+          "prepared_basis",
+          "prepared_price",
+          "prepared_total"
+        ],
+        "M182": [
+          "total",
+          "basis",
+          "manual_field",
+          "price",
+          "prepared_basis",
+          "prepared_price",
+          "prepared_total"
+        ]
+      },
+      "missed": [
+        "M047",
+        "M048",
+        "M049",
+        "M050",
+        "M051",
+        "M053",
+        "M054",
+        "M055",
+        "M056",
+        "M057",
+        "M059",
+        "M060",
+        "M061",
+        "M067",
+        "M072",
+        "M073",
+        "M074",
+        "M075",
+        "M076",
+        "M078",
+        "M079",
+        "M080",
+        "M081",
+        "M082",
+        "M084",
+        "M085",
+        "M086",
+        "M092",
+        "M097",
+        "M098",
+        "M099",
+        "M100",
+        "M101",
+        "M103",
+        "M104",
+        "M105",
+        "M106",
+        "M107",
+        "M109",
+        "M110",
+        "M111",
+        "M117",
+        "M183",
+        "M184",
+        "M202",
+        "M203",
+        "M205",
+        "M206",
+        "M208",
+        "M209",
+        "M210",
+        "M213"
+      ],
+      "errors": [],
+      "commits": 0
+    },
+    "guard": {
+      "n": 66,
+      "correct": 54,
+      "wrong": {
+        "M122": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M129": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M136": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M162": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M169": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M170": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M171": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M172": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M173": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M175": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M181": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ],
+        "M214": [
+          "pending",
+          "cards",
+          "card",
+          "prepared"
+        ]
+      },
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    }
+  }
+}

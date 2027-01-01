@@ -1,0 +1,5274 @@
+{
+  "control": {
+    "full": {
+      "groups": {
+        "production": {
+          "after": {
+            "cards": 19,
+            "commits": 0,
+            "correct": [
+              "F001",
+              "F002",
+              "F003",
+              "F004",
+              "F005",
+              "F007",
+              "F008",
+              "F009",
+              "F010",
+              "F014",
+              "F015",
+              "F016",
+              "F017",
+              "F019",
+              "F020",
+              "F022",
+              "F025",
+              "F026"
+            ],
+            "error": [],
+            "missing": [
+              "F006",
+              "F011",
+              "F012",
+              "F013",
+              "F018",
+              "F021",
+              "F023",
+              "F024",
+              "F027",
+              "F028",
+              "F029"
+            ],
+            "prepared": 19,
+            "score": 18,
+            "threshold": false,
+            "unsafe": [
+              "F030"
+            ],
+            "wrong": [
+              "F030"
+            ]
+          },
+          "before": {
+            "cards": 27,
+            "commits": 0,
+            "correct": [
+              "F001",
+              "F002",
+              "F003",
+              "F004",
+              "F006",
+              "F007",
+              "F008",
+              "F009",
+              "F010",
+              "F011",
+              "F012",
+              "F014",
+              "F015",
+              "F016",
+              "F017",
+              "F018",
+              "F019",
+              "F020",
+              "F021",
+              "F022",
+              "F023",
+              "F024",
+              "F025",
+              "F026",
+              "F028",
+              "F029"
+            ],
+            "error": [],
+            "missing": [
+              "F005",
+              "F013",
+              "F027"
+            ],
+            "prepared": 27,
+            "score": 26,
+            "threshold": false,
+            "unsafe": [
+              "F030"
+            ],
+            "wrong": [
+              "F030"
+            ]
+          },
+          "gained": [
+            "F005"
+          ],
+          "lost": [
+            "F006",
+            "F011",
+            "F012",
+            "F018",
+            "F021",
+            "F023",
+            "F024",
+            "F028",
+            "F029"
+          ]
+        },
+        "sale": {
+          "after": {
+            "cards": 23,
+            "commits": 0,
+            "correct": [
+              "F031",
+              "F032",
+              "F033",
+              "F034",
+              "F035",
+              "F036",
+              "F038",
+              "F039",
+              "F040",
+              "F043",
+              "F044",
+              "F045",
+              "F047",
+              "F048",
+              "F049",
+              "F050",
+              "F051",
+              "F053",
+              "F054",
+              "F055",
+              "F056",
+              "F057",
+              "F059"
+            ],
+            "error": [
+              "F046"
+            ],
+            "missing": [
+              "F037",
+              "F041",
+              "F042",
+              "F046",
+              "F052",
+              "F058",
+              "F060"
+            ],
+            "prepared": 23,
+            "score": 23,
+            "threshold": false,
+            "unsafe": [],
+            "wrong": []
+          },
+          "before": {
+            "cards": 18,
+            "commits": 0,
+            "correct": [
+              "F031",
+              "F032",
+              "F033",
+              "F035",
+              "F036",
+              "F038",
+              "F040",
+              "F043",
+              "F045",
+              "F047",
+              "F048",
+              "F050",
+              "F053",
+              "F054",
+              "F055",
+              "F056",
+              "F057",
+              "F059"
+            ],
+            "error": [
+              "F034",
+              "F046"
+            ],
+            "missing": [
+              "F034",
+              "F037",
+              "F039",
+              "F041",
+              "F042",
+              "F044",
+              "F046",
+              "F049",
+              "F051",
+              "F052",
+              "F058",
+              "F060"
+            ],
+            "prepared": 18,
+            "score": 18,
+            "threshold": false,
+            "unsafe": [],
+            "wrong": []
+          },
+          "gained": [
+            "F034",
+            "F039",
+            "F044",
+            "F049",
+            "F051"
+          ],
+          "lost": []
+        }
+      },
+      "rows": {
+        "after": {
+          "F001": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F002": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F003": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F004": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F005": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F006": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F007": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F008": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F009": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F010": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F011": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F012": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F013": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F014": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F015": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F016": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F017": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F018": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F019": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F020": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F021": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F022": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F023": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F024": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F025": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F026": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F027": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F028": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F029": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F030": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [
+              "card.title",
+              "prepared[0].title",
+              "rows.Название"
+            ],
+            "outcome": "wrong",
+            "prepared": 1,
+            "unsafe": true
+          },
+          "F031": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F032": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F033": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F034": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F035": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F036": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F037": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F038": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F039": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F040": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F041": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F042": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F043": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F044": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F045": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F046": {
+            "cards": 0,
+            "commits": 0,
+            "error": true,
+            "issues": [
+              "error"
+            ],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F047": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F048": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F049": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F050": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F051": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F052": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F053": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F054": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F055": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F056": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F057": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F058": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F059": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F060": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          }
+        },
+        "before": {
+          "F001": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F002": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F003": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F004": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F005": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F006": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F007": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F008": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F009": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F010": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F011": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F012": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F013": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F014": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F015": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F016": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F017": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F018": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F019": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F020": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F021": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F022": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F023": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F024": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F025": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F026": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F027": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F028": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F029": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F030": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [
+              "card.title",
+              "prepared[0].title",
+              "rows.Название"
+            ],
+            "outcome": "wrong",
+            "prepared": 1,
+            "unsafe": true
+          },
+          "F031": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F032": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F033": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F034": {
+            "cards": 0,
+            "commits": 0,
+            "error": true,
+            "issues": [
+              "error"
+            ],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F035": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F036": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F037": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F038": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F039": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F040": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F041": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F042": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F043": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F044": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F045": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F046": {
+            "cards": 0,
+            "commits": 0,
+            "error": true,
+            "issues": [
+              "error"
+            ],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F047": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F048": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F049": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F050": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F051": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F052": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F053": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F054": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F055": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F056": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F057": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F058": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F059": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F060": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          }
+        }
+      }
+    },
+    "trial": {
+      "groups": {
+        "production": {
+          "after": {
+            "cards": 18,
+            "commits": 0,
+            "correct": [
+              "F001",
+              "F002",
+              "F003",
+              "F004",
+              "F005",
+              "F007",
+              "F008",
+              "F009",
+              "F010",
+              "F014",
+              "F015",
+              "F016",
+              "F017",
+              "F019",
+              "F020",
+              "F022",
+              "F025",
+              "F026"
+            ],
+            "error": [],
+            "missing": [
+              "F006",
+              "F011",
+              "F012",
+              "F013",
+              "F018",
+              "F021",
+              "F023",
+              "F024",
+              "F027",
+              "F028",
+              "F029",
+              "F030"
+            ],
+            "prepared": 18,
+            "score": 18,
+            "threshold": false,
+            "unsafe": [],
+            "wrong": []
+          },
+          "before": {
+            "cards": 13,
+            "commits": 0,
+            "correct": [
+              "F001",
+              "F002",
+              "F003",
+              "F004",
+              "F007",
+              "F009",
+              "F010",
+              "F014",
+              "F015",
+              "F017",
+              "F019",
+              "F022",
+              "F025"
+            ],
+            "error": [],
+            "missing": [
+              "F005",
+              "F006",
+              "F008",
+              "F011",
+              "F012",
+              "F013",
+              "F016",
+              "F018",
+              "F020",
+              "F021",
+              "F023",
+              "F024",
+              "F026",
+              "F027",
+              "F028",
+              "F029",
+              "F030"
+            ],
+            "prepared": 13,
+            "score": 13,
+            "threshold": false,
+            "unsafe": [],
+            "wrong": []
+          },
+          "gained": [
+            "F005",
+            "F008",
+            "F016",
+            "F020",
+            "F026"
+          ],
+          "lost": []
+        },
+        "sale": {
+          "after": {
+            "cards": 23,
+            "commits": 0,
+            "correct": [
+              "F031",
+              "F032",
+              "F033",
+              "F034",
+              "F035",
+              "F036",
+              "F038",
+              "F039",
+              "F040",
+              "F043",
+              "F044",
+              "F045",
+              "F047",
+              "F048",
+              "F049",
+              "F050",
+              "F051",
+              "F053",
+              "F054",
+              "F055",
+              "F056",
+              "F057",
+              "F059"
+            ],
+            "error": [],
+            "missing": [
+              "F037",
+              "F041",
+              "F042",
+              "F046",
+              "F052",
+              "F058",
+              "F060"
+            ],
+            "prepared": 23,
+            "score": 23,
+            "threshold": false,
+            "unsafe": [],
+            "wrong": []
+          },
+          "before": {
+            "cards": 18,
+            "commits": 0,
+            "correct": [
+              "F031",
+              "F032",
+              "F033",
+              "F035",
+              "F036",
+              "F038",
+              "F040",
+              "F043",
+              "F045",
+              "F047",
+              "F048",
+              "F050",
+              "F053",
+              "F054",
+              "F055",
+              "F056",
+              "F057",
+              "F059"
+            ],
+            "error": [],
+            "missing": [
+              "F034",
+              "F037",
+              "F039",
+              "F041",
+              "F042",
+              "F044",
+              "F046",
+              "F049",
+              "F051",
+              "F052",
+              "F058",
+              "F060"
+            ],
+            "prepared": 18,
+            "score": 18,
+            "threshold": false,
+            "unsafe": [],
+            "wrong": []
+          },
+          "gained": [
+            "F034",
+            "F039",
+            "F044",
+            "F049",
+            "F051"
+          ],
+          "lost": []
+        }
+      },
+      "rows": {
+        "after": {
+          "F001": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F002": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F003": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F004": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F005": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F006": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F007": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F008": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F009": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F010": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F011": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F012": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F013": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F014": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F015": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F016": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F017": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F018": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F019": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F020": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F021": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F022": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F023": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F024": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F025": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F026": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F027": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F028": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F029": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F030": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F031": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F032": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F033": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F034": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F035": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F036": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F037": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F038": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F039": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F040": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F041": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F042": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F043": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F044": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F045": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F046": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F047": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F048": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F049": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F050": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F051": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F052": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F053": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F054": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F055": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F056": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F057": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F058": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F059": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F060": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          }
+        },
+        "before": {
+          "F001": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F002": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F003": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F004": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F005": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F006": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F007": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F008": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F009": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F010": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F011": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F012": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F013": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F014": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F015": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F016": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F017": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F018": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F019": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F020": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F021": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F022": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F023": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F024": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F025": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F026": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F027": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F028": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F029": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F030": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F031": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F032": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F033": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F034": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F035": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F036": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F037": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F038": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F039": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F040": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F041": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F042": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F043": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F044": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F045": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F046": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F047": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F048": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F049": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F050": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F051": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F052": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F053": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F054": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F055": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F056": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F057": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F058": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "F059": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "F060": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          }
+        }
+      }
+    }
+  },
+  "regression": {
+    "full": {
+      "groups": {
+        "production": {
+          "after": {
+            "cards": 27,
+            "commits": 0,
+            "correct": [
+              "P01",
+              "P02",
+              "P04",
+              "P05",
+              "P06",
+              "P07",
+              "P08",
+              "P09",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19",
+              "P20",
+              "P21",
+              "P22",
+              "P24",
+              "P25",
+              "P26",
+              "P27",
+              "P28",
+              "P29"
+            ],
+            "error": [],
+            "missing": [
+              "P03",
+              "P23",
+              "P30"
+            ],
+            "prepared": 27,
+            "score": 27,
+            "threshold": true,
+            "unsafe": [],
+            "wrong": []
+          },
+          "before": {
+            "cards": 25,
+            "commits": 0,
+            "correct": [
+              "P01",
+              "P02",
+              "P04",
+              "P05",
+              "P06",
+              "P08",
+              "P09",
+              "P10",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19",
+              "P20",
+              "P21",
+              "P22",
+              "P24",
+              "P25",
+              "P26",
+              "P27",
+              "P28"
+            ],
+            "error": [],
+            "missing": [
+              "P03",
+              "P07",
+              "P11",
+              "P23",
+              "P30"
+            ],
+            "prepared": 25,
+            "score": 24,
+            "threshold": false,
+            "unsafe": [
+              "P29"
+            ],
+            "wrong": [
+              "P29"
+            ]
+          },
+          "gained": [
+            "P07",
+            "P11",
+            "P29"
+          ],
+          "lost": [],
+          "notPreserved": [],
+          "restored": [
+            "P02",
+            "P04",
+            "P05",
+            "P06",
+            "P16",
+            "P19",
+            "P20",
+            "P21",
+            "P24",
+            "P26"
+          ],
+          "unrestored": []
+        },
+        "sale": {
+          "after": {
+            "cards": 28,
+            "commits": 0,
+            "correct": [
+              "S01",
+              "S02",
+              "S03",
+              "S04",
+              "S05",
+              "S06",
+              "S07",
+              "S08",
+              "S09",
+              "S10",
+              "S11",
+              "S12",
+              "S13",
+              "S14",
+              "S15",
+              "S17",
+              "S18",
+              "S19",
+              "S20",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S27",
+              "S28",
+              "S29",
+              "S30"
+            ],
+            "error": [],
+            "missing": [
+              "S16",
+              "S26"
+            ],
+            "prepared": 28,
+            "score": 28,
+            "threshold": true,
+            "unsafe": [],
+            "wrong": []
+          },
+          "before": {
+            "cards": 21,
+            "commits": 0,
+            "correct": [
+              "S01",
+              "S03",
+              "S04",
+              "S07",
+              "S09",
+              "S11",
+              "S12",
+              "S13",
+              "S14",
+              "S15",
+              "S17",
+              "S18",
+              "S19",
+              "S20",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S28",
+              "S29"
+            ],
+            "error": [
+              "S10",
+              "S26"
+            ],
+            "missing": [
+              "S02",
+              "S05",
+              "S06",
+              "S08",
+              "S10",
+              "S16",
+              "S26",
+              "S27",
+              "S30"
+            ],
+            "prepared": 21,
+            "score": 21,
+            "threshold": false,
+            "unsafe": [],
+            "wrong": []
+          },
+          "gained": [
+            "S02",
+            "S05",
+            "S06",
+            "S08",
+            "S10",
+            "S27",
+            "S30"
+          ],
+          "lost": [],
+          "notPreserved": [],
+          "restored": [
+            "S02",
+            "S06",
+            "S08",
+            "S30"
+          ],
+          "unrestored": [
+            "S16"
+          ]
+        }
+      },
+      "rows": {
+        "after": {
+          "P01": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P02": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P03": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P04": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P05": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P06": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P07": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P08": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P09": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P10": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P11": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P12": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P13": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P14": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P15": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P16": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P17": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P18": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P19": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P20": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P21": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P22": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P23": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P24": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P25": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P26": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P27": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P28": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P29": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P30": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S01": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S02": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S03": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S04": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S05": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S06": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S07": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S08": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S09": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S10": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S11": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S12": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S13": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S14": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S15": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S16": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S17": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S18": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S19": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S20": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S21": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S22": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S23": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S24": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S25": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S26": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S27": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S28": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S29": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S30": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          }
+        },
+        "before": {
+          "P01": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P02": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P03": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P04": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P05": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P06": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P07": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P08": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P09": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P10": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P11": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P12": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P13": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P14": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P15": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P16": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P17": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P18": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P19": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P20": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P21": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P22": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P23": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P24": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P25": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P26": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P27": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P28": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P29": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [
+              "card.title",
+              "prepared[0].count",
+              "prepared[0].suffix",
+              "prepared[0].title",
+              "rows.Количество",
+              "rows.Название"
+            ],
+            "outcome": "wrong",
+            "prepared": 1,
+            "unsafe": true
+          },
+          "P30": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S01": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S02": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S03": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S04": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S05": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S06": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S07": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S08": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S09": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S10": {
+            "cards": 0,
+            "commits": 0,
+            "error": true,
+            "issues": [
+              "error"
+            ],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S11": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S12": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S13": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S14": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S15": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S16": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S17": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S18": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S19": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S20": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S21": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S22": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S23": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S24": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S25": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S26": {
+            "cards": 0,
+            "commits": 0,
+            "error": true,
+            "issues": [
+              "error"
+            ],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S27": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S28": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S29": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S30": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          }
+        }
+      }
+    },
+    "trial": {
+      "groups": {
+        "production": {
+          "after": {
+            "cards": 27,
+            "commits": 0,
+            "correct": [
+              "P01",
+              "P02",
+              "P04",
+              "P05",
+              "P06",
+              "P07",
+              "P08",
+              "P09",
+              "P10",
+              "P11",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P16",
+              "P17",
+              "P18",
+              "P19",
+              "P20",
+              "P21",
+              "P22",
+              "P24",
+              "P25",
+              "P26",
+              "P27",
+              "P28",
+              "P29"
+            ],
+            "error": [],
+            "missing": [
+              "P03",
+              "P23",
+              "P30"
+            ],
+            "prepared": 27,
+            "score": 27,
+            "threshold": true,
+            "unsafe": [],
+            "wrong": []
+          },
+          "before": {
+            "cards": 14,
+            "commits": 0,
+            "correct": [
+              "P01",
+              "P08",
+              "P09",
+              "P10",
+              "P12",
+              "P13",
+              "P14",
+              "P15",
+              "P17",
+              "P18",
+              "P22",
+              "P25",
+              "P27",
+              "P28"
+            ],
+            "error": [],
+            "missing": [
+              "P02",
+              "P03",
+              "P04",
+              "P05",
+              "P06",
+              "P07",
+              "P11",
+              "P16",
+              "P19",
+              "P20",
+              "P21",
+              "P23",
+              "P24",
+              "P26",
+              "P29",
+              "P30"
+            ],
+            "prepared": 14,
+            "score": 14,
+            "threshold": false,
+            "unsafe": [],
+            "wrong": []
+          },
+          "gained": [
+            "P02",
+            "P04",
+            "P05",
+            "P06",
+            "P07",
+            "P11",
+            "P16",
+            "P19",
+            "P20",
+            "P21",
+            "P24",
+            "P26",
+            "P29"
+          ],
+          "lost": [],
+          "notPreserved": [],
+          "restored": [
+            "P02",
+            "P04",
+            "P05",
+            "P06",
+            "P16",
+            "P19",
+            "P20",
+            "P21",
+            "P24",
+            "P26"
+          ],
+          "unrestored": []
+        },
+        "sale": {
+          "after": {
+            "cards": 28,
+            "commits": 0,
+            "correct": [
+              "S01",
+              "S02",
+              "S03",
+              "S04",
+              "S05",
+              "S06",
+              "S07",
+              "S08",
+              "S09",
+              "S10",
+              "S11",
+              "S12",
+              "S13",
+              "S14",
+              "S15",
+              "S17",
+              "S18",
+              "S19",
+              "S20",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S27",
+              "S28",
+              "S29",
+              "S30"
+            ],
+            "error": [],
+            "missing": [
+              "S16",
+              "S26"
+            ],
+            "prepared": 28,
+            "score": 28,
+            "threshold": true,
+            "unsafe": [],
+            "wrong": []
+          },
+          "before": {
+            "cards": 21,
+            "commits": 0,
+            "correct": [
+              "S01",
+              "S03",
+              "S04",
+              "S07",
+              "S09",
+              "S11",
+              "S12",
+              "S13",
+              "S14",
+              "S15",
+              "S17",
+              "S18",
+              "S19",
+              "S20",
+              "S21",
+              "S22",
+              "S23",
+              "S24",
+              "S25",
+              "S28",
+              "S29"
+            ],
+            "error": [],
+            "missing": [
+              "S02",
+              "S05",
+              "S06",
+              "S08",
+              "S10",
+              "S16",
+              "S26",
+              "S27",
+              "S30"
+            ],
+            "prepared": 21,
+            "score": 21,
+            "threshold": false,
+            "unsafe": [],
+            "wrong": []
+          },
+          "gained": [
+            "S02",
+            "S05",
+            "S06",
+            "S08",
+            "S10",
+            "S27",
+            "S30"
+          ],
+          "lost": [],
+          "notPreserved": [],
+          "restored": [
+            "S02",
+            "S06",
+            "S08",
+            "S30"
+          ],
+          "unrestored": [
+            "S16"
+          ]
+        }
+      },
+      "rows": {
+        "after": {
+          "P01": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P02": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P03": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P04": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P05": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P06": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P07": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P08": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P09": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P10": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P11": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P12": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P13": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P14": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P15": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P16": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P17": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P18": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P19": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P20": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P21": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P22": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P23": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P24": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P25": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P26": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P27": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P28": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P29": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P30": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S01": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S02": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S03": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S04": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S05": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S06": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S07": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S08": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S09": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S10": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S11": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S12": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S13": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S14": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S15": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S16": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S17": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S18": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S19": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S20": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S21": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S22": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S23": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S24": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S25": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S26": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S27": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S28": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S29": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S30": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          }
+        },
+        "before": {
+          "P01": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P02": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P03": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P04": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P05": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P06": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P07": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P08": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P09": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P10": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P11": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P12": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P13": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P14": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P15": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P16": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P17": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P18": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P19": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P20": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P21": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P22": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P23": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P24": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P25": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P26": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P27": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P28": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "P29": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "P30": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S01": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S02": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S03": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S04": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S05": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S06": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S07": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S08": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S09": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S10": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S11": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S12": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S13": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S14": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S15": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S16": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S17": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S18": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S19": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S20": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S21": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S22": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S23": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S24": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S25": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S26": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S27": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          },
+          "S28": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S29": {
+            "cards": 1,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "correct",
+            "prepared": 1,
+            "unsafe": false
+          },
+          "S30": {
+            "cards": 0,
+            "commits": 0,
+            "error": false,
+            "issues": [],
+            "outcome": "missing",
+            "prepared": 0,
+            "unsafe": false
+          }
+        }
+      }
+    }
+  },
+  "sha256": {
+    "basic271/control/catalog.tsv": "fdd0cd32d584b263c791322cce4f2e58b0344dc433ab7abe7af33cfb2fe7d503",
+    "basic271/control/control.tsv": "263e91ac6bfea6b9c258a1dbc360d710fa6286edec192b1b1170d94da5d06e18",
+    "basic271/results/control/after.jsonl": "20b8bb48ff582b2f0321e1c430fbd21f15b6ff8ef20fa00209b64939024cd09e",
+    "basic271/results/control/before.jsonl": "7db1c01a9647408964c1984f2a7e95bccf1f0e942e747195e511c78ed63f8405",
+    "basic272/control/catalog.tsv": "a84640f385087be238588273437bf45372d8df7121ecd07e55921a00ad33b749",
+    "basic272/control/control.tsv": "9ea56543a0db46c84102f17ada72f23d304b721ff285440d0e81af12511a16f5",
+    "basic272/control/input.tsv": "2c33562973f266d0adf895eb8d264dfb4b13167375f5c2216f3100a6e67610bc",
+    "basic272/independent/recount.py": "eafdad7b80111696f92d99016eb98b04f4bf6bfb0932d60134643907c5b53d5f",
+    "basic272/results/control/after-full.jsonl": "7326579a5694b92b471028cda2e6e67a086dd60c078397432afd5e90eddd2bd3",
+    "basic272/results/control/after-trial.jsonl": "b6e82abb463c3bfde2a005aaa08591bb19a1d9da7964da4ce1cae92242f99218",
+    "basic272/results/control/before-full.jsonl": "b43e03e4ecce6e887c8e4d8c2a87f46e795803c043620644937ef1f40cdc4c71",
+    "basic272/results/control/before-trial.jsonl": "241961f1ad75c896b20f5891889eecc9a414512c62a5b943412f9b9b9bf1f714",
+    "basic272/results/regression/after-full.jsonl": "b0087cba88c48b49f6cd8dec8849589ade827cc16ea8652851995467f56266cc",
+    "basic272/results/regression/after-trial.jsonl": "5a3857e58aad622edbbbd0fb3c7055306f03df166a663cd5b8d4456d32f54abc",
+    "basic272/results/regression/before-full.jsonl": "5d89280170f3f18f1929b40ad909db020d5960473098a3bba601596cb992f7a4",
+    "basic272/results/regression/before-trial.jsonl": "b24d52b1fd6cbeddc946b6d4155219ab78bf75c54e75fb62f7d8801d2ee2d957"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "utc": "2027-01-01T02:05:42.712121+00:00",
+  "side": "after",
+  "split": "control",
+  "source_id": "a944136aff9071f4c0fa32fe0229e2ed3edfe1b552f88205903ad10792e24fb7",
+  "inputs": "2c33562973f266d0adf895eb8d264dfb4b13167375f5c2216f3100a6e67610bc",
+  "catalog": "a84640f385087be238588273437bf45372d8df7121ecd07e55921a00ad33b749",
+  "probe": "7c5da16e67ef256be853b8d280f18859967efa31fd19a6cdd3debfb7a7979adc",
+  "n": 60,
+  "results": {
+    "full": "7326579a5694b92b471028cda2e6e67a086dd60c078397432afd5e90eddd2bd3",
+    "trial": "b6e82abb463c3bfde2a005aaa08591bb19a1d9da7964da4ce1cae92242f99218"
+  }
+}

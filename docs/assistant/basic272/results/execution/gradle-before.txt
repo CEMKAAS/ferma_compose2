@@ -1,0 +1,17 @@
+Gradle 9.7.0 / JBR 21.0.6 / --offline --no-build-cache --console=plain
+source_id 0b550f9c4e907d4f94ed60fe3855dd53ebc2a590ad9fd595aa156dfbe299dc1b
+SHA-256 (локальный журнал) a787e1fffa49e223e23df3ab510928e990caead6a4dbb409963d6237a2dea056
+> Task :assistant:core:test
+> Task :assistant:tools:test
+> Task :assistant:voice:testDebugUnitTest
+> Task :domain:test
+> Task :desing:testDebugUnitTest
+> Task :calendar:testDebugUnitTest
+> Task :crm:testDebugUnitTest
+> Task :data:testDebugUnitTest
+> Task :todo:testDebugUnitTest
+> Task :assistant:testDebugUnitTest
+> Task :app:testDebugUnitTest
+> Task :app:packageDebug
+> Task :app:assembleDebug
+BUILD SUCCESSFUL in 4m 48s

@@ -1,0 +1,846 @@
+{
+  "checked_utc": "2026-12-31T23:37:24.527231+00:00",
+  "jdk": "JBR 21.0.6+8",
+  "gradle": "9.7.0",
+  "offline": true,
+  "tasks": "undefined",
+  "apk": {
+    "name": "app-debug.apk",
+    "applicationId": "com.zaroslikov.fermacompose2",
+    "variant": "debug",
+    "size": 315001578,
+    "sha256": "ee3b6887f8d49137a35b863bedd68d93311568eff71d068908e9d202d5e0ce62",
+    "archive_ok": true
+  },
+  "tests": 1119,
+  "basic_tests": 52,
+  "cases": {
+    "com.zaroslikov.assistant.engine.BasicCommandScopeTest": [
+      "limitsEstimatesAndComparisonsAreNotExactValues",
+      "ambiguousRepeatsDoNotReactivateTheCard",
+      "costWithoutBasisAndRateForAnotherScaleNeedClarification",
+      "directAnswersAndExplicitRestatementRemainAvailable",
+      "aHintOrDraftCannotTurnUnknownActionsIntoProduction",
+      "aQuantityDoesNotTurnConsumptionOrLossIntoProduction",
+      "onlyOneProductOneActionAndOneExplicitBasis",
+      "asksForMissingProductOriginUnitCountAndCategory",
+      "noSilentKilogramsLitresOrPackageSizeFromAProductName",
+      "doesNotDiscardCreditTermsToCreateAnOrdinarySale",
+      "neverSubstituteCatalogWeightForUnknownPackaging",
+      "exactConversionAndCrossCheckedTotalsAreStillAllowed",
+      "simpleJournalQualifiersAndDeliveryPreserveOperation",
+      "uncertainNumbersAreNotReducedToTheFirstNumber",
+      "preservesKnownOriginAndUnitConversions",
+      "cancellationNegationAndOtherProjectDoNotOfferAWrite",
+      "noWritesFromOtherSectionsOrHiddenCommands",
+      "allowsClearLocalReceiptsAndManufacture"
+    ],
+    "com.zaroslikov.assistant.nlu.BasicPhrasesTest": [
+      "currencyAloneDoesNotDecideWhetherToMultiply",
+      "shortCurrencyAnswerStillNeedsAPriceBasis",
+      "singleOperationLabelAllowsCatalogTitleBeforeDash",
+      "placesAndPronounsAreNotAnimalReferences",
+      "proceedsForAQuotedQuantityAreTotalRevenue",
+      "deliveryToAGenericBuyerDoesNotCreateAnExpenseOrAnInventedName",
+      "oneAfterExplicitRateIsNotASecondQuantity",
+      "genericDeliveryCanPrecedeQuantityButNotAnUnknownBuyerName",
+      "explicitRatesStaySeparateFromTheBatchTotal",
+      "aTotalCannotAlsoBeAPerPieceRate",
+      "packageCountDoesNotImplyAPerPiecePrice",
+      "labelSeparatorIsNotANegativeQuantity",
+      "packagePricingStaysAmbiguousUntilPiecesOrTotalAreNamed"
+    ],
+    "com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest": [
+      "basicModeDoesNotReopenAFullModeDraftEvenForTheSameOperation",
+      "basicPackPricePromptRequiresAPieceOrBatchAndSurvivesDialogueMapping",
+      "basicPurchaseTitleChangeDoesNotCarryOverTheOldCategory",
+      "basicOpeningAloneDoesNotEraseAFullModeDraft",
+      "basicBatchPriceStaysFixedAfterCountEditAndDoubleTap",
+      "basicPurchaseEditDoesNotReuseErasedCountOrCategory",
+      "basicEditCannotInventASaleWithoutStockOrigin",
+      "basicProductionEditDoesNotAcceptAnUnknownTitle",
+      "basicUndoChecksProjectAndConsumesItsOwnButtonOnce",
+      "basicSwitchInvalidatesOldButtonsWithoutDeletingHistory",
+      "basicPurchaseCannotSilentlyRenameToAnUnknownProduct",
+      "basicCancellationExpiryAndProjectChangeRejectOldConfirmations",
+      "basicProductionEditedAndDoubleTappedWritesExactlyOnce",
+      "basicRecreationKeepsTheDraftButRequiresAFreshButton",
+      "basicHintsAndUnavailableRequestsOnlyOfferSupportedCommands",
+      "basicMissingCountDoesNotSuggestAnUnrelatedUnitOrValue",
+      "basicSaleEditsRecalculateAndOnlyTheFreshButtonCommitsOnce",
+      "basicSuggestionsOnlyChangeInputAndWaitForSend",
+      "basicPurchaseRequiresClearCategoryAndCount",
+      "basicModeHidesAndRejectsUndoFromFullModeUntilSwitchingBack",
+      "basicPurchaseEditCannotMeasureGrainInLitres"
+    ]
+  },
+  "suites": {
+    "assistant": [
+      {
+        "suite": "com.zaroslikov.assistant.data.history.HistoryCodecTest",
+        "tests": 7,
+        "utc": "2026-12-31T23:36:02.379Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.data.packs.PackContainerTest",
+        "tests": 10,
+        "utc": "2026-12-31T23:36:02.528Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.data.packs.PackDownloadTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:03.078Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.data.packs.PackHttpsTest",
+        "tests": 1,
+        "utc": "2026-12-31T23:36:03.170Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.data.packs.PackStoreTest",
+        "tests": 15,
+        "utc": "2026-12-31T23:36:05.269Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.engine.AnalyticsSelectionTest",
+        "tests": 13,
+        "utc": "2026-12-31T23:36:06.078Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.engine.BasicCommandScopeTest",
+        "tests": 18,
+        "utc": "2026-12-31T23:36:06.390Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.engine.FarmMappingTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:36:06.724Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.engine.FarmPreviewTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:36:06.730Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.engine.NluRegressionTest",
+        "tests": 7,
+        "utc": "2026-12-31T23:36:06.743Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.engine.RecordParserTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:06.791Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.engine.RecordReaderTest",
+        "tests": 5,
+        "utc": "2026-12-31T23:36:06.814Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.engine.ScheduleParserTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:06.873Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.nlu.AmountCorrectionTest",
+        "tests": 10,
+        "utc": "2026-12-31T23:36:06.901Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.nlu.AssistantNluTest",
+        "tests": 53,
+        "utc": "2026-12-31T23:36:06.928Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.nlu.BasicPhrasesTest",
+        "tests": 13,
+        "utc": "2026-12-31T23:36:06.965Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.nlu.DetailedTurnTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:07.027Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.nlu.DialogTurnsTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:36:07.040Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.nlu.DialogueStateTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:36:07.056Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.nlu.ExtractionTest",
+        "tests": 7,
+        "utc": "2026-12-31T23:36:07.081Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.nlu.KopecksTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:07.097Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.nlu.MissingFieldsTest",
+        "tests": 11,
+        "utc": "2026-12-31T23:36:07.113Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.nlu.NumbersSafetyTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:07.176Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.nlu.ProjectDialogueTest",
+        "tests": 12,
+        "utc": "2026-12-31T23:36:07.182Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.nlu.ReadBoundaryTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:36:07.230Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.nlu.SafeDialogueTest",
+        "tests": 10,
+        "utc": "2026-12-31T23:36:07.248Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.nlu.ValidationTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:07.317Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest",
+        "tests": 66,
+        "utc": "2026-12-31T23:36:07.348Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.ui.packs.PacksViewModelTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:36:08.230Z"
+      }
+    ],
+    "assistant/core": [
+      {
+        "suite": "com.zaroslikov.assistant.core.BudgetedRecognizerTest",
+        "tests": 5,
+        "utc": "2026-12-31T23:35:59.304Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.core.ConversationTest",
+        "tests": 9,
+        "utc": "2026-12-31T23:35:59.594Z"
+      }
+    ],
+    "assistant/tools": [
+      {
+        "suite": "com.zaroslikov.assistant.tools.FarmCommandsTest",
+        "tests": 2,
+        "utc": "2026-12-31T23:36:00.512Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.tools.FarmValidatorTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:00.576Z"
+      }
+    ],
+    "assistant/voice": [
+      {
+        "suite": "com.zaroslikov.assistant.speech.CaptureGuardTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:36:09.427Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.speech.PlaybackSessionTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:09.437Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.speech.PronunciationTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:36:09.553Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.speech.ReplyAudioTest",
+        "tests": 5,
+        "utc": "2026-12-31T23:36:09.568Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.speech.SpeechSegmenterTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:36:09.595Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.speech.SpeechSessionsTest",
+        "tests": 11,
+        "utc": "2026-12-31T23:36:09.601Z"
+      },
+      {
+        "suite": "com.zaroslikov.assistant.speech.VoiceCaptureTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:09.648Z"
+      }
+    ],
+    "domain": [
+      {
+        "suite": "com.zaroslikov.domain.models.animal.breed.DomainAnimalBreedTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:36:10.339Z"
+      },
+      {
+        "suite": "com.zaroslikov.domain.models.animal.group.AnimalAutoNameTest",
+        "tests": 5,
+        "utc": "2026-12-31T23:36:10.376Z"
+      },
+      {
+        "suite": "com.zaroslikov.domain.models.animal.group.AnimalImportOrderTest",
+        "tests": 11,
+        "utc": "2026-12-31T23:36:10.394Z"
+      },
+      {
+        "suite": "com.zaroslikov.domain.models.animal.pregnancy.PregnancyCalculatorTest",
+        "tests": 16,
+        "utc": "2026-12-31T23:36:10.411Z"
+      },
+      {
+        "suite": "com.zaroslikov.domain.models.animal.pregnancy.PregnancyDayNoteTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:36:10.433Z"
+      },
+      {
+        "suite": "com.zaroslikov.domain.models.animal.pregnancy.PregnancyImportTest",
+        "tests": 13,
+        "utc": "2026-12-31T23:36:10.444Z"
+      },
+      {
+        "suite": "com.zaroslikov.domain.models.animal.pregnancy.PregnancyNormsTest",
+        "tests": 9,
+        "utc": "2026-12-31T23:36:10.450Z"
+      },
+      {
+        "suite": "com.zaroslikov.domain.models.animal.pregnancy.PregnancyRulesTest",
+        "tests": 7,
+        "utc": "2026-12-31T23:36:10.457Z"
+      },
+      {
+        "suite": "com.zaroslikov.domain.models.enums.AnimalCountVersionTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:36:10.460Z"
+      },
+      {
+        "suite": "com.zaroslikov.domain.models.enums.AnimalSpeciesTest",
+        "tests": 13,
+        "utc": "2026-12-31T23:36:10.466Z"
+      },
+      {
+        "suite": "com.zaroslikov.domain.models.enums.AppIconTest",
+        "tests": 13,
+        "utc": "2026-12-31T23:36:10.473Z"
+      },
+      {
+        "suite": "com.zaroslikov.domain.models.enums.PregnancyEnumsTest",
+        "tests": 7,
+        "utc": "2026-12-31T23:36:10.523Z"
+      },
+      {
+        "suite": "com.zaroslikov.domain.models.table.RecyclingBackupTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:10.528Z"
+      },
+      {
+        "suite": "com.zaroslikov.domain.operations.FarmOperationTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:36:10.546Z"
+      },
+      {
+        "suite": "com.zaroslikov.domain.repository.FeedMathTest",
+        "tests": 5,
+        "utc": "2026-12-31T23:36:10.563Z"
+      }
+    ],
+    "app": [
+      {
+        "suite": "com.zaroslikov.fermacompose2.data.calendar.FarmCalendarEventsTest",
+        "tests": 8,
+        "utc": "2026-12-31T23:37:13.058Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.data.worker.FeedWorkerTest",
+        "tests": 1,
+        "utc": "2026-12-31T23:37:13.167Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ExampleUnitTest",
+        "tests": 1,
+        "utc": "2026-12-31T23:37:13.051Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.incubator_project.bookmark.main.ChickPriceTest",
+        "tests": 2,
+        "utc": "2026-12-31T23:37:13.174Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.finance.analysis.FeedChargesTest",
+        "tests": 1,
+        "utc": "2026-12-31T23:37:13.179Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.finance.traceBoard.TraceBoardLayoutEngineTest",
+        "tests": 12,
+        "utc": "2026-12-31T23:37:13.188Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.finance.traceBoard.TraceBoardReduceTest",
+        "tests": 7,
+        "utc": "2026-12-31T23:37:13.207Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.finance.traceBoard.TraceGraphBuilderTest",
+        "tests": 27,
+        "utc": "2026-12-31T23:37:13.223Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.add.list_screen.LinkedRecyclingTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:37:13.307Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.animal.AnimalPriceTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:37:13.346Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.animal.herd.card.HerdStatsTest",
+        "tests": 5,
+        "utc": "2026-12-31T23:37:13.376Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.baseComposable.JournalDaysTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:37:13.381Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.expenses.list_screen.ExpenseAndWriteOffPriceTest",
+        "tests": 2,
+        "utc": "2026-12-31T23:37:13.408Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.feed.FeedJournalTest",
+        "tests": 11,
+        "utc": "2026-12-31T23:37:13.420Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.feed.FeedPortionDraftTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:37:13.447Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.feed.FeedPortionTest",
+        "tests": 8,
+        "utc": "2026-12-31T23:37:13.450Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.feed.FeedRecipeDraftTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:37:13.454Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.feed.FeedScheduleForecastTest",
+        "tests": 8,
+        "utc": "2026-12-31T23:37:13.461Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.feed.FeedSplitTest",
+        "tests": 10,
+        "utc": "2026-12-31T23:37:13.469Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.feed.FeedStockLabelsTest",
+        "tests": 8,
+        "utc": "2026-12-31T23:37:13.480Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.recycling.ProcessingTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:37:13.493Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingJournalTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:37:13.506Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.recycling.RecyclingWizardTest",
+        "tests": 14,
+        "utc": "2026-12-31T23:37:13.516Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.sale.list_screen.SalePriceTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:37:13.526Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.sections.writeOff.list_screen.WriteOffTemplateUnitsTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:37:13.539Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseCalendarPreviewTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:37:13.542Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseCardLayoutTest",
+        "tests": 20,
+        "utc": "2026-12-31T23:37:13.559Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseFeedTest",
+        "tests": 5,
+        "utc": "2026-12-31T23:37:13.581Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehousePurchasesTest",
+        "tests": 2,
+        "utc": "2026-12-31T23:37:13.585Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.project.warehouse.warehouseScreen.WarehouseWidgetDataTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:37:13.595Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.start.ProjectDatabasesTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:37:13.616Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.start.settings.BackupImportCompatibilityTest",
+        "tests": 20,
+        "utc": "2026-12-31T23:37:13.808Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.start.settings.FeedBackupTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:37:14.293Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.theme.ThemeModeTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:37:14.319Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.ui.theme.ThemeReadTest",
+        "tests": 2,
+        "utc": "2026-12-31T23:37:14.323Z"
+      },
+      {
+        "suite": "com.zaroslikov.fermacompose2.utils.IncubatorChicksLinkTest",
+        "tests": 8,
+        "utc": "2026-12-31T23:37:16.424Z"
+      }
+    ],
+    "calendar": [
+      {
+        "suite": "com.zaroslikov.calendar.domain.CalendarRecurrenceTest",
+        "tests": 5,
+        "utc": "2026-12-31T23:36:12.758Z"
+      }
+    ],
+    "desing": [
+      {
+        "suite": "com.zaroslikov.desing.components.FieldDateTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:36:16.243Z"
+      },
+      {
+        "suite": "com.zaroslikov.desing.components.SelectableDatesTest",
+        "tests": 2,
+        "utc": "2026-12-31T23:36:16.275Z"
+      },
+      {
+        "suite": "com.zaroslikov.desing.theme.FermaColorsTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:36:16.282Z"
+      }
+    ],
+    "crm": [
+      {
+        "suite": "com.zaroslikov.crm.CrmBirthdayBackupTest",
+        "tests": 2,
+        "utc": "2026-12-31T23:36:13.588Z"
+      },
+      {
+        "suite": "com.zaroslikov.crm.CrmClientActivityTest",
+        "tests": 5,
+        "utc": "2026-12-31T23:36:13.667Z"
+      },
+      {
+        "suite": "com.zaroslikov.crm.CrmConvertersTest",
+        "tests": 7,
+        "utc": "2026-12-31T23:36:13.684Z"
+      },
+      {
+        "suite": "com.zaroslikov.crm.CrmFormatTest",
+        "tests": 8,
+        "utc": "2026-12-31T23:36:13.728Z"
+      },
+      {
+        "suite": "com.zaroslikov.crm.CrmSalesKeyTest",
+        "tests": 1,
+        "utc": "2026-12-31T23:36:13.758Z"
+      },
+      {
+        "suite": "com.zaroslikov.crm.CrmUiHelpersTest",
+        "tests": 5,
+        "utc": "2026-12-31T23:36:13.761Z"
+      },
+      {
+        "suite": "com.zaroslikov.crm.ui.client_card.CrmClientCardReducerTest",
+        "tests": 12,
+        "utc": "2026-12-31T23:36:13.781Z"
+      },
+      {
+        "suite": "com.zaroslikov.crm.ui.client_edit.CrmClientEditReducerTest",
+        "tests": 14,
+        "utc": "2026-12-31T23:36:13.798Z"
+      },
+      {
+        "suite": "com.zaroslikov.crm.ui.clients.CrmClientsReduceTest",
+        "tests": 9,
+        "utc": "2026-12-31T23:36:13.813Z"
+      },
+      {
+        "suite": "com.zaroslikov.crm.ui.dashboard.CrmDashboardReduceTest",
+        "tests": 9,
+        "utc": "2026-12-31T23:36:13.827Z"
+      },
+      {
+        "suite": "com.zaroslikov.crm.ui.tasks.CrmTasksReduceTest",
+        "tests": 7,
+        "utc": "2026-12-31T23:36:13.852Z"
+      }
+    ],
+    "todo": [
+      {
+        "suite": "com.zaroslikov.todo.TodoAssigneeDirectoryTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:14.815Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.TodoAssigneesPersistenceTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:14.885Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.TodoBackupSanitizeTest",
+        "tests": 7,
+        "utc": "2026-12-31T23:36:14.893Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.TodoConvertersTest",
+        "tests": 7,
+        "utc": "2026-12-31T23:36:14.907Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.TodoFormatTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:36:14.938Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.TodoListIconTest",
+        "tests": 5,
+        "utc": "2026-12-31T23:36:14.961Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.TodoRecurrenceTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:14.965Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.TodoReorderTest",
+        "tests": 9,
+        "utc": "2026-12-31T23:36:14.968Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.TodoRepeatMetadataTest",
+        "tests": 2,
+        "utc": "2026-12-31T23:36:14.977Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.TodoRepeatPersistenceTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:36:14.980Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.TodoSectionsTest",
+        "tests": 7,
+        "utc": "2026-12-31T23:36:14.987Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.TodoSmartListsTest",
+        "tests": 12,
+        "utc": "2026-12-31T23:36:14.991Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.TodoTaskRulesTest",
+        "tests": 9,
+        "utc": "2026-12-31T23:36:15.003Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.ui.assignees.TodoAssigneeContactInputTest",
+        "tests": 7,
+        "utc": "2026-12-31T23:36:15.008Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.ui.assignees.TodoAssigneesReduceTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:36:15.045Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.ui.list.TodoListDragModelTest",
+        "tests": 11,
+        "utc": "2026-12-31T23:36:15.049Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.ui.list.TodoListReduceTest",
+        "tests": 29,
+        "utc": "2026-12-31T23:36:15.068Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.ui.list.TodoListReorderReduceTest",
+        "tests": 8,
+        "utc": "2026-12-31T23:36:15.088Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.ui.list.TodoListSearchTest",
+        "tests": 7,
+        "utc": "2026-12-31T23:36:15.095Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.ui.list.TodoListSectionsReduceTest",
+        "tests": 19,
+        "utc": "2026-12-31T23:36:15.102Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.ui.lists.TodoListsReduceTest",
+        "tests": 20,
+        "utc": "2026-12-31T23:36:15.111Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.ui.smart.TodoSmartReduceTest",
+        "tests": 11,
+        "utc": "2026-12-31T23:36:15.125Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.ui.statuses.TodoStatusesReduceTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:36:15.132Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.ui.tags.TodoTagsReduceTest",
+        "tests": 6,
+        "utc": "2026-12-31T23:36:15.136Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.ui.task_details.TodoAssigneesReduceTest",
+        "tests": 7,
+        "utc": "2026-12-31T23:36:15.143Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.ui.task_details.TodoRepeatReduceTest",
+        "tests": 3,
+        "utc": "2026-12-31T23:36:15.150Z"
+      },
+      {
+        "suite": "com.zaroslikov.todo.ui.task_details.TodoTaskDetailsReduceTest",
+        "tests": 30,
+        "utc": "2026-12-31T23:36:15.154Z"
+      }
+    ],
+    "data": [
+      {
+        "suite": "com.zaroslikov.data.ExampleUnitTest",
+        "tests": 1,
+        "utc": "2026-12-31T23:36:11.622Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.dao.AnimalCountSqlTest",
+        "tests": 10,
+        "utc": "2026-12-31T23:36:11.632Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.database.migration.Migration_10_11Test",
+        "tests": 1,
+        "utc": "2026-12-31T23:36:11.689Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.database.migration.Migration_11_12Test",
+        "tests": 1,
+        "utc": "2026-12-31T23:36:11.692Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.database.migration.Migration_12_13Test",
+        "tests": 1,
+        "utc": "2026-12-31T23:36:11.695Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.database.migration.Migration_13_14Test",
+        "tests": 1,
+        "utc": "2026-12-31T23:36:11.696Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.database.migration.Migration_14_15Test",
+        "tests": 1,
+        "utc": "2026-12-31T23:36:11.698Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.database.migration.Migration_15_16Test",
+        "tests": 1,
+        "utc": "2026-12-31T23:36:11.700Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.database.migration.Migration_16_17Test",
+        "tests": 2,
+        "utc": "2026-12-31T23:36:11.702Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.database.migration.Migration_17_18Test",
+        "tests": 1,
+        "utc": "2026-12-31T23:36:11.704Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.database.migration.Migration_6_7Test",
+        "tests": 3,
+        "utc": "2026-12-31T23:36:11.706Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.database.migration.Migration_7_8Test",
+        "tests": 6,
+        "utc": "2026-12-31T23:36:11.737Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.database.migration.Migration_8_9Test",
+        "tests": 3,
+        "utc": "2026-12-31T23:36:11.741Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.database.migration.Migration_9_10Test",
+        "tests": 6,
+        "utc": "2026-12-31T23:36:11.748Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.mapper.dto.crm.CrmMapperTest",
+        "tests": 4,
+        "utc": "2026-12-31T23:36:11.758Z"
+      },
+      {
+        "suite": "com.zaroslikov.data.room.repository.FeedPurchasesTest",
+        "tests": 2,
+        "utc": "2026-12-31T23:36:11.773Z"
+      }
+    ]
+  }
+}

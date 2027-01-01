@@ -18,7 +18,8 @@ internal fun validateWrite(
     val fields = tokens.takeWhile { token -> StopWords.NOTE_MARKERS.none(token.text::startsWith) }
     val raw = noteMarker.split(normalizeRu(text), limit = 2).first()
     val words = fields.map { it.text }
-    if (words.any { it.startsWith("короб") }) {
+    val measuredBatch = command is ParsedCommand.AddSale && fields.measuredSaleBatch(ctx)
+    if (!measuredBatch && words.any { it.startsWith("короб") }) {
         if ("поштучно" in words && command is ParsedCommand.AddSale) {
             val choices = ctx.productTitles.filter { it.title == command.title }
             if (choices.size > 1) return command.copy(productChoices = choices,
@@ -26,12 +27,13 @@ internal fun validateWrite(
         }
         return ParsedCommand.Unsupported("Не знаю размер упаковки. Укажите количество в единицах товара.")
     }
-    if (words.any { it in setOf("мешок", "мешка", "мешков") } &&
+    if (!measuredBatch && words.any { it in setOf("мешок", "мешка", "мешков") } &&
         (command !is ParsedCommand.AddExpense || "по" in words))
         return ParsedCommand.Unsupported("Укажите количество без упаковки и сумму за всё.")
 
     val date = RuDates.extractDate(fields, ctx.today)
     val dateError = invalidIso.containsMatchIn(raw) || date?.value?.isAfter(ctx.today) == true ||
+        command is ParsedCommand.AddSale && fields.saleSpansPeriod() ||
         fields.indices.any { i ->
             val w = words[i]
             w == "завтра" || w == "послезавтра" ||
@@ -101,7 +103,13 @@ internal fun validateWrite(
         }
         else -> command
     }
-    return resolveProduct(draft, fields, ctx, previous)
+    val resolved = resolveProduct(draft, fields, ctx, previous)
+    // В исправлении количество может прийти из черновика, а единица — из справочника.
+    if (resolved is ParsedCommand.AddSale && resolved.count != null &&
+        fields.conflictingSaleGroup(resolved.count, resolved.suffix, resolved.title)) {
+        return ParsedCommand.Unsupported("Товар, количество или единица не согласуются с указанной группой. Повторите продажу целиком.")
+    }
+    return resolved
 }
 
 internal fun ParsedCommand.Write.withIssue(issue: SlotIssue?) = when (this) {
@@ -142,11 +150,12 @@ internal fun List<Token>.declaredUnitIndex(): Int? {
     return index.takeIf { getOrNull(it)?.text?.let(Units::isUnitWord) == true }
 }
 
-internal fun List<Token>.quantityUnit(): Suffix? {
+internal fun List<Token>.quantityUnit(sale: Boolean = false): Suffix? {
     if (any { it.text in setOf("поштучно", "штуках") }) return Suffix.PIECES
     val declared = declaredUnitIndex()
     forEachIndexed { index, token ->
         if (declared != null && token.text == "единица") return@forEachIndexed
+        if (sale && (wholeSaleUnitAt(index) || saleRateAt(index) != null)) return@forEachIndexed
         if (index == 0 || this[index - 1].isNumber || this[index - 1].text != "за" &&
             index != declared && token.text in setOf("литр", "килограмм", "штуку", "десяток", "дюжину")) {
             Units.unit(token.text, true)?.let { return it.suffix }
@@ -183,7 +192,7 @@ private fun resolveProduct(
         is ParsedCommand.AddExpense -> prior.suffix
         else -> null
     }
-    val unit = tokens.quantityUnit() ?: priorUnit
+    val unit = tokens.quantityUnit(sale = command is ParsedCommand.AddSale) ?: priorUnit
     // Ответ на вопрос о количестве может уточнить масштаб (мл вместо л), но не размерность.
     if (prior != null && priorUnit != null && unit != null &&
         (prior.missingSlot() == MissingSlot.COUNT || prior.issue?.code == "quantity_unit_changed") &&
@@ -215,7 +224,11 @@ private fun resolveProduct(
     }
     val catalogUnit = options.map { it.suffix }.distinct().singleOrNull() ?: scope.map { it.suffix }.distinct().singleOrNull()
     val incompatible = command.withIssue(SlotIssue(MissingSlot.UNIT, "incompatible_unit"))
-    val priceUnit = tokens.zipWithNext().firstNotNullOfOrNull { (prefix, token) ->
+    val priceUnit = if (command is ParsedCommand.AddSale) {
+        val rates = tokens.indices.mapNotNull { tokens.saleRateAt(it) }.distinct()
+        if (rates.size > 1) return ParsedCommand.Unsupported("Указаны разные единицы цены. Уточните тариф или общую сумму.")
+        rates.singleOrNull()
+    } else tokens.zipWithNext().firstNotNullOfOrNull { (prefix, token) ->
         if (prefix.text == "за" && token.text != "единицу") Units.unit(token.text, true) else null
     }
     val ambiguousRate = command is ParsedCommand.AddExpense && command.needsPriceBasis ||

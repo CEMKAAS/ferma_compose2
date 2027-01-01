@@ -1,0 +1,62 @@
+{
+  "assistant": {
+    "tests": 316,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 29,
+    "classes": {
+      "com.zaroslikov.assistant.data.history.HistoryCodecTest": 7,
+      "com.zaroslikov.assistant.data.packs.PackContainerTest": 10,
+      "com.zaroslikov.assistant.data.packs.PackDownloadTest": 4,
+      "com.zaroslikov.assistant.data.packs.PackHttpsTest": 1,
+      "com.zaroslikov.assistant.data.packs.PackStoreTest": 15,
+      "com.zaroslikov.assistant.engine.AnalyticsSelectionTest": 13,
+      "com.zaroslikov.assistant.engine.BasicCommandScopeTest": 18,
+      "com.zaroslikov.assistant.engine.FarmMappingTest": 3,
+      "com.zaroslikov.assistant.engine.FarmPreviewTest": 3,
+      "com.zaroslikov.assistant.engine.NluRegressionTest": 7,
+      "com.zaroslikov.assistant.engine.RecordParserTest": 4,
+      "com.zaroslikov.assistant.engine.RecordReaderTest": 5,
+      "com.zaroslikov.assistant.engine.ScheduleParserTest": 4,
+      "com.zaroslikov.assistant.nlu.AmountCorrectionTest": 10,
+      "com.zaroslikov.assistant.nlu.AssistantNluTest": 53,
+      "com.zaroslikov.assistant.nlu.BasicPhrasesTest": 13,
+      "com.zaroslikov.assistant.nlu.DetailedTurnTest": 4,
+      "com.zaroslikov.assistant.nlu.DialogTurnsTest": 6,
+      "com.zaroslikov.assistant.nlu.DialogueStateTest": 6,
+      "com.zaroslikov.assistant.nlu.ExtractionTest": 7,
+      "com.zaroslikov.assistant.nlu.KopecksTest": 4,
+      "com.zaroslikov.assistant.nlu.MissingFieldsTest": 11,
+      "com.zaroslikov.assistant.nlu.NumbersSafetyTest": 4,
+      "com.zaroslikov.assistant.nlu.ProjectDialogueTest": 12,
+      "com.zaroslikov.assistant.nlu.ReadBoundaryTest": 6,
+      "com.zaroslikov.assistant.nlu.SafeDialogueTest": 10,
+      "com.zaroslikov.assistant.nlu.ValidationTest": 4,
+      "com.zaroslikov.assistant.ui.chat.AssistantChatSafetyTest": 66,
+      "com.zaroslikov.assistant.ui.packs.PacksViewModelTest": 6
+    }
+  },
+  "assistant/core": {
+    "tests": 14,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 2,
+    "classes": {
+      "com.zaroslikov.assistant.core.BudgetedRecognizerTest": 5,
+      "com.zaroslikov.assistant.core.ConversationTest": 9
+    }
+  },
+  "assistant/tools": {
+    "tests": 6,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "suites": 2,
+    "classes": {
+      "com.zaroslikov.assistant.tools.FarmCommandsTest": 2,
+      "com.zaroslikov.assistant.tools.FarmValidatorTest": 4
+    }
+  }
+}

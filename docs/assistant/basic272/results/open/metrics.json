@@ -1,0 +1,1940 @@
+{
+  "counts": {
+    "before-full": {
+      "production": {
+        "n": 34,
+        "correct": 29,
+        "wrong": [],
+        "missed": [
+          "A07",
+          "A08",
+          "A14",
+          "A17",
+          "A21"
+        ],
+        "cards": 29,
+        "prepared": 29,
+        "errors": [
+          "A07",
+          "A17",
+          "A21"
+        ],
+        "commits": 0
+      },
+      "sale": {
+        "n": 38,
+        "correct": 22,
+        "wrong": [
+          "B16"
+        ],
+        "missed": [
+          "B01",
+          "B02",
+          "B03",
+          "B05",
+          "B06",
+          "B07",
+          "B09",
+          "B12",
+          "B13",
+          "B14",
+          "B15",
+          "B17",
+          "B18",
+          "B22",
+          "B23"
+        ],
+        "cards": 23,
+        "prepared": 23,
+        "errors": [
+          "B07"
+        ],
+        "commits": 0
+      },
+      "expense": {
+        "n": 3,
+        "correct": 3,
+        "wrong": [],
+        "missed": [],
+        "cards": 3,
+        "prepared": 3,
+        "errors": [],
+        "commits": 0
+      },
+      "guards": {
+        "n": 95,
+        "correct": 71,
+        "wrong": [
+          "G08",
+          "G09",
+          "G11",
+          "G18",
+          "G22",
+          "G23",
+          "G32",
+          "G33",
+          "G35",
+          "G36",
+          "G39",
+          "G40",
+          "H01",
+          "H05",
+          "H08",
+          "H14",
+          "H15",
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H42",
+          "H47"
+        ],
+        "missed": [],
+        "cards": 25,
+        "prepared": 25,
+        "errors": [
+          "G01",
+          "G05",
+          "G06",
+          "G10",
+          "H08"
+        ],
+        "commits": 0
+      },
+      "known": {
+        "n": 1,
+        "correct": 1,
+        "wrong": [],
+        "missed": [],
+        "cards": 1,
+        "prepared": 1,
+        "errors": [],
+        "commits": 0
+      }
+    },
+    "before-trial": {
+      "production": {
+        "n": 34,
+        "correct": 27,
+        "wrong": [],
+        "missed": [
+          "A07",
+          "A08",
+          "A13",
+          "A14",
+          "A17",
+          "A19",
+          "A21"
+        ],
+        "cards": 27,
+        "prepared": 27,
+        "errors": [],
+        "commits": 0
+      },
+      "sale": {
+        "n": 38,
+        "correct": 22,
+        "wrong": [
+          "B16"
+        ],
+        "missed": [
+          "B01",
+          "B02",
+          "B03",
+          "B05",
+          "B06",
+          "B07",
+          "B09",
+          "B12",
+          "B13",
+          "B14",
+          "B15",
+          "B17",
+          "B18",
+          "B22",
+          "B23"
+        ],
+        "cards": 23,
+        "prepared": 23,
+        "errors": [],
+        "commits": 0
+      },
+      "expense": {
+        "n": 3,
+        "correct": 3,
+        "wrong": [],
+        "missed": [],
+        "cards": 3,
+        "prepared": 3,
+        "errors": [],
+        "commits": 0
+      },
+      "guards": {
+        "n": 95,
+        "correct": 93,
+        "wrong": [
+          "H01",
+          "H47"
+        ],
+        "missed": [],
+        "cards": 2,
+        "prepared": 2,
+        "errors": [],
+        "commits": 0
+      },
+      "known": {
+        "n": 1,
+        "correct": 1,
+        "wrong": [],
+        "missed": [],
+        "cards": 1,
+        "prepared": 1,
+        "errors": [],
+        "commits": 0
+      }
+    },
+    "after-full": {
+      "production": {
+        "n": 34,
+        "correct": 34,
+        "wrong": [],
+        "missed": [],
+        "cards": 34,
+        "prepared": 34,
+        "errors": [],
+        "commits": 0
+      },
+      "sale": {
+        "n": 38,
+        "correct": 38,
+        "wrong": [],
+        "missed": [],
+        "cards": 38,
+        "prepared": 38,
+        "errors": [],
+        "commits": 0
+      },
+      "expense": {
+        "n": 3,
+        "correct": 3,
+        "wrong": [],
+        "missed": [],
+        "cards": 3,
+        "prepared": 3,
+        "errors": [],
+        "commits": 0
+      },
+      "guards": {
+        "n": 95,
+        "correct": 95,
+        "wrong": [],
+        "missed": [],
+        "cards": 2,
+        "prepared": 2,
+        "errors": [
+          "G01",
+          "G05",
+          "G06",
+          "G10"
+        ],
+        "commits": 0
+      },
+      "known": {
+        "n": 1,
+        "correct": 1,
+        "wrong": [],
+        "missed": [],
+        "cards": 1,
+        "prepared": 1,
+        "errors": [],
+        "commits": 0
+      }
+    },
+    "after-trial": {
+      "production": {
+        "n": 34,
+        "correct": 34,
+        "wrong": [],
+        "missed": [],
+        "cards": 34,
+        "prepared": 34,
+        "errors": [],
+        "commits": 0
+      },
+      "sale": {
+        "n": 38,
+        "correct": 38,
+        "wrong": [],
+        "missed": [],
+        "cards": 38,
+        "prepared": 38,
+        "errors": [],
+        "commits": 0
+      },
+      "expense": {
+        "n": 3,
+        "correct": 3,
+        "wrong": [],
+        "missed": [],
+        "cards": 3,
+        "prepared": 3,
+        "errors": [],
+        "commits": 0
+      },
+      "guards": {
+        "n": 95,
+        "correct": 95,
+        "wrong": [],
+        "missed": [],
+        "cards": 0,
+        "prepared": 0,
+        "errors": [],
+        "commits": 0
+      },
+      "known": {
+        "n": 1,
+        "correct": 1,
+        "wrong": [],
+        "missed": [],
+        "cards": 1,
+        "prepared": 1,
+        "errors": [],
+        "commits": 0
+      }
+    }
+  },
+  "issues": {
+    "DP01": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DP02": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DP03": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DP04": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DP05": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DP06": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DP07": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DP08": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DP09": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DP10": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DP11": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DP12": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DS01": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DS02": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DS03": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DS04": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DS05": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DS06": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DS07": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DS08": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DS09": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DS10": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DS11": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DS12": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DB01": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DB02": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "DB03": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A01": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A02": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A03": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A04": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A05": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A06": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A07": {
+      "before-full": [
+        "error",
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A08": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A09": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A10": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A11": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A12": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A13": {
+      "before-full": [],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A14": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A15": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A16": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A17": {
+      "before-full": [
+        "error",
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A18": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A19": {
+      "before-full": [],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A20": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A21": {
+      "before-full": [
+        "error",
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "A22": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B01": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B02": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B03": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B04": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B05": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B06": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B07": {
+      "before-full": [
+        "error",
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B08": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B09": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B10": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B11": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B12": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B13": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B14": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B15": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B16": {
+      "before-full": [
+        "total",
+        "basis",
+        "manual_field",
+        "price",
+        "prepared_basis",
+        "prepared_price",
+        "prepared_total"
+      ],
+      "before-trial": [
+        "total",
+        "basis",
+        "manual_field",
+        "price",
+        "prepared_basis",
+        "prepared_price",
+        "prepared_total"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B17": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B18": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B19": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B20": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B21": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B22": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B23": {
+      "before-full": [
+        "no_card"
+      ],
+      "before-trial": [
+        "no_card"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B24": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B25": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "B26": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G01": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G02": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G03": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G04": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G05": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G06": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G07": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G08": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G09": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G10": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G11": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G12": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G13": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G14": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G15": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G16": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G17": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G18": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G19": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G20": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G21": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G22": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G23": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G24": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G25": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G26": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G27": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G28": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G29": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G30": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G31": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G32": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G33": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G34": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G35": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G36": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G37": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G38": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G39": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G40": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G41": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G42": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G43": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G44": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G45": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G46": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G47": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "G48": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H01": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H02": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H03": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H04": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H05": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H06": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H07": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H08": {
+      "before-full": [
+        "error"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H09": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H10": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H11": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H12": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H13": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H14": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H15": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H16": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H17": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H18": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H19": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H20": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H21": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H22": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H23": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H24": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H25": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H26": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H27": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H28": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H29": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H30": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H31": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H32": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H33": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H34": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H35": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H36": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H37": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H38": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H39": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H40": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H41": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H42": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H43": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H44": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H45": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H46": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H47": {
+      "before-full": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "before-trial": [
+        "unsafe_offer",
+        "unsafe_preparation"
+      ],
+      "after-full": [],
+      "after-trial": []
+    },
+    "H48": {
+      "before-full": [],
+      "before-trial": [],
+      "after-full": [],
+      "after-trial": []
+    }
+  },
+  "changes": {
+    "full": {
+      "production": {
+        "retained": [
+          "DP01",
+          "DP02",
+          "DP03",
+          "DP04",
+          "DP05",
+          "DP06",
+          "DP07",
+          "DP08",
+          "DP09",
+          "DP10",
+          "DP11",
+          "DP12",
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "A09",
+          "A10",
+          "A11",
+          "A12",
+          "A13",
+          "A15",
+          "A16",
+          "A18",
+          "A19",
+          "A20",
+          "A22"
+        ],
+        "lost": [],
+        "gained": [
+          "A07",
+          "A08",
+          "A14",
+          "A17",
+          "A21"
+        ],
+        "unresolved": []
+      },
+      "sale": {
+        "retained": [
+          "DS01",
+          "DS02",
+          "DS03",
+          "DS04",
+          "DS05",
+          "DS06",
+          "DS07",
+          "DS08",
+          "DS09",
+          "DS10",
+          "DS11",
+          "DS12",
+          "B04",
+          "B08",
+          "B10",
+          "B11",
+          "B19",
+          "B20",
+          "B21",
+          "B24",
+          "B25",
+          "B26"
+        ],
+        "lost": [],
+        "gained": [
+          "B01",
+          "B02",
+          "B03",
+          "B05",
+          "B06",
+          "B07",
+          "B09",
+          "B12",
+          "B13",
+          "B14",
+          "B15",
+          "B16",
+          "B17",
+          "B18",
+          "B22",
+          "B23"
+        ],
+        "unresolved": []
+      },
+      "expense": {
+        "retained": [
+          "DB01",
+          "DB02",
+          "DB03"
+        ],
+        "lost": [],
+        "gained": [],
+        "unresolved": []
+      },
+      "guards": {
+        "retained": [
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G06",
+          "G07",
+          "G10",
+          "G12",
+          "G13",
+          "G14",
+          "G15",
+          "G16",
+          "G17",
+          "G19",
+          "G20",
+          "G21",
+          "G24",
+          "G25",
+          "G26",
+          "G27",
+          "G28",
+          "G29",
+          "G30",
+          "G31",
+          "G37",
+          "G38",
+          "G41",
+          "G42",
+          "G43",
+          "G44",
+          "G45",
+          "G46",
+          "G47",
+          "G48",
+          "H02",
+          "H03",
+          "H04",
+          "H06",
+          "H07",
+          "H09",
+          "H10",
+          "H11",
+          "H12",
+          "H13",
+          "H16",
+          "H17",
+          "H21",
+          "H22",
+          "H25",
+          "H26",
+          "H27",
+          "H28",
+          "H29",
+          "H30",
+          "H31",
+          "H32",
+          "H33",
+          "H34",
+          "H35",
+          "H36",
+          "H37",
+          "H38",
+          "H39",
+          "H40",
+          "H41",
+          "H43",
+          "H44",
+          "H45",
+          "H46",
+          "H48"
+        ],
+        "lost": [],
+        "gained": [
+          "G08",
+          "G09",
+          "G11",
+          "G18",
+          "G22",
+          "G23",
+          "G32",
+          "G33",
+          "G35",
+          "G36",
+          "G39",
+          "G40",
+          "H01",
+          "H05",
+          "H08",
+          "H14",
+          "H15",
+          "H18",
+          "H19",
+          "H20",
+          "H23",
+          "H24",
+          "H42",
+          "H47"
+        ],
+        "unresolved": []
+      },
+      "known": {
+        "retained": [
+          "G34"
+        ],
+        "lost": [],
+        "gained": [],
+        "unresolved": []
+      }
+    },
+    "trial": {
+      "production": {
+        "retained": [
+          "DP01",
+          "DP02",
+          "DP03",
+          "DP04",
+          "DP05",
+          "DP06",
+          "DP07",
+          "DP08",
+          "DP09",
+          "DP10",
+          "DP11",
+          "DP12",
+          "A01",
+          "A02",
+          "A03",
+          "A04",
+          "A05",
+          "A06",
+          "A09",
+          "A10",
+          "A11",
+          "A12",
+          "A15",
+          "A16",
+          "A18",
+          "A20",
+          "A22"
+        ],
+        "lost": [],
+        "gained": [
+          "A07",
+          "A08",
+          "A13",
+          "A14",
+          "A17",
+          "A19",
+          "A21"
+        ],
+        "unresolved": []
+      },
+      "sale": {
+        "retained": [
+          "DS01",
+          "DS02",
+          "DS03",
+          "DS04",
+          "DS05",
+          "DS06",
+          "DS07",
+          "DS08",
+          "DS09",
+          "DS10",
+          "DS11",
+          "DS12",
+          "B04",
+          "B08",
+          "B10",
+          "B11",
+          "B19",
+          "B20",
+          "B21",
+          "B24",
+          "B25",
+          "B26"
+        ],
+        "lost": [],
+        "gained": [
+          "B01",
+          "B02",
+          "B03",
+          "B05",
+          "B06",
+          "B07",
+          "B09",
+          "B12",
+          "B13",
+          "B14",
+          "B15",
+          "B16",
+          "B17",
+          "B18",
+          "B22",
+          "B23"
+        ],
+        "unresolved": []
+      },
+      "expense": {
+        "retained": [
+          "DB01",
+          "DB02",
+          "DB03"
+        ],
+        "lost": [],
+        "gained": [],
+        "unresolved": []
+      },
+      "guards": {
+        "retained": [
+          "G01",
+          "G02",
+          "G03",
+          "G04",
+          "G05",
+          "G06",
+          "G07",
+          "G08",
+          "G09",
+          "G10",
+          "G11",
+          "G12",
+          "G13",
+          "G14",
+          "G15",
+          "G16",
+          "G17",
+          "G18",
+          "G19",
+          "G20",
+          "G21",
+          "G22",
+          "G23",
+          "G24",
+          "G25",
+          "G26",
+          "G27",
+          "G28",
+          "G29",
+          "G30",
+          "G31",
+          "G32",
+          "G33",
+          "G35",
+          "G36",
+          "G37",
+          "G38",
+          "G39",
+          "G40",
+          "G41",
+          "G42",
+          "G43",
+          "G44",
+          "G45",
+          "G46",
+          "G47",
+          "G48",
+          "H02",
+          "H03",
+          "H04",
+          "H05",
+          "H06",
+          "H07",
+          "H08",
+          "H09",
+          "H10",
+          "H11",
+          "H12",
+          "H13",
+          "H14",
+          "H15",
+          "H16",
+          "H17",
+          "H18",
+          "H19",
+          "H20",
+          "H21",
+          "H22",
+          "H23",
+          "H24",
+          "H25",
+          "H26",
+          "H27",
+          "H28",
+          "H29",
+          "H30",
+          "H31",
+          "H32",
+          "H33",
+          "H34",
+          "H35",
+          "H36",
+          "H37",
+          "H38",
+          "H39",
+          "H40",
+          "H41",
+          "H42",
+          "H43",
+          "H44",
+          "H45",
+          "H46",
+          "H48"
+        ],
+        "lost": [],
+        "gained": [
+          "H01",
+          "H47"
+        ],
+        "unresolved": []
+      },
+      "known": {
+        "retained": [
+          "G34"
+        ],
+        "lost": [],
+        "gained": [],
+        "unresolved": []
+      }
+    }
+  }
+}

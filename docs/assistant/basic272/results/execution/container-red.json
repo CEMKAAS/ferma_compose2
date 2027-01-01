@@ -1,0 +1,7 @@
+[
+  {
+    "test": "FarmEntrySafetyTest.aContainerOnlyNamesTheBatchWhenTheQuantityIsKnown",
+    "issue": "java.lang.AssertionError: trial=false, Продала молоко, 28 л, за всю флягу 2240 рублей → AddSale(title=Молоко, count=28.0, suffix=LITERS, pricePerUnit=null, priceTotal=2240.0, buyer=null, date=2027-01-01, note=null, titleResolved=true, productOrigin=ADD, productChoices=[], buyerChoices=[], needsPriceBasis=true, issue=null) expected:<true> but was:<false>",
+    "source": "at com.zaroslikov.assistant.engine.FarmEntrySafetyTest$checkFirst$2.invokeSuspend(FarmEntrySafetyTest.kt:29)"
+  }
+]

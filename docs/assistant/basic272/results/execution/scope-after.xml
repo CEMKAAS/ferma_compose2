@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.assistant.engine.ScopeProbe" tests="3" skipped="0" failures="0" errors="0" timestamp="2027-01-01T01:58:28.325Z" hostname="local" time="0.284">
+  <properties/>
+  <testcase name="originAndQuestionAreIndependentOfCatalogOrder" classname="com.zaroslikov.assistant.engine.ScopeProbe" time="0.19"/>
+  <testcase name="allRoutesBeforeAndAfter" classname="com.zaroslikov.assistant.engine.ScopeProbe" time="0.053"/>
+  <testcase name="clarificationNamesTheMissingField" classname="com.zaroslikov.assistant.engine.ScopeProbe" time="0.037"/>
+  <system-out><![CDATA[trial=false  farm.production.list  farm.production.list  preview=false
+trial=true  farm.production.list  blocked  preview=false
+trial=false  farm.sales.list  farm.sales.list  preview=false
+trial=true  farm.sales.list  blocked  preview=false
+trial=false  farm.expenses.list  farm.expenses.list  preview=false
+trial=true  farm.expenses.list  blocked  preview=false
+trial=false  farm.writeoff.list  farm.writeoff.list  preview=false
+trial=true  farm.writeoff.list  blocked  preview=false
+trial=false  farm.movements.list  farm.movements.list  preview=false
+trial=true  farm.movements.list  blocked  preview=false
+trial=false  farm.notes.list  farm.notes.list  preview=false
+trial=true  farm.notes.list  blocked  preview=false
+trial=false  farm.note.get  farm.note.get  preview=false
+trial=true  farm.note.get  blocked  preview=false
+trial=false  farm.note.add  farm.note.add  preview=true
+trial=true  farm.note.add  blocked  preview=false
+trial=false  farm.note.edit  farm.note.edit  preview=true
+trial=true  farm.note.edit  blocked  preview=false
+trial=false  farm.note.delete  farm.note.delete  preview=true
+trial=true  farm.note.delete  blocked  preview=false
+trial=false  crm.clients.list  crm.clients.list  preview=false
+trial=true  crm.clients.list  blocked  preview=false
+trial=false  crm.client.get  crm.client.get  preview=false
+trial=true  crm.client.get  blocked  preview=false
+trial=false  crm.note.add  crm.note.add  preview=true
+trial=true  crm.note.add  blocked  preview=false
+trial=false  todo.lists.list  todo.lists.list  preview=false
+trial=true  todo.lists.list  blocked  preview=false
+trial=false  todo.tasks.list  todo.tasks.list  preview=false
+trial=true  todo.tasks.list  blocked  preview=false
+trial=false  todo.task.add  todo.task.add  preview=true
+trial=true  todo.task.add  blocked  preview=false
+trial=false  todo.task.due  todo.task.due  preview=true
+trial=true  todo.task.due  blocked  preview=false
+trial=false  todo.task.done  todo.task.done  preview=true
+trial=true  todo.task.done  blocked  preview=false
+trial=false  calendar.events.list  calendar.events.list  preview=false
+trial=true  calendar.events.list  blocked  preview=false
+trial=false  calendar.event.add  calendar.event.add  preview=true
+trial=true  calendar.event.add  blocked  preview=false
+trial=false  calendar.event.move  calendar.event.move  preview=true
+trial=true  calendar.event.move  blocked  preview=false
+trial=false  calendar.event.delete  calendar.event.delete  preview=true
+trial=true  calendar.event.delete  blocked  preview=false
+trial=false  farm.analysis  farm.analysis  preview=false
+trial=true  farm.analysis  blocked  preview=false
+trial=false  farm.analysis.clarify  farm.analysis.clarify  preview=false
+trial=true  farm.analysis.clarify  blocked  preview=false
+trial=false  farm.animal.add  farm.animal.add  preview=true
+trial=true  farm.animal.add  blocked  preview=false
+trial=false  farm.expense.add  farm.expense.add  preview=true
+trial=true  farm.expense.add  farm.expense.add  preview=true
+trial=false  farm.production.add  farm.production.add  preview=true
+trial=true  farm.production.add  farm.production.add  preview=true
+trial=false  farm.sale.add  farm.sale.add  preview=true
+trial=true  farm.sale.add  farm.sale.add  preview=true
+trial=false  Продал 2 л молока за 180 рублей  ORIGIN  AddSale(title=Молоко, count=2.0, suffix=LITERS, pricePerUnit=null, priceTotal=180.0, buyer=null, date=2027-01-01, note=null, titleResolved=true, productOrigin=null, productChoices=[KnownProduct(title=Молоко, suffix=LITERS, isExpense=false, origin=ADD), KnownProduct(title=Молоко, suffix=LITERS, isExpense=true, origin=EXPENSES)], buyerChoices=[], needsPriceBasis=false, issue=null)
+trial=false  Продано 3 литра по 100 рублей за литр  TITLE  AddSale(title=null, count=3.0, suffix=LITERS, pricePerUnit=100.0, priceTotal=null, buyer=null, date=2027-01-01, note=null, titleResolved=false, productOrigin=null, productChoices=[], buyerChoices=[], needsPriceBasis=false, issue=null)
+trial=false  Собрал яйца  COUNT  AddProduction(title=Яйца, count=null, suffix=PIECES, date=2027-01-01, animal=null, note=null, titleResolved=true, animalChoices=null, productChoices=[], issue=null)
+trial=false  Внеси в продукцию 6 л творога  UNIT  AddProduction(title=Творог, count=6.0, suffix=LITERS, date=2027-01-01, animal=null, note=null, titleResolved=true, animalChoices=null, productChoices=[], issue=SlotIssue(slot=UNIT, code=incompatible_unit))
+trial=false  Внеси продажу 4 молока по 90 рублей  UNIT  Clarify(field=unit, code=quantity_unit_required, question=Уточните единицу измерения и повторите команду с количеством., candidates=[], products=[], analysis=null)
+trial=false  Продал 10 яиц, стоимость 120 рублей  PRICE_BASIS  AddSale(title=Яйца, count=10.0, suffix=PIECES, pricePerUnit=null, priceTotal=120.0, buyer=null, date=2027-01-01, note=null, titleResolved=true, productOrigin=ADD, productChoices=[], buyerChoices=[], needsPriceBasis=true, issue=null)
+trial=true  Продал 2 л молока за 180 рублей  ORIGIN  AddSale(title=Молоко, count=2.0, suffix=LITERS, pricePerUnit=null, priceTotal=180.0, buyer=null, date=2027-01-01, note=null, titleResolved=true, productOrigin=null, productChoices=[KnownProduct(title=Молоко, suffix=LITERS, isExpense=false, origin=ADD), KnownProduct(title=Молоко, suffix=LITERS, isExpense=true, origin=EXPENSES)], buyerChoices=[], needsPriceBasis=false, issue=null)
+trial=true  Продано 3 литра по 100 рублей за литр  TITLE  AddSale(title=null, count=3.0, suffix=LITERS, pricePerUnit=100.0, priceTotal=null, buyer=null, date=2027-01-01, note=null, titleResolved=false, productOrigin=null, productChoices=[], buyerChoices=[], needsPriceBasis=false, issue=null)
+trial=true  Собрал яйца  COUNT  AddProduction(title=Яйца, count=null, suffix=PIECES, date=2027-01-01, animal=null, note=null, titleResolved=true, animalChoices=null, productChoices=[], issue=null)
+trial=true  Внеси в продукцию 6 л творога  UNIT  AddProduction(title=Творог, count=6.0, suffix=LITERS, date=2027-01-01, animal=null, note=null, titleResolved=true, animalChoices=null, productChoices=[], issue=SlotIssue(slot=UNIT, code=incompatible_unit))
+trial=true  Внеси продажу 4 молока по 90 рублей  UNIT  Clarify(field=unit, code=quantity_unit_required, question=Уточните единицу измерения и повторите команду с количеством., candidates=[], products=[], analysis=null)
+trial=true  Продал 10 яиц, стоимость 120 рублей  PRICE_BASIS  AddSale(title=Яйца, count=10.0, suffix=PIECES, pricePerUnit=null, priceTotal=120.0, buyer=null, date=2027-01-01, note=null, titleResolved=true, productOrigin=ADD, productChoices=[], buyerChoices=[], needsPriceBasis=true, issue=null)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

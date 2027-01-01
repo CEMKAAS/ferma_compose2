@@ -47,7 +47,7 @@ object Units {
 
     private val CURRENCY: Map<String, Suffix> = buildMap {
         fun put(s: Suffix, vararg forms: String) = forms.forEach { put(it, s) }
-        put(Suffix.RUBLE, "р", "руб", "рубль", "рубля", "рублей", "рублям", "рублями", "рублях", "рубликов", "рублика")
+        put(Suffix.RUBLE, "р", "руб", "рубль", "рубля", "рублю", "рублей", "рублям", "рублями", "рублях", "рубликов", "рублика")
         put(Suffix.TENGE, "тенге", "тг")
         put(Suffix.DOLLAR, "доллар", "доллара", "долларов", "бакс", "баксов", "usd")
         put(Suffix.EURO, "евро", "eur")

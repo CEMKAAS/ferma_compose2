@@ -1,0 +1,16 @@
+{
+  "file": "build/b272/next/app/build/outputs/apk/debug/app-debug.apk",
+  "bytes": 314542033,
+  "sha256": "246218dd1ddf5ce3b7aadb3f7267391976f2583918831dfa06ef67fc0094e0fa",
+  "zip_integrity": true,
+  "apksigner": "Android SDK 36.0.0",
+  "verification": [
+    "Verifies",
+    "Verified using v1 scheme (JAR signing): false",
+    "Verified using v2 scheme (APK Signature Scheme v2): true",
+    "Verified using v3 scheme (APK Signature Scheme v3): false",
+    "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+    "Verified using v4 scheme (APK Signature Scheme v4): false",
+    "Verified for SourceStamp: false"
+  ]
+}

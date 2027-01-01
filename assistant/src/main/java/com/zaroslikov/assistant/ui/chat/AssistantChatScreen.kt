@@ -148,7 +148,7 @@ fun AssistantChatScreen(
         topBar = {
             AssistantTopBar(
                 title = stringResource(R.string.assistant_title),
-                subtitle = stringResource(R.string.assistant_subtitle_offline),
+                subtitle = stringResource(if (state.basicTrial) R.string.assistant_basic_commands else R.string.assistant_subtitle_offline),
                 navigateBack = {
                     onIntent(AssistantChatIntent.StopListening)
                     navigateBack()
@@ -157,6 +157,9 @@ fun AssistantChatScreen(
                 menuContent = {
                     AssistantMenu(
                         expanded = state.showMenu,
+                        basicTrial = state.basicTrial,
+                        canChangeTrial = state.canChangeTrial,
+                        onChangeTrial = { onIntent(AssistantChatIntent.BasicTrialChanged(!state.basicTrial)) },
                         onDismiss = { onIntent(AssistantChatIntent.MenuToggled(false)) },
                         onHelp = {
                             onIntent(AssistantChatIntent.MenuToggled(false))
@@ -184,6 +187,7 @@ fun AssistantChatScreen(
         bottomBar = {
             ChatInputBar(
                 value = state.input,
+                basicTrial = state.basicTrial,
                 onValueChange = { onIntent(AssistantChatIntent.InputChanged(it)) },
                 onSend = { onIntent(AssistantChatIntent.Send()) },
                 onMic = {
@@ -236,7 +240,7 @@ fun AssistantChatScreen(
                     }
                     ChatBubble(
                         message = message,
-                        onSuggestion = { onIntent(AssistantChatIntent.Send(text = it)) },
+                        onSuggestion = { onIntent(AssistantChatIntent.SuggestionClicked(it)) },
                         onConfirm = { onIntent(AssistantChatIntent.ConfirmCard(it)) },
                         onCancel = { onIntent(AssistantChatIntent.CancelCard(it)) },
                         onEdit = { onIntent(AssistantChatIntent.EditCard(it)) },
@@ -253,6 +257,7 @@ fun AssistantChatScreen(
     state.editForm?.let { form ->
         ActionEditSheet(
             form = form,
+            basicTrial = state.basicTrial,
             onChange = { onIntent(AssistantChatIntent.EditFormChanged(it)) },
             onDismiss = { onIntent(AssistantChatIntent.EditFormDismissed) },
             onSave = { onIntent(AssistantChatIntent.EditFormSaved) }

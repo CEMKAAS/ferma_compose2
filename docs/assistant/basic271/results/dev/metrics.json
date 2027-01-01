@@ -1,0 +1,186 @@
+{
+  "counts": {
+    "before": {
+      "production": {
+        "n": 12,
+        "correct": 9,
+        "wrong": [],
+        "missed": [
+          "DP06",
+          "DP08",
+          "DP11"
+        ],
+        "errors": 0,
+        "commits": 0
+      },
+      "sale": {
+        "n": 12,
+        "correct": 11,
+        "wrong": [
+          "DS09"
+        ],
+        "missed": [],
+        "errors": 0,
+        "commits": 0
+      },
+      "expense": {
+        "n": 3,
+        "correct": 3,
+        "wrong": [],
+        "missed": [],
+        "errors": 0,
+        "commits": 0
+      }
+    },
+    "after": {
+      "production": {
+        "n": 12,
+        "correct": 12,
+        "wrong": [],
+        "missed": [],
+        "errors": 0,
+        "commits": 0
+      },
+      "sale": {
+        "n": 12,
+        "correct": 12,
+        "wrong": [],
+        "missed": [],
+        "errors": 0,
+        "commits": 0
+      },
+      "expense": {
+        "n": 3,
+        "correct": 3,
+        "wrong": [],
+        "missed": [],
+        "errors": 0,
+        "commits": 0
+      }
+    }
+  },
+  "issues": {
+    "DP01": {
+      "before": [],
+      "after": []
+    },
+    "DP02": {
+      "before": [],
+      "after": []
+    },
+    "DP03": {
+      "before": [],
+      "after": []
+    },
+    "DP04": {
+      "before": [],
+      "after": []
+    },
+    "DP05": {
+      "before": [],
+      "after": []
+    },
+    "DP06": {
+      "before": [
+        "no_card"
+      ],
+      "after": []
+    },
+    "DP07": {
+      "before": [],
+      "after": []
+    },
+    "DP08": {
+      "before": [
+        "no_card"
+      ],
+      "after": []
+    },
+    "DP09": {
+      "before": [],
+      "after": []
+    },
+    "DP10": {
+      "before": [],
+      "after": []
+    },
+    "DP11": {
+      "before": [
+        "no_card"
+      ],
+      "after": []
+    },
+    "DP12": {
+      "before": [],
+      "after": []
+    },
+    "DS01": {
+      "before": [],
+      "after": []
+    },
+    "DS02": {
+      "before": [],
+      "after": []
+    },
+    "DS03": {
+      "before": [],
+      "after": []
+    },
+    "DS04": {
+      "before": [],
+      "after": []
+    },
+    "DS05": {
+      "before": [],
+      "after": []
+    },
+    "DS06": {
+      "before": [],
+      "after": []
+    },
+    "DS07": {
+      "before": [],
+      "after": []
+    },
+    "DS08": {
+      "before": [],
+      "after": []
+    },
+    "DS09": {
+      "before": [
+        "header",
+        "origin",
+        "stock",
+        "rows",
+        "tool",
+        "prepared_op",
+        "prepared_origin"
+      ],
+      "after": []
+    },
+    "DS10": {
+      "before": [],
+      "after": []
+    },
+    "DS11": {
+      "before": [],
+      "after": []
+    },
+    "DS12": {
+      "before": [],
+      "after": []
+    },
+    "DB01": {
+      "before": [],
+      "after": []
+    },
+    "DB02": {
+      "before": [],
+      "after": []
+    },
+    "DB03": {
+      "before": [],
+      "after": []
+    }
+  }
+}

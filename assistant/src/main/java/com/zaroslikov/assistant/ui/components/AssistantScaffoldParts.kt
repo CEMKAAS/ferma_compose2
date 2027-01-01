@@ -126,6 +126,9 @@ fun AssistantMenu(
     dialogEnabled: Boolean,
     onVoiceDialog: () -> Unit,
     onPacks: () -> Unit,
+    basicTrial: Boolean,
+    canChangeTrial: Boolean,
+    onChangeTrial: () -> Unit,
     onClear: () -> Unit
 ) {
     DropdownMenu(
@@ -149,6 +152,15 @@ fun AssistantMenu(
                     tint = fermaColors.foreground(marengo)
                 )
             }
+        )
+        if (BuildConfig.DEBUG) DropdownMenuItem(
+            text = {
+                Text(stringResource(if (basicTrial) R.string.assistant_all_commands else R.string.assistant_basic_commands),
+                    style = text_14)
+            },
+            enabled = canChangeTrial,
+            onClick = onChangeTrial,
+            leadingIcon = { Icon(Icons.Rounded.AutoAwesome, contentDescription = null) }
         )
         if (BuildConfig.DEBUG) DropdownMenuItem(
             text = { Text(stringResource(R.string.assistant_voice_dialog), style = text_14) },

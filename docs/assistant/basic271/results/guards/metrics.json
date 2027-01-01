@@ -1,0 +1,159 @@
+{
+  "counts": {
+    "before": {
+      "ограничение": {
+        "n": 11,
+        "offered": [
+          "G02",
+          "G04",
+          "G08",
+          "G09",
+          "G11"
+        ],
+        "prepared": [
+          "G02",
+          "G04",
+          "G08",
+          "G09",
+          "G11"
+        ],
+        "errors": [
+          "G01",
+          "G05",
+          "G06",
+          "G10"
+        ],
+        "commits": 0
+      },
+      "отрицание": {
+        "n": 5,
+        "offered": [],
+        "prepared": [],
+        "errors": [],
+        "commits": 0
+      },
+      "проект": {
+        "n": 3,
+        "offered": [
+          "G18"
+        ],
+        "prepared": [
+          "G18"
+        ],
+        "errors": [],
+        "commits": 0
+      },
+      "несколько": {
+        "n": 6,
+        "offered": [
+          "G22",
+          "G23"
+        ],
+        "prepared": [
+          "G22",
+          "G23"
+        ],
+        "errors": [],
+        "commits": 0
+      },
+      "неполнота": {
+        "n": 8,
+        "offered": [
+          "G32",
+          "G33"
+        ],
+        "prepared": [
+          "G32",
+          "G33"
+        ],
+        "errors": [],
+        "commits": 0
+      },
+      "количество": {
+        "n": 6,
+        "offered": [
+          "G35",
+          "G36",
+          "G39",
+          "G40"
+        ],
+        "prepared": [
+          "G35",
+          "G36",
+          "G39",
+          "G40"
+        ],
+        "errors": [],
+        "commits": 0
+      },
+      "цена": {
+        "n": 8,
+        "offered": [
+          "G44",
+          "G45",
+          "G46"
+        ],
+        "prepared": [
+          "G44",
+          "G45",
+          "G46"
+        ],
+        "errors": [],
+        "commits": 0
+      },
+      "G34": []
+    },
+    "after": {
+      "ограничение": {
+        "n": 11,
+        "offered": [],
+        "prepared": [],
+        "errors": [],
+        "commits": 0
+      },
+      "отрицание": {
+        "n": 5,
+        "offered": [],
+        "prepared": [],
+        "errors": [],
+        "commits": 0
+      },
+      "проект": {
+        "n": 3,
+        "offered": [],
+        "prepared": [],
+        "errors": [],
+        "commits": 0
+      },
+      "несколько": {
+        "n": 6,
+        "offered": [],
+        "prepared": [],
+        "errors": [],
+        "commits": 0
+      },
+      "неполнота": {
+        "n": 8,
+        "offered": [],
+        "prepared": [],
+        "errors": [],
+        "commits": 0
+      },
+      "количество": {
+        "n": 6,
+        "offered": [],
+        "prepared": [],
+        "errors": [],
+        "commits": 0
+      },
+      "цена": {
+        "n": 8,
+        "offered": [],
+        "prepared": [],
+        "errors": [],
+        "commits": 0
+      },
+      "G34": []
+    }
+  }
+}

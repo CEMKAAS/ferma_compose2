@@ -42,6 +42,14 @@ fun tokenizeRu(text: String): List<Token> {
             if (next.first().isDigit() || RuNumbers.isNumberWord(next) || next.startsWith("пол")) " минус " else " "
         }
         .replace("руб.", " руб ")
+    // В тарифе «12 руб/шт» косая черта задаёт единицу цены. Дроби и другие сочетания не меняем.
+    prepared.replace(Regex("""/(?=\s*([а-я]+))""")) { slash ->
+        val before = prepared.value.take(slash.range.first).trimEnd().takeLastWhile { it.isLetter() }
+        if (Units.isCurrencyWord(before) && Units.isUnitWord(slash.groupValues[1])) " за " else " "
+    }
+        .replace(Regex("""(?<!\p{L})за\s+кажд(?:ый|ую|ое)\s+(?=([а-я]+))""")) {
+            if (Units.isUnitWord(it.groupValues[1])) "за " else it.value
+        }
         .replace(Regex("""[!?;:()"«»„“”'+*/\\\[\]{}<>=_%№|]"""), " ")
         // точка/запятая внутри числа или даты остаются, остальные — разделители
         .replace(Regex("""(?<!\d)[.,]|[.,](?!\d)"""), " ")
@@ -131,6 +139,16 @@ fun tokenizeRu(text: String): List<Token> {
         if (offsets != null) trace.spans += offsets[start].first..offsets[i - 1].last
     }
     mergeKopecks(tokens, trace?.spans)
+    // В «по 12 руб. за 1 шт.» единица относится к тарифу, а не ко второму количеству.
+    for (index in tokens.lastIndex - 1 downTo 3) {
+        val one = tokens[index]
+        if (one.text != "1" || one.number != 1.0 || one.precisionLost || tokens[index - 1].text != "за" ||
+            !Units.isUnitWord(tokens[index + 1].text)) continue
+        val price = if (Units.isCurrencyWord(tokens[index - 2].text)) index - 3 else index - 2
+        if (!tokens[price].isNumber || tokens.getOrNull(price - 1)?.text != "по") continue
+        tokens.removeAt(index)
+        trace?.spans?.removeAt(index)
+    }
     trace?.tokens = tokens
     return tokens
 }

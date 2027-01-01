@@ -2,6 +2,7 @@ package com.zaroslikov.assistant.ui.chat
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.zaroslikov.assistant.BuildConfig
 import com.zaroslikov.assistant.core.HistoryTurn
 import com.zaroslikov.assistant.data.history.ChatMemory
 import com.zaroslikov.assistant.data.history.HistoryWriter
@@ -34,6 +35,8 @@ import com.zaroslikov.assistant.model.ActionStatus
 import com.zaroslikov.assistant.model.ChatAuthor
 import com.zaroslikov.assistant.model.ChatMessage
 import com.zaroslikov.assistant.nlu.ParsedCommand
+import com.zaroslikov.assistant.nlu.Lexicon
+import com.zaroslikov.assistant.nlu.basicProblem
 import com.zaroslikov.assistant.core.Preview
 import com.zaroslikov.assistant.core.Route
 import com.zaroslikov.assistant.engine.toCommand
@@ -62,14 +65,17 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AssistantChatViewModel @Inject constructor(
-    savedStateHandle: SavedStateHandle,
+    private val savedStateHandle: SavedStateHandle,
     private val engine: AssistantEngine,
     private val executor: CommandExecutor,
     private val contextLoader: ProjectContextSource,
     private val speech: SpeechInput,
     private val memory: ChatMemory,
     output: SpeechOutput? = null
-) : AssistantBaseViewModel<AssistantChatState, AssistantChatIntent>(AssistantChatState(), ::assistantChatReduce) {
+) : AssistantBaseViewModel<AssistantChatState, AssistantChatIntent>(
+    AssistantChatState(basicTrial = BuildConfig.DEBUG && savedStateHandle.get<Boolean>("basicTrial") == true),
+    ::assistantChatReduce
+) {
 
     private val idPT: Long = checkNotNull(savedStateHandle[AssistantDestination.itemIdPT])
 
@@ -77,7 +83,8 @@ class AssistantChatViewModel @Inject constructor(
     private var nextId = UUID.randomUUID().leastSignificantBits
     private var sessionId = UUID.randomUUID().toString()
     private var prepared: PendingAction? = null
-    private val undoButtons = mutableMapOf<Long, PendingAction>()
+    private data class UndoButton(val operation: PendingAction, val basicTrial: Boolean)
+    private val undoButtons = mutableMapOf<Long, UndoButton>()
     private val readyJournals = mutableSetOf<Journal>()
     private var ctx: ProjectContext? = null
     private var historyWriter: HistoryWriter? = null
@@ -141,19 +148,27 @@ class AssistantChatViewModel @Inject constructor(
             null
         }
         ctx = initial
+        var detached = false
         if (saved != null) {
             messages.addAll(0, saved.messages)
             if (messages.isEmpty()) greet()
             readOnlyHistory = saved.readOnly
             if (saved.readOnly) addError("Часть истории не читается. До очистки чата история доступна только для просмотра.")
             if (saved.currencyChanged) addError("Валюта проекта изменилась. Повторите команду.")
-            if (!session.restore(idPT, saved.state, saved.startedAt)) addError(EXPIRED)
+            // История общая. Продолжать в пробном режиме можно только черновик этого экрана.
+            if (getState().basicTrial && saved.messages.isNotEmpty() &&
+                savedStateHandle.get<Long>(BASIC_TAIL) != saved.messages.last().id
+            ) {
+                detached = true
+                greet()
+            } else if (!session.restore(idPT, saved.state, saved.startedAt)) addError(EXPIRED)
         } else {
             addError(HISTORY_ERROR)
         }
         recoverResults()
         historyWriter = saved?.let { HistoryWriter(it.lease, it.messages) }
-        publish()
+        // Само открытие другого режима не заменяет прежний черновик приветствием.
+        publish(persist = !detached)
         sendIntent(AssistantChatIntent.Loaded(initial.projectTitle, speech.isAvailable()))
         return true
     }
@@ -204,6 +219,23 @@ class AssistantChatViewModel @Inject constructor(
     override fun onIntent(intent: AssistantChatIntent) {
         val before = getState()
         if (before.isLoading && intent !is AssistantChatIntent.StopListening) return
+        if (intent is AssistantChatIntent.BasicTrialChanged) {
+            if (!BuildConfig.DEBUG || !before.canChangeTrial || before.basicTrial == intent.enabled) return
+            cancelVoice()
+            cancelPreview()
+            savedStateHandle["basicTrial"] = intent.enabled
+            sendIntent(intent)
+            greet()
+            return
+        }
+        if (intent is AssistantChatIntent.SuggestionClicked) {
+            // Чип из предыдущего режима мог остаться на экране до следующей отрисовки.
+            if (before.basicTrial != (intent.value in basicSuggestions)) return
+            if (!before.basicTrial) return onIntent(AssistantChatIntent.Send(intent.value))
+            val prefix = basicSuggestions.firstOrNull { before.input.startsWith("$it: ") }
+            val rest = if (prefix == null) before.input else before.input.removePrefix("$prefix: ")
+            return onIntent(AssistantChatIntent.InputChanged("${intent.value}: $rest"))
+        }
         if (before.speech != SpeechState.Idle || voiceActive || before.voiceDialog != VoiceDialogState.OFF) {
             when (intent) {
                 is AssistantChatIntent.ConfirmCard, is AssistantChatIntent.UndoCard ->
@@ -326,11 +358,13 @@ class AssistantChatViewModel @Inject constructor(
 
     private suspend fun handle(text: String, voiceOwner: Long?) {
         val owner = sessionId
+        val basic = getState().basicTrial
         try {
             lateinit var context: ProjectContext
             var parsed: ParsedCommand? = null
             var operation: PendingAction? = null
             val recordHandler: suspend (Command, Boolean) -> AssistantReply = { command, repeat ->
+                if (basic) throw RecordProblem(BASIC_HELP)
                 if (command.access == Access.READ) {
                     withContext(Dispatchers.Default) { executor.read(command, context) }
                 } else {
@@ -361,14 +395,17 @@ class AssistantChatViewModel @Inject constructor(
                 addError(EXPIRED)
             }, renderRecord = recordHandler.takeIf { executor.recordsAvailable }, history = {
                 messages.takeWhile { it.id != userId }.map { HistoryTurn(it.id, it.author == ChatAuthor.USER, it.text) }
-            }) { turn, previous ->
+            }, basicTrial = basic) { turn, previous ->
                 parsed = turn.command
-                val answer = withContext(Dispatchers.Default) { engine.present(turn, context, previous) }
-                answer.action?.let {
+                val answer = if (basic) basicReply(turn.command) else null
+                val reply = answer ?: withContext(Dispatchers.Default) { engine.present(turn, context, previous) }
+                reply.action?.let {
                     requireJournal(Journal.FARM)
-                    operation = PendingAction.Farm(executor.prepare(requireNotNull(it.command).toCommand(), context, sessionId))
+                    val command = requireNotNull(it.command)
+                    if (basic) command.basicProblem(context.nlu)?.let { issue -> throw RecordProblem(issue.question) }
+                    operation = PendingAction.Farm(executor.prepare(command.toCommand(), context, sessionId))
                 }
-                answer
+                reply
             } ?: return
             ctx = context
             retireCard()
@@ -424,10 +461,14 @@ class AssistantChatViewModel @Inject constructor(
     private fun undoCard(messageId: Long) {
         val card = messages.firstOrNull { it.id == messageId }?.action ?: return
         if (card.status != ActionStatus.SAVED || !card.canUndo) return
-        val operation = undoButtons.remove(messageId) ?: return
+        val button = undoButtons[messageId] ?: return
+        val basic = getState().basicTrial
+        if (basic && !button.basicTrial) return
+        undoButtons.remove(messageId)
+        val operation = button.operation
         updateCard(messageId) { it.copy(status = ActionStatus.UNDOING, canUndo = false) }
         execute(messageId, operation) {
-            if (operation !is PendingAction.Farm) loadContext()
+            if (basic || operation !is PendingAction.Farm) loadContext()
             if (card.record == null) "Запись удалена." else "Действие отменено."
         }
     }
@@ -438,6 +479,7 @@ class AssistantChatViewModel @Inject constructor(
             voiceDialog.waitForReply()
         } else null
         val undo = operation.undo
+        val basic = getState().basicTrial
         val journal = operation.journal
         // Сначала погасить сохранённый черновик. После сбоя можно только прочитать результат.
         val pendingSave = checkpoint
@@ -459,7 +501,7 @@ class AssistantChatViewModel @Inject constructor(
                     null
                 }
                 if (operation.sessionId != sessionId) return@launch
-                if (button != null) undoButtons[messageId] = button
+                if (button != null) undoButtons[messageId] = UndoButton(button, basic)
                 updateCard(messageId) {
                     it.copy(status = if (undo) ActionStatus.UNDONE else ActionStatus.SAVED, canUndo = button != null)
                 }
@@ -541,7 +583,20 @@ class AssistantChatViewModel @Inject constructor(
 
     private fun greet() {
         val context = ctx
-        if (context == null) addError(DB_ERROR) else addAssistant(engine.greeting(context))
+        if (context == null) addError(DB_ERROR)
+        else addAssistant(if (getState().basicTrial) basicHelp() else engine.greeting(context))
+    }
+
+    private fun basicHelp(reason: String? = null) = AssistantReply(
+        text = if (reason == null) BASIC_HELP else "$reason\n\n$BASIC_HELP",
+        suggestions = basicSuggestions
+    )
+
+    private fun basicReply(command: ParsedCommand): AssistantReply? = when (command) {
+        ParsedCommand.Help, is ParsedCommand.Unknown, is ParsedCommand.Analysis, is ParsedCommand.AddAnimal -> basicHelp()
+        is ParsedCommand.Unsupported -> basicHelp(command.reason)
+        ParsedCommand.Confirm -> if (session.state.draft == null) basicHelp("Пока нечего подтверждать.") else null
+        else -> null
     }
 
     private fun savedText(card: ActionCard): String = when (card.command) {
@@ -608,7 +663,13 @@ class AssistantChatViewModel @Inject constructor(
         val note = form.note.trim().ifEmpty { null }
         val count = form.count.toInputDouble()
         val price = form.price.toInputDouble()
-        val countRequired = form.command !is ParsedCommand.AddExpense || form.priceIsPerUnit
+        val basic = getState().basicTrial
+        val basicPurchase = basic && form.command is ParsedCommand.AddExpense
+        val countRequired = basicPurchase || form.command !is ParsedCommand.AddExpense || form.priceIsPerUnit
+        if (basicPurchase && form.category.isBlank()) {
+            emitEvent(AssistantUiEvent.Message(com.zaroslikov.assistant.R.string.assistant_edit_error_empty))
+            return
+        }
         val priceRequired = form.command is ParsedCommand.AddSale || form.command is ParsedCommand.AddExpense
         val invalidCount = (countRequired || form.count.isNotBlank()) && (count == null || count <= 0)
         val invalidPrice = (priceRequired || form.price.isNotBlank()) && (price == null || price <= 0)
@@ -617,10 +678,19 @@ class AssistantChatViewModel @Inject constructor(
             emitEvent(AssistantUiEvent.Message(com.zaroslikov.assistant.R.string.assistant_edit_error_number))
             return
         }
+        fun resolvedProduct(original: String?, unit: Suffix?, origin: ProductOrigin): Boolean {
+            val name = form.title.trim()
+            if (!basic || name.equals(original, ignoreCase = true) && form.unitSuffix == unit) return true
+            return context.nlu.productTitles.any {
+                it.origin == origin && it.title.equals(name, ignoreCase = true) && it.suffix == form.unitSuffix
+            } || Lexicon.product(name)?.let {
+                it.lemma.equals(name, ignoreCase = true) && it.defaultSuffix == form.unitSuffix
+            } == true
+        }
         val command: ParsedCommand.Write = when (val c = form.command) {
             is ParsedCommand.AddProduction -> c.copy(
                 title = form.title.trim(), count = count ?: c.count, suffix = form.unitSuffix, date = date, note = note,
-                titleResolved = true
+                titleResolved = resolvedProduct(c.title, c.suffix, ProductOrigin.ADD)
             )
 
             is ParsedCommand.AddSale -> {
@@ -649,7 +719,7 @@ class AssistantChatViewModel @Inject constructor(
                 pricePerUnit = if (form.priceIsPerUnit) price else null,
                 priceTotal = if (form.priceIsPerUnit) null else price,
                 category = form.category.trim().ifEmpty { null },
-                titleResolved = true
+                titleResolved = resolvedProduct(c.title, c.suffix, ProductOrigin.EXPENSES)
             )
 
             is ParsedCommand.AddAnimal -> {
@@ -670,6 +740,11 @@ class AssistantChatViewModel @Inject constructor(
                     note = note
                 )
             }
+        }
+        if (basic) command.basicProblem(context.nlu)?.let {
+            cancelPreview()
+            addError(it.question)
+            return
         }
         val scope = when (command) {
             is ParsedCommand.AddProduction -> ProductOrigin.ADD
@@ -746,14 +821,27 @@ class AssistantChatViewModel @Inject constructor(
         publish()
     }
 
-    private fun publish() {
+    private fun publish(persist: Boolean = true) {
         val snapshot = messages.toList()
         val active = historyWriter
-        if (active != null && !readOnlyHistory) {
+        if (persist && active != null && !readOnlyHistory) {
+            if (getState().basicTrial) savedStateHandle[BASIC_TAIL] = snapshot.lastOrNull()?.id
             watch(memory.save(idPT, active, snapshot, checkNotNull(ctx).currency, session.state,
                 session.draftStartedAt, executor.now()))
         }
-        sendIntent(AssistantChatIntent.MessagesChanged(snapshot))
+        // Сохраняем исходную историю, а в интерфейсе оставляем только доступные сейчас кнопки.
+        val basic = getState().basicTrial
+        val visible = snapshot.map { message ->
+            val card = message.action
+            when {
+                message.suggestions.isNotEmpty() && basic != (message.suggestions == basicSuggestions) ->
+                    message.copy(suggestions = emptyList())
+                basic && card?.canUndo == true && undoButtons[message.id]?.basicTrial != true ->
+                    message.copy(action = card.copy(canUndo = false))
+                else -> message
+            }
+        }
+        sendIntent(AssistantChatIntent.MessagesChanged(visible))
     }
 
     internal suspend fun awaitHistory(): Boolean = checkpoint?.await() == true
@@ -776,6 +864,10 @@ class AssistantChatViewModel @Inject constructor(
         }
 
     companion object {
+        private const val BASIC_TAIL = "basicTrialLastMessageId"
+        private const val BASIC_HELP = "Выберите начало фразы или напишите команду целиком. " +
+            "Например, «Собрал 30 яиц», «Продал 10 яиц по 12 рублей» или «Купил 20 кг зерна за 800 рублей». " +
+            "Проверьте карточку и нажмите «Записать»."
         private const val HISTORY_ERROR = "История недоступна. Закройте и снова откройте чат перед записью."
         private const val CLEAR_ERROR = "Не удалось очистить сохранённую историю. Откройте чат заново."
         /** Ограничение длины одной реплики: разбор нечётких совпадений квадратичен по длине. */

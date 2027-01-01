@@ -123,7 +123,7 @@ private fun applyCorrection(
         words.any { it in setOf("объем", "вес", "массу", "масса", "количество", "кол-во", "число", "поголовье") }
     val buyerEdit = missing == MissingSlot.BUYER && !edit ||
         edit && words.any { w -> StopWords.BUYER_MARKERS.any(w::startsWith) }
-    val unit = tokens.quantityUnit()
+    val unit = tokens.quantityUnit(sale = pending is ParsedCommand.AddSale)
     val productTokens = if (quantity && "на" in words && words.indexOf("на") < tokens.indexOfFirst { it.isNumber }) {
         tokens.drop(words.indexOf("на") + 1)
     } else if (words.take(2) == listOf("цену", "на")) {
@@ -169,6 +169,16 @@ private fun applyCorrection(
                 buyerEdit || quantity && fill.pricePerUnit == null && fill.priceTotal == null -> oldPrice
                 else -> priceChange(words, fill, oldPrice, bare)
             }
+            val grouped = pending.issue?.code == SlotExtractor.GROUP_PRICE
+            if (grouped) {
+                val perPiece = price.perUnit != null && words.zipWithNext().any { (prefix, unitWord) ->
+                    prefix == "за" && Units.unit(unitWord, true) == UnitMatch(Suffix.PIECES)
+                }
+                if (price.ambiguous || price.total == null && !perPiece) {
+                    return ParsedCommand.Clarify("price_basis", SlotExtractor.GROUP_PRICE,
+                        "Назовите сумму за всю партию или цену за одну штуку вместе с числом.")
+                }
+            }
             val count = when {
                 bare != null || buyerEdit || words.any { it.startsWith("цен") || it.startsWith("сумм") } && !quantity -> currentCount
                 fill.count != null -> fill.count
@@ -176,7 +186,7 @@ private fun applyCorrection(
                 else -> currentCount
             }
             val perUnit = price.perUnit.takeUnless { changedUnit && price === oldPrice }
-            val issue = if (bare == null) fill.issue ?: pending.issue
+            val issue = if (bare == null) fill.issue ?: pending.issue.takeUnless { grouped }
                 else SlotIssue(MissingSlot.PRICE_BASIS, "bare_number_price_basis_unknown")
             if (sale != null) {
                 val choices = EntityResolver.namedBuyers(words, sale.buyerChoices)

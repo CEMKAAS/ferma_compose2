@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-31T23:39:19.869490+00:00",
+  "preliminary_source_id": "bb225657cdd62a7719b6cee59eba34fc7aac2ee62eaf81d7e2702d529232922f",
+  "final_source_id": "0b550f9c4e907d4f94ed60fe3855dd53ebc2a590ad9fd595aa156dfbe299dc1b",
+  "changed_sources": [
+    "assistant/src/main/java/com/zaroslikov/assistant/engine/RuleBasedAssistantEngine.kt"
+  ],
+  "changes_in_open_responses": [
+    {
+      "id": "G28",
+      "previous": "Сколько «Яйца» записать? Например, «10 литров».",
+      "current": "Укажите количество и единицу измерения для товара «Яйца»."
+    },
+    {
+      "id": "G38",
+      "previous": "Сколько «Груши» записать? Например, «10 литров».",
+      "current": "Укажите количество и единицу измерения для товара «Груши»."
+    }
+  ],
+  "previous_dev_after_sha256": "f62f1b2656346f08348de1031e954f83d0e1447b1aed75388e243e9c1fb3418b",
+  "previous_guards_after_sha256": "79b4dff2ae6c529c800dc9786241c292319c1b96de88264391283746f1d9ee95",
+  "same_dev_and_guards_scores": true,
+  "comment": "До открытия контрольных фраз замечен нерелевантный пример единицы в подсказке о количестве. Изменён только текст вопроса. Исходная версия и контроль не менялись."
+}

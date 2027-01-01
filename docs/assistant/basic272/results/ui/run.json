@@ -1,0 +1,20 @@
+{
+  "source_id": "a944136aff9071f4c0fa32fe0229e2ed3edfe1b552f88205903ad10792e24fb7",
+  "test_sha256": "ad4924c346f275c14aa8cce43fefb965464ec95d5cd7133367afda9c9d0f04b5",
+  "test_apk_sha256": "0877208f07e927520bc28968e3c14988134cf98eed7d77f67ba312bc69db8a23",
+  "emulator": "Chat272",
+  "api": "35",
+  "abi": "x86_64",
+  "tests": 10,
+  "screenshots": {
+    "basic272-hints.png": "3eb361d9a5418fa60236bcf122b5cc583d4b2c44592152dff902c2e5675ed0c1",
+    "basic272-edited.png": "b35f40afdef3217d20727bc18aefc4ef6beca44106c55e94c1bccf5bf4f26ab8",
+    "basic272-purchase.png": "7cab19d4141d3b1ecd2b04d323e79caf2b6b4767e8de28c6ea25749e265690b4",
+    "full-production.png": "133b7e47b3e2a8a3990b4662567b7c3f82d10f7bb3f66e005c48a492efb2b60c",
+    "full-sale.png": "8acc098fb31b9624a3b6d6cd58ca66d670c249eb48accfe525e607f21926832b",
+    "full-total.png": "28c27e44ee84b8587dbcc4b96a6c0a115efd45d808de2da34cb231230d079c47",
+    "trial-production.png": "8e38b6e173c7f5dcdaf83870404a70899be86cc5fc820b024a7626891b21abdb",
+    "trial-clarify.png": "ad9cc005eb6e1d44eff3eeb36ea83e39a1d9b1589b9f84eaaf95a0ab775df0c7",
+    "full-clarify.png": "d5d0102f7e5b51cdd6ca7cda21539f25f13819518cf9623e2e59ba3e9c62b5a9"
+  }
+}

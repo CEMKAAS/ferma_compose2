@@ -9,6 +9,7 @@ import com.zaroslikov.assistant.nlu.Turn
 import com.zaroslikov.assistant.nlu.MissingSlot
 import com.zaroslikov.assistant.nlu.ParsedCommand
 import com.zaroslikov.assistant.nlu.RuDates
+import com.zaroslikov.assistant.nlu.SlotExtractor
 import com.zaroslikov.assistant.nlu.Units
 import com.zaroslikov.assistant.tools.FarmValidator
 import com.zaroslikov.domain.models.enums.ProductOrigin
@@ -72,6 +73,7 @@ class RuleBasedAssistantEngine internal constructor(
             ?: (command as? ParsedCommand.AddSale)?.title
             ?: (command as? ParsedCommand.AddExpense)?.title
         when (command.issue?.code) {
+            SlotExtractor.GROUP_PRICE -> return "Укажите цену за одну штуку или сумму за всю партию."
             "fractional_piece_count" -> return "Сколько штук записать? Укажите целое положительное число."
             "conflicting_unit_and_total_price" -> return "Цена и итог расходятся. Назовите одну сумму за всё."
             "incompatible_unit" -> return "Единица не подходит к товару. Уточните количество и единицу."
@@ -86,7 +88,8 @@ class RuleBasedAssistantEngine internal constructor(
                 else -> "Что записать? Назовите продукт."
             }
 
-            MissingSlot.COUNT -> if (what != null) "Сколько ${genitiveHint(what)} записать? Например, «10 литров»." else "Сколько записать?"
+            MissingSlot.COUNT -> if (what.isNullOrBlank()) "Укажите количество и единицу измерения."
+                else "Укажите количество и единицу измерения для товара «$what»."
             MissingSlot.PRICE -> when (command) {
                 is ParsedCommand.AddSale -> "По какой цене" + (if (what != null) " продали ${genitiveHint(what)}" else "") + "? Скажите «по 80» за единицу или «за 800» всего."
                 else -> "Сколько заплатили" + (if (what != null) " за ${genitiveHint(what)}" else "") + "?"

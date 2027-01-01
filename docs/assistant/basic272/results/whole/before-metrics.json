@@ -1,0 +1,86 @@
+{
+  "full": {
+    "production": {
+      "n": 0,
+      "correct": 0,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    },
+    "sale": {
+      "n": 17,
+      "correct": 2,
+      "wrong": {},
+      "missed": [
+        "W001",
+        "W003",
+        "W007",
+        "W008",
+        "W010",
+        "W013",
+        "W014",
+        "W017",
+        "W018",
+        "W029",
+        "W030",
+        "W038",
+        "W040",
+        "W044",
+        "W046"
+      ],
+      "errors": [],
+      "commits": 0
+    },
+    "guard": {
+      "n": 11,
+      "correct": 11,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    }
+  },
+  "trial": {
+    "production": {
+      "n": 0,
+      "correct": 0,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    },
+    "sale": {
+      "n": 17,
+      "correct": 2,
+      "wrong": {},
+      "missed": [
+        "W001",
+        "W003",
+        "W007",
+        "W008",
+        "W010",
+        "W013",
+        "W014",
+        "W017",
+        "W018",
+        "W029",
+        "W030",
+        "W038",
+        "W040",
+        "W044",
+        "W046"
+      ],
+      "errors": [],
+      "commits": 0
+    },
+    "guard": {
+      "n": 11,
+      "correct": 11,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    }
+  }
+}

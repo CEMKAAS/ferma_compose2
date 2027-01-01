@@ -1,0 +1,7 @@
+[
+  {
+    "test": "FarmEntrySafetyTest.aBatchOfAnotherProductCannotSetThePrice",
+    "issue": "java.lang.AssertionError: trial=false, Продали 5 кг яблок, за весь улов 460 рублей → AddSale(title=Яблоки, count=5.0, suffix=KILOGRAM, pricePerUnit=null, priceTotal=460.0, buyer=null, date=2027-01-01, note=null, titleResolved=true, productOrigin=ADD, productChoices=[], buyerChoices=[], needsPriceBasis=false, issue=null) expected:<false> but was:<true>",
+    "source": "at com.zaroslikov.assistant.engine.FarmEntrySafetyTest$checkFirst$2.invokeSuspend(FarmEntrySafetyTest.kt:29)"
+  }
+]

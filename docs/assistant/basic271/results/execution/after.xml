@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.zaroslikov.assistant.ui.chat.ExecutionProbe" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-31T23:38:03.696Z" time="0.342">
+  <properties/>
+  <testcase name="changedProjectAtConfirmation" classname="com.zaroslikov.assistant.ui.chat.ExecutionProbe" time="0.257"/>
+  <testcase name="buyGrainDoubleTap" classname="com.zaroslikov.assistant.ui.chat.ExecutionProbe" time="0.017"/>
+  <testcase name="totalPriceDoubleTap" classname="com.zaroslikov.assistant.ui.chat.ExecutionProbe" time="0.011"/>
+  <testcase name="unitPriceDoubleTap" classname="com.zaroslikov.assistant.ui.chat.ExecutionProbe" time="0.008"/>
+  <testcase name="staleButtonAfterEdit" classname="com.zaroslikov.assistant.ui.chat.ExecutionProbe" time="0.013"/>
+  <testcase name="editCountKeepsUnitPrice" classname="com.zaroslikov.assistant.ui.chat.ExecutionProbe" time="0.008"/>
+  <testcase name="collectEggsDoubleTap" classname="com.zaroslikov.assistant.ui.chat.ExecutionProbe" time="0.011"/>
+  <testcase name="cancelledButton" classname="com.zaroslikov.assistant.ui.chat.ExecutionProbe" time="0.006"/>
+  <testcase name="editCountKeepsTotal" classname="com.zaroslikov.assistant.ui.chat.ExecutionProbe" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

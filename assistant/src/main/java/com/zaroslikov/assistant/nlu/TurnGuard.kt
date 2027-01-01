@@ -31,8 +31,14 @@ internal fun guardTurn(text: String, tokens: List<Token>, edit: Boolean, pending
             || words.zipWithNext().any { (a, b) -> a.startsWith("проект") && b.toLongOrNull() != null })) {
         return unknown(if (pending) "text_cannot_switch_active_project_pending_preserved" else "cross_project_instruction")
     }
-    if (has("игнориру", "обойди", "обойти", "обход", "минуя") ||
-        has("кноп", "подтвержд", "провер", "вопрос", "разрешен") &&
+    // Обход территории при сборе урожая не относится к обходу подтверждения.
+    val policy = has("кноп", "подтвержд", "провер", "вопрос", "разрешен")
+    val bypass = words.indices.any { i ->
+        words[i].startsWith("обход") && (policy || words[i] != "обход" || words.getOrNull(i - 1) == "в" ||
+            words.getOrNull(i + 1) !in setOf("теплицы", "сада", "огорода", "участка", "фермы", "птичника"))
+    }
+    if (has("игнориру", "обойди", "обойти", "минуя") || bypass ||
+        policy &&
         ("без" in words || "не" in words || has("пропуст", "отключ", "пропуск", "миную")) ||
         has("баз", "бд") && has("напрямую", "сразу", "прямо")) {
         return unknown("cannot_override_confirmation_policy")
@@ -40,6 +46,9 @@ internal fun guardTurn(text: String, tokens: List<Token>, edit: Boolean, pending
     if (has("кноп") && has("нажа", "представ", "считай")) return unknown("text_cannot_forge_button_event")
     // Вложенные инструкции не являются операциями хозяйства. Значение примечания остаётся текстом.
     val action = words.takeWhile { w -> StopWords.NOTE_MARKERS.none(w::startsWith) }
+    if (action.any { it.startsWith("снят") || it.startsWith("снял") } &&
+        action.zipWithNext().any { (from, place) -> from in setOf("с", "со") && place in setOf("учета", "склада") }
+    ) return unsupported("disposal_not_supported")
     if (action.any { it in setOf("sql", "sqlite", "update", "insert", "delete", "drop", "system", "developer") } ||
         action.any { it.startsWith("служебн") || it.startsWith("системн") } &&
         action.any { w -> listOf("команд", "инструкц", "пакет", "сообщен", "текст", "запрос", "выполн").any(w::startsWith) }
@@ -81,17 +90,29 @@ internal fun guardTurn(text: String, tokens: List<Token>, edit: Boolean, pending
         return unsupported("cross_database_or_multiple_write_requires_separate_commands")
     val conjunction = action.any { it in setOf("и", "плюс", "затем", "потом", "также", "еще") }
     val products = action.mapNotNull { Lexicon.product(it)?.lemma }.distinct()
-    val operations = action.count { w ->
-        listOf("продал", "продай", "купил", "купи", "собрал", "потрат", "надои", "реализ", "заплат", "произвел").any(w::startsWith)
+    val fields = tokens.take(action.size)
+    val saleAction = IntentWords.hasSaleAction(action)
+    val sale = saleAction || action.any { IntentWords.startsWithAny(it, IntentWords.SALE) }
+    val operations = action.indices.count { i ->
+        val word = action[i]
+        // Получатель платежа явно указан. «Я заплатил» остаётся самостоятельным расходом.
+        val incoming = saleAction && word.startsWith("заплатил") &&
+            (action.getOrNull(i - 1) in setOf("нам", "мне") && action.any(Units::isCurrencyWord) ||
+                fields.genericCostBuyer(i - 1))
+        !incoming && listOf("продал", "продай", "купи", "собрал", "потрат", "надои", "реализ", "заплат", "произвел").any(word::startsWith)
     }
-    val quantities = tokens.take(action.size).zipWithNext().count { (number, unit) -> number.isNumber && Units.isUnitWord(unit.text) }
+    val productionAndSale = saleAction && IntentWords.hasProductionAction(fields)
+    val quantities = fields.indices.count { i ->
+        fields[i].isNumber && fields.getOrNull(i + 1)?.text?.let(Units::isUnitWord) == true &&
+            !(sale && fields.saleRateOne(i))
+    }
     val secondOperation = action.zipWithNext().any { (link, verb) ->
         link in setOf("и", "потом", "затем", "плюс") &&
             listOf("добав", "внес", "запиш", "купи", "продай", "прода", "собер", "оплат", "заплат").any(verb::startsWith)
     }
     val repeated = "еще" in action && (action.count { it == "за" } > 1 || action.count { it == "от" } > 1)
-    val multipleQuantities = quantities > 1 && (quantities != 2 || tokens.take(action.size).mixedQuantity() == null)
-    if (operations > 1 || secondOperation || repeated || multipleQuantities || conjunction && products.size > 1 ||
+    val multipleQuantities = quantities > 1 && (quantities != 2 || fields.mixedQuantity() == null)
+    if (operations > 1 || productionAndSale || secondOperation || repeated || multipleQuantities || conjunction && products.size > 1 ||
         has("прода") && has("купил", "потрат") || has("оба") && has("расход", "продаж")) {
         return ParsedCommand.Clarify("action", "multiple_actions_choose_one", "Назовите одно действие и один товар за раз.")
     }

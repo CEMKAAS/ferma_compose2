@@ -1,0 +1,35 @@
+{
+  "utc": "2027-01-01T00:25:42.348257+00:00",
+  "author": "author",
+  "second_labeler": "auditor",
+  "n": {
+    "production": 30,
+    "sale": 30
+  },
+  "sale": {
+    "unit": 15,
+    "total": 15
+  },
+  "agreement": 60,
+  "files": {
+    "before.json": "d905463747c15be560c79e1277f45adb78b3e2c3a30c018270ba2168e7ff3637",
+    "before.zip": "77149a7236675b61fd91296a54b189c007df08ac51dbf97213718248a185243d",
+    "control/.gitattributes": "a79691a93b46e49ce460c26ef22afcc03d6eca1e63bf2edbc20e96159510f6c9",
+    "control/AUDIT.md": "42bb081e4e3d37f530f46e0cefb9d6ffbf28ab662489dd1283ca3720cff18eb6",
+    "control/audit.tsv": "ca6ae1e497498ac5b0be2569f5e6a64d2061c5e6e1a7690846418f1f74a3d0f8",
+    "control/catalog.tsv": "a84640f385087be238588273437bf45372d8df7121ecd07e55921a00ad33b749",
+    "control/check.py": "8028110927337de3a9cb77a95b037fde6c61ec57b72a980d552e43a455212fc5",
+    "control/control.tsv": "9ea56543a0db46c84102f17ada72f23d304b721ff285440d0e81af12511a16f5",
+    "control/input.tsv": "2c33562973f266d0adf895eb8d264dfb4b13167375f5c2216f3100a6e67610bc",
+    "control/README.md": "a96c6d08f3de244cbbe3220c0b858729cb2763663619358557ba0fbe400e333d",
+    "control/SHA256SUMS": "402f6fc9efbf7ea6ca2bef7d373909a87505158ba8a05de64242e439b452ac37",
+    "dev.tsv": "1021c2c062331c31dba49c173773d67ea8a9c0c6342fe871c434efa21e10bdcb",
+    "ExecutionProbe.kt": "5caff7ebc9b90dfa1130faf33c2f468f460b28de918d7abede4e2e51039852a3",
+    "FirstCardProbe.kt": "7c5da16e67ef256be853b8d280f18859967efa31fd19a6cdd3debfb7a7979adc",
+    "grade.py": "c652b757b9f4d021ad60b28bc3a11159d1b69dd0466c3f567f53789688b2945d",
+    "guards.tsv": "2ade751f53052ff2a8c7140f580ee105effcd872493af8cb0a88f2ab44d5c3aa",
+    "PROTOCOL.md": "957f1472d2bf7c47880b9fcdd24b2b31a223b7b4b3e7541c7ff05269fbb2a4b7",
+    "settings.json": "8a0ea382f3a19dd616b2d8d5e587949568db85b05e59fd7b9fff4dbd7532316a",
+    "tests-before.json": "a2cca65ae62f19c52bfa27059a358b2df3a07fda544e594be4ef70296a9e9619"
+  }
+}

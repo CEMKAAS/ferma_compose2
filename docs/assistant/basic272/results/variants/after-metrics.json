@@ -1,0 +1,60 @@
+{
+  "full": {
+    "production": {
+      "n": 36,
+      "correct": 36,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    },
+    "sale": {
+      "n": 74,
+      "correct": 74,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    },
+    "guard": {
+      "n": 66,
+      "correct": 65,
+      "wrong": {
+        "M177": [
+          "error"
+        ]
+      },
+      "missed": [],
+      "errors": [
+        "M177"
+      ],
+      "commits": 0
+    }
+  },
+  "trial": {
+    "production": {
+      "n": 36,
+      "correct": 36,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    },
+    "sale": {
+      "n": 74,
+      "correct": 74,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    },
+    "guard": {
+      "n": 66,
+      "correct": 66,
+      "wrong": {},
+      "missed": [],
+      "errors": [],
+      "commits": 0
+    }
+  }
+}

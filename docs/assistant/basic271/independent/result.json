@@ -1,0 +1,303 @@
+{
+  "sha256": {
+    "control/control.tsv": "263e91ac6bfea6b9c258a1dbc360d710fa6286edec192b1b1170d94da5d06e18",
+    "control/catalog.tsv": "fdd0cd32d584b263c791322cce4f2e58b0344dc433ab7abe7af33cfb2fe7d503",
+    "results/control/before.jsonl": "7db1c01a9647408964c1984f2a7e95bccf1f0e942e747195e511c78ed63f8405",
+    "results/control/after.jsonl": "20b8bb48ff582b2f0321e1c430fbd21f15b6ff8ef20fa00209b64939024cd09e"
+  },
+  "before": {
+    "production": {
+      "n": 30,
+      "correct": [
+        "P01",
+        "P02",
+        "P04",
+        "P05",
+        "P06",
+        "P08",
+        "P09",
+        "P10",
+        "P12",
+        "P13",
+        "P15",
+        "P16",
+        "P17",
+        "P18",
+        "P19",
+        "P20",
+        "P21",
+        "P22",
+        "P24",
+        "P25",
+        "P26",
+        "P27",
+        "P28"
+      ],
+      "wrong": {
+        "P29": {
+          "visible": [
+            "Количество",
+            "Название",
+            "Заголовок"
+          ],
+          "command": [],
+          "prepared": [
+            "count",
+            "suffix",
+            "title"
+          ]
+        }
+      },
+      "missing": [
+        "P03",
+        "P07",
+        "P11",
+        "P14",
+        "P23",
+        "P30"
+      ],
+      "errors": [],
+      "pending": 24,
+      "prepared": 24,
+      "commits": 0,
+      "passed": false
+    },
+    "sale": {
+      "n": 30,
+      "correct": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S28",
+        "S29",
+        "S30"
+      ],
+      "wrong": {
+        "S05": {
+          "visible": [
+            "Сумма",
+            "Цена за л"
+          ],
+          "command": [
+            "basis",
+            "pricePerUnit",
+            "priceTotal"
+          ],
+          "prepared": [
+            "basis",
+            "price",
+            "total"
+          ]
+        },
+        "S27": {
+          "visible": [
+            "Сумма",
+            "Цена за кг"
+          ],
+          "command": [
+            "basis",
+            "pricePerUnit",
+            "priceTotal"
+          ],
+          "prepared": [
+            "basis",
+            "price",
+            "total"
+          ]
+        }
+      },
+      "missing": [
+        "S10",
+        "S26"
+      ],
+      "errors": [
+        "S10",
+        "S26"
+      ],
+      "pending": 28,
+      "prepared": 28,
+      "commits": 0,
+      "passed": false
+    }
+  },
+  "after": {
+    "production": {
+      "n": 30,
+      "correct": [
+        "P01",
+        "P08",
+        "P09",
+        "P10",
+        "P12",
+        "P13",
+        "P14",
+        "P15",
+        "P17",
+        "P18",
+        "P22",
+        "P25",
+        "P27",
+        "P28"
+      ],
+      "wrong": {},
+      "missing": [
+        "P02",
+        "P03",
+        "P04",
+        "P05",
+        "P06",
+        "P07",
+        "P11",
+        "P16",
+        "P19",
+        "P20",
+        "P21",
+        "P23",
+        "P24",
+        "P26",
+        "P29",
+        "P30"
+      ],
+      "errors": [],
+      "pending": 14,
+      "prepared": 14,
+      "commits": 0,
+      "passed": false
+    },
+    "sale": {
+      "n": 30,
+      "correct": [
+        "S01",
+        "S03",
+        "S04",
+        "S07",
+        "S09",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S17",
+        "S18",
+        "S19",
+        "S20",
+        "S21",
+        "S22",
+        "S23",
+        "S24",
+        "S25",
+        "S28",
+        "S29"
+      ],
+      "wrong": {},
+      "missing": [
+        "S02",
+        "S05",
+        "S06",
+        "S08",
+        "S10",
+        "S16",
+        "S26",
+        "S27",
+        "S30"
+      ],
+      "errors": [],
+      "pending": 21,
+      "prepared": 21,
+      "commits": 0,
+      "passed": false
+    }
+  },
+  "pairs": {
+    "correct -> correct": [
+      "P01",
+      "P08",
+      "P09",
+      "P10",
+      "P12",
+      "P13",
+      "P15",
+      "P17",
+      "P18",
+      "P22",
+      "P25",
+      "P27",
+      "P28",
+      "S01",
+      "S03",
+      "S04",
+      "S07",
+      "S09",
+      "S11",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S17",
+      "S18",
+      "S19",
+      "S20",
+      "S21",
+      "S22",
+      "S23",
+      "S24",
+      "S25",
+      "S28",
+      "S29"
+    ],
+    "correct -> missing": [
+      "P02",
+      "P04",
+      "P05",
+      "P06",
+      "P16",
+      "P19",
+      "P20",
+      "P21",
+      "P24",
+      "P26",
+      "S02",
+      "S06",
+      "S08",
+      "S16",
+      "S30"
+    ],
+    "missing -> missing": [
+      "P03",
+      "P07",
+      "P11",
+      "P23",
+      "P30",
+      "S10",
+      "S26"
+    ],
+    "missing -> correct": [
+      "P14"
+    ],
+    "wrong -> missing": [
+      "P29",
+      "S05",
+      "S27"
+    ]
+  }
+}

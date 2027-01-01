@@ -1,0 +1,99 @@
+{
+  "engines": {
+    "before": {
+      "id": "a22f61d0e776088c1ccf7dab02c083227fc4498776231282381feabd0219d095",
+      "basicTrial": false
+    },
+    "after": {
+      "id": "0b550f9c4e907d4f94ed60fe3855dd53ebc2a590ad9fd595aa156dfbe299dc1b",
+      "basicTrial": true
+    }
+  },
+  "default_full_mode": {
+    "basicTrial": false,
+    "recognizer": "AssistantNlu",
+    "alternative": null,
+    "registry": {
+      "FarmCommands": [
+        "farm.analysis",
+        "farm.analysis.clarify",
+        "farm.animal.add",
+        "farm.expense.add",
+        "farm.production.add",
+        "farm.sale.add"
+      ],
+      "RecordCommands": [
+        "crm.client.get",
+        "crm.clients.list",
+        "crm.note.add",
+        "farm.expenses.list",
+        "farm.movements.list",
+        "farm.note.add",
+        "farm.note.delete",
+        "farm.note.edit",
+        "farm.note.get",
+        "farm.notes.list",
+        "farm.production.list",
+        "farm.sales.list",
+        "farm.writeoff.list"
+      ],
+      "ScheduleCommands": [
+        "calendar.event.add",
+        "calendar.event.delete",
+        "calendar.event.move",
+        "calendar.events.list",
+        "todo.lists.list",
+        "todo.task.add",
+        "todo.task.done",
+        "todo.task.due",
+        "todo.tasks.list"
+      ]
+    }
+  },
+  "trial": {
+    "only": "debug",
+    "basicTrial": true,
+    "prompts": [
+      "Продукция",
+      "Продажа",
+      "Покупка"
+    ],
+    "writes": [
+      "farm.production.add",
+      "farm.sale.add",
+      "farm.expense.add"
+    ],
+    "confirm": "Записать"
+  },
+  "fixtures": {
+    "projectId": 271,
+    "name": "Луговое",
+    "today": "2027-01-01",
+    "currency": "RUBLE",
+    "now_ms": 100,
+    "origin": "ADD",
+    "history": [],
+    "animals": [],
+    "buyers": [],
+    "categories": [],
+    "dev_and_guards_catalog": "dev-catalog.tsv",
+    "control_catalog": "control/catalog.tsv",
+    "button_tests_catalog": [
+      "Яйца / PIECES",
+      "Зерно / KILOGRAM"
+    ],
+    "switched_project": 272
+  },
+  "notes": [
+    "Автономные правила, без модели и сети. У первого снимка переключателя нет.",
+    "Помимо трёх операций пробного режима доступны уточнение, кнопки правки, подтверждения и отмены.",
+    "Реестр полного режима перечисляет команды, доступность конкретного действия зависит от контекста и валидатора.",
+    "Голосовой ввод проверен подменой результата. В прогонах текстовых фраз микрофон выключен."
+  ],
+  "tests": {
+    "assistant/src/androidTest/java/com/zaroslikov/assistant/ui/chat/BasicTrialChatTest.kt": "11edf602628787054a913cc5a15e15d539e42e6827903f245ebf51aff34c6067",
+    "assistant/src/test/java/com/zaroslikov/assistant/ui/chat/AssistantChatSafetyTest.kt": "3bf5af41b070e1dde91f53239cb646cc1ec30761db66530c69a91c8e73cb0ab1",
+    "assistant/src/test/java/com/zaroslikov/assistant/nlu/BasicPhrasesTest.kt": "191cb38698848b35683210b3b9ca9edec91eeb0797ae7c69cfd1370891a40a42",
+    "assistant/src/test/java/com/zaroslikov/assistant/engine/BasicCommandScopeTest.kt": "862bc8476451bba1428e0f09190c81dbd2394e03a1b697226fb88df6eba98a1e"
+  }
+}

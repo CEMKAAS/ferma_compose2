@@ -93,8 +93,17 @@ class SlotExtractor(
         val perUnit: Double?, val total: Double?, val rateUnit: Suffix?, val needsBasis: Boolean
     )
 
-    private fun priceIssue() = if (conflictingPrices)
-        SlotIssue(MissingSlot.PRICE, "conflicting_unit_and_total_price") else null
+    private val grouped = texts.any { word -> Units.unit(word, true)?.let { it.multiplier != 1.0 } == true }
+
+    // В количестве уже будут штуки. До ответа сохраняем, что в запросе были десятки или дюжины.
+    private fun priceIssue(money: Money? = null, count: Double? = null, total: Double? = null): SlotIssue? = when {
+        conflictingPrices -> SlotIssue(MissingSlot.PRICE, "conflicting_unit_and_total_price")
+        grouped && count != null && (money == null || money.needsBasis) -> SlotIssue(
+            if (money == null && total == null) MissingSlot.PRICE else MissingSlot.PRICE_BASIS,
+            GROUP_PRICE
+        )
+        else -> null
+    }
 
     // ---------- Публичные разборы ----------
 
@@ -118,8 +127,8 @@ class SlotExtractor(
 
     fun sale(): ParsedCommand.AddSale {
         val date = date()
-        val money = money()
-        val quantity = quantity()
+        val money = money(sale = true)
+        val quantity = quantity(sale = true)
         val buyer = buyer()
         var count = quantity?.first
         var total = money?.total
@@ -138,12 +147,12 @@ class SlotExtractor(
         return ParsedCommand.AddSale(
             title = title?.title,
             count = count,
-            suffix = quantity?.second ?: declaredUnit ?: money?.rateUnit ?: title?.suffix,
+            suffix = quantity?.second ?: declaredUnit ?: title?.suffix ?: money?.rateUnit,
             pricePerUnit = perUnit.takeUnless { conflictingPrices },
             priceTotal = total.takeUnless { conflictingPrices },
             buyerChoices = buyerChoices,
             needsPriceBasis = money?.needsBasis == true || money == null && total != null,
-            issue = priceIssue(),
+            issue = priceIssue(money, count, total),
             buyer = buyer,
             date = date,
             note = note,
@@ -182,8 +191,9 @@ class SlotExtractor(
             title = title?.title,
             count = count ?: 1.0.takeIf { service },
             suffix = suffix.takeIf { count != null || perUnit != null || service || declaredUnit != null },
-            needsPriceBasis = money?.needsBasis == true || money == null && total != null && count != null,
-            issue = priceIssue() ?: if (declaredUnit != null && count == null && !service)
+            needsPriceBasis = money?.needsBasis == true && (count != null || perUnit != null) ||
+                money == null && total != null && count != null,
+            issue = priceIssue(money, count, total) ?: if (declaredUnit != null && count == null && !service)
                 SlotIssue(MissingSlot.COUNT, "missing_quantity") else null,
             pricePerUnit = perUnit.takeUnless { conflictingPrices },
             priceTotal = total.takeUnless { conflictingPrices },
@@ -327,42 +337,94 @@ class SlotExtractor(
     }
 
     /** Деньги: число + валюта, «по N», «за N», «N рублей за литр». */
-    private fun money(animal: Boolean = false): Money? {
+    private fun money(animal: Boolean = false, sale: Boolean = false): Money? {
         var best: Money? = null
+        if (sale && texts.zipWithNext().any { (prep, part) ->
+            prep == "за" && (part.startsWith("полкило") || part.startsWith("поллитр") ||
+                part.startsWith("пол-") || part in setOf("пол", "половину", "четверть"))
+        }) conflictingPrices = true
+        val rates = tokens.indices.filterTo(mutableSetOf()) { index ->
+            sale && (tokens.saleRateAt(index) != null || tokens.saleRateOne(index - 1))
+        }
+        for (index in rates) {
+            if (tokens.saleRateOne(index - 1)) used += index - 1
+            if (Units.isUnitWord(texts[index])) used += index
+        }
         tokens.forEachIndexed { i, t ->
             if (!t.isNumber || i in used || t.isDate) return@forEachIndexed
             val next = texts.getOrNull(i + 1)
             val prev = if (i > 0 && (i - 1) !in used) texts[i - 1] else null
             val currency = next?.let { Units.currency(it) }
+            if (currency == null && next != null && Units.isUnitWord(next)) return@forEachIndexed
+            if (sale && currency == null && next != null && Lexicon.product(next) != null &&
+                prev != "по" && tokens.drop(i + 1).any { Units.isCurrencyWord(it.text) }) return@forEachIndexed
             if (animal && prev == "на" && currency == null &&
                 (next?.let(Lexicon::isSpeciesWord) == true || texts.getOrNull(i - 2) in setOf("поголовье", "карточку", "количество"))
             ) return@forEachIndexed
             // Слова в ценнике могут отделять сумму от метки поля.
             val priceIndex = if (prev in setOf("стоит", "указана", "указано", "была", "составила", "записана")) i - 2 else i - 1
             val priceLabel = priceIndex !in used && texts.getOrNull(priceIndex) in setOf("цена", "ценой", "цену", "цене", "цены")
-            val perUnitByPrev = prev == "по" || priceLabel
-            val totalByPrev = prev in setOf("за", "на", "итог", "итого", "всего") || prev?.startsWith("стоим") == true || prev?.startsWith("сумм") == true || prev?.startsWith("общ") == true
+            val byRate = prev == "по" || priceLabel && texts.getOrNull(priceIndex - 1) == "по"
+            val perUnitByPrev = byRate || priceLabel
+            val costLabel = prev?.startsWith("стоим") == true || prev == "стоит"
+            val totalByPrev = prev in setOf("за", "на", "итог", "итого", "всего") ||
+                !sale && prev?.startsWith("стоим") == true || prev?.startsWith("сумм") == true || prev?.startsWith("общ") == true ||
+                prev == "все" && texts.getOrNull(i - 2) == "за" ||
+                prev == "партию" && (texts.getOrNull(i - 2) == "за" ||
+                    texts.getOrNull(i - 2) == "всю" && texts.getOrNull(i - 3) == "за") ||
+                prev?.startsWith("выручил") == true || prev?.startsWith("заплатил") == true ||
+                prev?.startsWith("потратил") == true
             val after = i + if (currency == null) 1 else 2
-            val totalAfter = tokens.getOrNull(after + 1)?.isNumber != true &&
+            // Число без валюты перед «за каждое» может быть количеством.
+            // Если ставка явно названа дальше, не используем её метку дважды.
+            if (sale && currency == null && !perUnitByPrev && !totalByPrev && next == "за" &&
+                (after + 1 until tokens.lastIndex).any { pos ->
+                    tokens[pos].isNumber && Units.isCurrencyWord(texts[pos + 1])
+                }) return@forEachIndexed
+            val explicitRate = rates.firstOrNull { index ->
+                index == after || index in (after + 1)..(after + 2) && texts.getOrNull(after) == "за" ||
+                    index < i && (index + 1 until i).none { pos ->
+                        tokens[pos].isNumber || tokens[pos].isDate || Units.isCurrencyWord(texts[pos]) ||
+                            texts[pos] in setOf("вчера", "сегодня", "позавчера")
+                    }
+            }
+            val saleTotal = sale && (currency != null || byRate || totalByPrev || priceLabel || costLabel || next == "за") &&
+                tokens.saleTotalAt(i, after, rate = explicitRate != null || byRate, ctx = ctx)
+            // «Итого за весь товар N» открывает другую сумму, а не уточняет предыдущую ставку.
+            val anotherAmount = sale && (after + 1 until tokens.size).any { pos ->
+                tokens[pos].isNumber && texts.getOrNull(pos + 1)?.let(Units::isCurrencyWord) == true
+            }
+            val totalAfter = !anotherAmount && tokens.getOrNull(after + 1)?.isNumber != true &&
                 (texts.getOrNull(after) in setOf("всего", "итого") ||
-                    texts.getOrNull(after) == "за" && texts.getOrNull(after + 1) == "все" &&
-                    tokens.getOrNull(after + 2)?.isNumber != true)
+                    !sale && texts.getOrNull(after) == "за" && (
+                        texts.getOrNull(after + 1) in setOf("все", "партию") && tokens.getOrNull(after + 2)?.isNumber != true ||
+                            texts.getOrNull(after + 1) == "всю" && texts.getOrNull(after + 2) == "партию" &&
+                            tokens.getOrNull(after + 3)?.isNumber != true))
             val unitBefore = texts.getOrNull(i - 2) == "за" && prev?.let(Units::isUnitWord) == true
             // «80 рублей за литр» — цена за единицу
             val perUnitByUnit = texts.getOrNull(after) == "за" &&
                 texts.getOrNull(after + 1)?.let(Units::isUnitWord) == true
-            if (currency == null && !perUnitByPrev && !totalByPrev && !totalAfter && !unitBefore && !perUnitByUnit) return@forEachIndexed
-            val perUnit = perUnitByUnit || unitBefore || perUnitByPrev && !totalAfter
+            // У «по … за …» не подставляем единицу товара вместо непонятного знаменателя.
+            // Дату уже разобрали до цены и исключили из доступных чисел.
+            if (sale && byRate && texts.getOrNull(after) == "за" && !perUnitByUnit &&
+                after + 1 !in used && (explicitRate == null || explicitRate <= after)) conflictingPrices = true
+            if (currency == null && !perUnitByPrev && !totalByPrev && !totalAfter && !unitBefore &&
+                !perUnitByUnit && explicitRate == null && !saleTotal && !(sale && costLabel)) return@forEachIndexed
+            val perUnit = explicitRate != null || perUnitByUnit || unitBefore || perUnitByPrev && !totalAfter && !saleTotal
             val rateUnit = when {
+                explicitRate != null -> texts[explicitRate]
                 unitBefore -> prev
                 perUnitByUnit -> texts[after + 1]
                 else -> null
             }?.takeUnless { it == "единицу" }?.let { Units.unit(it, true)?.suffix }
-            val needsBasis = priceLabel && !perUnitByUnit && !totalAfter && texts.getOrNull(priceIndex - 1) != "по"
-            // Число с единицей измерения сразу после — это количество, не деньги
-            if (currency == null && next != null && Units.unit(next, afterNumber = true) != null) return@forEachIndexed
+            // «12 рублей» без основания неоднозначно и в ответе на вопрос о цене.
+            // После перевода десятков в штуки «по 100» может относиться к десятку.
+            val needsBasis = explicitRate == null && !saleTotal && !perUnitByUnit && !unitBefore && !totalAfter && !totalByPrev &&
+                !byRate && (priceLabel || sale && costLabel || !animal && currency != null) ||
+                !animal && grouped && perUnit && rateUnit == null
             val previous = best
-            if (totalAfter && (prev == "по" || unitBefore) ||
+            if ((totalAfter || saleTotal) && (byRate || unitBefore || explicitRate != null) ||
+                totalByPrev && prev != "за" && perUnitByUnit && !(sale && explicitRate != null) ||
                 previous != null && (previous.needsBasis || needsBasis ||
                     (if (perUnit) previous.perUnit else previous.total) != null)
             ) conflictingPrices = true
@@ -371,6 +433,7 @@ class SlotExtractor(
                 if (perUnit) previous?.total else t.number,
                 rateUnit ?: previous?.rateUnit, needsBasis
             )
+            if (explicitRate != null) rates.remove(explicitRate)
             used += i
             if (priceLabel) used += priceIndex
             if (prev != null && (perUnitByPrev || totalByPrev)) used += i - 1
@@ -382,7 +445,7 @@ class SlotExtractor(
     }
 
     /** Количество: число + единица, «пол-литра», «два десятка». */
-    private fun quantity(): Pair<Double, Suffix>? {
+    private fun quantity(sale: Boolean = false): Pair<Double, Suffix>? {
         fun measured(value: Double, index: Int, unit: UnitMatch): Pair<Double, Suffix> {
             used += index
             val fraction = texts.getOrNull(index + 2)
@@ -426,7 +489,7 @@ class SlotExtractor(
             }
         }
         val singular = texts.indices.firstOrNull { i ->
-            i !in used && texts.getOrNull(i - 1) != "за" &&
+            i !in used && texts.getOrNull(i - 1) != "за" && !(sale && tokens.wholeSaleUnitAt(i)) &&
                 texts[i] in setOf("килограмм", "кило", "литр", "тонну", "штуку", "десяток", "дюжину")
         }
         if (singular != null) ParseTrace.current?.implicitQuantity = true
@@ -483,6 +546,20 @@ class SlotExtractor(
         texts.forEachIndexed { i, w ->
             if (w in StopWords.ANIMAL_PREPOSITIONS && i + 1 < texts.size && (i + 1) !in used) {
                 if (w == "с" && RuNumbers.fraction(texts[i + 1]) != null) return@forEachIndexed
+                val next = texts[i + 1]
+                var place = i + 1
+                while (place < texts.size && texts[place] !in harvestPlaces && placeModifier.matches(texts[place]) &&
+                    !Lexicon.isSpeciesWord(texts[place]) &&
+                    ctx.animals.none { EntityResolver.wordScore(texts[place], it.name) >= 0.9 }) place++
+                if (w in setOf("с", "со") && texts.getOrNull(place) in harvestPlaces ||
+                    w == "у" && texts.getOrNull(place) in setOf("забора", "грядки", "теплицы", "сада")) {
+                    used += i..place
+                    return@forEachIndexed
+                }
+                if (w == "у" && next in setOf("нас", "меня", "себя")) {
+                    used += i..i + 1
+                    return@forEachIndexed
+                }
                 val species = Lexicon.species(texts[i + 1])
                 val group = texts[i + 1] in setOf("группы", "группе", "группа", "стада")
                 val index = if (species == null && !group) i + 1 else i + 2
@@ -511,6 +588,7 @@ class SlotExtractor(
     }
 
     private fun buyer(): String? {
+        tokens.indices.filterTo(used) { tokens.genericCostBuyer(it) }
         val nameWords = texts.filterIndexed { i, word ->
             i !in used && !tokens[i].isNumber && Lexicon.product(word) == null &&
                 !Units.isUnitWord(word) && !Units.isCurrencyWord(word) &&
@@ -626,6 +704,32 @@ class SlotExtractor(
     }
 
     companion object {
+        internal const val GROUP_PRICE = "grouped_quantity_price"
+        private val placeModifier = Regex("""[а-я]+(?:ого|его|ой|ей|ых|их)""")
+        private val harvestPlaces = setOf(
+            "огорода", "грядки", "грядок", "участка", "поля", "полей", "теплицы", "сада", "пасеки",
+            "дерева", "деревьев", "куста", "кустов", "плетей", "делянки", "покоса", "ряда", "рядов",
+            "удоя", "надоя", "дойки", "луга", "парника"
+        )
+        private val amountWords = setOf(
+            "вес", "весом", "веса", "масса", "массой", "массу", "объем", "объемом",
+            "партия", "партию", "партии", "всю", "вся", "готовой", "готовую", "готовая",
+            "выпуск", "выпуска", "сбор", "сбора", "урожай", "урожая", "надой", "надоя",
+            "выход", "выхода", "результат", "результате", "итог", "итоге", "составил", "составила",
+            "составило", "полученный", "собранных", "собранного", "собранной", "склад"
+        )
+        private fun nounForm(word: String, name: String): Boolean {
+            if (' ' in name || name.length < 4) return false
+            val stem = name.dropLast(1)
+            if (!word.startsWith(stem)) return false
+            val ending = word.substring(stem.length)
+            return when (name.last()) {
+                'а' -> ending in setOf("у", "ы", "и", "ой")
+                'я' -> ending in setOf("ю", "и", "ей")
+                'ы', 'и' -> ending == "" || ending == "ов"
+                else -> false
+            }
+        }
         private val titleLabels = setOf("название", "наименование", "товар", "товара", "позицию", "строку")
         private val expenseLabels = setOf("расход", "расхода", "статье", "статья", "покупка", "покупку", "покупки",
             "услуга", "услугу", "услуги", "купил", "купила", "купили")
@@ -681,6 +785,20 @@ class SlotExtractor(
         leaders.singleOrNull()?.let {
             ParseTrace.current?.titleSource = if (it.score == 1.0) SlotOrigin.EXACT_LOOKUP else SlotOrigin.FUZZY_LOOKUP
             return TitleMatch(it.value.title, it.value.suffix, resolved = true, origin = it.value.origin)
+        }
+        // У глагольного и именного окончаний может совпасть написание. Проверяем
+        // падеж целого существительного, без поиска по произвольному префиксу.
+        if (scope == TitleScope.PRODUCTION || scope == TitleScope.SALE) {
+            val noun = words.filterNot { it in amountWords }.singleOrNull()
+            if (noun != null && noun.length >= 4 && Lexicon.product(noun) == null &&
+                titles.none { normalizeRu(it.title) in words }) {
+                val matches = titles.filter { nounForm(noun, normalizeRu(it.title)) }
+                if (matches.size > 1) return null
+                matches.singleOrNull()?.let {
+                    ParseTrace.current?.titleSource = SlotOrigin.FUZZY_LOOKUP
+                    return TitleMatch(it.title, it.suffix, resolved = true, origin = it.origin)
+                }
+            }
         }
         val bestByWord = words.mapNotNull { w -> EntityResolver.bestWord(w, titles, 0.75) { it.title }?.let { m -> w to m } }
             .maxByOrNull { it.second.score }

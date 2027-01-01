@@ -7,8 +7,10 @@ sealed interface AssistantChatIntent {
     data class Loaded(val projectTitle: String, val speechAvailable: Boolean) : AssistantChatIntent
     data class InputChanged(val value: String) : AssistantChatIntent
 
-    /** Отправить текст из поля ввода (или подсказку-чип). */
+    /** Отправить текст из поля ввода или явный запрос. */
     data class Send(val text: String? = null) : AssistantChatIntent
+    data class SuggestionClicked(val value: String) : AssistantChatIntent
+    data class BasicTrialChanged(val enabled: Boolean) : AssistantChatIntent
 
     data class MessagesChanged(val messages: List<ChatMessage>) : AssistantChatIntent
     data class Thinking(val value: Boolean) : AssistantChatIntent

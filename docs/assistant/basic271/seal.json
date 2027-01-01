@@ -1,0 +1,39 @@
+{
+  "utc": "2026-12-31T23:46:46.745524+00:00",
+  "files": {
+    "freeze.json": "1434e38558b4e5fab1f5812727b2eeb3f205cf032b466efb5c308d79e1215bd9",
+    "before.json": "6583f16ec4630f419ffe8bdda838d937f589dff1b1411999623aafda9e36f8cc",
+    "after.json": "d3499ada04265d17c1e07f057ed097e59cc0ed2ac9b9237e1d054d02c5fa3479",
+    "score.py": "59890f7307082a55d0ec31acdb8c311762ba705308cc1bb6cb26cfdff3466822",
+    "version.py": "33b14231e83c8fe35d85c77ce5147586b650ea7ebf9b8dd1228f756f7882925f",
+    "experiment.py": "d21073589ab3ef1219edeec3f07554e831f17f9d9623a489f210eacfb2c0f2b4",
+    "FirstCardProbe.kt": "c10ad27a1346c7f480c064d2dfad95961deef2b1d9cc7dcfff98e84970c1e357",
+    "results/dev/before.jsonl": "db346e98c3be96871004228dec12a50357e75a87d17db471d8c3db1b2bb0be35",
+    "results/dev/after.jsonl": "f62f1b2656346f08348de1031e954f83d0e1447b1aed75388e243e9c1fb3418b",
+    "results/dev/metrics.json": "218dce94f91423784529c656e9dd27a3689ba501281d2d065f8d73c8b0fefaf2",
+    "test_score.py": "5d15ac403689173ab83f3a61184236a70cd0ec5b201d7b43dd75936b0bd8fcbc",
+    "guards.tsv": "5d1ce33584b878c487141ba85205292c7c8f23fa471cbce6c663cef8df646d74",
+    "results/guards/before.jsonl": "dc9744f6c2606319bd0f6e4a5533dab9204eb4b2053e3f0fdfae914562d9c574",
+    "results/guards/after.jsonl": "3b90166ed69ecdecd86081463660dde3b3667bb754d7e92f31cf9ab7ae443256",
+    "results/guards/metrics.json": "2e14ed4dae8609acb6ec56ec775bf76035977f8421f725be459dcbc4c55bd946",
+    "tests-after.json": "669e722d81811524244a34601c3227b5ceb8f1cdeb537c42be6a66c4be1bb06f",
+    "build.json": "f518b35668969f718ce05d0d1f79003feff6715b715cae61318d8c24bb76d537",
+    "ExecutionProbe.kt": "497cd74f626e5187b8609db39fe4555b92ead6d405c8a974f1dca04a71cbcf7b",
+    "results/execution/before.xml": "b6ff2de82370a5741c653f3ee4842a91aff0ee3d6d39752cae4fa7701de4dfeb",
+    "results/execution/after.xml": "370390845949ba5d918d09a0e9ba8c8f6902a93a3c6a012ff44b4b4fbcfccf22",
+    "config.json": "1a2c7db3800930592ec4f1f2f86da0dbcbd12aacf81a437e9247daf48218675f",
+    "results/execution/compose.txt": "8bc0b5c36b3219a34f2297a01d5fec9632f8c63d554d6638181b8de947026687",
+    "open-review.json": "d7f05731c6f4e057ca5fe80d069aad5db9c9c195fbd4af93b9150837858720a9",
+    "screens/basic271-hints.png": "49b92ce3639edaf49ab6a21796ff75558221f75952020acb633d2a16486ad0f9",
+    "screens/basic271-edited.png": "b35f40afdef3217d20727bc18aefc4ef6beca44106c55e94c1bccf5bf4f26ab8",
+    "screens/basic271-purchase.png": "7cab19d4141d3b1ecd2b04d323e79caf2b6b4767e8de28c6ea25749e265690b4"
+  },
+  "project": 271,
+  "today": "2027-01-01",
+  "currency": "RUBLE",
+  "mode": "basicTrial",
+  "n": {
+    "production": 30,
+    "sale": 30
+  }
+}

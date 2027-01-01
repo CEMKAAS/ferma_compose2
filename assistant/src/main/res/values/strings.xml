@@ -14,6 +14,8 @@
     <string name="assistant_menu">Меню</string>
     <string name="assistant_menu_clear">Очистить чат</string>
     <string name="assistant_menu_help">Что умеет помощник</string>
+    <string name="assistant_basic_commands">Базовые команды</string>
+    <string name="assistant_all_commands">Все команды</string>
     <string name="assistant_clear_title">Очистить чат?</string>
     <string name="assistant_clear_text">История разговора будет удалена. Записи в хозяйстве останутся.</string>
     <string name="assistant_history_error">Не удалось сохранить историю. Откройте чат заново.</string>

@@ -1,0 +1,14 @@
+{
+  "utc": "2027-01-01T00:26:18.616363+00:00",
+  "side": "before",
+  "split": "open",
+  "source_id": "0b550f9c4e907d4f94ed60fe3855dd53ebc2a590ad9fd595aa156dfbe299dc1b",
+  "inputs": "599a301b911a03c401fb78d208d9c0b43f68fb77ebb68e9f61067937bd7d5b69",
+  "catalog": "4f018da76f38a0071066ac28f8297547554569425f5f105b7c8fb33838eae8c8",
+  "probe": "7c5da16e67ef256be853b8d280f18859967efa31fd19a6cdd3debfb7a7979adc",
+  "n": 171,
+  "results": {
+    "full": "d06daf72ef1ffe22903d756b3570f73429e2c1f6765d5639f3390ceaac76040f",
+    "trial": "6450d8dafd0717636b66759f414825300b58af9a976255ebdab37b125d4b1dac"
+  }
+}

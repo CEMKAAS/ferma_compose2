@@ -1,0 +1,59 @@
+Выдержки из журналов Gradle для § 2.7.1.
+Хеш относится к полному локальному журналу UTF-16.
+Ниже приведены задачи JVM-тестов и сборки, статусы и длительности.
+
+До правок
+baseline.log  SHA-256 ab8d3931603565913ec33b8d7715b0d4df48b1e51cd6d59ff6607abddc5c10e5
+> Task :assistant:core:test
+> Task :assistant:tools:test
+> Task :assistant:testDebugUnitTest
+BUILD SUCCESSFUL in 1m 20s
+91 actionable tasks: 91 executed
+
+После правок
+verified-final.log  SHA-256 bfcb1cc33e4ba963d1b517f025fb864533f011929b972d4c30bb523ec9486548
+> Task :assistant:core:test
+> Task :assistant:tools:test
+> Task :assistant:testDebugUnitTest
+> Task :assistant:voice:testDebugUnitTest
+> Task :domain:test
+> Task :data:testDebugUnitTest
+> Task :calendar:testDebugUnitTest
+> Task :crm:testDebugUnitTest
+> Task :todo:testDebugUnitTest
+> Task :desing:testDebugUnitTest
+> Task :app:assembleDebug
+> Task :app:testDebugUnitTest
+BUILD SUCCESSFUL in 1m 20s
+262 actionable tasks: 27 executed, 235 up-to-date
+
+Сборка тестового APK чата
+verified-ui-2.log  SHA-256 fdcf7f14714e899f4b6b642e9585aeb90e5c85729e9ca7f52848ff73bc106938
+> Task :assistant:packageDebugAndroidTest
+> Task :assistant:assembleDebugAndroidTest
+BUILD SUCCESSFUL in 13s
+169 actionable tasks: 11 executed, 158 up-to-date
+
+Кнопки до
+exec-before.log  SHA-256 4e97cb51c901a9919ae78e6b56080ae994e197f3bd01e30126419363c41c9eea
+> Task :assistant:testDebugUnitTest
+BUILD SUCCESSFUL in 6s
+87 actionable tasks: 4 executed, 83 up-to-date
+
+Кнопки после
+exec-after2.log  SHA-256 b08f6effd69876b25e0e5335a98614a72967e264d9de1e04688ca6e17f97bdbf
+> Task :assistant:testDebugUnitTest
+BUILD SUCCESSFUL in 5s
+87 actionable tasks: 4 executed, 83 up-to-date
+
+Первый ответ до
+control-before.log  SHA-256 5945d295a7bda1ef14fa0dd655025fbde9118e24229cc2a0b2cdb89750606b1a
+> Task :assistant:testDebugUnitTest
+BUILD SUCCESSFUL in 5s
+87 actionable tasks: 1 executed, 86 up-to-date
+
+Первый ответ после
+control-after.log  SHA-256 96874bd94ed08078eb703554f353e220149f3044794dfde7ec32f25d76512482
+> Task :assistant:testDebugUnitTest
+BUILD SUCCESSFUL in 3s
+87 actionable tasks: 1 executed, 86 up-to-date

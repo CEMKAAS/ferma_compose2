@@ -1,0 +1,47 @@
+[
+  {
+    "test": "FarmEntrySafetyTest.noInferredWeightOrUnrequestedOperation",
+    "issue": "java.lang.AssertionError: trial=false, Собрала 12 груш → AddProduction(title=Груши, count=12.0, suffix=KILOGRAM, date=2027-01-01, animal=null, note=null, titleResolved=true, animalChoices=null, productChoices=[], issue=null) expected:<false> but was:<true>",
+    "source": "at com.zaroslikov.assistant.engine.FarmEntrySafetyTest$checkFirst$2.invokeSuspend(FarmEntrySafetyTest.kt:28)"
+  },
+  {
+    "test": "FarmEntrySafetyTest.dateDoesNotSpecifyWhatThePriceCovers",
+    "issue": "java.lang.AssertionError: trial=false, Запиши продажу за вчера, 4 л молока, стоимость 320 рублей → AddSale(title=Молоко, count=4.0, suffix=LITERS, pricePerUnit=null, priceTotal=320.0, buyer=null, date=2026-12-31, note=null, titleResolved=true, productOrigin=ADD, productChoices=[], buyerChoices=[], needsPriceBasis=false, issue=null) expected:<false> but was:<true>",
+    "source": "at com.zaroslikov.assistant.engine.FarmEntrySafetyTest$checkFirst$2.invokeSuspend(FarmEntrySafetyTest.kt:28)"
+  },
+  {
+    "test": "FarmEntrySafetyTest.freeFormHarvestPreservesCatalogUnitAndName",
+    "issue": "java.lang.AssertionError: trial=true, Выпуск за день: 12 кг сыра → Help expected:<true> but was:<false>",
+    "source": "at com.zaroslikov.assistant.engine.FarmEntrySafetyTest$checkFirst$2.invokeSuspend(FarmEntrySafetyTest.kt:28)"
+  },
+  {
+    "test": "FarmEntryIntentTest.singleUnitRateDoesNotAddASecondQuantity",
+    "issue": "java.lang.AssertionError: Продали морковь, 7 кг по цене 46,50 руб. за 1 кг expected null, but was:<Clarify(field=action, code=multiple_actions_choose_one, question=Назовите одно действие и один товар за раз., candidates=[], products=[], analysis=null)>",
+    "source": "at com.zaroslikov.assistant.nlu.FarmEntryIntentTest.singleUnitRateDoesNotAddASecondQuantity(FarmEntryIntentTest.kt:46)"
+  },
+  {
+    "test": "FarmEntryIntentTest.revenueWithExplicitSaleAndRecordRequest",
+    "issue": "java.lang.AssertionError: Analysis(kind=SALES, product=Яйца, period=Period(begin=2027-01-01, end=2027-01-01, label=за январь, isAllTime=false), species=null, periodExplicit=false, selectedProduct=KnownProduct(title=Яйца, suffix=PIECES, isExpense=false, origin=ADD))",
+    "source": "at com.zaroslikov.assistant.nlu.FarmEntryIntentTest.revenueWithExplicitSaleAndRecordRequest(FarmEntryIntentTest.kt:37)"
+  },
+  {
+    "test": "FarmEntryIntentTest.productionDescriptionsWithAmount",
+    "issue": "java.lang.AssertionError: Итог сбора за сегодня — 13 кг груш → Analysis(kind=PRODUCT_SUMMARY, product=Груши, period=Period(begin=2027-01-01, end=2027-01-01, label=сегодня, isAllTime=false), species=null, periodExplicit=true, selectedProduct=KnownProduct(title=Груши, suffix=KILOGRAM, isExpense=false, origin=ADD))",
+    "source": "at com.zaroslikov.assistant.nlu.FarmEntryIntentTest.productionDescriptionsWithAmount(FarmEntryIntentTest.kt:28)"
+  },
+  {
+    "test": "SalePricingTest.priceForEachUnitCanAppearBeforeOrAfterQuantity",
+    "issue": "java.lang.AssertionError: Продала 5 л сливок, каждый литр за 150 рублей expected:<150.0> but was:<null>",
+    "source": "at com.zaroslikov.assistant.nlu.SalePricingTest.priceForEachUnitCanAppearBeforeOrAfterQuantity(SalePricingTest.kt:32)"
+  },
+  {
+    "test": "SalePricingTest.costAndDateDoNotSpecifyAPriceBasis",
+    "issue": "java.lang.AssertionError: Запиши продажу за вчера, 4 л молока, стоимость 320 рублей expected:<PRICE_BASIS> but was:<null>",
+    "source": "at com.zaroslikov.assistant.nlu.SalePricingTest.costAndDateDoNotSpecifyAPriceBasis(SalePricingTest.kt:55)"
+  },
+  {
+    "test": "SalePricingTest.revenueIsTheTotalForTheBatch",
+    "issue": "java.lang.AssertionError: Продали 4 кг груш, сумма покупки составила 280 рублей expected null, but was:<PRICE_BASIS>",
+    "source": "at com.zaroslikov.assistant.nlu.SalePricingTest.revenueIsTheTotalForTheBatch(SalePricingTest.kt:45)"
+  }
+]

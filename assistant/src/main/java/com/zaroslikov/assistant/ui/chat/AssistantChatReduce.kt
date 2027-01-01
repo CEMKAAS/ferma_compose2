@@ -1,5 +1,6 @@
 package com.zaroslikov.assistant.ui.chat
 
+import com.zaroslikov.assistant.nlu.ParsedCommand
 import com.zaroslikov.assistant.speech.SpeechState
 
 /** Чистый переход состояния экрана чата. Побочные эффекты — во ViewModel. */
@@ -11,6 +12,8 @@ fun assistantChatReduce(state: AssistantChatState, intent: AssistantChatIntent):
     )
 
     is AssistantChatIntent.InputChanged -> state.copy(input = intent.value)
+    is AssistantChatIntent.SuggestionClicked -> state
+    is AssistantChatIntent.BasicTrialChanged -> state.copy(basicTrial = intent.enabled, showMenu = false)
     is AssistantChatIntent.Send -> if (intent.text == null &&
         state.input.trim().length <= AssistantChatViewModel.MAX_INPUT_LENGTH) state.copy(input = "") else state
     is AssistantChatIntent.MessagesChanged -> state.copy(messages = intent.messages)
@@ -22,7 +25,15 @@ fun assistantChatReduce(state: AssistantChatState, intent: AssistantChatIntent):
     is AssistantChatIntent.ConfirmCard, is AssistantChatIntent.CancelCard, is AssistantChatIntent.UndoCard -> state
     is AssistantChatIntent.EditCard, is AssistantChatIntent.ReceiptShown -> state
 
-    is AssistantChatIntent.EditFormChanged -> state.copy(editForm = intent.form)
+    is AssistantChatIntent.EditFormChanged -> {
+        val old = state.editForm
+        val form = intent.form
+        // Категорию предыдущей покупки нельзя автоматически переносить на другой товар.
+        val resetCategory = state.basicTrial && form.command is ParsedCommand.AddExpense &&
+            old != null && old.messageId == form.messageId && old.category == form.category &&
+            !old.title.trim().equals(form.title.trim(), ignoreCase = true)
+        state.copy(editForm = if (resetCategory) form.copy(category = "") else form)
+    }
     AssistantChatIntent.EditFormDismissed -> state.copy(editForm = null)
     AssistantChatIntent.EditFormSaved -> state
 
